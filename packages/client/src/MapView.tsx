@@ -1245,7 +1245,26 @@ export function MapView({ game }: { game: Game }) {
     const overlaps = (a: { x: number; y: number; w: number; h: number }) =>
       labelBoxes.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
     const retiringPts: Vec2[] = [];
-    for (const u of view.own) {
+    // 再生中の隊形:地図の部隊はターンの始めの様子のまま再生するので、隊形はこのターンの「隊形が変わった」出来事を
+    // 再生の時刻まで当てて決める(展開した部隊が縦隊になって行軍するとき、展開したまま動いて見えないように)
+    const formationChanges = new Map<string, { t: number; from: OwnUnitView["formation"]; to: OwnUnitView["formation"] }[]>();
+    if (replaying) {
+      for (const e of s.last!.replay.events) {
+        if (e.type !== "formationChanged") continue;
+        const list = formationChanges.get(e.unitId) ?? [];
+        list.push({ t: e.t, from: e.from, to: e.to });
+        formationChanges.set(e.unitId, list);
+      }
+    }
+    const formationAt = (u0: OwnUnitView): OwnUnitView => {
+      const list = formationChanges.get(u0.id);
+      if (!list?.length) return u0;
+      let f = list[0]!.from;
+      for (const c of list) if (c.t <= replayT) f = c.to;
+      return f === u0.formation ? u0 : { ...u0, formation: f };
+    };
+    for (const u0 of view.own) {
+      const u = replaying ? formationAt(u0) : u0;
       // 離陸前(母艦・飛行場で待っている・発艦待ち・積み直し)の航空隊は地図に出さない(部隊の欄から選ぶ)。
       // 下書きの出撃の命令があれば、行き先の線だけを描く。再生中は、このターンに飛び立ってから降りるまでだけ出す
       const grounded = !!u.air && (replaying ? !airborneAt(u.id, u.air.status, s.last!.replay.events, replayT) : GROUNDED.has(u.air.status));
