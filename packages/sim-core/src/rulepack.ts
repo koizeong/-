@@ -1213,7 +1213,7 @@ export const NavalRulesSchema = z
     /** 持ち場からこの距離(m)以内なら、持ち場についている(動かない) */
     stationToleranceM: z.number().positive().default(150),
     /**
-     * 落伍と合流:戦隊の中でいちばん速い艦の速さ × straggleSpeedRatio より遅くなった艦は、戦隊を離れる(旗艦の行き先へ自分の速さで進む)。
+     * 落伍と合流:損傷で、戦隊の速さ(いちばん遅い艦の無傷の速さ)× straggleSpeedRatio より遅くなった艦は、戦隊を離れる(旗艦の行き先へ自分の速さで進む)。
      * 離れた艦は、旗艦から rejoinRadiusM 以内で止まっていて、遅すぎなければ戦隊に戻る
      */
     straggleSpeedRatio: z.number().min(0).max(1).default(0.75),

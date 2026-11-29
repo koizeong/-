@@ -205,3 +205,25 @@ describe("落伍艦の心得と退避群", () => {
     expect(distance(unit(s, "w-ca2").pos, unit(s, "w-ca1").pos)).toBeLessThan(5000);
   });
 });
+
+describe("艦級の速さの違いでは落伍しない(ユーザー判断で直した:扶桑型が初動から退避していた)", () => {
+  const surigao = () => {
+    const r = buildScenario(loadScenarioJson("surigao-1944-10-25") as Record<string, unknown>, packs);
+    if (!r.ok) throw new Error(r.errors.join("\n"));
+    return r.value;
+  };
+  it("期待挙動:西村部隊(扶桑型と駆逐艦の戦隊)は、始めのターンに戦艦が退避群にならず、戦隊のまま進む", () => {
+    const sc = surigao();
+    const r = resolveTurn(sc.start(1), [], fixed(sc.ctx));
+    for (const id of ["jp-main-yamashiro", "jp-main-fuso"]) {
+      expect(r.events.some((e) => e.unitId === id && e.type === "shipDetached")).toBe(false);
+      expect(r.state.squadrons![id]?.retiring).toBeFalsy();
+    }
+  });
+  it("期待挙動:損傷で戦隊の速さより大きく遅くなった艦は、今までどおり落伍する", () => {
+    const sc = surigao();
+    const s = cripple(sc.start(1), "jp-main-fuso", 0.3);
+    const r = resolveTurn(s, [], fixed(sc.ctx));
+    expect(r.events.some((e) => e.unitId === "jp-main-fuso" && e.type === "shipDetached")).toBe(true);
+  });
+});

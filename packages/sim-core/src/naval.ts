@@ -200,11 +200,12 @@ export function squadronUpkeep(units: readonly Unit[], byId: ReadonlyMap<string,
   if (!n || !ctx.formations) return out;
   const squadrons = new Set(units.filter((u) => isShip(u, ctx)).map((u) => squadronIdOf(u.id, ctx)).filter((x): x is string => x !== undefined));
   for (const sq of [...squadrons].sort()) {
-    // 落伍:いちばん速い艦に比べて遅すぎる艦は離れ、旗艦の行き先へ自分の速さで進む
+    // 落伍:損傷で戦隊の速さに比べて遅すぎる艦は離れ、旗艦の行き先へ自分の速さで進む
     const ships = squadronShips(sq, byId, ctx);
     if (!prevFlags.has(sq) && ships[0]) prevFlags.set(sq, ships[0]);
     if (ships.length >= 2) {
-      const fastest = Math.max(...ships.map((u) => shipTopSpeed(u, ctx)));
+      // 戦隊の速さ = いちばん遅い艦の無傷の速さ。損傷でそれより遅くなった艦だけが落伍する(艦級の速さの違いでは落伍しない)
+      const fastest = Math.min(...ships.map((u) => ctx.toes.toes[u.toe]?.speedMpm ?? 0));
       const flag = ships[0]!;
       for (const u of ships) {
         if (shipTopSpeed(u, ctx) >= fastest * n.straggleSpeedRatio) continue;
@@ -217,7 +218,7 @@ export function squadronUpkeep(units: readonly Unit[], byId: ReadonlyMap<string,
     const now = squadronShips(sq, byId, ctx);
     const flag = now[0];
     if (flag) {
-      const fastest = Math.max(...now.map((u) => shipTopSpeed(u, ctx)));
+      const fastest = Math.min(...now.map((u) => ctx.toes.toes[u.toe]?.speedMpm ?? 0));
       for (const id of ctx.formations[sq]!.units) {
         const u = byId.get(id);
         if (!u || !u.detached || u.strength <= 0 || u.route.length > 0 || u.pursuing !== undefined) continue;

@@ -397,7 +397,8 @@ export type SeaUpkeepEvent =
 
 /**
  * 戦隊の手入れ(小ステップごと):
- * - 落伍:戦隊のいちばん速い艦の straggleSpeedRatio より遅くなった艦は、切り離して1隻の戦隊にする(同じ針路・行き先のまま)
+ * - 落伍:損傷で、戦隊の速さ(いちばん遅い艦の無傷の速さ)の straggleSpeedRatio より遅くなった艦は、切り離して1隻の戦隊にする
+ *   (同じ針路・行き先のまま)。艦級の速さの違いでは落伍しない(扶桑型と駆逐艦の戦隊は、扶桑型の速さで一緒に走る)
  * - 先導の艦が沈んだ・離れたら、次の艦が先導を引き継ぐ(航跡はそのまま)
  * leads は戦隊ごとの前の先導の艦(呼ぶたびに更新する)
  */
@@ -410,9 +411,9 @@ export function seaUpkeep(squadrons: Squadrons, byId: ReadonlyMap<string, Unit>,
     const members = squadronMembers(sq, byId);
     // 退避群(落伍艦と護衛の駆逐艦)は、遅い艦に合わせて一緒に退くので、落伍させない
     if (members.length >= 2 && !sq.retiring) {
-      const fastest = Math.max(...members.map(maxSpeed));
+      const fleetSpeed = Math.min(...members.map((u) => (ctx.toes.toes[u.toe]?.speedMpm ?? 0) / 60));
       for (const u of members) {
-        if (maxSpeed(u) >= fastest * ratio) continue;
+        if (maxSpeed(u) >= fleetSpeed * ratio) continue;
         if (retireShip(squadrons, id, u.id, byId, ctx)) out.push({ unitId: u.id, type: "shipDetached", reason: "straggle" });
       }
     }
