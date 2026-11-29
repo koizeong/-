@@ -273,6 +273,8 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
       ...(s.branches ? { branches: s.branches } : {}),
       shape: s.shape,
       frontageMultiplier: s.frontageMultiplier,
+      ...(s.notes ? { notes: s.notes } : {}),
+      ...(s.releaseImmediate ? { releaseImmediate: true } : {}),
       ...(s.whenEncircled
         ? {
             whenEncircled: {

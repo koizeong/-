@@ -38,6 +38,8 @@ export type Condition =
   | { type: "enemyDetected"; withinM: number; branches?: string[] }
   /** 戦力ゲージが threshold を下回った */
   | { type: "strengthBelow"; threshold: number }
+  /** このターンに撃たれた(直接射撃・砲撃・空襲で損害を受けた) */
+  | { type: "underFire" }
   /** 航空隊:自陣営が探知している敵の飛んでいる航空隊が、基地(母艦)から withinM 以内に来た */
   | { type: "enemyAirNear"; withinM: number }
   /** 航空隊:自陣営が敵の空母を見分けた(行動半径の内) */
@@ -52,7 +54,11 @@ export const AIR_CONDITIONS: readonly Condition["type"][] = ["enemyAirNear", "en
  */
 export interface ConditionalOrder {
   when: Condition;
-  then: OrderBody & { air?: AirOrder };
+  /**
+   * counterattack:逆襲(陸)。発動したら、条件の距離の内のいちばん近い見えている敵を追撃の目的地にして戦闘移動で出る
+   * (「敵を探知したら」とだけ組める。動けない姿勢なら標準に戻して出る)
+   */
+  then: OrderBody & { air?: AirOrder; counterattack?: boolean };
 }
 
 /** 1部隊への命令(設計ルール9) */
@@ -232,6 +238,13 @@ export function applyOrderBody(u: Unit, o: OrderBody, ctx: SimContext, route?: R
       u.stance = o.stance;
       u.pendingStance = null;
       u.stanceTurns = 0;
+    } else if (ctx.rules.stances[u.stance]?.releaseImmediate && u.pendingStance === null && o.stance !== u.stance) {
+      // 予備からはすぐ出られる(このターンは予備の反撃の力も持つ)
+      u.releasedFrom = u.stance;
+      u.stance = o.stance;
+      u.pendingStance = null;
+      u.stanceTurns = 0;
+      if (ctx.rules.stances[o.stance]!.immobile && !u.routed) u.route = [];
     } else if (o.stance === u.stance) {
       u.pendingStance = null;
       delete u.stanceChangeSec;
@@ -291,6 +304,8 @@ function validate(o: UnitOrder, units: Map<string, Unit>, rules: RulePack, seen:
       return "条件付き命令:しきい値は0より大きく1以下にしてください";
     }
     if (then.pursue !== undefined) return "条件付き命令:追撃は使えません";
+    if (then.counterattack && when.type !== "enemyDetected") return "条件付き命令:逆襲は「敵を探知したら」とだけ組めます";
+    if (then.counterattack && then.waypoints !== undefined) return "条件付き命令:逆襲と経由点は同時に指定できません";
     const r = validateBody(then, rules);
     if (r) return `条件付き命令:${r}`;
   }

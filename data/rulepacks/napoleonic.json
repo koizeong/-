@@ -502,6 +502,7 @@
     },
     "attack": {
       "name": "突撃縦隊",
+      "notes": "先頭しか撃てない(火力0.4)が、速く動いて銃剣で押し込む。密集し縦に深いので、ぶどう弾・実体弾に脆い",
       "entrenchmentCapModifier": -1,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -522,12 +523,12 @@
       "changeMinutes": 5,
       "shape": "wedge",
       "shockMultiplier": 1.1,
-      "notes": "先頭しか撃てない(火力0.4)が、速く動いて銃剣で押し込む。密集し縦に深いので、ぶどう弾・実体弾に脆い",
       "moveSpeedMultiplier": 1.4,
       "pivotsFreely": true
     },
     "defense": {
       "name": "死守",
+      "notes": "動かずに踏みとどまる:潰走しない・受ける損害0.75倍・陣地の上限+1(火力0.8倍)。包囲されると自動で輪になる。失うと陣営の士気が下がる",
       "entrenchmentCapModifier": 1,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -540,6 +541,12 @@
       "shakenStrengthWeightMultiplier": 2.0,
       "brokenStrengthWeightMultiplier": 3.0,
       "lastStand": true,
+      "whenEncircled": {
+        "ignoresFacing": true,
+        "encirclementMoraleMultiplier": 0.8,
+        "frontageMultiplier": 0.6,
+        "shape": "ring"
+      },
       "changeMinutes": 5,
       "moveSpeedMultiplier": 0.85,
       "wheel": {
@@ -551,6 +558,7 @@
     },
     "ambush": {
       "name": "散開(散兵)",
+      "notes": "物陰に散って撃つ(火力0.6)。砲と射撃に強いが、騎兵に蹴散らされる(2.5〜3倍)",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 0.5,
@@ -579,12 +587,12 @@
         "cavalry": 0.3,
         "light_cavalry": 0.3
       },
-      "notes": "物陰に散って撃つ(火力0.6)。砲と射撃に強いが、騎兵に蹴散らされる(2.5〜3倍)",
       "moveSpeedMultiplier": 1.2,
       "pivotsFreely": true
     },
     "reserve": {
       "name": "予備・大隊の縦隊",
+      "notes": "後ろに控える:士気・疲労の回復が3倍。予備からほかの姿勢へは切替を待たずにすぐ移れる。前進してくる敵へ反撃に出ると、反撃の力がさらに1.2倍(条件付き命令の「逆襲」と組める)",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -592,9 +600,11 @@
       "firepowerMultiplier": 1.0,
       "damageTakenMultiplier": 1.0,
       "ammoConsumptionMultiplier": 1.0,
-      "moraleRecoveryMultiplier": 1.5,
-      "fatigueRecoveryMultiplier": 1.5,
+      "moraleRecoveryMultiplier": 3.0,
+      "fatigueRecoveryMultiplier": 3.0,
       "counterattackMultiplier": 1.2,
+      "counterattackVsAdvancing": true,
+      "releaseImmediate": true,
       "changeMinutes": 5,
       "moveSpeedMultiplier": 1.2,
       "pivotsFreely": true,

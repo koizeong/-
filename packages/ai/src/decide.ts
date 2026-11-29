@@ -124,6 +124,8 @@ const NIGHT_ATTACK_WITHIN_M = 2000;
 const COUNTER_WITHIN_M = 3000;
 /** 予備:守っている目標からこの距離以内に敵が見えていなければ、予備の姿勢で休ませる */
 const RESERVE_CLEAR_M = 3000;
+/** 予備の逆襲の条件付き命令の距離(m)。この内に見えた敵へ出る */
+const RESERVE_COUNTER_M = 1500;
 /** 準備砲撃からの突撃:自軍の砲撃が着弾するターンに、この距離以内の部隊が目標へ詰める */
 const ASSAULT_WITHIN_M = 4000;
 /** 強襲に切り替える敵との距離(m)。切替のターンに詰め、次のターンに触れる距離 */
@@ -908,8 +910,16 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext,
   if (versus && !lastStand && !night && u.conditional?.then.stance !== versus.stance) {
     order.conditional = { when: { type: "enemyDetected", withinM: CAVALRY_GUARD_M, branches: versus.branches }, then: { stance: versus.stance } };
   }
+  // 予備:控えている間は、敵が近づいたら逆襲に出る条件付き命令を出しておく(ターンの途中で出てきた敵を、予備の反撃の力で叩く)。
+  // 予備をやめたら取り消す(攻めに出た部隊が、途中で近くの敵を追い始めないように)
+  const counterReady = !!u.conditional?.then.counterattack;
+  if (reserve && !night && !order.conditional && !counterReady) {
+    order.conditional = { when: { type: "enemyDetected", withinM: RESERVE_COUNTER_M }, then: { counterattack: true } };
+  } else if (!reserve && counterReady && !order.conditional) {
+    order.conditional = null;
+  }
   // 守備隊は、損害が大きくなったら下がる(死守は踏みとどまる)
-  if (action.kind === "hold" && !lastStand && !u.conditional && !order.conditional) {
+  if (action.kind === "hold" && !lastStand && !reserve && !(u.conditional && !counterReady) && !order.conditional) {
     // 伏撃など動かない姿勢でも下がれるよう、姿勢も標準に戻す(切替中は標準扱いで動ける)
     order.conditional = {
       when: { type: "strengthBelow", threshold: 0.4 },

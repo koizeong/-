@@ -73,6 +73,10 @@ export interface ScenarioInfo {
     frontageMultiplier: number;
     /** 包囲されている間の形と正面幅(死守は輪になる。ルールパックの姿勢の whenEncircled) */
     whenEncircled?: { shape?: "line" | "wedge" | "ring"; frontageMultiplier?: number };
+    /** 説明(ルールパックの姿勢の notes。画面の選択の下に出す) */
+    notes?: string;
+    /** 予備:ほかの姿勢へすぐ移れる */
+    releaseImmediate?: boolean;
   }[];
   defaultStance: string;
   branchNames: Record<string, string>;
@@ -570,6 +574,8 @@ const OrderBodySchema = z.object({
 const ConditionSchema = z.union([
   z.object({ type: z.literal("enemyDetected"), withinM: z.number().positive(), branches: z.array(z.string().min(1)).max(20).optional() }),
   z.object({ type: z.literal("strengthBelow"), threshold: z.number().gt(0).max(1) }),
+  /** 撃たれたら(このターンに直接射撃・砲撃・空襲で損害を受けた) */
+  z.object({ type: z.literal("underFire") }),
   /** 航空隊の反応:敵の航空隊が基地から withinM に近づいた・敵の空母を見つけた */
   z.object({ type: z.literal("enemyAirNear"), withinM: z.number().positive() }),
   z.object({ type: z.literal("enemyCarrierSeen") }),
@@ -588,7 +594,7 @@ export const UnitOrderSchema = OrderBodySchema.extend({
   unitId: z.string(),
   /** 上級部隊単位のまとめた命令(上級部隊のID) */
   group: z.string().max(64).optional(),
-  conditional: z.object({ when: ConditionSchema, then: OrderBodySchema.extend({ air: AirOrderSchema.optional() }) }).nullable().optional(),
+  conditional: z.object({ when: ConditionSchema, then: OrderBodySchema.extend({ air: AirOrderSchema.optional(), counterattack: z.boolean().optional() }) }).nullable().optional(),
   /** 航空隊への命令(攻撃・上空直衛・索敵・帰投) */
   air: AirOrderSchema.optional(),
 });

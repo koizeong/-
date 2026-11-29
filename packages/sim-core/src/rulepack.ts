@@ -109,6 +109,11 @@ const StanceEffectsSchema = z.object({
   /** 隠れた状態から撃ち始めてから openingFireMinutes 分間の火力の倍率(伏撃の初撃。省略は1) */
   openingFireMultiplier: z.number().min(0).default(1),
   openingFireMinutes: z.number().min(0).default(0),
+  /**
+   * 撃ち始める距離(m。伏撃):隠れている間は、この距離の内に敵が入るまで撃たない(遠くから撃って居場所を明かさない)。
+   * 撃たれたら(見つかったら)待たずに撃ち返す。省略は待たない
+   */
+  holdFireBeyondM: z.number().positive().optional(),
   /** 死守の姿勢(陣営の「死守の重み」に数え、壊滅すると陣営全体の士気が下がる。省略は false) */
   lastStand: z.boolean().default(false),
   /** 士気・疲労の回復の倍率(予備。省略は1) */
@@ -116,6 +121,13 @@ const StanceEffectsSchema = z.object({
   fatigueRecoveryMultiplier: z.number().min(0).default(1),
   /** 反撃の好機に、counterattack の倍率にさらにかける倍率(予備。省略は1) */
   counterattackMultiplier: z.number().positive().default(1),
+  /**
+   * 反撃の好機を、前のターンに動いた敵だけでなく、このターンに動いている(前進してくる)敵にも認める(予備:ターンの途中で
+   * 出てくる敵を迎え撃つ逆襲。省略は false)
+   */
+  counterattackVsAdvancing: z.boolean().default(false),
+  /** この姿勢からほかの姿勢へは、切替の1ターンを待たずにすぐ移れる(予備:控えていた部隊はすぐ出られる。省略は false) */
+  releaseImmediate: z.boolean().default(false),
   /** 正面幅への倍率(突撃隊形は狭く密集する。省略は1) */
   frontageMultiplier: z.number().positive().default(1),
   /**

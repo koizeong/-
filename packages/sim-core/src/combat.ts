@@ -167,10 +167,23 @@ export function suppressionFirepowerMultiplier(u: Unit, ctx: SimContext): number
  * 後手からの一撃(反撃の好機)の倍率。前のターンに動かなかった部隊が、このターンに動いて(反撃に出て)、
  * 前のターンに前進していた敵を攻めるときに上がる。姿勢(予備)でさらに上がる
  */
-export function counterattackMultiplier(a: Unit, target: Unit, ctx: SimContext, kind: "firepower" | "breakthrough", movingNow: boolean): number {
-  if (a.movedLastTurn || !movingNow || !target.movedLastTurn) return 1;
+export function counterattackMultiplier(
+  a: Unit,
+  target: Unit,
+  ctx: SimContext,
+  kind: "firepower" | "breakthrough",
+  movingNow: boolean,
+  /** 相手がこのターンに動いているか(予備の counterattackVsAdvancing で使う) */
+  targetMovingNow = false,
+): number {
+  if (a.movedLastTurn || !movingNow) return 1;
+  // 予備からすぐ出た部隊は、このターンは出た姿勢(予備)の反撃の力も持つ
+  const own = stanceOf(a, ctx.rules);
+  const from = a.releasedFrom !== undefined ? ctx.rules.stances[a.releasedFrom] : undefined;
+  const st = from && from.counterattackMultiplier > own.counterattackMultiplier ? from : own;
+  if (!target.movedLastTurn && !(st.counterattackVsAdvancing && targetMovingNow)) return 1;
   const c = ctx.rules.counterattack;
-  return (kind === "firepower" ? c.firepowerMultiplier : c.breakthroughMultiplier) * stanceOf(a, ctx.rules).counterattackMultiplier;
+  return (kind === "firepower" ? c.firepowerMultiplier : c.breakthroughMultiplier) * st.counterattackMultiplier;
 }
 
 /** 士気の状態による受ける損害の倍率。動揺・潰走している部隊は大きな損害を受ける(直接射撃・砲撃・空襲に共通) */
@@ -287,6 +300,10 @@ export function computeFire(
     const seaTargets = !!rules.naval?.damage;
     const targets = inRange.filter((t) => lanes.get(t.id)! > 0 && canEngage(a, t, ctx) && (!holdGuns || !isNaval(t, ctx) || t.revealed) && !(seaTargets && isShip(t, ctx)));
     if (targets.length === 0) continue;
+    // 伏撃:隠れている間は、撃ち始める距離の内に敵が入るまで撃たない
+    const aSt = stanceOf(a, rules);
+    const holdBeyond = aSt.revealOnFire ? aSt.holdFireBeyondM : undefined;
+    if (holdBeyond !== undefined && !a.revealed && !targets.some((t) => unitDistance(a, t, ctx) <= holdBeyond)) continue;
 
     const aToeBase = ctx.toes.toes[a.toe]!;
     const weight = elementWeight(a, ctx);
@@ -338,7 +355,7 @@ export function computeFire(
       const usePen = !!plates && toeHasPenetration(aToe, ctx.weapons);
       const face = usePen ? { plates: plates!, face: aspect === "front" ? ("front" as const) : aspect === "flank" ? ("side" as const) : ("rear" as const), rules: c.penetration! } : undefined;
       const fire = toeFire(aToe, ctx.weapons, d, armor, false, weight, face, skip);
-      const counter = counterattackMultiplier(a, target, ctx, "firepower", movedThisTurn.has(a.id));
+      const counter = counterattackMultiplier(a, target, ctx, "firepower", movedThisTurn.has(a.id), movedThisTurn.has(target.id));
       // 先手:撃たれた側が、撃った側をまだ見つけていない(撃ち返せない・身構えていない)
       // 1隻ずつの艦には陸の先手をかけない(先に見つけて先に撃てることが、そのまま先手になる)
       const shipTarget = !!tToe.ship && !!rules.naval?.gunnery;

@@ -125,6 +125,8 @@ nap["stances"]["defense"].update({"moveSpeedMultiplier": 0.85, "wheel": LINE_WHE
 nap["stances"]["attack"].update({"moveSpeedMultiplier": 1.4, "pivotsFreely": True})
 nap["stances"]["reserve"].update({"moveSpeedMultiplier": 1.2, "pivotsFreely": True})
 nap["stances"]["ambush"].update({"moveSpeedMultiplier": 1.2, "pivotsFreely": True})
+# 散兵は隠れて待ち伏せる姿勢ではない(撃ち始める距離まで待たない)
+nap["stances"]["ambush"].pop("holdFireBeyondM", None)
 # C:隊形の秩序。展開した隊形で森・村・川・丘を越える、正面の変換、突撃、損害で乱れ、止まって20分ほどで整列し直す(撃たれていれば3割の速さ)。
 # 乱れ1で火力が半分、突撃に踏みとどまる落ち着きが半分、受ける損害が3割増し
 nap["cohesion"] = {"terrainPer100m": {"forest": 0.25, "town": 0.3, "river": 0.5, "large_river": 0.8, "hill": 0.04, "plantation": 0.15, "trench": 0.3},

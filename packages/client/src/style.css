@@ -763,3 +763,10 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 /* 表紙:高い画面でも外枠ぴったりで1画面に(わずかなはみ出しを出さない) */
 .title-screen { box-sizing: border-box; }
 .generator-page canvas { display: block; }
+
+/* 姿勢の説明(ユニットの欄の姿勢の選択の下) */
+.stance-notes {
+  font-size: 0.8em;
+  line-height: 1.4;
+  margin: 2px 0 6px;
+}

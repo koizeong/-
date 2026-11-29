@@ -38,7 +38,7 @@ import { detectionLevel, isInfiltrating, type DetectionLevel } from "./detection
 import { distanceToFront, frontageOf, frontOf, nearestOnFront, unitDistance } from "./frontage.js";
 import { angleBetween, bearing, distance, normalizeBearing, type Vec2 } from "./geometry.js";
 import { cloneIntel, recordSighting, sidesOf, updateIntel, type IntelState } from "./intel.js";
-import { applyDeferredOrder, applyOrderBody, applyOrders, type Condition, type RejectedOrder, type UnitOrder } from "./orders.js";
+import { applyDeferredOrder, applyOrderBody, applyOrders, type Condition, type OrderBody, type RejectedOrder, type UnitOrder } from "./orders.js";
 import { airEffect, applyAirDrop, computeAirStrike, computeCloseSupport, dogfightLosses, flakPoints, flakResult, interceptChance, strikeWindow, updateAirControl, type AirPresence } from "./air.js";
 import {
   computeIndirectFire,
@@ -1148,6 +1148,8 @@ export function resolveTurn(
   const firedThisTurn = new Set<string>();
   /** このターンに撃たれた部隊(次のターンの砲撃の要請を止める) */
   const hitThisTurn = new Set<string>();
+  /** このターンに直接射撃で撃たれた部隊(条件付き命令の「撃たれたら」。砲撃・空襲は hitThisTurn) */
+  const shotAtThisTurn = new Set<string>();
   // このターンに肉薄した部隊(1ターンに1回)
   const assaultDone = new Set<string>();
   /** このターンに砲撃を撃ち始めた砲兵(標定の判定は1回の砲撃につき1度) */
@@ -1217,7 +1219,8 @@ export function resolveTurn(
       // 条件付き命令は夜は発動しない(夜に動くのは夜間行動命令を出した部隊だけ)。翌朝まで保留する
       if (u.conditional && !u.routed && !night && conditionMet(u, u.conditional.when, enemies, sideLevels)) {
         events.push({ t, unitId: u.id, type: "conditionalTriggered", condition: u.conditional.when.type });
-        applyOrderBody(u, u.conditional.then, ctx);
+        const { counterattack, ...then } = u.conditional.then;
+        applyOrderBody(u, counterattack ? counterattackBody(u, u.conditional.when, enemies, sideLevels, then) : then, ctx);
         u.conditional = null;
         triggered = true;
       }
@@ -1422,6 +1425,15 @@ export function resolveTurn(
       firedThisTurn.add(id);
       if (!u.revealed && stanceOf(u, ctx.rules).revealOnFire) openingSince.set(id, t);
       u.revealed = true;
+    }
+    // 撃たれた伏撃の部隊は見つかっている:撃ち始める距離を待たずに撃ち返す(初撃の上乗せはない)
+    for (const r of results) {
+      shotAtThisTurn.add(r.targetId);
+      const tu = byId.get(r.targetId);
+      if (tu && !tu.revealed && stanceOf(tu, ctx.rules).holdFireBeyondM !== undefined) {
+        tu.revealed = true;
+        firedThisTurn.add(tu.id);
+      }
     }
     for (const u of units) {
       if (firers.has(u.id)) consumeAmmo(u, targetsInRange(u, units, ctx, fireRule), movedThisStep.has(u.id), ctx);
@@ -2142,6 +2154,22 @@ export function resolveTurn(
     }
   }
 
+  /**
+   * 逆襲の命令:条件の距離の内のいちばん近い見えている敵を追撃して、戦闘移動で出る。動けない姿勢(死守・伏撃)なら標準に戻す
+   * (予備ならそのまま出る=反撃の倍率が効く)。見えている敵がいなければ then のまま
+   */
+  function counterattackBody(u: Unit, when: Condition, enemies: readonly Unit[], sideLevels: Record<string, DetectionLevel>, then: OrderBody): OrderBody {
+    const within = when.type === "enemyDetected" ? when.withinM : ctx.rules.contactRangeM;
+    const seen = enemies
+      .filter((e) => (sideLevels[e.id] ?? 0) > 0 && !isAirGroup(e, ctx) && !isNaval(e, ctx) && unitDistance(u, e, ctx) <= within)
+      .sort((a, b) => unitDistance(u, a, ctx) - unitDistance(u, b, ctx) || (a.id < b.id ? -1 : 1));
+    const cid = seen[0] ? intel[u.side]?.entries[seen[0].id]?.contactId : undefined;
+    if (!cid) return then;
+    const body: OrderBody = { ...then, pursue: cid, moveMode: "combat" };
+    if (stanceOf(u, ctx.rules).immobile && then.stance === undefined) body.stance = ctx.rules.defaultStance;
+    return body;
+  }
+
   function conditionMet(
     u: Unit,
     c: Condition,
@@ -2159,6 +2187,8 @@ export function resolveTurn(
         );
       case "strengthBelow":
         return u.strength < c.threshold;
+      case "underFire":
+        return shotAtThisTurn.has(u.id) || hitThisTurn.has(u.id);
       default:
         // 航空隊の条件は tryAirReaction で見る
         return false;
@@ -2228,6 +2258,7 @@ export function resolveTurn(
     }
     // 露呈:このターンに撃たなかった部隊は、また隠れる
     u.revealed = firedThisTurn.has(u.id);
+    delete u.releasedFrom;
     // 後手からの一撃の判定用:このターンに動いたか
     u.movedLastTurn = moved.has(u.id);
     if (hitThisTurn.has(u.id)) u.underFire = true;
@@ -2258,7 +2289,7 @@ export function resolveTurn(
   // 包囲されると士気を失い(包囲が続く間は回復しない)、潰走中に包囲されていれば投降して消滅する。
   // 籠城の限界:潰走していなくても(死守していても)、士気か弾薬が尽きれば投降する
   const enc = ctx.rules.encirclement;
-  const endZones = holdingZones(units, ctx);
+  const endZones = holdingZones(units, ctx, true);
   const encircled = new Set(units.filter((u) => u.strength > 0 && isEncircled(u, endZones, ctx)).map((u) => u.id));
   // 逃げ場を失った潰走:潰走して下がろうとしたが、敵の阻止圏に阻まれて一歩も動けなかった。
   // 囲みに隙間があっても、退路をふさがれて撃たれ続けているので、包囲と同じく投降までのターンを数える

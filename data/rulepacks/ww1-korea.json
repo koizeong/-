@@ -398,6 +398,7 @@
   "stances": {
     "standard": {
       "name": "標準",
+      "notes": "ふだんの構え。動き・撃ち合いに倍率なし",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -408,6 +409,7 @@
     },
     "attack": {
       "name": "強襲",
+      "notes": "1ターンだけ全力で攻める:火力1.3倍・突破1.5倍・士気の打撃を受けにくい。受ける損害1.3倍・疲れやすく、陣地は1段下がる。済むと標準に戻る",
       "entrenchmentCapModifier": -1,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -424,6 +426,7 @@
     },
     "defense": {
       "name": "死守",
+      "notes": "動かずに踏みとどまる:潰走しない・受ける損害0.75倍・陣地の上限+1(火力0.8倍)。包囲されると自動で輪になる。失うと陣営の士気が下がる",
       "entrenchmentCapModifier": 1,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -445,6 +448,7 @@
     },
     "ambush": {
       "name": "伏撃",
+      "notes": "動かずに潜む:近くまで見つからない(見つかる距離0.15倍)。敵が500m以内に入るまで撃たず(撃たれたら撃ち返す)、隠れたまま撃ち始めると5分は火力2倍。気づかず踏み込む行軍の縦隊に強い。側面・背後を突かれると損害1.5倍。撃ったターンは露呈する",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 0.15,
@@ -456,10 +460,12 @@
       "flankRearDamageTakenMultiplier": 1.5,
       "revealOnFire": true,
       "openingFireMultiplier": 2.0,
-      "openingFireMinutes": 5
+      "openingFireMinutes": 5,
+      "holdFireBeyondM": 500
     },
     "reserve": {
       "name": "予備",
+      "notes": "後ろに控える:士気・疲労の回復が3倍。予備からほかの姿勢へは切替を待たずにすぐ移れる。前進してくる敵へ反撃に出ると、反撃の力がさらに1.2倍(条件付き命令の「逆襲」と組める)",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 1.0,
@@ -467,12 +473,15 @@
       "firepowerMultiplier": 1.0,
       "damageTakenMultiplier": 1.0,
       "ammoConsumptionMultiplier": 1.0,
-      "moraleRecoveryMultiplier": 1.5,
-      "fatigueRecoveryMultiplier": 1.5,
-      "counterattackMultiplier": 1.2
+      "moraleRecoveryMultiplier": 3.0,
+      "fatigueRecoveryMultiplier": 3.0,
+      "counterattackMultiplier": 1.2,
+      "counterattackVsAdvancing": true,
+      "releaseImmediate": true
     },
     "wedge": {
       "name": "突撃隊形",
+      "notes": "機甲の突撃隊形:狭い正面に密集して阻止圏を速く抜ける(突破1.4倍・火力1.15倍)。見つかりやすく、受ける損害1.2倍",
       "branches": ["armor"],
       "entrenchmentCapModifier": -1,
       "visionMultiplier": 1.0,

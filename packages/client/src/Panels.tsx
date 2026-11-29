@@ -453,13 +453,28 @@ export function UnitPanel({ game }: { game: Game }) {
   const depot = s.view!.depots[0];
   const rest = depot ? info.roads.nodes[depot.nodeId] : undefined;
   const conditional = order.conditional !== undefined ? order.conditional : u.conditional;
-  const condKey = !conditional ? "none" : conditional.when.type === "enemyDetected" ? "enemy" : "loss";
+  // 条件付き命令(ユーザー判断で選択肢を入れ替えた):逆襲・撃たれたら死守・撃たれたら後退・損害で後退
+  const holdStance = info.stances.find((st) => st.lastStand && (!st.branches || st.branches.includes(u.branch)));
+  const condKey = !conditional
+    ? "none"
+    : conditional.when.type === "enemyDetected" && conditional.then.counterattack
+      ? "counter"
+      : conditional.when.type === "underFire"
+        ? conditional.then.stance !== undefined && conditional.then.waypoints === undefined
+          ? "fireHold"
+          : "fireBack"
+        : conditional.when.type === "strengthBelow"
+          ? "loss"
+          : "other";
   const setCond = (k: string) => {
     if (k === "none") return game.setOrder(u.id, { conditional: null });
+    if (k === "counter") return game.setOrder(u.id, { conditional: { when: { type: "enemyDetected", withinM: 1500 }, then: { counterattack: true } } });
+    if (k === "fireHold" && holdStance) return game.setOrder(u.id, { conditional: { when: { type: "underFire" }, then: { stance: holdStance.id } } });
     if (!rest) return;
-    const then = { waypoints: [{ x: rest.x, y: rest.y }], moveMode: "march" as const };
+    // 下がるときは動ける姿勢に戻す(死守・伏撃のままでは動けない。切替中は標準扱いで動ける)
+    const then = { waypoints: [{ x: rest.x, y: rest.y }], moveMode: "march" as const, stance: info.defaultStance };
     game.setOrder(u.id, {
-      conditional: k === "enemy" ? { when: { type: "enemyDetected", withinM: 1500 }, then } : { when: { type: "strengthBelow", threshold: 0.5 }, then },
+      conditional: k === "fireBack" ? { when: { type: "underFire" }, then } : { when: { type: "strengthBelow", threshold: 0.5 }, then },
     });
   };
   return (
@@ -609,6 +624,7 @@ export function UnitPanel({ game }: { game: Game }) {
               ))}
             </select>
             {u.pendingStance && <span className="muted">(切替中)</span>}
+            {order.stance !== undefined && order.stance !== u.stance && info.stances.find((x) => x.id === u.stance)?.releaseImmediate && <span className="muted">(すぐ移る)</span>}
             {(() => {
               const st = info.stances.find((x) => x.id === u.stance);
               if (u.pendingStance || st?.effectTurns === undefined) return null;
@@ -622,6 +638,14 @@ export function UnitPanel({ game }: { game: Game }) {
               );
             })()}
           </div>
+          {(() => {
+            const notes = info.stances.find((x) => x.id === stance)?.notes;
+            return notes ? (
+              <div className="muted stance-notes" data-testid="stance-notes">
+                {notes}
+              </div>
+            ) : null;
+          })()}
           {mode === "march" && (
             <label className="row" data-testid="deploy-after-stop">
               <input type="checkbox" checked={order.deployAfterStop ?? u.deployAfterStop} onChange={(e) => game.setOrder(u.id, { deployAfterStop: e.target.checked })} />
@@ -632,8 +656,21 @@ export function UnitPanel({ game }: { game: Game }) {
             条件付き:
             <select value={condKey} onChange={(e) => setCond(e.target.value)} data-testid="conditional">
               <option value="none">なし</option>
-              <option value="enemy">敵が1.5km以内 → 集積所へ後退</option>
-              <option value="loss">戦力50%未満 → 集積所へ後退</option>
+              <option value="counter" title="見えている敵が1.5km以内に来たら、いちばん近い敵へ戦闘移動で出て攻める。予備からなら反撃の力が上がる">
+                敵が1.5km以内 → 逆襲
+              </option>
+              {holdStance && (
+                <option value="fireHold" title={`撃たれたら、その場で${holdStance.name}に切り替える`}>
+                  撃たれたら → {holdStance.name}
+                </option>
+              )}
+              <option value="fireBack" disabled={!rest} title="撃たれたら、集積所へ行軍で下がる">
+                撃たれたら → 集積所へ後退
+              </option>
+              <option value="loss" disabled={!rest}>
+                戦力50%未満 → 集積所へ後退
+              </option>
+              {condKey === "other" && <option value="other">(そのほかの条件)</option>}
             </select>
           </div>
           {/* その場で回頭(ユーザー判断):動かずに向きだけ変える。目的地は消して止まる。地図で部隊の印を押したままドラッグでも */}

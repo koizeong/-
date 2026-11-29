@@ -29,14 +29,21 @@ export interface HoldingZone {
 }
 
 /** ステップ開始時点の阻止圏の一覧 */
-export function holdingZones(units: readonly Unit[], ctx: SimContext): HoldingZone[] {
+export function holdingZones(units: readonly Unit[], ctx: SimContext, includeHidden = false): HoldingZone[] {
   return units
     // 艦艇の戦隊は阻止圏を持たない(海の上では、行き合っても進路はふさげない)
-    .filter((u) => u.formation === "deployed" && !u.routed && u.strength > 0 && !isNaval(u, ctx))
+    // 撃ち始める距離まで待つ伏撃の部隊は、撃つ(見つかる)までは敵を止めない:敵は気づかずに撃ち始める距離へ踏み込む
+    .filter((u) => u.formation === "deployed" && !u.routed && u.strength > 0 && !isNaval(u, ctx) && (includeHidden || !lurking(u, ctx)))
     .map((u) => {
       const snap = cloneUnit(u);
       return { unit: snap, pos: snap.pos, facing: snap.facing, width: frontageOf(snap, ctx) };
     });
+}
+
+/** 撃ち始める距離まで撃たずに隠れている伏撃の部隊か */
+export function lurking(u: Unit, ctx: SimContext): boolean {
+  const st = stanceOf(u, ctx.rules);
+  return st.revealOnFire && st.holdFireBeyondM !== undefined && !u.revealed;
 }
 
 /** 点 p と阻止圏の帯との距離(阻止圏は、この距離が zoneRadiusM 未満の範囲) */

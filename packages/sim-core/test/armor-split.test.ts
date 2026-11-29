@@ -103,7 +103,10 @@ describe("戦車の正面装甲と側面", () => {
 });
 
 describe("先手(見えない敵からの射撃)", () => {
-  const noSurprise: SimContext = { ...wideCtx, rules: { ...wideCtx.rules, combat: { ...wideCtx.rules.combat, surprise: undefined } } };
+  // 先手の確かめ:伏撃の部隊が 700m から撃てるよう、撃ち始める距離(holdFireBeyondM。ambush-reserve.test.ts で確かめる)は外す
+  const { holdFireBeyondM: _hold, ...ambushNoHold } = wideCtx.rules.stances.ambush!;
+  const baseCtx: SimContext = { ...wideCtx, rules: { ...wideCtx.rules, stances: { ...wideCtx.rules.stances, ambush: ambushNoHold } } };
+  const noSurprise: SimContext = { ...baseCtx, rules: { ...baseCtx.rules, combat: { ...baseCtx.rules.combat, surprise: undefined } } };
   const shot = (ctx: SimContext, stance: string) => {
     const a = createUnit(ger("a", 1000, 1000, { formation: "deployed", facing: 90, stance }));
     const t = createUnit(inf("t", 1700, 1000, { formation: "deployed", facing: 270 }));
@@ -113,20 +116,20 @@ describe("先手(見えない敵からの射撃)", () => {
   it("期待挙動:撃たれた側が撃った側を見つけていなければ、損害と士気への打撃が大きい", () => {
     const S = wideCtx.rules.combat.surprise!;
     // 伏撃の姿勢で隠れている部隊は、撃たれた側から見えない
-    const hidden = shot(wideCtx, "ambush");
+    const hidden = shot(baseCtx, "ambush");
     expect(hidden.damage / shot(noSurprise, "ambush").damage).toBeCloseTo(S.damageMultiplier, 6);
     expect(hidden.moraleMultiplier).toBeCloseTo(S.moraleMultiplier * wideCtx.rules.combat.directFireMoraleMultiplier, 6);
     expect(hidden.situational?.some((f) => f.id === "surprise")).toBe(true);
   });
 
   it("見えている相手からの射撃には上乗せしない", () => {
-    expect(shot(wideCtx, "standard").damage).toBeCloseTo(shot(noSurprise, "standard").damage, 9);
+    expect(shot(baseCtx, "standard").damage).toBeCloseTo(shot(noSurprise, "standard").damage, 9);
   });
 
   it("撃ち始めてから一定時間を過ぎると、上乗せはなくなる", () => {
     const a = createUnit(ger("a", 1000, 1000, { formation: "deployed", facing: 90, stance: "ambush" }));
     const t = createUnit(inf("t", 1700, 1000, { formation: "deployed", facing: 270 }));
-    const late = computeFire([a, t], wideCtx, Rng.fromSeed(1), new Set(), undefined, undefined, () => 1, new Set(), () => false).find((x) => x.targetId === "t")!;
+    const late = computeFire([a, t], baseCtx, Rng.fromSeed(1), new Set(), undefined, undefined, () => 1, new Set(), () => false).find((x) => x.targetId === "t")!;
     expect(late.damage).toBeCloseTo(shot(noSurprise, "ambush").damage, 9);
   });
 });
