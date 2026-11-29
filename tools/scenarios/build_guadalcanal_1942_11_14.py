@@ -32,7 +32,7 @@ NAGARA_POS = polar(SAVO, 300, 13000)
 KONDO_POS = polar(NAGARA_POS, 330, 6000)
 
 # 艦級:吹雪型(綾波・敷波・浦波・白雪・初雪)・暁型(電)は吹雪型、朝潮型(朝雲)・白露型(五月雨)・秋月型(照月)は陽炎型で代えた。
-# 各戦隊への割り振りは資料の要約から。TODO(要裏取り):Lundgren の分析・Morison 5巻の編成表
+# 各戦隊への割り振りは資料の要約から。TODO(要裏取り):Lundgren の分析・Morison 5巻の編制表
 SWEEP = [("sendai", "jp-cl-5500t", "川内(掃討隊)"), ("shikinami", "jp-dd-fubuki", "敷波"), ("uranami", "jp-dd-fubuki", "浦波"), ("ayanami", "jp-dd-fubuki", "綾波")]
 SCREEN = [("nagara", "jp-cl-5500t", "長良(直衛隊)"), ("samidare", "jp-dd-kagero", "五月雨"), ("inazuma", "jp-dd-fubuki", "電"), ("shirayuki", "jp-dd-fubuki", "白雪"), ("hatsuyuki", "jp-dd-fubuki", "初雪")]
 MAIN = [("atago", "jp-ca-takao", "愛宕(旗艦)"), ("takao", "jp-ca-takao", "高雄"), ("kirishima", "jp-bb-kongo", "霧島"), ("asagumo", "jp-dd-kagero", "朝雲"), ("teruzuki", "jp-dd-kagero", "照月")]

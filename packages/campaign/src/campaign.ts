@@ -7,7 +7,7 @@ import { landAirUnits, navalBattleFile } from "./naval.js";
 import { arriveSubs, convoySubLoss, resolveSubmarines, startSubs, type SubReport, type SubState } from "./submarines.js";
 import type { CampaignDef } from "./schema.js";
 
-/** キャンペーンを解くのに要るもの(パック・生成の決まり・地形の傾向) */
+/** 戦役を解くのに要るもの(パック・生成の決まり・地形の傾向) */
 export interface CampaignEnv {
   packs: PackSet;
   generator: GeneratorData;
@@ -41,13 +41,13 @@ export interface CampaignState {
   formations: Record<string, { side: string; region: string }>;
   /** 生き残っている部隊 */
   units: Record<string, UnitState>;
-  /** 陣営ごとの、始めの総戦力と失った戦力(編成表の耐久 × 戦力) */
+  /** 陣営ごとの、始めの総戦力と失った戦力(編制表の耐久 × 戦力) */
   forceTotals: Record<string, number>;
   lost: Record<string, number>;
   history: StageReport[];
-  /** 潜水艦の群れの今の状態(潜水艦のないキャンペーン・旧い記録では省略) */
+  /** 潜水艦の群れの今の状態(潜水艦のない戦役・旧い記録では省略) */
   subs?: Record<string, SubState>;
-  /** 航空隊の今の状態(航空隊のないキャンペーン・旧い記録では空か省略) */
+  /** 航空隊の今の状態(航空隊のない戦役・旧い記録では空か省略) */
   wings?: Record<string, WingState>;
   /** 海を渡って来る増援のうち、海域を敵に押さえられて着くのが遅れている師団・旅団・艦隊 */
   delayed?: string[];
@@ -62,10 +62,10 @@ export interface CampaignState {
   landed?: string[];
   /** 部隊・航空隊ごとの従軍の記録(戦闘に出た部隊だけ。旧い記録では省略) */
   record?: Record<string, ServiceRecord>;
-  /** 陣営ごとの、予定の撤退で戦場を去った戦力(編成表の耐久 × 戦力)と、撤退できる師団・旅団の始めの総戦力(撤退のないキャンペーンでは省略) */
+  /** 陣営ごとの、予定の撤退で戦場を去った戦力(編制表の耐久 × 戦力)と、撤退できる師団・旅団の始めの総戦力(撤退のない戦役では省略) */
   evacuated?: Record<string, number>;
   withdrawTotals?: Record<string, number>;
-  /** 陣営ごとの、敵の師団・旅団を最後に見た地域と段階(作戦地図の霧。旧い記録では省略) */
+  /** 陣営ごとの、敵の師団・旅団を最後に見た地域と段階(戦役地図の霧。旧い記録では省略) */
   intel?: Record<string, Record<string, { region: string; stage: number }>>;
 }
 
@@ -121,15 +121,15 @@ export interface BattleOutcome {
   airGroups?: Record<string, { fighters: number; attack: number }>;
   /** 航空司令部の飛行隊ごとの、失った機数(キー:航空司令部:飛行隊) */
   airLosses?: Record<string, number>;
-  /** 戦術の戦闘の部隊ごとの戦果(敵に失わせた戦力・撃破の数。キャンペーンの総括の MVP に使う) */
+  /** 戦術の戦闘の部隊ごとの戦果(敵に失わせた戦力・撃破の数。戦役の総括の MVP に使う) */
   credits?: Record<string, { dealt: number; kills: number }>;
 }
 
-/** 部隊1つの従軍の記録(キャンペーンの総括。部隊か航空隊の ID ごと) */
+/** 部隊1つの従軍の記録(戦役の総括。部隊か航空隊の ID ごと) */
 export interface ServiceRecord {
   side: string;
   kind: "land" | "sea" | "air";
-  /** 部隊の編成表と、属する師団・旅団(壊滅して状態から消えた後も名前を出すため。航空隊は省略) */
+  /** 部隊の編制表と、属する師団・旅団(壊滅して状態から消えた後も名前を出すため。航空隊は省略) */
   toe?: string;
   formation?: string;
   /** 初めて戦闘に出たときの戦力(0〜1) */
@@ -181,13 +181,13 @@ export interface CampaignResult {
   perSide: Record<string, { points: number; lossRatio: number; met: Record<string, boolean>; level: "decisive" | "limited" | "none" }>;
 }
 
-/** 編成表(キャンペーンの編成のパックを重ねたもの) */
+/** 編制表(戦役の編成のパックを重ねたもの) */
 /** その段階の天候(予定がなければ undefined) */
 export function stageWeather(def: CampaignDef, stage: number): string | undefined {
   return [...def.weather].filter((w) => w.stage <= stage).sort((a, b) => b.stage - a.stage)[0]?.weather;
 }
 
-/** キャンペーンの戦闘のルールパック(編成の rules。省略は生成器の rules) */
+/** 戦役の戦闘のルールパック(編成の rules。省略は生成器の rules) */
 export function campaignRulesId(def: CampaignDef, env: CampaignEnv): string {
   return env.generator.eras[def.era]?.rules ?? env.generator.rules;
 }
@@ -254,7 +254,7 @@ export function campaignToes(def: CampaignDef, env: CampaignEnv): Record<string,
   return Object.assign({}, ...ids.map((p) => env.packs.toes[p]?.toes ?? {}));
 }
 
-/** キャンペーンで使う武器(編成の時代の武器パックと、艦艇の武器パック) */
+/** 戦役で使う武器(編成の時代の武器パックと、艦艇の武器パック) */
 export function campaignWeapons(def: CampaignDef, env: CampaignEnv): Record<string, Weapon> {
   const era = env.generator.eras[def.era];
   if (!era) throw new Error(`編成 "${def.era}" がありません`);
@@ -283,7 +283,7 @@ export function shipFirepower(env: CampaignEnv, weapons: Record<string, Weapon>,
 }
 
 /**
- * 部隊の戦力の目安(作戦の AI と画面で使う):編成表の耐久 × 戦力 × 士気の半分 × 練度の質。
+ * 部隊の戦力の目安(作戦の AI と画面で使う):編制表の耐久 × 戦力 × 士気の半分 × 練度の質。
  * 練度の質は、ルールパックの練度の火力の倍率 ÷ 受ける士気の損害の倍率(未熟 0.5・標準 1・古参 1.35 ほど)。
  * 空母でない艦は、耐久(ほぼ排水量)だけでは撃ち合いの強さが出ないので、排水量1トンあたりの火力(砲・魚雷・射撃用の電探)の倍率
  * (FIREPOWER_PER_T_REF を1とし、0.5〜2)を掛ける。weapons を渡さなければ掛けない
@@ -308,7 +308,7 @@ export function startCampaign(def: CampaignDef, env: CampaignEnv, seed: number):
     const sea = !!def.regions[f.region]?.sea;
     for (const u of f.units) {
       const t = toes[u.toe];
-      if (!t) throw new Error(`編成表 "${u.toe}" がありません(${f.id})`);
+      if (!t) throw new Error(`編制表 "${u.toe}" がありません(${f.id})`);
       if (sea !== !!(t.naval || t.air)) throw new Error(sea ? `艦隊 "${f.id}" の "${u.id}" は艦艇・航空隊ではありません` : `"${f.id}" の "${u.id}" は艦艇・航空隊なので、海域に置いてください`);
       if (t.air && !(u.base && toes[f.units.find((x) => x.id === u.base)?.toe ?? ""]?.carrier)) throw new Error(`航空隊 "${u.id}" の母艦(base)が、同じ艦隊の空母の戦隊ではありません`);
     }
@@ -339,7 +339,7 @@ export function startCampaign(def: CampaignDef, env: CampaignEnv, seed: number):
     for (const f of leaving) for (const u of Object.values(unitsOf(def, f))) start.withdrawTotals[f.side] = (start.withdrawTotals[f.side] ?? 0) + hpOf(toes, u);
     start.evacuated = {};
   }
-  // 作戦地図の霧:始めに見えている敵の居場所を覚える
+  // 戦役地図の霧:始めに見えている敵の居場所を覚える
   updateIntel(def, start, env);
   return start;
 }
@@ -503,7 +503,7 @@ const FORTIFY = {
   cave: { terrain: "cave", level: 5, fallbackLevel: 3, halfWidthM: 500 },
 } as const;
 
-/** 戦闘の乱数の種(キャンペーンの種・段階・地域から決まる) */
+/** 戦闘の乱数の種(戦役の種・段階・地域から決まる) */
 export function battleSeed(state: CampaignState, battle: CampaignBattle): number {
   let h = (state.seed * 2654435761) >>> 0;
   for (const ch of battle.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
@@ -512,13 +512,13 @@ export function battleSeed(state: CampaignState, battle: CampaignBattle): number
 
 /**
  * 戦闘の戦術シナリオ(シナリオファイルの形)。地域の地形の傾向で地図を作り、出る部隊を持ち越した状態のまま置く。
- * ID は camp:キャンペーン:段階:地域
+ * ID は camp:戦役:段階:地域
  */
 export function battleScenarioFile(def: CampaignDef, state: CampaignState, battle: CampaignBattle, env: CampaignEnv): Record<string, unknown> {
   if (battle.mission === "naval") return navalBattleFile(def, state, battle, env, battleSeed(state, battle));
   // 生成器は編成(era)の陣営の並びで置くので、その並びで渡す
   const era = env.generator.eras[def.era];
-  if (!era || !era.sides.every((s) => def.sides.some((d) => d.id === s.id))) throw new Error(`キャンペーンの陣営が編成 "${def.era}" の陣営と合いません`);
+  if (!era || !era.sides.every((s) => def.sides.some((d) => d.id === s.id))) throw new Error(`戦役の陣営が編成 "${def.era}" の陣営と合いません`);
   const sideIds = era.sides.map((s) => s.id);
   const forceUnit = (id: string): ForceUnit => {
     const u = state.units[id]!;
@@ -560,7 +560,7 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
   // 脱出路:総ターンの半分が過ぎた次のターンに、地図の端のどこか(通れる所)に陣営ごとに1つ開く(ユーザー判断:戦場の外へ抜ける道)。
   // 戦略地図の上で囲まれている陣営(下がる先の地域がない)には作らない
   const rules = g.file.rules as { maxTurns: number; escapeRoutes?: unknown[]; weather?: Record<string, unknown> };
-  // キャンペーンの天候の予定があれば、戦闘の始めの天候にする
+  // 戦役の天候の予定があれば、戦闘の始めの天候にする
   const w = stageWeather(def, state.stage);
   if (w) rules.weather = { ...(rules.weather ?? {}), initial: w };
   // 季節の地面(ぬかるみ・積雪)
@@ -579,7 +579,7 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
       const [c, r] = open[Math.floor(rng.next() * open.length)]!;
       return { side: s, x: Math.round((c + 0.5) * cell), y: Math.round((roles.length - r - 0.5) * cell), fromTurn };
     });
-  // 戦闘に出た航空隊は、その陣営の航空戦力になる。キャンペーンの rules.air.airOps があれば航空司令部(docs/air-design.md)として渡す
+  // 戦闘に出た航空隊は、その陣営の航空戦力になる。戦役の rules.air.airOps があれば航空司令部(docs/air-design.md)として渡す
   const forcesAir = battleAirForces(def, state, battle);
   if (forcesAir) {
     (rules as { airForces?: unknown[] }).airForces = forcesAir.airForces;
@@ -603,11 +603,11 @@ export function encircledAt(def: CampaignDef, state: CampaignState, side: string
 
 export function battleScenario(def: CampaignDef, state: CampaignState, battle: CampaignBattle, env: CampaignEnv): LoadedScenario {
   const r = buildScenario(battleScenarioFile(def, state, battle, env), env.packs);
-  if (!r.ok) throw new Error(`戦闘 ${battle.id} のシナリオが作れません:\n${r.errors.join("\n")}`);
+  if (!r.ok) throw new Error(`戦闘 ${battle.id} の戦場が作れません:\n${r.errors.join("\n")}`);
   return r.value;
 }
 
-/** 戦術の戦闘の結果を、キャンペーンの決着に直す(出た部隊の終わったときの状態) */
+/** 戦術の戦闘の結果を、戦役の決着に直す(出た部隊の終わったときの状態) */
 export function outcomeOf(
   result: VictoryResult,
   finalUnits: readonly { id: string; strength: number; morale: number; ammo: number; fuel: number; fatigue: number }[],
@@ -633,7 +633,7 @@ export function outcomeOf(
 
 /**
  * 従軍の記録をためる:戦闘に出た部隊(と海戦に出た航空隊)の出た戦闘の数・初めて出たときの戦力、戦術の戦闘の戦果。
- * 戦術の戦闘の部隊の ID はキャンペーンの部隊の ID と同じ。分遣・艦載機(「ID~…」)の戦果は元の部隊・航空隊に数える
+ * 戦術の戦闘の部隊の ID は戦役の部隊の ID と同じ。分遣・艦載機(「ID~…」)の戦果は元の部隊・航空隊に数える
  */
 function noteService(next: CampaignState, before: CampaignState, battle: CampaignBattle, outcome: BattleOutcome, toes: Record<string, Toe>): void {
   const rec = (next.record ??= {});
@@ -942,7 +942,7 @@ export function resolveStage(
   // 終わり:最後の段階を解いたか、どちらかの師団・旅団が全部いなくなって、これから来る増援もない
   const wiped = (s: string) => !Object.values(next.formations).some((f) => f.side === s) && !def.formations.some((f) => f.side === s && (f.arriveStage ?? 1) > next.stage);
   if (next.stage > def.calendar.stages || sideIds.some(wiped)) next.result = evaluateCampaign(def, next);
-  // 作戦地図の霧:段階の終わりに見えた敵と、戦った相手の居場所を覚える
+  // 戦役地図の霧:段階の終わりに見えた敵と、戦った相手の居場所を覚える
   updateIntel(def, next, env, plan.battles);
   return next;
 }
@@ -1023,7 +1023,7 @@ export function suppliedRegions(def: CampaignDef, state: CampaignState, side: st
   return out;
 }
 
-/** キャンペーンの勝敗:両陣営の到達段階を比べ、高い方の勝ち */
+/** 戦役の勝敗:両陣営の到達段階を比べ、高い方の勝ち */
 export function evaluateCampaign(def: CampaignDef, state: CampaignState): CampaignResult {
   const sideIds = def.sides.map((s) => s.id);
   const ratio = (s: string) => (state.forceTotals[s] ? Math.max(0, state.lost[s] ?? 0) / state.forceTotals[s]! : 0);

@@ -5,7 +5,7 @@ import { halfWidth, relaxLayout, shortRegionName } from "../src/opmapLayout.js";
 const overlaps = (a: { x: number; y: number }, b: { x: number; y: number }, la: number, lb: number) =>
   ((b.x - a.x) / (halfWidth(la) + halfWidth(lb))) ** 2 + ((b.y - a.y) / 84) ** 2 < 0.98;
 
-describe("作戦地図の描く位置のほどき", () => {
+describe("戦役地図の描く位置のほどき", () => {
   it("同じ所に集まった地域は重ならないよう離れ、もとの並び(東西・南北)を保つ", () => {
     const boxes = [
       { id: "narvik", x: 450, y: 100, label: 6 },

@@ -1,6 +1,6 @@
 # ソ連軍の装備品と実数の編成(パック su の根拠)
 
-`tools/packs/build_su.py` が `data/weapons/su.json`(武器と装備品の一覧)・`data/toe/su.json`(実数の編成表)を作る。
+`tools/packs/build_su.py` が `data/weapons/su.json`(武器と装備品の一覧)・`data/toe/su.json`(実数の編制表)を作る。
 威力の物差しは `equipment-calibration.md`。1942年の車両・対戦車火器の貫通力と装甲は `weapons-1942-de-su.md` の値をそのまま使った。
 調べ方:WebSearch の要約だけ(この環境から Wikipedia・battleorder.org・bayonetstrength.uk などのページは開けなかった)。
 信頼度:高=一次資料に近い表・複数の独立した出典が一致/中=二次資料1〜2件/低=フォーラム・ゲームの wiki・読み取りが不確か。
@@ -58,9 +58,9 @@
 
 耐久:軽戦車 2.5・中戦車 4・重戦車 6・SU-76M 2.5(装甲が薄く軽い)・駆逐戦車 3.5(`equipment-calibration.md`)。
 
-## 2. 編成表
+## 2. 編制表
 
-| 編成表 | 中身 | 根拠・信頼度 |
+| 編制表 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 狙撃兵連隊(ソ1942〜43) `su-rifle-regt-1942` | 3個大隊 ×(狙撃兵中隊3・機関銃中隊・82mm 迫撃砲中隊・対戦車小隊)、連隊直轄に 76mm 連隊砲4・45mm 6・120mm 7・対戦車銃中隊 | 1942年12月10日の 04/550(師団)・04/551(大隊)の系統(中:[wargameds](https://wargameds.com/blogs/news/researching-an-order-of-battle-the-soviets-continued-1)、[bayonetstrength の 04/551](http://www.bayonetstrength.uk/RedArmy/RedArmyRifleBn/6.%20Shtat%20Rifle%20Bn%20Dec1942.pdf))。2個大隊とする読みもある(低) |
 | ・狙撃兵中隊 | 143名(7+136)、小銃小隊3(1+39名、分隊4)、50mm 2、マキシム1 | 中(04/551 の要約)。DP 12(分隊に1)・PPSh 20 は TODO(要裏取り) |
@@ -72,9 +72,9 @@
 | 自走砲連隊(SU-76M 21両・SU-85 17両) | — | TODO(要裏取り) |
 | 砲兵大隊(ZiS-3・M-30) | 3個中隊 × 4門 | 人員は TODO |
 
-## 3. 汎用の編成表との比べ(`packages/sim-core/test/equipment-packs.test.ts`)
+## 3. 汎用の編制表との比べ(`packages/sim-core/test/equipment-packs.test.ts`)
 
-| 編成表 | 比べる汎用 | 火力の比 | 耐久の比 | 50m の対装甲の比 |
+| 編制表 | 比べる汎用 | 火力の比 | 耐久の比 | 50m の対装甲の比 |
 |---|---|---|---|---|
 | 狙撃兵連隊 1942〜43 | 歩兵連隊(300m) | 1.43 | 1.01 | 2.56 |
 | 狙撃兵連隊 1944〜45 | 同上 | 1.32 | 1.01 | 2.54 |
@@ -96,7 +96,7 @@
 
 ## 5. 1941年
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | T-26(1933年型) | 45mm 20-K、装甲 15mm(全周) | 最大13〜15mm(中〜低:[T-26](https://ww2-weapons.com/t-26) ほか)。弾数122(中) |
 | BT-7 | 45mm 20-K、装甲 20/13/13・砲塔15 | **仮置き**(13〜20mm の幅の表は列の見出しが読めなかった)。TODO(要裏取り:Zaloga『BT Fast Tank』) |

@@ -1,12 +1,12 @@
 import type { GameRecord } from "@brigade/protocol";
 
 /**
- * セーブデータ(試合の記録)の置き場所。ブラウザの localStorage に、試合ごとに1つ(ターンを解決するたびに上書き)。
+ * セーブデータ(戦闘の記録)の置き場所。ブラウザの localStorage に、戦闘ごとに1つ(ターンを解決するたびに上書き)。
  * localStorage が使えない環境(プライベートモードなど)でも、ゲームは動くようにする(保存できないだけ)
  */
 
 export interface SaveEntry {
-  /** 試合の識別(シナリオ・陣営・シード) */
+  /** 戦闘の識別(作戦・陣営・シード) */
   key: string;
   record: GameRecord;
   scenarioName: string;
@@ -19,7 +19,7 @@ export interface SaveEntry {
 }
 
 const STORAGE_KEY = "brigade:saves";
-/** 残しておく試合の数(古いものから消す) */
+/** 残しておく戦闘の数(古いものから消す) */
 const MAX_SAVES = 20;
 
 export const saveKey = (r: Pick<GameRecord, "scenarioId" | "side" | "seed">) => `${r.scenarioId}:${r.side}:${r.seed}`;

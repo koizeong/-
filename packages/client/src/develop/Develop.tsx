@@ -5,8 +5,8 @@ import { applied, costOf, downloadBundle, loadBundle, readBundle, saveBundle } f
 
 /**
  * 装備編成の画面:武器の開発(ルールパックの武器の型から、口径などを動かして自分の武器を作る)と、
- * 連隊テンプレート(元の編成表の要素を、自分の武器と既存の武器で組み直す)。
- * 作ったものはブラウザに保存し、ファイルに書き出せる。試合では開始画面で部隊を差し替えて使う
+ * 連隊テンプレート(元の編制表の要素を、自分の武器と既存の武器で組み直す)。
+ * 作ったものはブラウザに保存し、ファイルに書き出せる。戦闘では開始画面で部隊を差し替えて使う
  */
 
 /** 新しいIDを作る(base1, base2 …) */
@@ -33,7 +33,7 @@ export function Develop() {
         setScenarios(ok);
         setScenarioId((cur) => (cur && ok.some((s) => s.id === cur) ? cur : (ok[0]?.id ?? "")));
       })
-      .catch(() => setError("シナリオの一覧を読み込めませんでした(サーバーは pnpm dev で起動します)"));
+      .catch(() => setError("作戦の一覧を読み込めませんでした(サーバーは pnpm dev で起動します)"));
   }, []);
   useEffect(() => {
     if (!scenarioId) return;
@@ -74,7 +74,7 @@ export function Develop() {
       <div className="topbar">
         <b>装備編成(武器の開発・連隊テンプレート)</b>
         <label>
-          シナリオ:
+          作戦:
           <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} data-testid="dev-scenario">
             {scenarios.map((s) => (
               <option key={s.id} value={s.id}>
@@ -153,7 +153,7 @@ export function Develop() {
               )}
             </div>
           )}
-          <p className="muted">作ったものはこのブラウザに保存されます。試合では、開始画面の「装備編成して始める」で部隊を差し替えて使います。</p>
+          <p className="muted">作ったものはこのブラウザに保存されます。戦闘では、開始画面の「装備編成して始める」で部隊を差し替えて使います。</p>
         </div>
         <div className="ed-main">
           {!info && !error && <p className="muted">読み込んでいます…</p>}
@@ -322,7 +322,7 @@ const ARMOR_FACES = [
   ["turretSide", "砲塔側面"],
 ] as const;
 
-/** 連隊テンプレート:元の編成表を選び、要素(中隊など)を組み直す */
+/** 連隊テンプレート:元の編制表を選び、要素(中隊など)を組み直す */
 function TemplateForm({
   info,
   bundle,
@@ -356,7 +356,7 @@ function TemplateForm({
           <input value={tpl.name} onChange={(e) => onChange((t) => (t.name = e.target.value))} />
         </label>
         <label className="field">
-          元の編成表(兵科・補給・正面幅を受け継ぐ)
+          元の編制表(兵科・補給・正面幅を受け継ぐ)
           <select value={tpl.baseToe} onChange={(e) => onChange((t) => (t.baseToe = e.target.value))}>
             {Object.entries(info.toes.toes).map(([k, t]) => (
               <option key={k} value={k}>
@@ -367,8 +367,8 @@ function TemplateForm({
         </label>
       </div>
       {base && (
-        <button className="small" onClick={() => confirm("要素を元の編成表のものに戻しますか?") && onChange((t) => (t.elements = structuredClone(base.elements)))}>
-          要素を元の編成表に戻す
+        <button className="small" onClick={() => confirm("要素を元の編制表のものに戻しますか?") && onChange((t) => (t.elements = structuredClone(base.elements)))}>
+          要素を元の編制表に戻す
         </button>
       )}
       <h4>
@@ -477,7 +477,7 @@ function TemplateForm({
       <Issues errors={errors} />
       {built && base && (
         <>
-          <h4>元の編成表との比較</h4>
+          <h4>元の編制表との比較</h4>
           <table className="stats" data-testid="dev-template-stats">
             <tbody>
               <tr>

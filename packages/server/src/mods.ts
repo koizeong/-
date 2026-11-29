@@ -13,7 +13,7 @@ import {
   type ParseResult,
 } from "@brigade/sim-core";
 
-/** 読み込んだパックの、フォルダと名札(キャンペーン・手引きを後から読むのに使う) */
+/** 読み込んだパックの、フォルダと名札(戦役・手引きを後から読むのに使う) */
 export interface LoadedMod {
   manifest: PackManifest;
   dir: string;

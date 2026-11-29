@@ -104,7 +104,7 @@ for sq, (name, side, lst, pos, facing, form, tr) in SQUADRONS.items():
 # 航空隊は母艦ごとの飛行隊(戦闘機・艦爆・艦攻)。機数は資料の要約から(TODO(要裏取り):Parshall & Tully『Shattered Sword』の付録、Lundstrom『The First Team』)。
 # 第一次攻撃隊(島へ)は飛龍・蒼龍の艦攻(陸用爆弾)と赤城・加賀の艦爆、残りの艦攻(雷装)と飛龍・蒼龍の艦爆は艦隊への攻撃に備える
 CARRIER_AIR = [
-    # (母艦, 位置, 針路, 練度, [(飛行隊 ID, 編成表, 名前)])
+    # (母艦, 位置, 針路, 練度, [(飛行隊 ID, 編制表, 名前)])
     ("jp-akagi", KB, 135, "elite", [("vf", "mw-a6m-18", "赤城 戦闘機隊"), ("vb", "mw-d3a-18", "赤城 艦爆隊"), ("vt", "mw-b5n-18", "赤城 艦攻隊(雷装)")]),
     ("jp-kaga", KB, 135, "elite", [("vf", "mw-a6m-18", "加賀 戦闘機隊"), ("vb", "mw-d3a-18", "加賀 艦爆隊"), ("vt", "mw-b5n-27", "加賀 艦攻隊(雷装)")]),
     ("jp-hiryu", polar(KB, 90, 10000), 135, "elite", [("vf", "mw-a6m-18", "飛龍 戦闘機隊"), ("vb", "mw-d3a-18", "飛龍 艦爆隊"), ("vt", "mw-b5n-land-18", "飛龍 艦攻隊(陸用爆弾)")]),
@@ -122,7 +122,7 @@ for base, pos, facing, tr, squads in CARRIER_AIR:
         air_units.append(u(f"{base}-{sid}", base.split("-")[0], toe, pos, facing, **extra))
 units = ships + air_units + [
     # 索敵:7本の索敵線(利根・筑摩の水偵各2、榛名の水偵1、赤城・加賀の艦攻各1という要約から。TODO(要裏取り):『Shattered Sword』の索敵計画)。
-    # 水偵は巡洋艦・戦艦からは出せないので、空母に載せて出す(1隊=1〜2機。編成表は3機で、戦力で減らす)
+    # 水偵は巡洋艦・戦艦からは出せないので、空母に載せて出す(1隊=1〜2機。編制表は3機で、戦力で減らす)
     *[u(f"jp-scout{i}", "jp", "mw-jp-scout", polar(KB, 90, 10000), 135, air={"baseId": base}, strength=0.5) for i, base in zip(range(1, 8), ["jp-hiryu", "jp-hiryu", "jp-soryu", "jp-soryu", "jp-akagi", "jp-kaga", "jp-akagi"])],
     # ミッドウェー島:守備隊(第6防衛大隊と増援の海兵 約3000名を、汎用の歩兵連隊と対空砲大隊で代えた。掩体に入っている)と、島の航空隊
     u("us-6def-aa", "us", "aa_battalion", MIDWAY, 315, entrenchment=3, formation="deployed", stance="defense"),

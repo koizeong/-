@@ -188,7 +188,7 @@ export function ResultScreen({ game }: { game: Game }) {
               <thead>
                 <tr>
                   <th>部隊</th>
-                  <th>編成</th>
+                  <th>編制</th>
                   <th>戦力</th>
                   <th>状態</th>
                 </tr>
@@ -230,7 +230,7 @@ export function ResultScreen({ game }: { game: Game }) {
                 </li>
               ))}
             </ol>
-            {s.resumed && <p className="muted">続きから再開した試合では、再開した後の出来事だけを載せています。</p>}
+            {s.resumed && <p className="muted">続きから再開した戦闘では、再開した後の出来事だけを載せています。</p>}
           </section>
         )}
 
@@ -242,7 +242,7 @@ export function ResultScreen({ game }: { game: Game }) {
           ) : s.online ? (
             s.online.record && (
               <button className="primary" onClick={() => downloadOnlineRecord(s.online!.record, `${info.id}-online-${s.online!.code}`)}>
-                試合の記録を書き出す(両陣営の命令)
+                戦闘の記録を書き出す(両陣営の命令)
               </button>
             )
           ) : (

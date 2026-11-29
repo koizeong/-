@@ -36,7 +36,7 @@ function domainOf(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes">): Domain {
 }
 
 /** 部隊に効いている指揮官(倒れた人は除く)と、効く割合 */
-/** 部隊ごとの上級部隊の連なり(上級部隊の木ごとに覚える。木は試合の間に変わらない) */
+/** 部隊ごとの上級部隊の連なり(上級部隊の木ごとに覚える。木は戦闘の間に変わらない) */
 const chainMemo = new WeakMap<object, Map<string, Set<string>>>();
 /** 指揮官の顔ぶれ・倒れた指揮官ごとの、部隊の指揮官の一覧の覚え */
 const listMemo = new WeakMap<object, WeakMap<object, Map<string, { commander: Commander; share: number }[]>>>();
@@ -151,7 +151,7 @@ type Echelon = "company" | "battalion" | "regiment" | "brigade" | "division" | "
 export interface AutoCommanderInput {
   scenarioId: string;
   sides: readonly { id: string; nation?: string | undefined }[];
-  /** 部隊(ID・陣営・編成表) */
+  /** 部隊(ID・陣営・編制表) */
   units: readonly { id: string; side: string; toe: string }[];
   formations: Readonly<Record<string, { name?: string; side: string; parent?: string | undefined; units: readonly string[] }>>;
   /** シナリオに書いてある指揮官(この人たちのいる部隊・上級部隊には付けない) */
@@ -236,7 +236,7 @@ export function autoCommanders(input: AutoCommanderInput, ctx: Pick<SimContext, 
 const seededMemo = new WeakMap<object, Map<number, SimContext>>();
 
 /**
- * 試合の種で架空の指揮官を付け直した文脈(シナリオに書いた指揮官はそのまま)。同じ戦場でも試合ごとに違う人(特性)になる。
+ * 戦闘の種で架空の指揮官を付け直した文脈(シナリオに書いた指揮官はそのまま)。同じ戦場でも戦闘ごとに違う人(特性)になる。
  * 付け直す材料(ctx.autoCommanderSource)がなければ ctx のまま
  */
 export function seededCommanders(ctx: SimContext, seed: number | undefined): SimContext {

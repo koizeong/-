@@ -108,7 +108,7 @@ describe("目標地点の保持", () => {
     expect(hold(0.7, c.rules.morale.shakenBelow - 0.1)).toBe("us");
   });
 
-  it("潰走中のユニットは目標を押さえられない", () => {
+  it("潰走中の部隊は目標を押さえられない", () => {
     const s = start(ger("g", 2000, 5100));
     unitOf(s, "g").routed = true;
     unitOf(s, "g").morale = 0;

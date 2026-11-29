@@ -144,7 +144,7 @@ rules["air"] = air
 #  - 第406戦闘機群(P-47)は23〜27日、ほとんどバストーニュから10マイルの内で戦った(検索の要約。出典候補:Wikipedia『406th Air Expeditionary Group』)
 #  - 23日の空輸には P-47 82機が付いた(historyofwar.org『Siege of Bastogne』)。ほかの群の名は TODO(要裏取り)
 #  - 戦闘機群は3個飛行隊×25機=75機が定数(generalstaff.org『U.S. Army Air Forces』の基本の組織)。12月の実数は TODO(要裏取り)
-#  - 機種は汎用の戦闘爆撃機(gen_air_fighter_bomber)。P-47 の機種の編成表は未作成
+#  - 機種は汎用の戦闘爆撃機(gen_air_fighter_bomber)。P-47 の機種の編制表は未作成
 #  - 基地(A-80 ムルムロン?)と距離は TODO(要裏取り)。距離 130km・方位(南西)は仮置き
 #  - この戦場に回ってくる割合 0.7〜1.0 は仮置き(ゲームの設計:戦闘ごとの運。ユーザー判断)
 #  - 独空軍:24〜25日の夜にバストーニュの町を爆撃したが、夜の爆撃は今の仕組みにない。昼の戦闘機の掃討は TODO(要裏取り)なので入れない
@@ -221,7 +221,7 @@ scenario["notes"] = (
 )
 scenario["time"] = L([("turnSeconds", 3600), ("stepSeconds", 60), ("startHour", 8.5), ("startDate", "1944-12-19")])
 scenario["rules"] = rules
-# 航空司令部の機種(汎用の航空機の編成表)を重ねる
+# 航空司令部の機種(汎用の航空機の編制表)を重ねる
 for k in ("weapons", "toe"):
     v = scenario["packs"][k]
     v = v if isinstance(v, list) else [v]
@@ -229,11 +229,11 @@ for k in ("weapons", "toe"):
 # 装備編成:両陣営とも、どの部隊(増援を含む)も連隊テンプレートに差し替えてよい。点数の上限は元の部隊の点数の合計(ゲームの設計)
 scenario["customization"] = L([("us", L([("units", "all"), ("budgetMultiplier", 1.0)])), ("de", L([("units", "all"), ("budgetMultiplier", 1.0)]))])
 
-# 第705駆逐戦車大隊は M18。第5降下猟兵師団の連隊は兵器の裏が取れていないので汎用のまま(TODO(要裏取り))。第4機甲師団R戦闘団・偵察は1944年の編成表がない
+# 第705駆逐戦車大隊は M18。第5降下猟兵師団の連隊は兵器の裏が取れていないので汎用のまま(TODO(要裏取り))。第4機甲師団R戦闘団・偵察は1944年の編制表がない
 scenario["formations"] = day1_common.formations(scenario, day1_common.BASTOGNE_FORMATIONS)
 scenario["presets"] = day1_common.historical_presets(scenario, {"us-705-td": "us_tank_destroyer_battalion_m18", "de-5fj-14": ""})
-# 史実の編成(実数・定数):国ごとの実数の編成表。教導戦車連隊130は12月16日の両数、第902連隊は第1大隊が半装軌車の形、第14降下猟兵連隊は降下猟兵連隊の定数。
-# 第327グライダー歩兵連隊・師団砲兵・クンケル戦闘団は実数の編成表がないので、米独1944年(グライダー)・汎用のまま(TODO(要裏取り))
+# 史実の編成(実数・定数):国ごとの実数の編制表。教導戦車連隊130は12月16日の両数、第902連隊は第1大隊が半装軌車の形、第14降下猟兵連隊は降下猟兵連隊の定数。
+# 第327グライダー歩兵連隊・師団砲兵・クンケル戦闘団は実数の編制表がないので、米独1944年(グライダー)・汎用のまま(TODO(要裏取り))
 scenario["presets"]["real"] = day1_common.real_presets(
     scenario,
     {"us-705-td": "us-td-bn-m18", "de-lehr-130": "de-pz-lehr-130-1944", "de-lehr-902": "de-pzgr-regt-1944-spw", "de-5fj-14": "de-fjr-1944"},

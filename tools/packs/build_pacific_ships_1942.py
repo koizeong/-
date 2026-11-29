@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-太平洋 1942年の艦級(日本・米・豪・英・蘭)の武器と編成表を作る。艦は1隻ずつのユニット(編成表の ship)。
+太平洋 1942年の艦級(日本・米・豪・英・蘭)の武器と編制表を作る。艦は1隻ずつのユニット(編制表の ship)。
 
     python3 tools/packs/build_pacific_ships_1942.py
 
@@ -371,7 +371,7 @@ for k, (kn, rng_m, kg, rel) in TORPEDO_RUN.items():
 WEAPONS["jp_type93"]["torpedoRun"]["wakeVisibility"] = 0.3
 
 weapons = {"id": "pacific-ships-1942", "notes": "太平洋 1942年の艦砲(1門)・魚雷(1射線)。数値は仮置き(tools/packs/build_pacific_ships_1942.py、根拠は docs/research/pacific-ships-1942.md)。", "weapons": WEAPONS}
-toe = {"id": "pacific-ships-1942", "notes": "太平洋 1942年の艦級(日本・米・豪・英・蘭)。1隻ずつのユニット(編成表の ship)。対空機銃は汎用の naval_aa(naval-generic を先に重ねる)。数値は仮置き(tools/packs/build_pacific_ships_1942.py、根拠は docs/research/pacific-ships-1942.md)。", "toes": TOES}
+toe = {"id": "pacific-ships-1942", "notes": "太平洋 1942年の艦級(日本・米・豪・英・蘭)。1隻ずつのユニット(編制表の ship)。対空機銃は汎用の naval_aa(naval-generic を先に重ねる)。数値は仮置き(tools/packs/build_pacific_ships_1942.py、根拠は docs/research/pacific-ships-1942.md)。", "toes": TOES}
 
 (ROOT / "data/weapons/pacific-ships-1942.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/pacific-ships-1942.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,5 +1,5 @@
 """
-装備品(実数の編成表)の武器の威力を、汎用の武器から決める共通の道具。国ごとの装備品パックの build スクリプトから使う。
+装備品(実数の編制表)の武器の威力を、汎用の武器から決める共通の道具。国ごとの装備品パックの build スクリプトから使う。
 物差しと根拠は docs/research/equipment-calibration.md。
 
 基準:**小銃150丁と軽機関銃9挺の小銃中隊** の300mでの火力を、汎用の小銃中隊(小火器4・機関銃1)の300mでの火力
@@ -77,7 +77,7 @@ def mg(name: str, re: float, tripod: bool = False, **over) -> dict:
 
 
 # ---- 重い武器:1門・1両あたり ----
-# 汎用の編成表の数と実数の比(ゲームの見立て):戦車中隊の戦車砲4 ≒ 戦車16両、駆逐戦車中隊の砲4 ≒ 12両、砲兵中隊の砲4 = 4門
+# 汎用の編制表の数と実数の比(ゲームの見立て):戦車中隊の戦車砲4 ≒ 戦車16両、駆逐戦車中隊の砲4 ≒ 12両、砲兵中隊の砲4 = 4門
 PER_TANK = 4 / 16
 PER_TD = 4 / 12
 PER_GUN = 1.0
@@ -184,7 +184,7 @@ def at_weapon(name: str, pen: list, close_m: int, max_m: int, **over) -> dict:
 VEHICLE_HP = {"light_tank": 2.5, "medium_tank": 4.0, "heavy_tank": 6.0, "assault_gun": 3.5, "tank_destroyer": 3.5, "armored_car": 1.5, "spg": 2.5}
 
 
-# ---- 国ごとのパックを組み立てる道具(装備品・編成表の書き方をそろえる)----
+# ---- 国ごとのパックを組み立てる道具(装備品・編制表の書き方をそろえる)----
 GEN_T = json.loads((ROOT / "data/toe/ww1-korea-generic.json").read_text())["toes"]
 
 
@@ -193,7 +193,7 @@ def years(a: int, b: int | None = None) -> dict:
 
 
 class Pack:
-    """1つの国の武器(W)・装備品(E)・編成表(T)。far は表より遠い帯の貫通力を最後の値で埋めた武器の ID"""
+    """1つの国の武器(W)・装備品(E)・編制表(T)。far は表より遠い帯の貫通力を最後の値で埋めた武器の ID"""
 
     def __init__(self, nation: str):
         self.nation = nation
@@ -223,7 +223,7 @@ class Pack:
         return e
 
     def _external(self):
-        """ほかの国のパックの装備品・武器(ほかの国の装備品を使う編成表のため。例:朝鮮人民軍のソ連製の装備)"""
+        """ほかの国のパックの装備品・武器(ほかの国の装備品を使う編制表のため。例:朝鮮人民軍のソ連製の装備)"""
         if not hasattr(self, "_ext"):
             self._ext = ({}, {})
             for f in sorted((ROOT / "data/weapons").glob("*.json")):
@@ -249,7 +249,7 @@ class Pack:
         return sum(e["count"] * r["count"] * GEN_W[r["weapon"]]["ammoPerMin"] for e in t["elements"] for r in e["weapons"] if not GEN_W[r["weapon"]]["indirect"])
 
     def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None):
-        """汎用の編成表(base)の兵科・正面幅・燃料を写し、弾薬の積載は直接射撃の弾薬の消費の比で合わせる(撃ち続けられる時間をそろえる)"""
+        """汎用の編制表(base)の兵科・正面幅・燃料を写し、弾薬の積載は直接射撃の弾薬の消費の比で合わせる(撃ち続けられる時間をそろえる)"""
         g = GEN_T[base]
         sup = dict(g["supply"])
         gr = self.generic_ammo_rate(base)

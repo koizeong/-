@@ -32,7 +32,7 @@ function breaks(mover: NewUnit, defender: NewUnit, ctx: SimContext = wideCtx, tw
 }
 
 describe("阻止圏と突破判定", () => {
-  it("阻止圏を持つのは、展開済みで潰走していないユニットだけ", () => {
+  it("阻止圏を持つのは、展開済みで潰走していない部隊だけ", () => {
     const units = [holder(), inf("c", 0, 0, { formation: "column" }), inf("p", 0, 0, { formation: "deploying" })].map(createUnit);
     const routed = createUnit(inf("r", 0, 0, { formation: "deployed" }));
     routed.routed = true;
@@ -223,7 +223,7 @@ describe("阻止圏と突破判定", () => {
 });
 
 describe("対装甲の力で割り引く阻止(breakthrough.antiArmor)", () => {
-  /** 歩兵連隊から携行対戦車火器を外した編成表(対戦車火器のない歩兵) */
+  /** 歩兵連隊から携行対戦車火器を外した編制表(対戦車火器のない歩兵) */
   const noAt: SimContext = (() => {
     const toes: ToePack = structuredClone(wideCtx.toes);
     for (const e of toes.toes.infantry_regiment!.elements) e.weapons = e.weapons.filter((w) => w.weapon !== "rocket_launcher");

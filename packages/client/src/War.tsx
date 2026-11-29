@@ -143,7 +143,7 @@ export function WarSection() {
           <h3>{w.name}</h3>
           <p>{w.description}</p>
           <p className="muted">
-            {w.start} から {w.months} か月(1手番=1か月)
+            {w.start} から {w.months} か月(1ターン=1か月)
           </p>
           {w.sides.map((s) => (
             <button key={s.id} onClick={() => start(w.id, s.id)} data-testid={`war-start-${s.id}`}>

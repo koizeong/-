@@ -55,7 +55,7 @@ describe("正面幅の幾何", () => {
     expect(frontCoverage({ ...f, width: 0 }, { x: 0, y: 300 }, 400)).toBe(1);
   });
 
-  it("正面幅は編成表の値で一定。展開していなければ0、戦力が5割を割ると半分", () => {
+  it("正面幅は編制表の値で一定。展開していなければ0、戦力が5割を割ると半分", () => {
     const base = frontCtx.toes.toes["infantry_regiment"]!.frontageM;
     expect(base).toBeGreaterThan(0);
     expect(frontageOf(createUnit(holder()), frontCtx)).toBe(base);

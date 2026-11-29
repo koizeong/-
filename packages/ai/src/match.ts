@@ -2,17 +2,17 @@ import { emptyNavalTally, isGameOver, resolveTurn, viewForSide, type GameState, 
 import { decide, DEFAULT_AI, type AiConfig } from "./decide.js";
 
 export interface SideStats {
-  /** 残った戦力の合計(開始時のユニット数を1ずつとして) */
+  /** 残った戦力の合計(開始時の部隊数を1ずつとして) */
   strengthLeft: number;
   unitsLost: number;
   ordersRejected: number;
-  /** 試合に出たユニットの数(増援を含む) */
+  /** 戦闘に出た部隊の数(増援を含む) */
   units: number;
   /** 失った戦力の割合(加わったときの戦力に対して。除去されたものは0で、戦場から離脱したものは離脱したときの戦力で数える) */
   lossShare: number;
   /** 潰走した回数 */
   routs: number;
-  /** 終わったときに戦えなくなっていたユニット(除去・潰走中・戦力が加わったときの半分未満)の数 */
+  /** 終わったときに戦えなくなっていた部隊(除去・潰走中・戦力が加わったときの半分未満)の数 */
   broken: number;
 }
 
@@ -113,16 +113,16 @@ export interface SeriesSummary {
   /** 陣営ごとの勝ち数と、引き分けの数 */
   wins: Record<string, number>;
   draws: number;
-  /** 陣営ごとの勝率(引き分けを除かない、全試合に対する割合) */
+  /** 陣営ごとの勝率(引き分けを除かない、全戦闘に対する割合) */
   winRate: Record<string, number>;
   /** 勝ち方の内訳("de:decisive" など) */
   byLevel: Record<string, number>;
-  /** 決着の度合い:陣営ごとの1試合あたりの平均(失った戦力の割合・潰走の回数・戦えなくなったユニットの割合) */
+  /** 決着の度合い:陣営ごとの1戦闘あたりの平均(失った戦力の割合・潰走の回数・戦えなくなった部隊の割合) */
   decisiveness: Record<string, { lossShare: number; routs: number; brokenShare: number }>;
   outcomes: MatchOutcome[];
 }
 
-/** シードを変えて何試合も回し、勝率と勝ち方の内訳を出す(バランスの偏りの検出用) */
+/** シードを変えて何戦闘も回し、勝率と勝ち方の内訳を出す(バランスの偏りの検出用) */
 export function runSeries(
   makeStart: (seed: number) => GameState,
   ctx: SimContext,
@@ -156,8 +156,8 @@ export function runSeries(
 }
 
 /**
- * バランスの偏りの判定:勝敗がついた試合のうち、どこかの陣営の勝ちの割合が [1 - maxWinRate, maxWinRate] の外なら、その陣営を返す。
- * 引き分けは除く(引き分けが多いと、両陣営とも全試合に対する勝率が低く出て、偏りと区別できないため)。
+ * バランスの偏りの判定:勝敗がついた戦闘のうち、どこかの陣営の勝ちの割合が [1 - maxWinRate, maxWinRate] の外なら、その陣営を返す。
+ * 引き分けは除く(引き分けが多いと、両陣営とも全戦闘に対する勝率が低く出て、偏りと区別できないため)。
  * AI同士の自動対戦で、シナリオや数値の調整が一方に偏っていないかを見るのに使う。
  */
 export function imbalance(summary: SeriesSummary, maxWinRate = 0.75): { side: string; winRate: number }[] {

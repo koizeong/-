@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-スターリングラードの包囲(天王星作戦〜冬の嵐作戦〜小土星作戦〜鉄環作戦。1942年11月19日〜1943年2月2日)のキャンペーンファイル(v0・概略図)を作る。
+スターリングラードの包囲(天王星作戦〜冬の嵐作戦〜小土星作戦〜鉄環作戦。1942年11月19日〜1943年2月2日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_uranus_1942.py
 
@@ -14,7 +14,7 @@
 根拠と残りの裏取りは docs/research/uranus-1942.md。この環境では資料を確かめられず、一般に知られた経過の概略から組み立てた。
 
 部隊の単位:モスクワ前面・青作戦と同じく、1個の部隊をおおよそ1個師団。装甲師団は戦車連隊と自動車化歩兵連隊の2つ、ソ連の戦車・機械化軍団は戦車旅団。
-ルーマニア軍・イタリア軍の師団は、編成表がないので独の歩兵連隊の編成表を未熟・戦力6割で代える(TODO:国ごとの編成表)。
+ルーマニア軍・イタリア軍の師団は、編制表がないので独の歩兵連隊の編制表を未熟・戦力6割で代える(TODO:国ごとの編制表)。
 師団の数・軍の位置・着いた日の多くは TODO(要裏取り)
 (出典候補:Glantz & House『Endgame at Stalingrad』(全2巻)・『When Titans Clashed』、Beevor『Stalingrad』、
 Hayward『Stopping Hitler at Stalingrad』(航空・空輸)、Kehrig『Stalingrad』、Raus『Panzer Operations』(第6装甲師団))。
@@ -40,7 +40,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯48.5度で約74km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯48.5度で約74km、緯度1度は約111km)"""
     return round((lon - 40.0) * 74, 1), round((lat - 47.0) * 111, 1)
 
 
@@ -155,7 +155,7 @@ FORMATIONS = [
     formation("de-6a-north", "de", "第6軍の北の師団(第8・第11軍団)", "vertyachy", infantry(4), training="veteran", strength=0.7, **SIXTH),
     formation("de-6a-pz", "de", "第14装甲軍団(第14・第16・第24装甲師団の残り)", "gumrak", panzer(2), training="veteran", strength=0.5, **SIXTH),
     formation("de-4pz-iv", "de", "第4装甲軍の第4軍団", "karpovka", infantry(2), training="regular", strength=0.7, **SIXTH),
-    # 第3ルーマニア軍(ドゥミトレスク)と第48装甲軍団(第22装甲師団・ルーマニア第1機甲師団)。編成表は独の歩兵連隊を未熟・6割で代える
+    # 第3ルーマニア軍(ドゥミトレスク)と第48装甲軍団(第22装甲師団・ルーマニア第1機甲師団)。編制表は独の歩兵連隊を未熟・6割で代える
     formation("ro-3a", "de", "第3ルーマニア軍", "raspopinskaya", infantry(5, "ro"), training="green", strength=0.6),
     formation("de-xlviii-pz", "de", "第48装甲軍団(第22装甲師団・ルーマニア第1機甲師団)", "perelazovsky", panzer(1) + [("ro1", INF_DE)], training="green", strength=0.5),
     # 第4ルーマニア軍(コンスタンティネスク)
@@ -168,7 +168,7 @@ FORMATIONS = [
     # 冬の嵐作戦(ホト。第57装甲軍団):第6装甲師団(フランスから、ほぼ満の戦力)・第23装甲師団(12月初め)、第17装甲師団(12月中旬)
     formation("de-lvii-pz", "de", "第57装甲軍団(第6・第23装甲師団)", "kotelnikovo", panzer(2), arrive=date(1942, 12, 4), training="veteran", strength=0.85),
     formation("de-17pz", "de", "第17装甲師団", "kotelnikovo", panzer(1), arrive=date(1942, 12, 14), training="veteran", strength=0.6),
-    # 中ドン:イタリア第8軍(編成表は独の歩兵連隊を未熟・6割で代える)
+    # 中ドン:イタリア第8軍(編制表は独の歩兵連隊を未熟・6割で代える)
     formation("it-8a", "de", "イタリア第8軍(中ドン)", "boguchar", infantry(5, "it"), training="green", strength=0.6),
     formation("de-rostov", "de", "ロストフの後方の部隊", "rostov", infantry(1), training="green", strength=0.6),
     # ===== ソ連軍 =====

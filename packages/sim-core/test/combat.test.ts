@@ -56,7 +56,7 @@ describe("射撃の基本", () => {
     expect(armored.damage * hp("tank_destroyer_battalion")).toBeLessThan(soft.damage * hp("infantry_regiment") * 0.1);
   });
 
-  it("動揺・潰走しているユニットは、大きな損害を受ける(直接射撃・砲撃・空襲)", () => {
+  it("動揺・潰走している部隊は、大きな損害を受ける(直接射撃・砲撃・空襲)", () => {
     const M = rules.combat.moraleStateDamageTaken;
     const at = (morale: number, routed = false) => {
       const a = createUnit(ger("a", 1000, 1000, { formation: "deployed", facing: 90 }));
@@ -105,7 +105,7 @@ describe("射撃の基本", () => {
     expect(vsDefense).toBeLessThan(base);
   });
 
-  it("制圧されたユニットは火力が落ちる", () => {
+  it("制圧された部隊は火力が落ちる", () => {
     const a = createUnit(ger("a", 1000, 1000, { formation: "deployed" }));
     const t = createUnit(inf("t", 1500, 1000));
     const fresh = computeFire([a, t], wideCtx, Rng.fromSeed(1), new Set())[0]!.damage;
@@ -195,7 +195,7 @@ describe("期待挙動", () => {
     expect(ratio(r2.state)).toBeGreaterThan(ratio(fair.state) * 3);
   });
 
-  it("戦力0のユニットは撃たず、狙われもしない", () => {
+  it("戦力0の部隊は撃たず、狙われもしない", () => {
     const s0 = state(inf("a", 1000, 1000, { formation: "deployed" }), ger("g", 1500, 1000, { formation: "deployed" }));
     s0.units.find((u) => u.id === "g")!.strength = 0;
     const r = resolveTurn(s0, [], wideCtx);

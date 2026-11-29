@@ -7,11 +7,11 @@ import { WeaponSchema, type Weapon, type WeaponPack } from "./weapon.js";
 
 /**
  * 装備編成:武器の開発(ルールパックの武器の型から、調整できる値を動かして自分の武器を作る)と、
- * 連隊テンプレート(元の編成表の要素を、自分の武器と既存の武器で組み直した編成表)。
+ * 連隊テンプレート(元の編制表の要素を、自分の武器と既存の武器で組み直した編制表)。
  * 開発した武器は設計(型と値)だけを持ち、性能はいつもルールパックの式から計算し直す(書き換えた性能を持ち込めない)
  */
 
-/** 利用者の武器・編成表のIDの頭(パックの武器・編成表と重ならないように) */
+/** 利用者の武器・編制表のIDの頭(パックの武器・編制表と重ならないように) */
 export const USER_PREFIX = "user:";
 
 export const WeaponDesignSchema = z.object({
@@ -24,12 +24,12 @@ export const WeaponDesignSchema = z.object({
 
 export const RegimentTemplateSchema = z.object({
   name: z.string().min(1).max(60),
-  /** 元の編成表(兵科・補給・正面幅などを受け継ぎ、要素だけを組み直す) */
+  /** 元の編制表(兵科・補給・正面幅などを受け継ぎ、要素だけを組み直す) */
   baseToe: z.string().min(1),
   elements: z.array(ToeElementSchema).min(1),
 });
 
-/** 利用者が持ち込む装備編成のひとまとまり(ブラウザに保存し、ファイルに書き出し、試合の記録にも入れる) */
+/** 利用者が持ち込む装備編成のひとまとまり(ブラウザに保存し、ファイルに書き出し、戦闘の記録にも入れる) */
 export const CustomBundleSchema = z.object({
   version: z.literal(1),
   designs: z.record(z.string(), WeaponDesignSchema).default({}),
@@ -59,7 +59,7 @@ export function weaponCost(w: Weapon, c: DevelopmentCost): number {
   return integral * effect * c.firepowerPerKm * (w.indirect ? c.indirectMultiplier : 1) + w.antiAir * c.antiAirPoint;
 }
 
-/** 編成表の点数(ルールパックの式)。参照の切れた武器は0点で数える(先に checkToe で直す) */
+/** 編制表の点数(ルールパックの式)。参照の切れた武器は0点で数える(先に checkToe で直す) */
 export function toeCost(toe: Toe, weapons: WeaponPack, c: DevelopmentCost): number {
   let sum = 0;
   for (const e of toe.elements) {
@@ -107,10 +107,10 @@ export function designWeapon(design: WeaponDesign, dev: DevelopmentRules): Parse
 
 const round = (x: number, digits = 3) => Math.round(x * 10 ** digits) / 10 ** digits;
 
-/** テンプレートから編成表を作る(元の編成表の要素を入れ替える)。上限と参照を確かめる */
+/** テンプレートから編制表を作る(元の編制表の要素を入れ替える)。上限と参照を確かめる */
 export function buildTemplate(t: RegimentTemplate, toes: ToePack, weapons: WeaponPack, branches: BranchPack, dev: DevelopmentRules): ParseResult<Toe> {
   const base = toes.toes[t.baseToe];
-  if (!base) return { ok: false, errors: [`baseToe: 編成表 "${t.baseToe}" がありません`] };
+  if (!base) return { ok: false, errors: [`baseToe: 編制表 "${t.baseToe}" がありません`] };
   const lim = dev.template;
   const errors: string[] = [];
   const count = t.elements.reduce((s, e) => s + e.count, 0);
@@ -129,7 +129,7 @@ export function buildTemplate(t: RegimentTemplate, toes: ToePack, weapons: Weapo
 }
 
 /**
- * 装備編成をパックに重ねる。開発した武器は "<prefix><ID>"、テンプレートは "<prefix><ID>" の編成表になる(prefix の既定は "user:")。
+ * 装備編成をパックに重ねる。開発した武器は "<prefix><ID>"、テンプレートは "<prefix><ID>" の編制表になる(prefix の既定は "user:")。
  * テンプレートの武器は、パックの武器のIDか "user:<ID>"(開発した武器)で指す。prefix を変えると、テンプレートの "user:" も prefix に読み替える
  * (オンライン対戦で、両陣営の持ち込みのIDが重ならないように)
  */

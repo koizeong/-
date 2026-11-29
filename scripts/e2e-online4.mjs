@@ -17,7 +17,7 @@ const open = async () => {
 };
 const [a, b, c, d] = [await open(), await open(), await open(), await open()];
 
-// 席の割り当て:2対2=米軍2人(2つずつ)・独軍2人、4人で CPU と戦う=米軍の4つを1人1つ
+// 席の割り当て:2対2=米軍2人(2つずつ)・独軍2人、4人で AI と戦う=米軍の4つを1人1つ
 const seats =
   mode === "4vcpu"
     ? [

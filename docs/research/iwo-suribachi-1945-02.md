@@ -28,7 +28,7 @@
 | 第28海兵連隊(RCT 28、連隊長 Liversedge 大佐) | 第1・第2大隊(1/28・2/28)が D-Day にグリーン・ビーチへ上陸し、約750ヤード(約690m)の島の首(くびれ)を横断して摺鉢山を孤立させる。第3大隊(3/28)は初めは予備 | 中〜高 | https://en.wikipedia.org/wiki/28th_Marine_Regiment_(United_States)、https://en.wikipedia.org/wiki/2nd_Battalion,_28th_Marines、Bartley 第IV章 |
 | 3/28 の投入時期 | 予定より早く投入された(Wikipedia 3/28)。正確な上陸時刻は TODO(要裏取り) | 中 | https://en.wikipedia.org/wiki/3rd_Battalion,_28th_Marines |
 | D+2 の攻撃隊形 | 左に2/28、右に3/28、1/28は予備 | 中 | 検索の抜粋(Bartley 第IV章と見られる) |
-| 各大隊の人数 | TODO(要裏取り)。候補:1945年の海兵ライフル大隊の編成表(F-series T/O)、第5海兵師団の戦闘報告(Special Action Report) | – | – |
+| 各大隊の人数 | TODO(要裏取り)。候補:1945年の海兵ライフル大隊の編制表(F-series T/O)、第5海兵師団の戦闘報告(Special Action Report) | – | – |
 | 第5戦車大隊(大隊長 W. R. Collins 中佐) | M4A3 シャーマン。C中隊の戦車6両が 11:48 に 1/28 の支援のためレッド2から上陸した。第3小隊(Blake 少尉)が 2/28 を支援 | 中 | https://www.mca-marines.org/leatherneck/trapped-marine-tankers-come-to-the-rescue-on-iwo-jima/ |
 | 火炎放射戦車 | 海軍の Mark 1 火炎放射器を積んだ M4A3 を、島全体で **8両**。「硫黄島でいちばん役に立った兵器」とされる。第4・第5師団への割り振りと、摺鉢山に使ったかどうかは TODO(要裏取り) | 中 | Alexander *Closing In*(NPS)の抜粋 |
 | 戦車の燃料と弾の補給 | D+2 の朝、遮蔽された補給場所がなく、迫撃砲・砲撃を受けながらの補給に午前の大半がかかって、攻撃への参加が遅れた | 高 | Alexander *Closing In* sec4 |

@@ -4,7 +4,7 @@ import { branches, frontToes, rules, weapons } from "./helpers.js";
 
 const inf = frontToes.toes["infantry_regiment"]!;
 
-describe("編成表の導出値(編成エディター用)", () => {
+describe("編制表の導出値(編制エディター用)", () => {
   it("耐久・射程・距離ごとの火力は、ゲームの計算と同じ関数から出る", () => {
     const s = toeSummary(inf, weapons, branches, rules)!;
     expect(s.hitPoints).toBe(toeHitPoints(inf));
@@ -35,7 +35,7 @@ describe("編成表の導出値(編成エディター用)", () => {
     expect(checkToe(inf, weapons, branches).filter((x) => x.level === "error")).toEqual([]);
   });
 
-  it("武器のチェックと、武器を使っている編成表の一覧", () => {
+  it("武器のチェックと、武器を使っている編制表の一覧", () => {
     const mg = weapons.weapons["machine_gun"]!;
     expect(checkWeapon(mg)).toEqual([]);
     expect(checkWeapon({ ...mg, bands: mg.bands.map((b) => ({ ...b, power: 0 })) }).map((x) => x.path)).toContain("bands");

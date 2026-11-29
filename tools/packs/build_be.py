@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ベルギー軍の装備品パックと実数の編成パック(data/weapons/be.json・data/toe/be.json)を作る。1940年(黄作戦)。
+ベルギー軍の装備品パックと実数の編制パック(data/weapons/be.json・data/toe/be.json)を作る。1940年(黄作戦)。
 
     python3 tools/packs/build_be.py
 
@@ -72,5 +72,5 @@ W_NOTES = (
     "ベルギー軍の武器(1丁・1門あたり)と装備品の一覧(1940年)。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、"
     f"根拠は docs/research/equipment-be.md(ほぼすべて仮置き)。TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_be.py"
 )
-T_NOTES = "ベルギー軍の実数の編成表(1940年)。根拠は docs/research/equipment-be.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_be.py"
+T_NOTES = "ベルギー軍の実数の編制表(1940年)。根拠は docs/research/equipment-be.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_be.py"
 P.write(W_NOTES, T_NOTES)

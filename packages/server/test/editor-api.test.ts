@@ -10,7 +10,7 @@ const source = fileURLToPath(new URL("../../../data/", import.meta.url));
 const dataDir = mkdtempSync(join(tmpdir(), "brigade-data-"));
 cpSync(source, dataDir, { recursive: true });
 
-describe("編成エディターの HTTP の口", () => {
+describe("編制エディターの HTTP の口", () => {
   const port = 19000 + Math.floor(Math.random() * 1000);
   const { scenarios } = loadDataDir(dataDir);
   let server: ReturnType<typeof startServer>;
@@ -43,7 +43,7 @@ describe("編成エディターの HTTP の口", () => {
     expect(p.branches.length).toBeGreaterThan(0);
   });
 
-  it("検証を通った編成表は data/ に書き、サーバーのシナリオも読み直す", async () => {
+  it("検証を通った編制表は data/ に書き、サーバーのシナリオも読み直す", async () => {
     const p = await packs();
     const toe = structuredClone(generic(p.toe).pack) as { toes: Record<string, { name: string }> };
     toe.toes["infantry_regiment"]!.name = "歩兵連隊(書き換え)";
@@ -54,7 +54,7 @@ describe("編成エディターの HTTP の口", () => {
     expect(scenarios.get("test-symmetric")!.ctx.toes.toes["infantry_regiment"]!.name).toBe("歩兵連隊(書き換え)");
   });
 
-  it("編成表が使っている武器を消す保存は弾く(参照が切れる)", async () => {
+  it("編制表が使っている武器を消す保存は弾く(参照が切れる)", async () => {
     const p = await packs();
     const w = structuredClone(generic(p.weapons).pack) as { weapons: Record<string, unknown> };
     delete w.weapons["machine_gun"];

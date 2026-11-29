@@ -56,7 +56,7 @@ describe("AI同士の自動対戦", () => {
     expect(imbalance(s).map((x) => x.side)).toContain("de");
   }, 60000);
 
-  it("決着の度合い:失った戦力の割合・潰走の回数・戦えなくなったユニットの割合を陣営ごとに集計する", () => {
+  it("決着の度合い:失った戦力の割合・潰走の回数・戦えなくなった部隊の割合を陣営ごとに集計する", () => {
     const s = runSeries(symStart, symCtx, seeds(4));
     for (const side of ["us", "de"]) {
       const d = s.decisiveness[side]!;

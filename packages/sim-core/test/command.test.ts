@@ -23,7 +23,7 @@ describe("練度による命令の遅れ", () => {
     expect(green.total).toBeLessThan(regular.total);
   });
 
-  it("遅れは画面にも出す(ユニットの補正の欄)", () => {
+  it("遅れは画面にも出す(部隊の補正の欄)", () => {
     const u = createUnit(inf("a", 1000, 1000, { training: "green" }));
     expect(unitModifiers(u, ctx).orderDelayMinutes).toBe(trainingOf(u, ctx.rules).orderDelayMinutes);
   });

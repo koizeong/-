@@ -46,7 +46,7 @@ const fake = (winner: string | null, level: BattleOutcome["level"], units: strin
   units: Object.fromEntries(units.map((id) => [id, { strength: loserSide(id) ? 0.5 : 1, morale: 0.8, ammo: 0.7, fuel: 0.8, fatigue: 0.3 }])),
 });
 
-describe("キャンペーンの土台", () => {
+describe("戦役の土台", () => {
   it("期待挙動:互いの地域へ同時に動いた敵どうしは、すれ違わずに途中で出会って戦う(動いた戦力の多い側が押し通る)", () => {
     const s = startCampaign(def, env, 1);
     s.formations["red-1div"]!.region = "crossing";
@@ -97,7 +97,7 @@ describe("キャンペーンの土台", () => {
     expect(sum.mvp).toContainEqual({ side: "red", kind: "land", unitId: red[1] });
   });
 
-  describe("作戦地図の霧(敵の情報のぼかし・誤報)", () => {
+  describe("戦役地図の霧(敵の情報のぼかし・誤報)", () => {
     const snapOf = (edit: (st: ReturnType<typeof startCampaign>) => void, d = def) => {
       const st = startCampaign(d, env, 1);
       edit(st);
@@ -129,7 +129,7 @@ describe("キャンペーンの土台", () => {
       );
       expect(v.formations.find((f) => f.id === "red-1div")).toMatchObject({ region: "crossing", intel: { seen: "stale", stage: 1 } });
     });
-    it("期待挙動:いない敵の部隊の誤報が混じることがあり、キャンペーンが終われば霧は晴れる", () => {
+    it("期待挙動:いない敵の部隊の誤報が混じることがあり、戦役が終われば霧は晴れる", () => {
       const noisy = { ...def, rules: { ...def.rules, intel: { ...def.rules.intel, phantomChance: 1 } } };
       const v = campaignView(noisy, env, snapOf(() => {}, noisy));
       const ghost = v.formations.find((f) => f.id.startsWith("phantom:"))!;
@@ -508,7 +508,7 @@ describe("上陸の増援(landing)", () => {
   });
 });
 
-describe("実数の編成表の歩兵連隊の AI", () => {
+describe("実数の編制表の歩兵連隊の AI", () => {
   it("期待挙動:迫撃砲・歩兵砲を持つ歩兵連隊を砲兵と取り違えず、攻める側なら1ターン目から目標へ動く", async () => {
     const { generateScenario } = await import("@brigade/generator");
     const { decide } = await import("@brigade/ai");
@@ -527,7 +527,7 @@ describe("実数の編成表の歩兵連隊の AI", () => {
   });
 });
 
-describe("同梱の史実のキャンペーン", () => {
+describe("同梱の史実の戦役", () => {
   const dir = new URL("../../../data/campaigns/", import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
 
@@ -558,7 +558,7 @@ describe("陣営ごとの補充と季節", () => {
     expect(avg("red")).toBeCloseTo(0.5, 5);
   });
 
-  it("期待挙動:季節が来ると、戦闘の地図の地形の傾向が置き換わり、始めの地面がぬかるむ。作戦地図に季節の名前が出る", () => {
+  it("期待挙動:季節が来ると、戦闘の地図の地形の傾向が置き換わり、始めの地面がぬかるむ。戦役地図に季節の名前が出る", () => {
     const d = CampaignDefSchema.parse({
       ...json("campaigns/exercise-river.json"),
       seasons: [{ stage: 2, name: "泥濘の季節", biomes: { "western-farmland": "ardennes-winter" }, ground: { mud: 0.7 } }],

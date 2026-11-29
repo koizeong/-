@@ -100,7 +100,7 @@ h4 { margin: 8px 0 4px; font-size: 13px; }
 .fights .nums { display: flex; flex-wrap: wrap; gap: 8px; }
 .bad-text { color: #c0392b; }
 
-/* 開始画面(作戦地図・軍の書類風) */
+/* 開始画面(戦役地図・軍の書類風) */
 .paper {
   --paper: #ece3cc;
   --paper-dark: #d9cba6;
@@ -145,6 +145,7 @@ h4 { margin: 8px 0 4px; font-size: 13px; }
 .title-sheet { position: relative; width: min(560px, 100%); padding: 48px 40px 28px; background: #f4ecd6; border: 1px solid var(--rule); box-shadow: 0 1px 0 #fff8 inset, 0 12px 30px rgba(60, 40, 10, 0.25); text-align: center; }
 .title-sheet::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--rule); pointer-events: none; }
 .title-sheet h1 { font-size: 30px; letter-spacing: 0.18em; margin: 18px 0 6px; font-weight: 700; }
+.title-sheet h1 .title-en { display: block; font-size: 13px; letter-spacing: 0.5em; font-weight: 600; margin-top: 4px; color: var(--ink-soft); }
 .title-sheet .subtitle { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.08em; margin: 0 0 28px; }
 .classified { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.4em; color: var(--stamp); border: 2px solid var(--stamp); padding: 2px 10px 2px 14px; transform: rotate(-3deg); opacity: 0.85; }
 .title-menu { display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: min(340px, 100%); margin: 0 auto; }
@@ -374,7 +375,7 @@ ol.chronicle li.lost, ol.chronicle li.unitLost { color: var(--stamp); }
   max-width: 960px;
 }
 
-/* キャンペーン(作戦地図) */
+/* 戦役(戦役地図) */
 .campaigns .campaign-card { margin: 10px 0; }
 .campaigns .campaign-card .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .campaign-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 8px; }

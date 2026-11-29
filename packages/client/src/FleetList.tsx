@@ -6,7 +6,7 @@ import { unitLabel as label } from "./names.js";
 import { TaskForceControls, taskForceName } from "./TaskForce.js";
 
 /**
- * 海戦のある試合の自軍の一覧。艦は1隻ずつのユニットだが、ふだんは戦隊ごとに動かすので、一覧も戦隊(任務部隊の下の群)ごとにまとめる。
+ * 海戦のある戦闘の自軍の一覧。艦は1隻ずつの部隊だが、ふだんは戦隊ごとに動かすので、一覧も戦隊(任務部隊の下の群)ごとにまとめる。
  * - 戦隊の行を押すと、その戦隊(旗艦)を選ぶ。▸ で艦の一覧(浮力・火災・浸水)を開く。艦を戦隊から離すのは戦隊の欄の「切り離す」
  * - 航空隊は母艦ごと・陸の飛行場ごとにまとめ、いつも見せる(出撃の命令をいちばんよく出すので)
  * - 陸の部隊(島の守備隊など)は最後にまとめる
@@ -43,7 +43,7 @@ function tfNote(id: string, top: string, view: SideView, info: ScenarioInfo): st
   return m.sortie ? `${role}・突撃中・` : `${role}・`;
 }
 
-/** 航空隊の機数(編成表の機数 × 戦力) */
+/** 航空隊の機数(編制表の機数 × 戦力) */
 export function aircraftOf(u: OwnUnitView, info: ScenarioInfo): number {
   const full = info.fleet?.airToes[u.toe]?.aircraft ?? 0;
   return Math.round(full * u.strength);
@@ -62,7 +62,7 @@ export function FleetUnitList({ game }: { game: Game }) {
   const ships = own.filter((u) => isShip(u));
   const air = own.filter((u) => isAir(u));
   const land = own.filter((u) => !isShip(u) && !isAir(u));
-  // 戦隊がないとき(前の仕組みの試合)は、上級部隊ごとにまとめる
+  // 戦隊がないとき(前の仕組みの戦闘)は、上級部隊ごとにまとめる
   const loose = ships.filter((u) => !inSquadron.has(u.id));
   // 上級部隊の木:戦隊の親(任務部隊)ごとに見出しを置く
   const parentOf = (fid: string) => info.formations[fid]?.parent;
@@ -72,7 +72,7 @@ export function FleetUnitList({ game }: { game: Game }) {
   for (const [id, sq] of squadrons) {
     if (sq.retiring) continue;
     // 任務部隊に入っている戦隊はその任務部隊の下に。戦隊を離れた艦(上級部隊ではない、1隻の戦隊)は「戦隊を離れた艦」、
-    // 任務部隊を使う試合で、どの任務部隊にも入っていない戦隊は「独立の戦隊」
+    // 任務部隊を使う戦闘で、どの任務部隊にも入っていない戦隊は「独立の戦隊」
     const tfOf = Object.entries(view.taskForces ?? {}).find(([, t]) => t.side === info.mySide && t.squadrons.includes(id))?.[0];
     const top = tfOf ?? (!info.formations[id] ? "~detached" : view.taskForces ? "~independent" : (parentOf(id) ?? ""));
     groups.set(top, [...(groups.get(top) ?? []), [id, sq]]);
@@ -225,7 +225,7 @@ export function FleetUnitList({ game }: { game: Game }) {
 /** 出す機数の下書き(航空隊ID → 機数)。命令を出す前に決めておき、地図を押して命令を作るときに添える */
 export const airSendDraft = new Map<string, number>();
 
-/** 時刻の表示(試合の始めからの秒 → 時:分) */
+/** 時刻の表示(戦闘の始めからの秒 → 時:分) */
 type Clock = (sec: number) => string;
 
 /** 直衛で守るものの位置:部隊か、戦隊・任務部隊の隷下の空母(なければ最初の艦)。サーバーの capAnchor と同じ決め方 */
@@ -457,7 +457,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
 }
 
 /**
- * 兵装の積み替え(航空隊の編成表の loadouts):今の兵装と、選べる兵装のボタン。母艦・飛行場で待機・積み直し中の隊だけ積み替えられ、
+ * 兵装の積み替え(航空隊の編制表の loadouts):今の兵装と、選べる兵装のボタン。母艦・飛行場で待機・積み直し中の隊だけ積み替えられ、
  * 積み替えの間は出られない(隊まるごと)。積み替え中の隊を載せた空母は、爆弾が当たると誘爆しやすい
  */
 function LoadoutRow({ game, u, clock }: { game: Game; u: OwnUnitView; clock: Clock }) {

@@ -24,8 +24,8 @@ export interface CustomizationBudget {
 }
 
 /**
- * 配属:部隊 from の編成表の要素 element(中隊など)を1つ、部隊 to に付ける(戦いの前に決める。途中の付け替えはない)。
- * 付けた中隊は to の編成表の要素になり、同じ部隊として動き撃ち合う(歩兵連隊に突撃砲中隊を付けるなど)。
+ * 配属:部隊 from の編制表の要素 element(中隊など)を1つ、部隊 to に付ける(戦いの前に決める。途中の付け替えはない)。
+ * 付けた中隊は to の編制表の要素になり、同じ部隊として動き撃ち合う(歩兵連隊に突撃砲中隊を付けるなど)。
  * 補給の携行備蓄・燃料の消費も、中隊の耐久の割合だけ移る
  */
 export interface Attachment {
@@ -82,17 +82,17 @@ function customizeSides(
   if (!base.ok) return base;
   const { ctx } = base.value;
   const dev = ctx.rules.development;
-  if (!dev) return { ok: false, errors: ["このシナリオのルールパックでは装備編成ができません"] };
+  if (!dev) return { ok: false, errors: ["この作戦のルールパックでは装備編成ができません"] };
 
   let weapons = ctx.weapons;
   let toes = ctx.toes;
   const errors: string[] = [];
   for (const [side, c] of Object.entries(perSide)) {
     if (!def.customization[side]) {
-      errors.push(`陣営 "${side}" はこのシナリオで部隊を差し替えられません`);
+      errors.push(`陣営 "${side}" はこの作戦で部隊を差し替えられません`);
       continue;
     }
-    // テンプレートの元の編成表はシナリオの編成表だけ(相手の持ち込みを元にはできない)
+    // テンプレートの元の編制表はシナリオの編制表だけ(相手の持ち込みを元にはできない)
     const applied = applyBundle(c.bundle, dev, weapons, { ...ctx.toes, toes: { ...ctx.toes.toes } }, ctx.branches, prefixOf(side));
     if (!applied.ok) {
       errors.push(...applied.errors);
@@ -200,7 +200,7 @@ function customizeSides(
       if (t.branch !== ctx.toes.toes[orig.toe]!.branch) errors.push(`${unitId}: 兵科が違うテンプレートには差し替えられません(${ctx.branches.branches[t.branch]?.name ?? t.branch})`);
       toeOf.set(unitId, prefixOf(side) + tplId);
     }
-    // 配属:差し替えの後の編成表から、中隊を移す
+    // 配属:差し替えの後の編制表から、中隊を移す
     const attached = attach(perSide[side]!.attachments ?? [], side, allowed);
     if (!attached) continue;
     // 点数:差し替えてよい部隊の元の点数の合計 × 倍率が上限(配属は移すだけなので、合計はほぼ変わらない)
@@ -217,12 +217,12 @@ function customizeSides(
   }
   if (errors.length > 0) return { ok: false, errors };
 
-  // 持ち込みの武器・編成表だけを別のパックにして、シナリオのパックの後ろに重ねる
+  // 持ち込みの武器・編制表だけを別のパックにして、シナリオのパックの後ろに重ねる
   const pick = <T>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([k]) => k.startsWith(USER_PREFIX)));
   const list = (x: string | string[]) => (typeof x === "string" ? [x] : x);
   const next: ScenarioFile = {
     ...def,
-    // 差し替えた後のシナリオでは、編成の選択はもう使えない(選択は元の編成表に対して書かれている)
+    // 差し替えた後のシナリオでは、編成の選択はもう使えない(選択は元の編制表に対して書かれている)
     presets: {},
     packs: { ...def.packs, weapons: [...list(def.packs.weapons), USER_PACK], toe: [...list(def.packs.toe), USER_PACK] },
     units: def.units.filter((u) => !removed.has(u.id)).map((u) => (toeOf.has(u.id) ? { ...u, toe: toeOf.get(u.id)! } : u)),
@@ -239,7 +239,7 @@ function customizeSides(
   return { ok: true, value: { scenario: built.value, budgets } };
 }
 
-/** 配属に出せる部隊か:編成表の attachable があればそれ、なければ兵科の決まり(fromBranches) */
+/** 配属に出せる部隊か:編制表の attachable があればそれ、なければ兵科の決まり(fromBranches) */
 export function canAttachFrom(toe: Pick<Toe, "branch" | "attachable">, rule: { fromBranches: readonly string[] }): boolean {
   return toe.attachable ?? rule.fromBranches.includes(toe.branch);
 }

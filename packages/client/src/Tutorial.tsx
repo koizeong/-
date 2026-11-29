@@ -40,7 +40,7 @@ export function TutorialCoach({ game }: { game: Game }) {
         <span className="muted">
           手引き {t.step + 1} / {t.def.steps.length}
         </span>
-        <button className="tut-close" onClick={game.closeTutorial} title="手引きを閉じる(試合は続く)" aria-label="手引きを閉じる">
+        <button className="tut-close" onClick={game.closeTutorial} title="手引きを閉じる(戦闘は続く)" aria-label="手引きを閉じる">
           ×
         </button>
       </div>

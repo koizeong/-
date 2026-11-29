@@ -1,6 +1,6 @@
 {
   "id": "be",
-  "notes": "ベルギー軍の実数の編成表(1940年)。根拠は docs/research/equipment-be.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_be.py",
+  "notes": "ベルギー軍の実数の編制表(1940年)。根拠は docs/research/equipment-be.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_be.py",
   "toes": {
     "be-ir-1940": {
       "name": "歩兵連隊(ベルギー1940)",

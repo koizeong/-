@@ -2,7 +2,7 @@ import { Rng } from "@brigade/sim-core";
 import { z } from "zod";
 import { CampaignDefSchema, type CampaignDef } from "./schema.js";
 
-/** 自動生成のキャンペーンの決まり(data/generators/campaigns.json) */
+/** 自動生成の戦役の決まり(data/generators/campaigns.json) */
 export const CampaignGeneratorSchema = z.object({
   description: z.string().optional(),
   sizes: z.record(
@@ -28,7 +28,7 @@ export const CampaignGeneratorSchema = z.object({
     z.object({
       startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       daysPerStage: z.number().int().positive(),
-      /** 陣営 → 型 → 名前と隷下の部隊(編成表のキー) */
+      /** 陣営 → 型 → 名前と隷下の部隊(編制表のキー) */
       formations: z.record(z.string(), z.record(z.string(), z.object({ name: z.string(), units: z.array(z.string()).min(1) }))),
     }),
   ),
@@ -43,7 +43,7 @@ export interface CampaignSpec {
 
 const ID_PREFIX = "gencamp";
 
-/** 自動生成のキャンペーンの ID(gencamp:大きさ:編成:シード) */
+/** 自動生成の戦役の ID(gencamp:大きさ:編成:シード) */
 export function campaignSpecId(spec: CampaignSpec): string {
   return `${ID_PREFIX}:${spec.size}:${spec.era}:${spec.seed}`;
 }
@@ -65,7 +65,7 @@ function pick<T extends string>(rng: Rng, weights: Record<T, number>): T {
 }
 
 /**
- * シードからキャンペーンを作る。地域を columns 列 × rows 行に並べ、西の端の1地域を1つ目の陣営、東の端を2つ目の陣営の補給の源にする。
+ * シードから戦役を作る。地域を columns 列 × rows 行に並べ、西の端の1地域を1つ目の陣営、東の端を2つ目の陣営の補給の源にする。
  * 真ん中の列は誰のものでもなく、そこから西は1つ目、東は2つ目の陣営のもの。結び・地形の傾向・師団・旅団の置き場所は
  * 西半分で決めて東へ鏡写しにする(どちらの陣営にも有利にしない)。sides は編成(era)の陣営の並び
  */
@@ -73,7 +73,7 @@ export function generateCampaign(spec: CampaignSpec, gen: CampaignGenerator, sid
   const size = gen.sizes[spec.size];
   const era = gen.eras[spec.era];
   if (!size) throw new Error(`大きさ "${spec.size}" がありません`);
-  if (!era) throw new Error(`編成 "${spec.era}" にはキャンペーンの決まりがありません`);
+  if (!era) throw new Error(`編成 "${spec.era}" には戦役の決まりがありません`);
   if (sides.length !== 2) throw new Error("陣営は2つにしてください");
   const [A, B] = sides as [{ id: string; name: string }, { id: string; name: string }];
   for (const s of sides) if (!era.formations[s.id]) throw new Error(`陣営 "${s.id}" の師団・旅団の型がありません`);

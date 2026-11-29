@@ -2,22 +2,22 @@ import { distanceKm, wingDef } from "./air.js";
 import { campaignRulesId, campaignToes as campaignToesOf, type CampaignBattle, type CampaignEnv, type CampaignState } from "./campaign.js";
 import type { CampaignDef } from "./schema.js";
 
-/** 海戦に出る陸の航空隊の、盤上の航空隊のユニット1つ */
+/** 海戦に出る陸の航空隊の、盤上の航空隊の部隊1つ */
 export interface LandAirUnit {
   id: string;
   side: string;
   wing: string;
   kind: "fighter" | "strike" | "scout";
   toe: string;
-  /** このユニットの機数(編成表の機数 × strength) */
+  /** この部隊の機数(編制表の機数 × strength) */
   planes: number;
   strength: number;
   airfield: { name: string; bearingDeg: number; distanceM: number };
 }
 
 /**
- * 海戦に出る陸の航空隊を、盤上の航空隊(空母の艦載機と同じ仕組み)のユニットに直す。航空隊の基地は地図の外の飛行場
- * (海域から見た方位と、作戦地図の上の距離)。機数 = 編隊の数 × 1編隊の機数 × 出す割合 を、編成表の機数ごとのユニットに分ける
+ * 海戦に出る陸の航空隊を、盤上の航空隊(空母の艦載機と同じ仕組み)の部隊に直す。航空隊の基地は地図の外の飛行場
+ * (海域から見た方位と、戦役地図の上の距離)。機数 = 編隊の数 × 1編隊の機数 × 出す割合 を、編制表の機数ごとの部隊に分ける
  * (最後の1つは端数の戦力)。攻撃機のある航空隊には索敵機を1つ足す(機数には数えない)
  */
 export function landAirUnits(def: CampaignDef, state: CampaignState, battle: CampaignBattle, env: CampaignEnv): LandAirUnit[] {
@@ -60,15 +60,15 @@ export function landAirUnits(def: CampaignDef, state: CampaignState, battle: Cam
 
 /**
  * 海域での戦闘の戦術シナリオ(海戦。海だけの地図)。陣営の並びの先の陣営が西、後の陣営が東から、gapKm 離れて向かい合う。
- * 艦は1隻ずつのユニットで、艦隊の戦隊(艦の squadron)ごとに上級部隊にする。航空隊は母艦に載せて置く。勝敗は敵に与えた損耗(決定的 35%・限定 15%。仮置き)。
- * 天候は晴れのまま(曇ると航空隊が飛べないので、海戦の手触りを保つ)。空母のいない海戦は種で夜に始めることがあり(naval.nightShare)、海の局地のスコールを置く。ID は camp:キャンペーン:段階:海域
+ * 艦は1隻ずつの部隊で、艦隊の戦隊(艦の squadron)ごとに上級部隊にする。航空隊は母艦に載せて置く。勝敗は敵に与えた損耗(決定的 35%・限定 15%。仮置き)。
+ * 天候は晴れのまま(曇ると航空隊が飛べないので、海戦の手触りを保つ)。空母のいない海戦は種で夜に始めることがあり(naval.nightShare)、海の局地のスコールを置く。ID は camp:戦役:段階:海域
  */
 /** 制海の目標の円の半径(地図の短い辺に対する割合。仮置き) */
 const SEA_CONTROL_RADIUS_SHARE = 0.25;
 
 export function navalBattleFile(def: CampaignDef, state: CampaignState, battle: CampaignBattle, env: CampaignEnv, seed: number): Record<string, unknown> {
   const n = def.naval;
-  if (!n) throw new Error("このキャンペーンには海戦の決まり(naval)がありません");
+  if (!n) throw new Error("この戦役には海戦の決まり(naval)がありません");
   const era = env.generator.eras[def.era];
   if (!era) throw new Error(`編成 "${def.era}" がありません`);
   const flat = (x: string | string[]) => (Array.isArray(x) ? x : [x]);
@@ -93,14 +93,14 @@ export function navalBattleFile(def: CampaignDef, state: CampaignState, battle: 
   // 種ごとに、両艦隊の南北の位置を少しずらす(毎回同じ形にならないように)
   const shift = ((seed % 21) - 10) * 1000;
   const units: Record<string, unknown>[] = [];
-  // 表示名:艦隊の名前と編成表の名前の頭(「空母の戦隊」など)
+  // 表示名:艦隊の名前と編制表の名前の頭(「空母の戦隊」など)
   const toes = campaignToesOf(def, env);
   const nameOf = (id: string) => {
     const u = state.units[id]!;
     const f = def.formations.find((x) => x.id === u.formation)?.name ?? u.formation;
     return `${f}・${(toes[u.toe]?.name ?? u.toe).split("(")[0]}`;
   };
-  // 戦隊:艦隊(キャンペーンの師団・旅団の形)ごとに、艦の squadron の名前で分ける(省略は艦隊で1つ)。先に書いた艦が旗艦。
+  // 戦隊:艦隊(戦役の師団・旅団の形)ごとに、艦の squadron の名前で分ける(省略は艦隊で1つ)。先に書いた艦が旗艦。
   // 戦隊は縦に間を空けて並べ、戦隊の中は旗艦の後ろへ 600m 間隔の一列(単縦陣の持ち場)に置く。航空隊は母艦に載せる
   const formations: Record<string, { name: string; side: string; parent?: string; units: string[] }> = {};
   sideIds.forEach((side, i) => {
@@ -160,8 +160,8 @@ export function navalBattleFile(def: CampaignDef, state: CampaignState, battle: 
   return {
     id: `camp:${def.id}:${state.stage}:${battle.region}`,
     name: `${region.name}の${battle.airRaid ? "空襲" : night ? "夜戦" : "海戦"}`,
-    description: `キャンペーン「${def.name}」の段階 ${state.stage} の海戦(${date} ごろ)。${region.name}の制海権を争う。自動で作った海だけの戦場`,
-    notes: "キャンペーンの海戦(packages/campaign/src/naval.ts)。配置・勝敗の閾値は仮置き",
+    description: `戦役「${def.name}」の段階 ${state.stage} の海戦(${date} ごろ)。${region.name}の制海権を争う。自動で作った海だけの戦場`,
+    notes: "戦役の海戦(packages/campaign/src/naval.ts)。配置・勝敗の閾値は仮置き",
     packs: { rules: campaignRulesId(def, env), branches: env.generator.eras[def.era]?.branches ?? env.generator.branches, weapons: [...flat(era.weapons), ...n.weapons], toe: [...flat(era.toe), ...n.toe] },
     sides: def.sides.map((s) => ({ id: s.id, name: s.name })),
     time: { turnSeconds: n.turnMinutes * 60, stepSeconds: 60, startHour: night ? n.nightStartHour : 6 },

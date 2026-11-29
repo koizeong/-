@@ -12,14 +12,14 @@ import { trainingOf } from "./training.js";
 import { cloneUnit, type Unit } from "./unit.js";
 
 /**
- * 阻止圏:展開済みで潰走していないユニットが周囲に持つ。
- * 敵の阻止圏の中で、そのユニットに近づく動き(すり抜け・通過・肉薄)は、突破判定に勝たないとできない。
+ * 阻止圏:展開済みで潰走していない部隊が周囲に持つ。
+ * 敵の阻止圏の中で、その部隊に近づく動き(すり抜け・通過・肉薄)は、突破判定に勝たないとできない。
  * 離れる動きは止められない。
  */
 export interface HoldingZone {
   /**
-   * ステップ開始時のユニットの写し。処理順で結果が変わらないよう、ステップの間は固定する
-   * (同じステップで先に動いたユニットの陣地が0に戻っても、阻止の力はステップ開始時のまま)
+   * ステップ開始時の部隊の写し。処理順で結果が変わらないよう、ステップの間は固定する
+   * (同じステップで先に動いた部隊の陣地が0に戻っても、阻止の力はステップ開始時のまま)
    */
   unit: Unit;
   pos: Vec2;
@@ -67,12 +67,12 @@ export function breakthroughPower(u: Unit, ctx: SimContext): number {
   return toeHitPoints(toe) * u.strength * (1 + b.armorBonus * armorNow(u, ctx)) * condition * mode * stance.breakthroughMultiplier * trainingOf(u, ctx.rules).breakthroughMultiplier;
 }
 
-/** 編成表の組ごとの対装甲の度合い(阻止する側の編成表 → 突破する側の編成表 → 度合い) */
+/** 編制表の組ごとの対装甲の度合い(阻止する側の編制表 → 突破する側の編制表 → 度合い) */
 const antiArmorCache = new WeakMap<SimContext["weapons"], WeakMap<Toe, WeakMap<Toe, number>>>();
 
 /**
  * 阻止する側が、突破する側の装甲をどれだけ撃てるか(0〜1。1なら割り引かない)。
- * 編成表どうしの値で見る(今の損耗の具合は見ない)。突破する側の正面の装甲厚と、阻止する側の武器の貫通力も効く
+ * 編制表どうしの値で見る(今の損耗の具合は見ない)。突破する側の正面の装甲厚と、阻止する側の武器の貫通力も効く
  */
 export function antiArmorFactor(holder: Unit, mover: Unit, ctx: SimContext): number {
   const a = ctx.rules.breakthrough.antiArmor;
@@ -176,7 +176,7 @@ export type ZoneCheck = { blockedBy: Unit } | { blockedBy: null; breaching: Unit
  * from → to の動きを、敵の阻止圏で判定する。
  * 阻止圏の中でその敵に近づく動きだけが判定の対象。1つでも突破できなければ止まる。
  * 肉薄(closeAssaultM):目的地がその敵の阻止圏の中にあれば、敵から closeAssaultM までは判定なしで近づける(approaching)。
- * 潰走中のユニットも判定する(離れる動きは止めないので逃げられるが、敵中は突っ切れない。包囲されれば投降する)
+ * 潰走中の部隊も判定する(離れる動きは止めないので逃げられるが、敵中は突っ切れない。包囲されれば投降する)
  */
 export function checkZones(mover: Unit, from: Vec2, to: Vec2, zones: readonly HoldingZone[], ctx: SimContext): ZoneCheck {
   const breaching: Unit[] = [];

@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
-// キャンペーンの航空隊と艦隊を画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-campaign-air.mjs [スクリーンショットの出力先]
-// 表紙 → キャンペーン → 演習:海峡(青軍)→ 艦隊を海峡へ・第1歩兵師団を渡河点へ → 確定 → 航空の命令(攻撃航空団を海峡の戦闘へ)→ 確定
-// → 海峡の海戦を指揮 → 1ターン → 作戦地図へ → 残りを AI に任せて次の段階へ(段階の結果に航空の記録)
+// 戦役の航空隊と艦隊を画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-campaign-air.mjs [スクリーンショットの出力先]
+// 表紙 → 戦役 → 演習:海峡(青軍)→ 艦隊を海峡へ・第1歩兵師団を渡河点へ → 確定 → 航空の命令(攻撃航空団を海峡の戦闘へ)→ 確定
+// → 海峡の海戦を指揮 → 1ターン → 戦役地図へ → 残りを AI に任せて次の段階へ(段階の結果に航空の記録)
 import { mkdirSync } from "node:fs";
 const out = process.argv[2] ?? "test-results";
 mkdirSync(out, { recursive: true });

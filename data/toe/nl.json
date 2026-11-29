@@ -1,6 +1,6 @@
 {
   "id": "nl",
-  "notes": "オランダ軍の実数の編成表(1940年)。根拠は docs/research/equipment-nl.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_nl.py",
+  "notes": "オランダ軍の実数の編制表(1940年)。根拠は docs/research/equipment-nl.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_nl.py",
   "toes": {
     "nl-ir-1940": {
       "name": "歩兵連隊(オランダ1940)",

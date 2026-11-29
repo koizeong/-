@@ -16,14 +16,14 @@ const ERAS: { id: string; name: string; from: number; to: number }[] = [
   { id: "1950", name: "朝鮮戦争(1950〜53)", from: 1950, to: 1953 },
 ];
 
-/** 編成表の名前の年(「独1939〜41」など)から時期を読む */
+/** 編制表の名前の年(「独1939〜41」など)から時期を読む */
 function toeYear(name: string): number | null {
   const m = /(19\d\d)/.exec(name);
   return m ? Number(m[1]) : null;
 }
 
 /**
- * 装備と編制の図鑑:国ごとに、編成表(線図)と装備品(札)を眺める。時期で絞れる
+ * 装備と編制の図鑑:国ごとに、編制表(線図)と装備品(札)を眺める。時期で絞れる
  */
 export function CatalogScreen() {
   const cat = useCatalog();
@@ -168,7 +168,7 @@ export function CatalogScreen() {
   );
 }
 
-/** 編成表の線図を、画面の上に重ねて開く(作戦命令の戦闘序列・試合のユニットの欄から) */
+/** 編制表の線図を、画面の上に重ねて開く(作戦命令の戦闘序列・戦闘の部隊の欄から) */
 export function OrgModal({ toeId, strength, title, onClose }: { toeId: string; strength?: number; title?: string; onClose: () => void }) {
   const cat = useCatalog();
   const [item, setItem] = useState<string | null>(null);

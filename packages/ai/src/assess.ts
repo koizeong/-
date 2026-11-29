@@ -20,9 +20,9 @@ export interface Assessment {
   threats: ContactView[];
   /** 敵がいると考える方向の中心 */
   enemyCentroid: Vec2;
-  /** 自陣営の後方の基準点(自軍ユニットの重心を、敵と反対側へずらした点) */
+  /** 自陣営の後方の基準点(自軍部隊の重心を、敵と反対側へずらした点) */
   rear: Vec2;
-  /** 弱ったユニットが下がって休む場所(自陣営の集積所のうち敵から最も遠いもの。なければ後方) */
+  /** 弱った部隊が下がって休む場所(自陣営の集積所のうち敵から最も遠いもの。なければ後方) */
   restPoint: Vec2;
   /**
    * 敵を削る意欲(0〜1)。自陣営の勝利条件に「敵の損耗率」があるときだけ0より大きく、
@@ -145,7 +145,7 @@ export function nearestThreat(p: Vec2, threats: readonly ContactView[]): Contact
   return best;
 }
 
-/** 直接射撃の射程(編成表から) */
+/** 直接射撃の射程(編制表から) */
 export function directRange(toe: string, ctx: SimContext): number {
   return toeDirectMaxRange(ctx.toes.toes[toe]!, ctx.weapons);
 }

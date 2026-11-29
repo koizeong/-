@@ -84,7 +84,7 @@ import { cloneUnit, createUnit, type Unit } from "./unit.js";
 /** 部隊1つの戦果 */
 export interface CombatCredit {
   side: string;
-  /** 敵に失わせた戦力(相手の編成表の耐久 × 失った戦力の割合の合計) */
+  /** 敵に失わせた戦力(相手の編制表の耐久 × 失った戦力の割合の合計) */
   dealt: number;
   /** 撃破・撃沈・撃墜した数(いちばん多く損害を与えた部隊に数える) */
   kills: number;
@@ -130,8 +130,8 @@ export interface GameState {
    */
   lastFire?: { attackerId: string; targetId: string; strength: number }[];
   /**
-   * 部隊ごとの戦果(戦闘詳報・キャンペーンの総括の MVP に使う。霧のフィルタは見せない)。
-   * dealt は敵に失わせた戦力(相手の編成表の耐久 × 失った戦力の割合)、kills は撃破・撃沈・撃墜の数
+   * 部隊ごとの戦果(戦闘詳報・戦役の総括の MVP に使う。霧のフィルタは見せない)。
+   * dealt は敵に失わせた戦力(相手の編制表の耐久 × 失った戦力の割合)、kills は撃破・撃沈・撃墜の数
    */
   ledger?: Record<string, CombatCredit>;
   /** 部隊ごとの、最後に撃った部隊とその重み(火災・浸水・投降など撃った部隊のいない損害を、その部隊に数える) */
@@ -142,7 +142,7 @@ export interface GameState {
   smoke?: { x: number; y: number; leftSec: number }[];
   /** 規定ターンより前に決着した(全滅・撤退)。isGameOver が true になる */
   ended?: boolean;
-  /** 脱出路から撤退して戦場を去った部隊(去ったときの状態。キャンペーンへ持ち越す) */
+  /** 脱出路から撤退して戦場を去った部隊(去ったときの状態。戦役へ持ち越す) */
   escaped?: Unit[];
   /** 1部隊でも撤退した陣営(その陣営は負け=相手の決定的勝利になる) */
   retreatedSides?: string[];
@@ -165,7 +165,7 @@ export interface GameState {
   /** 予約済みの艦砲射撃と、陣営ごとのその日の残りの回数 */
   navalMissions: NavalMission[];
   navalLeft: Record<string, number>;
-  /** ユニットID → 直前の補給で使った補給路(つながっていたユニットだけ) */
+  /** 部隊ID → 直前の補給で使った補給路(つながっていた部隊だけ) */
   supplyRoutes: Record<string, SupplyRoute>;
   /** 陣営ごとの、その日の残りの斥候の回数(載っていない陣営は満タン) */
   patrolsLeft: Record<string, number>;
@@ -173,9 +173,9 @@ export interface GameState {
   phase: "day" | "night";
   /** これから解決するターンが暗い時間(darkTurns)か。航空隊は発進できない(両陣営に公開) */
   dark?: boolean;
-  /** 架空の指揮官を付け直す種(試合の種。省略はシナリオの既定の人) */
+  /** 架空の指揮官を付け直す種(戦闘の種。省略はシナリオの既定の人) */
   commanderSeed?: number;
-  /** 陣営ごとの、これまでに加わった総戦力(開始時 + 到着した増援。編成表の耐久 × 戦力)。損耗率の分母 */
+  /** 陣営ごとの、これまでに加わった総戦力(開始時 + 到着した増援。編制表の耐久 × 戦力)。損耗率の分母 */
   forceTotals: Record<string, number>;
   /** 陣営ごとの、自陣営の損耗率(ターン終了時の値。霧のフィルタでは自陣営の分だけ見せる) */
   ownLoss: Record<string, number>;
@@ -260,14 +260,14 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "shipRejoined" }
   | { t: number; unitId: string; type: "flagshipChanged"; from: string }
   | { t: number; unitId: string; type: "entrenchmentChanged"; from: number; to: number }
-  /** このユニットが新たに敵と接触した */
+  /** この部隊が新たに敵と接触した */
   | { t: number; unitId: string; type: "contact" }
   | { t: number; unitId: string; type: "conditionalTriggered"; condition: Condition["type"] }
   /** 戦隊の反応が発動した(unitId は戦隊の先導の艦) */
   | { t: number; unitId: string; type: "seaReaction"; when: "enemyShipSeen" | "shipDamaged"; then: "engage" | "withdraw" | "torpedoAttack" }
-  /** このユニットが撃った(at は目標の位置。目標のIDは霧のため載せない) */
+  /** この部隊が撃った(at は目標の位置。目標のIDは霧のため載せない) */
   | { t: number; unitId: string; type: "fired"; at: Vec2 }
-  /** このユニットが撃たれた。各ゲージの変化量 */
+  /** この部隊が撃たれた。各ゲージの変化量 */
   | { t: number; unitId: string; type: "hit"; strength: number; suppression: number; morale: number }
   /** 燃料切れで動けなかった(ターンに1回まで) */
   | { t: number; unitId: string; type: "outOfFuel" }
@@ -275,11 +275,11 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "fireHalted" }
   /** 敵の阻止圏で止められた(ターンに1回まで。相手のIDは霧のため載せない) */
   | { t: number; unitId: string; type: "blocked" }
-  /** このユニットが敵の阻止圏を突破した(相手ごとにターンに1回) */
+  /** この部隊が敵の阻止圏を突破した(相手ごとにターンに1回) */
   | { t: number; unitId: string; type: "breakthrough" }
-  /** このユニットの阻止圏が敵に突破された(相手ごとにターンに1回) */
+  /** この部隊の阻止圏が敵に突破された(相手ごとにターンに1回) */
   | { t: number; unitId: string; type: "breached" }
-  /** このユニットが敵の集積所を奪った */
+  /** この部隊が敵の集積所を奪った */
   | { t: number; unitId: string; type: "depotCaptured"; depotId: string }
   /** 補給路のつながりが変わった */
   | { t: number; unitId: string; type: "supplyStatus"; supplied: boolean }
@@ -345,7 +345,7 @@ export type HqEvent =
   | { t: number; side: string; type: "closeAirSupport"; unitId: string }
   /** 空挺部隊が降りた(at は降りた地点、strengthLoss は降下で失った戦力) */
   | { t: number; side: string; type: "airborneLanded"; unitId: string; at: Vec2; strengthLoss: number; intercepted: boolean }
-  /** 死守していたユニットを失い、陣営の全ユニットの士気が下がった */
+  /** 死守していた部隊を失い、陣営の全部隊の士気が下がった */
   | { t: number; side: string; type: "lastStandLost"; unitId: string; morale: number }
   | { t: number; side: string; type: "airDrop"; target: Vec2; receiver: string | null; ammoT: number; fuelT: number }
   /** 橋の爆破(success:成功したか。reason:頼んだ後に橋のそばの部隊がいなくなったなど、試せなかった理由) */
@@ -355,7 +355,7 @@ export type HqEvent =
   /** 対砲兵戦:敵の砲兵が砲撃を撃ち始め、その位置(at)を標定した */
   | { t: number; side: string; type: "batteryLocated"; at: Vec2 };
 
-/** 陣営に関わる公開イベント(目標の奪取など)。ユニットのイベントとは別に、両陣営へ送る */
+/** 陣営に関わる公開イベント(目標の奪取など)。部隊のイベントとは別に、両陣営へ送る */
 export type PublicEvent =
   | { t: number; type: "objectiveCaptured"; objectiveId: string; from: string | null; to: string }
   /** 次のターンの天候が変わった */
@@ -440,13 +440,13 @@ export interface TurnResult {
   flightTracks?: Record<string, FlightTrack>;
   shots: Shot[];
   impacts: Impact[];
-  /** [陣営][敵ユニットID] → 小ステップごとの探知段階(tracks と同じ長さ)。霧のフィルタに使う */
+  /** [陣営][敵部隊ID] → 小ステップごとの探知段階(tracks と同じ長さ)。霧のフィルタに使う */
   detections: Record<string, Record<string, DetectionLevel[]>>;
   rejectedOrders: RejectedOrder[];
   /** 弾いた戦隊の命令(海戦) */
   rejectedSeaOrders?: SeaOrderRejection[];
   rejectedHqCommands: RejectedHqCommand[];
-  /** このターンに除去されたユニット(除去時点の状態)。state.units には含まれない */
+  /** このターンに除去された部隊(除去時点の状態)。state.units には含まれない */
   destroyed: Unit[];
   publicEvents: PublicEvent[];
   hqEvents: HqEvent[];
@@ -495,7 +495,7 @@ export function startScenario(units: readonly Unit[], seed: number, ctx: SimCont
   const s = newGameState(units, seed, depots, initialHolders(ctx.scenario), initialWeather(ctx));
   s.airSortiesLeft = initialAirSorties(ctx);
   if (isDarkTurn(ctx.scenario, 1)) s.dark = true;
-  // 架空の指揮官は試合の種で付け直す
+  // 架空の指揮官は戦闘の種で付け直す
   if (ctx.autoCommanderSource) s.commanderSeed = seed;
   s.airGroups = initialAirGroups(ctx);
   s.airControl = baseAirControl(ctx);
@@ -553,8 +553,8 @@ export function validateContext(ctx: SimContext, units: readonly Unit[], depots:
     if (!(u.stance in rules.stances)) errors.push(`${u.id}: 姿勢 "${u.stance}" がルールパックにありません`);
     if (u.training !== undefined && !(u.training in rules.training.levels)) errors.push(`${u.id}: 練度 "${u.training}" がルールパックにありません`);
     const toe = ctx.toes.toes[u.toe];
-    if (!toe) errors.push(`${u.id}: 編成表 "${u.toe}" が編成パックにありません`);
-    else if (toe.branch !== u.branch) errors.push(`${u.id}: 兵科 "${u.branch}" が編成表の兵科 "${toe.branch}" と一致しません`);
+    if (!toe) errors.push(`${u.id}: 編制表 "${u.toe}" が編制パックにありません`);
+    else if (toe.branch !== u.branch) errors.push(`${u.id}: 兵科 "${u.branch}" が編制表の兵科 "${toe.branch}" と一致しません`);
   }
   for (const d of depots) {
     if (!ctx.roads.hasNode(d.nodeId)) errors.push(`集積所 ${d.id}: 道路ノード "${d.nodeId}" がありません`);
@@ -569,11 +569,11 @@ export function validateContext(ctx: SimContext, units: readonly Unit[], depots:
   const ids = new Set(units.map((u) => u.id));
   // まだ到着していない増援だけを調べる(到着済みのものは units に入っている)
   for (const r of ctx.scenario.reinforcements.filter((x) => x.turn > turn)) {
-    if (ids.has(r.id)) errors.push(`増援 ${r.id}: IDが既存のユニットと重複しています`);
+    if (ids.has(r.id)) errors.push(`増援 ${r.id}: IDが既存の部隊と重複しています`);
     ids.add(r.id);
     const toe = ctx.toes.toes[r.toe];
-    if (!toe) errors.push(`増援 ${r.id}: 編成表 "${r.toe}" が編成パックにありません`);
-    else if (r.branch !== undefined && toe.branch !== r.branch) errors.push(`増援 ${r.id}: 兵科 "${r.branch}" が編成表の兵科 "${toe.branch}" と一致しません`);
+    if (!toe) errors.push(`増援 ${r.id}: 編制表 "${r.toe}" が編制パックにありません`);
+    else if (r.branch !== undefined && toe.branch !== r.branch) errors.push(`増援 ${r.id}: 兵科 "${r.branch}" が編制表の兵科 "${toe.branch}" と一致しません`);
     if (r.training !== undefined && !(r.training in rules.training.levels)) errors.push(`増援 ${r.id}: 練度 "${r.training}" がルールパックにありません`);
   }
   if (ctx.fogDensity !== undefined && !(ctx.fogDensity in rules.fog.levels)) {
@@ -585,10 +585,10 @@ export function validateContext(ctx: SimContext, units: readonly Unit[], depots:
   for (const e of ctx.scenario.weather.schedule ?? []) {
     for (const w of [e.weather, ...(e.allowed ?? [])]) if (!(w in rules.weather.types)) errors.push(`天候の予定(${e.turn}ターン目)の "${w}" がルールパックにありません`);
   }
-  // 離脱は開始時だけ調べる(去った・失われたユニットは、その後のターンには残っていない)
+  // 離脱は開始時だけ調べる(去った・失われた部隊は、その後のターンには残っていない)
   if (turn <= 1) {
     for (const w of ctx.scenario.withdrawals) {
-      if (!ids.has(w.id)) errors.push(`離脱 ${w.id}: そのIDのユニット・増援がありません`);
+      if (!ids.has(w.id)) errors.push(`離脱 ${w.id}: そのIDの部隊・増援がありません`);
     }
   }
   if (!(ctx.scenario.weather.initial in rules.weather.types)) {
@@ -597,14 +597,14 @@ export function validateContext(ctx: SimContext, units: readonly Unit[], depots:
   return errors;
 }
 
-/** パック同士(編成表 → 武器・兵科)の参照を調べる */
+/** パック同士(編制表 → 武器・兵科)の参照を調べる */
 export function validatePacks(ctx: SimContext): string[] {
   const errors: string[] = [];
   for (const [id, toe] of Object.entries(ctx.toes.toes)) {
-    if (!(toe.branch in ctx.branches.branches)) errors.push(`編成表 ${id}: 兵科 "${toe.branch}" が兵科パックにありません`);
+    if (!(toe.branch in ctx.branches.branches)) errors.push(`編制表 ${id}: 兵科 "${toe.branch}" が兵科パックにありません`);
     for (const e of toe.elements) {
       for (const ref of e.weapons) {
-        if (!(ref.weapon in ctx.weapons.weapons)) errors.push(`編成表 ${id} / ${e.name}: 武器 "${ref.weapon}" が武器パックにありません`);
+        if (!(ref.weapon in ctx.weapons.weapons)) errors.push(`編制表 ${id} / ${e.name}: 武器 "${ref.weapon}" が武器パックにありません`);
       }
     }
   }
@@ -639,7 +639,7 @@ function deployedSpeedMps(u: Unit, ctx: SimContext): number {
 }
 
 /**
- * 帯(正面幅)を持つユニットか。展開済みで潰走していないユニットは、向きを変えるのに旋回の時間がかかる
+ * 帯(正面幅)を持つ部隊か。展開済みで潰走していない部隊は、向きを変えるのに旋回の時間がかかる
  * (縦隊・展開中・潰走中は点として扱い、向きはすぐ変わる)
  */
 function wheels(u: Unit, ctx: SimContext): boolean {
@@ -648,7 +648,7 @@ function wheels(u: Unit, ctx: SimContext): boolean {
 
 /**
  * 向き from から desired へ回る角度(度、時計回りが正。-180〜180)。ちょうど反対向きのときは 180
- * (回る向きは決めない。帯を持つユニットは横に回らず、その場で回れ右をする)
+ * (回る向きは決めない。帯を持つ部隊は横に回らず、その場で回れ右をする)
  */
 function turnAngle(from: number, desired: number, _pos: Vec2, _ctx: SimContext): number {
   const d = normalizeBearing(desired - from);
@@ -762,7 +762,7 @@ export function resolveTurn(
   }
   const ls = ctx.rules.lastStand;
   const moraleRecovery = (side: string) => Math.max(ls.moraleRecoveryFloor, 1 - (lastStand[side] ?? 0) * ls.moraleRecoveryPenaltyPerPoint);
-  // 夜間フェイズに行動するのは、このターン(夜)に目的地つきの命令(夜間行動命令)を受けたユニットだけ。
+  // 夜間フェイズに行動するのは、このターン(夜)に目的地つきの命令(夜間行動命令)を受けた部隊だけ。
   // 昼から引き継いだ経路や移動モードでは夜は動かない(誤って夜襲に突入しないように)
   if (night) {
     ctx = { ...ctx, nightActors: new Set(acceptedOrders.filter((o) => (o.waypoints?.length ?? 0) > 0 || o.pursue != null).map((o) => o.unitId)) };
@@ -1138,15 +1138,15 @@ export function resolveTurn(
   };
   const startedDeployed = new Map(units.map((u) => [u.id, u.formation === "deployed"]));
   const moved = new Set<string>();
-  /** 追撃で最後に経路を引いた行き先(ユニットID → 行き先)。行き先が PURSUIT_REPLAN_M 以上ずれたら引き直す */
+  /** 追撃で最後に経路を引いた行き先(部隊ID → 行き先)。行き先が PURSUIT_REPLAN_M 以上ずれたら引き直す */
   const pursuitPlanned = new Map<string, Vec2>();
-  /** このターンに並行移動・小さな向きの直しだけをしたユニット(陣地は失わないが、このターンは築き進めない) */
+  /** このターンに並行移動・小さな向きの直しだけをした部隊(陣地は失わないが、このターンは築き進めない) */
   const shifted = new Set<string>();
   let movedThisStep = new Set<string>();
   const outOfFuelReported = new Set<string>();
-  /** このターンに撃ったユニット(撃たずにターンを終えたユニットは、露呈が解ける) */
+  /** このターンに撃った部隊(撃たずにターンを終えた部隊は、露呈が解ける) */
   const firedThisTurn = new Set<string>();
-  /** このターンに撃たれたユニット(次のターンの砲撃の要請を止める) */
+  /** このターンに撃たれた部隊(次のターンの砲撃の要請を止める) */
   const hitThisTurn = new Set<string>();
   // このターンに肉薄した部隊(1ターンに1回)
   const assaultDone = new Set<string>();
@@ -1159,7 +1159,7 @@ export function resolveTurn(
   const blockedReported = new Set<string>();
   /** ターンの始めの位置(逃げ場を失った潰走の判定に使う) */
   const startPos = new Map(units.map((u) => [u.id, { ...u.pos }]));
-  /** 突破したユニット → 突破された相手。そのターンの残りは、その相手への与ダメージが上がる */
+  /** 突破した部隊 → 突破された相手。そのターンの残りは、その相手への与ダメージが上がる */
   const breached = new Map<string, Set<string>>();
   const breachShock = new Map<string, number>();
   /** ステップ開始時点の阻止圏 */
@@ -1214,7 +1214,7 @@ export function resolveTurn(
       }
 
       let triggered = false;
-      // 条件付き命令は夜は発動しない(夜に動くのは夜間行動命令を出したユニットだけ)。翌朝まで保留する
+      // 条件付き命令は夜は発動しない(夜に動くのは夜間行動命令を出した部隊だけ)。翌朝まで保留する
       if (u.conditional && !u.routed && !night && conditionMet(u, u.conditional.when, enemies, sideLevels)) {
         events.push({ t, unitId: u.id, type: "conditionalTriggered", condition: u.conditional.when.type });
         applyOrderBody(u, u.conditional.then, ctx);
@@ -1406,7 +1406,7 @@ export function resolveTurn(
       });
     }
     for (const r of results) if (!firstShotAt.has(`${r.attackerId}>${r.targetId}`)) firstShotAt.set(`${r.attackerId}>${r.targetId}`, t - ctx.stepSeconds);
-    // 弾薬は、撃ったユニットごとに射程内の目標から消費量を出す(撃つ前の状態で判定)
+    // 弾薬は、撃った部隊ごとに射程内の目標から消費量を出す(撃つ前の状態で判定)
     const firers = new Set([...results.map((r) => r.attackerId), ...seaFirers]);
     // 魚雷:このステップに魚雷を撃った戦隊は、撃てる時間を使う
     for (const id of new Set(results.filter((r) => r.torpedo).map((r) => r.attackerId))) {
@@ -1414,7 +1414,7 @@ export function resolveTurn(
       if (!u) continue;
       u.torpedoSecUsed = (u.torpedoSecUsed ?? 0) + ctx.stepSeconds;
     }
-    // 撃ったユニットは位置が露呈する(伏撃の見つかりにくさが消える)。初撃の時刻を覚えておく
+    // 撃った部隊は位置が露呈する(伏撃の見つかりにくさが消える)。初撃の時刻を覚えておく
     for (const id of firers) {
       // 前のターンに撃った魚雷の斉射は、撃った艦が沈んだ後も走る(当たりの撃ち手はもういない)
       const u = byId.get(id);
@@ -1596,7 +1596,7 @@ export function resolveTurn(
       // 撃たれて沈んだ・遅くなった艦の戦隊を、すぐに見直す(ターンの最後のステップに旗艦が沈んでも命令が残るように)
       for (const e of squadronUpkeep(units, byId, prevFlags, ctx)) events.push({ t, ...e });
     }
-    // 制圧は、このステップに撃たれなかったユニットだけが回復する
+    // 制圧は、このステップに撃たれなかった部隊だけが回復する
     const recovery = ctx.rules.combat.suppressionRecoveryPerMin * (ctx.stepSeconds / 60);
     for (const u of units) if (!hits.has(u.id)) u.suppression = Math.max(0, u.suppression - recovery);
     // 携行備蓄が切れている間は士気が下がる
@@ -1807,7 +1807,7 @@ export function resolveTurn(
     if (isNaval(u, ctx)) return seaMotion ? undefined : stepShip(u, dt, tEnd);
     // 航空隊は stepAirGroups で動かす
     if (isAirGroup(u, ctx)) return;
-    // 夜は、夜間行動命令を受けたユニット(と潰走中のユニット)だけが動く。活動時間を過ぎたら誰も動かない(経由点は残る)
+    // 夜は、夜間行動命令を受けた部隊(と潰走中の部隊)だけが動く。活動時間を過ぎたら誰も動かない(経由点は残る)
     const nightIdle = night && !u.routed && !ctx.nightActors!.has(u.id);
     if (!activeAt(tEnd) || nightIdle) {
       // その場での展開は移動ではないので、夜でも始められる
@@ -1822,7 +1822,7 @@ export function resolveTurn(
       return;
     }
     updatePursuit(u);
-    // 燃料切れのユニットは動けない(経由点は残り、補給されれば再び動く)
+    // 燃料切れの部隊は動けない(経由点は残り、補給されれば再び動く)
     const fuelLeft = fuelRangeM(u, ctx);
     if (u.route.length > 0 && fuelLeft <= 0 && !outOfFuelReported.has(u.id)) {
       outOfFuelReported.add(u.id);
@@ -1831,7 +1831,7 @@ export function resolveTurn(
     // 死守・伏撃の間は動かない(経路は残る。姿勢を変えれば次のターンから動く)
     const wantsMove = u.route.length > 0 && fuelLeft > 0 && !stanceOf(u, ctx.rules).immobile;
 
-    // 止まっている帯を持つユニットが、到着後の向きへまだ回りきっていなければ、その場で旋回する(動いたうちに入る)
+    // 止まっている帯を持つ部隊が、到着後の向きへまだ回りきっていなければ、その場で旋回する(動いたうちに入る)
     // 帯を持たない・向きをすぐ変えられる隊形(縦隊・散兵)は、その場で向きだけ変える(陣地は失わない)
     if (!wantsMove && u.route.length === 0 && u.facingOnArrival !== null && !wheels(u, ctx) && !stanceOf(u, ctx.rules).immobile && u.formation === "deployed") {
       turnToward(u, u.facingOnArrival, dt);
@@ -1855,7 +1855,7 @@ export function resolveTurn(
       moveAlongRoute(u, dt, tEnd);
       return;
     }
-    // ここに来るのは「停止中」か「縦隊・展開中のユニットへの戦闘移動」。
+    // ここに来るのは「停止中」か「縦隊・展開中の部隊への戦闘移動」。
     // 戦闘移動は展開した隊形のまま動くので、まずその場で展開する。
     const shouldStartDeploy = u.formation === "column" && (u.deployAfterStop || wantsMove);
     if (shouldStartDeploy) {
@@ -1983,7 +1983,7 @@ export function resolveTurn(
   }
 
   /**
-   * 向きを desired へ変える。帯を持つユニットは、翼の端が展開したままの速さで動くので、
+   * 向きを desired へ変える。帯を持つ部隊は、翼の端が展開したままの速さで動くので、
    * 角速度は 速さ ÷ (正面幅 / 2)。timeLeft 秒のうちに回りきれなければ途中まで回る。使った秒数を返す
    */
   function turnToward(u: Unit, desired: number, timeLeft: number): number {
@@ -2041,14 +2041,14 @@ export function resolveTurn(
     return maxDeg !== undefined && ctx.rules.frontage.shiftMaxM !== undefined && Math.abs(turnAngle(u.facing, desired, u.pos, ctx)) <= maxDeg;
   }
 
-  /** 並行移動か:帯を持つユニットの、短い道のりで向きが大きく変わらない移動 */
+  /** 並行移動か:帯を持つ部隊の、短い道のりで向きが大きく変わらない移動 */
   function isShift(u: Unit): boolean {
     const maxM = ctx.rules.frontage.shiftMaxM;
     return wheels(u, ctx) && maxM !== undefined && routeLength(u) <= maxM && smallTurn(u, u.facingOnArrival ?? u.facing);
   }
 
   /**
-   * 動いている間の向き:進む方向を向く。ただし帯を持つユニットが、到着後の向きから90度より後ろへ下がるときは、
+   * 動いている間の向き:進む方向を向く。ただし帯を持つ部隊が、到着後の向きから90度より後ろへ下がるときは、
    * 到着後の向きを保ったまま下がる(敵に正面を向けたまま後退する)
    */
   function movingFacing(u: Unit, target: Vec2): number {
@@ -2073,7 +2073,7 @@ export function resolveTurn(
     while (timeLeft > 0 && fuelLeft > 0 && u.route.length > 0) {
       const target = u.route[0]!;
       const d = distance(u.pos, target);
-      // 帯を持つユニットは、進みながら少しずつ向きを変える(旋回しつつ移動)。並行移動は向きを保つ
+      // 帯を持つ部隊は、進みながら少しずつ向きを変える(旋回しつつ移動)。並行移動は向きを保つ
       const desired = d > 0 && !shift ? movingFacing(u, target) : null;
       let speed = speedMps(u, target, ctx);
       // 戦隊の旗艦は、いちばん遅い艦に合わせて少し抑える(ほかの艦が持ち場に追いつけるように)
@@ -2131,7 +2131,7 @@ export function resolveTurn(
     consumeFuel(u, traveled, ctx);
     if (u.route.length === 0) {
       events.push({ t: tEnd, unitId: u.id, type: "arrived" });
-      // 到着後の向きへ。帯を持つユニットは残りの時間で旋回し、回りきれなければ次のステップ以降も回り続ける
+      // 到着後の向きへ。帯を持つ部隊は残りの時間で旋回し、回りきれなければ次のステップ以降も回り続ける
       if (u.facingOnArrival !== null) turnToward(u, u.facingOnArrival, Math.max(0, timeLeft));
       // 行軍が終わっても縦隊のまま。展開するのは指示があるときだけ
       if (u.formation === "column" && u.deployAfterStop) {
@@ -2225,7 +2225,7 @@ export function resolveTurn(
       // 死守・伏撃に入ったら、残りの経路は捨てる(その場に留まる)。潰走中の退却の経路は捨てない
       if (ctx.rules.stances[u.stance]!.immobile && !u.routed) u.route = [];
     }
-    // 露呈:このターンに撃たなかったユニットは、また隠れる
+    // 露呈:このターンに撃たなかった部隊は、また隠れる
     u.revealed = firedThisTurn.has(u.id);
     // 後手からの一撃の判定用:このターンに動いたか
     u.movedLastTurn = moved.has(u.id);
@@ -2314,11 +2314,11 @@ export function resolveTurn(
   // 霧の濃度に応じて、古くなったゴーストを忘れる
   forgetStaleGhosts(intel, tTurnEnd, ctx);
 
-  // 戦力0のユニットを除去する。その瞬間を見ていた陣営には撃破を伝え、見ていなければゴーストのまま
+  // 戦力0の部隊を除去する。その瞬間を見ていた陣営には撃破を伝え、見ていなければゴーストのまま
   // 元の隊に戻った分遣は、損耗ではないので撃破として扱わずに除く
   for (const u of units.filter((x) => x.air?.merged)) for (const si of Object.values(intel)) delete si.entries[u.id];
   const destroyed = units.filter((u) => u.strength <= 0 && !u.air?.merged);
-  // 死守していたユニットを失うと、その陣営の全ユニットの士気が下がる
+  // 死守していた部隊を失うと、その陣営の全部隊の士気が下がる
   for (const u of destroyed.filter((x) => stanceOf(x, ctx.rules).lastStand)) {
     for (const f of units) if (f.side === u.side && f.strength > 0) f.morale = Math.max(0, f.morale - ls.lossMoraleShock);
     hqEvents.push({ t: tTurnEnd, side: u.side, type: "lastStandLost", unitId: u.id, morale: -ls.lossMoraleShock });
@@ -2335,7 +2335,7 @@ export function resolveTurn(
   const survivors = units.filter((u) => u.strength > 0);
   const alive = new Set(survivors.map((u) => u.id));
 
-  // 損耗率の分母:開始時の総戦力(newGameState から始めた試合では、最初に解決するターンの開始時の値)に、到着した増援を足していく
+  // 損耗率の分母:開始時の総戦力(newGameState から始めた戦闘では、最初に解決するターンの開始時の値)に、到着した増援を足していく
   const forceTotals: Record<string, number> = { ...forceNow(state.units, ctx), ...state.forceTotals };
   for (const u of landedAirborne) forceTotals[u.side] = (forceTotals[u.side] ?? 0) + toeHitPoints(ctx.toes.toes[u.toe]!);
   // 増援:次のターンの始めに到着する部隊を置く

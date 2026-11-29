@@ -79,7 +79,7 @@ export interface RoutePreview {
   fuelOut?: PreviewPoint;
   /** 足が大きく鈍る地形に入る地点(川など) */
   slow: (PreviewPoint & { terrain: string; name: string })[];
-  /** 夜のターンで、動かずに過ごすターン(夜は夜間行動命令を出したユニットだけが動く) */
+  /** 夜のターンで、動かずに過ごすターン(夜は夜間行動命令を出した部隊だけが動く) */
   nightIdleTurns: number[];
 }
 

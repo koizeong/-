@@ -4,7 +4,7 @@ import { toeArmoredShare, toeFire, toeHitPoints, toeIndirectAmmoPerMin, toeIndir
 import { weaponMaxRange, type Weapon, type WeaponPack } from "./weapon.js";
 
 /**
- * 編成表から導き出される値(編成エディター用)。ゲームと同じ関数で計算するので、エディターの数字とゲームの動きは一致する。
+ * 編制表から導き出される値(編制エディター用)。ゲームと同じ関数で計算するので、エディターの数字とゲームの動きは一致する。
  * 値はすべて満員(戦力100%)のとき
  */
 export interface ToeSummary {
@@ -60,7 +60,7 @@ function directAmmoPerMin(toe: Toe, weapons: WeaponPack): number {
   return s;
 }
 
-/** 編成表の導出値。参照の切れた武器・兵科があれば null(先に checkToe で直す) */
+/** 編制表の導出値。参照の切れた武器・兵科があれば null(先に checkToe で直す) */
 export function toeSummary(toe: Toe, weapons: WeaponPack, branches: BranchPack, rules: RulePack): ToeSummary | null {
   if (checkToe(toe, weapons, branches).some((x) => x.level === "error")) return null;
   const branch = branches.branches[toe.branch]!;
@@ -96,7 +96,7 @@ export function toeSummary(toe: Toe, weapons: WeaponPack, branches: BranchPack, 
   };
 }
 
-/** 編成エディターに出す誤り(error:保存できない)と注意(warning:保存はできるが、ゲームで意図と違う動きになりうる) */
+/** 編制エディターに出す誤り(error:保存できない)と注意(warning:保存はできるが、ゲームで意図と違う動きになりうる) */
 export interface DataIssue {
   level: "error" | "warning";
   /** どこの項目か(例:"elements.0.weapons.1.weapon") */
@@ -104,7 +104,7 @@ export interface DataIssue {
   message: string;
 }
 
-/** 編成表の参照と整合のチェック(スキーマの検証の後に使う) */
+/** 編制表の参照と整合のチェック(スキーマの検証の後に使う) */
 export function checkToe(toe: Toe, weapons: WeaponPack, branches: BranchPack): DataIssue[] {
   const out: DataIssue[] = [];
   if (!branches.branches[toe.branch]) out.push({ level: "error", path: "branch", message: `兵科 "${toe.branch}" がありません` });
@@ -122,8 +122,8 @@ export function checkToe(toe: Toe, weapons: WeaponPack, branches: BranchPack): D
   if (share !== null && Math.abs(share - toe.armorRatio) > 0.05)
     out.push({ level: "warning", path: "armorRatio", message: `装甲の要素が耐久に占める割合は ${share.toFixed(2)} です(装甲化率 ${toe.armorRatio} は使われず、要素の印から決まります)` });
   if (toe.ship) {
-    if (!toe.naval) out.push({ level: "error", path: "ship", message: "艦(ship)は艦艇(naval)の編成表にだけ書けます" });
-    if (toe.elements.length !== 1 || toe.elements[0]!.count !== 1) out.push({ level: "error", path: "elements", message: "艦(ship)の編成表は、要素1つ・数1(その艦)にしてください" });
+    if (!toe.naval) out.push({ level: "error", path: "ship", message: "艦(ship)は艦艇(naval)の編制表にだけ書けます" });
+    if (toe.elements.length !== 1 || toe.elements[0]!.count !== 1) out.push({ level: "error", path: "elements", message: "艦(ship)の編制表は、要素1つ・数1(その艦)にしてください" });
     toe.ship.batteries.forEach((b, i) => {
       if (!weapons.weapons[b.weapon]) out.push({ level: "error", path: `ship.batteries.${i}.weapon`, message: `武器 "${b.weapon}" がありません` });
       if (b.bow > b.guns || b.beam > b.guns || b.stern > b.guns) out.push({ level: "error", path: `ship.batteries.${i}`, message: "艦首・片舷・艦尾へ向けられる数は、門数を超えられません" });
@@ -143,7 +143,7 @@ export function checkWeapon(w: Weapon): DataIssue[] {
   return out;
 }
 
-/** 武器を使っている編成表(武器を消す・IDを変える前の確認に使う) */
+/** 武器を使っている編制表(武器を消す・IDを変える前の確認に使う) */
 export function weaponUsage(weaponId: string, toePacks: readonly ToePack[]): { pack: string; toe: string }[] {
   const out: { pack: string; toe: string }[] = [];
   for (const p of toePacks)

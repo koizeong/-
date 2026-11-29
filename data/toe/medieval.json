@@ -1,6 +1,6 @@
 {
   "id": "medieval",
-  "notes": "百年戦争の編成表(隊。仮置き。tools/packs/build_medieval.py)",
+  "notes": "百年戦争の編制表(隊。仮置き。tools/packs/build_medieval.py)",
   "toes": {
     "med-en-mat": {
       "name": "重装の兵の隊(英・下馬)",

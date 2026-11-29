@@ -5,7 +5,7 @@ import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
 const contactR = rules.contactRangeM;
 
 describe("接敵", () => {
-  it("期待挙動:行軍中に接敵したユニットは停止し、展開が完了するまでの1ターン攻撃できない", () => {
+  it("期待挙動:行軍中に接敵した部隊は停止し、展開が完了するまでの1ターン攻撃できない", () => {
     // 東へ行軍する縦隊の前方に、展開済みの敵
     const s0 = state(inf("a", 1000, 5000), ger("g", 1000 + contactR + 600, 5000, { formation: "deployed" }));
     const r1 = resolveTurn(s0, [{ unitId: "a", waypoints: [{ x: 9000, y: 5000 }] }], wideCtx);

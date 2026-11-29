@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { boot, portGuard } from "./boot.js";
 
 /**
- * 本番用の起動:ビルド済みの画面(packages/client/dist。先に pnpm build)も同じポートで配る。編成エディターの保存の口は開かない。
+ * 本番用の起動:ビルド済みの画面(packages/client/dist。先に pnpm build)も同じポートで配る。編制エディターの保存の口は開かない。
  *   pnpm build && pnpm start   → http://localhost:8787
  * 環境変数:PORT(既定 8787)・HOST(既定はすべて)・DATA_DIR・STATIC_DIR・MODS_DIR(シナリオパックのフォルダ。既定はリポジトリの mods/)
  */

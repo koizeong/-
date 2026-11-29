@@ -367,7 +367,7 @@ export function MapView({ game }: { game: Game }) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const { w, h } = size;
     const S = (p: Vec2) => toScreen(cam, p, w, h);
-    // 自軍ユニットの正面幅(展開済みのときだけ。戦力がしきい値を割ると縮む)
+    // 自軍部隊の正面幅(展開済みのときだけ。戦力がしきい値を割ると縮む)
     const fr = info.frontage;
     /** 効果の出ている姿勢(切替中は標準) */
     const stanceNow = (u: OwnUnitView) => info.stances.find((x) => x.id === (u.pendingStance !== null ? info.defaultStance : u.stance));
@@ -1095,7 +1095,7 @@ export function MapView({ game }: { game: Game }) {
         g.stroke();
         g.setLineDash([]);
         g.globalAlpha = 1;
-        // 数字は、目立つ撃ち合い(与えた損害が「小」以上か、受けた損害が0.3%以上)と、選んでいるユニットのものだけ(地図が文字で埋まらないように)
+        // 数字は、目立つ撃ち合い(与えた損害が「小」以上か、受けた損害が0.3%以上)と、選んでいる部隊のものだけ(地図が文字で埋まらないように)
         const notable = (p.dealt !== undefined && BAND[p.dealt].rank >= 1) || p.received >= 0.003;
         if (!notable && s.selected !== p.ownId) continue;
         const text = `与${p.dealt ? BAND[p.dealt].name : "—"} / 受${p.received > 0 ? minus(p.received) : "—"}`;
@@ -1170,7 +1170,7 @@ export function MapView({ game }: { game: Game }) {
       }
     }
 
-    // 選んでいるユニットの阻止圏と射程(作戦フェイズ)
+    // 選んでいる部隊の阻止圏と射程(作戦フェイズ)
     const sel = !replaying && s.selected ? view.own.find((u) => u.id === s.selected) : undefined;
     if (sel) {
       const p = S(sel.pos);
@@ -1207,13 +1207,13 @@ export function MapView({ game }: { game: Game }) {
       }
     }
 
-    // 自軍ユニット。名前と戦力の文字は、先に描いた記号・文字と重なるなら出さない(選んだユニットは必ず出す)
+    // 自軍部隊。名前と戦力の文字は、先に描いた記号・文字と重なるなら出さない(選んだ部隊は必ず出す)
     const labelBoxes: { x: number; y: number; w: number; h: number }[] = [];
     const overlaps = (a: { x: number; y: number; w: number; h: number }) =>
       labelBoxes.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
     const retiringPts: Vec2[] = [];
     for (const u of view.own) {
-      // 離陸前(母艦・飛行場で待っている・発艦待ち・積み直し)の航空隊は地図に出さない(ユニットの欄から選ぶ)。
+      // 離陸前(母艦・飛行場で待っている・発艦待ち・積み直し)の航空隊は地図に出さない(部隊の欄から選ぶ)。
       // 下書きの出撃の命令があれば、行き先の線だけを描く。再生中は、このターンに飛び立ってから降りるまでだけ出す
       const grounded = !!u.air && (replaying ? !airborneAt(u.id, u.air.status, s.last!.replay.events, replayT) : GROUNDED.has(u.air.status));
       if (grounded && (replaying || !s.orders[u.id]?.air)) continue;
@@ -1542,7 +1542,7 @@ export function MapView({ game }: { game: Game }) {
       drawShellFire(fx, rp);
       drawBigSeaEvents(fx, bigSeaEvents(rp));
     }
-    // 再生中の航空機(ユニットの上を飛ぶ)
+    // 再生中の航空機(部隊の上を飛ぶ)
     if (flavor && replaying) drawSorties(fx, sorties);
     // 再生中の航空司令部の編隊(飛んだことが分かるようにデフォルメ。演出を切っても機と道筋は出す)
     if (rp && replaying && airShow) drawAirShow(fx, airShow, s.replayElapsedMs, Math.max(widthM, heightM) * 0.45, flavor);
@@ -1692,7 +1692,7 @@ export function MapView({ game }: { game: Game }) {
   const onPointerDown = (e: React.PointerEvent) => {
     (e.target as Element).setPointerCapture(e.pointerId);
     const p = local(e);
-    // 右・中ボタンのドラッグは、ユニットを選んでいても照準中でも、いつでもスクロール
+    // 右・中ボタンのドラッグは、部隊を選んでいても照準中でも、いつでもスクロール
     if (e.button === 1 || e.button === 2) {
       e.preventDefault();
       drag.current = { kind: "pan", start: toWorld(cam, p.x, p.y, size.w, size.h), sx: p.x, sy: p.y, cam, shift: false };
@@ -1898,16 +1898,16 @@ export function MapView({ game }: { game: Game }) {
         <summary>凡例</summary>
         <ul>
           <li>兵科記号(NATO式):自軍=長方形・敵=菱形・正体不明=四つ葉の枠。中の印は 歩兵=× 機甲=楕円 対戦車=Λ 砲兵=● 偵察=/ 対空=弧、重ねる印は 機械化・装甲=楕円 空挺=翼(グライダーは点線) 水陸両用=波。枠の上は規模(I 中隊・II 大隊・III 連隊・X 旅団)。縦隊は小さく連なり、展開中は点線の枠</li>
-          <li>記号の右上の小さな記号:戦いの前に配属された中隊(歩兵直協の戦車・突撃砲など。×2 は2個中隊)。中隊は部隊の一部として撃ち、撃たれる。装甲の中隊は近くの敵から歩兵が護衛する。内訳と残りはユニットの欄</li>
-          <li><span className="sw" style={{ background: "#2e8b57" }} />戦力 <span className="sw" style={{ background: "#e67e22" }} />制圧 <span className="sw" style={{ background: "#2f6db5" }} />士気(ユニットの下の棒)</li>
+          <li>記号の右上の小さな記号:戦いの前に配属された中隊(歩兵直協の戦車・突撃砲など。×2 は2個中隊)。中隊は部隊の一部として撃ち、撃たれる。装甲の中隊は近くの敵から歩兵が護衛する。内訳と残りは部隊の欄</li>
+          <li><span className="sw" style={{ background: "#2e8b57" }} />戦力 <span className="sw" style={{ background: "#e67e22" }} />制圧 <span className="sw" style={{ background: "#2f6db5" }} />士気(部隊の下の棒)</li>
           <li><span className="line" style={{ borderColor: "#2e8b57" }} /><span className="line" style={{ borderColor: "#c0392b" }} />前のターンの撃ち合い(緑=押した・赤=押された・橙=互角。太いほど激しい。破線は終わりまで撃ち合っていた相手。数字は 与えた損害の段階 / 受けた損害)</li>
           <li>▼12:前のターンに失った戦力(%)</li>
           <li><span className="line solid" style={{ borderColor: "#ffd400" }} />自軍の射撃 <span className="line solid" style={{ borderColor: "#ff4d4d" }} />敵の射撃(再生中)</li>
           <li><span className="dot" style={{ background: "#e67e22" }} />味方の砲撃・空襲 <span className="dot" style={{ background: "#b03a2e" }} />敵の砲撃・空襲(見えたものだけ)</li>
           <li>⊕ 照準:このターンに着弾する砲撃・空襲(茶・紫)/要請中(橙)</li>
-          <li><span className="line" style={{ borderColor: "#c0392b" }} />追撃(ユニットを選んで敵の印を押す。見失えば最後に見た位置まで行って止まる)</li>
-          <li>ユニットの下の帯:正面幅(展開して受け持つ幅。戦力が5割を割ると縮む)。敵は規模まで見えていれば表示</li>
-          <li>ユニットを選ぶと、阻止圏(帯のまわりの塗り)と射程(点線)を表示</li>
+          <li><span className="line" style={{ borderColor: "#c0392b" }} />追撃(部隊を選んで敵の印を押す。見失えば最後に見た位置まで行って止まる)</li>
+          <li>部隊の下の帯:正面幅(展開して受け持つ幅。戦力が5割を割ると縮む)。敵は規模まで見えていれば表示</li>
+          <li>部隊を選ぶと、阻止圏(帯のまわりの塗り)と射程(点線)を表示</li>
           <li><span className="line solid" style={{ borderColor: "#2ecc71" }} />補給路(太いほど多くの部隊が使う。選んだ部隊の補給路は濃い緑)◆ 自軍の集積所</li>
           <li><span className="dot" style={{ background: "transparent", border: "2px dashed #c0392b" }} />補給路を断たれた部隊</li>
           <li>スクロール:ホイール/2本指・右ドラッグ・矢印キー/WASD 拡大縮小:Ctrl+ホイール/ピンチ・+/-</li>

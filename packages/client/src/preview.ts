@@ -143,7 +143,7 @@ function warnMark(g: CanvasRenderingContext2D, x: number, y: number, color: stri
   g.textAlign = "left";
 }
 
-/** 見積もりの要約(ユニットの欄に出す行) */
+/** 見積もりの要約(部隊の欄に出す行) */
 export function previewLines(p: MovePreview, currentTurn: number, clock: (sec: number) => string): { text: string; tone?: "warn" | "bad" }[] {
   if (!p.reachable) return [{ text: "到達できない地点です", tone: "bad" }];
   const out: { text: string; tone?: "warn" | "bad" }[] = [];

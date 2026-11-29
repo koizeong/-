@@ -1,5 +1,5 @@
 {
-  "description": "自動生成のキャンペーンの決まり。地域を縦の列に並べ(西の端と東の端が両陣営の補給の源)、中央の列を奪い合う。地図・地形の傾向・師団の置き場所は左右で鏡写しにして、どちらの陣営にも有利にしない。数値は仮置き",
+  "description": "自動生成の戦役の決まり。地域を縦の列に並べ(西の端と東の端が両陣営の補給の源)、中央の列を奪い合う。地図・地形の傾向・師団の置き場所は左右で鏡写しにして、どちらの陣営にも有利にしない。数値は仮置き",
   "sizes": {
     "s": { "name": "小(5列・4段階)", "columns": 5, "rows": 2, "stages": 4, "formations": ["infantry", "infantry", "armor"] },
     "m": { "name": "中(7列・6段階)", "columns": 7, "rows": 3, "stages": 6, "formations": ["infantry", "infantry", "infantry", "armor", "armor"] },

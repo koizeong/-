@@ -1,6 +1,6 @@
 # ドイツ軍の装備品と実数の編成(パック de の根拠)
 
-`tools/packs/build_de.py` が `data/weapons/de.json`(武器と装備品の一覧)・`data/toe/de.json`(実数の編成表)を作る。
+`tools/packs/build_de.py` が `data/weapons/de.json`(武器と装備品の一覧)・`data/toe/de.json`(実数の編制表)を作る。
 威力の物差しは `equipment-calibration.md`。戦車・対戦車火器の貫通力と装甲は `weapons-1944-us-de.md`・`weapons-1942-de-su.md` の値をそのまま使った。
 調べ方:WebSearch の要約だけ(この環境から Wikipedia・battleorder.org・bayonetstrength.uk などのページは開けなかった)。
 信頼度:高=一次資料に近い表・複数の独立した出典が一致/中=二次資料1〜2件/低=フォーラム・ゲームの wiki・読み取りが不確か。
@@ -63,9 +63,9 @@
 
 車両の耐久(乗員は人員として別に数える):軽戦車2.5・中戦車4・パンター5・重戦車6・突撃砲/駆逐戦車3.5・ヘッツァー3・装甲車1.5・半装軌車0.5(ゲームの見立て。`equipment-calibration.md`)。
 
-## 2. 編成表(実数)
+## 2. 編制表(実数)
 
-| 編成表 | 中身 | 根拠・信頼度 |
+| 編制表 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 歩兵連隊(1939〜41) | 3個大隊 × (小銃中隊3・機関銃中隊1)、第13中隊(歩兵砲)、第14中隊(対戦車) | 大隊は小銃中隊3と機関銃中隊1(中:[figuren.miniatures.de](https://figuren.miniatures.de/gliederung-1939-deutsches-infanterieregiment.html))。小銃中隊は1937年10月の KStN で 4名+212名、小隊ごとに 5cm 迫撃砲1(中:[bayonetstrength](https://bayonetstrength.uk/GermanArmy/SchutzBn/4.%20KStN%20Schutzen%20Bn%20v3%20Oct1937.pdf))。軽機関銃12・小銃180・短機関銃13・対戦車銃3、機関銃中隊の重機関銃12・8cm 迫撃砲6、第13中隊の軽歩兵砲6・重歩兵砲2、第14中隊の Pak 36 12 は **TODO(要裏取り)**(よく引かれる数を仮置き。出典候補:KStN 131/132/138(1939)、Buchner『Das Handbuch der deutschen Infanterie 1939-1945』) |
 | 擲弾兵連隊(1944・44年型歩兵師団) | 2個大隊 × (擲弾兵中隊3・重火器中隊1)、第13中隊、第14中隊(パンツァーシュレック) | 2個大隊(中:[TM-E 30-451](https://3g.lonesentry.com/manuals/tme30/ch2sec6sub2.html))。擲弾兵中隊は KStN 131n(1944年5月):3個小隊、分隊ごとに機関銃1、小隊本部に予備の機関銃1、重機関銃班2(中:battleorder の要約)。第14中隊はパンツァーシュレック 18 × 3個小隊、小隊50名(中:[tacticalnotebook](https://tacticalnotebook.substack.com/p/panzerschreck-company))。第13中隊は1944年に一部の歩兵砲を12cm 迫撃砲に替えた(中)。中隊の人員142・小銃・短機関銃・G 43・パンツァーファウスト18は **TODO(要裏取り)**(パンツァーファウスト18は装甲擲弾兵中隊の1944年6月の割当て) |
@@ -81,9 +81,9 @@
 
 ## 3. 強さの確かめ(`packages/sim-core/test/equipment-packs.test.ts`)
 
-汎用の編成表との比(300mの非装甲への火力、500mの装甲への火力、5,000mの間接射撃)
+汎用の編制表との比(300mの非装甲への火力、500mの装甲への火力、5,000mの間接射撃)
 
-| 編成表 | 比べる汎用 | 耐久の比 | 火力の比 |
+| 編制表 | 比べる汎用 | 耐久の比 | 火力の比 |
 |---|---|---|---|
 | 歩兵連隊(1939) | 歩兵連隊 | 1.37 | 1.79(機関銃が多い) |
 | 擲弾兵連隊(1944) | 歩兵連隊 | 0.72 | 1.07 |
@@ -92,9 +92,9 @@
 | 突撃砲旅団 | 駆逐戦車大隊 | 0.85 | 0.86 |
 | 砲兵大隊(leFH 18) | 砲兵大隊 | 1.25 | 0.99 |
 
-## バストーニュの部隊の大きさの編成表(シナリオの「史実の編成(実数・定数)」)
+## バストーニュの部隊の大きさの編制表(シナリオの「史実の編成(実数・定数)」)
 
-| 編成表 | 中身 | 根拠・信頼度 |
+| 編制表 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 戦車連隊 `de-pz-regt-1944` | パンター大隊・IV号大隊、中隊14両(自由編成)×4ずつ+本部3 | 中隊14両は中([Flames of War の第2装甲師団](https://www.flamesofwar.com/Default.aspx?tabid=112&art_id=3731))。第2装甲師団の12月16日の両数は TODO(戦車・突撃砲で約120両とする資料あり、低) |
 | 教導戦車連隊130 `de-pz-lehr-130-1944` | パンター30・IV号28・駆逐戦車20 | パンター30・IV号27(複数一致。中:[historyofwar](https://www.historyofwar.org/articles/weapons_panzer_lehr_division.html)、[Warlord Games](https://www.warlordgames.com/history-panzer-lehr-and-the-battle-of-the-bulge/))。駆逐戦車は IV号/70 とも III号突撃砲ともいわれる → IV号駆逐戦車(L/48)で代えた。IV号は中隊の割り振りの都合で28(TODO) |
@@ -104,7 +104,7 @@
 
 ## 1942〜43年
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | III号突撃砲 F型 `de-stug3f` | 7.5cm StuK 40 L/43(96/500m・80/1000m)、装甲 50/30/30 | `weapons-1942-de-su.md`(貫通は低、装甲は中。後面は仮置き) |
 | 歩兵連隊(独1942) `de-ir-1942` | 1939〜41年の形。歩兵中隊は軽機関銃12・対戦車銃3・軽迫撃砲3、第14中隊は Pak 38 9・Pak 36 3 | 中隊は1941年5月〜42年10月の猟兵師団の表(中:[generalstaff.org](https://www.generalstaff.org/NAF/Pt_I_1941-1942/942gxaf.pdf))。第14中隊は9〜12門(中:[Panzerjäger](https://en.wikipedia.org/wiki/Panzerj%C3%A4ger))、内訳は TODO |
@@ -117,7 +117,7 @@
 
 ## 1918年の野砲
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 7.7cm FK 16 | 榴弾7.2kg・有効9,100m(最大10,700m は流線形の弾) | 中:[7.7 cm FK 16](https://en.wikipedia.org/wiki/7.7_cm_FK_16)、[historyofwar](https://www.historyofwar.org/articles/weapons_77cm_FK_16.html) |
 | 野砲兵大隊(FK 16・独1918) `de-art-abt-1918` | 中隊3 × 4門 | **仮置き**。10.5cm leFH 16 は弾の重さが分からず入れていない(最大9,225m は中) |

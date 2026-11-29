@@ -128,7 +128,7 @@ describe("戦力0の除去", () => {
     return s;
   };
 
-  it("戦力0のユニットはターン終了時に除去され、自陣営の再生データには撃破が残る", () => {
+  it("戦力0の部隊はターン終了時に除去され、自陣営の再生データには撃破が残る", () => {
     const r = resolveTurn(dying(), [], wideCtx);
     expect(r.state.units.map((u) => u.id)).toEqual(["g"]);
     expect(r.destroyed.map((u) => u.id)).toEqual(["a"]);

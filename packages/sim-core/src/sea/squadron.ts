@@ -76,7 +76,7 @@ export function squadronOfShip(squadrons: Squadrons, shipId: string): string | u
 }
 
 /**
- * 戦隊をそろえる:まだ戦隊に入っていない艦(試合の始め・増援)を、上級部隊の戦隊か1隻の戦隊に入れる。沈んだ艦を外し、空の戦隊を消す。
+ * 戦隊をそろえる:まだ戦隊に入っていない艦(戦闘の始め・増援)を、上級部隊の戦隊か1隻の戦隊に入れる。沈んだ艦を外し、空の戦隊を消す。
  * 新しい戦隊の針路は先導の艦の向き、速力は巡航、陣形は先導の艦のシナリオの陣形か既定
  */
 export function ensureSquadrons(prev: Squadrons | undefined, units: readonly Unit[], ctx: SimContext): Squadrons {

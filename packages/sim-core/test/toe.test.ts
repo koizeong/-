@@ -19,7 +19,7 @@ describe("武器", () => {
   });
 });
 
-describe("編成表からの導出", () => {
+describe("編制表からの導出", () => {
   it("耐久は要素の合計", () => {
     expect(toeHitPoints(infantry)).toBe(9 * 100 + 3 * 60);
   });

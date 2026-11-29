@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-大西洋・北海 1940〜41年の航空隊(ドイツ空軍・英空軍・英海軍航空隊)の武器と編成表を作る(v0)。
+大西洋・北海 1940〜41年の航空隊(ドイツ空軍・英空軍・英海軍航空隊)の武器と編制表を作る(v0)。
 海戦で、空母の艦載機・陸の飛行場の航空隊として盤上で動く(陸上機の基地は地図の外にも置ける=シナリオの air.airfield)。
 汎用の艦艇(naval-generic)・太平洋1942年の艦級(pacific-ships-1942)・大西洋の艦級(atlantic-ships-1941)の後ろに重ねて使う。
 
@@ -91,7 +91,7 @@ KINDS = {
 # 1つの航空隊の機数(中隊・飛行隊の規模の目安)
 SIZES = {"ju87": [9, 12], "he111": [9, 12], "ju88": [9, 12], "bf109": [9, 12], "bf110": [9, 12], "skua": [9, 12], "swordfish": [6, 9, 12], "gladiator": [6, 9, 12], "hurricane": [9, 12], "blenheim": [9, 12]}
 
-# 兵装の積み替え(編成表の air.loadouts。sim-core の loadouts.ts)。最初が隊の兵装。積み替えの時間(分)は仮置き TODO(要裏取り)
+# 兵装の積み替え(編制表の air.loadouts。sim-core の loadouts.ts)。最初が隊の兵装。積み替えの時間(分)は仮置き TODO(要裏取り)
 def lo(id_, name, weapon, minutes):
     return {"id": id_, "name": name, "weapons": [{"weapon": weapon, "count": 1}], "minutes": minutes}
 

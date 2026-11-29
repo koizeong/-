@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-フランス軍の装備品パックと実数の編成パック(data/weapons/fr.json・data/toe/fr.json)を作る。1918年・1940年。
+フランス軍の装備品パックと実数の編制パック(data/weapons/fr.json・data/toe/fr.json)を作る。1918年・1940年。
 
     python3 tools/packs/build_fr.py
 
@@ -136,5 +136,5 @@ W_NOTES = (
     "根拠は docs/research/equipment-fr.md(仮置きが多い)。"
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_fr.py"
 )
-T_NOTES = "フランス軍の実数の編成表(1918年・1940年)。根拠は docs/research/equipment-fr.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_fr.py"
+T_NOTES = "フランス軍の実数の編制表(1918年・1940年)。根拠は docs/research/equipment-fr.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_fr.py"
 P.write(W_NOTES, T_NOTES)

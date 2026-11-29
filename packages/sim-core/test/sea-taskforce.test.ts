@@ -162,7 +162,7 @@ describe("任務部隊", () => {
     expect(state.taskForces!["w-tf"]!.members["w-crudiv"]).toBeDefined();
   });
 
-  describe("編成(出撃前)と、試合中の分離・合同", () => {
+  describe("編成(出撃前)と、戦闘中の分離・合同", () => {
     /** 巡洋艦の戦隊・水雷戦隊・空母の群の3つの戦隊の任務部隊(艦隊無線) */
     function three(edit: (f: File) => void = () => {}) {
       return load((f) => {

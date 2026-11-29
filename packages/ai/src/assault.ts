@@ -13,7 +13,7 @@ import { allGoals, sideGoals } from "./goals.js";
  *
  * 兵力に余裕があり時間も残っていれば、正面から攻めずに包囲する(siege)。目標のまわり(SIEGE_RING_M)に
  * 等間隔で部隊を置いて囲み、砲撃を続けて干上がらせる。守備隊が投降していなくなったら入る。
- * どちらを選ぶかのしきい値は試合と目標ごとに少し揺らす(毎回同じ攻め方にならないように)
+ * どちらを選ぶかのしきい値は戦闘と目標ごとに少し揺らす(毎回同じ攻め方にならないように)
  */
 export interface AssaultPlan {
   mode: "assault" | "siege";
@@ -85,7 +85,7 @@ export const ASSAULT_STANCE = "attack";
 
 export function isArtilleryUnit(u: OwnUnitView, ctx: SimContext): boolean {
   // 間接射撃の武器を持ち、兵科が土地を押さえない(holdingMultiplier < 1。砲兵・自走砲兵)部隊。
-  // 迫撃砲や歩兵砲を持つ歩兵連隊(実数の編成表)は砲兵ではない(砲兵と取り違えると、前へ出ずに止まってしまう)
+  // 迫撃砲や歩兵砲を持つ歩兵連隊(実数の編制表)は砲兵ではない(砲兵と取り違えると、前へ出ずに止まってしまう)
   return toeIndirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons) > 0 && (ctx.branches.branches[u.branch]?.holdingMultiplier ?? 1) < 1;
 }
 
@@ -94,7 +94,7 @@ export function assaulting(u: OwnUnitView, ctx: SimContext): boolean {
   return u.stance === ASSAULT_STANCE && u.pendingStance === null && !isStanceSpent(u, ctx.rules);
 }
 
-/** 0〜1 の決まった値(文字列のハッシュ)。試合ごとの「気質」の揺らぎに使う */
+/** 0〜1 の決まった値(文字列のハッシュ)。戦闘ごとの「気質」の揺らぎに使う */
 function hash01(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);

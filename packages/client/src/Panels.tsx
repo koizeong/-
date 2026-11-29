@@ -49,7 +49,7 @@ function Bar({ name, value, bad = false, delta, ceiling }: { name: string; value
   );
 }
 
-/** 勝利条件に損耗率がある(撃滅・漸減・消耗抑制)シナリオで、損耗の見積もりとしきい値を見せる */
+/** 勝利条件に損耗率がある(撃滅・漸減・消耗抑制)作戦で、損耗の見積もりとしきい値を見せる */
 function AttritionGauge({ game }: { game: Game }) {
   const { s } = game;
   const info = s.info!;
@@ -62,7 +62,7 @@ function AttritionGauge({ game }: { game: Game }) {
   const ownGoal = goals.filter((g) => g.ownMax !== undefined).map((g) => `${name(g.tier)} ${Math.round(g.ownMax! * 100)}%以下`);
   if (enemyGoal.length === 0 && ownGoal.length === 0) return null;
   return (
-    <span title="敵の損耗は、見つけた敵の撃破と推定戦力からの見積もりです(正確な値は試合の終わりに分かります)。自軍の損耗は正確な値です。">
+    <span title="敵の損耗は、見つけた敵の撃破と推定戦力からの見積もりです(正確な値は戦闘の終わりに分かります)。自軍の損耗は正確な値です。">
       {enemyGoal.length > 0 && `敵の損耗(見積もり)${Math.round(estimateEnemyLoss(view.contacts) * 100)}%(勝利:${enemyGoal.join("・")})・`}
       自軍の損耗 {Math.round(view.ownLoss * 100)}%{ownGoal.length > 0 && `(勝利:${ownGoal.join("・")})`}
     </span>
@@ -71,7 +71,7 @@ function AttritionGauge({ game }: { game: Game }) {
 
 /**
  * 勝利条件(右の欄の上に貼りつけて、いつも見せる)。決定的・限定的の段階と、勝利点の条件ごとのいまの様子
- * (目標の持ち主・自軍の損耗は正確、敵の損耗は見積もり。そのほかは試合の終わりに判定)
+ * (目標の持ち主・自軍の損耗は正確、敵の損耗は見積もり。そのほかは戦闘の終わりに判定)
  */
 export function VictoryPanel({ game }: { game: Game }) {
   const { s } = game;
@@ -228,11 +228,11 @@ export function TopBar({ game }: { game: Game }) {
         </>
       )}
       {s.record && (
-        <button title="試合の記録をファイルに書き出す(ターンを進めるたびに、ブラウザにも自動で保存しています)" onClick={() => downloadRecord(s.record!, `${info.id}-${info.mySide}-t${view.turn}`)}>
+        <button title="戦闘の記録をファイルに書き出す(ターンを進めるたびに、ブラウザにも自動で保存しています)" onClick={() => downloadRecord(s.record!, `${info.id}-${info.mySide}-t${view.turn}`)}>
           保存
         </button>
       )}
-      <button onClick={() => game.toMenu(s.info?.id.startsWith("camp:") ? "campaign" : "title")} title={s.info?.id.startsWith("camp:") ? "戦役地図へ(戦闘は自動で保存してあり、戦役地図の「指揮を続ける」で再開できます)" : "表紙へ(試合は自動で保存してあり、「続きから」で再開できます)"} data-testid="to-menu">
+      <button onClick={() => game.toMenu(s.info?.id.startsWith("camp:") ? "campaign" : "title")} title={s.info?.id.startsWith("camp:") ? "戦役地図へ(戦闘は自動で保存してあり、戦役地図の「指揮を続ける」で再開できます)" : "表紙へ(戦闘は自動で保存してあり、「続きから」で再開できます)"} data-testid="to-menu">
         {s.info?.id.startsWith("camp:") ? "戦役地図へ" : "表紙へ"}
       </button>
       <AttritionGauge game={game} />
@@ -415,7 +415,7 @@ export function UnitPanel({ game }: { game: Game }) {
   const info = s.info!;
   const u = s.view!.own.find((x) => x.id === s.selected);
   if (s.group.length >= 2) return <GroupPanel game={game} />;
-  if (!u) return <section className="muted">ユニットを選ぶと、状態と命令が出ます。</section>;
+  if (!u) return <section className="muted">部隊を選ぶと、状態と命令が出ます。</section>;
   const order: UnitOrder = s.orders[u.id] ?? { unitId: u.id };
   const mode = intendedMode(u, s.orders[u.id]);
   const hasDest = (order.waypoints ?? u.route).length > 0;
@@ -519,7 +519,7 @@ export function UnitPanel({ game }: { game: Game }) {
       )}
       {planning && !u.routed && !isShip(u) && !isAir(u) && (
         <div className="controls">
-          {night && <p className="note">夜は、目的地を指定したユニットだけが動きます(縦隊=浸透移動、展開=夜襲)。夜間行動は士気を大きく削ります。</p>}
+          {night && <p className="note">夜は、目的地を指定した部隊だけが動きます(縦隊=浸透移動、展開=夜襲)。夜間行動は士気を大きく削ります。</p>}
           {(() => {
             // 死守・伏撃の間は動けない(姿勢を動ける姿勢に変える命令と一緒なら動ける)
             const cur = info.stances.find((x) => x.id === (u.pendingStance === null ? u.stance : info.defaultStance));
@@ -763,7 +763,7 @@ export function HqPanel({ game }: { game: Game }) {
             disabled={!u || !onRoute || enemyNear || queued}
             title={`脱出路(半径 ${info.escape.radiusM}m)の上にいて、${(info.escape.enemyClearM / 1000).toFixed(1)}km 以内に敵がいない部隊は、このターンの終わりに戦場を去ります(戦力はそのまま)。1部隊でも撤退すると、この戦闘は相手の決定的勝利になります。`}
           >
-            撤退{u ? `:${label(u.id)}` : "(ユニットを選んでください)"}
+            撤退{u ? `:${label(u.id)}` : "(部隊を選んでください)"}
             {u && !onRoute ? "(脱出路の外)" : enemyNear ? "(近くに敵)" : queued ? "(頼んだ)" : ""}
           </button>
         );
@@ -776,7 +776,7 @@ export function HqPanel({ game }: { game: Game }) {
         }
         title={`選んでいる部隊から、押した地点の方向へ扇形(長さ ${Math.round(info.ranges.patrolRangeM / 1000)}km・左右 ${info.ranges.patrolHalfAngleDeg} 度)に探ります。結果はこのターンのうちに出ます。何もつかめずに戻ってくることもあります。見つけた敵は兵種まで分かります。範囲に敵がいると斥候が見つかり、小さな損害を受けて位置を知られることがあります。`}
       >
-        斥候{s.selected ? `:${label(s.selected)}` : "(ユニットを選んでください)"}(残り {patrolsLeft})
+        斥候{s.selected ? `:${label(s.selected)}` : "(部隊を選んでください)"}(残り {patrolsLeft})
       </button>
       )}
       {!nextNight && info.air.fighters && (
@@ -816,7 +816,7 @@ export function HqPanel({ game }: { game: Game }) {
           disabled={!s.selected || left.attack <= 0}
           title="選んでいる味方の近くの、見えている敵を、このターンのうちに叩きます(攻撃機の出撃枠を使う)。その空域の制空権が低いと迎撃されやすく、効果も落ちます。"
         >
-          近接航空支援{s.selected ? `:${label(s.selected)}` : "(ユニットを選んでください)"}{esc ? `(護衛${esc})` : ""}
+          近接航空支援{s.selected ? `:${label(s.selected)}` : "(部隊を選んでください)"}{esc ? `(護衛${esc})` : ""}
         </button>
       )}
       {info.bridges.length > 0 && (
@@ -1043,7 +1043,7 @@ function FleetControls({ game, u }: { game: Game; u: OwnUnitView }) {
   return null;
 }
 
-/** ユニットの欄の様子の短い文:艦艇は陣形、航空隊は飛んでいるか、陸の部隊は隊形 */
+/** 部隊の欄の様子の短い文:艦艇は陣形、航空隊は飛んでいるか、陸の部隊は隊形 */
 function stateText(u: OwnUnitView, info: ScenarioInfo): string {
   if (isAir(u)) return AIR_STATUS[u.air?.status ?? "ready"] ?? "";
   if (isShip(u)) {

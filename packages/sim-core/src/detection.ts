@@ -24,7 +24,7 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
   const tgtTerrain = rules.terrain[ctx.terrain.terrainAt(target.pos)]!;
   const obsTerrain = rules.terrain[ctx.terrain.terrainAt(observer.pos)]!;
   // 艦艇どうしは、檣楼の見張りで遠くまで見える(陸の探知の基本距離の代わり)。
-  // 空から見る航空隊は編成表の air.visionM、飛んでいる航空隊を見つけるのは airGroups.detectRangeM
+  // 空から見る航空隊は編制表の air.visionM、飛んでいる航空隊を見つけるのは airGroups.detectRangeM
   const obsAir = ctx.toes.toes[observer.toe]?.air;
   const base = obsAir
     ? (obsAir.visionM ?? rules.airGroups?.defaultVisionM ?? rules.detection.baseRangeM)
@@ -72,7 +72,7 @@ function shipSighting(observer: Unit, target: Unit, ctx: SimContext, fromAir: bo
   const knots = (target.speedMps ?? 0) * 1.943844;
   const dark = ctx.visibilityMultiplier <= s.darkBelow;
   let k = dark ? interpolate(s.wake, knots) : 1;
-  // 夜の見張り(見る艦の編成表の ship.nightLookout)
+  // 夜の見張り(見る艦の編制表の ship.nightLookout)
   if (dark && !fromAir) k *= ctx.toes.toes[observer.toe]?.ship?.nightLookout ?? 1;
   if (s.landBackdrop && !fromAir && isNaval(observer, ctx) && landBehind(observer.pos, target.pos, s.landBackdrop.rangeM, ctx)) k *= s.landBackdrop.visualMultiplier;
   return k;

@@ -1,7 +1,7 @@
 # カンティニーの戦い 1918年5月28日(シナリオ cantigny-1918-05-28 の根拠)
 
 `tools/scenarios/build_cantigny_1918_05_28.py` が `data/scenarios/cantigny-1918-05-28.json` を作る。v0・概略図。
-部隊は国ごとの実数の編成表(定数。`equipment-us.md`・`equipment-de.md`・`equipment-fr.md`)をそのまま使う。調べ方:WebSearch の要約だけ。
+部隊は国ごとの実数の編制表(定数。`equipment-us.md`・`equipment-de.md`・`equipment-fr.md`)をそのまま使う。調べ方:WebSearch の要約だけ。
 
 ## 1. 地図
 
@@ -16,7 +16,7 @@
 
 ## 2. 部隊
 
-| 部隊 | 編成表 | 根拠・信頼度 |
+| 部隊 | 編制表 | 根拠・信頼度 |
 |---|---|---|
 | 米第28歩兵連隊 | `us-ir-1918` | 中:[Wikipedia](https://en.wikipedia.org/wiki/Battle_of_Cantigny)、[First Division Museum](https://www.fdmuseum.org/collection/online-exhibits/battle-of-cantigny/) |
 | 仏第5戦車大隊のシュナイダー | `fr-ca1-grp-1918`(12両は**仮置き**) | 機関銃座を潰すのが役目(中:[worldwar1.com](http://www.worldwar1.com/dbc/cantigny.htm))。CA1 は装甲約11mm・短砲身75mm(中:[historyofwar](https://www.historyofwar.org/articles/weapons_schneider_CA1.html)) |

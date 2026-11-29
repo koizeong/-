@@ -27,7 +27,7 @@ import type { CampaignDef } from "./schema.js";
 import { fogBattles, fogFormations, visibleRegions, type IntelReport } from "./intel.js";
 
 /**
- * 人間1人 対 作戦の AI のキャンペーンの進み具合(セーブデータ)。サーバーは持たず、画面がブラウザに残して毎回送る。
+ * 人間1人 対 作戦の AI の戦役の進み具合(セーブデータ)。サーバーは持たず、画面がブラウザに残して毎回送る。
  * orders:この段階に確定した人間の命令(確定したら変えられない)。battleId:この段階に指揮すると選んだ戦闘(1段階に1つ)
  */
 export interface CampaignSnapshot {
@@ -36,7 +36,7 @@ export interface CampaignSnapshot {
   side: string;
   state: CampaignState;
   orders?: CampaignOrder[];
-  /** この段階に確定した人間の航空の命令(命令の後、戦闘を選ぶ前に確定する。航空隊のないキャンペーンでは要らない) */
+  /** この段階に確定した人間の航空の命令(命令の後、戦闘を選ぶ前に確定する。航空隊のない戦役では要らない) */
   air?: CampaignAirOrder[];
   battleId?: string;
 }
@@ -44,15 +44,15 @@ export interface CampaignSnapshot {
 type Result<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
 export function newSnapshot(def: CampaignDef, env: CampaignEnv, side: string, seed: number): Result<CampaignSnapshot> {
-  if (!def.sides.some((s) => s.id === side)) return { ok: false, errors: [`陣営 "${side}" はこのキャンペーンにありません`] };
+  if (!def.sides.some((s) => s.id === side)) return { ok: false, errors: [`陣営 "${side}" はこの戦役にありません`] };
   return { ok: true, value: { version: 1, campaignId: def.id, side, state: startCampaign(def, env, seed) } };
 }
 
-/** 送られてきた進み具合を確かめる(キャンペーン・陣営・確定した命令と選んだ戦闘がこの状態に合うか) */
+/** 送られてきた進み具合を確かめる(戦役・陣営・確定した命令と選んだ戦闘がこの状態に合うか) */
 export function checkSnapshot(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot): string[] {
-  if (snap.version !== 1) return ["キャンペーンの記録の版が違います"];
-  if (snap.campaignId !== def.id) return [`キャンペーン "${snap.campaignId}" の記録ではありません`];
-  if (!def.sides.some((s) => s.id === snap.side)) return [`陣営 "${snap.side}" はこのキャンペーンにありません`];
+  if (snap.version !== 1) return ["戦役の記録の版が違います"];
+  if (snap.campaignId !== def.id) return [`戦役 "${snap.campaignId}" の記録ではありません`];
+  if (!def.sides.some((s) => s.id === snap.side)) return [`陣営 "${snap.side}" はこの戦役にありません`];
   if (snap.orders) {
     const errors = checkOrders(def, snap.state, snap.side, snap.orders);
     if (errors.length) return errors;
@@ -93,7 +93,7 @@ export function snapshotPlan(def: CampaignDef, snap: CampaignSnapshot, env: Camp
 
 /** この段階の航空の命令を確定する(師団・旅団の命令の後、戦闘を選ぶ前。もう確定していれば誤り) */
 export function commitAir(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot, orders: CampaignAirOrder[]): Result<CampaignSnapshot> {
-  if (snap.state.result) return { ok: false, errors: ["キャンペーンは終わっています"] };
+  if (snap.state.result) return { ok: false, errors: ["戦役は終わっています"] };
   if (!snap.orders) return { ok: false, errors: ["先に師団・旅団の命令を確定してください"] };
   if (snap.air) return { ok: false, errors: ["この段階の航空の命令はもう確定しています"] };
   if (snap.battleId) return { ok: false, errors: ["戦闘を選んだ後は、航空の命令を変えられません"] };
@@ -110,7 +110,7 @@ export function playableBattles(def: CampaignDef, snap: CampaignSnapshot, env: C
 
 /** この段階の命令を確定する(もう確定していれば誤り) */
 export function commitOrders(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot, orders: CampaignOrder[]): Result<CampaignSnapshot> {
-  if (snap.state.result) return { ok: false, errors: ["キャンペーンは終わっています"] };
+  if (snap.state.result) return { ok: false, errors: ["戦役は終わっています"] };
   if (snap.orders) return { ok: false, errors: ["この段階の命令はもう確定しています"] };
   const seen = new Set<string>();
   for (const o of orders) {
@@ -154,8 +154,8 @@ export function chooseBattle(def: CampaignDef, env: CampaignEnv, snap: CampaignS
 }
 
 /**
- * 指揮する戦闘の戦術シナリオ。ID は camp:キャンペーン:段階:地域:中身のハッシュ
- * (キャンペーンの状態ごとに違う戦場になるので、記録・続きからが別の戦いと取り違えないように)
+ * 指揮する戦闘の戦術シナリオ。ID は camp:戦役:段階:地域:中身のハッシュ
+ * (戦役の状態ごとに違う戦場になるので、記録・続きからが別の戦いと取り違えないように)
  */
 export function playedScenario(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot): LoadedScenario | null {
   const battle = playableBattles(def, snap, env).find((b) => b.id === snap.battleId);
@@ -164,7 +164,7 @@ export function playedScenario(def: CampaignDef, env: CampaignEnv, snap: Campaig
   const units = Object.values(battle.sides).flatMap((x) => x.units.map((id) => [id, snap.state.units[id]]));
   file.id = `${String(file.id)}:${contentHash({ seed: snap.state.seed, battle, units }).slice(0, 12)}`;
   const r = buildScenario(file, env.packs);
-  if (!r.ok) throw new Error(`戦闘 ${battle.id} のシナリオが作れません:\n${r.errors.join("\n")}`);
+  if (!r.ok) throw new Error(`戦闘 ${battle.id} の戦場が作れません:\n${r.errors.join("\n")}`);
   return r.value;
 }
 
@@ -173,7 +173,7 @@ export function playedScenario(def: CampaignDef, env: CampaignEnv, snap: Campaig
  */
 export function advanceSnapshot(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot, played?: BattleOutcome): Result<{ snapshot: CampaignSnapshot; report: StageReport }> {
   const plan = snapshotPlan(def, snap, env);
-  if (!plan) return { ok: false, errors: [snap.state.result ? "キャンペーンは終わっています" : "先に命令を確定してください"] };
+  if (!plan) return { ok: false, errors: [snap.state.result ? "戦役は終わっています" : "先に命令を確定してください"] };
   const next = resolveStage(def, snap.state, plan, env, played && snap.battleId ? { [snap.battleId]: played } : {});
   return { ok: true, value: { snapshot: { version: 1, campaignId: def.id, side: snap.side, state: next }, report: next.history[next.history.length - 1]! } };
 }
@@ -187,7 +187,7 @@ export interface FormationView {
   /** 艦隊(海域にいる)と、港にいるか(港では段階ごとに修理と補給を受ける) */
   naval: boolean;
   inPort?: boolean;
-  /** 戦力の目安(編成表の耐久 × 戦力 × 士気の半分 × 練度。艦は排水量あたりの火力の倍率も) */
+  /** 戦力の目安(編制表の耐久 × 戦力 × 士気の半分 × 練度。艦は排水量あたりの火力の倍率も) */
   power: number;
   /** 艦隊の火力の目安(砲を10分・魚雷を1斉射。射撃用の電探の倍率込み。千で割った値) */
   firepower?: number;
@@ -233,7 +233,7 @@ export interface WingView {
   reach: string[];
 }
 
-/** キャンペーンの総括の部隊1つ(戦闘詳報の部隊と同じ形に、出た戦闘の数を足したもの) */
+/** 戦役の総括の部隊1つ(戦闘詳報の部隊と同じ形に、出た戦闘の数を足したもの) */
 export interface SummaryUnit {
   id: string;
   side: string;
@@ -254,9 +254,9 @@ export interface CampaignView {
   stage: number;
   stages: number;
   date: string;
-  /** この段階の天候(キャンペーンの天候の予定があるときだけ)と、航空機が飛べるか */
+  /** この段階の天候(戦役の天候の予定があるときだけ)と、航空機が飛べるか */
   weather?: { name: string; flyable: boolean };
-  /** 今の季節の名前(季節の予定のあるキャンペーンだけ) */
+  /** 今の季節の名前(季節の予定のある戦役だけ) */
   season?: string;
   formations: FormationView[];
   /** 陣営ごとの補給の届く地域 */
@@ -402,7 +402,7 @@ export function campaignView(def: CampaignDef, env: CampaignEnv, snap: CampaignS
 }
 
 /**
- * 作戦地図の霧(docs は CLAUDE.md の現状):人間の陣営に、見える地域の外の敵を古い情報で、敵の戦力を幅で、ときどき誤って見せる。
+ * 戦役地図の霧(docs は CLAUDE.md の現状):人間の陣営に、見える地域の外の敵を古い情報で、敵の戦力を幅で、ときどき誤って見せる。
  * 確定した段階の割り出しでは、敵の動き先は見える地域(自軍の動いた先から見えるもの)と戦闘に出るものだけ。終わった後は全部明かす
  */
 function fogView(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot, view: CampaignView): CampaignView {
@@ -423,7 +423,7 @@ function fogView(def: CampaignDef, env: CampaignEnv, snap: CampaignSnapshot, vie
   };
 }
 
-/** キャンペーンの総括:戦闘に出た全部隊(敵味方・陸海空)の、初めて出たときと今の戦力・戦果と、陣営・部門ごとの MVP */
+/** 戦役の総括:戦闘に出た全部隊(敵味方・陸海空)の、初めて出たときと今の戦力・戦果と、陣営・部門ごとの MVP */
 export function campaignSummary(def: CampaignDef, env: CampaignEnv, state: CampaignState): NonNullable<CampaignView["summary"]> {
   const toes = campaignToes(def, env);
   const formationName = new Map(def.formations.map((f) => [f.id, f.name]));

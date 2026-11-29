@@ -1,12 +1,12 @@
 import type { CatalogResponse } from "@brigade/protocol";
 import { toeHitPoints, type Equipment, type PackSet, type Toe, type Weapon } from "@brigade/sim-core";
 
-/** 国の表示名(装備品の nation・編成表の ID の頭) */
+/** 国の表示名(装備品の nation・編制表の ID の頭) */
 export const NATION_NAMES: Record<string, string> = { de: "ドイツ軍", us: "アメリカ軍", su: "ソ連軍", uk: "英連邦軍", jp: "日本軍", fr: "フランス軍", it: "イタリア軍", kp: "朝鮮人民軍", cn: "中国人民志願軍", au: "オーストラリア軍", nl: "オランダ軍", no: "ノルウェー軍", be: "ベルギー軍", roc: "中国国民革命軍", at: "オーストリア軍", ru: "ロシア帝国軍", en: "イングランド軍", generic: "汎用(演習)" };
 
 const KNOT = 1852 / 3600;
 
-/** 編成表の国:ID の頭(de- など)。古いパックの de_・us_ も見る。分からなければ汎用 */
+/** 編制表の国:ID の頭(de- など)。古いパックの de_・us_ も見る。分からなければ汎用 */
 function nationOf(id: string, t?: Toe): string {
   if (t?.nation && NATION_NAMES[t.nation]) return t.nation;
   const m = /^([a-z]{2,3})[-_]/.exec(id);
@@ -94,7 +94,7 @@ export function catalogOf(packs: PackSet): CatalogResponse {
   };
 }
 
-/** 図鑑の艦艇:編成表の ship を持つ艦級。年は艦級を収めたパックの名前(…-1942 など)から */
+/** 図鑑の艦艇:編制表の ship を持つ艦級。年は艦級を収めたパックの名前(…-1942 など)から */
 function shipsOf(packs: PackSet, toes: Record<string, Toe>): CatalogResponse["ships"] {
   const yearOf = new Map<string, number>();
   for (const [packId, p] of Object.entries(packs.toes)) {
@@ -141,8 +141,8 @@ function shipsOf(packs: PackSet, toes: Record<string, Toe>): CatalogResponse["sh
 }
 
 /**
- * 図鑑の航空機:編成表の air を持つ航空隊を、パックと機種(名前の末尾の「(n機)」を除いたもの)ごとにまとめる。
- * 年は機種を収めたパックの名前(…-1942 など)から、国は編成表の nation から
+ * 図鑑の航空機:編制表の air を持つ航空隊を、パックと機種(名前の末尾の「(n機)」を除いたもの)ごとにまとめる。
+ * 年は機種を収めたパックの名前(…-1942 など)から、国は編制表の nation から
  */
 function aircraftOf(packs: PackSet): CatalogResponse["aircraft"] {
   const out: CatalogResponse["aircraft"] = {};

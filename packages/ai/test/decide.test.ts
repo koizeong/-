@@ -116,7 +116,7 @@ describe("AIの判断", () => {
     expect(o.waypoints).toBeUndefined();
   });
 
-  it("弱ったユニットは敵から離れる方向へ下がる", () => {
+  it("弱った部隊は敵から離れる方向へ下がる", () => {
     const s = symStart(1);
     const u = unitById(s, "us-inf1");
     u.strength = 0.3;
@@ -264,7 +264,7 @@ describe("夜", () => {
 });
 
 describe("疲労", () => {
-  it("疲れ切ったユニットは下げて休ませる", () => {
+  it("疲れ切った部隊は下げて休ませる", () => {
     const s = symStart(1);
     unitById(s, "us-inf1").fatigue = 0.95;
     const o = decide(viewForSide(s, "us"), symCtx).orders.find((x) => x.unitId === "us-inf1")!;

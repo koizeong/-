@@ -8,7 +8,7 @@ import type { CampaignDef } from "./schema.js";
  * 潜水艦の群れ(作戦の層。ユーザー判断)。命令はなく、段階ごとに自動で動く:
  * 港(base)を自陣営が押さえていれば、rangeKm 以内の海域にいる敵の艦隊のうち、いちばん大きな艦隊を狙う。
  * 1隻ごとに attackPerBoat × effectiveness の確率で魚雷を当て、当たった艦は排水量に応じて戦力を失う(戦力が尽きれば沈む)。
- * 駆逐艦のいる艦隊を攻めると、1回ごとに escortLoss の確率で潜水艦を1隻失う。数値はキャンペーンの rules.submarines(仮置き)
+ * 駆逐艦のいる艦隊を攻めると、1回ごとに escortLoss の確率で潜水艦を1隻失う。数値は戦役の rules.submarines(仮置き)
  */
 
 export interface SubState {

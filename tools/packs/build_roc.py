@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-中国国民革命軍(国民政府軍)の装備品パックと実数の編成パック(data/weapons/roc.json・data/toe/roc.json)を作る。1944年(大陸打通作戦)。
+中国国民革命軍(国民政府軍)の装備品パックと実数の編制パック(data/weapons/roc.json・data/toe/roc.json)を作る。1944年(大陸打通作戦)。
 
     python3 tools/packs/build_roc.py
 
@@ -9,7 +9,7 @@
 根拠と信頼度は docs/research/equipment-roc.md。この環境では資料を確かめられず、一般に知られた装備の名前だけを使った。
 **数・人員・弾の重さ・射程はほぼすべて仮置き**(TODO(要裏取り):出典候補は Jowett『Chinese Civil War Armies』、Ness & Shih『Kangzhan: Guide to Chinese Ground Forces 1937–45』、
 『抗日戦争正面戦場』、米の『Handbook on Chinese Forces』)。
-1944年の国民政府軍の師団は定数に大きく届かず、装備も足りなかったとされる(キャンペーンでは戦力を割り引く)。
+1944年の国民政府軍の師団は定数に大きく届かず、装備も足りなかったとされる(戦役では戦力を割り引く)。
 """
 
 import sys
@@ -75,5 +75,5 @@ W_NOTES = (
     "中国国民革命軍の武器(1丁・1門あたり)と装備品の一覧(1944年)。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、"
     f"根拠は docs/research/equipment-roc.md(ほぼすべて仮置き)。TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_roc.py"
 )
-T_NOTES = "中国国民革命軍の実数の編成表(1944年)。根拠は docs/research/equipment-roc.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_roc.py"
+T_NOTES = "中国国民革命軍の実数の編制表(1944年)。根拠は docs/research/equipment-roc.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_roc.py"
 P.write(W_NOTES, T_NOTES)

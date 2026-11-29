@@ -8,16 +8,16 @@ import { putRoom, putSave } from "./saves.js";
 
 export type Phase = "menu" | "connecting" | "lobby" | "planning" | "waiting" | "replay" | "over";
 
-/** 開始画面のうち、どの画面を見せるか(タイトル・シナリオ選択・続きから・オンライン対戦・手引き) */
+/** 開始画面のうち、どの画面を見せるか(タイトル・作戦選択・続きから・オンライン対戦・手引き) */
 export type MenuScreen = "title" | "scenarios" | "generate" | "campaign" | "catalog" | "continue" | "online" | "tutorials" | "packs" | "war";
 
-/** 試合の始め方:新しく始める(シナリオ・陣営・シード)か、記録から続ける */
+/** 戦闘の始め方:新しく始める(作戦・陣営・シード)か、記録から続ける */
 export type JoinRequest = Omit<Extract<ClientMessage, { type: "join" }>, "type">;
 
 /** オンライン対戦の始め方:部屋を作る・合言葉で入る・鍵で戻る */
 export type RoomRequest = Extract<ClientMessage, { type: "createRoom" | "joinRoom" | "rejoinRoom" }>;
 
-/** オンライン対戦の部屋(座った陣営・戻るための鍵・部屋の様子・終わった試合の記録) */
+/** オンライン対戦の部屋(座った陣営・戻るための鍵・部屋の様子・終わった戦闘の記録) */
 export interface OnlineState {
   code: string;
   token: string;
@@ -77,7 +77,7 @@ export interface ProgressPoint {
 
 /** 戦闘の経過(結果の画面に出す主な出来事):目標の持ち主の変化、自軍の部隊を失った、敵の撃破を確かめた */
 export interface ChronicleEntry {
-  /** 出来事のあったターンの終わりの時刻(試合の始めからの秒) */
+  /** 出来事のあったターンの終わりの時刻(戦闘の始めからの秒) */
   time: number;
   kind: "taken" | "lost" | "unitLost" | "kill";
   text: string;
@@ -116,7 +116,7 @@ export interface GameState {
   menuScreen: MenuScreen;
   info: ScenarioInfo | null;
   view: SideView | null;
-  /** 下書き中の命令(ユニットID → 命令) */
+  /** 下書き中の命令(部隊ID → 命令) */
   orders: Record<string, UnitOrder>;
   /** 下書き中の海戦の戦隊の命令(戦隊の ID → 命令) */
   seaOrders: Record<string, SeaOrder>;
@@ -136,19 +136,19 @@ export interface GameState {
   replayPaused: boolean;
   /** 再生を始めてからのミリ秒(速さ1のとき)。航空の場面はこの時計で流す(地上の再生とは別) */
   replayElapsedMs: number;
-  /** 自軍ユニットにいま効いている補正 */
+  /** 自軍部隊にいま効いている補正 */
   modifiers: ModifiersByUnit;
-  /** 直前のターンを始めたときの自軍のゲージ(ユニットID → ゲージ) */
+  /** 直前のターンを始めたときの自軍のゲージ(部隊ID → ゲージ) */
   before: Record<string, Gauges>;
   /** 戦況の推移 */
   history: ProgressPoint[];
   /** 戦闘の経過(主な出来事。結果の画面に出す) */
   chronicle: ChronicleEntry[];
-  /** 試合を始めた(続きからなら再開した)ときの自軍の部隊(結果の画面で、失った部隊を数える) */
+  /** 戦闘を始めた(続きからなら再開した)ときの自軍の部隊(結果の画面で、失った部隊を数える) */
   startOwn: { id: string; toe: string }[];
-  /** 試合の記録(セーブデータ) */
+  /** 戦闘の記録(セーブデータ) */
   record: GameRecord | null;
-  /** 移動の命令の下書きの、経路の見積もり(ユニットID → 見積もりと、その元になった下書きのキー) */
+  /** 移動の命令の下書きの、経路の見積もり(部隊ID → 見積もりと、その元になった下書きのキー) */
   previews: Record<string, { key: string; preview: MovePreview }>;
   /** 手引き(チュートリアル)と、いま見ている段 */
   tutorial: { def: Tutorial; step: number } | null;
@@ -181,7 +181,7 @@ const NAVAL_REPLAY_MS = 10000;
  * 縦隊なら縦隊のまま速く動く(行軍)、展開済み・展開中なら展開のまま動く(戦闘移動)。
  * 前のターンの移動モードは引き継がない(展開している部隊が、目的地を出しただけで縦隊になる誤操作を防ぐ)
  */
-/** 艦艇の戦隊・航空隊の編成表(試合の情報から。艦艇は縦隊・展開がなく、移動モードは全速/巡航) */
+/** 艦艇の戦隊・航空隊の編制表(戦闘の情報から。艦艇は縦隊・展開がなく、移動モードは全速/巡航) */
 let fleetToes: { ships: Set<string>; single: Set<string>; air: Set<string> } = { ships: new Set(), single: new Set(), air: new Set() };
 export function setFleet(fleet: ScenarioInfo["fleet"]): void {
   fleetToes = {
@@ -285,7 +285,7 @@ export function formationUnits(formations: ScenarioInfo["formations"], id: strin
   return [...new Set(out)];
 }
 
-/** URL に試合の指定(?scenario= / ?side=)があれば、開始画面を飛ばしてすぐ始める */
+/** URL に戦闘の指定(?scenario= / ?side=)があれば、開始画面を飛ばしてすぐ始める */
 function joinFromUrl(): JoinRequest | null {
   const params = new URLSearchParams(location.search);
   if (!params.get("scenario") && !params.get("side")) return null;
@@ -303,7 +303,7 @@ function menuFromUrl(): MenuScreen {
   return m === "scenarios" || m === "generate" || m === "campaign" || m === "catalog" || m === "continue" || m === "online" || m === "tutorials" || m === "packs" || m === "war" ? m : "title";
 }
 
-/** 試合の状態の初期値(開始画面に戻るときにも使う) */
+/** 戦闘の状態の初期値(開始画面に戻るときにも使う) */
 const fresh = (phase: Phase, menuScreen: MenuScreen = "title"): GameState => ({
   phase,
   menuScreen,
@@ -383,7 +383,7 @@ export function useGame() {
   const conn = useRef<Connection | null>(null);
   const pendingView = useRef<SideView | null>(null);
   const pendingModifiers = useRef<ModifiersByUnit | null>(null);
-  /** ユニットごとに最後に頼んだ見積もり */
+  /** 部隊ごとに最後に頼んだ見積もり */
   const previewSent = useRef(new Map<string, { requestId: number; key: string }>());
   const nextRequestId = useRef(1);
   // 最新の状態(送信など、副作用のある処理は状態更新関数の外で、ここから読む。
@@ -450,14 +450,14 @@ export function useGame() {
     }
   }, []);
 
-  /** 試合を始める(新しく、記録から、またはオンライン対戦の部屋)。前の接続は閉じる */
+  /** 戦闘を始める(新しく、記録から、またはオンライン対戦の部屋)。前の接続は閉じる */
   const start = useCallback(
     (join: JoinRequest | RoomRequest, tutorial: Tutorial | null = null) => {
       const old = conn.current;
       conn.current = null;
       old?.close();
       const c = new Connection(onMessage, (st) => {
-        // 自分で閉じた接続(開始画面へ戻る・別の試合を始める)は知らせない
+        // 自分で閉じた接続(開始画面へ戻る・別の戦闘を始める)は知らせない
         if (st === "closed" && conn.current === c)
           setS((p) => ({ ...p, error: p.online ? "サーバーとの接続が切れました。開始画面の「部屋に戻る」で戻れます" : "サーバーとの接続が切れました" }));
       });
@@ -469,7 +469,7 @@ export function useGame() {
     [onMessage],
   );
 
-  // URL に試合の指定があれば、すぐ始める
+  // URL に戦闘の指定があれば、すぐ始める
   useEffect(() => {
     const join = joinFromUrl();
     if (join) start(join);
@@ -480,7 +480,7 @@ export function useGame() {
     };
   }, [start]);
 
-  /** 開始画面へ戻る(試合は自動保存してある) */
+  /** 開始画面へ戻る(戦闘は自動保存してある) */
   /** 開始画面へ戻る(screen:見せる画面。省略はタイトル) */
   const toMenu = useCallback((screen: MenuScreen = "title") => {
     const c = conn.current;
@@ -525,7 +525,7 @@ export function useGame() {
     });
   }, []);
 
-  // 経路の見積もり:下書きが変わったら(少し待って)サーバーに頼む。下書きが消えたユニットの見積もりは消す
+  // 経路の見積もり:下書きが変わったら(少し待って)サーバーに頼む。下書きが消えた部隊の見積もりは消す
   useEffect(() => {
     if (s.phase !== "planning") return;
     const want = previewRequests(s);

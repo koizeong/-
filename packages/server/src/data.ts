@@ -16,7 +16,7 @@ import {
 
 /**
  * data/ 以下のパックとシナリオを読む(ファイルの読み込みはサーバー側の役目。sim-core は読まない)。
- * overrides:data/ からの相対パス(例 "toe/x.json")→ 中身。ファイルの代わりに使う(編成エディターの保存前の検証用。新しいファイルも足せる)
+ * overrides:data/ からの相対パス(例 "toe/x.json")→ 中身。ファイルの代わりに使う(編制エディターの保存前の検証用。新しいファイルも足せる)
  */
 export function loadDataDir(dataDir: string, overrides: Record<string, unknown> = {}): { packs: PackSet; scenarios: Map<string, LoadedScenario> } {
   const rel = (path: string) => path.slice(join(dataDir).length).replace(/^[\\/]+/, "").replace(/\\/g, "/");
@@ -42,7 +42,7 @@ export function loadDataDir(dataDir: string, overrides: Record<string, unknown> 
     return out;
   };
   const weapons = load("weapons", parseWeaponPack);
-  // 編成表の人員・装備品で書いた要素は、すべての武器パックの装備品の一覧から武器・耐久・装甲を出す
+  // 編制表の人員・装備品で書いた要素は、すべての武器パックの装備品の一覧から武器・耐久・装甲を出す
   const catalog = equipmentCatalog(Object.values(weapons));
   const packs: PackSet = {
     rules: load("rulepacks", parseRulePack),
@@ -60,7 +60,7 @@ export function loadDataDir(dataDir: string, overrides: Record<string, unknown> 
 }
 
 /**
- * data/tutorials 以下の手引きを読む(なければ空)。形式に加えて、指しているシナリオ・陣営・ユニットがあるか、
+ * data/tutorials 以下の手引きを読む(なければ空)。形式に加えて、指しているシナリオ・陣営・部隊があるか、
  * 地図の印が地図の中かを確かめる。壊れていれば、どこが・なぜかを書いて例外にする
  */
 export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, LoadedScenario>): Tutorial[] {
@@ -79,7 +79,7 @@ export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, Lo
       if (!sc.def.sides.some((x) => x.id === t.side)) errors.push(`side: 陣営 "${t.side}" はシナリオ "${t.scenarioId}" にありません`);
       const own = new Set(sc.units.filter((u) => u.side === t.side).map((u) => u.id));
       t.steps.forEach((st, i) => {
-        if (st.until && "unitId" in st.until && !own.has(st.until.unitId)) errors.push(`steps.${i}.until.unitId: "${st.until.unitId}" は陣営 "${t.side}" の初めからいるユニットではありません`);
+        if (st.until && "unitId" in st.until && !own.has(st.until.unitId)) errors.push(`steps.${i}.until.unitId: "${st.until.unitId}" は陣営 "${t.side}" の初めからいる部隊ではありません`);
         const { widthM, heightM } = sc.ctx.terrain;
         if (st.mark && (st.mark.x < 0 || st.mark.y < 0 || st.mark.x > widthM || st.mark.y > heightM)) errors.push(`steps.${i}.mark: 地図の外です`);
       });

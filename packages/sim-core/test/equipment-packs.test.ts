@@ -3,7 +3,7 @@ import { checkToe, toeFire, toeHitPoints, weaponPenetrationAt, type Toe } from "
 import { loadPacks } from "./helpers.js";
 
 /**
- * 国ごとの装備品パック(実数の編成表)が、汎用の編成表と強さの桁がそろっているかを確かめる(docs/research/equipment-calibration.md)。
+ * 国ごとの装備品パック(実数の編制表)が、汎用の編制表と強さの桁がそろっているかを確かめる(docs/research/equipment-calibration.md)。
  * 実数の部隊は汎用の抽象の部隊より人員が多いことがあるので、幅は広め(半分〜3倍)
  */
 const packs = loadPacks();
@@ -12,7 +12,7 @@ const branches = { id: "*", branches: Object.assign({}, ...Object.values(packs.b
 const toes: Record<string, Toe> = Object.assign({}, ...Object.values(packs.toes).map((t) => t.toes));
 const fire = (id: string, d: number, armored = 0, indirect = false) => toeFire(toes[id]!, weapons, d, armored, indirect).firepower;
 
-/** [国の編成表, 比べる汎用の編成表, 比べる量] */
+/** [国の編制表, 比べる汎用の編制表, 比べる量] */
 const PAIRS: [string, string, "soft300" | "armored500" | "indirect"][] = [
   ["de-ir-1939", "infantry_regiment", "soft300"],
   ["de-gr-1944", "infantry_regiment", "soft300"],
@@ -96,7 +96,7 @@ const PAIRS: [string, string, "soft300" | "armored500" | "indirect"][] = [
 const measure = (id: string, m: (typeof PAIRS)[number][2]) => (m === "soft300" ? fire(id, 300) : m === "armored500" ? fire(id, 500, 1) : fire(id, 5000, 0, true));
 
 describe("国ごとの装備品パック", () => {
-  it("どの編成表も参照が切れていない(装備品から出した武器・兵科)", () => {
+  it("どの編制表も参照が切れていない(装備品から出した武器・兵科)", () => {
     for (const id of Object.keys(toes).filter((k) => /^(de|us|su|uk|jp|kp|cn|fr|it)-/.test(k))) {
       const errors = checkToe(toes[id]!, weapons, branches).filter((x) => x.level === "error");
       expect(errors, id).toEqual([]);

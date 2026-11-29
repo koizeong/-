@@ -32,7 +32,7 @@ export function App() {
       <TopBar game={game} />
       {s.resumed && !s.resumed.sameData && (
         <div className="note banner">
-          保存したときからゲームのデータ(ルール・編成・シナリオ)が変わっています。続きから再開しましたが、保存したときと展開が違うことがあります。
+          保存したときからゲームのデータ(ルール・編成・作戦)が変わっています。続きから再開しましたが、保存したときと展開が違うことがあります。
         </div>
       )}
       <main>

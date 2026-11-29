@@ -50,7 +50,7 @@ describe("見通し", () => {
 
   it("森の縁にいれば外が見え、森の奥からは見えない", () => {
     const forest = bandCtx("forest");
-    // 帯は1セル幅なので、帯の中にいるユニットは自分のセルが帯 = 縁。外が見える
+    // 帯は1セル幅なので、帯の中にいる部隊は自分のセルが帯 = 縁。外が見える
     expect(hasLineOfSight({ x: 5125, y: 5125 }, E, forest)).toBe(true);
     // 広いマップの森林(5000〜6000m四方)の奥から外へは見えない
     expect(hasLineOfSight({ x: 5375, y: 5375 }, { x: 5375, y: 4125 }, wideCtx)).toBe(false);
@@ -98,7 +98,7 @@ describe("高地", () => {
     expect(hasLineOfSight({ x: 5375, y: 5125 }, target, ctx)).toBe(false);
   });
 
-  it("高地にいるユニットは、受ける損害が減る", () => {
+  it("高地にいる部隊は、受ける損害が減る", () => {
     const shot = (ctx: SimContext) => {
       const a = createUnit(ger("a", 5625, 5125, { formation: "deployed" }));
       const t = createUnit(inf("t", H.x, H.y, { formation: "deployed", facing: 90 }));

@@ -37,7 +37,7 @@ export const SYMBOL_H = 20;
 
 const ECHELON_MARK: Record<string, string> = { company: "I", battalion: "II", regiment: "III", brigade: "X" };
 
-/** 編成表と兵科から記号の材料を引く */
+/** 編制表と兵科から記号の材料を引く */
 export function specOf(symbols: UnitSymbols | undefined, branch: string | undefined, toe: string | undefined, affiliation: Affiliation): SymbolSpec {
   const t = toe ? symbols?.toes[toe] : undefined;
   return {
@@ -284,7 +284,7 @@ export function largestShipAbbr(types: readonly (string | undefined)[], override
   types.forEach((t, i) => {
     const base = t ? SHIP_ABBR[t] : undefined;
     if (!base) return;
-    // 編成表の略号(魚雷艇の PT など)は、大きさの順は艦種のまま、描く文字だけ替える
+    // 編制表の略号(魚雷艇の PT など)は、大きさの順は艦種のまま、描く文字だけ替える
     const a = overrides[i] ? { abbr: overrides[i]!, rank: base.rank } : base;
     if (!best || a.rank < best.rank) best = a;
   });

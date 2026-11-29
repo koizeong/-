@@ -37,8 +37,8 @@ const fake = (winner: string, units: string[]): BattleOutcome => ({
   units: Object.fromEntries(units.map((id) => [id, { strength: id.startsWith(winner) ? 1 : 0.5, morale: 0.8, ammo: 0.8, fuel: 0.8, fatigue: 0.2 }])),
 });
 
-describe("キャンペーンの海域と艦隊", () => {
-  it("読み込み:海域につなぐ線は sea、海域のあるキャンペーンには艦艇のパック", () => {
+describe("戦役の海域と艦隊", () => {
+  it("読み込み:海域につなぐ線は sea、海域のある戦役には艦艇のパック", () => {
     const bad = json("campaigns/exercise-strait.json");
     bad.links.push({ a: "blue-town", b: "mid-sea" });
     delete bad.naval;
@@ -465,7 +465,7 @@ describe("ヴェーザー演習作戦(v0)", () => {
     }
   });
 
-  it("独軍がオスロからハーマルを攻めると、ノルウェー軍の実数の編成表で陸の戦闘を作れる", () => {
+  it("独軍がオスロからハーマルを攻めると、ノルウェー軍の実数の編制表で陸の戦闘を作れる", () => {
     const s = startCampaign(wu, env, 1);
     const plan = planStage(wu, s, { de: [{ formation: "de-163", to: "hamar" }], al: [] });
     const b = plan.battles.find((x) => x.region === "hamar")!;

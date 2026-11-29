@@ -78,7 +78,7 @@ export function lineUpOrders(members: readonly LineMember[], opts: GroupOrderOpt
   return [...row(line, 0), ...row(guns, line.length > 0 ? (opts.artilleryDepthM ?? DEFAULT_ARTILLERY_DEPTH_M) : 0)];
 }
 
-/** lineUpOrders を、編成表(正面幅・間接射撃のできる武器)から幅と砲兵かどうかを出して使う */
+/** lineUpOrders を、編制表(正面幅・間接射撃のできる武器)から幅と砲兵かどうかを出して使う */
 export function groupOrders(members: readonly GroupMember[], ctx: SimContext, opts: GroupOrderOptions): UnitOrder[] {
   return lineUpOrders(
     members.map((u) => {

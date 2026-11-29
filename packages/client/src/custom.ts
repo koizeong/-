@@ -47,7 +47,7 @@ export function readBundle(text: string): { ok: true; value: CustomBundle } | { 
   }
 }
 
-/** シナリオの武器・編成表に持ち込みを重ねたもの。テンプレートごとの誤りも返す(誤りのあるテンプレートは使えない) */
+/** 作戦の武器・編制表に持ち込みを重ねたもの。テンプレートごとの誤りも返す(誤りのあるテンプレートは使えない) */
 export function applied(info: DevelopmentInfo, bundle: CustomBundle): { weapons: WeaponPack; toes: Record<string, Toe>; errors: Record<string, string[]> } {
   const branches: BranchPack = { id: "*", branches: Object.fromEntries(Object.entries(info.branchNames).map(([id, name]) => [id, { name } as BranchPack["branches"][string]])) };
   const errors: Record<string, string[]> = {};
@@ -69,7 +69,7 @@ export function applied(info: DevelopmentInfo, bundle: CustomBundle): { weapons:
   return { weapons, toes, errors };
 }
 
-/** 編成表の点数 */
+/** 編制表の点数 */
 export function costOf(info: DevelopmentInfo, weapons: WeaponPack, toe: Toe): number {
   return toeCost(toe, weapons, info.development.cost);
 }

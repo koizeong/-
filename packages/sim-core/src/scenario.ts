@@ -102,8 +102,8 @@ export const SideVictorySchema = z.object({
    */
   urgency: z.number().min(0).max(1).default(0),
   /**
-   * 秘密の副目標の候補。試合の始めに、シードで count 個を引く。引いた条件は秘密(相手に見せない)で、勝利点を足す。
-   * 試合の終わりに両陣営に明かす
+   * 秘密の副目標の候補。戦闘の始めに、シードで count 個を引く。引いた条件は秘密(相手に見せない)で、勝利点を足す。
+   * 戦闘の終わりに両陣営に明かす
    */
   secretPool: z.object({ count: z.number().int().min(1), options: z.array(VictoryConditionSchema).min(1) }).optional(),
 });
@@ -137,7 +137,7 @@ const ScenarioRulesObject = z
         name: z.string().min(1),
         x: z.number(),
         y: z.number(),
-        /** この距離以内に、ある陣営のユニットだけがいれば、その陣営が押さえる */
+        /** この距離以内に、ある陣営の部隊だけがいれば、その陣営が押さえる */
         radiusM: z.number().positive(),
         weight: z.number().min(0),
         /** 開始時の保持陣営 */
@@ -254,12 +254,12 @@ const ScenarioRulesObject = z
      */
     noSurrender: z.array(z.string().min(1)).default([]),
     /**
-     * 戦場からの離脱:turn のターンの始めに、そのユニットがマップから去る(史実で別の方面へ転用された部隊など)。
+     * 戦場からの離脱:turn のターンの始めに、その部隊がマップから去る(史実で別の方面へ転用された部隊など)。
      * 損耗ではない(去った時点で残っていた戦力は、損耗率の分母からも除く)。すでに失われていれば何もしない
      */
     withdrawals: z.array(z.object({ turn: z.number().int().min(2), id: z.string().min(1) })).default([]),
     /**
-     * 脱出路(キャンペーンの戦闘で、戦略地図の上で囲まれていない陣営に作る):fromTurn のターンから、その陣営の部隊が
+     * 脱出路(戦役の戦闘で、戦略地図の上で囲まれていない陣営に作る):fromTurn のターンから、その陣営の部隊が
      * 脱出路(rules.escape.radiusM 以内)にいて近くに敵(rules.escape.enemyClearM 以内)がいなければ、司令部コマンドの撤退で戦場を離れられる。
      * 撤退した部隊は戦力を保ったまま去るが、1部隊でも撤退した陣営は負け(相手の決定的勝利)になる。位置は自陣営にだけ見せる
      */
@@ -287,7 +287,7 @@ const ScenarioRulesObject = z
     /** 始めから位置を知られている部隊(動かない島の守備隊・飛行場など)。side の陣営の地図に、兵種まで分かった最後に見た位置として載る */
     knownAtStart: z.array(z.object({ side: z.string().min(1), unitId: z.string().min(1) })).default([]),
     /**
-     * 触接の続く部隊:side の陣営には、この部隊の位置と兵種・艦種がいつも伝わる(触接機・沿岸監視員の報告。キャンペーンの「艦隊への空襲」で、
+     * 触接の続く部隊:side の陣営には、この部隊の位置と兵種・艦種がいつも伝わる(触接機・沿岸監視員の報告。戦役の「艦隊への空襲」で、
      * 攻める側が海域の艦隊を見失わないように)。目で見える段階より低ければ、兵種まで分かる段階にする
      */
     shadowed: z.array(z.object({ side: z.string().min(1), unitId: z.string().min(1) })).default([]),
@@ -302,7 +302,7 @@ const ScenarioRulesObject = z
           turn: z.number().int().min(2),
           id: z.string().min(1),
           side: z.string().min(1),
-          /** 省略すると編成表の兵科 */
+          /** 省略すると編制表の兵科 */
           branch: z.string().min(1).optional(),
           toe: z.string().min(1),
           x: z.number(),
@@ -313,7 +313,7 @@ const ScenarioRulesObject = z
           training: z.string().optional(),
           /** 着いたときの戦力(省略は1。一部だけが来た部隊など) */
           strength: z.number().gt(0).max(1).optional(),
-          /** 着いたときの士気・携行備蓄・疲労(省略は満ち足りた状態。キャンペーンの第2梯団が前の戦いの状態を持ち越す) */
+          /** 着いたときの士気・携行備蓄・疲労(省略は満ち足りた状態。戦役の第2梯団が前の戦いの状態を持ち越す) */
           morale: z.number().min(0).max(1).optional(),
           ammo: z.number().min(0).max(1).optional(),
           fuel: z.number().min(0).max(1).optional(),
@@ -332,7 +332,7 @@ const ScenarioRulesObject = z
         z.object({
           id: z.string().min(1),
           side: z.string().min(1),
-          /** 省略すると編成表の兵科 */
+          /** 省略すると編制表の兵科 */
           branch: z.string().min(1).optional(),
           toe: z.string().min(1),
           stance: z.string().optional(),
@@ -445,7 +445,7 @@ export function initialHolders(scenario: ScenarioRules): ObjectiveHolders {
 
 /**
  * 目標の範囲内にいる、陣営ごとの部隊の重み(戦力があり、潰走していないもの)。
- * ルールパックの objectiveControl が count なら部隊の数、strength なら力(編成表の耐久 × 戦力。動揺中は shakenWeight 倍)
+ * ルールパックの objectiveControl が count なら部隊の数、strength なら力(編制表の耐久 × 戦力。動揺中は shakenWeight 倍)
  */
 export function objectiveCounts(o: { x: number; y: number; radiusM: number }, units: readonly Unit[], ctx: SimContext): Map<string, number> {
   const oc = ctx.rules.objectiveControl;
@@ -525,7 +525,7 @@ export function updateObjectiveLog(log: ObjectiveLog, holders: ObjectiveHolders,
   return next;
 }
 
-/** 条件の判定に使う部隊の項目(突破の割合には陣営と編成表も) */
+/** 条件の判定に使う部隊の項目(突破の割合には陣営と編制表も) */
 export type ConditionUnit = Pick<Unit, "id" | "pos" | "strength"> & Partial<Pick<Unit, "side" | "toe">>;
 
 export interface ConditionResult {
@@ -546,7 +546,7 @@ export interface VictoryResult {
   level: "decisive" | "limited" | "draw";
   /**
    * heldWeight:保持している目標の重みの合計(表示用)。points:勝利点の合計。conditions:条件ごとの結果(秘密の副目標も)。
-   * secrets:秘密の副目標の中身(試合の終わりに明かす)
+   * secrets:秘密の副目標の中身(戦闘の終わりに明かす)
    */
   perSide: Record<string, { heldWeight: number; enemyLoss: number; ownLoss: number; points: number; conditions: ConditionResult[]; secrets: VictoryCondition[]; level: VictoryLevel }>;
 }
@@ -688,12 +688,12 @@ export function publicVictory(v: SideVictory): SideVictory {
   } as SideVictory;
 }
 
-/** 秘密の副目標を引く(陣営ごと。試合のシードで決まる) */
+/** 秘密の副目標を引く(陣営ごと。戦闘のシードで決まる) */
 export function drawSecrets(scenario: Pick<ScenarioRules, "victory">, seed: number): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const [side, v] of Object.entries(scenario.victory).sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (!v.secretPool) continue;
-    // 試合の乱数とは別の流れ(陣営の名前とシードから)。引いても試合の展開は変わらない
+    // 戦闘の乱数とは別の流れ(陣営の名前とシードから)。引いても戦闘の展開は変わらない
     let h = seed >>> 0;
     for (const ch of side) h = Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0;
     const rng = Rng.fromSeed(h);

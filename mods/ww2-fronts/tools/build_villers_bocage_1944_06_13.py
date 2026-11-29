@@ -51,7 +51,7 @@ for a, b in [("w_edge", "vb"), ("vb", "p213"), ("p213", "ne_edge"), ("vb", "n_ed
 MAX_TURNS = 12
 
 units = [
-    # 4CLY(クロムウェル・ファイアフライの機甲連隊)。A 中隊(パックの編成表の戦車中隊1つ)は 213 高地へ上がったところで縦隊のまま止まっていた。
+    # 4CLY(クロムウェル・ファイアフライの機甲連隊)。A 中隊(パックの編制表の戦車中隊1つ)は 213 高地へ上がったところで縦隊のまま止まっていた。
     # 残り(連隊本部・偵察・B・C 中隊)は町の中と西で、連隊の戦力0.7。配分は**仮置き**
     unit("uk-4cly-a", "uk", "ww2f-uk-armd-sqn-1944", P213, 60, "column", training="veteran"),
     unit("uk-4cly", "uk", "uk-armd-regt-1944", S.offset(VB, -300, 0), 90, "column", strength=0.7, training="veteran"),
@@ -63,7 +63,7 @@ units = [
     unit("uk-5rha", "uk", "uk-field-regt-25pdr", S.offset(VB, -3500, -500), 90),
 ]
 
-# 第101SS重戦車大隊 第2中隊(ヴィットマン)。動けたティーガーは5両ほど(資料による)。パックの編成表の6両の中隊。
+# 第101SS重戦車大隊 第2中隊(ヴィットマン)。動けたティーガーは5両ほど(資料による)。パックの編制表の6両の中隊。
 # 213 高地の南の林に伏せていた(位置は TODO(要裏取り))
 units.append(unit("de-101-2", "de", "ww2f-de-tiger-coy-1944", S.offset(P213, 300, -800), 330, stance="ambush", training="elite"))
 
@@ -95,7 +95,7 @@ scenario = L(
         ),
         (
             "notes",
-            "v0。ボカージュ・起伏は概略の自動生成で、史実の地形ではない。213 高地の位置・道路の向き・部隊の配分と時刻は仮置き。部隊は国ごとの実数の編成表(定数)。"
+            "v0。ボカージュ・起伏は概略の自動生成で、史実の地形ではない。213 高地の位置・道路の向き・部隊の配分と時刻は仮置き。部隊は国ごとの実数の編制表(定数)。"
             "根拠は mods/ww2-fronts/research/villers-bocage-1944-06.md。作り直しは mods/ww2-fronts/tools/build_villers_bocage_1944_06_13.py。",
         ),
         ("packs", L([("rules", "ww1-korea"), ("branches", "ww1-korea"), ("weapons", ["ww1-korea-generic", "uk", "de"]), ("toe", ["ww1-korea-generic", "uk", "de", "ww2f-toe-uk", "ww2f-toe-de"])])),

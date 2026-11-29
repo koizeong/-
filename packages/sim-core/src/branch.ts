@@ -3,7 +3,7 @@ import { parseWith, type ParseResult } from "./rulepack.js";
 
 /**
  * 兵科の定義。
- * 速度は本来 TO&E と装備から導出する(設計ルール5)。編成表のスキーマができるまでの仮置き。
+ * 速度は本来 TO&E と装備から導出する(設計ルール5)。編制表のスキーマができるまでの仮置き。
  */
 /** 兵科記号の基本の印(NATO式:歩兵=×、機甲=楕円、対戦車=逆V、砲兵=黒丸、偵察=斜線、対空=弧。突撃砲=楕円に砲身) */
 export const SYMBOL_ICONS = ["infantry", "armor", "antitank", "artillery", "recon", "air_defense", "naval", "aircraft", "assault_gun"] as const;

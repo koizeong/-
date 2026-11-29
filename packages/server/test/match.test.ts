@@ -18,13 +18,13 @@ describe("シナリオの詳しい情報(シナリオ選択・部隊編成の画
     expect(Object.values(d.formations).every((f) => f.units.every((id) => !id.startsWith("de-")))).toBe(true);
   });
 
-  it("史実の結末(結果の画面で比べる)を試合の情報に入れる。演習のシナリオにはない", () => {
+  it("史実の結末(結果の画面で比べる)を戦闘の情報に入れる。演習のシナリオにはない", () => {
     const slim = new Match(scenarios.get("slim-river-1942-01-07")!, "uk", 1);
     expect(slim.info().historicalOutcome).toMatchObject({ winner: "jp", level: "decisive" });
     expect(new Match(scenarios.get("test-symmetric")!, "us", 1).info().historicalOutcome).toBeUndefined();
   });
 
-  it("兵科記号の材料:兵科ごとの印と、編成表ごとの規模・重ねる印(地図・戦闘序列で使う)。暗い時間のターンも", () => {
+  it("兵科記号の材料:兵科ごとの印と、編制表ごとの規模・重ねる印(地図・戦闘序列で使う)。暗い時間のターンも", () => {
     const info = new Match(bastogne, "us", 1).info();
     expect(info.symbols.branches).toMatchObject({ infantry: "infantry", armor: "armor", tank_destroyer: "antitank", artillery: "artillery" });
     expect(info.symbols.toes["airborne_regiment"]).toEqual({ echelon: "regiment", modifiers: ["airborne"] });
@@ -34,7 +34,7 @@ describe("シナリオの詳しい情報(シナリオ選択・部隊編成の画
   });
 });
 
-describe("試合の情報", () => {
+describe("戦闘の情報", () => {
   it("後から来る部隊(空挺降下・増援)の砲兵も、砲撃の要請に使えるよう射程を渡す(ナイメーヘンの第376落下傘野砲大隊)", () => {
     const m = new Match(scenarios.get("nijmegen-1944-09-17")!, "us", 1);
     expect(m.view().own.some((u) => u.id === "us-376-pfab")).toBe(false);
@@ -45,7 +45,7 @@ describe("試合の情報", () => {
   });
 });
 
-describe("試合(人間 対 AI)", () => {
+describe("戦闘(人間 対 AI)", () => {
   it("命令を受けて1ターン進み、自陣営のビューと再生データを返す", () => {
     const m = new Match(bastogne, "us", 1);
     expect(m.aiSides).toEqual(["de"]);
@@ -56,15 +56,15 @@ describe("試合(人間 対 AI)", () => {
     expect(m.turn).toBe(2);
   });
 
-  it("他陣営のユニットへの命令と他陣営の司令部コマンドは弾く。ターン番号が違えば受け付けない", () => {
+  it("他陣営の部隊への命令と他陣営の司令部コマンドは弾く。ターン番号が違えば受け付けない", () => {
     const m = new Match(bastogne, "us", 1);
     const out = m.submit(1, [{ unitId: "de-lehr-902", stance: "defense" }], [{ side: "de", type: "airStrike", target: { x: 1, y: 1 } }]);
-    expect(out.rejectedOrders).toEqual([{ unitId: "de-lehr-902", reason: "自陣営のユニットではありません" }]);
+    expect(out.rejectedOrders).toEqual([{ unitId: "de-lehr-902", reason: "自陣営の部隊ではありません" }]);
     expect(out.rejectedHqCommands.map((x) => x.reason)).toEqual(["自陣営の司令部コマンドではありません"]);
     expect(() => m.submit(5, [], [])).toThrow("今は 2 ターン目");
   });
 
-  it("経路の見積もり:自軍のユニットだけ。見積もりは実際の解決と同じ位置になり、試合は進まない", () => {
+  it("経路の見積もり:自軍の部隊だけ。見積もりは実際の解決と同じ位置になり、戦闘は進まない", () => {
     const m = new Match(bastogne, "us", 1);
     const wp = [{ x: 17125, y: 12625 }];
     const p = m.preview("us-501-pir", wp, "march")!;
@@ -94,7 +94,7 @@ describe("試合(人間 対 AI)", () => {
     let last = null;
     while (!m.over) last = m.submit(m.turn, [], []);
     expect(last!.result).not.toBeNull();
-    expect(() => m.submit(m.turn, [], [])).toThrow("試合は終わっています");
+    expect(() => m.submit(m.turn, [], [])).toThrow("戦闘は終わっています");
     // 戦闘詳報:終わったら敵味方の全部隊(敵も明かす)と、陣営・部門ごとの MVP
     const d = last!.debrief!;
     expect(d.units.some((u) => u.side === "de" && u.id === "de-lehr-902")).toBe(true);
@@ -107,12 +107,12 @@ describe("試合(人間 対 AI)", () => {
     for (const x of d.mvp) expect(d.units.find((u) => u.id === x.unitId)!.side).toBe(x.side);
   }, 60000);
 
-  it("戦闘詳報は勝敗がつくまで送らない(試合の途中の霧を破らない)", () => {
+  it("戦闘詳報は勝敗がつくまで送らない(戦闘の途中の霧を破らない)", () => {
     const m = new Match(bastogne, "us", 1);
     expect(m.submit(m.turn, [], []).debrief).toBeUndefined();
   });
 
-  it("試合の情報には、自陣営の砲兵の射程が入る", () => {
+  it("戦闘の情報には、自陣営の砲兵の射程が入る", () => {
     const info = new Match(bastogne, "us", 1).info();
     expect(info.mySide).toBe("us");
     expect(Object.keys(info.artilleryRanges)).toEqual(["us-101-divarty"]);
@@ -170,7 +170,7 @@ describe("通信", () => {
   });
 });
 
-describe("試合の記録と続きから", () => {
+describe("戦闘の記録と続きから", () => {
   it("期待挙動:記録を再生すると、保存したときとまったく同じ状態に戻る(AIの命令も同じになる)", () => {
     const m = new Match(bastogne, "us", 7);
     m.submit(1, [{ unitId: "us-501-pir", waypoints: [{ x: 17125, y: 12625 }], moveMode: "march" }], []);
@@ -183,7 +183,7 @@ describe("試合の記録と続きから", () => {
     expect(r.match.turn).toBe(m.turn);
     expect(r.match.view()).toEqual(m.view());
     expect(r.last).toEqual(last);
-    // 続きから進めても、元の試合と同じに進む
+    // 続きから進めても、元の戦闘と同じに進む
     expect(r.match.submit(4, [], [])).toEqual(m.submit(4, [], []));
   });
 
@@ -234,7 +234,7 @@ describe("装備編成で始める", () => {
     expect(r.match.view()).toEqual(m.view());
   });
 
-  it("配属した中隊は、試合の情報の配属の内訳に出る(自陣営だけ)", () => {
+  it("配属した中隊は、戦闘の情報の配属の内訳に出る(自陣営だけ)", () => {
     const att = { bundle: { version: 1 as const, designs: {}, templates: {} }, substitutions: {}, attachments: [{ from: "us-arm", element: 0, to: "us-inf1" }] };
     const sc = startScenario(sym, data.packs, "us", { custom: att });
     if (!sc.ok) throw new Error(sc.errors.join());
@@ -290,7 +290,7 @@ describe("編成の選択(史実の編成)", () => {
   const data = loadDataDir(fileURLToPath(new URL("../../../data/", import.meta.url)));
   const bas = data.scenarios.get("bastogne-1944-12")!;
 
-  it("史実の編成を選ぶと、部隊が1944年の編成表になり、記録から同じ状態に戻る", () => {
+  it("史実の編成を選ぶと、部隊が1944年の編制表になり、記録から同じ状態に戻る", () => {
     expect(scenarioSummary(bas).presets.map((p) => p.id)).toEqual(["historical", "real"]);
     const sc = startScenario(bas, data.packs, "us", { preset: "historical" });
     if (!sc.ok) throw new Error(sc.errors.join());
@@ -307,7 +307,7 @@ describe("編成の選択(史実の編成)", () => {
     expect(Match.resume(again.value, rec).match.view()).toEqual(m.view());
   });
 
-  it("史実の編成(実数・定数)を選ぶと、部隊が人員・装備品の実数の編成表になり、1ターン進められる", () => {
+  it("史実の編成(実数・定数)を選ぶと、部隊が人員・装備品の実数の編制表になり、1ターン進められる", () => {
     const sc = startScenario(bas, data.packs, "us", { preset: "real" });
     if (!sc.ok) throw new Error(sc.errors.join());
     const toeOf = (id: string) => sc.value.units.find((u) => u.id === id)!.toe;
@@ -330,7 +330,7 @@ describe("自動生成の戦場", () => {
   const dataDir = fileURLToPath(new URL("../../../data/", import.meta.url));
   const setup = { data: loadGeneratorData(dataDir)!, biomes: loadBiomes(dataDir) };
   const { packs: gp } = loadDataDir(dataDir);
-  it("ID から戦場を作って試合ができ、同じ ID なら同じ戦場(記録・続きからが ID だけで済む)", () => {
+  it("ID から戦場を作って戦闘ができ、同じ ID なら同じ戦場(記録・続きからが ID だけで済む)", () => {
     const id = "gen:encounter:steppe:s:generic:5";
     const a = generatedScenario(id, setup, gp)!;
     expect(a.def.id).toBe(id);
@@ -359,7 +359,7 @@ describe("自動生成の戦場", () => {
 
 describe("装備と編制の図鑑", () => {
   const { packs } = loadDataDir(fileURLToPath(new URL("../../../data/", import.meta.url)));
-  it("装備品(使っている編成表つき)・武器・編成表(実数のものは人員・装備品・所属つき)を返す", () => {
+  it("装備品(使っている編制表つき)・武器・編制表(実数のものは人員・装備品・所属つき)を返す", () => {
     const c = catalogOf(packs);
     expect(c.equipment["de-panther"]).toMatchObject({ nation: "de", category: "tank", armored: true, });
     expect(c.equipment["de-panther"]!.usedBy).toContain("de-panther-abt-1944");
@@ -383,11 +383,11 @@ describe("装備と編制の図鑑", () => {
     for (const n of new Set(Object.values(c.ships).map((x) => x.nation))) expect(c.nations[n]).toBeDefined();
     const tube = Object.values(c.weapons).find((w) => w.torpedoRun)!;
     expect(tube.torpedoRun!.speedKn).toBeGreaterThan(20);
-    // 陸の編成表は艦艇に入れない
+    // 陸の編制表は艦艇に入れない
     expect(c.ships["de-ir-1939"]).toBeUndefined();
   });
 
-  it("航空機を機種ごとにまとめて収める(隊の機数を並べる)。国は編成表の nation、爆弾・魚雷の重さも", () => {
+  it("航空機を機種ごとにまとめて収める(隊の機数を並べる)。国は編制表の nation、爆弾・魚雷の重さも", () => {
     const c = catalogOf(packs);
     const zero = c.aircraft["midway-1942:零戦隊"]!;
     expect(zero).toMatchObject({ nation: "jp", year: 1942, role: "fighter" });

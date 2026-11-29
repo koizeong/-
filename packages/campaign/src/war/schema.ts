@@ -84,7 +84,7 @@ export const UnitTemplateSchema = z.object({
   availableFrom: month.optional(),
   /** 開く系統樹の項目(省略は始めから作れる) */
   requires: id.optional(),
-  /** 戦役・作戦で使う編成表(W3 のつなぎ。表示用) */
+  /** 戦役・作戦で使う編制表(W3 のつなぎ。表示用) */
   toe: z.array(id).default([]),
   notes: z.string().optional(),
 });

@@ -52,7 +52,7 @@ describe("装甲化率と制圧の影響", () => {
     };
     const armor = { branch: "armor", toe: "panzer_regiment" };
     expect(range({}, 1)).toBeCloseTo(range({}, 0));
-    // 装甲と非装甲を分けて持つ編成表は、装甲の要素が耐久に占める割合が装甲化率になる
+    // 装甲と非装甲を分けて持つ編制表は、装甲の要素が耐久に占める割合が装甲化率になる
     expect(range(armor, 1) / range(armor, 0)).toBeCloseTo(1 - toeArmoredShare(toes.toes.panzer_regiment!)! * A.visionPenalty);
   });
 });

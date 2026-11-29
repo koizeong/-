@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
-// キャンペーンを画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-campaign.mjs [スクリーンショットの出力先]
-// 表紙 → キャンペーン → 青軍で始める → 命令(第1歩兵師団を渡河点へ)→ 確定 → 正面幅の欄で梯団を選ぶ → 戦闘を指揮 → 1ターン → 作戦地図へ → 残りを AI に任せて次の段階へ
+// 戦役を画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-campaign.mjs [スクリーンショットの出力先]
+// 表紙 → 戦役 → 青軍で始める → 命令(第1歩兵師団を渡河点へ)→ 確定 → 正面幅の欄で梯団を選ぶ → 戦闘を指揮 → 1ターン → 戦役地図へ → 残りを AI に任せて次の段階へ
 import { mkdirSync } from "node:fs";
 const out = process.argv[2] ?? "test-results";
 mkdirSync(out, { recursive: true });

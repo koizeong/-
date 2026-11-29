@@ -5,7 +5,7 @@ import { loadPacks, loadScenarioJson, unwrap } from "../../sim-core/test/helpers
 
 /**
  * 海戦の確かめ(S8):AI 同士で回して、陣営ごとの撃った弾・当たった弾・撃った魚雷・当たった魚雷を数え、史実の数と並べる。
- * 時間がかかるので NAVAL_VALIDATE=1 のときだけ回す(NAVAL_GAMES で試合数、既定 6)。
+ * 時間がかかるので NAVAL_VALIDATE=1 のときだけ回す(NAVAL_GAMES で戦闘数、既定 6)。
  *   NAVAL_VALIDATE=1 npx vitest run packages/ai/test/naval-validation.test.ts
  * 史実の数は docs/research/naval-elements.md・各海戦の調査メモの要約(TODO(要裏取り))
  */

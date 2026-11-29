@@ -29,7 +29,7 @@ describe("射線(間の部隊にふさがれる)", () => {
   it("期待挙動:帯の一部だけがふさがれていれば、通る線の割合だけ火力が届く", () => {
     // 撃つ側の帯(南北2km)の北半分の前にだけ、狭い部隊を置く
     const small = createUnit(inf("f", 1600, 3700, { toe: "infantry_battalion", formation: "deployed", facing: 90 }));
-    // 正面幅のある編成表で(撃つ側の帯は南北2km、間の大隊は700m)
+    // 正面幅のある編制表で(撃つ側の帯は南北2km、間の大隊は700m)
     const lane = fireLaneOpen(shooter(), target(), [small], frontCtx);
     expect(lane).toBeGreaterThan(0);
     expect(lane).toBeLessThan(1);

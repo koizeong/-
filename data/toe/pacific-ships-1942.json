@@ -1,6 +1,6 @@
 {
   "id": "pacific-ships-1942",
-  "notes": "太平洋 1942年の艦級(日本・米・豪・英・蘭)。1隻ずつのユニット(編成表の ship)。対空機銃は汎用の naval_aa(naval-generic を先に重ねる)。数値は仮置き(tools/packs/build_pacific_ships_1942.py、根拠は docs/research/pacific-ships-1942.md)。",
+  "notes": "太平洋 1942年の艦級(日本・米・豪・英・蘭)。1隻ずつのユニット(編制表の ship)。対空機銃は汎用の naval_aa(naval-generic を先に重ねる)。数値は仮置き(tools/packs/build_pacific_ships_1942.py、根拠は docs/research/pacific-ships-1942.md)。",
   "toes": {
     "jp-bb-kongo": {
       "name": "金剛型戦艦",

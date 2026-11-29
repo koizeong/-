@@ -49,7 +49,7 @@ import {
 } from "@brigade/sim-core";
 
 /**
- * 人間1人 対 AI の試合。サーバー権威:人間の命令とAIの命令を集めて sim-core で同時に解決し、
+ * 人間1人 対 AI の戦闘。サーバー権威:人間の命令とAIの命令を集めて sim-core で同時に解決し、
  * 人間には自陣営のビューと再生データだけを返す。WebSocket から切り離した純粋なクラス。
  */
 export class Match {
@@ -72,7 +72,7 @@ export class Match {
   ) {
     this.how = how;
     const sides = scenario.def.sides.map((s) => s.id);
-    if (!sides.includes(humanSide)) throw new Error(`陣営 "${humanSide}" はこのシナリオにありません`);
+    if (!sides.includes(humanSide)) throw new Error(`陣営 "${humanSide}" はこの作戦にありません`);
     this.aiSides = sides.filter((s) => s !== humanSide);
     this.state = scenario.start(seed);
     // 出撃前の任務部隊の編成(作戦命令)
@@ -91,7 +91,7 @@ export class Match {
     return isGameOver(this.state, this.scenario.ctx);
   }
 
-  /** 試合の記録(セーブデータ) */
+  /** 戦闘の記録(セーブデータ) */
   record(): GameRecord {
     return {
       version: 1,
@@ -108,11 +108,11 @@ export class Match {
   }
 
   /**
-   * 記録から試合を作り直す(続きから)。記録の命令でターンを解決し直すので、データが同じなら保存したときと同じ状態になる。
+   * 記録から戦闘を作り直す(続きから)。記録の命令でターンを解決し直すので、データが同じなら保存したときと同じ状態になる。
    * 最後に解決したターンの結果も返す。装備編成の記録なら、scenario は記録の差し替えで読み込んだもの(startScenario)を渡す
    */
   static resume(scenario: LoadedScenario, record: GameRecord, ai: AiConfig = DEFAULT_AI): { match: Match; last: TurnOutcome | null; sameData: boolean } {
-    if (record.scenarioId !== scenario.def.id) throw new Error(`記録のシナリオ(${record.scenarioId})が違います`);
+    if (record.scenarioId !== scenario.def.id) throw new Error(`記録の作戦(${record.scenarioId})が違います`);
     const match = new Match(scenario, record.side, record.seed, ai, startOptionsOf(record));
     let last: TurnOutcome | null = null;
     for (const t of record.turns) {
@@ -126,19 +126,19 @@ export class Match {
     return viewForSide(this.state, this.humanSide);
   }
 
-  /** 霧のかかっていない今の状態(サーバーの中だけで使う。キャンペーンで、戦闘の結果を持ち越すのに) */
+  /** 霧のかかっていない今の状態(サーバーの中だけで使う。戦役で、戦闘の結果を持ち越すのに) */
   fullState(): GameState {
     return this.state;
   }
 
   /**
-   * 移動の命令の下書きから経路を見積もる(人間の陣営のユニットだけ)。阻止圏は、人間の陣営が知っている敵だけから示す(霧)
+   * 移動の命令の下書きから経路を見積もる(人間の陣営の部隊だけ)。阻止圏は、人間の陣営が知っている敵だけから示す(霧)
    */
   preview(unitId: string, waypoints: readonly { x: number; y: number }[], moveMode?: "march" | "combat"): MovePreview | null {
     return sidePreview(this.scenario, this.state, this.humanSide, unitId, waypoints, moveMode);
   }
 
-  /** 人間の陣営のユニットにいま効いている補正(自軍のことなので霧はかからない) */
+  /** 人間の陣営の部隊にいま効いている補正(自軍のことなので霧はかからない) */
   modifiers(): ModifiersByUnit {
     return sideModifiers(this.scenario, this.state, this.humanSide);
   }
@@ -149,10 +149,10 @@ export class Match {
   }
   /**
    * 人間の命令を受け取り、AIの命令と合わせて1ターンを解決する。
-   * 人間が出せるのは自陣営のユニットへの命令と、自陣営の司令部コマンドだけ(ほかは弾く)。
+   * 人間が出せるのは自陣営の部隊への命令と、自陣営の司令部コマンドだけ(ほかは弾く)。
    */
   submit(turn: number, orders: readonly UnitOrder[], hqCommands: readonly HqCommand[], seaOrders: readonly SeaOrder[] = []): TurnOutcome {
-    if (this.over) throw new Error("試合は終わっています");
+    if (this.over) throw new Error("戦闘は終わっています");
     if (turn !== this.state.turn) throw new Error(`今は ${this.state.turn} ターン目です(${turn} ターン目の命令は受け付けません)`);
     this.turns.push({
       orders: structuredClone([...orders]),
@@ -166,7 +166,7 @@ export class Match {
       if (own.has(o.unitId)) return true;
       forbiddenOrders.push({
         unitId: o.unitId,
-        reason: "自陣営のユニットではありません",
+        reason: "自陣営の部隊ではありません",
       });
       return false;
     });
@@ -213,7 +213,7 @@ export function sideModifiers(scenario: LoadedScenario, state: GameState, side: 
 }
 
 /**
- * 移動の命令の下書きから経路を見積もる(その陣営のユニットだけ)。阻止圏は、その陣営が知っている敵だけから示す(霧)
+ * 移動の命令の下書きから経路を見積もる(その陣営の部隊だけ)。阻止圏は、その陣営が知っている敵だけから示す(霧)
  */
 export function sidePreview(
   scenario: LoadedScenario,
@@ -234,7 +234,7 @@ export function sidePreview(
   };
 }
 
-/** 試合の静的な情報(ある陣営から見たもの。射程などはその陣営の部隊だけ) */
+/** 戦闘の静的な情報(ある陣営から見たもの。射程などはその陣営の部隊だけ) */
 export function sideInfo(scenario: LoadedScenario, state: GameState, side: string): ScenarioInfo {
   const { def, ctx } = scenario;
   const rules = ctx.rules;
@@ -389,7 +389,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
   };
 }
 
-/** 試合の始め方(編成の選択・装備編成・AIの陣営のおまかせ編成の方針) */
+/** 戦闘の始め方(編成の選択・装備編成・AIの陣営のおまかせ編成の方針) */
 export interface StartOptions {
   preset?: string;
   custom?: CustomStart;
@@ -404,11 +404,11 @@ export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAut
 }
 
 /**
- * 試合を始めるシナリオ。装備編成があれば、持ち込みと差し替えを入れて読み込み直す(サーバーが検証する。上限・兵科・参照)
+ * 戦闘を始めるシナリオ。装備編成があれば、持ち込みと差し替えを入れて読み込み直す(サーバーが検証する。上限・兵科・参照)
  */
 export function startScenario(original: LoadedScenario, packs: PackSet, side: string, how: StartOptions = {}): ParseResult<LoadedScenario> {
   const { custom, aiAuto, preset } = how;
-  // 編成の選択(史実の編成など):部隊の編成表とパックを替えて読み込み直し、それを元にする
+  // 編成の選択(史実の編成など):部隊の編制表とパックを替えて読み込み直し、それを元にする
   let scenario = original;
   if (preset) {
     const p = presetScenario(original.def, preset);
@@ -459,7 +459,7 @@ export function scenarioSummary(scenario: LoadedScenario): ScenarioSummary {
       id: o.id,
       name: o.name,
     })),
-    // 一覧は試合の前の作戦命令の情報(どちらの陣営にも同じ)なので、護送する部隊の ID はそのまま(試合の中では相手の ID を隠す)
+    // 一覧は戦闘の前の作戦命令の情報(どちらの陣営にも同じ)なので、護送する部隊の ID はそのまま(戦闘の中では相手の ID を隠す)
     victory: Object.fromEntries(Object.entries(ctx.scenario.victory).map(([s, v]) => [s, publicVictory(v)])),
     hash: scenario.hash,
     customizableSides: ctx.rules.development ? Object.keys(def.customization) : [],
@@ -497,7 +497,7 @@ export function scenarioDetail(scenario: LoadedScenario, side: string): Scenario
         .map(([id, f]) => [id, { name: f.name, ...(f.parent !== undefined ? { parent: f.parent } : {}), units: f.units }]),
     ),
     symbols: unitSymbols(ctx),
-    // 架空の指揮官は試合の種で決まるので、出撃前はシナリオに書いた人だけ
+    // 架空の指揮官は戦闘の種で決まるので、出撃前はシナリオに書いた人だけ
     commanders: commanderInfo({ ...ctx, commanders: (ctx.commanders ?? []).filter((c) => !c.id.startsWith("auto:")) }, side),
     ...fleetDetail(scenario, side),
   };
@@ -539,7 +539,7 @@ function commanderInfo(ctx: SimContext, side: string): ScenarioInfo["commanders"
     }));
 }
 
-/** 配属された中隊の内訳(自陣営の部隊の編成表だけ。敵の配属は見せない) */
+/** 配属された中隊の内訳(自陣営の部隊の編制表だけ。敵の配属は見せない) */
 function attachmentsOf(ctx: LoadedScenario["ctx"], toeIds: Iterable<string>): Record<string, AttachmentInfo[]> {
   const out: Record<string, AttachmentInfo[]> = {};
   for (const id of new Set(toeIds)) {
@@ -562,7 +562,7 @@ function attachmentsOf(ctx: LoadedScenario["ctx"], toeIds: Iterable<string>): Re
   return out;
 }
 
-/** 兵科記号の材料(兵科パックの symbol と、編成表の symbol) */
+/** 兵科記号の材料(兵科パックの symbol と、編制表の symbol) */
 function unitSymbols(ctx: LoadedScenario["ctx"]): UnitSymbols {
   return {
     branches: Object.fromEntries(Object.entries(ctx.branches.branches).map(([id, b]) => [id, b.symbol])),
@@ -623,7 +623,7 @@ function hideEnemyUnits(v: SideVictory, own: Set<string>): SideVictory {
 /** 海戦の情報(艦艇・航空隊を使うシナリオだけ) */
 function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["fleet"] | undefined {
   const used = new Set(unitToes);
-  // 兵装を選べる航空隊は、ほかの兵装の編成表も渡す(積み替えると隊の編成表が替わる)
+  // 兵装を選べる航空隊は、ほかの兵装の編制表も渡す(積み替えると隊の編制表が替わる)
   for (const id of [...used]) {
     const t = ctx.toes.toes[id];
     const base = t?.air?.baseToe ?? id;

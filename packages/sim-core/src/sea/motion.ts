@@ -371,7 +371,7 @@ function steer(u: Unit, desiredIn: number, wantSpeedIn: number, h: number, inp: 
   }
 }
 
-/** 試合の始めに戦隊の航跡がなければ、先導の艦からまっすぐ後ろに引く */
+/** 戦闘の始めに戦隊の航跡がなければ、先導の艦からまっすぐ後ろに引く */
 export function seedTrail(sq: SquadronState, lead: Unit, ctx: SimContext): void {
   if (sq.trail.length === 0) sq.trail = straightTrail(lead.pos, lead.facing, sq.ships.length * spacingOf(ctx) + 2000);
 }

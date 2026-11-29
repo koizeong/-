@@ -2,7 +2,7 @@
   "name": "brigade-desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "旅団戦術シミュレーション(デスクトップ版)",
+  "description": "戦機 STRATAGEM(デスクトップ版)",
   "author": "koizeong",
   "type": "module",
   "main": "main.mjs",
@@ -19,7 +19,7 @@
   },
   "build": {
     "appId": "com.koizeong.brigade",
-    "productName": "旅団戦術シミュレーション",
+    "productName": "戦機 STRATAGEM",
     "artifactName": "brigade-sim-${version}-${os}-${arch}.${ext}",
     "files": [
       "main.mjs",
@@ -39,7 +39,7 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "旅団戦術シミュレーション"
+      "shortcutName": "戦機 STRATAGEM"
     },
     "asar": false
   }

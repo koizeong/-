@@ -29,13 +29,13 @@ describe("オンライン対戦の部屋(同時入力)", () => {
     room.submit("p1", 1, [{ unitId: "us-inf1", waypoints: [{ x: 4000, y: 5000 }], moveMode: "march" }], [], 0);
     expect(got.us).toHaveLength(0);
     expect(room.status(0).seats.find((s) => s.side === "us")!.submitted).toBe(true);
-    // 相手のユニットへの命令は弾く
+    // 相手の部隊への命令は弾く
     room.submit("p2", 1, [{ unitId: "us-inf2", stance: "defense" }], [], 0);
     expect(got.us).toHaveLength(1);
     expect(got.de).toHaveLength(1);
     expect(Object.keys(got.us[0]!.replay.own)).toContain("us-inf1");
     expect(Object.keys(got.de[0]!.replay.own).every((id) => id.startsWith("de-"))).toBe(true);
-    expect(got.de[0]!.rejectedOrders).toEqual([{ unitId: "us-inf2", reason: "自陣営のユニットではありません" }]);
+    expect(got.de[0]!.rejectedOrders).toEqual([{ unitId: "us-inf2", reason: "自陣営の部隊ではありません" }]);
     expect(room.current!.turn).toBe(2);
     expect(() => room.submit("p1", 1, [], [], 0)).toThrow("今は 2 ターン目");
   });
@@ -74,7 +74,7 @@ describe("オンライン対戦の部屋(同時入力)", () => {
     expect(room.current!.turn).toBe(3);
   });
 
-  it("試合の記録(両陣営の命令)は、終わるまで渡さない", () => {
+  it("戦闘の記録(両陣営の命令)は、終わるまで渡さない", () => {
     const { room } = makeRoom();
     room.sit("us", "t1", 0);
     room.sit("de", "t2", 0);
@@ -177,7 +177,7 @@ describe("オンライン対戦の部屋の任務部隊の編成", () => {
   });
 });
 
-describe("オンライン対戦の部屋:陣営を何人かで受け持つ(ユーザー判断:2対2・4人で CPU と戦う)", () => {
+describe("オンライン対戦の部屋:陣営を何人かで受け持つ(ユーザー判断:2対2・4人で AI と戦う)", () => {
   /** 演習の旅団を指揮区分に分けたもの:西軍は4つ(歩兵1・歩兵2・機甲・砲兵と偵察)、東軍は2つ */
   const split = (() => {
     const raw = structuredClone(sym.def) as Omit<typeof sym.def, "commands"> & { commands: unknown[] };
@@ -229,12 +229,12 @@ describe("オンライン対戦の部屋:陣営を何人かで受け持つ(ユ�
     room.submit("p3", 1, [], [], 0);
     expect(got.size).toBe(0);
     room.submit("p4", 1, [], [], 0);
-    expect(got.get("p2")![0]!.rejectedOrders).toEqual([{ unitId: "us-inf2", reason: "自分の受け持ちのユニットではありません" }]);
+    expect(got.get("p2")![0]!.rejectedOrders).toEqual([{ unitId: "us-inf2", reason: "自分の受け持ちの部隊ではありません" }]);
     // 同じ陣営の人は同じ再生を見る
     expect(Object.keys(got.get("p1")![0]!.replay.own).sort()).toEqual(Object.keys(got.get("p2")![0]!.replay.own).sort());
   });
 
-  it("4人で CPU と戦う:1つの陣営に4人が座り、相手の陣営は AI。空いた指揮区分の数で人数の上限を確かめる", () => {
+  it("4人で AI と戦う:1つの陣営に4人が座り、相手の陣営は AI。空いた指揮区分の数で人数の上限を確かめる", () => {
     const { room } = make(4);
     for (const [i, c] of ["us-a", "us-b", "us-c"].entries()) expect(room.sit("us", `t${i}`, 0, undefined, undefined, [c]).ok).toBe(true);
     expect(room.sit("us", "t9", 0).ok).toBe(true);
@@ -254,7 +254,7 @@ describe("オンライン対戦の部屋:陣営を何人かで受け持つ(ユ�
 
 describe("4人用のシナリオ:ザンクト・フィート 1944年12月", () => {
   const stv = data.scenarios.get("st-vith-1944-12-20")!;
-  it("米軍は4つ・独軍は3つの指揮区分で、どの部隊もどれかに入り、2対2と4人で CPU と戦うの両方が組める", () => {
+  it("米軍は4つ・独軍は3つの指揮区分で、どの部隊もどれかに入り、2対2と4人で AI と戦うの両方が組める", () => {
     expect(sideCommands(stv.def, "us").map((c) => c.id)).toEqual(["us-ccb7", "us-ccb9", "us-inf", "us-north"]);
     expect(sideCommands(stv.def, "de")).toHaveLength(3);
     // どの部隊も、上級部隊の木から指揮区分が決まる(陣営の最初の指揮区分へ落ちる部隊がない)

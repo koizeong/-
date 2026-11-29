@@ -7,7 +7,7 @@ import type { AirForceState, AirOpsState } from "./plan.js";
 /**
  * 基地の天候と予報(docs/air-design.md の6・AIR5)。
  * - 基地の天候は戦場と別(シナリオの基地に weather を書いたときだけ。書かなければ戦場と同じ)。どちらかが悪いと飛べない
- * - 予報は航空司令部ごと(陣営の気象班)。leadTurns ターン先まで。先ほど外れやすい。予報の乱数は主の乱数列を使わない(試合の結果を変えない)
+ * - 予報は航空司令部ごと(陣営の気象班)。leadTurns ターン先まで。先ほど外れやすい。予報の乱数は主の乱数列を使わない(戦闘の結果を変えない)
  * - 航空司令部は、予報で飛べない時間帯に出撃を割り当てない(外れれば、晴れても飛ばない・荒れても割り当ててある)
  */
 export interface AirForecast {
@@ -26,7 +26,7 @@ function baseCtx(def: BaseWeatherDef, ctx: SimContext): SimContext {
   return { ...ctx, scenario: { ...ctx.scenario, weather: { ...rest, initial: def.initial, ...(allowed ? { allowed } : {}), ...(schedule ? { schedule } : {}) } } };
 }
 
-/** 試合の始めの基地の天候(weather を書いた基地だけ) */
+/** 戦闘の始めの基地の天候(weather を書いた基地だけ) */
 export function initialBaseWeather(force: AirForce): Record<string, WeatherState> | undefined {
   const out: Record<string, WeatherState> = {};
   for (const b of force.bases) if (b.weather) out[b.id] = { current: b.weather.initial, since: 0 };

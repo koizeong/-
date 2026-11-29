@@ -678,7 +678,7 @@ describe("魚雷の見越し", () => {
     expect(Math.abs(aim.x - 15500)).toBeLessThan(1);
   });
 
-  it("艦載の水上偵察機:編成表に水偵を書いた艦には、シナリオを読むと母艦にした索敵機の隊が載る。書いた数の機で、水偵は空母でない母艦にも載れる", async () => {
+  it("艦載の水上偵察機:編制表に水偵を書いた艦には、シナリオを読むと母艦にした索敵機の隊が載る。書いた数の機で、水偵は空母でない母艦にも載れる", async () => {
     const { buildScenario } = await import("../src/index.js");
     const { loadScenarioJson } = await import("./helpers.js");
     const sc = buildScenario(loadScenarioJson("savo-1942-08-09"), packs);

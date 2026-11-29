@@ -37,7 +37,7 @@ const pack = (elements: unknown[]) => ({
   toes: { t: { name: "試し", branch: "infantry", armorRatio: 0, supply: { ammoCapacityT: 1, fuelCapacityT: 0, fuelPerKmT: 0 }, elements } },
 });
 
-describe("装備品と実数の編成表", () => {
+describe("装備品と実数の編制表", () => {
   it("人員と装備品で書いた要素から、撃つ武器(装備品の武器 × 数)と耐久(人員 × 1人あたり)を出す", () => {
     const toe = unwrap(parseToePack(pack([{ name: "小銃中隊", count: 3, personnel: 180, equipment: [{ item: "kar98k", count: 132 }, { item: "mg34", count: 12 }] }]), catalog)).toes["t"]!;
     const e = toe.elements[0]!;

@@ -23,7 +23,7 @@ export interface TaskForceMember {
 
 export interface TaskForceState {
   side: string;
-  /** 隷下の戦隊(並び順)。試合の始めはシナリオの上級部隊から。出撃前の編成・分離・合同で変わる */
+  /** 隷下の戦隊(並び順)。戦闘の始めはシナリオの上級部隊から。出撃前の編成・分離・合同で変わる */
   squadrons: string[];
   /** 分離で作った任務部隊のもとの任務部隊(画面の呼び名に使う) */
   origin?: string;
@@ -69,7 +69,7 @@ function rulesOf(ctx: SimContext): TaskForceRules | undefined {
   return ctx.rules.naval?.taskForces;
 }
 
-/** シナリオの上級部隊で、tfId を親に持つ戦隊(試合の始めの顔ぶれ) */
+/** シナリオの上級部隊で、tfId を親に持つ戦隊(戦闘の始めの顔ぶれ) */
 function formationChildren(tfId: string, squadrons: Squadrons, ctx: SimContext): string[] {
   return Object.entries(ctx.formations ?? {})
     .filter(([id, f]) => f.parent === tfId && squadrons[id])
@@ -105,7 +105,7 @@ function dissolve(tfs: TaskForces, tfId: string, squadrons: Squadrons) {
 }
 
 /**
- * 任務部隊をそろえる。試合の始め(prev がない)は、2つ以上の戦隊を隷下に持つ上級部隊を任務部隊にする。
+ * 任務部隊をそろえる。戦闘の始め(prev がない)は、2つ以上の戦隊を隷下に持つ上級部隊を任務部隊にする。
  * その後は顔ぶれを保ち、いなくなった戦隊を外し、基準の戦隊が沈めば次の戦隊に替え、戦隊が1つになれば解く。
  * 任務部隊の決まりのないルールパックでは作らない
  */
@@ -610,14 +610,14 @@ export function stationPointOf(tf: TaskForceState, slot: { bearingDeg: number; d
   return { x: guideLead.x + Math.sin(rad) * slot.distM, y: guideLead.y + Math.cos(rad) * slot.distM };
 }
 
-/** 試合の始めの状態に出撃前の編成を入れる(state.taskForces を書き換える)。誤りを返す */
+/** 戦闘の始めの状態に出撃前の編成を入れる(state.taskForces を書き換える)。誤りを返す */
 export function organizeTaskForces(
   state: { taskForces?: TaskForces; squadrons?: Squadrons; units: readonly Unit[] },
   side: string,
   org: { taskForces: { id?: string; squadrons: string[] }[] },
   ctx: SimContext,
 ): string[] {
-  if (!state.squadrons || !state.taskForces) return ["このシナリオには任務部隊を組める艦隊がありません"];
+  if (!state.squadrons || !state.taskForces) return ["この作戦には任務部隊を組める艦隊がありません"];
   const tfs = structuredClone(state.taskForces);
   const squadrons = structuredClone(state.squadrons);
   const errors = applyTaskOrganization(tfs, side, org, squadrons, new Map(state.units.map((u) => [u.id, u] as const)), ctx);

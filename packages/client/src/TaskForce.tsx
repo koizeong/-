@@ -4,7 +4,7 @@ import type { Game } from "./game.js";
 import { unitLabel as label } from "./names.js";
 import { SPEEDS } from "./Squadron.js";
 
-/** 任務部隊の呼び名:シナリオの任務部隊はその名前、分離で作ったものは「もとの名前 分遣隊n」、出撃前に組んだものは「任務部隊 n」 */
+/** 任務部隊の呼び名:作戦の任務部隊はその名前、分離で作ったものは「もとの名前 分遣隊n」、出撃前に組んだものは「任務部隊 n」 */
 export function taskForceName(id: string, info: ScenarioInfo): string {
   if (info.formations[id]?.name) return info.formations[id]!.name;
   const m = /^(.*)~(\d+)$/.exec(id);

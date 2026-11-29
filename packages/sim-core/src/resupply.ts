@@ -32,7 +32,7 @@ export interface DepotCapture {
   depotId: string;
   from: string;
   to: string;
-  /** 奪ったユニット(集積所に最も近い敵) */
+  /** 奪った部隊(集積所に最も近い敵) */
   unitId: string;
 }
 
@@ -51,12 +51,12 @@ export function captureDepots(depots: Depot[], units: readonly Unit[], ctx: SimC
   return captures;
 }
 
-/** ユニットへの補給路(届けた集積所から、ユニットの最寄りの道路ノードまで) */
+/** 部隊への補給路(届けた集積所から、部隊の最寄りの道路ノードまで) */
 export interface SupplyRoute {
   depotId: string;
   /** 通った道路(RoadNetwork のエッジの添字。集積所の側から順に) */
   edges: number[];
-  /** ユニットが道路に出るノード */
+  /** 部隊が道路に出るノード */
   accessNodeId: string;
 }
 
@@ -73,7 +73,7 @@ export interface SupplyDelivery {
  * ターン終了時の補給(units と depots を書き換える)。
  * 陣営ごとに、敵に押さえられていないノードだけを通る最短経路で、在庫のある味方の集積所から届ける。
  * 届く量は 経路上の残り輸送能力の最小値 × 距離による減衰 と、集積所の在庫で制限する。
- * 道路の輸送能力は陣営内で共有し、経路の短いユニットから順に使う(優先度はMVPでは扱わない)。
+ * 道路の輸送能力は陣営内で共有し、経路の短い部隊から順に使う(優先度はMVPでは扱わない)。
  */
 export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext, interdictions: readonly Interdiction[] = []): SupplyDelivery[] {
   const { roads } = ctx;
@@ -110,7 +110,7 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
       .sort((a, b) => a.lengthM - b.lengthM || byId(a.u, b.u));
 
     for (const { u, access } of candidates) {
-      // 前のユニットで在庫が尽きた集積所があり得るので、経路は毎回引き直す
+      // 前の部隊で在庫が尽きた集積所があり得るので、経路は毎回引き直す
       const path = access && !inContested(u.pos) ? roads.shortestPath(stocked().map((d) => d.nodeId), access, open) : null;
       if (!path) {
         deliveries.push({ unitId: u.id, supplied: false, ammoT: 0, fuelT: 0, route: null });
@@ -123,7 +123,7 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
 
       const decay = 1 / (1 + path.lengthM / rules.distanceScaleM);
       const bottleneck = Math.min(Infinity, ...path.edges.map(capLeft));
-      // 道路の輸送能力は使い切ると負になりうるので、0 で止める(要らないユニットに 0÷0 の NaN を作らない)
+      // 道路の輸送能力は使い切ると負になりうるので、0 で止める(要らない部隊に 0÷0 の NaN を作らない)
       const maxT = Math.max(0, bottleneck * decay);
       if (ammoT + fuelT > 0 && ammoT + fuelT > maxT) {
         const k = maxT / (ammoT + fuelT);
@@ -143,7 +143,7 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
   return deliveries;
 }
 
-/** 今の状態での補給路(units と depots は書き換えない)。ユニットID → 補給路(つながっているものだけ) */
+/** 今の状態での補給路(units と depots は書き換えない)。部隊ID → 補給路(つながっているものだけ) */
 export function currentSupplyRoutes(units: readonly Unit[], depots: readonly Depot[], ctx: SimContext): Record<string, SupplyRoute> {
   const out: Record<string, SupplyRoute> = {};
   const copies = units.map((u) => ({ ...u, pos: { ...u.pos } }));

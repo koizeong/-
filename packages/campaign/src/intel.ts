@@ -5,7 +5,7 @@ import type { CampaignDef } from "./schema.js";
 import type { BattleView, FormationView } from "./session.js";
 
 /**
- * 作戦地図の霧(人間の陣営に出す様子だけ。作戦の AI は使わない。決まりはキャンペーンの rules.intel)。
+ * 戦役地図の霧(人間の陣営に出す様子だけ。作戦の AI は使わない。決まりは戦役の rules.intel)。
  * 見える地域:自軍の師団・旅団のいる地域とその隣、自陣営の地域、飛べる段階なら航空隊(編隊の残っているもの)の届く地域
  */
 export function visibleRegions(def: CampaignDef, state: CampaignState, side: string, env: CampaignEnv, positions?: Record<string, string>): Set<string> {
@@ -40,7 +40,7 @@ export function updateIntel(def: CampaignDef, state: CampaignState, env: Campaig
   }
 }
 
-/** 決まった種の乱数(キャンペーンの種・段階・陣営・名前から。同じ段階で何度見ても同じ報告になる) */
+/** 決まった種の乱数(戦役の種・段階・陣営・名前から。同じ段階で何度見ても同じ報告になる) */
 function rngFor(state: CampaignState, side: string, key: string): Rng {
   let h = state.seed * 2654435761 + state.stage * 97;
   for (const ch of `${side}:${key}`) h = (Math.imul(h ^ ch.charCodeAt(0), 16777619) + 1) >>> 0;

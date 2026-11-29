@@ -1,9 +1,9 @@
 """
-太平洋・マレー(1941〜45年)の武器パックと編成パック(data/weapons/ww2-pacific.json・data/toe/ww2-pacific.json)を作る。
+太平洋・マレー(1941〜45年)の武器パックと編制パック(data/weapons/ww2-pacific.json・data/toe/ww2-pacific.json)を作る。
 汎用のパック(ww1-korea-generic)と米独1944年のパック(ww2-1944-us-de)の後ろに重ねて使う。
 
 方針(米独1944年のパックと同じ):
-- 火力(距離帯の power)・効き目・編成表の要素の数と武器の数は、汎用の元の武器・編成表を写す(抽象のまま)。
+- 火力(距離帯の power)・効き目・編制表の要素の数と武器の数は、汎用の元の武器・編制表を写す(抽象のまま)。
   変えるのは射程・貫通力(mm)・装甲厚(mm)と、武器の性質(曲射・陣地に強い)
 - 汎用に元のない武器(擲弾筒・迫撃砲・火炎放射器・対戦車銃)の火力は仮置き
 - 根拠は docs/research/pacific-weapons-1941-45.md(検索結果の要約による二次資料)。信頼度が低い値はそう書く。
@@ -82,7 +82,7 @@ weapons["jp_type1_47mm"] = copy("at_gun", "一式機動四十七粍速射砲", b
 weapons["jp_type97_57mm"] = copy("tank_gun", "九七式五糎七戦車砲(九七式中戦車)", bands=bands(GEN_W["tank_gun"]["bands"], [(1000, 25)], far, "jp_type97_57mm"))
 # 九四式三十七粍戦車砲(九五式軽戦車):36mm/275m(Wikipedia、信頼度 中〜低)、約25mm/500m(信頼度 低)
 weapons["jp_type94_37mm_tank"] = copy("tank_gun", "九四式三十七粍戦車砲(九五式軽戦車)", bands=bands(GEN_W["tank_gun"]["bands"], [(275, 36), (500, 25)], far, "jp_type94_37mm_tank"))
-# 九三式・一〇〇式火炎放射器:射程23〜27m(米情報資料・Wikipedia、信頼度 中〜高)。工兵の装備で歩兵連隊の定数には入らない可能性 → 編成表には入れない
+# 九三式・一〇〇式火炎放射器:射程23〜27m(米情報資料・Wikipedia、信頼度 中〜高)。工兵の装備で歩兵連隊の定数には入らない可能性 → 編制表には入れない
 weapons["jp_type100_flamethrower"] = {
     "name": "一〇〇式火炎放射器",
     "bands": [{"maxRangeM": 23, "power": 2.0}],
@@ -196,7 +196,7 @@ JP = {"rocket_launcher": "jp_type89_discharger", "at_gun": "jp_type94_37mm"}
 
 
 def BN_GUN(n):
-    """大隊砲小隊(九二式歩兵砲2門)。数は武器の数の抽象(汎用の編成表に合わせて1個大隊あたり1)"""
+    """大隊砲小隊(九二式歩兵砲2門)。数は武器の数の抽象(汎用の編制表に合わせて1個大隊あたり1)"""
     return {"name": "大隊砲小隊", "count": n, "hitPoints": 30, "weapons": [{"weapon": "jp_type92_battalion_gun", "count": 1}]}
 toes = {
     # 日本の歩兵連隊・大隊(1941〜42年):中隊は小銃139・軽機9・擲弾筒9(TM-E 30-480 1944年版、信頼度 中)。汎用の小銃中隊の携行対戦車火器を擲弾筒に、
@@ -226,7 +226,7 @@ toes = {
         "elements": [{"name": "速射砲中隊", "count": 3, "hitPoints": 40, "weapons": [{"weapon": "jp_type1_47mm", "count": 1}]}],
         "symbol": {"echelon": "battalion", "modifiers": []},
     },
-    # 戦車連隊(九七式中戦車):汎用の戦車大隊の形(中隊3)。スリム川の島田戦車隊(九七式 約17・九五式 3)は、この編成表の戦力を下げて置く
+    # 戦車連隊(九七式中戦車):汎用の戦車大隊の形(中隊3)。スリム川の島田戦車隊(九七式 約17・九五式 3)は、この編制表の戦力を下げて置く
     # TODO(要裏取り):第3戦車団の連隊ごとの中隊数・両数(Niehorster、『戦史叢書 マレー進攻作戦』)
     "jp_tank_regiment_chiha": swap("tank_battalion", {**JP, "tank_gun": "jp_type97_57mm"}, "戦車連隊(九七式中戦車・日本1941)", armor="chiha"),
     # 英連邦の歩兵大隊(1941年):汎用の大隊に、ボーイズ対戦車銃と3インチ迫撃砲。大隊の定数は TODO(要裏取り):bayonetstrength.uk の1941年6月の表
@@ -275,7 +275,7 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。出典候補 Bird & Livingston、米軍の鹵獲試験、TM-E 30-480。作り直しは tools/packs/build_ww2_pacific.py"
 )
 T_NOTES = (
-    "太平洋・マレー(1941〜45年)の編成表(日本・英連邦・米海兵隊)。要素の数・武器の数は汎用の編成表を写した抽象で、武器をその国のものに替え、"
+    "太平洋・マレー(1941〜45年)の編制表(日本・英連邦・米海兵隊)。要素の数・武器の数は汎用の編制表を写した抽象で、武器をその国のものに替え、"
     "装甲の要素に装甲厚を書いた。根拠は docs/research/pacific-weapons-1941-45.md。TODO(要裏取り):日本の甲・乙の1941年の定数、英印の大隊の1941年の定数、"
     "海兵隊 D/E 編制の戦車大隊。作り直しは tools/packs/build_ww2_pacific.py"
 )

@@ -1,6 +1,6 @@
 {
   "id": "korea-north",
-  "notes": "朝鮮戦争の北側の実数の編成表(朝鮮人民軍 kp-・中国人民志願軍 cn-)。根拠は docs/research/equipment-korea.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_korea.py",
+  "notes": "朝鮮戦争の北側の実数の編制表(朝鮮人民軍 kp-・中国人民志願軍 cn-)。根拠は docs/research/equipment-korea.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_korea.py",
   "toes": {
     "cn-inf-regt-1950": {
       "name": "歩兵連隊(中国人民志願軍1950)",

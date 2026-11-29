@@ -34,7 +34,7 @@ export interface OrderBody {
 }
 
 export type Condition =
-  /** 自陣営が探知している敵が、このユニットから withinM 以内にいる(branches を書けば、その兵科の敵だけ。例:騎兵が来たら方陣) */
+  /** 自陣営が探知している敵が、この部隊から withinM 以内にいる(branches を書けば、その兵科の敵だけ。例:騎兵が来たら方陣) */
   | { type: "enemyDetected"; withinM: number; branches?: string[] }
   /** 戦力ゲージが threshold を下回った */
   | { type: "strengthBelow"; threshold: number }
@@ -55,13 +55,13 @@ export interface ConditionalOrder {
   then: OrderBody & { air?: AirOrder };
 }
 
-/** 1ユニットへの命令(設計ルール9) */
+/** 1部隊への命令(設計ルール9) */
 export interface UnitOrder extends OrderBody {
   unitId: string;
-  /** 条件付き命令(1ユニット1つ)。null で取り消し、省略で保持 */
+  /** 条件付き命令(1部隊1つ)。null で取り消し、省略で保持 */
   conditional?: ConditionalOrder | null;
   /**
-   * 上級部隊単位のまとめた命令:上級部隊(ctx.formations)のID。そのユニットがこの上級部隊(下の上級部隊を含む)の隷下なら、
+   * 上級部隊単位のまとめた命令:上級部隊(ctx.formations)のID。その部隊がこの上級部隊(下の上級部隊を含む)の隷下なら、
    * 同じ group の命令は合わせて指揮ポイント1つ(上級部隊の司令部に1つ命令を出す扱い)。隷下でなければ、ふつうに1つ使う
    */
   group?: string;
@@ -69,7 +69,7 @@ export interface UnitOrder extends OrderBody {
   air?: AirOrder;
 }
 
-/** 上級部隊 formationId の隷下(下の上級部隊の隷下も含む)のユニットID */
+/** 上級部隊 formationId の隷下(下の上級部隊の隷下も含む)の部隊ID */
 export function formationMembers(formationId: string, ctx: Pick<SimContext, "formations">): Set<string> {
   const fs = ctx.formations ?? {};
   const out = new Set<string>();
@@ -88,14 +88,14 @@ export interface RejectedOrder {
   reason: string;
 }
 
-/** 命令を検証してユニットに反映する(units は書き換える)。 */
+/** 命令を検証して部隊に反映する(units は書き換える)。 */
 /** 中身のある命令か(unitId 以外の項目を1つでも持つ)。中身のない命令は指揮ポイントを使わず、何もしない */
 export function hasContent(o: UnitOrder): boolean {
   return Object.keys(o).some((k) => k !== "unitId" && k !== "group" && (o as unknown as Record<string, unknown>)[k] !== undefined);
 }
 
 /**
- * 命令を検証してユニットに反映する(units は書き換える)。
+ * 命令を検証して部隊に反映する(units は書き換える)。
  * spend は陣営の指揮ポイントを1使う関数で、足りなければ false を返す(その命令は弾く)。
  */
 export function applyOrders(
@@ -106,7 +106,7 @@ export function applyOrders(
   accepted: UnitOrder[] = [],
   /** 追撃の相手(contactId)が、その陣営の知っている敵かを確かめるのに使う */
   intel: IntelState = {},
-  /** 命令を遅れて効かせるユニットか(練度による命令の遅れ)。true なら検証と指揮ポイントの支払いだけして deferred に入れる */
+  /** 命令を遅れて効かせる部隊か(練度による命令の遅れ)。true なら検証と指揮ポイントの支払いだけして deferred に入れる */
   defer: (u: Unit) => boolean = () => false,
   deferred: UnitOrder[] = [],
 ): RejectedOrder[] {
@@ -200,7 +200,7 @@ function validAirConditional(c: ConditionalOrder): boolean {
   return false;
 }
 
-/** 命令の中身をユニットに反映する。経由点の間の経路は、その時点の位置と移動モードから作る */
+/** 命令の中身を部隊に反映する。経由点の間の経路は、その時点の位置と移動モードから作る */
 /** 遅れて効く命令を、その時点の位置から経路を引き直して効かせる */
 export function applyDeferredOrder(u: Unit, o: UnitOrder, ctx: SimContext): void {
   applyOrderBody(u, o, ctx);
@@ -270,8 +270,8 @@ function validateNaval(o: UnitOrder, u: Unit, ctx: SimContext): string | null {
 }
 
 function validate(o: UnitOrder, units: Map<string, Unit>, rules: RulePack, seen: Set<string>): string | null {
-  if (!units.has(o.unitId)) return "存在しないユニットです";
-  if (seen.has(o.unitId)) return "同じユニットへの命令が重複しています";
+  if (!units.has(o.unitId)) return "存在しない部隊です";
+  if (seen.has(o.unitId)) return "同じ部隊への命令が重複しています";
   const u = units.get(o.unitId)!;
   if (u.routed) return "潰走中のため命令を受け付けません";
   const body = validateBody(o, rules);

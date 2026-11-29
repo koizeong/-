@@ -209,7 +209,7 @@ scenario = L(
 # 第704駆逐戦車大隊は M18
 scenario["presets"] = historical_presets(scenario, {"us-704-td": "us_tank_destroyer_battalion_m18"})
 # 史実の編成(実数・定数):第4機甲師団A戦闘団の任務部隊は機甲任務部隊、第704駆逐戦車大隊は M18。
-# 第111・113装甲旅団の擲弾兵は半装軌車の大隊を持つ形とした(TODO(要裏取り):装甲旅団の KStN)。第25騎兵偵察大隊は実数の編成表がなく汎用のまま
+# 第111・113装甲旅団の擲弾兵は半装軌車の大隊を持つ形とした(TODO(要裏取り):装甲旅団の KStN)。第25騎兵偵察大隊は実数の編制表がなく汎用のまま
 scenario["presets"]["real"] = real_presets(
     scenario,
     {"us-704-td": "us-td-bn-m18", "de-113-pgr": "de-pzgr-regt-1944-spw", "de-111-pgr": "de-pzgr-regt-1944-spw"},

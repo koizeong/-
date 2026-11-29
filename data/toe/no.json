@@ -1,6 +1,6 @@
 {
   "id": "no",
-  "notes": "ノルウェー軍の実数の編成表(1940年)。根拠は docs/research/equipment-no.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_no.py",
+  "notes": "ノルウェー軍の実数の編制表(1940年)。根拠は docs/research/equipment-no.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_no.py",
   "toes": {
     "no-inf-bn-1940": {
       "name": "歩兵大隊(ノルウェー1940)",

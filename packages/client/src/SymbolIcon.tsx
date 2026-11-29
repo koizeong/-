@@ -2,7 +2,7 @@ import type { UnitSymbols } from "@brigade/protocol";
 import { useEffect, useRef } from "react";
 import { drawSymbol, specOf, type Affiliation } from "./symbols.js";
 
-/** 文の中に置く小さな兵科記号(戦闘序列・ユニットの欄) */
+/** 文の中に置く小さな兵科記号(戦闘序列・部隊の欄) */
 export function SymbolIcon({ symbols, branch, toe, color, affiliation = "friend", size = 1 }: { symbols: UnitSymbols | undefined; branch: string; toe?: string; color: string; affiliation?: Affiliation; size?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const w = Math.round(38 * size);

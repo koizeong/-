@@ -6,7 +6,7 @@ import { mobilityOf } from "./supply.js";
 import type { Unit } from "./unit.js";
 
 /**
- * 包囲の判定:ユニットから全方位(directions 方向)へ escapeDistanceM の脱出路を直線でたどり、
+ * 包囲の判定:部隊から全方位(directions 方向)へ escapeDistanceM の脱出路を直線でたどり、
  * どの方向も「突破できない敵の阻止圏」「通れない地形(道路=橋・峠の上は通れる)」で止まるなら包囲。
  * マップの外へ出られる方向は脱出できるものとする。
  * 突破判定は阻止圏のものをそのまま使う(強い部隊は弱い包囲網を破れるので、包囲扱いにならない)

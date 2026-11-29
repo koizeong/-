@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-イタリア軍の装備品パックと実数の編成パック(data/weapons/it.json・data/toe/it.json)を作る。1940〜43年(北アフリカ)。
+イタリア軍の装備品パックと実数の編制パック(data/weapons/it.json・data/toe/it.json)を作る。1940〜43年(北アフリカ)。
 
     python3 tools/packs/build_it.py
 
@@ -82,5 +82,5 @@ W_NOTES = (
     "根拠は docs/research/equipment-it.md(仮置きが特に多い)。"
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_it.py"
 )
-T_NOTES = "イタリア軍の実数の編成表(1940〜41年)。根拠は docs/research/equipment-it.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_it.py"
+T_NOTES = "イタリア軍の実数の編制表(1940〜41年)。根拠は docs/research/equipment-it.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_it.py"
 P.write(W_NOTES, T_NOTES)

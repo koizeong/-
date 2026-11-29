@@ -21,7 +21,7 @@ export interface SimContext {
   turnSeconds: number;
   /** 戦闘フェイズの小ステップ(秒) */
   stepSeconds: number;
-  /** 霧の濃度(ルールパックの fog.levels のキー)。試合の設定で、両陣営に同じものを適用する。省略は既定値 */
+  /** 霧の濃度(ルールパックの fog.levels のキー)。戦闘の設定で、両陣営に同じものを適用する。省略は既定値 */
   fogDensity?: string;
   /** 基本の視程の倍率。天候と昼夜の倍率は、ターンの解決時にこれにかける */
   visibilityMultiplier: number;
@@ -33,7 +33,7 @@ export interface SimContext {
   dark?: boolean;
   /** 解決中のターンの天候(ルールパックの weather.types のキー。ターンの解決時に設定する。省略は不明) */
   weather?: string;
-  /** 夜間フェイズに行動するユニット(夜間行動命令を出したユニット)。ターンの解決時に設定する */
+  /** 夜間フェイズに行動する部隊(夜間行動命令を出した部隊)。ターンの解決時に設定する */
   nightActors?: ReadonlySet<string>;
   /** 展開にかかる時間(秒)。夜間フェイズでも昼の1ターン分のまま(省略は turnSeconds) */
   deploySeconds?: number;
@@ -44,7 +44,7 @@ export interface SimContext {
   /** 指揮官(シナリオの commanders。省略はなし) */
   commanders?: readonly Commander[];
   /**
-   * 架空の指揮官を付け直す材料(シナリオに書いた指揮官と、自動で付ける部隊の一覧)。試合の種で引き直す(seededCommanders)。
+   * 架空の指揮官を付け直す材料(シナリオに書いた指揮官と、自動で付ける部隊の一覧)。戦闘の種で引き直す(seededCommanders)。
    * 省略は付け直さない(autoCommanders: false のシナリオなど)
    */
   autoCommanderSource?: { written: readonly Commander[]; input: AutoCommanderInput };

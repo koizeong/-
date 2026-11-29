@@ -54,7 +54,7 @@ function Chips({ factors, goodAbove }: { factors: readonly Factor[]; goodAbove: 
 
 const product = (fs: readonly Factor[], indirect = false) => fs.reduce((p, f) => (indirect && f.directOnly ? p : p * f.value), 1);
 
-/** ユニットの欄:火力と受ける損害の倍率を大きく、その内訳を札で */
+/** 部隊の欄:火力と受ける損害の倍率を大きく、その内訳を札で */
 export function ModifierCard({ mods, strength }: { mods: UnitModifiers | undefined; strength: number }) {
   if (!mods) return null;
   const fire = product(mods.firepower);
@@ -291,7 +291,7 @@ function sectorLabel(key: string, info: ScenarioInfo): string {
   return `${c + 1}-${r + 1}`;
 }
 
-/** ユニットの欄:このユニットのこのターンの撃ち合い */
+/** 部隊の欄:この部隊のこのターンの撃ち合い */
 export function UnitFights({ game, unitId }: { game: Game; unitId: string }) {
   const { s } = game;
   if (!s.last || s.phase !== "planning") return null;

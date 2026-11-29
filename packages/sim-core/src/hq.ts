@@ -14,12 +14,12 @@ import { findBridges, nearBridge, type BridgeStates } from "./bridges.js";
 
 /**
  * 司令部コマンド:陣営の司令部が、隷下のリソースを前線に投下する。
- * ユニットへの命令(設計ルール9)とは別枠。近接航空支援は要請したターンのうちに、ほかは次のターンに実行する。
+ * 部隊への命令(設計ルール9)とは別枠。近接航空支援は要請したターンのうちに、ほかは次のターンに実行する。
  */
 export type HqCommand =
   | {
       side: string;
-      /** 砲撃:自陣営の砲兵ユニットに撃たせる */
+      /** 砲撃:自陣営の砲兵部隊に撃たせる */
       type: "fireMission";
       unitId: string;
       /** 着弾地点 */
@@ -569,8 +569,8 @@ function validateAir(
 
 function validatePatrol(c: Extract<HqCommand, { type: "patrol" }>, units: ReadonlyMap<string, Unit>, queued: readonly Patrol[], left: number, ctx: SimContext): string | null {
   const u = units.get(c.unitId);
-  if (!u) return "存在しないユニットです";
-  if (u.side !== c.side) return "自陣営のユニットではありません";
+  if (!u) return "存在しない部隊です";
+  if (u.side !== c.side) return "自陣営の部隊ではありません";
   if (u.routed) return "潰走中の部隊からは出せません";
   if (queued.some((p) => p.unitId === c.unitId)) return "この部隊からは、このターンもう斥候を出しています";
   if (!Number.isFinite(c.target.x) || !Number.isFinite(c.target.y)) return "探る地点が不正です";
@@ -609,8 +609,8 @@ function validateAirborne(
 
 function validateCloseSupport(c: Extract<HqCommand, { type: "closeAirSupport" }>, units: ReadonlyMap<string, Unit>, left: AirPools, ctx: SimContext): string | null {
   const u = units.get(c.unitId);
-  if (!u) return "存在しないユニットです";
-  if (u.side !== c.side) return "自陣営のユニットではありません";
+  if (!u) return "存在しない部隊です";
+  if (u.side !== c.side) return "自陣営の部隊ではありません";
   if (!ctx.scenario.air[c.side]?.strike) return "この陣営は使えません";
   return poolShortage("closeAirSupport", c.escort, left, ctx, c.side);
 }
@@ -622,20 +622,20 @@ function validateFire(
   ctx: SimContext,
 ): string | null {
   const u = units.get(c.unitId);
-  if (!u) return "存在しないユニットです";
-  if (u.side !== c.side) return "自陣営のユニットではありません";
+  if (!u) return "存在しない部隊です";
+  if (u.side !== c.side) return "自陣営の部隊ではありません";
   if (!Number.isFinite(c.target.x) || !Number.isFinite(c.target.y)) return "着弾地点が不正です";
   const range = toeIndirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons);
-  if (range === 0) return "間接射撃できるユニットではありません";
+  if (range === 0) return "間接射撃できる部隊ではありません";
   if (distance(u.pos, c.target) > range) return "着弾地点が射程外です";
-  if (used.has(c.unitId)) return "同じユニットへの砲撃要請が重複しています";
+  if (used.has(c.unitId)) return "同じ部隊への砲撃要請が重複しています";
   if (ctx.rules.combat.counterBattery?.blockWhenUnderFire && u.underFire) return "撃たれているため砲撃できません(前のターンに攻撃を受けた)";
   return null;
 }
 
 /**
  * 1小ステップ分の間接射撃。砲兵が展開済みで、このステップに動いておらず、射程内なら撃つ。
- * 着弾範囲内のユニットは敵味方を問わず損害を受ける(誤射あり)。向きの倍率はかからない。
+ * 着弾範囲内の部隊は敵味方を問わず損害を受ける(誤射あり)。向きの倍率はかからない。
  * 弾薬もここで減らす。撃ったミッションの一覧を返す。
  */
 export function computeIndirectFire(

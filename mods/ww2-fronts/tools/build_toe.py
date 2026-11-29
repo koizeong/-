@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-パックの編成表(中隊規模など、基本のデータにない大きさ)を、基本の国ごとの実数の編成表から切り出して作る。
+パックの編制表(中隊規模など、基本のデータにない大きさ)を、基本の国ごとの実数の編制表から切り出して作る。
 
     python3 mods/ww2-fronts/tools/build_toe.py
 
 出力: mods/ww2-fronts/toe/ww2f-toe-<国>.json
 
-切り出した編成表の携行備蓄・燃料は、もとの編成表を人員の割合で分けたもの。正面幅は大きさに合わせた仮置き。
+切り出した編制表の携行備蓄・燃料は、もとの編制表を人員の割合で分けたもの。正面幅は大きさに合わせた仮置き。
 """
 
 import copy
@@ -19,7 +19,7 @@ BASE = {f: json.loads((ROOT / f"data/toe/{f}.json").read_text(encoding="utf-8"))
 
 
 def amphibious(src, name, echelon=None):
-    """太平洋の編成表(ww2-pacific)を、揚陸能力のある部隊にする(上陸用の装軌車 LVT・上陸用舟艇から浅瀬を渡る)"""
+    """太平洋の編制表(ww2-pacific)を、揚陸能力のある部隊にする(上陸用の装軌車 LVT・上陸用舟艇から浅瀬を渡る)"""
     t = copy.deepcopy(BASE["ww2-pacific"][src])
     t["name"] = name
     t["amphibious"] = True
@@ -35,7 +35,7 @@ def renamed(src, name):
 
 
 def carve(src_pack, src, name, picks, echelon, frontage):
-    """src の要素から picks(要素の名前 → (数, 装備品の数の倍率))を選んで、新しい編成表にする"""
+    """src の要素から picks(要素の名前 → (数, 装備品の数の倍率))を選んで、新しい編制表にする"""
     t = copy.deepcopy(BASE[src_pack][src])
     total = sum(e["count"] * e["personnel"] for e in t["elements"])
     out = []
@@ -60,7 +60,7 @@ def carve(src_pack, src, name, picks, echelon, frontage):
 
 
 def compose(src_pack, src, name, elements, echelon, frontage):
-    """src の兵科・備蓄の割合を借りて、要素を書き下ろした編成表にする(備蓄は人員の割合で分ける)"""
+    """src の兵科・備蓄の割合を借りて、要素を書き下ろした編制表にする(備蓄は人員の割合で分ける)"""
     t = copy.deepcopy(BASE[src_pack][src])
     total = sum(e["count"] * e["personnel"] for e in t["elements"])
     share = sum(e["count"] * e["personnel"] for e in elements) / total
@@ -109,14 +109,14 @@ TOES = {
     "ww2f-it-inf-bn-1940": carve("it", "it-ir-1940", "歩兵大隊(伊1940)", {"小銃中隊": (3, 1), "機関銃中隊": (1, 1)}, "battalion", 700),
     # オルトーナ:降下猟兵の大隊(1944年の降下猟兵連隊から、中隊3・機関銃中隊1)
     "ww2f-de-fj-bn-1943": carve("de", "de-fjr-1944", "降下猟兵大隊(独1943〜44)", {"降下猟兵中隊": (3, 1), "機関銃中隊": (1, 1)}, "battalion", 600),
-    # M4 の戦車中隊2つ(加第1機甲旅団スリー・リヴァーズ連隊の、町に入った分の代わり。カナダの連隊の編成表がないので米の M4 の中隊で代えた)
+    # M4 の戦車中隊2つ(加第1機甲旅団スリー・リヴァーズ連隊の、町に入った分の代わり。カナダの連隊の編制表がないので米の M4 の中隊で代えた)
     "ww2f-us-m4-2coy-1944": carve("us", "us-tank-bn-1944", "中戦車の2個中隊(M4)", {"中戦車中隊(M4)": (2, 1)}, "company", 500),
     # ---- ビルマ(コヒマ)----
     # 日本の歩兵大隊(第31師団の第58連隊などの大隊)。1944年の歩兵連隊から1個大隊分を切り出した
     "ww2f-jp-inf-bn-1944": carve("jp", "jp-inf-regt-1944", "歩兵大隊(日本1944)", {"大隊本部": (1, 1), "歩兵中隊": (4, 1), "機関銃中隊": (1, 1), "大隊砲小隊": (1, 1)}, "battalion", 700),
     # コヒマの雑多な守備隊(シェレ連隊・後方の兵・回復した兵など)。ライフル中隊2つと迫撃砲で表した(仮置き。TODO(要裏取り):守備隊の内訳)
     "ww2f-uk-garrison-1944": carve("uk", "uk-inf-bn-1944", "雑多な守備隊(英印1944)", {"ライフル中隊": (2, 1), "迫撃砲小隊": (1, 1)}, "battalion", 500),
-    # ---- 太平洋(ww2-pacific の編成表から。武器も ww2-pacific を使うので別のファイル ww2f-toe-pac にする)----
+    # ---- 太平洋(ww2-pacific の編制表から。武器も ww2-pacific を使うので別のファイル ww2f-toe-pac にする)----
     # タラワ:上陸用の装軌車(LVT)に乗った海兵の上陸大隊。編制は 1944年の F 編制で代えた(1943年は E 編制。TODO(要裏取り))
     "ww2f-pac-usmc-lt-1943": amphibious("usmc_infantry_battalion_1944", "海兵の上陸大隊(LVT・1943)"),
     # シャーマンの中隊は上陸用舟艇(LCM)から礁の縁で降り、浅瀬を渡って上がった
@@ -127,14 +127,14 @@ TOES = {
     "ww2f-pac-jp-guns-1943": renamed("jp_antitank_battalion_1944", "海岸の砲台(対戦車砲・山砲・1943)"),
 }
 
-# 国ごとに別のファイルにする(編成表のパックは、使う武器パックをシナリオがすべて読んでいないと検証で弾かれるため)
+# 国ごとに別のファイルにする(編制表のパックは、使う武器パックをシナリオがすべて読んでいないと検証で弾かれるため)
 for old_file in (PACK / "toe").glob("ww2f-toe*.json"):
     old_file.unlink()
 for nation in sorted({k.split("-")[1] for k in TOES}):
     out = PACK / f"toe/ww2f-toe-{nation}.json"
     toes = {k: v for k, v in TOES.items() if k.split("-")[1] == nation}
     out.write_text(
-        json.dumps({"id": f"ww2f-toe-{nation}", "notes": "第二次大戦の各戦線のパックの編成表。基本の国ごとの実数の編成表(data/toe)・太平洋の編成表(ww2-pacific)から中隊などを切り出したもの(tools/build_toe.py)。", "toes": toes}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps({"id": f"ww2f-toe-{nation}", "notes": "第二次大戦の各戦線のパックの編制表。基本の国ごとの実数の編制表(data/toe)・太平洋の編制表(ww2-pacific)から中隊などを切り出したもの(tools/build_toe.py)。", "toes": toes}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(f"wrote {out}")

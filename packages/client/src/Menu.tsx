@@ -15,8 +15,8 @@ import { tierText } from "./victory.js";
 
 /** 勝利条件を短い文に(必須の目標・目標の重み・損耗率) */
 /**
- * 開始画面:タイトルから、シナリオ選択・続きから・オンライン対戦・手引きの各画面へ。
- * どの画面から始めるかは game.s.menuScreen(試合を終えて「シナリオ選択へ」で戻るときなど)
+ * 開始画面:タイトルから、作戦選択・続きから・オンライン対戦・手引きの各画面へ。
+ * どの画面から始めるかは game.s.menuScreen(戦闘を終えて「作戦選択へ」で戻るときなど)
  */
 export function Menu({ game }: { game: Game }) {
   const [screen, setScreen] = useState<MenuScreen>(game.s.menuScreen);
@@ -42,8 +42,8 @@ export function Menu({ game }: { game: Game }) {
         live &&
         setError(
           ctl.signal.aborted
-            ? "シナリオの一覧の返事がサーバーから来ません(15秒)。サーバーの端末にエラーが出ていないか確かめ、pnpm dev を起動し直してください"
-            : `シナリオの一覧を読み込めませんでした(${e instanceof Error ? e.message : String(e)})。サーバーは pnpm dev で起動します`,
+            ? "作戦の一覧の返事がサーバーから来ません(15秒)。サーバーの端末にエラーが出ていないか確かめ、pnpm dev を起動し直してください"
+            : `作戦の一覧を読み込めませんでした(${e instanceof Error ? e.message : String(e)})。サーバーは pnpm dev で起動します`,
         ),
       )
       .finally(() => clearTimeout(timer));
@@ -72,8 +72,14 @@ export function Menu({ game }: { game: Game }) {
       <div className="paper title-screen">
         <div className="title-sheet">
           <div className="classified">作戦文書</div>
-          <h1>旅団戦術シミュレーション</h1>
-          <p className="subtitle">第一次世界大戦 〜 朝鮮戦争 ・ 連隊規模の同時進行型作戦</p>
+          <h1>
+            戦機<span className="title-en">STRATAGEM</span>
+          </h1>
+          <p className="subtitle">
+            作戦 ・ 戦役 ・ 戦争 ― 百年戦争から朝鮮戦争まで
+            <br />
+            旅団・連隊を指揮する同時進行型シミュレーション
+          </p>
           {message && <p className="note">{message}</p>}
           <nav className="title-menu">
             <button className="primary" onClick={() => setScreen("scenarios")} data-testid="title-new">
@@ -109,10 +115,10 @@ export function Menu({ game }: { game: Game }) {
               装備編成(武器の開発・連隊テンプレート)
             </a>
           </nav>
-          {/* 編成エディターは開発用の起動(pnpm dev)でだけ使える */}
+          {/* 編制エディターは開発用の起動(pnpm dev)でだけ使える */}
           {import.meta.env.DEV && (
             <p className="colophon">
-              <a href="/editor.html">編成エディター</a>
+              <a href="/editor.html">編制エディター</a>
             </p>
           )}
         </div>
@@ -164,7 +170,7 @@ export function Menu({ game }: { game: Game }) {
   );
 }
 
-/** 続きから:自動で保存した試合と、ファイルから読み込む */
+/** 続きから:自動で保存した戦闘と、ファイルから読み込む */
 function Continue({ game, saves, onChange, onError }: { game: Game; saves: SaveEntry[]; onChange: () => void; onError: (m: string) => void }) {
   const loadFile = (file: File | undefined) => {
     if (!file) return;
@@ -175,11 +181,11 @@ function Continue({ game, saves, onChange, onError }: { game: Game; saves: SaveE
         if (!looksLikeRecord(r)) throw new Error();
         game.start({ resume: r });
       })
-      .catch(() => onError("試合の記録として読めないファイルです"));
+      .catch(() => onError("戦闘の記録として読めないファイルです"));
   };
   return (
     <section>
-      {saves.length === 0 && <p className="muted">保存された試合はまだありません。ターンを進めるたびに自動で保存されます。</p>}
+      {saves.length === 0 && <p className="muted">保存された戦闘はまだありません。ターンを進めるたびに自動で保存されます。</p>}
       <ul className="saves">
         {saves.map((e) => (
           <li key={e.key}>
@@ -196,7 +202,7 @@ function Continue({ game, saves, onChange, onError }: { game: Game; saves: SaveE
               </button>
               <button
                 onClick={() => {
-                  if (!confirm("この試合の記録を消しますか?")) return;
+                  if (!confirm("この戦闘の記録を消しますか?")) return;
                   removeSave(e.key);
                   onChange();
                 }}
@@ -216,7 +222,7 @@ function Continue({ game, saves, onChange, onError }: { game: Game; saves: SaveE
 }
 
 /**
- * 作戦の選択:左にシナリオの一覧、右に選んだシナリオの詳細(地図の縮図・説明・陣営ごとの勝利条件)。
+ * 作戦の選択:左に作戦の一覧、右に選んだ作戦の詳細(地図の縮図・説明・陣営ごとの勝利条件)。
  * 陣営を選ぶと、その陣営の初期配置を地図に出す。「この陣営で」で部隊編成(作戦命令)の画面へ進む
  */
 function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSummary[] }) {
@@ -224,7 +230,7 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
   const sc = scenarios.find((x) => x.id === selectedId) ?? scenarios[0];
   const [sideId, setSideId] = useState<string>("");
   const side = sc?.sides.find((x) => x.id === sideId) ?? sc?.sides[0];
-  /** シナリオごとの編成の選択(空は汎用の編成) */
+  /** 作戦ごとの編成の選択(空は汎用の編成) */
   const [presets, setPresets] = useState<Record<string, string>>({});
   const preset = sc ? (presets[sc.id] ?? "") : "";
   const [seed, setSeed] = useState("");
@@ -341,7 +347,7 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
 
         <div className="options">
           {sc.presets.length > 0 && (
-            <label className="preset" title={sc.presets.find((p) => p.id === preset)?.description ?? "汎用の編成(史実ではない仮置きの武器・編成表)"}>
+            <label className="preset" title={sc.presets.find((p) => p.id === preset)?.description ?? "汎用の編成(史実ではない仮置きの武器・編制表)"}>
               編成:
               <select value={preset} onChange={(e) => setPresets((p) => ({ ...p, [sc.id]: e.target.value }))} data-testid={`preset-${sc.id}`}>
                 <option value="">汎用の編成</option>

@@ -26,7 +26,7 @@ import {
 /**
  * オンライン対戦の部屋(人間2〜4人、同時入力)。サーバー権威:人間の命令が揃ったら(または制限時間が来たら)sim-core で同時に解決し、
  * それぞれに自陣営のビューと再生データだけを返す(霧。同じ陣営の人は同じものを見る)。
- * 1つの陣営を何人かで分けて受け持てる(ユーザー判断:2対2のチーム戦・4人で CPU と戦う)。分け方はシナリオの指揮区分 commands。
+ * 1つの陣営を何人かで分けて受け持てる(ユーザー判断:2対2のチーム戦・4人で AI と戦う)。分け方はシナリオの指揮区分 commands。
  * 人は自分の受け持つ指揮区分の部隊にだけ命令でき、指揮ポイントと司令部コマンドは陣営で共有する。
  * 人のいない陣営・受け持つ人のいない指揮区分・切断が長引いた人の指揮区分は AI が受け持つ。
  * 時計は外から渡す(テストで時間を進められるように)。WebSocket から切り離した純粋なクラス
@@ -136,10 +136,10 @@ export class Room {
 
   /**
    * 座る(陣営と受け持つ指揮区分。commands を省けば、その陣営の空いている指揮区分すべて)。座席の ID を返す。
-   * 人数が揃ったら試合を始める(装備編成があれば陣営ごとの分を入れて読み込み直す)
+   * 人数が揃ったら戦闘を始める(装備編成があれば陣営ごとの分を入れて読み込み直す)
    */
   sit(side: string, token: string, now: number, custom?: CustomStart, taskOrg?: TaskOrg, commands?: readonly string[]): ParseResult<string> {
-    if (this.started) return { ok: false, errors: ["試合はもう始まっています"] };
+    if (this.started) return { ok: false, errors: ["戦闘はもう始まっています"] };
     if (this.seats.size >= this.players) return { ok: false, errors: ["この部屋は満員です"] };
     if (!this.humanSides.includes(side)) return { ok: false, errors: [`陣営 "${side}" には座れません`] };
     const free = this.freeCommands(side);
@@ -152,7 +152,7 @@ export class Room {
     if (bad.length) return { ok: false, errors: [`指揮区分 ${bad.map((c) => `"${c}"`).join("・")} は空いていません`] };
     // 席を全部埋めるには、残りの人の分の指揮区分が要る(2対2なら、最初の人が1つの陣営を独り占めしない)
     const left = this.humanSides.reduce((n, sd) => n + this.freeCommands(sd).filter((c) => !(sd === side && mine.includes(c))).length, 0);
-    if (left < others) return { ok: false, errors: [`ほかの ${others} 人の受け持つ指揮区分が残りません(このシナリオの指揮区分は ${this.humanSides.map((sd) => sideCommands(this.base.def, sd).length).join("・")} つ)`] };
+    if (left < others) return { ok: false, errors: [`ほかの ${others} 人の受け持つ指揮区分が残りません(この作戦の指揮区分は ${this.humanSides.map((sd) => sideCommands(this.base.def, sd).length).join("・")} つ)`] };
     const sameSide = [...this.seats.values()].filter((x) => x.side === side);
     if (custom && sameSide.some((x) => x.custom)) return { ok: false, errors: ["この陣営の装備編成は、もう仲間が選んでいます"] };
     if (taskOrg && sameSide.some((x) => x.taskOrg)) return { ok: false, errors: ["この陣営の任務部隊の編成は、もう仲間が決めています"] };
@@ -235,8 +235,8 @@ export class Room {
 
   /** 命令を出す(ターン終了)。人間がみな揃えば解決する */
   submit(seatId: string, turn: number, orders: readonly UnitOrder[], hqCommands: readonly HqCommand[], now: number, seaOrders: readonly SeaOrder[] = []): void {
-    if (!this.state) throw new Error("試合はまだ始まっていません(ほかの人を待っています)");
-    if (this.over) throw new Error("試合は終わっています");
+    if (!this.state) throw new Error("戦闘はまだ始まっていません(ほかの人を待っています)");
+    if (this.over) throw new Error("戦闘は終わっています");
     if (!this.seats.has(seatId)) throw new Error("この部屋に座っていません");
     if (turn !== this.state.turn) throw new Error(`今は ${this.state.turn} ターン目です(${turn} ターン目の命令は受け付けません)`);
     if (this.submitted.has(seatId)) throw new Error("このターンの命令はもう出しています");
@@ -297,8 +297,8 @@ export class Room {
         const f = { orders: [] as RejectedOrder[], hq: [] as RejectedHqCommand[] };
         for (const o of sent.orders) {
           const u = state.units.find((x) => x.id === o.unitId);
-          if (!u || u.side !== side) f.orders.push({ unitId: o.unitId, reason: "自陣営のユニットではありません" });
-          else if (!mine.has(unitCommand(def, u.id, side))) f.orders.push({ unitId: o.unitId, reason: "自分の受け持ちのユニットではありません" });
+          if (!u || u.side !== side) f.orders.push({ unitId: o.unitId, reason: "自陣営の部隊ではありません" });
+          else if (!mine.has(unitCommand(def, u.id, side))) f.orders.push({ unitId: o.unitId, reason: "自分の受け持ちの部隊ではありません" });
           else used.orders.push(o);
         }
         for (const c of sent.hqCommands) {
@@ -314,7 +314,7 @@ export class Room {
       allOrders.push(...used.orders);
       allHq.push(...used.hqCommands);
       allSea.push(...(used.seaOrders ?? []));
-      // 記録は陣営ごとに、実際に使った命令(人と AI の分)。記録だけで同じ試合を作り直せる
+      // 記録は陣営ごとに、実際に使った命令(人と AI の分)。記録だけで同じ戦闘を作り直せる
       if (humans.length > 0 || [...this.seats.values()].some((x) => x.side === side)) record[side] = structuredClone(used);
     }
     this.turns.push(record);
@@ -367,7 +367,7 @@ export class Room {
     };
   }
 
-  /** 試合の記録(陣営ごとの命令)。命令の中身は相手に見せないので、試合が終わってからだけ渡す */
+  /** 戦闘の記録(陣営ごとの命令)。命令の中身は相手に見せないので、戦闘が終わってからだけ渡す */
   record(): OnlineRecord | null {
     if (!this.over) return null;
     const custom: Record<string, CustomStart> = {};

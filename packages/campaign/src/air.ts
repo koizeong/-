@@ -3,11 +3,11 @@ import type { CampaignBattle, CampaignState, StagePlan, StageReport, UnitState }
 import type { LandAirUnit } from "./naval.js";
 
 /**
- * キャンペーンの航空隊(作戦の層)。航空基地に置いた航空隊を、段階ごとに次のどれかに出す:
+ * 戦役の航空隊(作戦の層)。航空基地に置いた航空隊を、段階ごとに次のどれかに出す:
  * cap(基地の範囲の上空を守り、敵の戦略の任務を迎え撃つ。命令しなければこれ)、units(地域の敵部隊の戦力・士気を削る)、
  * supply(地域の敵部隊の携行備蓄と、その段階の補充を削る)、airfield(敵の航空基地の編隊を地上で壊す)、
  * battle(その地域の戦闘に出る:戦術の戦闘で司令部コマンドの航空作戦に使える編隊になる)、rebase(ほかの航空基地へ移る)。
- * 届くのは基地から rangeKm 以内の地域だけ。数値の決まりはキャンペーンの rules.air(仮置き)
+ * 届くのは基地から rangeKm 以内の地域だけ。数値の決まりは戦役の rules.air(仮置き)
  */
 
 export type AirMission = "cap" | "units" | "supply" | "airfield" | "battle" | "rebase";
@@ -27,7 +27,7 @@ export interface CampaignAirOrder {
   /** 任務の地域(cap のほかは要る) */
   region?: string;
   /**
-   * 戦闘に出す割合(battle のときだけ。0〜1、省略は全部)。戦術の戦闘では航空司令部の allotment に min = max で渡す(キャンペーンの裁量。ユーザー判断)。
+   * 戦闘に出す割合(battle のときだけ。0〜1、省略は全部)。戦術の戦闘では航空司令部の allotment に min = max で渡す(戦役の裁量。ユーザー判断)。
    * 出さなかった分は、その戦闘で失わない
    */
   share?: number;
@@ -65,7 +65,7 @@ export function startWings(def: CampaignDef): Record<string, WingState> {
   return Object.fromEntries(def.airWings.filter((w) => (w.arriveStage ?? 1) <= 1).map((w) => [w.id, { side: w.side, base: w.base, fighters: w.fighters, strike: w.strike }]));
 }
 
-/** 2つの地域の距離(km。作戦地図の位置から) */
+/** 2つの地域の距離(km。戦役地図の位置から) */
 export function distanceKm(def: CampaignDef, a: string, b: string): number {
   const p = def.regions[a];
   const q = def.regions[b];
@@ -182,8 +182,8 @@ export const campaignForceId = (side: string) => `camp-${side}`;
 const squadronId = (wing: string, kind: "f" | "s") => `${wing}-${kind}`;
 
 /**
- * 戦闘に出る航空隊を、戦術の戦闘の航空司令部(rules.airForces)に直す(キャンペーンの rules.air.airOps があり、陸の戦闘のときだけ)。
- * 陣営ごとに1つの航空司令部、航空隊ごとに戦闘機・攻撃機の飛行隊。基地は航空隊の基地の地域で、距離と方位は作戦地図の位置から。
+ * 戦闘に出る航空隊を、戦術の戦闘の航空司令部(rules.airForces)に直す(戦役の rules.air.airOps があり、陸の戦闘のときだけ)。
+ * 陣営ごとに1つの航空司令部、航空隊ごとに戦闘機・攻撃機の飛行隊。基地は航空隊の基地の地域で、距離と方位は戦役地図の位置から。
  * 航空隊ごとの出す割合は飛行隊の機数に掛ける(同じ陣営で割合が違っても扱えるように、allotment は 1 にする)
  */
 export function battleAirForces(def: CampaignDef, state: CampaignState, battle: CampaignBattle): { airForces: Record<string, unknown>[]; packs: string[] } | null {
@@ -201,7 +201,7 @@ export function battleAirForces(def: CampaignDef, state: CampaignState, battle: 
       const share = battle.airShare?.[id] ?? 1;
       const base = def.regions[w.base]!;
       if (!bases.some((b) => b.id === w.base)) {
-        // 地図の真ん中から見た基地の方位(北が0度・東が90度。作戦地図の y は北が大きい)
+        // 地図の真ん中から見た基地の方位(北が0度・東が90度。戦役地図の y は北が大きい)
         const deg = (Math.atan2(base.x - at.x, base.y - at.y) * 180) / Math.PI;
         bases.push({ id: w.base, name: base.name, distanceM: Math.round(distanceKm(def, w.base, battle.region) * 1000), bearingDeg: Math.round((deg + 360) % 360) });
       }
@@ -218,7 +218,7 @@ export function battleAirForces(def: CampaignDef, state: CampaignState, battle: 
       bases,
       squadrons,
       ...(ops.requestsPerDay !== undefined ? { requestsPerDay: ops.requestsPerDay } : {}),
-      notes: "キャンペーンの航空隊(packages/campaign/src/air.ts の battleAirForces)。出す割合は航空の命令で決めた",
+      notes: "戦役の航空隊(packages/campaign/src/air.ts の battleAirForces)。出す割合は航空の命令で決めた",
     });
   }
   return airForces.length ? { airForces, packs: ops.packs } : null;
@@ -254,7 +254,7 @@ export function carryBattleAir(
   airLosses?: Record<string, number>,
   landAir?: { units: readonly LandAirUnit[]; final: Record<string, { strength: number }> },
 ): void {
-  // 海戦に出た陸の航空隊:盤上の航空隊のユニットの、終わりの戦力から失った機数を出し、編隊の数に直して引く
+  // 海戦に出た陸の航空隊:盤上の航空隊の部隊の、終わりの戦力から失った機数を出し、編隊の数に直して引く
   // (分けて出した隊 ID~n がまだ帰っていなければ、その分も残っているとみる)
   if (battle.mission === "naval" && landAir && def) {
     const per = def.rules.air.airOps?.aircraftPerGroup ?? { fighter: def.naval?.landAir.aircraftPerGroup ?? 12, strike: def.naval?.landAir.aircraftPerGroup ?? 12 };
@@ -503,7 +503,7 @@ export function addAirReport(report: StageReport, air: AirReport[], upkeep: AirU
   if (upkeep.rebased.length || upkeep.destroyed.length || upkeep.arrivals.length) report.airUpkeep = upkeep;
 }
 
-/** 航空隊の武器が、キャンペーンの編成の武器パックにあるか */
+/** 航空隊の武器が、戦役の編成の武器パックにあるか */
 export function checkWingWeapons(def: CampaignDef, weapons: Record<string, unknown>): string[] {
   const errors: string[] = [];
   for (const w of def.airWings) {

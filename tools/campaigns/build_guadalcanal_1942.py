@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ガダルカナル島の戦い(1942年8月7日〜1943年2月9日)のキャンペーンファイル(v0・概略図)を作る。
+ガダルカナル島の戦い(1942年8月7日〜1943年2月9日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_guadalcanal_1942.py
 
@@ -36,7 +36,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度(南緯は負)から、作戦地図の上のおおよその km(x は東、y は北。1度≒111km)"""
+    """緯度経度(南緯は負)から、戦役地図の上のおおよその km(x は東、y は北。1度≒111km)"""
     return round((lon - 150.0) * 111, 1), round((lat + 20.0) * 111, 1)
 
 
@@ -111,7 +111,7 @@ def formation(fid: str, side: str, name: str, region: str, units: list, arrive: 
 
 
 def marines(fid: str, name: str, region: str, battalions: int, artillery: int = 0, arrive: date | None = None, training: str | None = None, toe: str = "usmc_infantry_battalion_1942", **extra):
-    """米の連隊・師団:大隊(陸軍の連隊も海兵大隊の編成表で代える。{TOD}:米陸軍1942年の歩兵大隊の編成表)と 75mm 榴弾砲の大隊"""
+    """米の連隊・師団:大隊(陸軍の連隊も海兵大隊の編制表で代える。{TOD}:米陸軍1942年の歩兵大隊の編制表)と 75mm 榴弾砲の大隊"""
     us = [unit(f"{fid}-{i + 1}", toe, training) for i in range(battalions)]
     us += [unit(f"{fid}-art{i + 1}", "usmc_pack_howitzer_battalion", training) for i in range(artillery)]
     return formation(fid, "us", name, region, us, arrive, **extra)
@@ -126,17 +126,17 @@ def japanese(fid: str, name: str, region: str, battalions: int, artillery: int =
 
 
 def fleet(fid: str, side: str, name: str, region: str, ships: list, air: list | None = None, arrive: date | None = None, training: str | None = None):
-    """艦隊:艦は1隻ずつ(id の末尾・艦級・戦隊の名前)。air は母艦に載せる航空隊(id の末尾・編成表・母艦の id の末尾)"""
+    """艦隊:艦は1隻ずつ(id の末尾・艦級・戦隊の名前)。air は母艦に載せる航空隊(id の末尾・編制表・母艦の id の末尾)"""
     us = [unit(f"{fid}-{sid}", toe, training, squadron=sq) for sid, toe, sq in ships]
     us += [unit(f"{fid}-{sid}", toe, training, base=f"{fid}-{cv}") for sid, toe, cv in (air or [])]
     return formation(fid, side, name, region, us, arrive)
 
 
 def carrier_air(cv: str, side: str) -> list:
-    """母艦1隻の航空隊(ミッドウェーの機種の編成表で代える)。{TOD}:各艦の8月・10月の機数(Lundstrom『The First Team and the Guadalcanal Campaign』)"""
+    """母艦1隻の航空隊(ミッドウェーの機種の編制表で代える)。{TOD}:各艦の8月・10月の機数(Lundstrom『The First Team and the Guadalcanal Campaign』)"""
     if side == "jp":
         return [(f"{cv}-vf", "mw-a6m-18", cv), (f"{cv}-vb", "mw-d3a-18", cv), (f"{cv}-vt", "mw-b5n-18", cv)]
-    # 米の雷撃機は8月には TBF アヴェンジャーに替わっていたが、機種の編成表がないので TBD で代える({TOD})
+    # 米の雷撃機は8月には TBF アヴェンジャーに替わっていたが、機種の編制表がないので TBD で代える({TOD})
     return [(f"{cv}-vf", "mw-f4f-27", cv), (f"{cv}-vb", "mw-sbd-18", cv), (f"{cv}-vt", "mw-tbd-13", cv)]
 
 
@@ -309,7 +309,7 @@ AIR_WINGS = [
 ]
 
 
-# 作戦地図に描く位置(表示だけの模式の配置。東が x・北が y。単位は任意)。ガダルカナル島の北岸は西から東へ並べ、
+# 戦役地図に描く位置(表示だけの模式の配置。東が x・北が y。単位は任意)。ガダルカナル島の北岸は西から東へ並べ、
 # 名前が重ならないよう上下に互い違いにずらす。アウステン山は内陸(南)、ツラギは鉄底海峡を挟んだ北
 MAP_LAYOUT = {
     "rabaul": (-300.0, 230.0), "sea-rabaul": (-240.0, 190.0),
@@ -350,7 +350,7 @@ def build():
     regions["rabaul"]["supplyVia"] = "sea-rabaul"
     regions["shortland"]["supplyVia"] = "sea-bougainville"
     regions["espiritu"]["supplyVia"] = "sea-coral"
-    # 作戦地図に描く位置:ガダルカナル島の地域は数十 km の内に、ラバウルとショートランドもそれぞれ近くに集まり、
+    # 戦役地図に描く位置:ガダルカナル島の地域は数十 km の内に、ラバウルとショートランドもそれぞれ近くに集まり、
     # 2000km 近い地図では重なって読めない。位置関係(北西のラバウルからスロットを下ってガダルカナル、南東にエスピリトゥサント)を
     # 保った模式の配置 MAP_LAYOUT で描く。x・y は航空隊の行動半径の距離に使うので変えない
     for rid, r in regions.items():

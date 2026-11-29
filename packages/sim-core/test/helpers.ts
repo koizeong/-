@@ -31,15 +31,15 @@ export function unwrap<T>(r: ParseResult<T>): T {
 export const rules = unwrap(parseRulePack(loadJson("rulepacks/ww1-korea.json")));
 export const branches = unwrap(parseBranchPack(loadJson("branches/ww1-korea.json")));
 export const weapons = unwrap(parseWeaponPack(loadJson("weapons/ww1-korea-generic.json")));
-/** 編成表(正面幅つき)。正面幅を確かめるテストは frontCtx で使う */
+/** 編制表(正面幅つき)。正面幅を確かめるテストは frontCtx で使う */
 export const frontToes = unwrap(parseToePack(loadJson("toe/ww1-korea-generic.json")));
 /**
- * 正面幅を0にした編成表(ユニットは点)。正面幅と関係のない仕組みのテストは、位置関係を単純に保つためこちらを使う
+ * 正面幅を0にした編制表(部隊は点)。正面幅と関係のない仕組みのテストは、位置関係を単純に保つためこちらを使う
  * (正面幅の効果は frontage.test.ts で確かめる)
  */
 export const toes = { ...frontToes, toes: Object.fromEntries(Object.entries(frontToes.toes).map(([k, t]) => [k, { ...t, frontageM: 0 }])) };
 
-/** テストで使う、兵科ごとの標準の編成表 */
+/** テストで使う、兵科ごとの標準の編制表 */
 export const TOE_OF: Record<string, string> = {
   infantry: "infantry_regiment",
   armor: "armor_combat_command",
@@ -110,7 +110,7 @@ export function state(...units: NewUnit[]): GameState {
   return newGameState(units.map(createUnit), 1);
 }
 
-/** 歩兵連隊。extra で branch を変えると、編成表もその兵科の標準に合わせる */
+/** 歩兵連隊。extra で branch を変えると、編制表もその兵科の標準に合わせる */
 export function inf(id: string, x: number, y: number, extra: Partial<NewUnit> = {}): NewUnit {
   const branch = extra.branch ?? "infantry";
   return { id, side: "us", branch, toe: TOE_OF[branch]!, pos: { x, y }, facing: 0, stance: "standard", ...extra };
@@ -152,5 +152,5 @@ export function loadScenarioJson(name: string): unknown {
   return loadJson(`scenarios/${name}.json`);
 }
 
-/** 広いマップで、編成表の正面幅を効かせたもの */
+/** 広いマップで、編制表の正面幅を効かせたもの */
 export const frontCtx: SimContext = { ...wideCtx, toes: frontToes };

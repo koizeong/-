@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ウルム〜アウステルリッツ戦役(1805年9月25日〜12月6日)のキャンペーンファイル(v0・概略図)を作る。ナポレオン戦争の時代ルール(napoleonic)。
+ウルム〜アウステルリッツ戦役(1805年9月25日〜12月6日)の戦役ファイル(v0・概略図)を作る。ナポレオン戦争の時代ルール(napoleonic)。
 
     python3 tools/campaigns/build_austerlitz_1805.py
 
@@ -37,7 +37,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯48.5度で約74km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯48.5度で約74km、緯度1度は約111km)"""
     return round((lon - 7.5) * 111 * math.cos(math.radians(48.5)), 1), round((lat - 47.0) * 111, 1)
 
 

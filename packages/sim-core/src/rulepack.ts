@@ -47,7 +47,7 @@ export const TerrainRulesSchema = z.object({
   amphibiousSpeedMultiplier: z.number().min(0).optional(),
   /** 艦船が入れる(海)。艦砲射撃は、この地形から一定距離以内に届く(省略は false) */
   navigable: z.boolean().default(false),
-  /** 艦艇(編成表の naval)の移動速度への倍率。省略は navigable なら1・そうでなければ0(艦艇は入れない) */
+  /** 艦艇(編制表の naval)の移動速度への倍率。省略は navigable なら1・そうでなければ0(艦艇は入れない) */
   navalSpeedMultiplier: z.number().min(0).optional(),
   /** この地形にいる目標を探知できる距離への倍率(森林・町は小さい) */
   concealment: z.number().positive(),
@@ -55,7 +55,7 @@ export const TerrainRulesSchema = z.object({
   elevationM: z.number().default(0),
   /** 遮蔽物(樹木・建物)の高さ(m)。標高に足して見通しをさえぎる */
   obstacleHeightM: z.number().min(0).default(0),
-  /** この地形にいるユニットが受ける損害の倍率(高地は小さい) */
+  /** この地形にいる部隊が受ける損害の倍率(高地は小さい) */
   damageTakenMultiplier: z.number().positive().default(1),
   /** この地形にいる観測者の探知距離の倍率(高地は大きい) */
   observerVisionMultiplier: z.number().positive().default(1),
@@ -214,18 +214,18 @@ export const LastStandRulesSchema = z.object({
   gaugePerOrder: z.number().min(0),
   /** 1ターンごとに抜ける重み */
   decayPerTurn: z.number().min(0),
-  /** 重み1あたりの、陣営の全ユニットの士気の回復の低下(割合) */
+  /** 重み1あたりの、陣営の全部隊の士気の回復の低下(割合) */
   moraleRecoveryPenaltyPerPoint: z.number().min(0),
   /** 士気の回復の倍率の下限 */
   moraleRecoveryFloor: z.number().min(0).max(1),
-  /** 死守していたユニットが除去されたときに、陣営の全ユニットが失う士気 */
+  /** 死守していた部隊が除去されたときに、陣営の全部隊が失う士気 */
   lossMoraleShock: z.number().min(0).max(1),
 });
 
 export const SupplyRulesSchema = z.object({
   /** 弾薬が切れたときに残る火力の割合 */
   outOfAmmoFirepowerMultiplier: z.number().min(0).max(1),
-  /** 携行備蓄(弾薬、または燃料を使うユニットの燃料)が切れている間の士気低下(1分あたり) */
+  /** 携行備蓄(弾薬、または燃料を使う部隊の燃料)が切れている間の士気低下(1分あたり) */
   outOfStockMoraleLossPerMin: z.number().min(0),
   /** 戦闘移動の燃料消費の倍率(行軍に対して) */
   combatMoveFuelMultiplier: z.number().min(0),
@@ -233,7 +233,7 @@ export const SupplyRulesSchema = z.object({
   combatMoveAmmoMultiplier: z.number().min(0),
   /** 道路ノード・集積所を「押さえる」距離(m)。敵だけがこの距離内にいるノードは通れず、集積所は奪われる */
   controlRangeM: z.number().positive(),
-  /** ユニットが補給を受け取れる、最寄りの道路ノードまでの距離(m) */
+  /** 部隊が補給を受け取れる、最寄りの道路ノードまでの距離(m) */
   accessRangeM: z.number().positive(),
   /** 距離による減衰の基準(m)。経路の長さがこの距離のとき、届く量は輸送能力の半分 */
   distanceScaleM: z.number().positive(),
@@ -361,7 +361,7 @@ export const CombatRulesSchema = z.object({
   /** 撃たれた面ごとの士気への打撃の倍率(省略は1)。側面を撃たれた横隊はすぐ崩れる */
   flankMoraleMultiplier: z.object({ flank: z.number().positive(), rear: z.number().positive() }).optional(),
   /**
-   * 散兵の幕(省略はなし)。散兵の要素(編成表の skirmishers)を持つ部隊は、stances の隊形のとき本隊の前に幕を張り、closeM より遠くからの射撃を
+   * 散兵の幕(省略はなし)。散兵の要素(編制表の skirmishers)を持つ部隊は、stances の隊形のとき本隊の前に幕を張り、closeM より遠くからの射撃を
    * 引き受ける:受ける損害 ×(1 − maxReduction ×(自分の幕 − 撃つ側の幕)。幕は散兵の要素の耐久の割合 ÷ fullShare、1まで)。
    * 幕どうしは打ち消し合い、ignoredBy の兵科(騎兵)の突撃・射撃には効かない
    */
@@ -372,7 +372,7 @@ export const CombatRulesSchema = z.object({
   armorSuppression: z.object({ firepowerRelief: z.number().min(0).max(1), visionPenalty: z.number().min(0).max(1) }),
   /** 制圧ゲージの回復(1分あたり)。そのステップに撃たれなかったときだけ回復する */
   suppressionRecoveryPerMin: z.number().min(0),
-  /** 間接射撃の着弾範囲の半径(m)。範囲内のユニットは敵味方を問わず損害を受ける */
+  /** 間接射撃の着弾範囲の半径(m)。範囲内の部隊は敵味方を問わず損害を受ける */
   indirectImpactRadiusM: z.number().positive(),
   /** 間接射撃の換算係数(damageScale に対する倍率) */
   indirectDamageScale: z.number().min(0),
@@ -431,7 +431,7 @@ export const CombatRulesSchema = z.object({
    * 部隊の高さ unitHeightM:高い所から撃つ線がこれより上を通れば越えて撃てる。省略すると使わない(間の部隊を無視する)
    */
   /**
-   * 貫通力と装甲(武器の penetrationMm と編成表の armorMm がどちらもあるときだけ効く)。装甲の部分への効き目に
+   * 貫通力と装甲(武器の penetrationMm と編制表の armorMm がどちらもあるときだけ効く)。装甲の部分への効き目に
    * 貫通力 ÷ 装甲 の比から決まる倍率をかける:比が lowRatio 以下なら minFactor、highRatio 以上なら1、その間は直線。
    * 砲塔の厚さを書いた要素は、当たる弾のうち turretShare の割合が砲塔に当たる。
    * 面の倍率:装甲の部分には facing.damageMultiplier と facing.armoredDamageMultiplier を facingBlend で混ぜたものを使う
@@ -571,7 +571,7 @@ export const GroundRulesSchema = z.object({
 export const AirRulesSchema = z.object({
   /** 空襲の範囲の半径(m)。範囲内は敵味方を問わず損害を受ける */
   strikeRadiusM: z.number().positive(),
-  /** 空輸の投下地点から、受け取れるユニットまでの距離(m) */
+  /** 空輸の投下地点から、受け取れる部隊までの距離(m) */
   dropRadiusM: z.number().positive(),
   /**
    * 制空権。陣営ごとの「制空権の割合」(合計1)を持ち、制空任務を出した分だけ自陣営へ動く。
@@ -677,7 +677,7 @@ export const NightRulesSchema = z.object({
     speedMultiplier: z.number().positive(),
     signatureMultiplier: z.number().positive(),
   }),
-  /** 夜間行動(浸透移動・夜襲)をしたユニットが、成否にかかわらず夜の終わりに失う士気 */
+  /** 夜間行動(浸透移動・夜襲)をした部隊が、成否にかかわらず夜の終わりに失う士気 */
   actionMoraleCost: z.number().min(0).max(1),
   /** 夜襲(夜の戦闘移動) */
   nightAttack: z.object({
@@ -705,7 +705,7 @@ export const FatigueRulesSchema = z.object({
   firepowerPenalty: z.number().min(0).max(1),
 });
 
-/** 阻止圏と突破。展開済みのユニットは周囲に阻止圏を持ち、敵はその中を突破判定に勝たないと進めない */
+/** 阻止圏と突破。展開済みの部隊は周囲に阻止圏を持ち、敵はその中を突破判定に勝たないと進めない */
 export const BreakthroughRulesSchema = z.object({
   /** 阻止圏の半径(m) */
   zoneRadiusM: z.number().positive(),
@@ -754,15 +754,15 @@ export const BreakthroughRulesSchema = z.object({
   closeAssaultM: z.number().min(0).default(0),
   /**
    * 対装甲の力で割り引く阻止:装甲の部隊が突破を試みるとき、阻止する側の力を、その部隊が装甲を撃てる度合いで割り引く
-   * (対戦車火器のない歩兵は、戦車を阻止圏で止められない)。度合いは、阻止する側の編成表の rangeM での
-   * 対装甲の火力 ÷ 対人の火力(突破する側の編成表の装甲厚と貫通力も効く)を fullRatio で割ったもの(上限1、下限 minFactor)。
+   * (対戦車火器のない歩兵は、戦車を阻止圏で止められない)。度合いは、阻止する側の編制表の rangeM での
+   * 対装甲の火力 ÷ 対人の火力(突破する側の編制表の装甲厚と貫通力も効く)を fullRatio で割ったもの(上限1、下限 minFactor)。
    * 阻止の力 × (1 − 突破する側の装甲化率 × (1 − 度合い))。省略すれば割り引かない
    */
   antiArmor: z.object({ rangeM: z.number().positive(), fullRatio: z.number().positive(), minFactor: z.number().min(0).max(1) }).optional(),
 });
 
 /**
- * 正面幅(frontage.ts)。展開済みのユニットは編成表の frontageM の幅の帯を受け持つ。
+ * 正面幅(frontage.ts)。展開済みの部隊は編制表の frontageM の幅の帯を受け持つ。
  * 幅は一定で、戦力が reducedBelowStrength を割ると reducedMultiplier 倍に縮む
  */
 export const FrontageRulesSchema = z.object({
@@ -775,7 +775,7 @@ export const FrontageRulesSchema = z.object({
    */
   combatWidthMultiplier: z.number().positive().optional(),
   /**
-   * 並行移動:帯を持つユニットの移動が、残りの道のり shiftMaxM 以内で、向きの変化(到着後の向き − 今の向き)が
+   * 並行移動:帯を持つ部隊の移動が、残りの道のり shiftMaxM 以内で、向きの変化(到着後の向き − 今の向き)が
    * shiftMaxTurnDeg 以内なら、向きを保ったまま横・前後へずれ、最後に小さく回る。陣地は失わない
    * (その場で shiftMaxTurnDeg 以内だけ向きを直すのも同じ)。どちらかを省略すると並行移動はしない
    */
@@ -789,10 +789,10 @@ export const EncirclementRulesSchema = z.object({
   directions: z.number().int().min(4),
   /** 脱出路の長さ(m)。この距離まで抜けられる方向が1つもなければ包囲 */
   escapeDistanceM: z.number().positive(),
-  /** 包囲されたユニットが失う士気(ターンごと)。潰走中に包囲されていれば投降して消滅する */
+  /** 包囲された部隊が失う士気(ターンごと)。潰走中に包囲されていれば投降して消滅する */
   moraleLoss: z.number().min(0).max(1),
   /**
-   * 籠城の限界:包囲されたユニットは士気が回復せず、士気がこの値以下になるか、弾薬がこの割合以下になると、
+   * 籠城の限界:包囲された部隊は士気が回復せず、士気がこの値以下になるか、弾薬がこの割合以下になると、
    * 潰走していなくても(死守していても)投降して消滅する
    */
   surrenderMoraleBelow: z.number().min(0).max(1).default(0),
@@ -809,7 +809,7 @@ export const EncirclementRulesSchema = z.object({
   surrenderAmmoBelow: z.number().min(0).max(1).default(0),
 });
 
-/** 霧の濃度(試合の設定。両陣営に同じものを適用する) */
+/** 霧の濃度(戦闘の設定。両陣営に同じものを適用する) */
 export const FogRulesSchema = z
   .object({
     /** 既定の濃度 */
@@ -909,7 +909,7 @@ const BridgeRulesSchema = z.object({
 
 /**
  * 装備編成(武器の開発・連隊テンプレート)。ルールパックごとに、開発できる武器の型と調整できる値の範囲(時代の上限)、
- * 武器・編成表の点数の式、テンプレートの上限を決める
+ * 武器・編制表の点数の式、テンプレートの上限を決める
  */
 const DesignParamSchema = z
   .object({
@@ -957,7 +957,7 @@ export const DevelopmentRulesSchema = z.object({
   /**
    * 点数の式。武器 = 火力の積分(各射程帯の 火力 × 帯の幅km × (非装甲の効き目×softWeight + 装甲の効き目×armoredWeight×(1 + 最大の貫通力mm×penetrationPerMm)))
    * × firepowerPerKm(間接射撃は × indirectMultiplier)+ 対空の力 × antiAirPoint。
-   * 編成表 = 要素ごとに 数 × (elementBase + 耐久 × hitPoint + 装甲厚の平均mm × armorPerMm + 武器の点数 × 数)
+   * 編制表 = 要素ごとに 数 × (elementBase + 耐久 × hitPoint + 装甲厚の平均mm × armorPerMm + 武器の点数 × 数)
    * + 弾薬の携行備蓄t × ammoPerT + 燃料の携行備蓄t × fuelPerT
    */
   cost: z.object({
@@ -1030,7 +1030,7 @@ export const NavalFormationSchema = z.object({
   airDamageTakenMultiplier: z.number().positive().default(1),
   /**
    * 1隻ずつの艦の戦隊での持ち場:column=旗艦の後ろに一列、abreast=旗艦の左右に交互に横一列、ring=旗艦(主力)を中心に円く囲む。
-   * spacingM は隣の艦との間隔(輪形陣は半径)。1隻ずつの艦(編成表の ship)では、火力・受ける損害の方位の倍率は使わず、
+   * spacingM は隣の艦との間隔(輪形陣は半径)。1隻ずつの艦(編制表の ship)では、火力・受ける損害の方位の倍率は使わず、
    * 撃つ方位へ向けられる砲の数と持ち場の並びで決まる
    */
   station: z.object({ kind: z.enum(["column", "abreast", "ring"]), spacingM: z.number().positive() }).default({ kind: "column", spacingM: 600 }),
@@ -1265,7 +1265,7 @@ export const NavalRulesSchema = z
       .object({ chance: z.number().min(0).max(1), as: z.record(z.string(), z.string()), carrierTypes: z.array(z.string()).default(["carrier", "light_carrier"]) })
       .optional(),
     /**
-     * 照明(探照灯):暗いとき、探照灯のある艦(編成表の ship.searchlightM)は、撃てる状態ならその距離の内のいちばん近い敵の艦を照らす。
+     * 照明(探照灯):暗いとき、探照灯のある艦(編制表の ship.searchlightM)は、撃てる状態ならその距離の内のいちばん近い敵の艦を照らす。
      * 照らされた艦は発砲の光と同じく遠くから見え(naval.flashRangeM)、測距・照準がすぐ合うので射撃の修正は済んだものとし(rangingComplete)、砲の命中は hitMultiplier 倍。
      * 照らした艦も光で居場所が見える。省略は照らさない
      */
@@ -1310,7 +1310,7 @@ export const NavalRulesSchema = z
           .optional(),
         /** 夜の砲戦の命中の倍率(暗いとき。発砲の光・探照灯で見えている目標にも。電探だけの目標の倍率と掛け合わせる) */
         nightHitMultiplier: z.number().min(0).max(1).default(1),
-        /** 射撃用の電探(編成表の fireControlRadar)のある艦の、電探の反応だけの目標への命中の倍率と、射撃の修正にかかる時間の倍率(艦級で上書きできる) */
+        /** 射撃用の電探(編制表の fireControlRadar)のある艦の、電探の反応だけの目標への命中の倍率と、射撃の修正にかかる時間の倍率(艦級で上書きできる) */
         fireControlRadar: z.object({ radarOnlyHitMultiplier: z.number().min(0).max(1).default(0.7), rangingMultiplier: z.number().positive().default(0.5) }).default({}),
         /**
          * 弾:砲の群れの apPerGun・hePerGun を数えて撃つ。徹甲弾を先に使い、尽きたら榴弾。榴弾は抜ける厚さが hePenetrationMultiplier 倍で、火災は heFireMultiplier 倍。
@@ -1421,7 +1421,7 @@ export const CommanderRulesSchema = z.object({
   auto: z.object({ traitsMin: z.number().int().min(0).max(3), traitsMax: z.number().int().min(0).max(3) }).default({ traitsMin: 2, traitsMax: 3 }),
 });
 
-/** 盤上の航空隊(編成表の air)の決まり */
+/** 盤上の航空隊(編制表の air)の決まり */
 export const AirGroupRulesSchema = z.object({
   /** 目標からこの距離(m)まで来たら攻撃に入る */
   attackRadiusM: z.number().positive(),
@@ -1464,7 +1464,7 @@ export const AirGroupRulesSchema = z.object({
   strikeScale: z.number().min(0),
   /** 飛んでいる航空隊を、地上・艦上から見つけられる距離(m。天候・夜の視界の倍率がかかる) */
   detectRangeM: z.number().positive(),
-  /** 空から見つけられる距離の既定(m。編成表の air.visionM を省略したとき) */
+  /** 空から見つけられる距離の既定(m。編制表の air.visionM を省略したとき) */
   defaultVisionM: z.number().positive(),
   /**
    * 臨機の攻撃:会敵しなかった攻撃隊は、帰り道に自分の目で見つけた敵の艦(今の位置から maxDivertM 以内で、基地から行動半径の内)へ
@@ -1521,7 +1521,7 @@ export const RulePackSchema = z
     roadSpeedMultiplier: z.number().positive(),
     entrenchment: EntrenchmentRulesSchema,
     detection: DetectionRulesSchema,
-    /** このユニット自身が敵を探知し、かつこの距離(m)以内なら「接敵」。縦隊は停止して展開を始める */
+    /** この部隊自身が敵を探知し、かつこの距離(m)以内なら「接敵」。縦隊は停止して展開を始める */
     contactRangeM: z.number().positive(),
     combat: CombatRulesSchema,
     /**
@@ -1569,11 +1569,11 @@ export const RulePackSchema = z
     counterattack: CounterattackRulesSchema,
     terrain: z.record(z.string(), TerrainRulesSchema),
     stances: z.record(z.string(), StanceRulesSchema),
-    /** 新規ユニットの姿勢であり、姿勢切替中のターンに扱う姿勢 */
+    /** 新規部隊の姿勢であり、姿勢切替中のターンに扱う姿勢 */
     defaultStance: z.string(),
     /**
      * 目標の保持の決め方。count:範囲内の部隊の数の多い陣営(以前の決め方)。
-     * strength:範囲内の部隊の力(編成表の耐久 × 戦力。動揺中は shakenWeight 倍)の合計が多い陣営。
+     * strength:範囲内の部隊の力(編制表の耐久 × 戦力。動揺中は shakenWeight 倍)の合計が多い陣営。
      * 多い側が少ない側の (1 + contestedMargin) 倍に届かなければ拮抗(前の保持者のまま、どちらも補給を受けられない)
      */
     objectiveControl: z
@@ -1588,7 +1588,7 @@ export const RulePackSchema = z
     development: DevelopmentRulesSchema.optional(),
     /** 海戦(艦艇の陣形)。省略するとこのルールパックでは艦艇の戦隊を使えない */
     naval: NavalRulesSchema.optional(),
-    /** 盤上の航空隊。省略するとこのルールパックでは航空隊のユニットを使えない */
+    /** 盤上の航空隊。省略するとこのルールパックでは航空隊の部隊を使えない */
     airGroups: AirGroupRulesSchema.optional(),
     /** 指揮官の特性と倒れる決まり。省略すると指揮官は効かない(名前だけ) */
     commanders: CommanderRulesSchema.optional(),

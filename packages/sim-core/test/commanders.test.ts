@@ -101,8 +101,8 @@ describe("架空の指揮官の自動の割り当て", () => {
   });
 });
 
-describe("架空の指揮官を試合の種で付け直す", () => {
-  it("期待挙動:同じ戦場でも試合の種が違えば架空の指揮官が変わり、同じ種なら同じ。ターンを進めても同じ人。シナリオに書いた人は変わらない", async () => {
+describe("架空の指揮官を戦闘の種で付け直す", () => {
+  it("期待挙動:同じ戦場でも戦闘の種が違えば架空の指揮官が変わり、同じ種なら同じ。ターンを進めても同じ人。シナリオに書いた人は変わらない", async () => {
     const { buildScenario, resolveTurn, stateContext, viewForSide } = await import("../src/index.js");
     const { loadPacks, loadScenarioJson } = await import("./helpers.js");
     const r = buildScenario(loadScenarioJson("midway-1942-06-04"), loadPacks());

@@ -14,7 +14,7 @@ const TIME_LIMITS = [
 ] as const;
 
 /**
- * 開始画面のオンライン対戦:部屋を作る(シナリオ・陣営・制限時間)、合言葉で入る、前に入った部屋に戻る。
+ * 開始画面のオンライン対戦:部屋を作る(作戦・陣営・制限時間)、合言葉で入る、前に入った部屋に戻る。
  * 装備編成を使うなら、座る前に差し替えを選ぶ(自分の陣営の分だけ。相手の編成は霧の外で見えない)
  */
 export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios: ScenarioSummary[]; seed: string }) {
@@ -40,7 +40,7 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
   const myPreset = preset && sc?.presets.some((p) => p.id === preset) ? preset : "";
   const sideCmds = (mySide && sc?.commands?.[mySide]) || [];
   const chosen = myCommands.filter((c) => sideCmds.some((x) => x.id === c));
-  /** 人数に合うか(陣営の指揮区分の合計が人数より少ないシナリオでは、3人・4人は組めない) */
+  /** 人数に合うか(陣営の指揮区分の合計が人数より少ない作戦では、3人・4人は組めない) */
   const maxPlayers = sc?.commands ? Math.min(4, sc.sides.slice(0, 2).reduce((n, x) => n + (sc.commands?.[x.id]?.length ?? 1), 0)) : 2;
   const create = (c?: CustomStart, org?: TaskOrg) =>
     sc &&
@@ -69,7 +69,7 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
   const withFleet = (scenarioId: string, s: string, p: string | undefined, then: (org: TaskOrg | undefined) => void) =>
     fetchFleet(scenarioId, s, p)
       .then((fleet) => {
-        if (!fleet) throw new Error("このシナリオ・陣営には、任務部隊に組める艦隊がありません");
+        if (!fleet) throw new Error("この作戦・陣営には、任務部隊に組める艦隊がありません");
         setFleetPrep({ fleet, then });
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
@@ -82,7 +82,7 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
         await withFleet(body.scenarioId, body.openSide, body.preset, (org) => join(undefined, org));
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-  /** 入る前に、部屋のシナリオと空いている陣営を聞いて、装備編成を選ぶ */
+  /** 入る前に、部屋の作戦と空いている陣営を聞いて、装備編成を選ぶ */
   const joinWithCustom = () => {
     fetch(`/api/room?code=${encodeURIComponent(code.trim())}`)
       .then(async (r) => {
@@ -90,7 +90,7 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
         if ("error" in body) throw new Error(body.error);
         const s = scenarios.find((x) => x.id === body.scenarioId);
         if (!s || !body.openSide) throw new Error("この部屋は満員です");
-        if (!s.customizableSides.includes(body.openSide)) throw new Error("この部屋のシナリオ・陣営では装備編成を使えません");
+        if (!s.customizableSides.includes(body.openSide)) throw new Error("この部屋の作戦・陣営では装備編成を使えません");
         setCustom({ scenario: s, side: body.openSide, ...(body.preset ? { preset: body.preset } : {}), then: join });
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
@@ -101,7 +101,7 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
       <h2>オンライン対戦</h2>
       <p className="muted">
         同じネットワークの2〜4台で遊べます。部屋を作って合言葉を相手に伝え、人数が揃うと始まります。全員がターン終了を押すと、同時に解決します。
-        指揮区分のあるシナリオでは、1つの陣営を何人かで分けて受け持てます(2対2・4人で CPU と戦う)。人のいない陣営と、受け持つ人のいない指揮区分は AI が動かします。
+        指揮区分のある作戦では、1つの陣営を何人かで分けて受け持てます(2対2・4人で AI と戦う)。人のいない陣営と、受け持つ人のいない指揮区分は AI が動かします。
       </p>
       {desktop && <DesktopConnect />}
       {error && <p className="note">{error}</p>}
@@ -109,7 +109,7 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
         <div className="card">
           <h3>部屋を作る</h3>
           <label className="field">
-            シナリオ
+            作戦
             <select value={sc?.id ?? ""} onChange={(e) => setScenarioId(e.target.value)} data-testid="online-scenario">
               {scenarios.map((x) => (
                 <option key={x.id} value={x.id}>
@@ -323,7 +323,7 @@ export function Lobby({ game }: { game: Game }) {
               {o.code}
             </b>
           </p>
-          <p className="muted">ほかの人にこの合言葉を伝えてください。人数が揃うと、試合が始まります。</p>
+          <p className="muted">ほかの人にこの合言葉を伝えてください。人数が揃うと、戦闘が始まります。</p>
           {o.status && (
             <ul className="seats" data-testid="room-seats">
               {o.status.seats.map((x) => (

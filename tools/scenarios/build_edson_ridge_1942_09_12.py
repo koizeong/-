@@ -111,7 +111,7 @@ units = [
     # 第11海兵連隊:105mm の第5大隊(13日21:00から夜明けまでに1,992発)と75mm 山砲の大隊。門数は TODO(要裏取り)
     unit("us-5-11", "us", "artillery_battalion", P["guns"], 180, entrenchment=1),
     unit("us-3-11", "us", "usmc_pack_howitzer_battalion", S.offset(P["guns"], 500, 0), 180, entrenchment=1),
-    # 第1戦車大隊の軽戦車6両(14日朝に歩兵を伴わずに出て、37mm砲にやられた)。軽戦車の編成表がないので、汎用の戦車大隊の戦力を下げて置く(TODO)
+    # 第1戦車大隊の軽戦車6両(14日朝に歩兵を伴わずに出て、37mm砲にやられた)。軽戦車の編制表がないので、汎用の戦車大隊の戦力を下げて置く(TODO)
     unit("us-1tank", "us", "tank_battalion", S.offset(P["airfield"], 1000, 0), 180, strength=0.15),
     # 日本軍・川口支隊。中央隊:国生大隊(I/124)・渡辺大隊(III/124)・田村大隊(II/4、青葉支隊)
     unit("jp-1-124", "jp", "jp_infantry_battalion_1942_light", S.offset(P["hill80"], -750, -1250), 0, **TIRED),

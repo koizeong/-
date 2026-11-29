@@ -1,6 +1,6 @@
 {
   "id": "napoleonic",
-  "notes": "ナポレオン戦争の編成表(旅団。仮置き。tools/packs/build_napoleonic.py)",
+  "notes": "ナポレオン戦争の編制表(旅団。仮置き。tools/packs/build_napoleonic.py)",
   "toes": {
     "nap-fr-line-bde": {
       "name": "戦列歩兵旅団(仏1805)",

@@ -1,7 +1,7 @@
 # チピョンニ(砥平里)の戦い 1951年2月13〜15日(シナリオ chipyong-ni-1951-02-13 の根拠)
 
 `tools/scenarios/build_chipyong_ni_1951_02_13.py` が `data/scenarios/chipyong-ni-1951-02-13.json` を作る。v0・概略図。
-部隊は国ごとの実数の編成表(定数。`equipment-us.md`・`equipment-korea.md`)をそのまま使う。調べ方:WebSearch の要約だけ。
+部隊は国ごとの実数の編制表(定数。`equipment-us.md`・`equipment-korea.md`)をそのまま使う。調べ方:WebSearch の要約だけ。
 
 ## 1. 地図
 
@@ -11,7 +11,7 @@
 
 ## 2. 部隊
 
-| 部隊 | 編成表 | 根拠・信頼度 |
+| 部隊 | 編制表 | 根拠・信頼度 |
 |---|---|---|
 | 米第23連隊の大隊3・フランス大隊 | `us-inf-bn-1950`(1950年の連隊の大隊1つ分、917名)。フランス大隊も同じ形で代えた(TODO) | 2月3日に着いてすぐ全周の陣地を作った(中:[Wikipedia](https://en.wikipedia.org/wiki/Battle_of_Chipyong-ni))→ 陣地レベル3、古参。大隊の受け持ちの向きは**仮置き** |
 | 連隊の直轄部隊 | `us-regt-troops-1950`(連隊本部・4.2インチ迫撃砲12・戦車中隊22両) | 1950年の連隊の形(`equipment-us.md`) |

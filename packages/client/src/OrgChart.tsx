@@ -53,7 +53,7 @@ function holdings(e: Element, cat: CatalogResponse): { id: string; name: string;
   return e.weapons.map((w) => ({ id: w.weapon, name: cat.weapons[w.weapon]?.name ?? w.weapon, category: "other", armored: false, count: w.count }));
 }
 
-/** 編成表全体の装備品の合計(種類の順) */
+/** 編制表全体の装備品の合計(種類の順) */
 export function toeTotals(toe: CatalogToe, cat: CatalogResponse) {
   const sum = new Map<string, number>();
   let personnel = 0;
@@ -105,7 +105,7 @@ function ElementBox({ e, cat, per, onItem }: { e: Element; cat: CatalogResponse;
  */
 export function OrgChart({ toeId, cat, strength, onItem }: { toeId: string; cat: CatalogResponse; strength?: number; onItem?: (id: string) => void }) {
   const toe = cat.toes[toeId];
-  if (!toe) return <p className="muted">編成表 {toeId} がありません</p>;
+  if (!toe) return <p className="muted">編制表 {toeId} がありません</p>;
   const totals = toeTotals(toe, cat);
   // 所属ごとにまとめる(書かなければ「直轄」)。groupCount があれば、その数の大隊の箱を並べる
   const groups = new Map<string, { count: number; elements: Element[] }>();
@@ -128,7 +128,7 @@ export function OrgChart({ toeId, cat, strength, onItem }: { toeId: string; cat:
             {cat.nations[toe.nation] ?? toe.nation}・{cat.branchNames[toe.branch] ?? toe.branch}
             {totals.personnel > 0 && `・人員 ${totals.personnel.toLocaleString()}名`}
             {strength !== undefined && strength < 0.999 && `(いまの戦力 ${Math.round(strength * 100)}% ≒ ${Math.round(totals.personnel * strength).toLocaleString()}名)`}
-            {!toe.real && "・抽象の編成表(装備は武器の数)"}
+            {!toe.real && "・抽象の編制表(装備は武器の数)"}
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import type { SimContext } from "./context.js";
 import type { IntelState } from "./intel.js";
 
-/** 今の試合の霧の濃度の設定 */
+/** 今の戦闘の霧の濃度の設定 */
 export function fogLevel(ctx: SimContext) {
   const fog = ctx.rules.fog;
   return fog.levels[ctx.fogDensity ?? fog.default]!;

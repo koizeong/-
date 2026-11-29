@@ -2,7 +2,7 @@
   "id": "villers-bocage-1944-06-13",
   "name": "ヴィレル=ボカージュ 1944年6月13日(v0・概略図)",
   "description": "ノルマンディー。英第22機甲旅団群がカーンの西へ回り込み、ヴィレル=ボカージュの町と東の 213 高地を取りに行く。高地の上で縦隊のまま止まった先頭の中隊を、ティーガーの中隊が待ち伏せる。午後にはティーガーと装甲教導師団の IV号が町へ反撃してくる。",
-  "notes": "v0。ボカージュ・起伏は概略の自動生成で、史実の地形ではない。213 高地の位置・道路の向き・部隊の配分と時刻は仮置き。部隊は国ごとの実数の編成表(定数)。根拠は mods/ww2-fronts/research/villers-bocage-1944-06.md。作り直しは mods/ww2-fronts/tools/build_villers_bocage_1944_06_13.py。",
+  "notes": "v0。ボカージュ・起伏は概略の自動生成で、史実の地形ではない。213 高地の位置・道路の向き・部隊の配分と時刻は仮置き。部隊は国ごとの実数の編制表(定数)。根拠は mods/ww2-fronts/research/villers-bocage-1944-06.md。作り直しは mods/ww2-fronts/tools/build_villers_bocage_1944_06_13.py。",
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",

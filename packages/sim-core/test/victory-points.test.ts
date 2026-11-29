@@ -194,7 +194,7 @@ describe("秘密の副目標", () => {
   };
   const ctx = ctxOf(rules);
 
-  it("試合のシードで候補から引く。同じシードなら同じ、シードが違えば違うものも引く", () => {
+  it("戦闘のシードで候補から引く。同じシードなら同じ、シードが違えば違うものも引く", () => {
     expect(drawSecrets(ctx.scenario, 5)).toEqual(drawSecrets(ctx.scenario, 5));
     expect(drawSecrets(ctx.scenario, 5).us).toHaveLength(1);
     const seen = new Set(Array.from({ length: 30 }, (_, i) => drawSecrets(ctx.scenario, i).us![0]));

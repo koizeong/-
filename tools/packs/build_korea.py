@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-朝鮮戦争の北側(朝鮮人民軍・中国人民志願軍)の装備品パックと実数の編成パック(data/weapons/korea-north.json・data/toe/korea-north.json)を作る。
+朝鮮戦争の北側(朝鮮人民軍・中国人民志願軍)の装備品パックと実数の編制パック(data/weapons/korea-north.json・data/toe/korea-north.json)を作る。
 
     python3 tools/packs/build_korea.py
 
-朝鮮人民軍(kp-)はソ連製の装備なので、装備品はソ連のパック(su.json)のものを使い、編成表だけを書く。
+朝鮮人民軍(kp-)はソ連製の装備なので、装備品はソ連のパック(su.json)のものを使い、編制表だけを書く。
 中国人民志願軍(cn-)は、旧日本軍・国民党軍・米国から手に入れた雑多な小火器と、軽い迫撃砲・山砲。装備品をここで書く。
 根拠と信頼度は docs/research/equipment-korea.md。資料が薄く、**仮置き**の値が多い。
 """
@@ -96,7 +96,7 @@ W_NOTES = (
     "根拠は docs/research/equipment-korea.md(資料が薄く仮置きが多い)。作り直しは tools/packs/build_korea.py"
 )
 T_NOTES = (
-    "朝鮮戦争の北側の実数の編成表(朝鮮人民軍 kp-・中国人民志願軍 cn-)。根拠は docs/research/equipment-korea.md。多くは TODO(要裏取り)。"
+    "朝鮮戦争の北側の実数の編制表(朝鮮人民軍 kp-・中国人民志願軍 cn-)。根拠は docs/research/equipment-korea.md。多くは TODO(要裏取り)。"
     "作り直しは tools/packs/build_korea.py"
 )
 P.write(W_NOTES, T_NOTES, "korea-north")

@@ -10,7 +10,7 @@ const app = fileURLToPath(new URL("./app/", import.meta.url));
 rmSync(app, { recursive: true, force: true });
 mkdirSync(app, { recursive: true });
 
-// 1. 画面(packages/client/dist。編成エディターは入らない)
+// 1. 画面(packages/client/dist。編制エディターは入らない)
 execSync("pnpm build", { cwd: root, stdio: "inherit" });
 cpSync(`${root}packages/client/dist`, `${app}web`, { recursive: true });
 
@@ -28,7 +28,7 @@ await build({
   logLevel: "warning",
 });
 
-// 3. データ(シナリオ・編成表・武器・キャンペーン・手引き)
+// 3. データ(シナリオ・編制表・武器・戦役・手引き)
 cpSync(`${root}data`, `${app}data`, { recursive: true });
 // 4. 同梱のシナリオパック(リポジトリの mods/)
 if (existsSync(`${root}mods`)) cpSync(`${root}mods`, `${app}mods`, { recursive: true });

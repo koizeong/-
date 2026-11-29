@@ -12,9 +12,9 @@ export type MoveMode = "march" | "combat";
 export interface Unit {
   readonly id: string;
   readonly side: string;
-  /** 兵科ID(兵科パックのキー)。編成表の branch と一致させる */
+  /** 兵科ID(兵科パックのキー)。編制表の branch と一致させる */
   readonly branch: string;
-  /** 編成表ID(編成パックのキー)。航空隊は兵装を積み替えると兵装の編成表「ID@兵装」に替わる(loadouts.ts) */
+  /** 編制表ID(編制パックのキー)。航空隊は兵装を積み替えると兵装の編制表「ID@兵装」に替わる(loadouts.ts) */
   toe: string;
   /** 空襲の足止めの残り(秒)。この間は移動の速さがルールパックの airOps.effects.pin.speedMultiplier 倍 */
   airPinnedSec?: number;
@@ -62,7 +62,7 @@ export interface Unit {
   /** 疲労(0〜1、0が元気)。損害の3ゲージとは別の状態 */
   fatigue: number;
 
-  /** 携行備蓄。編成表の上限に対する割合(0〜1) */
+  /** 携行備蓄。編制表の上限に対する割合(0〜1) */
   ammo: number;
   fuel: number;
   /** 直近のターン終了時に、補給路で味方の集積所とつながっていたか */
@@ -89,12 +89,12 @@ export interface Unit {
   /** 追撃している敵(この陣営から見た contactId)。目的地として扱い、解決のたびに経路を引き直す。なければ追撃していない */
   pursuing?: string;
   /**
-   * 残っている耐久のうち、装甲の部分の割合(装甲と非装甲を分けて持つ編成表だけ。省略は満員のときの割合)。
+   * 残っている耐久のうち、装甲の部分の割合(装甲と非装甲を分けて持つ編制表だけ。省略は満員のときの割合)。
    * 機関銃で随伴歩兵が削られると上がり、対戦車の武器で戦車が削られると下がる
    */
   armoredShare?: number;
 
-  /** このユニット自身が接触している敵ユニットのID(新たな接触の判定用。クライアントには出さない) */
+  /** この部隊自身が接触している敵部隊のID(新たな接触の判定用。クライアントには出さない) */
   inContactWith: string[];
 
   /** 艦艇の戦隊の陣形(ルールパックの naval.formations のキー)。省略はルールパックの既定 */
@@ -103,7 +103,7 @@ export interface Unit {
   navalChange?: { to: string; leftSec: number };
   /** 魚雷を撃った時間の合計(秒)。naval.torpedoSalvoMinutes に達すると撃ち尽くし */
   torpedoSecUsed?: number;
-  /** 航空隊の様子(編成表の air を持つユニット) */
+  /** 航空隊の様子(編制表の air を持つ部隊) */
   air?: AirState;
   /** 1隻ずつの艦の損傷(火災・浸水・失った砲の割合。0〜1)。砲戦(naval.gunnery)で起きる */
   shipDamage?: { fire: number; flooding: number; gunsLost: number; powerOut?: number };
@@ -123,7 +123,7 @@ export interface Unit {
   speedMps?: number;
   /** 艦が電探で追っている敵の艦と、追った時間(分)。見分けるまで撃たない(naval.identification) */
   identifying?: Record<string, number>;
-  /** 艦の主砲・副砲の残りの弾(武器ごとの徹甲弾・榴弾の数)。編成表の batteries の apPerGun・hePerGun から始め、砲戦で減る */
+  /** 艦の主砲・副砲の残りの弾(武器ごとの徹甲弾・榴弾の数)。編制表の batteries の apPerGun・hePerGun から始め、砲戦で減る */
   shells?: Record<string, { ap: number; he: number }>;
   /** 揚弾している弾が榴弾(対地砲撃のため)。艦を撃ち始めると、naval.gunnery.ammo.switchMinutes の間撃ってから徹甲弾に替わる。数は替えた残りの分(分) */
   heLoaded?: number;
@@ -160,7 +160,7 @@ export interface AirState {
   /** この出撃で攻撃に入った時刻(秒)と、そのときの目標の位置(続けて来た攻撃隊の対空の飽和 antiAirSaturationWindowMinutes に使う) */
   attackStartSec?: number;
   attackPos?: Vec2;
-  /** 兵装の積み替えの行き先の編成表(積み替えの途中。済むと unit.toe がこれになる)と、まだ始まっていない積み替えの時間(秒) */
+  /** 兵装の積み替えの行き先の編制表(積み替えの途中。済むと unit.toe がこれになる)と、まだ始まっていない積み替えの時間(秒) */
   convertTo?: string;
   convertSec?: number;
   /** この出撃で攻撃に入った(帰り道に見つけた敵へ向かい直さない) */
@@ -284,7 +284,7 @@ export function cloneUnit(u: Unit): Unit {
   };
 }
 
-/** 攻撃できるのは展開済みのユニットだけ(設計ルール10)。縦隊・展開中は攻撃できない。潰走中も撃たない */
+/** 攻撃できるのは展開済みの部隊だけ(設計ルール10)。縦隊・展開中は攻撃できない。潰走中も撃たない */
 export function canAttack(u: Unit): boolean {
   return u.formation === "deployed" && !u.routed;
 }

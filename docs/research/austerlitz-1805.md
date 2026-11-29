@@ -1,8 +1,8 @@
-# 調査メモ:ウルム〜アウステルリッツ戦役(1805年9月25日〜12月4日)のキャンペーン
+# 調査メモ:ウルム〜アウステルリッツ戦役(1805年9月25日〜12月4日)の戦役
 
-対象:キャンペーン(作戦の層)。1段階5日・15段階。部隊は旅団(歩兵旅団=大隊4〜6、騎兵旅団=連隊2、砲兵=中隊2)、軍団を formation にする。
+対象:戦役(作戦の層)。1段階5日・15段階。部隊は旅団(歩兵旅団=大隊4〜6、騎兵旅団=連隊2、砲兵=中隊2)、軍団を formation にする。
 陣営は仏の大陸軍(fr)と第三次対仏大同盟の墺露(co)。時代ルールは `napoleonic`(`period-rulepacks.md`)、生成器の編成 `1805-austerlitz`。
-作り直しは `tools/campaigns/build_austerlitz_1805.py`(出力 `data/campaigns/austerlitz-1805.json`)。武器と編成表は `tools/packs/build_napoleonic.py`。
+作り直しは `tools/campaigns/build_austerlitz_1805.py`(出力 `data/campaigns/austerlitz-1805.json`)。武器と編制表は `tools/packs/build_napoleonic.py`。
 
 調べ方:**この環境では資料を確かめていない**。一般に知られた経過の概略から組み立てた。旅団の数・着いた日・置き場所はすべて TODO(要裏取り)。
 
@@ -12,7 +12,7 @@
 - Chandler『The Campaigns of Napoleon』、Nafziger の戦闘序列の集成
 - Duffy『Austerlitz 1805』、Castle『Austerlitz 1805: The Fate of Empires』
 
-## 0. キャンペーンに効く要点
+## 0. 戦役に効く要点
 
 - 9月25日から大陸軍はライン川を渡り、ドナウ川の北を回ってマックの後ろ(ドナウヴェルト・インゴルシュタット)へ出た。10月20日にウルムで降伏
 - クトゥーゾフのロシア軍はイン川(ブラウナウ)から退き、アムシュテッテン・デュレンシュタイン(クレムス)・シェーングラーベルン(ホラブルン)で戦いながらモラヴィアへ

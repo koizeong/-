@@ -1,6 +1,6 @@
 {
   "id": "fr",
-  "notes": "フランス軍の実数の編成表(1918年・1940年)。根拠は docs/research/equipment-fr.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_fr.py",
+  "notes": "フランス軍の実数の編制表(1918年・1940年)。根拠は docs/research/equipment-fr.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_fr.py",
   "toes": {
     "fr-ir-1940": {
       "name": "歩兵連隊(仏1940)",

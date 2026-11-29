@@ -32,7 +32,7 @@ function ArmorDiagram({ a }: { a: NonNullable<CatalogResponse["equipment"][strin
 }
 
 /**
- * 装備品の札:種類の絵・国と年・諸元・載せている武器(射程と貫通力)・装甲の図・使っている編成表
+ * 装備品の札:種類の絵・国と年・諸元・載せている武器(射程と貫通力)・装甲の図・使っている編制表
  */
 export function EquipmentCard({ id, cat, onClose, onToe }: { id: string; cat: CatalogResponse; onClose?: () => void; onToe?: (toeId: string) => void }) {
   const e = cat.equipment[id];
@@ -104,7 +104,7 @@ export function EquipmentCard({ id, cat, onClose, onToe }: { id: string; cat: Ca
       </div>
       {e.usedBy.length > 0 && (
         <p className="muted used-by">
-          使っている編成:
+          使っている編制:
           {e.usedBy.map((t, i) => (
             <span key={t}>
               {i > 0 && "、"}

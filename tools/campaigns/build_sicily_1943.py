@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-シチリア島の戦い(ハスキー作戦。1943年7月10日〜8月17日)のキャンペーンファイル(v0・概略図)を作る。
+シチリア島の戦い(ハスキー作戦。1943年7月10日〜8月17日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_sicily_1943.py
 
@@ -12,7 +12,7 @@
 8月11〜17日にメッシーナ海峡を渡って約10万人(独約4万・伊約6万。数は出典で差がある)と車両を本土へ引き揚げた。
 根拠と残りの裏取りは docs/research/sicily-1943.md。この環境では資料を確かめられず、一般に知られた経過の概略から組み立てた。
 
-部隊の単位:1個の部隊をおおよそ1個師団(米の師団は1942〜43年の歩兵連隊、英の師団は1944年の歩兵旅団、伊の師団は1940年の歩兵連隊の編成表で代える。
+部隊の単位:1個の部隊をおおよそ1個師団(米の師団は1942〜43年の歩兵連隊、英の師団は1944年の歩兵旅団、伊の師団は1940年の歩兵連隊の編制表で代える。
 独の装甲・装甲擲弾兵師団は1942年の戦車大隊と歩兵連隊)。師団の数・位置・着いた日の多くは TODO(要裏取り)
 (出典候補:Garland & Smyth『Sicily and the Surrender of Italy』(米陸軍公刊戦史)、D'Este『Bitter Victory』、Molony『The Mediterranean and Middle East Vol. V』、
 Mitcham & von Stauffenberg『The Battle of Sicily』、Atkinson『The Day of Battle』)。
@@ -37,7 +37,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯37.5度で約88km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯37.5度で約88km、緯度1度は約111km)"""
     return round((lon - 12.5) * 88, 1), round((lat - 36.5) * 111, 1)
 
 
@@ -217,7 +217,7 @@ def build():
             r["airbase"] = True
         regions[rid] = r
         control[rid] = owner
-    # 作戦地図に描く位置:カラブリアはメッシーナから海峡を挟んで数 km の東。重ならないよう、描く位置だけ東へ離す
+    # 戦役地図に描く位置:カラブリアはメッシーナから海峡を挟んで数 km の東。重ならないよう、描く位置だけ東へ離す
     regions["calabria"]["mapX"], regions["calabria"]["mapY"] = regions["messina"]["x"] + 55, regions["messina"]["y"]
     return L([
         ("id", "sicily-1943"),

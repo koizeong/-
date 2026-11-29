@@ -1,6 +1,6 @@
 {
   "id": "de",
-  "notes": "ドイツ軍の実数の編成表(人員・装備品で書く)。1918年・1939〜41年・1944年。根拠は docs/research/equipment-de.md。中隊の人員・装備の数の多くは TODO(要裏取り)(KStN の原文を確かめていない)。作り直しは tools/packs/build_de.py",
+  "notes": "ドイツ軍の実数の編制表(人員・装備品で書く)。1918年・1939〜41年・1944年。根拠は docs/research/equipment-de.md。中隊の人員・装備の数の多くは TODO(要裏取り)(KStN の原文を確かめていない)。作り直しは tools/packs/build_de.py",
   "toes": {
     "de-ir-1939": {
       "name": "歩兵連隊(独1939〜41)",

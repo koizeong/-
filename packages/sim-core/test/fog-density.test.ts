@@ -50,7 +50,7 @@ describe("霧の濃度", () => {
     expect(remembered("light", 14)).toBe(true);
   });
 
-  it("シナリオファイルで既定の濃度を指定でき、試合ごとに上書きできる。存在しない濃度はエラー", () => {
+  it("シナリオファイルで既定の濃度を指定でき、戦闘ごとに上書きできる。存在しない濃度はエラー", () => {
     const def = structuredClone(loadScenarioJson("test-symmetric")) as Record<string, unknown>;
     def.fogDensity = "heavy";
     const r = buildScenario(def, loadPacks());

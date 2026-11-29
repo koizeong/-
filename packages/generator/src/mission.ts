@@ -32,7 +32,7 @@ export const GeneratorDataSchema = z.object({
       branches: z.string().optional(),
       /** 引いてよい偶然の条件のカード(省略はすべて。航空支援などのない時代は絞る) */
       cards: z.array(z.string()).optional(),
-      /** convoy:輸送の護衛で送り届ける部隊の編成表 */
+      /** convoy:輸送の護衛で送り届ける部隊の編制表 */
       sides: z.tuple([
         z.object({ id: z.string(), name: z.string(), roster: RosterSchema, convoy: z.string().optional() }),
         z.object({ id: z.string(), name: z.string(), roster: RosterSchema, convoy: z.string().optional() }),
@@ -156,7 +156,7 @@ export interface GeneratedScenario {
 const FOOT: Record<Role, number> = { open: 1, wood: 0.5, wood2: 0.8, town: 0.8, hill: 0.7, peak: 0, river: 0.2, bigRiver: 0 };
 const ROAD_SPEED = 1.5;
 
-/** 名簿から引く代わりに渡す部隊(キャンペーンから。戦力・士気などは前の戦闘から持ち越した値) */
+/** 名簿から引く代わりに渡す部隊(戦役から。戦力・士気などは前の戦闘から持ち越した値) */
 export interface ForceUnit {
   id: string;
   toe: string;
@@ -177,7 +177,7 @@ export interface GenerateOptions {
    */
   widthScale?: number;
   /**
-   * 後から増援として入る部隊(era の陣営の順。キャンペーンの第2梯団)。turn のターンの始めに、陣営の端の道路の入口に着く。
+   * 後から増援として入る部隊(era の陣営の順。戦役の第2梯団)。turn のターンの始めに、陣営の端の道路の入口に着く。
    * 規定ターンの外の部隊は置かない(戦いに間に合わない)
    */
   reserves?: [{ unit: ForceUnit; turn: number }[], { unit: ForceUnit; turn: number }[]];
@@ -190,7 +190,7 @@ export interface GenerateOptions {
   name?: string;
   /** 秘密の副目標を入れない */
   noSecrets?: boolean;
-  /** 守る側の築城(キャンペーンの築城した地域。カード「塹壕線」と同じ効き目を、地形と段を選んで当てる) */
+  /** 守る側の築城(戦役の築城した地域。カード「塹壕線」と同じ効き目を、地形と段を選んで当てる) */
   fortify?: { terrain: string; level: number; fallbackLevel: number; halfWidthM: number };
 }
 
@@ -843,7 +843,7 @@ function weighted<T extends { weight: number }>(list: readonly T[], rng: Rng): T
   return list[list.length - 1]!;
 }
 
-/** シナリオの packs と同じ重ね方で、武器・編成表を合わせる(後のパックが前を上書き) */
+/** シナリオの packs と同じ重ね方で、武器・編制表を合わせる(後のパックが前を上書き) */
 function mergePacks(packs: PackSet, weapons: string | string[], toe: string | string[]): { weapons: WeaponPack; toes: Record<string, Toe> } {
   const ws = (Array.isArray(weapons) ? weapons : [weapons]).map((id) => packs.weapons[id]).filter((p) => p !== undefined);
   const ts = (Array.isArray(toe) ? toe : [toe]).map((id) => packs.toes[id]).filter((p) => p !== undefined);

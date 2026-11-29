@@ -1,11 +1,11 @@
 """
-米独1944年の武器パックと編成パック(data/weapons/ww2-1944-us-de.json・data/toe/ww2-1944-us-de.json)を作る。
+米独1944年の武器パックと編制パック(data/weapons/ww2-1944-us-de.json・data/toe/ww2-1944-us-de.json)を作る。
 汎用のパック(ww1-korea-generic)の後ろに重ねて使う(シナリオの packs.weapons/toe を配列にする)。
 
 方針:
-- 火力(距離帯の power)・効き目(effectiveness)・編成表の要素の数と武器の数は、汎用のものをそのまま写す。
+- 火力(距離帯の power)・効き目(effectiveness)・編制表の要素の数と武器の数は、汎用のものをそのまま写す。
   変えるのは、武器の貫通力(mm)と、装甲の要素の装甲厚(mm)だけ。貫通力と装甲の差だけを足すため
-  (編成表の武器の数は、1両1門ではなく汎用の抽象のまま)
+  (編制表の武器の数は、1両1門ではなく汎用の抽象のまま)
 - 貫通力は、垂直から30°の均質圧延鋼板に対する値。各距離帯には、その帯の遠い端以上の距離で
   いちばん近い表の値を使う(遠い端の値=控えめ)。表より遠い帯は表の最後の値を使い、TODO(要裏取り) とする
 - 装甲厚は、車体前面上部・側面の板厚を傾斜で割った実質の厚さ(水平射撃)。砲塔の正面・側面も書く
@@ -112,7 +112,7 @@ weapons["de_75mm_stuk40"]["entrenchmentPierce"] = 0.3
 
 # 火炎放射器(携帯式)。射程は資料の値(米 M2:有効20m・最大40m、独 Flammenwerfer 41:25〜32m。docs/research/infantry-support.md、信頼度 中)。
 # 火力・効き目・陣地に強い割合(0.8)は仮置き(汎用の携行対戦車火器と同じ程度の火力を、ごく近い距離にだけ)。
-# どの部隊に何挺あったかは確かめられていないので、編成表には入れない(テンプレートで使う)。TODO(要裏取り):T/O&E 5-15、K.St.N. の Pionier-Kompanie
+# どの部隊に何挺あったかは確かめられていないので、編制表には入れない(テンプレートで使う)。TODO(要裏取り):T/O&E 5-15、K.St.N. の Pionier-Kompanie
 for wid, name, rng in [("us_m2_flamethrower", "M2火炎放射器", 40), ("de_flammenwerfer41", "火炎放射器41型", 32)]:
     weapons[wid] = {
         "name": name,
@@ -154,7 +154,7 @@ ARMOR = {
 
 
 def swap(toe, mapping, name, armor=None, split=None):
-    """汎用の編成表を写し、武器を置き換え、装甲の要素に装甲厚を書く。split で装甲の要素を2種類に分けられる"""
+    """汎用の編制表を写し、武器を置き換え、装甲の要素に装甲厚を書く。split で装甲の要素を2種類に分けられる"""
     t = json.loads(json.dumps(GEN_T[toe]))
     t["name"] = name
     els = []
@@ -218,9 +218,9 @@ W_NOTES = (
     "作り直しは tools/packs/build_ww2_1944_us_de.py"
 )
 T_NOTES = (
-    "米独1944年の編成表(装甲厚つき)。汎用の編成パック ww1-korea-generic の後ろに重ねて使う。要素の数・武器の数は汎用の編成表と同じで、"
+    "米独1944年の編制表(装甲厚つき)。汎用の編制パック ww1-korea-generic の後ろに重ねて使う。要素の数・武器の数は汎用の編制表と同じで、"
     "武器を米独の武器に置き換え、装甲の要素に実質の装甲厚(車体前面上部・側面・後面と砲塔の前面・側面、mm、板厚÷cos(傾斜))を書いた。"
-    "根拠と信頼度は docs/research/weapons-1944-us-de.md。TODO(要裏取り):編成表の原文(T/O&E 17-25・18-27、KStN 1114・1177)、"
+    "根拠と信頼度は docs/research/weapons-1944-us-de.md。TODO(要裏取り):編制表の原文(T/O&E 17-25・18-27、KStN 1114・1177)、"
     "部隊ごとの実際の両数と車種の割合。作り直しは tools/packs/build_ww2_1944_us_de.py"
 )
 

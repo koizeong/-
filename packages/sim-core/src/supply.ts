@@ -15,7 +15,7 @@ export function mobilityOf(u: Unit, ctx: SimContext): Mobility {
   return usesFuel(u, ctx) ? "vehicle" : "foot";
 }
 
-/** 燃料を使うユニットか(徒歩なら false) */
+/** 燃料を使う部隊か(徒歩なら false) */
 export function usesFuel(u: Unit, ctx: SimContext): boolean {
   return ctx.toes.toes[u.toe]!.supply.fuelPerKmT > 0;
 }
@@ -27,7 +27,7 @@ function fuelPerMeterT(u: Unit, ctx: SimContext): number {
   return (perKm / 1000) * mode;
 }
 
-/** 今の燃料で進める距離(m)。燃料を使わないユニットは無制限 */
+/** 今の燃料で進める距離(m)。燃料を使わない部隊は無制限 */
 export function fuelRangeM(u: Unit, ctx: SimContext): number {
   const rate = fuelPerMeterT(u, ctx);
   if (rate === 0) return Infinity;
@@ -72,7 +72,7 @@ export function consumeAmmo(a: Unit, targets: readonly Unit[], moved: boolean, c
   a.ammo = Math.max(0, a.ammo - used / cap);
 }
 
-/** 携行備蓄が切れているか(弾薬、または燃料を使うユニットの燃料) */
+/** 携行備蓄が切れているか(弾薬、または燃料を使う部隊の燃料) */
 export function isOutOfStock(u: Unit, ctx: SimContext): boolean {
   return u.ammo <= 0 || (usesFuel(u, ctx) && u.fuel <= 0);
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ソ連軍の装備品パックと実数の編成パック(data/weapons/su.json・data/toe/su.json)を作る。
+ソ連軍の装備品パックと実数の編制パック(data/weapons/su.json・data/toe/su.json)を作る。
 
     python3 tools/packs/build_su.py
 
@@ -103,7 +103,7 @@ item("su-su122", "SU-122 突撃砲", "assault_gun", Y(1942, 1944), [("su-m30s", 
 item("su-su85", "SU-85 駆逐戦車", "tank_destroyer", Y(1943, 1945), [("su-d5s", 1)], crew=4, hp=HP["tank_destroyer"], armor={"front": 90, "side": 53, "rear": 40}, desc="T-34 の車体に固定の戦闘室。装甲は T-34 の車体と同じとみなした(TODO(要裏取り))", short="SU-85")
 item("su-truck", "トラック(ZiS-5・スチュードベーカー)", "truck", Y(1934, 1953), short="トラック")
 
-# ---------------------------------------------------------------- 編成表
+# ---------------------------------------------------------------- 編制表
 el = P.el
 toe = P.toe
 
@@ -283,7 +283,7 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_su.py"
 )
 T_NOTES = (
-    "ソ連軍の実数の編成表(人員・装備品で書く)。1942〜43年・1944〜45年。根拠は docs/research/equipment-su.md。中隊・大隊の装備の数の多くは "
+    "ソ連軍の実数の編制表(人員・装備品で書く)。1942〜43年・1944〜45年。根拠は docs/research/equipment-su.md。中隊・大隊の装備の数の多くは "
     "TODO(要裏取り)(shtat の原文を確かめていない)。作り直しは tools/packs/build_su.py"
 )
 P.write(W_NOTES, T_NOTES)

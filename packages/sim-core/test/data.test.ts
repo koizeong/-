@@ -35,7 +35,7 @@ describe("データ検証のエラー", () => {
     expect(r.ok).toBe(false);
   });
 
-  it("兵科・姿勢・編成表の参照切れを指摘する", () => {
+  it("兵科・姿勢・編制表の参照切れを指摘する", () => {
     const errors = validateContext(ctx, [
       { id: "u1", branch: "cavalry", stance: "standard", toe: "infantry_regiment" },
       { id: "u2", branch: "infantry", stance: "berserk", toe: "infantry_regiment" },
@@ -43,9 +43,9 @@ describe("データ検証のエラー", () => {
     ] as never);
     expect(errors).toEqual([
       'u1: 兵科 "cavalry" が兵科パックにありません',
-      'u1: 兵科 "cavalry" が編成表の兵科 "infantry" と一致しません',
+      'u1: 兵科 "cavalry" が編制表の兵科 "infantry" と一致しません',
       'u2: 姿勢 "berserk" がルールパックにありません',
-      'u3: 編成表 "phantom" が編成パックにありません',
+      'u3: 編制表 "phantom" が編制パックにありません',
     ]);
   });
 
@@ -85,7 +85,7 @@ describe("データ検証のエラー", () => {
     expect(r.ok).toBe(false);
   });
 
-  it("編成表から武器・兵科への参照切れを指摘する", () => {
+  it("編制表から武器・兵科への参照切れを指摘する", () => {
     const errors = validatePacks({
       ...ctx,
       toes: {
@@ -95,10 +95,10 @@ describe("データ検証のエラー", () => {
         },
       },
     });
-    expect(errors).toEqual(['編成表 t: 兵科 "cavalry" が兵科パックにありません', '編成表 t / e: 武器 "nope" が武器パックにありません']);
+    expect(errors).toEqual(['編制表 t: 兵科 "cavalry" が兵科パックにありません', '編制表 t / e: 武器 "nope" が武器パックにありません']);
   });
 
-  it("同梱の武器・編成表は参照が切れていない", () => {
+  it("同梱の武器・編制表は参照が切れていない", () => {
     expect(validatePacks(ctx)).toEqual([]);
   });
 });

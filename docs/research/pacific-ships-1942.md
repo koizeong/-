@@ -1,7 +1,7 @@
 # 太平洋 1942年の艦級(日本・米・豪)
 
 データ:`data/weapons/pacific-ships-1942.json`・`data/toe/pacific-ships-1942.json`(作り直しは `tools/packs/build_pacific_ships_1942.py`)。
-艦は1隻ずつのユニット(編成表の `ship`)。戦隊はシナリオの上級部隊で組む(海戦の作り直し S1)。
+艦は1隻ずつのユニット(編制表の `ship`)。戦隊はシナリオの上級部隊で組む(海戦の作り直し S1)。
 
 ## 出典候補
 
@@ -97,7 +97,7 @@ Whitley『Cruisers of World War Two』『Destroyers of World War Two』、Friedm
 
 ## 艦載の水上偵察機(2026-11-13、ユーザー判断)
 
-編成表の `ship.floatplanes`(水偵の航空隊の編成表)を書いた艦には、シナリオを読むとき、その艦を母艦にした索敵機の隊「艦の ID~fp」が自動で載る。
+編制表の `ship.floatplanes`(水偵の航空隊の編制表)を書いた艦には、シナリオを読むとき、その艦を母艦にした索敵機の隊「艦の ID~fp」が自動で載る。
 カタパルトの発進・収容は空母の飛行甲板の時間(`airGroups.deck`)と同じ扱いの簡略版(艦が止まって揚げるところは表さない)。
 
 確かめた機数(検索の要約で。2026-11-13):

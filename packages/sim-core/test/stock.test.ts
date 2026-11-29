@@ -86,7 +86,7 @@ describe("備蓄切れと士気", () => {
     expect(morale({ ammo: 0 })).toBeCloseTo(1 - loss);
   });
 
-  it("燃料を使うユニットは、燃料切れでも士気が下がる", () => {
+  it("燃料を使う部隊は、燃料切れでも士気が下がる", () => {
     expect(morale({ branch: "armor", fuel: 0 })).toBeCloseTo(1 - loss);
   });
 

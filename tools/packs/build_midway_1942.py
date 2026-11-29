@@ -88,7 +88,7 @@ def air(name, role, n, hp, weapons_, speed, radius, vision=None):
 
 
 # 艦艇は1隻ずつの艦級(tools/packs/build_pacific_ships_1942.py)に移した。ここは機種の航空隊だけ。
-# 航空隊は母艦ごとの飛行隊(戦闘機・艦爆・艦攻)に分け、機数ごとに編成表を作る(ID は mw-機種-機数)。
+# 航空隊は母艦ごとの飛行隊(戦闘機・艦爆・艦攻)に分け、機数ごとに編制表を作る(ID は mw-機種-機数)。
 # 機種の強さ・速さ・行動半径(1機あたり)。TODO(要裏取り):Lundstrom『The First Team』、Parshall & Tully『Shattered Sword』
 KINDS = {
     "a6m": ("零戦隊", "fighter", 2, ["a6m_guns"], 5000, 450000),
@@ -105,7 +105,7 @@ SIZES = {"a6m": [18], "d3a": [18], "b5n": [18, 27], "b5n-land": [18], "f4f": [25
 for kind, ns in {"a6m": [9], "d3a": [14, 19], "b5n": [8, 10], "f4f": [6, 8, 9], "sbd": [22, 24], "tbd": [9, 12]}.items():
     SIZES[kind] = sorted(set(SIZES[kind] + ns))
 
-# 兵装の積み替え(編成表の air.loadouts。sim-core の loadouts.ts)。最初が隊の兵装。積み替えの時間(分)は仮置き
+# 兵装の積み替え(編制表の air.loadouts。sim-core の loadouts.ts)。最初が隊の兵装。積み替えの時間(分)は仮置き
 # TODO(要裏取り):魚雷と爆弾の積み替えは隊まるごとで約1時間とした(ミッドウェーの兵装転換。出典候補は Parshall & Tully『Shattered Sword』の6章、
 # 淵田・奥宮『ミッドウェー』)。爆弾どうしの積み替えは30分
 def lo(id_, name, weapon, minutes):

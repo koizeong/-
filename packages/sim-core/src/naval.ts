@@ -6,7 +6,7 @@ import type { Toe } from "./toe.js";
 import type { Unit } from "./unit.js";
 
 /**
- * 海戦:艦艇の戦隊(編成表の naval)。戦隊1つが1ユニットで、陣形(単縦陣・単横陣・輪形陣など。ルールパックの naval.formations)を持つ。
+ * 海戦:艦艇の戦隊(編制表の naval)。戦隊1つが1部隊で、陣形(単縦陣・単横陣・輪形陣など。ルールパックの naval.formations)を持つ。
  * 行軍の縦隊・展開はなく、いつも撃てる。向き(facing)は針路で、陣形ごとに、撃つ・受ける方位(艦首・舷側・艦尾)で倍率が変わる
  */
 
@@ -70,7 +70,7 @@ export function hasTorpedoes(u: Unit, ctx: Pick<SimContext, "rules">): boolean {
 /** 撃つ側の陣形の、目標の方位への火力の倍率と、受ける側の陣形の、撃ってきた方位への損害の倍率 */
 export function navalFireMultipliers(a: Unit, target: Unit, aPt: Vec2, tPt: Vec2, ctx: SimContext): { fire: number; fireArc?: "bow" | "beam" | "stern"; taken: number; takenArc?: "bow" | "beam" | "stern" } {
   const out: { fire: number; fireArc?: "bow" | "beam" | "stern"; taken: number; takenArc?: "bow" | "beam" | "stern" } = { fire: 1, taken: 1 };
-  // 1隻ずつの艦(編成表の ship)は陣形の方位の倍率を使わない(撃つ方位へ向けられる砲の数で決まる。shipFireToe)
+  // 1隻ずつの艦(編制表の ship)は陣形の方位の倍率を使わない(撃つ方位へ向けられる砲の数で決まる。shipFireToe)
   if (isNaval(a, ctx)) {
     const f = navalFormationOf(a, ctx);
     if (f) {
@@ -88,7 +88,7 @@ export function navalFireMultipliers(a: Unit, target: Unit, aPt: Vec2, tPt: Vec2
   return out;
 }
 
-/** 1隻ずつの艦(編成表の ship) */
+/** 1隻ずつの艦(編制表の ship) */
 export function isShip(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes">): boolean {
   return !!ctx.toes.toes[u.toe]?.ship;
 }
@@ -96,8 +96,8 @@ export function isShip(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes">): boo
 const arcToes = new WeakMap<Toe, Partial<Record<"bow" | "beam" | "stern", Toe>>>();
 
 /**
- * 撃つ方位ごとの艦の武器:砲・発射管の群れ(ship.batteries)に書いた武器は、その方位へ向けられる数だけにした編成表。
- * 群れに書かない武器(対空など)は要素の数のまま。群れのない艦・艦でない編成表はそのまま
+ * 撃つ方位ごとの艦の武器:砲・発射管の群れ(ship.batteries)に書いた武器は、その方位へ向けられる数だけにした編制表。
+ * 群れに書かない武器(対空など)は要素の数のまま。群れのない艦・艦でない編制表はそのまま
  */
 export function shipFireToe(toe: Toe, arc: "bow" | "beam" | "stern" | undefined): Toe {
   if (!toe.ship || toe.ship.batteries.length === 0 || !arc) return toe;

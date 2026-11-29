@@ -4,7 +4,7 @@ import { terrainImage } from "./MapView.js";
 import { drawSymbol, specOf } from "./symbols.js";
 
 /**
- * シナリオの地図の縮図(シナリオ選択・部隊編成の画面)。地形・道路・目標と、選んだ陣営の部隊の初期配置を描く。
+ * 作戦の地図の縮図(作戦選択・部隊編成の画面)。地形・道路・目標と、選んだ陣営の部隊の初期配置を描く。
  * 部隊は兵科記号で、増援は枠を点線に。敵の部隊は描かない(霧)。highlight の部隊は大きく描く
  */
 export function MapThumb({ detail, color, highlight, height = 360 }: { detail: ScenarioDetail; color: string; highlight?: string | null; height?: number }) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-青作戦の第1段階(1942年6月28日〜7月24日)のキャンペーンファイル(v0・概略図)を作る。
+青作戦の第1段階(1942年6月28日〜7月24日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_blau_1942.py
 
@@ -12,8 +12,8 @@
 ソ連の予備の軍が着く段階の多くは TODO(要裏取り)。
 
 部隊の単位:この作戦は数十個師団が動くので、**1個の部隊(戦術の戦闘に出る駒)をおおよそ1個師団**とする(マレーと違う)。
-独の歩兵師団=歩兵連隊の編成表、装甲師団=戦車連隊と狙撃兵連隊の2つ、自動車化歩兵師団=狙撃兵連隊。
-ソ連の狙撃兵師団=狙撃兵連隊の編成表、戦車軍団=戦車旅団の2つ。どちらも同じ抽象なので、両軍の比は崩れない。
+独の歩兵師団=歩兵連隊の編制表、装甲師団=戦車連隊と狙撃兵連隊の2つ、自動車化歩兵師団=狙撃兵連隊。
+ソ連の狙撃兵師団=狙撃兵連隊の編制表、戦車軍団=戦車旅団の2つ。どちらも同じ抽象なので、両軍の比は崩れない。
 1段階は3日(6月28日を1日目として9段階で7月24日まで)。
 """
 
@@ -35,7 +35,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(x は東、y は北。経度1度は北緯50度で約71km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(x は東、y は北。経度1度は北緯50度で約71km、緯度1度は約111km)"""
     return round((lon - 36.0) * 71, 1), round((lat - 47.0) * 111, 1)
 
 
@@ -122,12 +122,12 @@ KV = "su_kv_battalion_1942"
 AT_SU = "su_antitank_regiment_1942"
 ART_SU = "su_artillery_battalion_1942"
 # ソ連の狙撃兵師団の充足率(ゲームの見立て)。1942年の狙撃兵師団は独の歩兵師団より定数が小さく、欠員も多かったとされる。
-# 同じ編成表で1個師団を表すので、戦力を6割にして釣り合わせる。TODO(要裏取り):shtat 04/200 の定数と、1942年6月の各師団の実数(Glantz)
+# 同じ編制表で1個師団を表すので、戦力を6割にして釣り合わせる。TODO(要裏取り):shtat 04/200 の定数と、1942年6月の各師団の実数(Glantz)
 RIFLE_STRENGTH = 0.6
 
 
 def formation(fid: str, side: str, name: str, region: str, units: list[tuple[str, str]], arrive: date | None = None, training: str | None = None):
-    """units:(ID の後ろ、編成表)の並び"""
+    """units:(ID の後ろ、編制表)の並び"""
     t = [("training", training)] if training else []
     f = L([("id", fid), ("side", side), ("name", name), ("region", region)])
     if arrive:

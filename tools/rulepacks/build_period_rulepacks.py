@@ -67,7 +67,7 @@ nap["combat"]["assault"]["shock"] = SHOCK
 # 黒色火薬の硝煙(docs/research/napoleonic-vs-ww2-infantry.md の3の6):撃ち続けると数十mしか見えなくなる。撃っている間の煙はおよそ0.6〜0.7で釣り合い、
 # 火力を約4分の1、探知の距離を約3分の1下げる。撃つのをやめると10分ほどで大方晴れる(数値は仮置き)
 nap["combat"]["smoke"] = {"perMinute": 0.06, "decayPerMin": 0.1, "hitPenalty": 0.4, "visionPenalty": 0.5}
-# 散兵の幕(同じく3の5):散兵の要素(編成表の skirmishers)を持つ部隊は、横隊・突撃縦隊・死守・予備のとき本隊の前に幕を張り、100mより遠くからの射撃を
+# 散兵の幕(同じく3の5):散兵の要素(編制表の skirmishers)を持つ部隊は、横隊・突撃縦隊・死守・予備のとき本隊の前に幕を張り、100mより遠くからの射撃を
 # 引き受ける。幕は散兵の要素が耐久の1割で満ち(半島戦争では大隊の約1割が散兵に出た)、受ける損害を最大4割減らす。幕どうしは打ち消し合い、騎兵には効かない
 nap["combat"]["skirmishScreen"] = {"stances": ["standard", "attack", "defense", "reserve"], "closeM": 100, "maxReduction": 0.4, "fullShare": 0.1,
                                     "ignoredBy": ["cavalry", "light_cavalry"]}

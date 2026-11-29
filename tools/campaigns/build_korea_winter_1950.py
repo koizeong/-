@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-朝鮮戦争・中国人民志願軍の第二次攻勢(清川江と長津湖〜興南撤退。1950年11月25日〜12月24日)のキャンペーンファイル(v0・概略図)を作る。
+朝鮮戦争・中国人民志願軍の第二次攻勢(清川江と長津湖〜興南撤退。1950年11月25日〜12月24日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_korea_winter_1950.py
 
@@ -13,7 +13,7 @@
 根拠と残りの裏取りは docs/research/korea-winter-1950.md。この環境では資料を確かめられず、一般に知られた経過の概略から組み立てた。
 
 部隊の単位:釜山円陣から仁川へ(build_korea_1950.py)と同じく、1個の部隊をおおよそ1個師団(英連邦・トルコの旅団も1つ)。
-国連軍の師団は米の1950年の歩兵連隊の編成表で、志願軍の師団は中国の歩兵連隊の編成表2つで代える。師団の数・位置の多くは TODO(要裏取り)
+国連軍の師団は米の1950年の歩兵連隊の編制表で、志願軍の師団は中国の歩兵連隊の編制表2つで代える。師団の数・位置の多くは TODO(要裏取り)
 (出典候補:Appleman『Disaster in Korea』『East of Chosin』『Escaping the Trap』、Mossman『Ebb and Flow』(米陸軍公刊戦史)、
 Montross & Canzona『The Chosin Reservoir Campaign』(海兵隊公刊戦史)、Roe『The Dragon Strikes』、Shu Guang Zhang『Mao's Military Romanticism』)。
 1段階は3日(11月25日を1日目として10段階で12月24日まで)。
@@ -37,7 +37,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯39.5度で約86km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯39.5度で約86km、緯度1度は約111km)"""
     return round((lon - 124.5) * 86, 1), round((lat - 37.5) * 111, 1)
 
 
@@ -116,8 +116,8 @@ def formation(fid, side, name, region, units, arrive=None, training=None, streng
 
 
 def army(n, prefix="d"):
-    """志願軍の軍(3個師団)を n 個。師団1つを中国の歩兵連隊の編成表2つで代える
-    (初めは師団1つを1つにしたが、編成表の耐久が米の連隊の約6割で、AI 同士で国連軍の戦力が志願軍の約2倍になり、3戦とも国連軍の決定的勝利だった。
+    """志願軍の軍(3個師団)を n 個。師団1つを中国の歩兵連隊の編制表2つで代える
+    (初めは師団1つを1つにしたが、編制表の耐久が米の連隊の約6割で、AI 同士で国連軍の戦力が志願軍の約2倍になり、3戦とも国連軍の決定的勝利だった。
      史実の兵の数は志願軍が国連軍の約1.5倍とされる。TODO(要裏取り))"""
     return [(f"{prefix}{i + 1}{r}", CN) for i in range(3 * n) for r in "abc"]
 

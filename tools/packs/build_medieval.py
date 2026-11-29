@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-百年戦争(1429年ごろ)の武器と編成表(data/weapons/medieval.json・data/toe/medieval.json)を作る。ルールパックは medieval。
+百年戦争(1429年ごろ)の武器と編制表(data/weapons/medieval.json・data/toe/medieval.json)を作る。ルールパックは medieval。
 
     python3 tools/packs/build_medieval.py
 
-部隊の単位は「隊」(数百〜千人ほどの、領主の手勢・弓兵の隊・守備隊)。キャンペーンでは軍(包囲陣・援軍・守備)を formation にする。
+部隊の単位は「隊」(数百〜千人ほどの、領主の手勢・弓兵の隊・守備隊)。戦役では軍(包囲陣・援軍・守備)を formation にする。
 武器の物差しは汎用のパック(ww1-korea-generic)と同じ:要素1つ(100〜200人・耐久50〜60)が「小銃中隊」と同じくらい。
 長弓は曲射で300mまで届き、甲冑の兵には効きにくい(装甲の部分への効き目を下げる。重装の兵・騎士は装甲化率0.5)。
 弩はゆっくりだが、近い距離で甲冑にもよく効く。騎士の突撃・重装の兵の長柄の斧・槍は 30〜40m の白兵。攻城の砲(ボンバード)は陣地(城壁)に強い。
@@ -70,5 +70,5 @@ TOES = {
 }
 
 (ROOT / "data/weapons/medieval.json").write_text(json.dumps({"id": "medieval", "notes": "百年戦争の武器(仮置き。tools/packs/build_medieval.py)", "weapons": WEAPONS}, ensure_ascii=False, indent=2) + "\n")
-(ROOT / "data/toe/medieval.json").write_text(json.dumps({"id": "medieval", "notes": "百年戦争の編成表(隊。仮置き。tools/packs/build_medieval.py)", "toes": TOES}, ensure_ascii=False, indent=2) + "\n")
+(ROOT / "data/toe/medieval.json").write_text(json.dumps({"id": "medieval", "notes": "百年戦争の編制表(隊。仮置き。tools/packs/build_medieval.py)", "toes": TOES}, ensure_ascii=False, indent=2) + "\n")
 print("wrote medieval weapons/toe", len(WEAPONS), len(TOES))

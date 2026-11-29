@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-マレー作戦(1941年12月8日〜1942年2月15日)のキャンペーンファイル(v0・概略図)を作る。
+マレー作戦(1941年12月8日〜1942年2月15日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_malaya_1941.py
 
@@ -12,7 +12,7 @@
 師団・旅団の置き場所・隷下の部隊の数・練度・増援の着く段階の多くは TODO(要裏取り)。
 
 1段階は5日(12月8日を1日目として14段階で2月15日まで。7日では幹線の地域の数に対して段階が足りず、AI 同士で日本軍がクアラルンプールまでも届かなかった)。部隊の単位は、日本軍は連隊、英連邦軍は大隊
-(1個旅団=歩兵大隊3つ+野砲大隊1つ)。編成表は太平洋のパック(data/toe/ww2-pacific.json)。
+(1個旅団=歩兵大隊3つ+野砲大隊1つ)。編制表は太平洋のパック(data/toe/ww2-pacific.json)。
 日本軍の砲兵は太平洋のパックにないので、汎用の砲兵大隊で代える(TODO(要裏取り):山砲・野砲の編成)。
 """
 
@@ -34,12 +34,12 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(x は東、y は北。1度≒111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(x は東、y は北。1度≒111km)"""
     return round((lon - 100.0) * 111, 1), round((lat - 1.0) * 111, 1)
 
 
 # 地域:名前、緯度、経度、地形の傾向、補給の源、始めの持ち主
-# 緯度経度は町の中心のおおよその値(地名の位置としては中。作戦地図の表示に使うだけ)
+# 緯度経度は町の中心のおおよその値(地名の位置としては中。戦役地図の表示に使うだけ)
 REGIONS = [
     ("singora", "シンゴラ(ソンクラー)", 7.20, 100.60, "western-farmland", "jp", "jp"),
     ("patani", "パタニ", 6.87, 101.25, "jungle", None, "jp"),
@@ -61,7 +61,7 @@ REGIONS = [
     ("singapore", "シンガポール", 1.05, 103.82, "western-farmland", "uk", "uk"),
 ]
 
-# 海域(艦隊だけが入れる。docs/research/malaya-1941-42.md「海」)。位置は作戦地図の表示のためのおおよその値
+# 海域(艦隊だけが入れる。docs/research/malaya-1941-42.md「海」)。位置は戦役地図の表示のためのおおよその値
 SEAS = [
     ("sea-north", "南シナ海(コタバル・パタニ沖)", 6.9, 103.2),
     ("sea-east", "東海岸沖(クアンタン沖)", 3.9, 104.3),
@@ -241,8 +241,8 @@ VICTORY = L(
 #    Blenheim 4個飛行隊47機・Hudson 2個飛行隊24機・Vildebeest 24機(Warfare History Network)。北部の110機は8日の終わりに約50機に減った(RAF Museum)。
 #    1月13日の船団でハリケーン約50機(第53旅団と同じ船団。docs/research/malaya-1941-42.md)
 #  - 日本:爆撃機250・戦闘機150(Warfare History Network。陸海軍の別は不明)。Wikipedia の要約では約800機
-#  - 編隊1つ=12機(rules.air.airOps.aircraftPerGroup。キャンペーンの単位で、ほぼ飛行隊・中隊の大きさ)。航続距離と、基地への割り振りは仮置き(TODO(要裏取り))
-#  - 日本の航空隊の基地はシンゴラ(初めは仏印南部から飛んだが、作戦地図にないため。シンゴラの飛行場は上陸の日に押さえた)
+#  - 編隊1つ=12機(rules.air.airOps.aircraftPerGroup。戦役の単位で、ほぼ飛行隊・中隊の大きさ)。航続距離と、基地への割り振りは仮置き(TODO(要裏取り))
+#  - 日本の航空隊の基地はシンゴラ(初めは仏印南部から飛んだが、戦役地図にないため。シンゴラの飛行場は上陸の日に押さえた)
 AIRBASES = ["singora", "jitra", "gurun", "kota-bharu", "kuantan", "singapore"]
 AIR_WINGS = [
     L([("id", "jp-fighters"), ("side", "jp"), ("name", "陸海軍の戦闘機隊"), ("base", "singora"), ("rangeKm", 350), ("fighters", 12.5), ("strike", 0)]),
@@ -318,7 +318,7 @@ def build():
             ("submarines", SUBMARINES),
             # 海戦の艦艇(太平洋1942年の艦級。英の戦艦・巡洋戦艦・旧式駆逐艦を足した)と陸上機(陸攻など。海戦では盤上の航空隊)
             ("naval", L([("weapons", ["naval-generic", "pacific-ships-1942", "pacific-landair-1941"]), ("toe", ["naval-generic", "pacific-ships-1942", "pacific-landair-1941"])])),
-            # 陸の戦闘に出した航空隊は、戦術の戦闘の航空司令部として渡す(docs/air-design.md)。日本の攻撃は爆撃機の編成表
+            # 陸の戦闘に出した航空隊は、戦術の戦闘の航空司令部として渡す(docs/air-design.md)。日本の攻撃は爆撃機の編制表
             ("rules", L([("air", L([("airOps", L([("aircraftPerGroup", L([("fighter", 12), ("strike", 12)])), ("fighterToe", "gen_air_fighter"), ("strikeToe", "gen_air_bomber")]))]))])),
             (
                 "historicalOutcome",

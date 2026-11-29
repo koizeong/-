@@ -21,7 +21,7 @@ describe("シナリオファイル", () => {
     }
   }, 30000);
 
-  it("兵科は編成表から決まり、姿勢は既定値になる", () => {
+  it("兵科は編制表から決まり、姿勢は既定値になる", () => {
     const r = buildScenario(base(), packs);
     if (!r.ok) throw new Error(r.errors.join("\n"));
     const arm = r.value.units.find((u) => u.id === "us-arm")!;
@@ -33,7 +33,7 @@ describe("シナリオファイル", () => {
     const def = base();
     def.units.push({ id: "us-inf1", side: "us", toe: "infantry_regiment", x: 100, y: 100, facing: 0 }); // ID重複
     def.units.push({ id: "ghost", side: "xx", toe: "infantry_regiment", x: 100, y: 100, facing: 0 }); // 陣営なし
-    def.units.push({ id: "phantom", side: "us", toe: "no_such_toe", x: 100, y: 100, facing: 0 }); // 編成表なし
+    def.units.push({ id: "phantom", side: "us", toe: "no_such_toe", x: 100, y: 100, facing: 0 }); // 編制表なし
     def.units.push({ id: "far", side: "us", toe: "infantry_regiment", x: 99999, y: 100, facing: 0 }); // マップの外
     def.rules.objectives[0].initialHolder = "zz";
     const r = buildScenario(def, packs);
@@ -42,7 +42,7 @@ describe("シナリオファイル", () => {
     const all = r.errors.join("\n");
     expect(all).toContain("units.10(us-inf1): IDが重複しています");
     expect(all).toContain('units.11(ghost).side: 陣営 "xx" が sides にありません');
-    expect(all).toContain('units.12(phantom).toe: 編成表 "no_such_toe" がありません');
+    expect(all).toContain('units.12(phantom).toe: 編制表 "no_such_toe" がありません');
     expect(all).toContain("units.13(far): 位置 (99999, 100) がマップの外です");
     expect(all).toContain('rules.objectives.0.initialHolder: 陣営 "zz" が sides にありません');
   });

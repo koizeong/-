@@ -1,6 +1,6 @@
 # 英連邦軍の装備品と実数の編成(パック uk の根拠)
 
-`tools/packs/build_uk.py` が `data/weapons/uk.json`(武器と装備品の一覧)・`data/toe/uk.json`(実数の編成表)を作る。
+`tools/packs/build_uk.py` が `data/weapons/uk.json`(武器と装備品の一覧)・`data/toe/uk.json`(実数の編制表)を作る。
 威力の物差しは `equipment-calibration.md`。小火器・ボーイズ・2ポンド砲・3インチ迫撃砲・25ポンド砲の射程は `pacific-weapons-1941-45.md` の値をそのまま使った。
 調べ方:WebSearch の要約だけ(この環境から Wikipedia・battleorder.org・bayonetstrength.uk などのページは開けなかった)。
 信頼度:高=一次資料に近い表・複数の独立した出典が一致/中=二次資料1〜2件/低=フォーラム・ゲームの wiki・読み取りが不確か。
@@ -51,9 +51,9 @@
 | アキリーズ | 66 | 19 | 19 | — | 米の M10 と同じ |
 | ユニバーサル・キャリア | — | — | — | — | 7〜10mm。薄い装甲として装甲の要素にしない |
 
-## 2. 編成表
+## 2. 編制表
 
-| 編成表 | 中身 | 根拠・信頼度 |
+| 編制表 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 歩兵大隊(英1944) `uk-inf-bn-1944` | 845名。ライフル中隊4(125名、ブレン9・2インチ迫撃砲3・PIAT 3)、支援中隊(3インチ迫撃砲6・キャリア小隊13両・6ポンド砲6・工兵小隊) | 845名(36+809)・中隊 5+120 は中([bayonetstrength の 1944年11月の WE](http://www.bayonetstrength.uk/BritishArmy/BritInfBn/7.%20WE%20Inf%20Bn%20Nov1944.pdf))。PIAT・2インチは中。3インチ 6門は中〜低(2門とする資料も)。**6ポンド砲6は未確認**(検索では1941年の2ポンド砲8しか出なかった)。小銃・ステンの数は TODO |
 | 歩兵旅団(英1944) `uk-inf-bde-1944` | 大隊3+旅団本部 | 旅団本部の人員は TODO |
@@ -66,9 +66,9 @@
 
 英軍の「連隊」は機甲・砲兵では大隊の大きさ(機甲連隊は約60両、野砲連隊は24門)。
 
-## 3. 汎用の編成表との比べ(`packages/sim-core/test/equipment-packs.test.ts`)
+## 3. 汎用の編制表との比べ(`packages/sim-core/test/equipment-packs.test.ts`)
 
-| 編成表 | 比べる汎用 | 火力の比 | 耐久の比 | 50m の対装甲の比 |
+| 編制表 | 比べる汎用 | 火力の比 | 耐久の比 | 50m の対装甲の比 |
 |---|---|---|---|---|
 | 歩兵大隊 1944 | 歩兵大隊(300m) | 1.59 | 1.15 | 2.28 |
 | 歩兵旅団 1944 | 歩兵連隊(300m) | 1.62 | 1.20 | 2.28 |
@@ -89,7 +89,7 @@
 
 ## 5. 1942〜43年(西方砂漠)
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | クルセーダー III | 6ポンド砲、装甲 最大51 | 中:[Crusader tank](https://en.wikipedia.org/wiki/Crusader_tank)、[The Tank Museum](https://tankmuseum.org/tank-nuts/tank-collection/crusader-iii/)。側面・後面28は**仮置き** |
 | ヴァレンタイン(2ポンド砲) | 装甲 前面65 | 前面は中([tankarchives](https://www.tankarchives.com/2023/04/soviet-armour-for-british-valentine.html)、Wikipedia 8〜65)。側面60は**仮置き** |
@@ -99,7 +99,7 @@
 
 ## 6. 1918年
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | ルイス軽機関銃 | 軽機関銃(10)、47発の円盤弾倉 | 年は TODO |
 | 歩兵大隊(英1918) `uk-inf-bn-1918` | 中隊4 × 小隊4、小隊にルイスの班1(大隊16挺) | 1918年4月で16挺、夏から増やして36挺とする資料もある(中:[Great War Forum](https://www.greatwarforum.org/topic/189792-lewis-gun-section-april-1918/)、[Wikipedia](https://en.wikipedia.org/wiki/British_Army_during_the_First_World_War))。爆弾兵の班は1918年にはなくなった(中)。人員は**仮置き**(TODO(要裏取り):[1918年10月31日の WE](https://www.314th.org/Nafziger-Collection-of-Orders-of-Battle/918BQAH.pdf))。旅団のストークス迫撃砲8門は諸元がなく入れていない |
@@ -107,7 +107,7 @@
 
 ## 7. 1918年の旅団・1950年
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | ストークス 3インチ迫撃砲 | 弾 4.84kg・最大約730m(800yd。1,200yd とする資料も) | 中:[Stokes mortar](https://en.wikipedia.org/wiki/Stokes_mortar) ほか |
 | 歩兵旅団(英1918) `uk-inf-bde-1918` | 大隊3+迫撃砲中隊(ストークス8) | 中(機関銃は師団の機関銃大隊へ移した) |

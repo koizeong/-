@@ -17,7 +17,7 @@ import { cloneUnit, type AirState, type Unit } from "./unit.js";
 import { formationMembers } from "./orders.js";
 
 /**
- * 盤上の航空隊(編成表の air)。母艦(空母の戦隊)か陸の飛行場を基地にし、目標を指すと飛んで行って攻撃し、
+ * 盤上の航空隊(編制表の air)。母艦(空母の戦隊)か陸の飛行場を基地にし、目標を指すと飛んで行って攻撃し、
  * 帰って積み直してから、また出られる。往復は自動(プレイヤーが決めるのは行き先だけ)。
  * 地上・艦上の撃ち合い(直接射撃)には加わらず、撃たれもしない。損害を受けるのは空戦と対空射撃だけ。
  * 目標の保持・阻止圏・包囲には数えない
@@ -32,15 +32,15 @@ export type AirOrder =
   | { kind: "cap"; over: string; aircraft?: number }
   | { kind: "search"; point: Vec2; aircraft?: number }
   | { kind: "return" }
-  /** 兵装の積み替え(母艦・飛行場にいる隊だけ。隊まるごと。編成表の air.loadouts の id。積み替えの間は出られない) */
+  /** 兵装の積み替え(母艦・飛行場にいる隊だけ。隊まるごと。編制表の air.loadouts の id。積み替えの間は出られない) */
   | { kind: "rearm"; loadout: string };
 
-/** 航空隊の機数(編成表の機数の合計) */
+/** 航空隊の機数(編制表の機数の合計) */
 export function aircraftOf(toe: { elements: readonly { count: number }[] }): number {
   return toe.elements.reduce((n, e) => n + e.count, 0);
 }
 
-/** 今の機数(編成表の機数 × 戦力) */
+/** 今の機数(編制表の機数 × 戦力) */
 export function aircraftNow(u: Unit, ctx: Pick<SimContext, "toes">): number {
   return Math.round(aircraftOf(ctx.toes.toes[u.toe]!) * u.strength);
 }
@@ -494,7 +494,7 @@ export function launchEvents(before: ReadonlyMap<string, AirState["status"]>, un
 }
 
 /**
- * 1隻ずつの艦への爆弾・魚雷(airGroups.ordnance)。機数は編成表の機数 × 戦力。1機ずつ命中を決め、爆弾は甲板を抜けるか、魚雷は爆発するかを見る。
+ * 1隻ずつの艦への爆弾・魚雷(airGroups.ordnance)。機数は編制表の機数 × 戦力。1機ずつ命中を決め、爆弾は甲板を抜けるか、魚雷は爆発するかを見る。
  * aa はまわりの対空の力(照準を乱す)
  */
 export function dropOrdnance(g: Unit, target: Unit, aa: number, units: readonly Unit[], ctx: SimContext, rng: Rng): GunneryResult {

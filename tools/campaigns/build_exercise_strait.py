@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-演習のキャンペーン「海峡をはさむ押し合い」(架空)を作る。陸・空・海の3つの層を一度に試すためのもの。
+演習の戦役「海峡をはさむ押し合い」(架空)を作る。陸・空・海の3つの層を一度に試すためのもの。
 
     python3 tools/campaigns/build_exercise_strait.py
 
@@ -130,7 +130,7 @@ campaign = {
     "id": "exercise-strait",
     "name": "演習:海峡をはさむ押し合い",
     "description": "陸・空・海の演習(架空)。北の陸の帯で渡河点と岬を奪い合い、南の海で制海権を争う。前線の港は近海を敵に押さえられると補給の源として働かず、海を渡る増援も遅れる。航空団で敵の部隊・補給・航空基地を叩くか、戦闘に出す",
-    "notes": "演習用の架空のキャンペーン。地域の配置・兵力・勝利点・航続距離はどれも仮置き。x=40 を軸に左右の鏡写し。作り直しは tools/campaigns/build_exercise_strait.py",
+    "notes": "演習用の架空の戦役。地域の配置・兵力・勝利点・航続距離はどれも仮置き。x=40 を軸に左右の鏡写し。作り直しは tools/campaigns/build_exercise_strait.py",
     "era": "generic",
     "sides": [{"id": "blue", "name": "青軍"}, {"id": "red", "name": "赤軍"}],
     "calendar": {"startDate": "1944-06-01", "daysPerStage": 2, "stages": 6},

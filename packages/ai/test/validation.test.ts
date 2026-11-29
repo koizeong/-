@@ -32,7 +32,7 @@ interface GameStats {
 /**
  * RULES_PATCH(JSON)で、ルールパックの値を上書きして測る(設定を変えたときの比較用)。
  * 例:RULES_PATCH='{"combat":{"directFireMoraleMultiplier":1},"morale":{"lossCeilingFactor":0}}'
- * TOE_UNSPLIT=1 なら、編成表の装甲の要素の印(armored)を外す(装甲と非装甲を分けない、以前の按分)
+ * TOE_UNSPLIT=1 なら、編制表の装甲の要素の印(armored)を外す(装甲と非装甲を分けない、以前の按分)
  */
 function patchedPacks() {
   const packs = loadPacks();

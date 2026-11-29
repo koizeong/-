@@ -16,7 +16,7 @@ const FATE_OF_EVENT: Record<string, Fate> = {
 const baseId = (id: string) => id.replace(/~\d+$/, "");
 
 /**
- * 戦闘詳報の材料を、ターンごとに集める(試合・オンライン対戦の部屋の両方で使う)。
+ * 戦闘詳報の材料を、ターンごとに集める(戦闘・オンライン対戦の部屋の両方で使う)。
  * 部隊が加わったときの戦力・最後に見た状態・最後の様子(撃破・投降・自沈・戦場を去った)を覚えておき、勝敗がついたら全部隊を明かす
  */
 export class DebriefTracker {

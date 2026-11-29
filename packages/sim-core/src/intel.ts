@@ -7,9 +7,9 @@ import type { Rng } from "./rng.js";
 import { effectiveStance, stanceOf } from "./stance.js";
 import type { Formation, Unit } from "./unit.js";
 
-/** ある陣営が、敵の1ユニットについて知っていること */
+/** ある陣営が、敵の1部隊について知っていること */
 export interface IntelEntry {
-  /** 陣営ごとに振る匿名のID。敵ユニットの本当のIDは渡さない */
+  /** 陣営ごとに振る匿名のID。敵部隊の本当のIDは渡さない */
   contactId: string;
   /** 今見えている段階(見えていなければ0) */
   currentLevel: DetectionLevel;
@@ -43,7 +43,7 @@ export interface IntelEntry {
 
 export interface SideIntel {
   nextContactSeq: number;
-  /** キーは敵ユニットのID(サーバー内部だけで使う) */
+  /** キーは敵部隊のID(サーバー内部だけで使う) */
   entries: Record<string, IntelEntry>;
 }
 
@@ -69,8 +69,8 @@ export function cloneIntel(intel: IntelState): IntelState {
 
 /**
  * 全陣営の探知を更新する(intel を書き換える)。
- * 戻り値は [陣営][敵ユニットID] → 今の探知段階。
- * 乱数を引く順番がぶれないよう、陣営・ユニットはID順に処理する。
+ * 戻り値は [陣営][敵部隊ID] → 今の探知段階。
+ * 乱数を引く順番がぶれないよう、陣営・部隊はID順に処理する。
  */
 export function updateIntel(
   intel: IntelState,

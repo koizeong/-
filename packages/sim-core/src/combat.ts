@@ -69,7 +69,7 @@ export interface UnitModifiers {
   damageTaken: Factor[];
   /** 損耗による士気の上限(休んでもここまでしか戻らない) */
   moraleCeiling: number;
-  /** 今の装甲化率(装甲と非装甲を分けて持つ編成表は、残っている部分の割合で変わる) */
+  /** 今の装甲化率(装甲と非装甲を分けて持つ編制表は、残っている部分の割合で変わる) */
   armor: number;
   /** 命令が効き始めるまでの遅れ(分。練度による) */
   orderDelayMinutes: number;
@@ -142,7 +142,7 @@ export function damageTakenFactors(t: Unit, ctx: SimContext): Factor[] {
 
 const FORMATION_NAME: Record<string, string> = { column: "縦隊", deploying: "展開中", deployed: "展開" };
 
-/** ユニットにいま効いている補正(画面用) */
+/** 部隊にいま効いている補正(画面用) */
 export function unitModifiers(u: Unit, ctx: SimContext): UnitModifiers {
   return { firepower: firepowerFactors(u, ctx), damageTaken: damageTakenFactors(u, ctx), moraleCeiling: moraleCeiling(u, ctx), armor: armorNow(u, ctx), orderDelayMinutes: trainingOf(u, ctx.rules).orderDelayMinutes };
 }
@@ -173,7 +173,7 @@ export function counterattackMultiplier(a: Unit, target: Unit, ctx: SimContext, 
   return (kind === "firepower" ? c.firepowerMultiplier : c.breakthroughMultiplier) * stanceOf(a, ctx.rules).counterattackMultiplier;
 }
 
-/** 士気の状態による受ける損害の倍率。動揺・潰走しているユニットは大きな損害を受ける(直接射撃・砲撃・空襲に共通) */
+/** 士気の状態による受ける損害の倍率。動揺・潰走している部隊は大きな損害を受ける(直接射撃・砲撃・空襲に共通) */
 /** 隊形による受ける損害の倍率(潰走中は combat.routedFormationDamageTaken があればそれ) */
 export function formationDamageTaken(u: Unit, ctx: SimContext): number {
   const c = ctx.rules.combat;
@@ -235,8 +235,8 @@ function penetrationFacing(f: SimContext["rules"]["facing"], blend: number): Sim
  * 距離と撃たれる面は、帯(正面幅)の上でいちばん近い点どうしで測る。
  * 戦闘正面幅(frontage.combatWidthMultiplier):1つの目標を正面から撃つ部隊の正面幅の合計が目標の幅を超えると、
  * 正面から撃つ部隊の損害を比例して減らす(側面・背後から撃つ部隊は減らない)。
- * @param movedThisStep このステップに移動したユニット(戦闘移動中の射撃は火力が下がる)
- * @param exposed 敵陣に入り込んでいる(突破して敵の阻止圏の中にいる)ユニット。正面から撃たれても側面扱いになる
+ * @param movedThisStep このステップに移動した部隊(戦闘移動中の射撃は火力が下がる)
+ * @param exposed 敵陣に入り込んでいる(突破して敵の阻止圏の中にいる)部隊。正面から撃たれても側面扱いになる
  * @param firepowerBonus 撃つ側ごとの火力の上乗せ(伏撃の初撃)
  */
 export function computeFire(
@@ -248,7 +248,7 @@ export function computeFire(
   exposed?: ReadonlySet<string>,
   /** 撃つ側ごとの火力の上乗せ(伏撃の初撃など。省略は1) */
   firepowerBonus: (a: Unit) => number = () => 1,
-  /** このターンに動いたユニット(後手からの一撃の判定に使う。省略は誰も動いていない) */
+  /** このターンに動いた部隊(後手からの一撃の判定に使う。省略は誰も動いていない) */
   movedThisTurn: ReadonlySet<string> = new Set(),
   /** 先手の時間の内か(その組が撃ち始めてから surprise.durationMinutes の間。省略は撃ち始め=いつも内) */
   surpriseWindow: (a: Unit, target: Unit) => boolean = () => true,
@@ -535,7 +535,7 @@ function armoredMorale(r: FireResult, ctx: SimContext): number {
   return 1 - r.armoredFraction * (1 - k);
 }
 
-/** 損害を3ゲージに振り分けて適用する(units を書き換える)。ユニットごとの変化量を返す */
+/** 損害を3ゲージに振り分けて適用する(units を書き換える)。部隊ごとの変化量を返す */
 export function applyFire(units: Map<string, Unit>, results: readonly FireResult[], ctx: SimContext): Map<string, GaugeChange> {
   const w = ctx.rules.combat.gaugeWeights;
   const changes = new Map<string, GaugeChange>();

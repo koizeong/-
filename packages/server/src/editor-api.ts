@@ -6,10 +6,10 @@ import { checkToe, equipmentCatalog, parseToePack, parseWeaponPack, type LoadedS
 import { loadDataDir } from "./data.js";
 
 /**
- * 編成エディターの HTTP の口(開発用)。
- * - GET  /api/packs:data/ のパック(ルールパック・兵科・武器・編成表)を、ファイルに書かれたままの JSON で返す
- * - POST /api/save :編成表・武器のパックを検証してから data/ に書く。localhost からだけ受け付ける。
- *   書く前に、保存後の内容で全シナリオが読み込めることを確かめる(武器を消して編成表の参照が切れる、などを防ぐ)
+ * 編制エディターの HTTP の口(開発用)。
+ * - GET  /api/packs:data/ のパック(ルールパック・兵科・武器・編制表)を、ファイルに書かれたままの JSON で返す
+ * - POST /api/save :編制表・武器のパックを検証してから data/ に書く。localhost からだけ受け付ける。
+ *   書く前に、保存後の内容で全シナリオが読み込めることを確かめる(武器を消して編制表の参照が切れる、などを防ぐ)
  */
 
 /** エディターで書き換えられるパックの種類と、そのディレクトリ */
@@ -36,7 +36,7 @@ export function readPacks(dataDir: string): PacksResponse {
 
 /**
  * 保存の検証。誤りがあれば理由の一覧を返し、なければ空。
- * スキーマ → 編成表の参照(武器・兵科)→ 保存後の内容で全シナリオが読み込めるか、の順に調べる
+ * スキーマ → 編制表の参照(武器・兵科)→ 保存後の内容で全シナリオが読み込めるか、の順に調べる
  */
 export function validateSave(dataDir: string, req: SaveRequest): string[] {
   if (!(req.kind in EDITABLE)) return [`保存できない種類です: ${String(req.kind)}`];
@@ -49,14 +49,14 @@ export function validateSave(dataDir: string, req: SaveRequest): string[] {
   if (!parsed.ok) return parsed.errors;
   const toePacks = replace(current.toe, "toe").map((p) => parseToePack(p.pack, catalog));
   const errors: string[] = [];
-  // 編成表の参照:どの武器パックにもない武器、兵科パックにない兵科
+  // 編制表の参照:どの武器パックにもない武器、兵科パックにない兵科
   const allWeapons = { id: "*", weapons: Object.assign({}, ...weaponPacks.map((p) => (p.ok ? p.value.weapons : {}))) };
   const branchPacks = current.branches.map((p) => p.pack as { branches?: Record<string, unknown> });
   const allBranches = { id: "*", branches: Object.assign({}, ...branchPacks.map((p) => p.branches ?? {})) };
   for (const tp of toePacks) {
     if (!tp.ok) continue;
     for (const [id, toe] of Object.entries(tp.value.toes)) {
-      for (const issue of checkToe(toe, allWeapons, allBranches)) if (issue.level === "error") errors.push(`編成表 ${id}:${issue.message}`);
+      for (const issue of checkToe(toe, allWeapons, allBranches)) if (issue.level === "error") errors.push(`編制表 ${id}:${issue.message}`);
     }
   }
   if (errors.length) return errors;

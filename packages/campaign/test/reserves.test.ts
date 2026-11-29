@@ -24,7 +24,7 @@ function setup() {
   throw new Error("部隊の2つ以上いる戦闘ができない");
 }
 
-describe("キャンペーンの大軍の戦闘:第2梯団(ユーザー判断:全部隊が戦いに加わる)", () => {
+describe("戦役の大軍の戦闘:第2梯団(ユーザー判断:全部隊が戦いに加わる)", () => {
   it("期待挙動:上限を超えた部隊も戦闘に加わり、上限の数ずつ決まったターンに増援として陣営の端から入る", () => {
     const { def, s, battle } = setup();
     const side = Object.keys(battle.sides).find((x) => battle.sides[x]!.units.length > 1)!;

@@ -31,7 +31,7 @@ const env: CampaignEnv = {
   biomes: BiomePackSchema.parse(json("generators/biomes.json")).biomes,
 };
 
-/** 演習のキャンペーンに、両陣営の後方の航空基地と航空隊を足したもの */
+/** 演習の戦役に、両陣営の後方の航空基地と航空隊を足したもの */
 function airDef(extra: (raw: Record<string, any>) => void = () => {}) {
   const raw = json("campaigns/exercise-river.json");
   raw.regions["blue-base"].airbase = true;
@@ -55,7 +55,7 @@ function airOnly(state: CampaignState, air: Record<string, CampaignAirOrder[]>) 
   return resolveStage(def, state, plan, env);
 }
 
-describe("キャンペーンの航空隊", () => {
+describe("戦役の航空隊", () => {
   it("読み込み:航空隊の基地は航空基地のある地域だけ", () => {
     const raw = json("campaigns/exercise-river.json");
     raw.airWings = [{ id: "w", side: "blue", name: "w", base: "south-farm", rangeKm: 50, fighters: 1, strike: 1 }];
@@ -296,7 +296,7 @@ describe("戦闘に出した航空隊を航空司令部として渡す(rules.air
   }, 120000);
 });
 
-describe("キャンペーンの天候の予定", () => {
+describe("戦役の天候の予定", () => {
   const fogDef = airDef((raw) => {
     raw.weather = [
       { stage: 1, weather: "fog" },

@@ -161,7 +161,7 @@ describe("増援", () => {
 });
 
 describe("夜間行動命令", () => {
-  it("夜に目的地つきの命令を出していないユニットは、昼の経路が残っていても動かず、戦闘移動のままでも夜襲にならない", () => {
+  it("夜に目的地つきの命令を出していない部隊は、昼の経路が残っていても動かず、戦闘移動のままでも夜襲にならない", () => {
     // 夕方に戦闘移動を命じ、目的地に着かないまま夜に入る
     const s0 = start(inf("a", 2000, 5000, { formation: "deployed", facing: 90 }), ger("g", 3000, 5000, { formation: "deployed", facing: 270 }));
     const s = resolveTurn(s0, [{ unitId: "a", waypoints: [{ x: 9000, y: 5000 }], moveMode: "combat" }], nightCtx).state;
@@ -174,7 +174,7 @@ describe("夜間行動命令", () => {
     expect(unitOf(r.state, "a").route).toEqual(a.route);
   });
 
-  it("夜間行動(浸透移動・夜襲)をしたユニットは、成否にかかわらず夜の終わりに士気を大きく失う", () => {
+  it("夜間行動(浸透移動・夜襲)をした部隊は、成否にかかわらず夜の終わりに士気を大きく失う", () => {
     const s = dusk(inf("sneak", 500, 2000), inf("raider", 2000, 5000, { formation: "deployed" }), inf("rest", 500, 8000), ger("g", 2600, 5000, { formation: "deployed" }));
     const r = resolveTurn(
       s,

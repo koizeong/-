@@ -34,7 +34,7 @@ function strike(seed: number, cap: boolean) {
 
 describe("航空攻撃の当たりと損害の合わせ込み(ユーザー判断:艦が固すぎて当たらない、の直し)", () => {
   const seeds = [1, 2, 3, 4];
-  it("期待挙動:上空直衛のない空母への33機の攻撃は、空母を大きく傷つける(半分以上の試合で戦力半分未満)。攻撃隊の損失は1〜2割", () => {
+  it("期待挙動:上空直衛のない空母への33機の攻撃は、空母を大きく傷つける(半分以上の戦闘で戦力半分未満)。攻撃隊の損失は1〜2割", () => {
     const rs = seeds.map((s) => strike(s, false));
     expect(rs.filter((r) => r.carrier < 0.5).length).toBeGreaterThanOrEqual(2);
     for (const r of rs) expect(r.strikeLoss).toBeLessThan(0.25);

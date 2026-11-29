@@ -70,7 +70,7 @@ describe("サボ島沖海戦(savo-1942-08-09)", () => {
     const s = runSeries(sc.start, sc.ctx, [1, 2]);
     for (const o of s.outcomes) {
       for (const st of Object.values(o.stats)) expect(st.ordersRejected).toBe(0);
-      // 連合軍の艦は警戒配備で哨戒を続けるので、日本が敵を見つけきれずに引き分ける試合もある(8戦で日本5・引き分け3)。連合軍は勝たない
+      // 連合軍の艦は警戒配備で哨戒を続けるので、日本が敵を見つけきれずに引き分ける戦闘もある(8戦で日本5・引き分け3)。連合軍は勝たない
       expect(o.result.winner).not.toBe("al");
     }
     expect(s.decisiveness["al"]!.lossShare).toBeGreaterThan(s.decisiveness["jp"]!.lossShare);
@@ -93,7 +93,7 @@ describe("タサファロンガ沖海戦(tassafaronga-1942-11-30)", () => {
 describe("第三次ソロモン海戦 第2夜(guadalcanal-1942-11-14)", () => {
   it("両軍の駆逐艦・戦艦が撃ち合い、両方が損害を受ける。弾かれる命令を出さない", () => {
     const sc = unwrap(buildScenario(loadScenarioJson("guadalcanal-1942-11-14"), loadPacks()));
-    // 1戦だと片方がほとんど撃たれない試合もある(主砲が戦艦どうしに向くので)。2戦の平均で見る
+    // 1戦だと片方がほとんど撃たれない戦闘もある(主砲が戦艦どうしに向くので)。2戦の平均で見る
     const s = runSeries(sc.start, sc.ctx, [1, 2]);
     for (const o of s.outcomes) for (const st of Object.values(o.stats)) expect(st.ordersRejected).toBe(0);
     expect(s.decisiveness["us"]!.lossShare).toBeGreaterThan(0.1);

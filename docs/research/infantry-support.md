@@ -88,7 +88,7 @@
 | 独立戦車連隊の編制と配属例(マレー作戦など) | 今回は確認できず | — | TODO(要裏取り):戦史叢書『マレー進攻作戦』、陸軍の「戦車隊教練規定」「歩兵操典」(昭和15年)の歩戦協同の項、Zaloga『Japanese Tanks 1939–45』(Osprey) |
 | 八九式重擲弾筒 | 口径50mm、八九式榴弾の最大射程670m(有効120m とする記述も)。米軍の評価は65〜700ヤード | https://en.wikipedia.org/wiki/Type_89_grenade_discharger | 中 |
 | 小隊内の配置 | 小隊=小隊本部+軽機関銃を核にした分隊3+擲弾筒分隊(擲弾筒3筒)。擲弾筒は小隊長が火力を集中できるようまとめて置いた | https://ejuhola.kapsi.fi/pelit/chainofcommand/orphaned_materials/Army_Lists/Japanese/Japan%201942-45.pdf 、同 Malaya List | 低(ウォーゲーム用リスト。1筒の人数は2人/4人で食い違い) |
-| 同・公式 | — | — | TODO(要裏取り):米陸軍 TM-E 30-480『Handbook on Japanese Military Forces』(1944)の歩兵中隊の編成表(https://www.ibiblio.org/hyperwar/Japan/IJA/HB/)、昭和15年改正の歩兵操典、陸軍の編制表(戦時編制) |
+| 同・公式 | — | — | TODO(要裏取り):米陸軍 TM-E 30-480『Handbook on Japanese Military Forces』(1944)の歩兵中隊の編制表(https://www.ibiblio.org/hyperwar/Japan/IJA/HB/)、昭和15年改正の歩兵操典、陸軍の編制表(戦時編制) |
 | 火炎放射器(九三式・一〇〇式) | 射程約22〜27m(25〜30ヤード)。トーチカ攻撃班の標準兵器とされたが、日本軍はあまり使わなかった(燃料不足・分散した防御戦) | https://en.wikipedia.org/wiki/Type_93/Type_100_flamethrower 、https://lonesentry.com/articles/japanese-flamethrower/index.html | 中 |
 | 同・配置(工兵連隊の何挺) | 確認できず | — | TODO(要裏取り):工兵連隊の戦時編制、『工兵操典』、TM-E 30-480 |
 
@@ -109,7 +109,7 @@
 
 | 用語 | 意味 | 出典 | 信頼度 |
 |---|---|---|---|
-| organic(建制) | 部隊の編成表(T/O)に入っている恒久の構成部隊。師団とずっと一緒に訓練・行動 | https://militaryhistoryvisualized.com/?p=373 、アーミーヘリテージの師団目録(organic と「師団を支援したが organic でない部隊」を区別) | 中 |
+| organic(建制) | 部隊の編制表(T/O)に入っている恒久の構成部隊。師団とずっと一緒に訓練・行動 | https://militaryhistoryvisualized.com/?p=373 、アーミーヘリテージの師団目録(organic と「師団を支援したが organic でない部隊」を区別) | 中 |
 | attached(配属) | 一時的に別の組織に入れられる。指揮・統制は配属先が持つ | https://www.army.mil/article/203331/the_challenging_world_of_command_and_support_relationships(現代米陸軍) | 中(現代の定義。WWII の FM 101-5 の文言は未確認) |
 | WWII の米軍 | 工兵・駆逐戦車の群は軍団・軍に「allotted」、師団に「attached/assigned」 | https://ciehub.info/ref/FM/5-5_1943.pdf 、https://wiki.lonesentry.com/manuals/fm18-5-tank-destroyer/td-group.html | 中 |
 | 独軍 | unterstellt(指揮下=配属)、zugeteilt、auf Zusammenarbeit angewiesen(協同を命ぜられた=指揮権なし)の区別があるとされるが、今回は確認できず | — | TODO(要裏取り):H.Dv. 300『Truppenführung』(1933/34)、英訳 Condell & Zabecki『On the German Art of War: Truppenführung』 |
@@ -124,7 +124,7 @@
 **配属が解かれる条件**:任務(攻撃)の完了で戻す、という明文の規定は今回見つからず。米軍の例では、戦域の事情で頻繁に付け替えられた(31日で11回)。→ TODO(要裏取り):FM 100-5(1944)「Operations」の attachment の項、FM 17-36。
 
 **ゲーム化の参考(設計メモ。史実の数値ではない)**
-- 「配属」は、上位(受け入れ側)の部隊に一時的に火力・装甲を足し、指揮(命令)も受け入れ側に移す関係として表すのが史料の用語に近い。建制(organic)は編成表の要素そのもの。
+- 「配属」は、上位(受け入れ側)の部隊に一時的に火力・装甲を足し、指揮(命令)も受け入れ側に移す関係として表すのが史料の用語に近い。建制(organic)は編制表の要素そのもの。
 - 史料が一致して言うこと:(1)配属が長いほど協同がうまくなる(米・Wikipedia/Yeide)、(2)細かく分けると火力が落ちる(独・1942年指針)、(3)突撃砲・戦車は歩兵の護衛なしでは近接戦闘に弱い(独・1942年指針、TTT No.19)。これらは「配属の経過時間で協同の倍率が上がる」「小隊単位の配属は火力の集中が下がる」「歩兵が離れると車両の被害が増える」といったルールの定性的な根拠になる。倍率の数値はデータで定義し、根拠は TODO。
 
 ---

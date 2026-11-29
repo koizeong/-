@@ -1,6 +1,6 @@
 # 米軍の装備品と実数の編成(パック us の根拠)
 
-`tools/packs/build_us.py` が `data/weapons/us.json`(武器と装備品の一覧)・`data/toe/us.json`(実数の編成表)を作る。
+`tools/packs/build_us.py` が `data/weapons/us.json`(武器と装備品の一覧)・`data/toe/us.json`(実数の編制表)を作る。
 威力の物差しは `equipment-calibration.md`。戦車・対戦車火器の貫通力と装甲は `weapons-1944-us-de.md`、迫撃砲・小火器・山砲の諸元は `pacific-weapons-1941-45.md` の値をそのまま使った。
 調べ方:WebSearch の要約だけ(この環境から Wikipedia・battleorder.org・bayonetstrength.uk などのページは開けなかった)。
 信頼度:高=一次資料に近い表・複数の独立した出典が一致/中=二次資料1〜2件/低=フォーラム・ゲームの wiki・読み取りが不確か。
@@ -63,9 +63,9 @@
 
 車両の耐久:軽戦車 2.5・中戦車 4・M26 5(パンターと同じ)・駆逐戦車 3.5・M18 3(装甲が薄い)・装甲車 1.5・半装軌車 0.5(`equipment-calibration.md`)。
 
-## 2. 編成表
+## 2. 編制表
 
-| 編成表 | 中身 | 根拠・信頼度 |
+| 編制表 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 歩兵連隊(米1944) `us-ir-1944` | 3個大隊 ×(本部中隊・小銃中隊3・重火器中隊)、砲中隊(105mm M3 6・118名)、対戦車中隊(57mm 9)。大隊本部中隊に対戦車小隊(57mm 3)→ 連隊で 57mm 18 | T/O&E 7-11(1944年2月26日)。対戦車は 9+3×3(中:[militaryhistoryvisualized](https://militaryhistoryvisualized.com/us-army-anti-tank-company-tactics-organization-world-war-2/)、[rcocean の大隊表の写し](https://rcocean.blogspot.com/2009/06/us-intantry-battalion-table-of.html))。砲中隊(中) |
 | ・小銃中隊 | 193名(6+187)、BAR 9、M1919A4 2、60mm 3、バズーカ 5 | T/O&E 7-17(1944年2月26日)の写し(中:[Scribd](https://www.scribd.com/document/543078786/7-17-26Feb44)、[Heavy weapons platoon](https://en.wikipedia.org/wiki/Heavy_weapons_platoon))。バズーカは1944年6月30日の改定で 3→5(中)。M1・カービン・M1903・短機関銃の内訳は TODO(要裏取り:同じ表の装備の欄) |
@@ -79,9 +79,9 @@
 | 野砲兵大隊(105mm・155mm) | 3個中隊 × 4門 | 中。人員は TODO(T/O&E 6-25・6-35) |
 | 騎兵偵察中隊(M8) | 偵察小隊3(M8 3・ジープ6) | TODO(要裏取り:T/O&E 2-27) |
 
-## 3. 汎用の編成表との比べ(`packages/sim-core/test/equipment-packs.test.ts`)
+## 3. 汎用の編制表との比べ(`packages/sim-core/test/equipment-packs.test.ts`)
 
-| 編成表 | 比べる汎用 | 火力の比 | 耐久の比 | 50m の対装甲の比 |
+| 編制表 | 比べる汎用 | 火力の比 | 耐久の比 | 50m の対装甲の比 |
 |---|---|---|---|---|
 | 歩兵連隊(米1944) | 歩兵連隊(300m) | 1.68 | 1.38 | 4.43(バズーカ 63・57mm 18) |
 | 歩兵連隊(米1918) | 歩兵連隊(300m) | 1.20 | 1.64 | 0.22 |
@@ -93,7 +93,7 @@
 | 野砲兵大隊(105mm) | 砲兵大隊(間接) | 1.00 | 1.17 | — |
 | 野砲兵大隊(155mm) | 同上 | 2.21 | 1.25 | — |
 
-実数の部隊は人員が多いぶん汎用より強い(独の歩兵連隊1939年も 1.79・1.37)。シナリオの編成はまだ汎用のまま。史実の編成(`presets.historical`)を実数の編成表に替えるのは、両軍のパックがそろってから `VALIDATE=1` で確かめて決める。
+実数の部隊は人員が多いぶん汎用より強い(独の歩兵連隊1939年も 1.79・1.37)。シナリオの編成はまだ汎用のまま。史実の編成(`presets.historical`)を実数の編制表に替えるのは、両軍のパックがそろってから `VALIDATE=1` で確かめて決める。
 
 ## 4. 残りの裏取り
 
@@ -102,18 +102,18 @@
 3. 81mm M43A1・75mm M48 の弾の重さ、4.2インチ迫撃砲・無反動砲の諸元。→ TM 9-1901「Artillery Ammunition」、FM 23-90、FM 23-80。
 4. 朝鮮の HVAP(76mm M93・90mm M304)の 30° の貫通力、1950年の戦車大隊の両数(T/O&E 17-35)。→ Hunnicutt『Pershing』、Zaloga『Armored Thunderbolt』。
 
-## 5. バストーニュの部隊の大きさの編成表(シナリオの「史実の編成(実数・定数)」)
+## 5. バストーニュの部隊の大きさの編制表(シナリオの「史実の編成(実数・定数)」)
 
-| 編成表 | 中身 | 根拠・信頼度 |
+| 編制表 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 空挺歩兵連隊(米1944) `us-pir-1944` | 約1,958名。大隊3 ×(本部中隊=81mm 4・小銃中隊3=127名)。大隊ごとに 60mm 9・81mm 4・軽機関銃35・バズーカ21 | 総数は1942年の T/O 7-31(1944年も同じ総数とする資料あり。中〜低:[Rottman『US WWII Parachute Infantry Regiments』](https://ia801503.us.archive.org/20/items/rottman-us-world-war-ii-parachute-infantry-regiments/vdoc.pub_us-world-war-ii-parachute-infantry-regiments.pdf)、[Feldgrau](https://www.feldgrau.net/forum/viewtopic.php?t=33526))。大隊 530名・中隊 127名は1944年2月の大隊の表(中:[bayonetstrength](https://www.bayonetstrength.uk/USArmy/USParaInfBn/2.%20TO%20Para%20Bn%20Feb1944.pdf))。12月の T/O 7-31T の要約の数(60mm 9 など)を**大隊ごと**と読んだのは解釈(中〜低:[1944年12月16日の要約](https://cgsc.contentdm.oclc.org/digital/api/collection/p15040coll6/id/4421/download))。小銃の内訳は TODO |
 | 機甲任務部隊 `us-armd-team-1944` | 中戦車中隊(M4 15)・機甲歩兵中隊・工兵小隊 | 戦車中隊1・機甲歩兵中隊1に工兵・衛生・偵察(中:[TracesOfWar](https://www.tracesofwar.com/articles/3643/Battle-for-Bastogne.htm))、デソブリー隊はシャーマン15両(中:[warfarehistorynetwork](https://warfarehistorynetwork.com/article/siege-of-bastogne-the-battle-for-noville/))。チェリー・オハラ隊の両数は TODO |
 | 機甲師団の戦闘団 `us-cc-1944` | 戦車大隊+機甲歩兵大隊(定数) | 第4機甲師団R戦闘団は第37戦車大隊・第53機甲歩兵大隊が基幹(中)。12月26日の実兵力は TODO |
-| 第327グライダー歩兵連隊 | — | 実数の編成表は作っていない(1944年12月の3個大隊の形の定数が見つからない)。TODO(要裏取り:T/O&E 7-51) |
+| 第327グライダー歩兵連隊 | — | 実数の編制表は作っていない(1944年12月の3個大隊の形の定数が見つからない)。TODO(要裏取り:T/O&E 7-51) |
 
 ## 6. 1942〜43年
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | M3 リー | 75mm(車体の張り出し)・37mm(砲塔)、装甲 51/38/38・砲塔51 | 中:[M3 Lee](https://en.wikipedia.org/wiki/M3_Lee)。砲塔側面は仮置き。75mm は短い M2 砲が多いが、表がないので M3 砲の値を使った(高めに出る。TODO(要裏取り)) |
 | M3 スチュアート | 37mm、装甲は M5A1 と同じとみなした | **仮置き**。TODO(要裏取り:Zaloga『M3 & M5 Stuart Light Tank』) |
@@ -122,7 +122,7 @@
 
 ## 7. 1950年(朝鮮戦争)
 
-| 編成表・装備品 | 中身 | 根拠・信頼度 |
+| 編制表・装備品 | 中身 | 根拠・信頼度 |
 |---|---|---|
 | 4.2インチ迫撃砲 M2 | 弾 11kg(11〜13kg の低い方)・最大4,400m。陣地への効き目0.3 | 中:[M2 4.2-inch mortar](https://en.wikipedia.org/wiki/M2_4.2-inch_mortar) |
 | 57mm 無反動砲 M18 | 成形炸薬 76mm(垂直)・有効450m | 中:[M18 recoilless rifle](https://en.wikipedia.org/wiki/M18_recoilless_rifle) |

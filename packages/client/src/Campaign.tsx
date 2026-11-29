@@ -42,7 +42,7 @@ const LEVEL_NAMES: Record<string, string> = { decisive: "決定的勝利", limit
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 /**
- * 戦役:一覧から始めるか、ブラウザに残した続きを開く。試合の画面から戻ったときは、その戦役を開く
+ * 戦役:一覧から始めるか、ブラウザに残した続きを開く。戦闘の画面から戻ったときは、その戦役を開く
  */
 export function CampaignSection({ game }: { game: Game }) {
   const [list, setList] = useState<Summary[] | null>(null);

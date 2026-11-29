@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ヴェーザー演習作戦(ノルウェーの戦い。1940年4月9日〜6月10日)のキャンペーンファイル(v0・概略図)を作る。
+ヴェーザー演習作戦(ノルウェーの戦い。1940年4月9日〜6月10日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_weserubung_1940.py
 
@@ -19,8 +19,8 @@
 Derry『The Campaign in Norway』(英公刊戦史)、Hovland『Norges forsvar 1940』、Kersaudy『Norway 1940』)。
 
 1段階は4日(4月9日を1日目として16段階で6月10日まで)。部隊の単位は、独軍は連隊、連合軍は大隊(仏・ポーランドは半旅団・旅団を連隊1つ)。
-陣営は独軍(de)と連合軍(al。ノルウェー・英・仏・ポーランド)。編成表は国ごとの実数の編成表(de・uk・fr・no)。
-山岳猟兵連隊の編成表はないので、1939年の歩兵連隊で代える(TODO(要裏取り):山岳猟兵連隊の編成)。
+陣営は独軍(de)と連合軍(al。ノルウェー・英・仏・ポーランド)。編制表は国ごとの実数の編制表(de・uk・fr・no)。
+山岳猟兵連隊の編制表はないので、1939年の歩兵連隊で代える(TODO(要裏取り):山岳猟兵連隊の編成)。
 """
 
 import json
@@ -42,7 +42,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(x は東、y は北。経度1度は北緯63度の値 ≒ 50km、緯度1度 ≒ 111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(x は東、y は北。経度1度は北緯63度の値 ≒ 50km、緯度1度 ≒ 111km)"""
     return round((lon - 5.0) * 111 * math.cos(math.radians(63)), 1), round((lat - 58.0) * 111, 1)
 
 
@@ -81,11 +81,11 @@ REGIONS = [
     ("orkney", "オークニー諸島(スカパ・フロー)", 58.98, -2.96, F, "al", "al", True, True),
 ]
 # ハーシュタ・オンダルスネス・ナムソスは海からの補給の港(面する海域を敵に押さえられると働かない)。クリスチャンサンはスカゲラク。
-# オスロへの補給と増援はカテガットを通って来た(作戦地図の外。機雷原と独空軍に守られ、英の艦隊は入らなかった)ので、海に左右されないとする。
+# オスロへの補給と増援はカテガットを通って来た(戦役地図の外。機雷原と独空軍に守られ、英の艦隊は入らなかった)ので、海に左右されないとする。
 # (AI 同士で、英の本国艦隊が1段階目にスカゲラクを取ってオスロの補給と増援を最後まで止めてしまったため)
 SUPPLY_VIA = {"harstad": "sea-andfjord", "andalsnes": "sea-norwegian", "namsos": "sea-norwegian", "kristiansand": "sea-skagerrak"}
 
-# 海域(艦隊だけが入れる)。位置は作戦地図の表示のためのおおよその値
+# 海域(艦隊だけが入れる)。位置は戦役地図の表示のためのおおよその値
 SEAS = [
     ("sea-skagerrak", "スカゲラク(オスロ・クリスチャンサン沖)", 58.20, 9.80),
     ("sea-north", "北海(ベルゲン・スタヴァンゲル沖)", 60.00, 2.50),
@@ -192,7 +192,7 @@ NORTH_EXIT = L([("stage", stage_of(date(1940, 6, 2))), ("from", ["harstad", "nar
 
 
 def british(fid, name, region, battalions, arrive, via, training=None, landing=False, withdraw=None):
-    """英の旅団:歩兵大隊(1940年の大隊は1941年の編成表で代える。野砲・対戦車砲はほとんど持って来られなかった)"""
+    """英の旅団:歩兵大隊(1940年の大隊は1941年の編制表で代える。野砲・対戦車砲はほとんど持って来られなかった)"""
     us = [unit(f"{fid}-{b}", "uk-inf-bn-1941", training) for b in battalions]
     return formation(fid, "al", name, region, us, arrive, via=via, **({"landing": True} if landing else {}), **({"withdraw": withdraw} if withdraw else {}))
 
@@ -203,7 +203,7 @@ def french(fid, name, region, strength, arrive, via, training=None, withdraw=Non
 
 
 def fleet(fid, side, name, region, ships, air=None, arrive=None, training=None):
-    """艦隊:艦は1隻ずつ(id の末尾・艦級・戦隊の名前)。air は母艦に載せる航空隊(id の末尾・編成表・母艦の id の末尾)"""
+    """艦隊:艦は1隻ずつ(id の末尾・艦級・戦隊の名前)。air は母艦に載せる航空隊(id の末尾・編制表・母艦の id の末尾)"""
     us = [unit(f"{fid}-{sid}", toe, training, squadron=sq) for sid, toe, sq in ships]
     us += [unit(f"{fid}-{sid}", toe, training, base=f"{fid}-{cv}") for sid, toe, cv in (air or [])]
     return formation(fid, side, name, region, us, arrive)

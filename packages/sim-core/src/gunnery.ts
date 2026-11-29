@@ -90,7 +90,7 @@ export function rollPowerLoss(target: Unit, hits: { penetrating?: number; torped
   return undefined;
 }
 
-/** 艦の残りの弾(武器ごと)。はじめて引いたときに編成表の砲の群れ(apPerGun・hePerGun)から数える。数えない武器は入らない */
+/** 艦の残りの弾(武器ごと)。はじめて引いたときに編制表の砲の群れ(apPerGun・hePerGun)から数える。数えない武器は入らない */
 export function shellsOf(u: Unit, toe: Toe): Record<string, { ap: number; he: number }> | undefined {
   if (u.shells) return u.shells;
   const counted = (toe.ship?.batteries ?? []).filter((b) => b.apPerGun !== undefined || b.hePerGun !== undefined);
@@ -106,7 +106,7 @@ export function shellsOf(u: Unit, toe: Toe): Record<string, { ap: number; he: nu
 }
 
 /**
- * 1ステップの、艦 a から艦 t への砲戦。arcToe は撃つ方位へ向けられる砲の数にした編成表。share は目標に向ける砲の割合(射線のふさがりも掛けたもの)。
+ * 1ステップの、艦 a から艦 t への砲戦。arcToe は撃つ方位へ向けられる砲の数にした編制表。share は目標に向ける砲の割合(射線のふさがりも掛けたもの)。
  * accuracy は撃つ側の火力の倍率(練度・指揮官・制圧など)。ranging は撃ち続けた分(分)
  */
 export function shipGunnery(
@@ -119,7 +119,7 @@ export function shipGunnery(
   rangingMin: number,
   ctx: SimContext,
   rng: Rng,
-  /** 撃つ艦とその編成表(弾を数えるとき)。省略は弾を数えない */
+  /** 撃つ艦とその編制表(弾を数えるとき)。省略は弾を数えない */
   shooter?: { unit: Unit; toe: Toe },
   /** 砲ごとの目標の割合(gunneryShares)。あればその砲は share の代わりにこれ × others を使う */
   weaponShare?: { of: (weaponId: string) => number | undefined; others: number },

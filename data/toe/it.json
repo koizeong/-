@@ -1,6 +1,6 @@
 {
   "id": "it",
-  "notes": "イタリア軍の実数の編成表(1940〜41年)。根拠は docs/research/equipment-it.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_it.py",
+  "notes": "イタリア軍の実数の編制表(1940〜41年)。根拠は docs/research/equipment-it.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_it.py",
   "toes": {
     "it-ir-1940": {
       "name": "歩兵連隊(伊1940)",

@@ -28,13 +28,13 @@ import type {
  * サーバーは権威(設計ルール2)。クライアントに送るのは、その陣営に見える情報と、両陣営に公開の静的な情報だけ(設計ルール3)。
  */
 
-/** 試合の静的な情報(両陣営に公開してよいものだけ) */
+/** 戦闘の静的な情報(両陣営に公開してよいものだけ) */
 /** 配属された中隊の内訳(表示用) */
 export interface AttachmentInfo {
-  /** 中隊の名前(元の編成表の要素の名前) */
+  /** 中隊の名前(元の編制表の要素の名前) */
   name: string;
   count: number;
-  /** 元の部隊の ID・兵科・編成表の名前 */
+  /** 元の部隊の ID・兵科・編制表の名前 */
   from: string;
   branch: string;
   fromToeName: string;
@@ -67,15 +67,15 @@ export interface ScenarioInfo {
   branchNames: Record<string, string>;
   toeNames: Record<string, string>;
   /**
-   * 海戦(艦艇の陣形の一覧と、艦艇・空母・航空隊の編成表)。艦艇の戦隊は陣形を変えられ、航空隊は攻撃・上空直衛・索敵・帰投の命令を受ける。
+   * 海戦(艦艇の陣形の一覧と、艦艇・空母・航空隊の編制表)。艦艇の戦隊は陣形を変えられ、航空隊は攻撃・上空直衛・索敵・帰投の命令を受ける。
    * 海戦のないシナリオでは省略
    */
   fleet?: {
     formations: { id: string; name: string }[];
     defaultFormation: string;
     changeSeconds: number;
-    /** 艦艇の戦隊の編成表(ID → 空母か) */
-    /** single:1隻ずつの艦(編成表の ship。艦を選ぶと戦隊の旗艦を選ぶ)。type:艦種 */
+    /** 艦艇の戦隊の編制表(ID → 空母か) */
+    /** single:1隻ずつの艦(編制表の ship。艦を選ぶと戦隊の旗艦を選ぶ)。type:艦種 */
     shipToes: Record<string, { carrier: boolean; single?: boolean; type?: string; torpedoes?: boolean; abbr?: string }>;
     /** 自沈できる艦の戦力の上限(これを下回るか動けない艦。ルールパックの naval.crew.scuttleBelow) */
     scuttleBelow?: number;
@@ -88,8 +88,8 @@ export interface ScenarioInfo {
       signals: { flagSec: number; radioSec: number; nightMultiplier: number; mixedMultiplier: number };
       sideSignals: Record<string, { radio: boolean; mixed: boolean }>;
     };
-    /** 航空隊の編成表(ID → 役割・行動半径 m・機数・巡航の速さ m/分) */
-    /** loadout・loadouts:兵装を選べる航空隊の今の兵装と、選べる兵装(積み替えの時間(分)・その兵装の編成表の ID) */
+    /** 航空隊の編制表(ID → 役割・行動半径 m・機数・巡航の速さ m/分) */
+    /** loadout・loadouts:兵装を選べる航空隊の今の兵装と、選べる兵装(積み替えの時間(分)・その兵装の編制表の ID) */
     airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string }[] }>;
     turnaroundMinutes: number;
     /** 攻撃にかける分・直衛でいられる分・1隊の発艦にかかる分(出撃の見込みに使う) */
@@ -102,8 +102,8 @@ export interface ScenarioInfo {
     stances?: { id: string; name: string; notes?: string }[];
   };
   /**
-   * 自陣営の部隊の編成表に配属された中隊(編成表ID → 配属の一覧)。歩兵直協の戦車・突撃砲など。
-   * 中隊は部隊の一部として撃ち、撃たれる(装甲の部分は近くの敵から歩兵が護衛する)。地図の印とユニットの欄の内訳に使う
+   * 自陣営の部隊の編制表に配属された中隊(編制表ID → 配属の一覧)。歩兵直協の戦車・突撃砲など。
+   * 中隊は部隊の一部として撃ち、撃たれる(装甲の部分は近くの敵から歩兵が護衛する)。地図の印と部隊の欄の内訳に使う
    */
   attachments: Record<string, AttachmentInfo[]>;
   /** 自陣営の部隊の表示名(部隊ID → 名前。シナリオに書いたものだけ。ないものは ID を出す) */
@@ -118,7 +118,7 @@ export interface ScenarioInfo {
   commanders: CommanderInfo[];
   /** 自陣営の上級部隊(上級部隊ID → 名前・上の上級部隊・直属の部隊)。隷下をまとめて選び、まとめた命令は上級部隊ごとに指揮ポイント1つ */
   formations: Record<string, { name: string; parent?: string | undefined; units: string[] }>;
-  /** 地図に描く兵科記号(兵科ごとの印と、編成表ごとの規模・重ねる印) */
+  /** 地図に描く兵科記号(兵科ごとの印と、編制表ごとの規模・重ねる印) */
   symbols: UnitSymbols;
   /** 暗い時間のターン(昼のターンだが暗い。夜明け前・夜襲など。表示用) */
   darkTurns: { from: number; to: number }[];
@@ -160,21 +160,21 @@ export interface ScenarioInfo {
   naval: { rangeFromSeaM: number } | null;
   /** 砲撃・空襲・空輸の範囲(表示用) */
   ranges: { indirectImpactRadiusM: number; strikeRadiusM: number; dropRadiusM: number; zoneRadiusM: number; closeSupportRadiusM: number; airborneScatterM: number; airReconRadiusM: number; patrolRangeM: number; patrolHalfAngleDeg: number; interdictionRadiusM: number };
-  /** 正面幅(表示用):編成表ごとの幅(m)と、損耗で縮むしきい値・倍率 */
+  /** 正面幅(表示用):編制表ごとの幅(m)と、損耗で縮むしきい値・倍率 */
   frontage: { byToe: Record<string, number>; reducedBelowStrength: number; reducedMultiplier: number };
   /** 斥候の1日の回数(陣営ごと) */
   patrolsPerDay: number;
-  /** 自陣営の砲兵ユニットの間接射撃の射程(m)。ユニットID → 射程 */
+  /** 自陣営の砲兵部隊の間接射撃の射程(m)。部隊ID → 射程 */
   artilleryRanges: Record<string, number>;
   /** 対砲兵戦:前のターンに撃たれた砲兵は砲撃を要請できない(ルールパックの combat.counterBattery) */
   fireBlockedUnderFire: boolean;
-  /** 自陣営のユニットの直接射撃の射程(m)。ユニットID → 射程(表示用) */
+  /** 自陣営の部隊の直接射撃の射程(m)。部隊ID → 射程(表示用) */
   directRanges: Record<string, number>;
   /** 自陣営の空挺部隊(マップの外で待機。司令部コマンドで降ろす) */
   airborne: { id: string; toeName: string; availableFromTurn: number }[];
   /** 地図の橋(水の地形を横切る道路の区間。両陣営に公開)と、爆破・修理の条件(表示用) */
   bridges: { id: string; x: number; y: number }[];
-  /** 自陣営の脱出路(キャンペーンの戦闘。fromTurn のターンから開く)と、その半径・撤退できる「近くに敵がいない」距離。edge があれば地図の端の全体(端から depthM 以内)、なければ点(半径 radiusM) */
+  /** 自陣営の脱出路(戦役の戦闘。fromTurn のターンから開く)と、その半径・撤退できる「近くに敵がいない」距離。edge があれば地図の端の全体(端から depthM 以内)、なければ点(半径 radiusM) */
   escape: { routes: { x: number; y: number; fromTurn: number; edge?: "west" | "east" | "south" | "north"; depthM?: number }[]; radiusM: number; enemyClearM: number };
   /** 海の局地のスコール(両陣営に公開) */
   squalls?: { x: number; y: number; radiusM: number }[];
@@ -188,8 +188,8 @@ export interface ScenarioInfo {
 }
 
 /**
- * 試合の記録(セーブデータ)。sim-core は決定論なので、シナリオ・陣営・シードと毎ターンの人間の命令があれば、
- * 同じ試合を再生して同じ状態に戻せる。AIの命令は記録しない(同じ入力からは同じ命令になる)
+ * 戦闘の記録(セーブデータ)。sim-core は決定論なので、シナリオ・陣営・シードと毎ターンの人間の命令があれば、
+ * 同じ戦闘を再生して同じ状態に戻せる。AIの命令は記録しない(同じ入力からは同じ命令になる)
  */
 export interface GameRecord {
   version: 1;
@@ -216,7 +216,7 @@ export interface TaskOrg {
 }
 
 /**
- * オンライン対戦の記録(両陣営の命令)。命令の中身は相手に見せないので、試合が終わってからだけ渡す。
+ * オンライン対戦の記録(両陣営の命令)。命令の中身は相手に見せないので、戦闘が終わってからだけ渡す。
  * turns は陣営ごとの人間の命令(AI が受け持ったターンの陣営は入らない)
  */
 export interface OnlineRecord {
@@ -321,14 +321,14 @@ export interface CommanderInfo {
   note?: string;
 }
 
-/** 兵科記号の材料。branches:兵科 → 基本の印、toes:編成表 → 規模と重ねる印(データの symbol) */
+/** 兵科記号の材料。branches:兵科 → 基本の印、toes:編制表 → 規模と重ねる印(データの symbol) */
 export interface UnitSymbols {
   branches: Record<string, string>;
   toes: Record<string, { echelon?: string; modifiers: string[] }>;
 }
 
 /**
- * 装備と編制の図鑑(GET /api/catalog)。読み込んだすべての武器パックの装備品と、すべての編成表(人員・装備品で書いたものは
+ * 装備と編制の図鑑(GET /api/catalog)。読み込んだすべての武器パックの装備品と、すべての編制表(人員・装備品で書いたものは
  * 要素ごとに personnel・equipment・group を持つ)。装備品の札・線図の編制表に使う。両陣営に公開の情報(シナリオに関わらない)
  */
 export interface CatalogResponse {
@@ -337,9 +337,9 @@ export interface CatalogResponse {
   equipment: Record<string, CatalogEquipment>;
   weapons: Record<string, CatalogWeapon>;
   toes: Record<string, CatalogToe>;
-  /** 艦艇(艦級。編成表の ship を持つもの) */
+  /** 艦艇(艦級。編制表の ship を持つもの) */
   ships: Record<string, CatalogShip>;
-  /** 航空機(機種ごと。編成表の air を持つ航空隊を、機数の違いをまとめて) */
+  /** 航空機(機種ごと。編制表の air を持つ航空隊を、機数の違いをまとめて) */
   aircraft: Record<string, CatalogAircraft>;
   branchNames: Record<string, string>;
   symbols: UnitSymbols;
@@ -361,7 +361,7 @@ export interface CatalogAircraft {
   hitPoints: number;
   /** 1機の武装(機銃・爆弾・魚雷) */
   weapons: string[];
-  /** この機種の航空隊の機数(18機・27機など)と、その編成表 */
+  /** この機種の航空隊の機数(18機・27機など)と、その編制表 */
   groups: { toe: string; aircraft: number }[];
   /** 選べる兵装(積み替え。最初がこの機種の兵装)と、積み替えにかかる時間(分) */
   loadouts?: { name: string; minutes: number; weapons: string[] }[];
@@ -412,7 +412,7 @@ export interface CatalogEquipment {
   armorMm?: { front: number; side: number; rear?: number | undefined; turretFront?: number | undefined; turretSide?: number | undefined };
   specs: Record<string, string | number>;
   description?: string;
-  /** この装備品を使っている編成表の ID */
+  /** この装備品を使っている編制表の ID */
   usedBy: string[];
 }
 
@@ -435,7 +435,7 @@ export interface CatalogToe {
   branch: string;
   /** 国(ID の頭 de- などから。汎用は generic) */
   nation: string;
-  /** 人員・装備品で書いた実数の編成表か */
+  /** 人員・装備品で書いた実数の編制表か */
   real: boolean;
   hitPoints: number;
   elements: {
@@ -454,7 +454,7 @@ export interface CatalogToe {
 
 /**
  * 装備編成の画面に渡す情報(GET /api/development?scenario=<ID>)。シナリオのルールパックの開発の決まりと、
- * シナリオで使う武器・編成表(テンプレートの元・載せる武器)、陣営ごとの差し替えられる部隊
+ * シナリオで使う武器・編制表(テンプレートの元・載せる武器)、陣営ごとの差し替えられる部隊
  */
 export interface DevelopmentInfo {
   scenarioId: string;
@@ -477,7 +477,7 @@ export type ClientMessage =
   | { type: "joinRoom"; code: string; custom?: CustomStart; taskOrg?: TaskOrg; side?: string; commands?: string[] }
   | { type: "rejoinRoom"; code: string; token: string }
   | { type: "submitTurn"; turn: number; orders: UnitOrder[]; hqCommands: HqCommand[]; seaOrders?: SeaOrder[] }
-  /** 移動の命令の下書きから経路を見積もる(何度送ってもよい。試合の状態は変えない) */
+  /** 移動の命令の下書きから経路を見積もる(何度送ってもよい。戦闘の状態は変えない) */
   | { type: "preview"; requestId: number; unitId: string; waypoints: { x: number; y: number }[]; moveMode?: "march" | "combat" };
 
 /** 経路の見積もり:sim-core の見積もりに、知っている敵の阻止圏に入る所を加えたもの */
@@ -501,7 +501,7 @@ export interface TurnOutcome {
 export interface DebriefUnit {
   id: string;
   side: string;
-  /** 部隊の表示名(なければ編成表の名前) */
+  /** 部隊の表示名(なければ編制表の名前) */
   name: string;
   toeName: string;
   kind: "land" | "sea" | "air";
@@ -510,7 +510,7 @@ export interface DebriefUnit {
   end: number;
   /** 最後の様子 */
   fate: "active" | "destroyed" | "surrendered" | "scuttled" | "left" | "withdrawn" | "retreated";
-  /** 敵に失わせた戦力(相手の編成表の耐久 × 失わせた割合)と、撃破・撃沈・撃墜の数 */
+  /** 敵に失わせた戦力(相手の編制表の耐久 × 失わせた割合)と、撃破・撃沈・撃墜の数 */
   dealt: number;
   kills: number;
 }
@@ -521,18 +521,18 @@ export interface Debrief {
   mvp: { side: string; kind: "land" | "sea" | "air"; unitId: string }[];
 }
 
-/** 自軍ユニットにいま効いている補正(ユニットID → 内訳。画面で見せる) */
+/** 自軍部隊にいま効いている補正(部隊ID → 内訳。画面で見せる) */
 export type ModifiersByUnit = Record<string, UnitModifiers>;
 
 export type ServerMessage =
   /**
-   * 試合の始まり(続きからのときは、記録を再生した後の状態)。resumed:再生したターンの数と、データが保存したときと同じか。
+   * 戦闘の始まり(続きからのときは、記録を再生した後の状態)。resumed:再生したターンの数と、データが保存したときと同じか。
    * last:続きからのとき、最後に解決したターンの結果(戦況の欄に出す)
    */
   | { type: "welcome"; info: ScenarioInfo; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord; resumed?: { turns: number; sameData: boolean }; last?: TurnOutcome }
-  /** record:人間1人 対 AI の試合の記録(オンライン対戦では送らない。終わってから roomRecord で両陣営の分を送る) */
+  /** record:人間1人 対 AI の戦闘の記録(オンライン対戦では送らない。終わってから roomRecord で両陣営の分を送る) */
   | { type: "turnResolved"; outcome: TurnOutcome; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord }
-  /** オンライン対戦:部屋に座った(戻るための鍵と陣営)。部屋の様子。終わった試合の記録 */
+  /** オンライン対戦:部屋に座った(戻るための鍵と陣営)。部屋の様子。終わった戦闘の記録 */
   | { type: "roomJoined"; code: string; token: string; side: string; scenarioName: string; seat?: string; commands?: string[] }
   | { type: "roomStatus"; status: RoomStatus }
   | { type: "roomRecord"; record: OnlineRecord }
@@ -692,9 +692,9 @@ export function parseClientMessage(text: string): { ok: true; value: ClientMessa
 
 /** 手引きの1段が、次へ進む条件。省略すると「次へ」を押して進む */
 export const TutorialUntilSchema = z.union([
-  /** そのユニットを選んだ */
+  /** その部隊を選んだ */
   z.object({ type: z.literal("select"), unitId: z.string() }),
-  /** そのユニットへの命令の下書きに、その項目が入った(value を書けば、その値になった) */
+  /** その部隊への命令の下書きに、その項目が入った(value を書けば、その値になった) */
   z.object({
     type: z.literal("order"),
     unitId: z.string(),
@@ -728,7 +728,7 @@ export const PackManifestSchema = z.object({
   version: z.string().min(1),
   author: z.string().optional(),
   description: z.string().optional(),
-  /** 先に読み込まれていなければならないパックの id(そのパックの武器・編成表を使うときなど) */
+  /** 先に読み込まれていなければならないパックの id(そのパックの武器・編制表を使うときなど) */
   requires: z.array(z.string()).default([]),
 });
 export type PackManifest = z.infer<typeof PackManifestSchema>;
@@ -743,7 +743,7 @@ export interface ModPackInfo {
   /** パックのフォルダの名前 */
   folder: string;
   ok: boolean;
-  /** 誤り(ファイルの場所つき)。ok でも、パックの中のキャンペーン・手引きを外したときの知らせが入ることがある */
+  /** 誤り(ファイルの場所つき)。ok でも、パックの中の戦役・手引きを外したときの知らせが入ることがある */
   errors: string[];
   scenarios: string[];
   campaigns: string[];
@@ -764,7 +764,7 @@ export type TutorialUntil = z.infer<typeof TutorialUntilSchema>;
 export type TutorialStep = z.infer<typeof TutorialStepSchema>;
 export type Tutorial = z.infer<typeof TutorialSchema>;
 
-// ---- 編成エディターの HTTP の口(開発用。サーバーの /api/packs・/api/save) ----
+// ---- 編制エディターの HTTP の口(開発用。サーバーの /api/packs・/api/save) ----
 
 /** data/ のパック1ファイル(ファイルに書かれたままの JSON) */
 export interface PackFile {

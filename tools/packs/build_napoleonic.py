@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-ナポレオン戦争(1805年ごろ)の武器と編成表(data/weapons/napoleonic.json・data/toe/napoleonic.json)を作る。ルールパックは napoleonic。
+ナポレオン戦争(1805年ごろ)の武器と編制表(data/weapons/napoleonic.json・data/toe/napoleonic.json)を作る。ルールパックは napoleonic。
 
     python3 tools/packs/build_napoleonic.py
 
-部隊の単位は旅団(歩兵旅団=大隊4〜6、騎兵旅団=連隊2、砲兵=中隊2)。キャンペーンでは軍団・師団を師団・旅団の集まり(formation)にする。
+部隊の単位は旅団(歩兵旅団=大隊4〜6、騎兵旅団=連隊2、砲兵=中隊2)。戦役では軍団・師団を師団・旅団の集まり(formation)にする。
 武器の威力は汎用のパック(ww1-korea-generic)の物差し:大隊の要素1つ(約700人・耐久100)が「小銃中隊」と同じ耐久で、
 マスケットは小火器より射程が短く当たりにくい(有効100m前後、最大200m)。大砲は直接照準で、300m までのぶどう弾がいちばん強く、
 球形弾は 800〜1,500m まで届く。騎兵のサーベル・槍、歩兵の銃剣は 30〜40m の白兵(肉薄の距離)だけで効く。
@@ -113,5 +113,5 @@ TOES = {
 }
 
 (ROOT / "data/weapons/napoleonic.json").write_text(json.dumps({"id": "napoleonic", "notes": "ナポレオン戦争の武器(仮置き。tools/packs/build_napoleonic.py)", "weapons": WEAPONS}, ensure_ascii=False, indent=2) + "\n")
-(ROOT / "data/toe/napoleonic.json").write_text(json.dumps({"id": "napoleonic", "notes": "ナポレオン戦争の編成表(旅団。仮置き。tools/packs/build_napoleonic.py)", "toes": TOES}, ensure_ascii=False, indent=2) + "\n")
+(ROOT / "data/toe/napoleonic.json").write_text(json.dumps({"id": "napoleonic", "notes": "ナポレオン戦争の編制表(旅団。仮置き。tools/packs/build_napoleonic.py)", "toes": TOES}, ensure_ascii=False, indent=2) + "\n")
 print("wrote napoleonic weapons/toe", len(WEAPONS), len(TOES))

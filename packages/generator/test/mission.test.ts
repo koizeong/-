@@ -179,7 +179,7 @@ describe("偶然の条件のカード", () => {
     }
   });
 
-  it("キャンペーンの築城(fortify)は、坑道陣地も敷け、遭遇戦には効かない", () => {
+  it("戦役の築城(fortify)は、坑道陣地も敷け、遭遇戦には効かない", () => {
     const fortify = { terrain: "cave", level: 5, fallbackLevel: 3, halfWidthM: 500 };
     const g = generateScenario(spec({ mission: "attack-defense", seed: 3 }), data, biomes, packs, { cards: [], fortify });
     expect(g.map.map.legend.Q).toBe("cave");

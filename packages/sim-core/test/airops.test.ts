@@ -41,7 +41,7 @@ describe("要請:即応と予約", () => {
   const sc = load();
   const [a, b] = sc.def.sides.map((x) => x.id) as [string, string];
 
-  it("試合の始めには出撃も要請もなく、霧のフィルタでは自陣営の航空司令部だけ見える", () => {
+  it("戦闘の始めには出撃も要請もなく、霧のフィルタでは自陣営の航空司令部だけ見える", () => {
     const s = sc.start(1);
     for (const st of Object.values(s.airOps!)) {
       expect(st.sorties).toEqual([]);
@@ -361,7 +361,7 @@ describe("基地の天候と予報(AIR5)", () => {
 });
 
 describe("この戦場に回ってくる機(戦闘ごとの運)", () => {
-  it("期待挙動:allotment の幅の内で試合ごとに変わり、同じ種なら同じ。省略すれば全部", () => {
+  it("期待挙動:allotment の幅の内で戦闘ごとに変わり、同じ種なら同じ。省略すれば全部", () => {
     const sc = load((forces) => (forces[0]!.allotment = { min: 0.25, max: 0.75 }));
     const [a, b] = sc.def.sides.map((x) => x.id);
     const shares = [1, 2, 3, 4, 5, 6].map((seed) => sc.start(seed).airOps![`${a}-af`]!.share!);

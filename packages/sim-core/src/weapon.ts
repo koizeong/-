@@ -7,7 +7,7 @@ export const RangeBandSchema = z.object({
   /** 1分あたりの火力(損害ポイント) */
   power: z.number().min(0),
   /**
-   * この距離帯での装甲の貫通力(mm、均質圧延鋼板)。書くと、装甲の厚さ(編成表の armorMm)を持つ目標への効き目が
+   * この距離帯での装甲の貫通力(mm、均質圧延鋼板)。書くと、装甲の厚さ(編制表の armorMm)を持つ目標への効き目が
    * 貫通力 ÷ 装甲 で決まる(ルールパックの combat.penetration)。省略すると、これまでどおり effectiveness.armored だけ
    */
   penetrationMm: z.number().positive().optional(),
@@ -106,7 +106,7 @@ export const WeaponSchema = z
     }
   });
 
-/** 装甲の厚さ(mm、傾斜を含めた実質の厚さ)。編成表の要素の armorMm と同じ形 */
+/** 装甲の厚さ(mm、傾斜を含めた実質の厚さ)。編制表の要素の armorMm と同じ形 */
 export const ArmorMmSchema = z.object({
   front: z.number().positive(),
   side: z.number().positive(),
@@ -147,7 +147,7 @@ export const EQUIPMENT_CATEGORIES = [
 ] as const;
 
 /**
- * 装備品(小銃・機関銃・砲・戦車など1つ1つの品目)。編成表の要素は「人員と装備品の数」で書け、
+ * 装備品(小銃・機関銃・砲・戦車など1つ1つの品目)。編制表の要素は「人員と装備品の数」で書け、
  * 撃つ武器・耐久・装甲は装備品から出す(toe.ts の resolveElement)。
  * weapons:1つあたりに載せている武器(戦車なら主砲1・機関銃2)。hitPoints:車両そのものの耐久(人員の耐久は別に数える)。
  * crew:操作に要る人数(表示用。要素の人員に含めて書く)。armored:撃ち合いで装甲の部分として扱う(戦車・突撃砲など。
@@ -176,7 +176,7 @@ export const WeaponPackSchema = z.object({
   id: z.string().min(1),
   notes: z.string().optional(),
   weapons: z.record(z.string(), WeaponSchema),
-  /** 装備品の一覧(編成表の要素を人員・装備品の数で書くときに使う) */
+  /** 装備品の一覧(編制表の要素を人員・装備品の数で書くときに使う) */
   equipment: z.record(z.string(), EquipmentSchema).optional(),
   /** 人員1人あたりの耐久(装備品で書いた要素の耐久 = 人員 × これ + 車両の耐久)。後ろのパックの値が勝つ */
   personnelHitPoints: z.number().positive().optional(),

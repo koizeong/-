@@ -8,7 +8,7 @@ import type { WeaponPack } from "./weapon.js";
  * 黒色火薬の時代(ナポレオン戦争など)の、硝煙と散兵の幕。ルールパックの combat.smoke・combat.skirmishScreen があるときだけ効く
  */
 
-/** 編成表の武器の硝煙の出かた(武器の smoke を、いちばん近い距離帯の火力で重みづけした平均) */
+/** 編制表の武器の硝煙の出かた(武器の smoke を、いちばん近い距離帯の火力で重みづけした平均) */
 export function toeSmoke(toe: Toe, weapons: WeaponPack): number {
   let total = 0;
   let smoke = 0;

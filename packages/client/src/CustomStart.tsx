@@ -27,7 +27,7 @@ export function CustomStartPanel({
 }: {
   scenario: ScenarioSummary;
   side: string;
-  /** 編成の選択(史実の編成など)。差し替えの元の編成表と点数は、これを当てたもの */
+  /** 編成の選択(史実の編成など)。差し替えの元の編制表と点数は、これを当てたもの */
   preset?: string;
   /** aiAuto:AIの陣営もおまかせ編成にするなら、その方針 */
   onStart: (custom: CustomStart, aiAuto?: string) => void;
@@ -35,7 +35,7 @@ export function CustomStartPanel({
   onClose?: () => void;
   /** 部隊編成の画面に埋め込む(重ねずに出す。見出しと「やめる」を出さず、始めるボタンは「出撃」) */
   inline?: boolean;
-  /** AIの陣営のおまかせ編成を選べる(人間1人 対 AI の試合だけ) */
+  /** AIの陣営のおまかせ編成を選べる(人間1人 対 AI の戦闘だけ) */
   allowAiAuto?: boolean;
 }) {
   const [info, setInfo] = useState<DevelopmentInfo | null>(null);
@@ -177,7 +177,7 @@ export function CustomStartPanel({
         <label className="row">
           AIの陣営:
           <select value={aiAuto} onChange={(e) => setAiAuto(e.target.value)} data-testid="ai-auto">
-            <option value="">元の編成のまま</option>
+            <option value="">元の編制のまま</option>
             {styles.map(([id, x]) => (
               <option key={id} value={id}>
                 おまかせ編成({x.name})

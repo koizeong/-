@@ -14,9 +14,9 @@ import type { Unit } from "./unit.js";
 
 /**
  * 霧のフィルタ(設計ルール3)。サーバーはこれを通したものだけをクライアントに送る。
- * 敵ユニットの本当のIDは出さず、陣営ごとの contactId に置き換える。
+ * 敵部隊の本当のIDは出さず、陣営ごとの contactId に置き換える。
  */
-/** 自軍ユニット。敵の本当のIDを含む内部項目は外す */
+/** 自軍部隊。敵の本当のIDを含む内部項目は外す */
 export type OwnUnitView = Omit<Unit, "inContactWith">;
 
 export interface SideView {
@@ -57,7 +57,7 @@ export interface SideView {
   /** 自陣営が予約した艦砲射撃と、今日の残りの回数 */
   navalMissions: NavalMission[];
   navalLeft: number;
-  /** 自軍ユニットの補給路(ユニットID → 補給路。つながっていたユニットだけ) */
+  /** 自軍部隊の補給路(部隊ID → 補給路。つながっていた部隊だけ) */
   supplyRoutes: Record<string, SupplyRoute>;
   /** 今日の残りの斥候の回数(省略は満タン = ルールパックの patrol.perDay) */
   patrolsLeft?: number;
@@ -268,11 +268,11 @@ export interface SideStrike {
 }
 
 export interface SideReplay {
-  /** 自軍ユニットの軌跡(ユニットIDごと) */
+  /** 自軍部隊の軌跡(部隊IDごと) */
   own: Record<string, TrackPoint[]>;
   /** 敵の軌跡(contactIdごと)。見えていた瞬間の点だけを含む */
   contacts: Record<string, ContactTrackPoint[]>;
-  /** 自軍ユニットのイベントだけ */
+  /** 自軍部隊のイベントだけ */
   events: TurnEvent[];
   /** 両陣営に公開のイベント(目標の奪取など) */
   publicEvents: PublicEvent[];
@@ -294,7 +294,7 @@ export interface SideReplay {
 
 export function replayForSide(result: TurnResult, side: string): SideReplay {
   const { state } = result;
-  // このターンに除去された自軍ユニットの軌跡とイベントも自陣営には見せる
+  // このターンに除去された自軍部隊の軌跡とイベントも自陣営には見せる
   const ownIds = new Set([...state.units, ...result.destroyed].filter((u) => u.side === side).map((u) => u.id));
   const own: SideReplay["own"] = {};
   const contacts: SideReplay["contacts"] = {};

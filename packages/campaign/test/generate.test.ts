@@ -13,8 +13,8 @@ const env: CampaignEnv = {
 const gen = CampaignGeneratorSchema.parse(json("generators/campaigns.json"));
 const make = (size: string, era: string, seed: number) => generateCampaign({ size, era, seed }, gen, env.generator.eras[era]!.sides, Object.keys(env.biomes));
 
-describe("自動生成のキャンペーン", () => {
-  it("ID から作り直せる(同じ ID なら同じキャンペーン)", () => {
+describe("自動生成の戦役", () => {
+  it("ID から作り直せる(同じ ID なら同じ戦役)", () => {
     const spec = { size: "m", era: "generic", seed: 42 };
     expect(parseCampaignSpecId(campaignSpecId(spec))).toEqual(spec);
     expect(parseCampaignSpecId("gencamp:m:generic:x")).toBeNull();
@@ -59,7 +59,7 @@ describe("自動生成のキャンペーン", () => {
       while (!s.result) s = resolveStage(def, s, planStage(def, s, { blue: campaignOrders(def, s, "blue", env), red: campaignOrders(def, s, "red", env) }), env);
       wins[s.result.winner ?? "draw"]!++;
     }
-    console.log("自動生成のキャンペーン AI 同士:", wins);
+    console.log("自動生成の戦役 AI 同士:", wins);
     const n = Number(process.env.CAMP_SEEDS ?? 4);
     expect(wins.blue!).toBeLessThan(n);
     expect(wins.red!).toBeLessThan(n);

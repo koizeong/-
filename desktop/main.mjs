@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * 使うポート。ブラウザの保存(セーブ・キャンペーン)はポートごとに分かれるので、毎回同じポートを使う。
+ * 使うポート。ブラウザの保存(セーブ・戦役)はポートごとに分かれるので、毎回同じポートを使う。
  * ふさがっていれば次の番号を試す(そのときは別の保存場所になる)
  */
 const PREFERRED_PORT = 47321;
@@ -132,7 +132,7 @@ app.whenReady().then(async () => {
       width: 1440,
       height: 900,
       autoHideMenuBar: true,
-      title: "旅団戦術シミュレーション",
+      title: "戦機 STRATAGEM",
       backgroundColor: "#e9e4d6",
       webPreferences: { preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)) },
     });

@@ -126,7 +126,7 @@ function entryTime(task: AirTask, force: AirForce, all: readonly Flight[], units
   return task.onStationSec - distance(entry, stationOf(task, all, ctx)) / speedMps(ctx.toes.toes[sq.toe]!);
 }
 
-/** 1機の耐久(編成表は1機あたり) */
+/** 1機の耐久(編制表は1機あたり) */
 function aircraftHp(toe: Toe): number {
   return Math.max(0.1, toeHitPoints(toe));
 }

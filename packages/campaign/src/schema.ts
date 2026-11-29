@@ -1,13 +1,13 @@
 import { z } from "zod";
 
 /**
- * キャンペーン(作戦の層)のデータ。地域を点、道路・鉄道を線でつないだ作戦地図の上で、師団・旅団(部隊の集まり)を動かす。
+ * 戦役(作戦の層)のデータ。地域を点、道路・鉄道を線でつないだ戦役地図の上で、師団・旅団(部隊の集まり)を動かす。
  * 地域でぶつかると、そこの地形の傾向で戦術の戦闘(連隊規模)を自動生成して戦う。1段階は数日
  */
 
 const id = z.string().min(1);
 
-/** 勝利の条件(キャンペーンの終わりに判定)。region:その地域を自陣営が押さえている。lossRatio:自陣営の損耗率が敵の max 倍以下 */
+/** 勝利の条件(戦役の終わりに判定)。region:その地域を自陣営が押さえている。lossRatio:自陣営の損耗率が敵の max 倍以下 */
 const CampaignConditionSchema = z.discriminatedUnion("type", [
   z.object({ id, type: z.literal("region"), region: id, points: z.number().min(0).default(0) }),
   z.object({ id, type: z.literal("lossRatio"), max: z.number().positive(), points: z.number().min(0).default(0) }),
@@ -39,7 +39,7 @@ export const CampaignDefSchema = z
      */
     weather: z.array(z.object({ stage: z.number().int().min(1), weather: id })).default([]),
     /**
-     * 季節(段階の始めから、次の季節まで続く)。name は作戦地図に出す名前。biomes は地域の地形の傾向の置き換え(例:西欧の農村 → 冬のアルデンヌ)で、
+     * 季節(段階の始めから、次の季節まで続く)。name は戦役地図に出す名前。biomes は地域の地形の傾向の置き換え(例:西欧の農村 → 冬のアルデンヌ)で、
      * 戦術の戦闘の地図を作るときに使う。ground は戦術の戦闘の始めの地面(ぬかるみ・積雪の度合い 0〜1。ルールパックの天候の地面の状態)
      */
     seasons: z
@@ -53,7 +53,7 @@ export const CampaignDefSchema = z
       )
       .default([]),
     /**
-     * 地域。x・y は作戦地図の上の位置(km。表示用)。biome は戦術の戦闘の地形の傾向。
+     * 地域。x・y は戦役地図の上の位置(km。表示用)。biome は戦術の戦闘の地形の傾向。
      * supply はその陣営の補給の源(港・鉄道の終点)。押さえていれば、そこから自陣営の地域をたどって補給が届く
      */
     regions: z.record(
@@ -63,8 +63,8 @@ export const CampaignDefSchema = z
         x: z.number(),
         y: z.number(),
         /**
-         * 作戦地図に描く位置(省略は x・y)。x・y は航空隊の行動半径などの距離(km)に使うので変えず、
-         * 狭い所に地域が集まって重なるキャンペーン(レイテ島など)は、描く位置だけを広げて書く
+         * 戦役地図に描く位置(省略は x・y)。x・y は航空隊の行動半径などの距離(km)に使うので変えず、
+         * 狭い所に地域が集まって重なる戦役(レイテ島など)は、描く位置だけを広げて書く
          */
         mapX: z.number().optional(),
         mapY: z.number().optional(),
@@ -96,7 +96,7 @@ export const CampaignDefSchema = z
     links: z.array(z.object({ a: id, b: id, kind: z.enum(["road", "rail", "track", "sea"]).default("road") })),
     /** 始めの地域の持ち主(書かない地域は誰のものでもない) */
     control: z.record(id, id.nullable()).default({}),
-    /** 師団・旅団。units は隷下の連隊・大隊(戦術の戦闘に出る部隊。編成表のキー) */
+    /** 師団・旅団。units は隷下の連隊・大隊(戦術の戦闘に出る部隊。編制表のキー) */
     formations: z.array(
       z.object({
         id,
@@ -144,7 +144,7 @@ export const CampaignDefSchema = z
     /**
      * 航空隊(飛行団・航空群)。base の航空基地に置き、基地から rangeKm 以内の地域へ戦略の任務(地域の部隊・補給・航空基地への攻撃)に出すか、
      * その範囲の戦闘に出す(戦術の戦闘の司令部コマンドの空襲・近接支援・制空任務などに使える編隊になる)。
-     * fighters・strike は戦闘機・攻撃機の編隊の数。weapon・count は攻撃機の1回の出撃の武器と機数(省略はキャンペーンの rules.air)
+     * fighters・strike は戦闘機・攻撃機の編隊の数。weapon・count は攻撃機の1回の出撃の武器と機数(省略は戦役の rules.air)
      */
     airWings: z
       .array(
@@ -164,7 +164,7 @@ export const CampaignDefSchema = z
            * 届く地域へ海を渡って来る・上陸する敵の増援も自動で狙う。陸の地域への任務はふつうの攻撃
            */
           kamikaze: z.boolean().optional(),
-          /** 海戦に出るときの機種(盤上の航空隊の編成表。省略は naval.landAir の既定) */
+          /** 海戦に出るときの機種(盤上の航空隊の編制表。省略は naval.landAir の既定) */
           navalToes: z.object({ fighter: id.optional(), strike: id.optional(), scout: id.optional() }).optional(),
         }),
       )
@@ -188,7 +188,7 @@ export const CampaignDefSchema = z
         }),
       )
       .default([]),
-    /** 艦隊の艦艇・航空隊の武器と編成表のパック(戦術の編成 era に重ねる)と、海戦の地図の大きさ(km)・長さ */
+    /** 艦隊の艦艇・航空隊の武器と編制表のパック(戦術の編成 era に重ねる)と、海戦の地図の大きさ(km)・長さ */
     naval: z
       .object({
         weapons: z.array(id).default(["naval-generic"]),
@@ -220,7 +220,7 @@ export const CampaignDefSchema = z
         nightGapKm: z.number().positive().default(30),
         squalls: z.number().int().min(0).default(2),
         /**
-         * 陸の航空基地の航空隊が海戦に出るときの、盤上の航空隊の編成表(空母の艦載機と同じ仕組み。飛行場は地図の外に方位と距離で置く)。
+         * 陸の航空基地の航空隊が海戦に出るときの、盤上の航空隊の編制表(空母の艦載機と同じ仕組み。飛行場は地図の外に方位と距離で置く)。
          * 1編隊の機数 aircraftPerGroup(rules.air.airOps があればその機数)。scout は攻撃機のある航空隊に1つ足す索敵機
          */
         landAir: z
@@ -228,10 +228,10 @@ export const CampaignDefSchema = z
           .default({ fighter: "air_fighter_group", strike: "air_torpedo_group", scout: "air_scout_group", aircraftPerGroup: 12 }),
       })
       .optional(),
-    /** 史実の結末(結果の画面で比べる。史実のキャンペーンだけ) */
+    /** 史実の結末(結果の画面で比べる。史実の戦役だけ) */
     historicalOutcome: z.object({ winner: id.nullable(), level: z.enum(["decisive", "limited", "draw"]), summary: z.string() }).optional(),
     victory: z.record(id, z.object({ conditions: z.array(CampaignConditionSchema).default([]), decisive: TierSchema, limited: TierSchema })),
-    /** キャンペーンの決まり(数値は仮置き。キャンペーンごとに変えられる) */
+    /** 戦役の決まり(数値は仮置き。戦役ごとに変えられる) */
     rules: z
       .object({
         /** 補給の届く部隊が、段階ごとに取り戻す戦力(補充)と士気 */
@@ -297,7 +297,7 @@ export const CampaignDefSchema = z
         /** 決定的に負けた側の部隊が、さらに失う戦力の割合(潰走・落伍) */
         decisiveExtraLoss: z.number().min(0).max(1).default(0.1),
         /**
-         * 敵の情報(人間の陣営の作戦地図に出す様子。作戦の AI は使わない)。数値はゲームの手触りのための仮置き。
+         * 敵の情報(人間の陣営の戦役地図に出す様子。作戦の AI は使わない)。数値はゲームの手触りのための仮置き。
          * 見えるのは自軍の師団・旅団のいる地域とその隣、自陣営の地域、飛べる段階なら航空隊の届く地域。外の敵は最後に見た位置を古い情報として出す。
          * 戦力・火力は報告の値の ±spread の幅で出す。misreportChance で報告が low〜high 倍にずれ、misidentifyChance で師団名を取り違え、
          * 段階ごとに phantomChance で、いない敵の部隊の誤報が見える地域の隣に混じる
@@ -356,8 +356,8 @@ export const CampaignDefSchema = z
             ferryFactor: z.number().positive().default(2.5),
             /**
              * 陸の戦闘に出した航空隊を、戦術の戦闘の航空司令部(docs/air-design.md)として渡す。書かなければ前の仕組み(rules.air の編隊)で渡す。
-             * aircraftPerGroup:編隊1つの機数(戦闘機・攻撃機)。fighterToe・strikeToe:機種の編成表。packs:機種の武器・編成表のパック(戦術の編成に重ねる)。
-             * 基地は航空隊の基地の地域(戦場からの距離と方位は作戦地図の位置から)。戦闘に出す割合は航空の命令の share(戦術の戦闘の allotment に min = max で渡す)
+             * aircraftPerGroup:編隊1つの機数(戦闘機・攻撃機)。fighterToe・strikeToe:機種の編制表。packs:機種の武器・編制表のパック(戦術の編成に重ねる)。
+             * 基地は航空隊の基地の地域(戦場からの距離と方位は戦役地図の位置から)。戦闘に出す割合は航空の命令の share(戦術の戦闘の allotment に min = max で渡す)
              */
             airOps: z
               .object({
@@ -395,7 +395,7 @@ export const CampaignDefSchema = z
       if (!sa && !sb && l.kind === "sea") issue(["links", i], `kind "sea" の線は海域につないでください(${l.a}–${l.b})`);
     }
     const hasSea = Object.values(c.regions).some((g) => g.sea);
-    if (hasSea && !c.naval) issue(["naval"], "海域のあるキャンペーンには naval(艦艇のパック)を書いてください");
+    if (hasSea && !c.naval) issue(["naval"], "海域のある戦役には naval(艦艇のパック)を書いてください");
     const unitIds = new Set<string>();
     for (const [i, f] of c.formations.entries()) {
       if (!regions.has(f.region)) issue(["formations", i, "region"], `地域 "${f.region}" がありません`);

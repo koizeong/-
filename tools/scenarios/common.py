@@ -200,7 +200,7 @@ PACKS_1944 = L(
 )
 
 
-# 連隊規模の汎用編成 → 大隊規模の汎用編成(編成表の注記を参照)。(大隊の編成, 数) の並び
+# 連隊規模の汎用編成 → 大隊規模の汎用編成(編制表の注記を参照)。(大隊の編成, 数) の並び
 SPLIT = {
     "infantry_regiment": [("infantry_battalion", 3)],
     "airborne_regiment": [("airborne_battalion", 3)],
@@ -212,7 +212,7 @@ SPLIT = {
 }
 BATTALION_SPACING_M = 500
 # 連隊を大隊に分けるか。手触りの確認で、大隊に分けると部隊が多すぎて扱いきれなかったので、連隊規模に戻した(False)。
-# 大隊の編成表は残してあり、True にすると大隊のシナリオを作れる
+# 大隊の編制表は残してあり、True にすると大隊のシナリオを作れる
 SPLIT_REGIMENTS = False
 
 
@@ -281,7 +281,7 @@ def scaled_command_points(cp, regiments, battalions_):
     return max(1, round(cp * count(battalions_) / max(1, count(regiments))))
 
 
-# 史実の編成(米独1944年のパック data/*/ww2-1944-us-de.json)。汎用の編成表 → 1944年の編成表(陣営ごと)。
+# 史実の編成(米独1944年のパック data/*/ww2-1944-us-de.json)。汎用の編制表 → 1944年の編制表(陣営ごと)。
 # 駆逐大隊は車種がシナリオごとに違うので、シナリオのスクリプトで部隊ごとに書く(overrides)
 HISTORICAL_1944 = {
     ("us", "armored_task_force"): "us_armored_task_force_m4",
@@ -296,8 +296,8 @@ HISTORICAL_1944 = {
 
 def historical_presets(scenario, overrides=None, note=""):
     """
-    シナリオの「史実の編成」の選択(presets.historical)。初めからいる部隊と増援の編成表を、1944年の編成表に替える。
-    overrides:部隊ID → 編成表("" は汎用のまま。1944年の編成表がない・兵器の裏が取れていない部隊)
+    シナリオの「史実の編成」の選択(presets.historical)。初めからいる部隊と増援の編制表を、1944年の編制表に替える。
+    overrides:部隊ID → 編制表("" は汎用のまま。1944年の編制表がない・兵器の裏が取れていない部隊)
     """
     overrides = overrides or {}
     units = {}
@@ -306,7 +306,7 @@ def historical_presets(scenario, overrides=None, note=""):
         if t:
             units[u["id"]] = t
     desc = (
-        "部隊の編成表を米独1944年のもの(武器の貫通力と、戦車・駆逐戦車の装甲厚つき)に替える。"
+        "部隊の編制表を米独1944年のもの(武器の貫通力と、戦車・駆逐戦車の装甲厚つき)に替える。"
         "数値の根拠は docs/research/weapons-1944-us-de.md。汎用の編成より、戦車どうしの撃ち合いで向きと車種の差が大きく出る。"
         "アラクールでは独軍寄りになった(docs/research/validation.md)。" + note
     )
@@ -327,7 +327,7 @@ def historical_presets(scenario, overrides=None, note=""):
     )
 
 
-# 国ごとの実数の編成表(data/toe/us.json・de.json)への読み替え。部隊の型ごと。ないものは米独1944年の編成表(HISTORICAL_1944)のまま
+# 国ごとの実数の編制表(data/toe/us.json・de.json)への読み替え。部隊の型ごと。ないものは米独1944年の編制表(HISTORICAL_1944)のまま
 REAL_1944 = {
     ("us", "armored_task_force"): "us-armd-team-1944",
     ("us", "infantry_regiment"): "us-ir-1944",
@@ -343,9 +343,9 @@ REAL_1944 = {
 
 def real_presets(scenario, overrides=None, note="", packs=None, defaults=True):
     """
-    シナリオの「史実の編成(実数・定数)」の選択(presets.real)。部隊の編成表を、人員と装備品の実数で書いた国ごとの編成表に替える。
-    overrides:部隊ID → 編成表("" は元のまま)。defaults:型ごとの読み替え(REAL_1944、なければ米独1944年の HISTORICAL_1944)も使うか
-    (1944年の米独のシナリオだけ。ほかの年代・国は overrides だけで書く)。packs:武器・編成表のパック(既定は汎用・米独1944年・us・de)
+    シナリオの「史実の編成(実数・定数)」の選択(presets.real)。部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表に替える。
+    overrides:部隊ID → 編制表("" は元のまま)。defaults:型ごとの読み替え(REAL_1944、なければ米独1944年の HISTORICAL_1944)も使うか
+    (1944年の米独のシナリオだけ。ほかの年代・国は overrides だけで書く)。packs:武器・編制表のパック(既定は汎用・米独1944年・us・de)
     """
     overrides = overrides or {}
     units = {}
@@ -360,7 +360,7 @@ def real_presets(scenario, overrides=None, note="", packs=None, defaults=True):
         if t:
             units[u["id"]] = t
     desc = (
-        "部隊の編成表を、人員と装備品の実数で書いた国ごとの編成表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。"
+        "部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。"
         "定数で書いたので、多くの部隊は汎用の編成より人員・火力が多い(実際の兵力は定数より少ない部隊が多い)。"
         "根拠は docs/research/equipment-*.md。" + note
     )
@@ -480,7 +480,7 @@ def output_path(root, default_rel, name):
 def add_air_forces(scenario, forces, drop_old_air=()):
     """
     航空司令部(盤の外の別の指揮系統。docs/air-design.md)をシナリオに足す。機種は汎用(air-generic の gen_air_*)。
-    forces: [(id, 陣営, 名前, 基地までの距離(m), [(飛行隊の id, 名前, 編成表, 機数)], (回ってくる割合の min, max) か None, 覚え書き)]。
+    forces: [(id, 陣営, 名前, 基地までの距離(m), [(飛行隊の id, 名前, 編制表, 機数)], (回ってくる割合の min, max) か None, 覚え書き)]。
     基地の方位は書かない(陣営の部隊の重心の方。sim-core の baseBearing)。
     drop_old_air:前の仕組み(rules.air の攻撃・戦闘機=司令部コマンドの空襲・制空任務)を外す陣営。空輸は残す。
     シナリオと編成の選択(presets)の packs に air-generic を足す

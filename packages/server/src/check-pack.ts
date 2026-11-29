@@ -1,11 +1,11 @@
 /**
  * シナリオパックの確かめ(作る人の道具)。
  *
- *   pnpm pack:check <パックのフォルダ> [ほかのパック…] [--ai <試合数>]
+ *   pnpm pack:check <パックのフォルダ> [ほかのパック…] [--ai <戦闘数>]
  *
  * 読み込み(形・参照・ID の重なり・要るパック)の誤りを、ファイルの場所つきで出す。
  * 通ったパックのシナリオは、両陣営の AI が1ターン目に弾かれる命令を出さないかを見る。
- * --ai を付けると、シナリオごとに AI 同士で何試合か戦わせて、勝率と決着の度合いを出す(重い)。
+ * --ai を付けると、シナリオごとに AI 同士で何戦闘か戦わせて、勝率と決着の度合いを出す(重い)。
  * リポジトリの mods/ のパックも一緒に読むので、requires で同梱のパックを使える。
  * 誤りがあれば終了コード 1
  */
@@ -23,7 +23,7 @@ const aiAt = args.indexOf("--ai");
 const games = aiAt >= 0 ? Number(args[aiAt + 1] ?? 4) : 0;
 const targets = args.filter((a, i) => !a.startsWith("--") && !(aiAt >= 0 && i === aiAt + 1)).map((a) => resolve(cwd, a));
 if (targets.length === 0) {
-  console.error("使い方: pnpm pack:check <パックのフォルダ(pack.json のあるフォルダ。mods のフォルダなら中の全部)> [--ai <試合数>]");
+  console.error("使い方: pnpm pack:check <パックのフォルダ(pack.json のあるフォルダ。mods のフォルダなら中の全部)> [--ai <戦闘数>]");
   process.exit(2);
 }
 // pack.json のあるフォルダはそのパック、ないフォルダは中のパック全部
@@ -75,7 +75,7 @@ for (const m of all.mods.filter((x) => wanted.has(resolve(x.dir)))) {
       const series = runSeries(sc.start, ctx, Array.from({ length: games }, (_, k) => k + 1));
       const rate = sides.map((x) => `${x} ${Math.round((series.winRate[x] ?? 0) * 100)}%`).join("・");
       const loss = sides.map((x) => `${x} ${Math.round((series.decisiveness[x]?.lossShare ?? 0) * 100)}%`).join("・");
-      // 偏り(どちらかの勝率が75%を超える)は、試合が少ないと当てにならないので10戦以上で出す
+      // 偏り(どちらかの勝率が75%を超える)は、戦闘が少ないと当てにならないので10戦以上で出す
       const skew = games >= 10 ? imbalance(series) : [];
       console.log(`    AI 同士 ${games} 戦: 勝率 ${rate}・引き分け ${series.draws}・失った戦力 ${loss}${skew.length ? `  偏り: ${skew.map((x) => x.side).join("・")}` : ""}`);
     }

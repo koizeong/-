@@ -30,14 +30,14 @@ describe("補給路からの補給", () => {
     expect(r.events.some((e) => e.type === "resupplied" && e.unitId === "a")).toBe(true);
   });
 
-  it("道路から遠すぎるユニットには届かない", () => {
+  it("道路から遠すぎる部隊には届かない", () => {
     const r = resolveTurn(game([inf("a", 9500, 8000, { ammo: 0.5 })], [usDepot()]), [], wideCtx);
     expect(unitOf(r.state, "a").ammo).toBe(0.5);
     expect(unitOf(r.state, "a").supplied).toBe(false);
     expect(r.events.some((e) => e.type === "supplyStatus" && e.unitId === "a" && !e.supplied)).toBe(true);
   });
 
-  it("道路の輸送能力は陣営で共有し、経路の短いユニットから使う", () => {
+  it("道路の輸送能力は陣営で共有し、経路の短い部隊から使う", () => {
     // 1ターン(30分)に10トンしか通らない細い道
     const thin = new RoadNetwork(
       unwrap(
@@ -61,7 +61,7 @@ describe("補給路からの補給", () => {
     expect((near - 0.5) * 60).toBeCloseTo(10 * decay);
   });
 
-  it("道路の輸送能力を使い切った後でも、何も要らないユニットの備蓄は NaN にならない(使い切った能力は端数で負になりうる)", () => {
+  it("道路の輸送能力を使い切った後でも、何も要らない部隊の備蓄は NaN にならない(使い切った能力は端数で負になりうる)", () => {
     const thin = new RoadNetwork(
       unwrap(
         parseRoadNetwork({

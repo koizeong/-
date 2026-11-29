@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-ドイツ軍の装備品パックと実数の編成パック(data/weapons/de.json・data/toe/de.json)を作る。
+ドイツ軍の装備品パックと実数の編制パック(data/weapons/de.json・data/toe/de.json)を作る。
 
     python3 tools/packs/build_de.py
 
 汎用のパック(ww1-korea-generic)の後ろに重ねて使う。装備品(小銃・機関銃・迫撃砲・歩兵砲・対戦車砲・砲・戦車・突撃砲・駆逐戦車・装甲車・
-半装軌車)を1つずつの品目にし、編成表の要素は人員と装備品の実数で書く(撃つ武器・耐久・装甲は読み込むときに装備品から出す)。
+半装軌車)を1つずつの品目にし、編制表の要素は人員と装備品の実数で書く(撃つ武器・耐久・装甲は読み込むときに装備品から出す)。
 1丁・1両あたりの威力は tools/packs/equipment_common.py の物差し(docs/research/equipment-calibration.md)。
 根拠と信頼度は docs/research/equipment-de.md。この環境では資料のページを直接読めず、検索結果の要約だけで組み立てた。
 中隊の人員・装備の数の多くは TODO(要裏取り)(KStN の原文を確かめていない)。
@@ -165,7 +165,7 @@ item("de-sdkfz251", "Sd.Kfz. 251 装甲兵員輸送車", "halftrack", Y(1939, 19
 item("de-truck", "トラック(オペル・ブリッツなど)", "truck", Y(1937, 1945), short="トラック")
 
 
-# ---------------------------------------------------------------- 編成表
+# ---------------------------------------------------------------- 編制表
 el = P.el
 toe = P.toe
 
@@ -492,7 +492,7 @@ toe(
     ],
 )
 
-# ---- バストーニュの部隊の大きさの編成表(シナリオの「史実の編成(実数)」で使う。根拠は equipment-de.md の 3節)----
+# ---- バストーニュの部隊の大きさの編制表(シナリオの「史実の編成(実数)」で使う。根拠は equipment-de.md の 3節)----
 # 1944年の戦車連隊(第2装甲師団):パンター大隊・IV号大隊。中隊は自由編成(freie Gliederung)で14両(中:Flames of War の第2装甲師団の解説)。
 # 12月16日の実際の両数は TODO(要裏取り:Jentz『Panzertruppen 2』、Nevenkin『Fire Brigades』)。定数で置く
 toe(
@@ -566,7 +566,7 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_de.py"
 )
 T_NOTES = (
-    "ドイツ軍の実数の編成表(人員・装備品で書く)。1918年・1939〜41年・1944年。根拠は docs/research/equipment-de.md。中隊の人員・装備の数の多くは "
+    "ドイツ軍の実数の編制表(人員・装備品で書く)。1918年・1939〜41年・1944年。根拠は docs/research/equipment-de.md。中隊の人員・装備の数の多くは "
     "TODO(要裏取り)(KStN の原文を確かめていない)。作り直しは tools/packs/build_de.py"
 )
 P.write(W_NOTES, T_NOTES)

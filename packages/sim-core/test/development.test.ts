@@ -17,7 +17,7 @@ describe("点数", () => {
     expect(c("tank_gun")).toBeLessThan(c("td_gun"));
   });
 
-  it("編成表の点数:戦車連隊は歩兵連隊より高い", () => {
+  it("編制表の点数:戦車連隊は歩兵連隊より高い", () => {
     const c = (id: string) => toeCost(toes.toes[id]!, weapons, dev.cost);
     expect(c("infantry_regiment")).toBeGreaterThan(0);
     expect(c("panzer_regiment")).toBeGreaterThan(c("infantry_regiment"));
@@ -54,7 +54,7 @@ describe("連隊テンプレート", () => {
   });
   const bundle = { version: 1 as const, designs: { g88: { name: "88mm砲", archetype: "gun", params: { caliberMm: 88, lengthCal: 56 } } }, templates: { heavy: tpl() } };
 
-  it("開発した武器を載せたテンプレートが、user: の編成表になる(兵科・補給は元の編成表から)", () => {
+  it("開発した武器を載せたテンプレートが、user: の編制表になる(兵科・補給は元の編制表から)", () => {
     const r = unwrap(applyBundle(unwrap(parseCustomBundle(bundle)), dev, weapons, toes, branches));
     expect(r.weapons.weapons["user:g88"]!.name).toBe("88mm砲");
     const t = r.toes.toes["user:heavy"]!;
@@ -143,7 +143,7 @@ describe("配属(中隊単位・戦いの前)", () => {
     const orig = toes.toes["armor_combat_command"]!;
     expect(inf.branch).toBe("infantry");
     expect(inf.elements.some((e) => e.armored && e.name.includes("us-arm"))).toBe(true);
-    // 配属の中隊は元の部隊・兵科・編成表を持つ(地図の印とユニットの欄の内訳に使う)
+    // 配属の中隊は元の部隊・兵科・編制表を持つ(地図の印と部隊の欄の内訳に使う)
     expect(inf.elements.find((e) => e.attachedFrom)!.attachedFrom).toEqual({ unit: "us-arm", branch: "armor", toe: "armor_combat_command" });
     expect(arm.elements[0]!.count).toBe(orig.elements[0]!.count - 1);
     expect(inf.supply.fuelPerKmT).toBeGreaterThan(0);

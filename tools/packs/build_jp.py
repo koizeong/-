@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-日本陸軍の装備品パックと実数の編成パック(data/weapons/jp.json・data/toe/jp.json)を作る。
+日本陸軍の装備品パックと実数の編制パック(data/weapons/jp.json・data/toe/jp.json)を作る。
 
     python3 tools/packs/build_jp.py
 
@@ -72,7 +72,7 @@ item("jp-chihe", "一式中戦車(チヘ)", "tank", Y(1943, 1945), [("jp-type1-t
 item("jp-chinu", "三式中戦車(チヌ)", "tank", Y(1944, 1945), [("jp-type3-75", 1), ("jp-mg-vehicle", 1)], crew=5, hp=HP["medium_tank"], armor={"front": 50, "side": 20, "rear": 20, "turretFront": 50, "turretSide": 25}, specs={"重量 t": 18.8}, desc="九〇式野砲を元にした 75mm を積んだ。側面は 20mm と 25mm の資料があり、薄い方。実戦には出なかったとされる(中)", short="チヌ")
 item("jp-truck", "九四式六輪自動貨車", "truck", Y(1934, 1945), desc="年・名前は TODO(要裏取り)", short="トラック")
 
-# ---------------------------------------------------------------- 編成表
+# ---------------------------------------------------------------- 編制表
 el = P.el
 toe = P.toe
 
@@ -175,7 +175,7 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_jp.py"
 )
 T_NOTES = (
-    "日本陸軍の実数の編成表(人員・装備品で書く)。1941〜42年・1944年。根拠は docs/research/equipment-jp.md。甲・乙の違い、1944年の定数、本部の人員などは "
+    "日本陸軍の実数の編制表(人員・装備品で書く)。1941〜42年・1944年。根拠は docs/research/equipment-jp.md。甲・乙の違い、1944年の定数、本部の人員などは "
     "TODO(要裏取り)。作り直しは tools/packs/build_jp.py"
 )
 P.write(W_NOTES, T_NOTES)

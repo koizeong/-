@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-沖縄戦(アイスバーグ作戦。1945年4月1日〜6月22日)のキャンペーンファイル(v0・概略図)を作る。
+沖縄戦(アイスバーグ作戦。1945年4月1日〜6月22日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_okinawa_1945.py
 
@@ -37,7 +37,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯26.5度で約100km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯26.5度で約100km、緯度1度は約111km)"""
     return round((lon - 127.0) * 100, 1), round((lat - 26.0) * 111, 1)
 
 
@@ -82,7 +82,7 @@ SEA_LINKS = [
     ("chinen", "sea-east"), ("nago", "sea-east"), ("kunigami", "sea-east"), ("kyushu", "sea-kyushu"),
     ("sea-west", "sea-east"), ("sea-west", "sea-north"), ("sea-east", "sea-north"), ("sea-north", "sea-kyushu"),
 ]
-# 作戦地図に描く模式の位置(東が右、北が上。単位は描くためだけのもの)
+# 戦役地図に描く模式の位置(東が右、北が上。単位は描くためだけのもの)
 MAP_LAYOUT = {
     "kyushu": (130, 215), "sea-kyushu": (110, 185), "sea-north": (90, 155),
     "kunigami": (135, 125), "iejima": (35, 128), "motobu": (75, 115), "nago": (110, 103),
@@ -256,7 +256,7 @@ def build():
         x, y = km(lat, lon)
         regions[rid] = L([("name", name), ("x", x), ("y", y), ("biome", F), ("sea", True)])
         control[rid] = owner
-    # 作戦地図に描く位置:南部の地域は十数 km の内に集まり、九州は 550km 北にある。位置関係(南北・東西の並び)を保った模式の配置で描く
+    # 戦役地図に描く位置:南部の地域は十数 km の内に集まり、九州は 550km 北にある。位置関係(南北・東西の並び)を保った模式の配置で描く
     # (x・y は航空隊の距離に使うので変えない)
     for rid, (mx, my) in MAP_LAYOUT.items():
         regions[rid]["mapX"], regions[rid]["mapY"] = mx, my

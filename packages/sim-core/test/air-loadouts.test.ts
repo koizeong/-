@@ -11,8 +11,8 @@ function scenario() {
   return sc.value;
 }
 
-describe("航空機の兵装の積み替え(編成表の air.loadouts。ユーザー判断)", () => {
-  it("読み込むと兵装ごとの編成表ができ、兵装の武器だけが入れ替わる(旋回機銃は残る)", () => {
+describe("航空機の兵装の積み替え(編制表の air.loadouts。ユーザー判断)", () => {
+  it("読み込むと兵装ごとの編制表ができ、兵装の武器だけが入れ替わる(旋回機銃は残る)", () => {
     const { ctx } = scenario();
     const torp = ctx.toes.toes["air_torpedo_group"]!;
     const bomb = ctx.toes.toes["air_torpedo_group@bomb"]!;
@@ -25,7 +25,7 @@ describe("航空機の兵装の積み替え(編成表の air.loadouts。ユー�
     expect(ws).not.toContain("aerial_torpedo");
   });
 
-  it("期待挙動:積み替えを命じた隊は積み替えの間は出られず、時間が経つと兵装の編成表に替わる", () => {
+  it("期待挙動:積み替えを命じた隊は積み替えの間は出られず、時間が経つと兵装の編制表に替わる", () => {
     const sc = scenario();
     const { ctx } = sc;
     let s: GameState = sc.start(1);

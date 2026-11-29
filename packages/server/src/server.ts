@@ -21,7 +21,7 @@ export interface ServerOptions {
   packs?: PackSet;
   defaultScenario: string;
   defaultSide: string;
-  /** data/ のディレクトリ。指定すれば編成エディターの HTTP の口(/api/packs・/api/save)を開く */
+  /** data/ のディレクトリ。指定すれば編制エディターの HTTP の口(/api/packs・/api/save)を開く */
   dataDir?: string;
   /** 手引き(GET /api/tutorials で配る) */
   tutorials?: Tutorial[];
@@ -29,13 +29,13 @@ export interface ServerOptions {
   biomes?: Record<string, Biome>;
   /** 自動生成の任務の決まり。あれば gen: で始まる ID のシナリオを作って遊べる */
   generator?: GeneratorData;
-  /** キャンペーン(/api/campaign*)。指揮する戦闘は camp: で始まる ID のシナリオとして join で遊ぶ */
+  /** 戦役(/api/campaign*)。指揮する戦闘は camp: で始まる ID のシナリオとして join で遊ぶ */
   campaigns?: CampaignSetup;
   /** 戦争モード(/api/war*)。data/wars の戦争 */
   wars?: Map<string, WarDef>;
   /** ビルド済みの画面のディレクトリ。指定すれば /api 以外の GET でその中のファイルを配る(本番用の起動・デスクトップ版) */
   staticDir?: string;
-  /** 編成エディターの HTTP の口(/api/packs・/api/save)を開くか(省略は dataDir があれば開く) */
+  /** 編制エディターの HTTP の口(/api/packs・/api/save)を開くか(省略は dataDir があれば開く) */
   editor?: boolean;
   /** 待ち受けるアドレス(省略はすべて。デスクトップ版は 127.0.0.1) */
   host?: string;
@@ -45,7 +45,7 @@ export interface ServerOptions {
   scenarioPack?: Map<string, { id: string; name: string }>;
 }
 
-/** キャンペーンの指揮する戦闘のシナリオを覚えておく数 */
+/** 戦役の指揮する戦闘のシナリオを覚えておく数 */
 const CAMPAIGN_SCENARIOS = 32;
 
 /** 生成する地図の大きさの上限(m)。重すぎる地図を頼まれないように */
@@ -54,10 +54,10 @@ const MAX_MAP_M = 30000;
 /** 誰もつながっていない部屋を消すまでの時間 */
 const ROOM_IDLE_MS = 60 * 60 * 1000;
 
-/** WebSocket サーバー。接続ごとに 人間1人 対 AI の試合を持つ。同じポートで編成エディターの HTTP の口も受ける */
+/** WebSocket サーバー。接続ごとに 人間1人 対 AI の戦闘を持つ。同じポートで編制エディターの HTTP の口も受ける */
 export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: Server } {
   /** シナリオを探す:data/ のシナリオか、自動生成の ID なら作る(作れなければ undefined) */
-  /** キャンペーンで指揮すると選んだ戦闘のシナリオ(ID → シナリオ。古いものから忘れる) */
+  /** 戦役で指揮すると選んだ戦闘のシナリオ(ID → シナリオ。古いものから忘れる) */
   const campaignScenarios = new Map<string, LoadedScenario>();
   const registerCampaignScenario = (sc: LoadedScenario) => {
     campaignScenarios.delete(sc.def.id);
@@ -122,7 +122,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       }
       const ok = !!sc && sc.def.sides.some((s) => s.id === side);
       res.writeHead(ok ? 200 : 404, { "content-type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify(ok ? scenarioDetail(sc!, side) : { error: sc ? `陣営 "${side}" はこのシナリオにありません` : `シナリオ "${q.get("id")}" がありません` }));
+      res.end(JSON.stringify(ok ? scenarioDetail(sc!, side) : { error: sc ? `陣営 "${side}" はこの作戦にありません` : `シナリオ "${q.get("id")}" がありません` }));
       return;
     }
     // 自動生成マップ:地形の傾向の一覧と、シードから作った地図(確認画面 generator.html)
@@ -170,20 +170,20 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       res.end(JSON.stringify(out));
       return;
     }
-    // 装備編成の画面:シナリオの開発の決まり・武器・編成表・差し替えられる部隊
+    // 装備編成の画面:シナリオの開発の決まり・武器・編制表・差し替えられる部隊
     if (req.method === "GET" && new URL(req.url ?? "/", "http://localhost").pathname === "/api/development") {
       const q = new URL(req.url ?? "/", "http://localhost").searchParams;
       const id = q.get("scenario") ?? opts.defaultScenario;
       const preset = q.get("preset");
       let sc = findScenario(id);
-      // 編成の選択をしているなら、それを当てたシナリオの武器・編成表を渡す
+      // 編成の選択をしているなら、それを当てたシナリオの武器・編制表を渡す
       if (sc && preset && opts.packs) {
         const r = startScenario(sc, opts.packs, "", { preset });
         sc = r.ok ? r.value : undefined;
       }
       const info = sc ? developmentInfo(sc) : null;
       res.writeHead(info ? 200 : 404, { "content-type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify(info ?? { error: sc ? "このシナリオのルールパックでは装備編成ができません" : `シナリオ "${id}" がありません` }));
+      res.end(JSON.stringify(info ?? { error: sc ? "この作戦のルールパックでは装備編成ができません" : `シナリオ "${id}" がありません` }));
       return;
     }
     // オンライン対戦:合言葉の部屋のシナリオと空いている陣営(入る前に装備編成を選ぶため)
@@ -208,7 +208,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       );
       return;
     }
-    // 装備と編制の図鑑:読み込んだ装備品・武器・編成表
+    // 装備と編制の図鑑:読み込んだ装備品・武器・編制表
     if (req.method === "GET" && new URL(req.url ?? "/", "http://localhost").pathname === "/api/catalog") {
       res.writeHead(opts.packs ? 200 : 404, { "content-type": "application/json; charset=utf-8" });
       res.end(JSON.stringify(opts.packs ? catalogOf(opts.packs) : { error: "このサーバーはパックを持っていません" }));
@@ -221,7 +221,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
     }
     if (opts.staticDir && !new URL(req.url ?? "/", "http://localhost").pathname.startsWith("/api/") && serveStatic(req, res, opts.staticDir)) return;
     if (!opts.dataDir || opts.editor === false) return done(false);
-    // 保存したら、これから始まる試合が新しいデータを使うよう、シナリオを読み直す
+    // 保存したら、これから始まる戦闘が新しいデータを使うよう、シナリオを読み直す
     handleEditorRequest(req, res, opts.dataDir, (fresh, packs) => {
       opts.scenarios.clear();
       for (const [k, v] of fresh) opts.scenarios.set(k, v);
@@ -325,7 +325,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       conns.get(room.code)!.set(id, ws);
       send({ type: "roomJoined", code: room.code, token, side: s.side, seat: id, commands: [...s.commands], scenarioName: room.loaded?.def.name ?? findScenario(room.scenarioId)?.def.name ?? room.scenarioId });
     };
-    /** 揃ったら、全員に試合の始まりを送る */
+    /** 揃ったら、全員に戦闘の始まりを送る */
     const welcomeAll = (room: Room) => {
       if (room.started) for (const [id, s] of room.seats) sendTo(room.code, id, welcome(room, s.side));
     };
@@ -336,7 +336,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       try {
         if (msg.type === "createRoom") {
           const scenario = findScenario(msg.scenarioId);
-          if (!scenario) return send({ type: "error", message: `シナリオ "${msg.scenarioId}" がありません` });
+          if (!scenario) return send({ type: "error", message: `作戦 "${msg.scenarioId}" がありません` });
           if (!(TIME_LIMITS as readonly number[]).includes(msg.timeLimitSec)) return send({ type: "error", message: `制限時間は ${TIME_LIMITS.join("・")} 秒から選んでください` });
           // 編成の選択は部屋ごと(両陣営に同じ)。部屋の元のシナリオにする
           const based = msg.preset ? custom(scenario, msg.side, { preset: msg.preset }) : { ok: true as const, value: scenario };
@@ -377,7 +377,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
           const { room, side, id } = seat;
           if (msg.type === "preview") {
             const preview = room.started ? sidePreview(room.loaded!, room.current!, side, msg.unitId, msg.waypoints, msg.moveMode) : null;
-            return send({ type: "preview", requestId: msg.requestId, unitId: msg.unitId, preview, ...(preview ? {} : { error: "そのユニットには命令できません" }) });
+            return send({ type: "preview", requestId: msg.requestId, unitId: msg.unitId, preview, ...(preview ? {} : { error: "その部隊には命令できません" }) });
           }
           if (msg.type === "submitTurn") return room.submit(id, msg.turn, msg.orders, msg.hqCommands, Date.now(), msg.seaOrders ?? []);
           return send({ type: "error", message: "オンライン対戦の部屋では、このメッセージは使えません" });
@@ -386,7 +386,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
           // 続きから:記録を再生して、保存したときの状態に戻す
           if (msg.resume) {
             const scenario = findScenario(msg.resume.scenarioId);
-            if (!scenario) return send({ type: "error", message: `記録のシナリオ "${msg.resume.scenarioId}" がありません` });
+            if (!scenario) return send({ type: "error", message: `記録の作戦 "${msg.resume.scenarioId}" がありません` });
             const started = custom(scenario, msg.resume.side, startOptionsOf(msg.resume));
             if (!started.ok) return send({ type: "error", message: `記録の装備編成で始められません:${started.errors.join(" / ")}` });
             const r = Match.resume(started.value, msg.resume);
@@ -402,7 +402,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
             });
           }
           const scenario = findScenario(msg.scenarioId ?? opts.defaultScenario);
-          if (!scenario) return send({ type: "error", message: `シナリオ "${msg.scenarioId}" がありません` });
+          if (!scenario) return send({ type: "error", message: `作戦 "${msg.scenarioId}" がありません` });
           const side = msg.side ?? opts.defaultSide;
           const how = startOptionsOf(msg);
           const started = custom(scenario, side, how);
@@ -417,7 +417,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
         if (!match) return send({ type: "error", message: "先に join してください" });
         if (msg.type === "preview") {
           const preview = match.preview(msg.unitId, msg.waypoints, msg.moveMode);
-          return send({ type: "preview", requestId: msg.requestId, unitId: msg.unitId, preview, ...(preview ? {} : { error: "そのユニットには命令できません" }) });
+          return send({ type: "preview", requestId: msg.requestId, unitId: msg.unitId, preview, ...(preview ? {} : { error: "その部隊には命令できません" }) });
         }
         if (msg.type !== "submitTurn") return send({ type: "error", message: "このメッセージは使えません" });
         const outcome = match.submit(msg.turn, msg.orders, msg.hqCommands, msg.seaOrders ?? []);

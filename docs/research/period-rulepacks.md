@@ -1,8 +1,8 @@
 # 調査メモ:時代のルールパック(ナポレオン戦争 `napoleonic`・百年戦争 `medieval`)
 
-対象:WWI〜朝鮮戦争の外の時代を、sim-core の核を変えずにルールパック・兵科パック・武器・編成表のデータで表す。
+対象:WWI〜朝鮮戦争の外の時代を、sim-core の核を変えずにルールパック・兵科パック・武器・編制表のデータで表す。
 作り直しは `tools/rulepacks/build_period_rulepacks.py`(出力 `data/rulepacks/{napoleonic,medieval}.json`・`data/branches/{napoleonic,medieval}.json`)、
-武器と編成表は `tools/packs/build_napoleonic.py`・`tools/packs/build_medieval.py`。
+武器と編制表は `tools/packs/build_napoleonic.py`・`tools/packs/build_medieval.py`。
 
 調べ方:**この環境では資料を確かめていない**。数値はすべてゲームの手触りのための仮置き(TODO(要裏取り))。
 出典候補:Nosworthy『With Musket, Cannon and Sword』、Muir『Tactics and the Experience of Battle in the Age of Napoleon』、Haythornthwaite『Weapons and Equipment of the Napoleonic Wars』、
@@ -11,7 +11,7 @@ Strickland & Hardy『The Great Warbow』、DeVries & Smith『Medieval Military T
 ## 0. 仕組み(H0。sim-core と生成器に足したもの)
 
 - 生成器の編成(`data/generators/missions.json` の era)に `rules`・`branches`・`cards`(使える偶然の条件のカード)を書ける。
-  キャンペーンは編成の `rules` を使う(`campaignRulesId`)
+  戦役は編成の `rules` を使う(`campaignRulesId`)
 - 兵科どうしの相性:姿勢の `damageTakenFromBranch`(撃ってきた部隊の兵科ごとの受ける損害の倍率。方陣は騎兵に強く砲兵に弱い)と、
   ルールパックの `combat.pursuitByBranch`(潰走した部隊を撃つときの兵科ごとの倍率=騎兵の追撃)。直接射撃で効く(`combat.ts`)。試験は `packages/sim-core/test/branch-versus.test.ts`
 - AI:600m の内に見分けた敵の兵科が、自分の兵科の取れる姿勢で受ける損害0.5倍以下になるなら、着いた・留まる部隊はその姿勢を取る(方陣・杭・槍の密集。`decide.ts` の `VERSUS_STANCE_*`)。
@@ -32,7 +32,7 @@ Strickland & Hardy『The Great Warbow』、DeVries & Smith『Medieval Military T
 
 兵科:戦列歩兵・軽歩兵・騎兵・軽騎兵・徒歩砲兵(展開が速く、直接射撃が強い)・騎馬砲兵。
 武器:マスケット(50m で 1.0、200m で 0.15)・ライフル・銃剣・サーベル・槍騎兵の槍・カービン・6/12ポンド砲(1200m まで)・榴弾砲(曲射)。
-編成表は旅団(仏・墺・露の戦列・軽歩兵・近衛・胸甲・竜騎・軽騎兵の旅団、砲兵、補給の荷車の列)。
+編制表は旅団(仏・墺・露の戦列・軽歩兵・近衛・胸甲・竜騎・軽騎兵の旅団、砲兵、補給の荷車の列)。
 
 ## 2. 百年戦争(`medieval`)
 
@@ -49,7 +49,7 @@ Strickland & Hardy『The Great Warbow』、DeVries & Smith『Medieval Military T
 
 兵科:重装の兵(下馬)・弓兵・歩兵・騎士・軽騎兵・攻城の砲(25m/分)。
 武器:長弓(曲射、300m まで、甲冑に効きにくい 0.35)・弩・手銃・長柄の斧・槍・騎乗の突撃・軽騎兵の剣・ボンバード(陣地に強い 0.6)。重装の兵・騎士は装甲化率 0.5。
-編成表は「隊」(数百〜千人ほど。英の重装の兵・長弓兵・騎乗の重装の兵・守備隊・攻城の砲、仏の重装の兵・騎士・弩兵・スコットランド兵・市民兵・軽騎兵・砲兵)。
+編制表は「隊」(数百〜千人ほど。英の重装の兵・長弓兵・騎乗の重装の兵・守備隊・攻城の砲、仏の重装の兵・騎士・弩兵・スコットランド兵・市民兵・軽騎兵・砲兵)。
 
 ## 3. 生成器の編成
 
@@ -83,6 +83,6 @@ AI 同士の生成の戦い(遭遇戦・攻撃と防御、シード1〜3):ナポ
 
 - 硝煙(ルールパックの `combat.smoke`、`blackpowder.ts`):撃った部隊に煙がたまる(1分あたり 0.06 × 武器の `smoke` の平均。マスケット1・散兵の射撃0.8・騎銃0.5・大砲2)。
   1分あたり1割の割合で晴れる。撃ち続けると約0.6〜0.7で釣り合う。撃つ側・撃たれる側の煙の多いほうで、火力を最大4割、探知の距離を最大5割下げる
-- 散兵の幕(`combat.skirmishScreen`):編成表の散兵の要素(`skirmishers`)を持つ部隊は、横隊・突撃縦隊・死守・予備のとき、100mより遠くからの射撃の損害を
+- 散兵の幕(`combat.skirmishScreen`):編制表の散兵の要素(`skirmishers`)を持つ部隊は、横隊・突撃縦隊・死守・予備のとき、100mより遠くからの射撃の損害を
   最大4割減らす(幕は散兵の要素が耐久の1割で満ちる)。幕どうしは打ち消し合い、騎兵には効かない。方陣・散開では張らない
 - 散兵の要素:仏の戦列旅団=選抜中隊(約7%)、仏の軽歩兵旅団=散兵の鎖(約21%)、墺の国境歩兵・露の猟兵=約25%、露の戦列=約4%、墺の戦列・近衛=なし

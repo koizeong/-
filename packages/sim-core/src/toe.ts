@@ -4,20 +4,20 @@ import { parseWith, type ParseResult } from "./rulepack.js";
 import { ArmorMmSchema, weaponMaxRange, weaponPenetrationAt, weaponBandAt, weaponPowerAt, type EquipmentCatalog, type Weapon, type WeaponPack } from "./weapon.js";
 
 /**
- * 編成表(TO&E)。ユニットの能力はここと武器データから導出する(設計ルール5)。
+ * 編制表(TO&E)。部隊の能力はここと武器データから導出する(設計ルール5)。
  * 要素(中隊など)の数と、要素ごとの武器・耐久、編成全体の装甲化率を持つ。
  */
 export const ToeElementSchema = z.object({
   name: z.string().min(1),
   count: z.number().int().positive(),
-  /** 1要素あたりの耐久(損害ポイント)。ユニット全体の耐久はこの合計 */
+  /** 1要素あたりの耐久(損害ポイント)。部隊全体の耐久はこの合計 */
   hitPoints: z.number().positive(),
   weapons: z.array(z.object({ weapon: z.string().min(1), count: z.number().int().positive() })),
   /**
-   * 装甲の要素(戦車中隊など)。どれかの要素に true があると、その編成表は「装甲の部分」と「非装甲の部分」を分けて持つ:
+   * 装甲の要素(戦車中隊など)。どれかの要素に true があると、その編制表は「装甲の部分」と「非装甲の部分」を分けて持つ:
    * 撃たれると武器の効果(非装甲・装甲)に応じてそれぞれが減り、減った部分の武器は撃てなくなる。
    * 機関銃は随伴歩兵を削れても戦車は削れず、歩兵がいなくなった戦車連隊には対戦車の武器しか効かない。
-   * どの要素にもなければ、編成表の armorRatio で按分する(半装軌車の歩兵など、要素を分けられないもの)
+   * どの要素にもなければ、編制表の armorRatio で按分する(半装軌車の歩兵など、要素を分けられないもの)
    */
   armored: z.boolean().optional(),
   /**
@@ -67,7 +67,7 @@ export const ToeSchema = z.object({
    * 省略は兵科の決まりのまま(例:米の戦車駆逐大隊は、駆逐戦車でも歩兵へ配属できる=史実の分散)
    */
   attachable: z.boolean().optional(),
-  /** 携行備蓄の上限と燃料消費。装備編成の「補給量スロット」ができるまでは編成表に直接書く */
+  /** 携行備蓄の上限と燃料消費。装備編成の「補給量スロット」ができるまでは編制表に直接書く */
   supply: z
     .object({
       ammoCapacityT: z.number().min(0),
@@ -101,7 +101,7 @@ export const ToeSchema = z.object({
    */
   fireControlRadar: z.object({ rangeM: z.number().positive(), hitMultiplier: z.number().min(0).max(1).optional(), rangingMultiplier: z.number().positive().optional() }).optional(),
   /**
-   * 1隻の艦(艦級)。艦艇を1隻ずつのユニットにするときに書く(戦隊はシナリオの上級部隊 formations で組む)。
+   * 1隻の艦(艦級)。艦艇を1隻ずつの部隊にするときに書く(戦隊はシナリオの上級部隊 formations で組む)。
    * type:艦種(戦艦・重巡など。表示と AI の判断に使う)。beltMm・deckMm・turretMm:舷側・甲板・砲塔の装甲の厚さ。
    * batteries:砲・発射管の群れ。guns は門数(発射管の数)、bow・beam・stern は艦首・片舷・艦尾の方向へ向けられる数。
    * 群れに書いた武器は、撃つ方位の数だけ撃つ(要素の武器の数の代わり)。群れに書かない武器(対空など)は、要素の数のまま
@@ -127,7 +127,7 @@ export const ToeSchema = z.object({
       /** 夜の見張り:暗いとき(naval.sighting.darkBelow 以下)の、艦を目で見つける距離の倍率(訓練された見張り員と夜用の双眼鏡。省略は1) */
       nightLookout: z.number().positive().default(1),
       /**
-       * 艦載の水上偵察機(戦艦・巡洋艦のカタパルトから出す索敵機)。toe は水偵の航空隊の編成表(機数はその編成表の機の数)。
+       * 艦載の水上偵察機(戦艦・巡洋艦のカタパルトから出す索敵機)。toe は水偵の航空隊の編制表(機数はその編制表の機の数)。
        * シナリオを読むとき、この艦を母艦にした航空隊「艦の ID~fp」を自動で載せる(シナリオに同じ ID があれば足さない)
        */
       floatplanes: z.object({ toe: z.string().min(1) }).optional(),
@@ -156,7 +156,7 @@ export const ToeSchema = z.object({
   /** 国(図鑑で分ける。de・us・jp・uk など。ID の頭から分からない航空隊に書く。省略は ID の頭から) */
   nation: z.string().min(1).optional(),
   /**
-   * 航空隊(盤上のユニット)。母艦か陸の飛行場から、目標を指すと飛んで行って攻撃し、帰って再発進の準備をする。
+   * 航空隊(盤上の部隊)。母艦か陸の飛行場から、目標を指すと飛んで行って攻撃し、帰って再発進の準備をする。
    * role:fighter=戦闘機(敵の航空隊と空戦する)・strike=攻撃機(艦艇・部隊を攻撃する)・scout=索敵機。
    * speedMpm:巡航の速さ(m/分)。radiusM:行動半径(m。基地から目標までの距離の上限)。visionM:空から見つけられる距離(m)。
    * payloadT:輸送機1機で空輸できる量(トン。航空司令部の空輸)
@@ -169,8 +169,8 @@ export const ToeSchema = z.object({
       visionM: z.number().positive().optional(),
       payloadT: z.number().min(0).optional(),
       /**
-       * 選べる兵装(1機あたりの武器)と、積み替えにかかる時間(分)。最初の兵装がこの編成表の兵装。
-       * シナリオを読むと、ほかの兵装の編成表「ID@兵装」ができる(loadouts.ts の expandLoadouts)。
+       * 選べる兵装(1機あたりの武器)と、積み替えにかかる時間(分)。最初の兵装がこの編制表の兵装。
+       * シナリオを読むと、ほかの兵装の編制表「ID@兵装」ができる(loadouts.ts の expandLoadouts)。
        * 兵装を替えると、どの兵装にも出てこない武器(機銃など)は残し、兵装の武器だけを入れ替える
        */
       loadouts: z
@@ -184,7 +184,7 @@ export const ToeSchema = z.object({
         )
         .min(2)
         .optional(),
-      /** 読み込みで付く:この編成表の兵装(loadouts の id)と、兵装を替える前の元の編成表の ID */
+      /** 読み込みで付く:この編制表の兵装(loadouts の id)と、兵装を替える前の元の編制表の ID */
       loadout: z.string().optional(),
       baseToe: z.string().optional(),
     })
@@ -219,7 +219,7 @@ export type Toe = z.infer<typeof ToeSchema>;
 export type ToePack = z.infer<typeof ToePackSchema>;
 
 /**
- * 編成表のパックを読む。人員・装備品で書いた要素は、装備品の一覧(catalog)から武器・耐久・装甲を出す。
+ * 編制表のパックを読む。人員・装備品で書いた要素は、装備品の一覧(catalog)から武器・耐久・装甲を出す。
  * 装備品を使うのに catalog を渡さなければ誤り
  */
 export function parseToePack(input: unknown, catalog?: EquipmentCatalog): ParseResult<ToePack> {
@@ -290,7 +290,7 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
 }
 
 /**
- * 装甲の要素が耐久に占める割合(装甲の部分と非装甲の部分を分けて持つ編成表だけ)。分けない編成表は null
+ * 装甲の要素が耐久に占める割合(装甲の部分と非装甲の部分を分けて持つ編制表だけ)。分けない編制表は null
  */
 export function toeArmoredShare(toe: Toe): number | null {
   if (!toe.elements.some((e) => e.armored)) return null;
@@ -344,7 +344,7 @@ export interface ArmorPlate {
 
 const armorCache = new WeakMap<Toe, ArmorPlate[] | null>();
 /**
- * 編成表の装甲の要素ごとの厚さ(正面・側面・背後)と重み。どの要素にも書かれていなければ null。
+ * 編制表の装甲の要素ごとの厚さ(正面・側面・背後)と重み。どの要素にも書かれていなければ null。
  * 厚さは平均しない(パンターとIV号の混成なら、75mm砲はIV号だけを抜く。平均の厚さでは両方とも抜きにくくなってしまう)
  */
 export function toeArmorPlates(toe: Toe): ArmorPlate[] | null {

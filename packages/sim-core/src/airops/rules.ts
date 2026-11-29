@@ -5,7 +5,7 @@ import { z } from "zod";
  * 数値はすべてデータに置く(仮置きは TODO(要裏取り))
  */
 
-/** 機種の役割(編成表の air.role)。strike・scout は海の盤上の航空隊のもの */
+/** 機種の役割(編制表の air.role)。strike・scout は海の盤上の航空隊のもの */
 export const AIR_ROLES = ["fighter", "fighterBomber", "diveBomber", "attack", "bomber", "recon", "transport", "strike", "scout"] as const;
 export type AirRole = (typeof AIR_ROLES)[number];
 
@@ -120,7 +120,7 @@ export const AirOpsRulesSchema = z.object({
   /** 飛べる昼の長さ(分)。1機が1日に回れる回数(昼 ÷ 1回の出撃の時間)と、武装偵察を1日に散らすのに使う。省略は回数の計算に使わない */
   flyingDayMinutes: z.number().positive().optional(),
   /**
-   * 行動半径(ユーザー判断)。基地までの距離が機種の行動半径(編成表の air.radiusM。飛行隊の radiusM で書き換えられる)を超える飛行隊は出せない。
+   * 行動半径(ユーザー判断)。基地までの距離が機種の行動半径(編制表の air.radiusM。飛行隊の radiusM で書き換えられる)を超える飛行隊は出せない。
    * 行動半径の fullStationShare までは空域に役割の stationMinutes いられ、そこから行動半径までは minStationShare まで短くなる(燃料の残り)
    */
   range: z
@@ -150,7 +150,7 @@ export type AirOpsRules = z.infer<typeof AirOpsRulesSchema>;
 
 /**
  * シナリオの航空司令部(盤の外。陣営ごと)。攻撃機は地上の要請(即応・予約)でだけ飛び、戦闘機は護衛と迎撃に自動で出る。
- * bases:基地。distanceM は戦場(地図の真ん中)までの距離(m)。squadrons:飛行隊(機種の編成表・機数・練度・基地)。
+ * bases:基地。distanceM は戦場(地図の真ん中)までの距離(m)。squadrons:飛行隊(機種の編制表・機数・練度・基地)。
  * requestsPerDay:地上の指揮官が出せる要請の1日の枠(指揮ポイントとは別。省略は枠なし)
  */
 export const AirForceSchema = z.object({
@@ -201,7 +201,7 @@ export const AirForceSchema = z.object({
   requestsPerDay: z.number().int().min(0).optional(),
   /**
    * この戦場に回ってくる割合(戦闘ごとの運。ユーザー判断)。航空軍団は戦線全体を受け持つので、飛行隊の機数のうちこの戦場に使えるのは一部。
-   * 試合の始めに min〜max から引く(試合の種で決まり、主の乱数列は使わない)。省略は全部。キャンペーンの戦闘では、作戦の層で決めた値を min = max で渡す
+   * 戦闘の始めに min〜max から引く(戦闘の種で決まり、主の乱数列は使わない)。省略は全部。戦役の戦闘では、作戦の層で決めた値を min = max で渡す
    */
   allotment: z.object({ min: z.number().min(0).max(1), max: z.number().min(0).max(1) }).refine((a) => a.min <= a.max, "allotment.min は max 以下").optional(),
   /** 出典・仮置きの覚え書き */

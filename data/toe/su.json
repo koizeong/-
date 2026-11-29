@@ -1,6 +1,6 @@
 {
   "id": "su",
-  "notes": "ソ連軍の実数の編成表(人員・装備品で書く)。1942〜43年・1944〜45年。根拠は docs/research/equipment-su.md。中隊・大隊の装備の数の多くは TODO(要裏取り)(shtat の原文を確かめていない)。作り直しは tools/packs/build_su.py",
+  "notes": "ソ連軍の実数の編制表(人員・装備品で書く)。1942〜43年・1944〜45年。根拠は docs/research/equipment-su.md。中隊・大隊の装備の数の多くは TODO(要裏取り)(shtat の原文を確かめていない)。作り直しは tools/packs/build_su.py",
   "toes": {
     "su-rifle-regt-1942": {
       "name": "狙撃兵連隊(ソ1942〜43)",

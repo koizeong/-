@@ -1,7 +1,7 @@
 # プロホロフカ 1943年7月12日(シナリオ prokhorovka-1943-07-12 の根拠)
 
 `tools/scenarios/build_prokhorovka_1943_07_12.py` が `data/scenarios/prokhorovka-1943-07-12.json` を作る。v0・概略図。
-部隊は国ごとの実数の編成表(定数。`equipment-de.md`・`equipment-su.md`)をそのまま使う。調べ方:WebSearch の要約だけ。
+部隊は国ごとの実数の編制表(定数。`equipment-de.md`・`equipment-su.md`)をそのまま使う。調べ方:WebSearch の要約だけ。
 
 ## 1. 地図
 
@@ -17,7 +17,7 @@
 
 ## 2. 部隊
 
-| 部隊 | 編成表 | 根拠・信頼度 |
+| 部隊 | 編制表 | 根拠・信頼度 |
 |---|---|---|
 | ソ連第18・第29戦車軍団の旅団(各3) | `su-tank-bde-1942`(T-34 32・T-70 21・自動車化狙撃兵大隊) | 2個軍団が主攻(中:[warhistory.org](https://warhistory.org/article/prokhorovka-the-unknown-clash-of-the-great-patriotic-war))。軍団の両数は 18TC 187両・29TC 216両とする出典のない書き込みと、29TC 約170両とする Nipe がある。チャーチルは入れていない |
 | 第1446自走砲連隊 | `su-sp-regt-su76` | 5親衛戦車軍に SU-76・SU-122 が32両(中)。SU-122 は入れていない |

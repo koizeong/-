@@ -201,7 +201,7 @@ function hash(s: string): number {
  * 入力に敵の本当の位置は含まれない(視界のチートをしない)。同じ入力からは同じ出力になる。
  */
 export function decide(fullView: SideView, baseCtx: SimContext, baseConfig: AiConfig = DEFAULT_AI, seed = 0): AiDecision {
-  // 架空の指揮官は試合の種で付け直したもの(解決と同じ顔ぶれ)
+  // 架空の指揮官は戦闘の種で付け直したもの(解決と同じ顔ぶれ)
   const ctx = seededCommanders(baseCtx, fullView.commanderSeed);
   // 指揮官の個性:陣営の最上位の指揮官の気性で、慎重さが動く(猛将は攻め、慎重な人は守る)
   const lean = commanderAiCaution(fullView.side, ctx);
@@ -298,7 +298,7 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
     }
     if (action.kind === "flank") assigned.set(`flank:${action.flank}`, (assigned.get(`flank:${action.flank}`) ?? 0) + 1);
     // 夜:夜間行動は成否にかかわらず士気を大きく削るので、夜襲と、敵のいない目標の確保にだけ使う。
-    // ほかのユニットは命令を出さずに休ませる(夜は夜間行動命令を出したユニットしか動かない)
+    // ほかの部隊は命令を出さずに休ませる(夜は夜間行動命令を出した部隊しか動かない)
     if (view.phase === "night" && !(action.kind === "engage" || (action.kind === "seize" && u.morale >= 0.7))) continue;
     // 待ち伏せ:伏撃の姿勢でまだ撃っていない部隊は、近くに知っている敵か敵の持つ目標があれば、その場で待つ(下がるときを除く)。
     // 撃って居場所が知れたら(revealed)、次のターンから動ける(ヴィレル=ボカージュのティーガーは、待ち伏せを捨てて縦隊で出ていった)

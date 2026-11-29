@@ -1,6 +1,6 @@
 {
   "id": "us",
-  "notes": "米軍の実数の編成表(人員・装備品で書く)。1918年・1944〜45年・1950年。根拠は docs/research/equipment-us.md。中隊の小銃・カービンの数などの多くは TODO(要裏取り)(T/O&E の装備表の原文を確かめていない)。作り直しは tools/packs/build_us.py",
+  "notes": "米軍の実数の編制表(人員・装備品で書く)。1918年・1944〜45年・1950年。根拠は docs/research/equipment-us.md。中隊の小銃・カービンの数などの多くは TODO(要裏取り)(T/O&E の装備表の原文を確かめていない)。作り直しは tools/packs/build_us.py",
   "toes": {
     "us-ir-1944": {
       "name": "歩兵連隊(米1944)",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-イタリアの防衛線(グスタフ線・アンツィオ〜ローマ。1944年1月17日〜6月5日)のキャンペーンファイル(v0・概略図)を作る。
+イタリアの防衛線(グスタフ線・アンツィオ〜ローマ。1944年1月17日〜6月5日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_italy_1944.py
 
@@ -12,7 +12,7 @@
 5月23日にアンツィオから出て、6月4日にローマに入った。
 根拠と残りの裏取りは docs/research/italy-1944.md。この環境では資料を確かめられず、一般に知られた経過の概略から組み立てた。
 
-部隊の単位:ノルマンディー・バルジと同じく、1個の部隊をおおよそ1個師団。装甲・機甲師団は2部隊。英連邦・仏・ポーランドの部隊は米の編成表で代える。
+部隊の単位:ノルマンディー・バルジと同じく、1個の部隊をおおよそ1個師団。装甲・機甲師団は2部隊。英連邦・仏・ポーランドの部隊は米の編制表で代える。
 編成は生成器の「1944年の米独」。師団の数・位置・着いた日の多くは TODO(要裏取り)
 (出典候補:Blumenson『Salerno to Cassino』・Fisher『Cassino to the Alps』(米陸軍公刊戦史)、Molony『The Mediterranean and Middle East』第5・6巻(英公刊戦史)、
 Ellis『Cassino: The Hollow Victory』、D'Este『Fatal Decision: Anzio and the Battle for Rome』)。
@@ -37,7 +37,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯41.5度で約83km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯41.5度で約83km、緯度1度は約111km)"""
     return round((lon - 12.0) * 83, 1), round((lat - 40.5) * 111, 1)
 
 

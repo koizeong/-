@@ -1,6 +1,6 @@
 {
   "id": "roc",
-  "notes": "中国国民革命軍の実数の編成表(1944年)。根拠は docs/research/equipment-roc.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_roc.py",
+  "notes": "中国国民革命軍の実数の編制表(1944年)。根拠は docs/research/equipment-roc.md。数はほぼすべて TODO(要裏取り)。作り直しは tools/packs/build_roc.py",
   "toes": {
     "roc-ir-1944": {
       "name": "歩兵連隊(国民政府軍1944)",

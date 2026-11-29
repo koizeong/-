@@ -77,7 +77,7 @@ describe("シナリオパック(MOD)", () => {
 });
 
 describe("見本のパック(docs/modding/sample-pack)", () => {
-  it("誤りなく読み込め、パックの中の編成表をシナリオが使える", () => {
+  it("誤りなく読み込め、パックの中の編制表をシナリオが使える", () => {
     const sample = fileURLToPath(new URL("../../../docs/modding/sample-pack/", import.meta.url));
     const { packs, scenarios } = loadDataDir(dataDir);
     const { mods } = loadMods([sample], packs, scenarios);

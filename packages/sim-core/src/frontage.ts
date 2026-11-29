@@ -4,13 +4,13 @@ import { stanceOf } from "./stance.js";
 import type { Unit } from "./unit.js";
 
 /**
- * 正面幅。展開済みのユニットは「点」ではなく、正面(facing)に対して横に伸びた帯(線分)を受け持つ。
- * 幅は編成表(frontageM)で決まり、戦力が frontage.reducedBelowStrength を割ると reducedMultiplier 倍に縮む。
- * 縦隊・展開途中のユニットは点として扱う(幅0)。
+ * 正面幅。展開済みの部隊は「点」ではなく、正面(facing)に対して横に伸びた帯(線分)を受け持つ。
+ * 幅は編制表(frontageM)で決まり、戦力が frontage.reducedBelowStrength を割ると reducedMultiplier 倍に縮む。
+ * 縦隊・展開途中の部隊は点として扱う(幅0)。
  * 距離・向き・見通しは、帯の上でいちばん近い点どうしで測る(幅0なら今までどおり中心どうし)
  */
 
-/** 帯を持つもの(ユニットそのもの、または阻止圏の写し) */
+/** 帯を持つもの(部隊そのもの、または阻止圏の写し) */
 export interface Front {
   pos: Vec2;
   facing: number;
@@ -18,7 +18,7 @@ export interface Front {
   width: number;
 }
 
-/** ユニットの正面幅(m) */
+/** 部隊の正面幅(m) */
 export function frontageOf(u: Unit, ctx: SimContext): number {
   if (u.formation !== "deployed") return 0;
   const base = ctx.toes.toes[u.toe]?.frontageM ?? 0;
@@ -126,12 +126,12 @@ export function frontDistance(a: Front, b: Front): number {
   return distance(p, q);
 }
 
-/** 2つのユニットの帯のいちばん近い点の組 [a 側, b 側] */
+/** 2つの部隊の帯のいちばん近い点の組 [a 側, b 側] */
 export function unitClosestPoints(a: Unit, b: Unit, ctx: SimContext): [Vec2, Vec2] {
   return closestFrontPoints(frontOf(a, ctx), frontOf(b, ctx));
 }
 
-/** 2つのユニットの距離(帯どうし) */
+/** 2つの部隊の距離(帯どうし) */
 export function unitDistance(a: Unit, b: Unit, ctx: SimContext): number {
   const [p, q] = unitClosestPoints(a, b, ctx);
   return distance(p, q);

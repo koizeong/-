@@ -26,7 +26,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 /**
- * 編成エディター(mod・シナリオ作者向けの道具)。data/ の編成表と武器を編集し、ゲームと同じ関数で導いた値をその場で見せる。
+ * 編制エディター(mod・作戦作者向けの道具)。data/ の編制表と武器を編集し、ゲームと同じ関数で導いた値をその場で見せる。
  * 保存はサーバーが検証してから data/ に書く(localhost から・開発時だけ)。ダウンロードもできる
  */
 
@@ -121,7 +121,7 @@ export function Editor() {
       .then((p) => {
         const r = parseRulePack(p.rules[0]?.pack);
         if (!r.ok) throw new Error(`ルールパックが読めません: ${r.errors[0]}`);
-        // 兵科は全パックを1つにまとめる(編成表はどの兵科パックの兵科も指せる)
+        // 兵科は全パックを1つにまとめる(編制表はどの兵科パックの兵科も指せる)
         const bs = p.branches.map((b) => parseBranchPack(b.pack)).flatMap((b) => (b.ok ? [b.value] : []));
         setRules(r.value);
         setBranches({ id: "*", branches: Object.assign({}, ...bs.map((b) => b.branches)) });
@@ -141,7 +141,7 @@ export function Editor() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  // 全武器パックの武器(1つずつ検証し、通ったものだけ。編成表の導出値に使う)
+  // 全武器パックの武器(1つずつ検証し、通ったものだけ。編制表の導出値に使う)
   const weapons: WeaponPack = useMemo(() => {
     const all: Record<string, Weapon> = {};
     const equipment: Record<string, Equipment> = {};
@@ -158,7 +158,7 @@ export function Editor() {
     return { id: "*", weapons: all, equipment };
   }, [weaponFiles]);
 
-  // 全編成表(比較・武器の使われ方に使う)
+  // 全編制表(比較・武器の使われ方に使う)
   const allToes = useMemo(() => {
     const out: { file: string; id: string; toe: Toe }[] = [];
     for (const f of toeFiles)
@@ -207,7 +207,7 @@ export function Editor() {
       p[entriesKey][id] =
         tab === "toe"
           ? {
-              name: "新しい編成",
+              name: "新しい編制",
               branch: firstBranch,
               armorRatio: 0,
               frontageM: 1000,
@@ -232,7 +232,7 @@ export function Editor() {
     if (tab === "weapons") {
       const u = usedBy(sel);
       const names = u.slice(0, 4).map((x) => x.toe).join("・") + (u.length > 4 ? ` ほか${u.length - 4}つ` : "");
-      if (u.length) return setStatus({ ok: false, lines: [`武器 ${sel} は ${names} が使っているので消せません。先に編成表から外してください`] });
+      if (u.length) return setStatus({ ok: false, lines: [`武器 ${sel} は ${names} が使っているので消せません。先に編制表から外してください`] });
     }
     if (!confirm(`${sel} を消しますか?(保存するまでファイルは変わりません)`)) return;
     update((p) => delete p[entriesKey][sel]);
@@ -240,7 +240,7 @@ export function Editor() {
   };
   const rename = (next: string) => {
     if (!sel || !next || next === sel || next in entries || !/^[a-z0-9_]+$/.test(next)) return;
-    if (tab === "weapons" && usedBy(sel).length) return setStatus({ ok: false, lines: [`武器 ${sel} は編成表が使っているので、IDを変えられません(名前は変えられます)`] });
+    if (tab === "weapons" && usedBy(sel).length) return setStatus({ ok: false, lines: [`武器 ${sel} は編制表が使っているので、IDを変えられません(名前は変えられます)`] });
     update((p) => {
       // 並び順を保ったまま、キーだけを変える
       p[entriesKey] = Object.fromEntries(Object.entries(p[entriesKey]).map(([k, v]) => [k === sel ? next : k, v]));
@@ -255,7 +255,7 @@ export function Editor() {
     const body = (await r.json()) as SaveResponse;
     if (body.ok) {
       setFiles((fs) => fs.map((f, i) => (i === fi ? { ...f, saved: JSON.stringify(f.pack) } : f)));
-      setStatus({ ok: true, lines: [`data/${tab}/${current.file} に保存しました。これから始める試合から使われます`] });
+      setStatus({ ok: true, lines: [`data/${tab}/${current.file} に保存しました。これから始める戦闘から使われます`] });
     } else setStatus({ ok: false, lines: body.errors });
   };
   const fileDirty = current ? JSON.stringify(current.pack) !== current.saved : false;
@@ -264,8 +264,8 @@ export function Editor() {
   return (
     <div className="editor">
       <header className="topbar">
-        <b>編成エディター</b>
-        <span className="muted">史実の編成は推測で埋めず、分からない値は notes に TODO(要裏取り) と出典の候補を書いてください</span>
+        <b>編制エディター</b>
+        <span className="muted">史実の編制は推測で埋めず、分からない値は notes に TODO(要裏取り) と出典の候補を書いてください</span>
         <span className="spacer" />
         <a href="/">ゲームへ</a>
       </header>
@@ -273,7 +273,7 @@ export function Editor() {
         <nav className="ed-list">
           <div className="tabs">
             <button className={tab === "toe" ? "on" : ""} onClick={() => setTab("toe")}>
-              編成表
+              編制表
             </button>
             <button className={tab === "weapons" ? "on" : ""} onClick={() => setTab("weapons")}>
               武器
@@ -399,7 +399,7 @@ function savedEntry(f: FileDraft | undefined, key: string, id: string): Draft | 
   return saved === undefined ? null : saved;
 }
 
-/** 編成表1つの参照と整合の誤り(スキーマを満たしていなければ、スキーマの誤りの方に任せる) */
+/** 編制表1つの参照と整合の誤り(スキーマを満たしていなければ、スキーマの誤りの方に任せる) */
 function issuesOfToe(draft: Draft, weapons: WeaponPack, branches: BranchPack): DataIssue[] {
   const r = ToeSchema.safeParse(draft);
   return r.success ? checkToe(r.data, weapons, branches) : [];
@@ -429,7 +429,7 @@ function IdField({ id, onRename }: { id: string; onRename: (next: string) => voi
   return (
     <label className="field">
       ID
-      <input value={v} onChange={(e) => setV(e.target.value)} onBlur={() => onRename(v.trim())} title="英小文字・数字・_ だけ。シナリオから参照する名前なので、使われているものを変えるとシナリオが読めなくなります" />
+      <input value={v} onChange={(e) => setV(e.target.value)} onBlur={() => onRename(v.trim())} title="英小文字・数字・_ だけ。作戦から参照する名前なので、使われているものを変えると作戦が読めなくなります" />
     </label>
   );
 }
@@ -438,7 +438,7 @@ function ToeForm({ id, toe, branches, weapons, issues, onChange, onRename }: { i
   const weaponIds = Object.keys(weapons.weapons);
   return (
     <div className="form">
-      <h3>編成表</h3>
+      <h3>編制表</h3>
       <div className="grid">
         <IdField id={id} onRename={onRename} />
         <label className="field">
@@ -648,7 +648,7 @@ function ToeStats({ toe, saved, weapons, branches, rules, compareId, setCompareI
     <section>
       <h3>導き出される値(満員のとき)</h3>
       <label className="field">
-        比べる編成表
+        比べる編制表
         <select value={compareId} onChange={(e) => setCompareId(e.target.value)}>
           <option value="">なし</option>
           {saved && <option value={SAVED}>保存してある内容(編集前)</option>}
@@ -694,7 +694,7 @@ function ToeStats({ toe, saved, weapons, branches, rules, compareId, setCompareI
           />
         </>
       )}
-      <p className="muted">実線=非装甲の目標、破線=装甲の目標{o ? "、灰色=比べる編成表" : ""}。火力は損害ポイント/分(戦力・補正をかける前)。</p>
+      <p className="muted">実線=非装甲の目標、破線=装甲の目標{o ? "、灰色=比べる編制表" : ""}。火力は損害ポイント/分(戦力・補正をかける前)。</p>
     </section>
   );
 }
@@ -778,7 +778,7 @@ function WeaponForm({ id, weapon, issues, usedBy, onChange, onRename }: { id: st
       >
         + 射程帯
       </button>
-      <p className="muted">使っている編成表:{usedBy.length ? usedBy.join("・") : "なし"}</p>
+      <p className="muted">使っている編制表:{usedBy.length ? usedBy.join("・") : "なし"}</p>
       <IssueList issues={all} />
     </div>
   );
@@ -799,7 +799,7 @@ function WeaponStats({ weapon }: { weapon: Draft }) {
     <section>
       <h3>距離ごとの火力(1門・1挺あたり)</h3>
       <FireChart maxRange={max} series={[{ label: "this", color: w.indirect ? "#b35c00" : "#2f6db5", points }]} />
-      <p className="muted">実線=非装甲の目標、破線=装甲の目標。編成表の火力は、これに要素の数と武器の数をかけた合計です。</p>
+      <p className="muted">実線=非装甲の目標、破線=装甲の目標。編制表の火力は、これに要素の数と武器の数をかけた合計です。</p>
     </section>
   );
 }

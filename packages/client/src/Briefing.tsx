@@ -16,7 +16,7 @@ const short = (id: string) => id.replace(/^[a-z]+-/, "");
 
 /**
  * 部隊編成(作戦命令):出撃の前に、任務(勝利条件)・戦場の地図と自軍の初期配置・戦闘序列を見て、
- * 装備編成(差し替え・おまかせ・配属)を決めて出撃する。装備編成のできないシナリオは、そのまま出撃する
+ * 装備編成(差し替え・おまかせ・配属)を決めて出撃する。装備編成のできない作戦は、そのまま出撃する
  */
 export function Briefing({
   game,
@@ -173,7 +173,7 @@ export function Briefing({
             }}
           />
         ) : (
-          <p className="muted">このシナリオでは装備編成はできません(シナリオの編成のまま出撃します)。</p>
+          <p className="muted">この作戦では装備編成はできません(作戦の編成のまま出撃します)。</p>
         )}
         <div className="row briefing-actions">
           {!sc.customizableSides.includes(side) && (

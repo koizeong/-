@@ -121,7 +121,7 @@ def rf(turn, uid, side, toe, p, facing, **extra):
 WORN = dict(strength=0.6, fatigue=0.5)
 units = [
     # 第12インド旅団(スチュワート中佐が旅団長代理)
-    unit("uk-4-19-hyd", "uk", "uk_infantry_battalion_1941", P["mile61"], 0, entrenchment=2, **WORN),  # 対戦車火器なし(編成表の速射砲・ボーイズはそのまま。TODO)
+    unit("uk-4-19-hyd", "uk", "uk_infantry_battalion_1941", P["mile61"], 0, entrenchment=2, **WORN),  # 対戦車火器なし(編制表の速射砲・ボーイズはそのまま。TODO)
     unit("uk-5-2-pun", "uk", "uk_infantry_battalion_1941", P["mile62"], 0, entrenchment=2, **WORN),
     unit("uk-2-argyll", "uk", "uk_infantry_battalion_1941", S.offset(P["trolak"], 250, 0), 0, entrenchment=1, training="veteran", **WORN),
     unit("uk-5-14-pun", "uk", "uk_infantry_battalion_1941", P["kslim"], 0, entrenchment=1, **WORN),  # 旅団の予備
@@ -133,9 +133,9 @@ units = [
     unit("uk-28-at", "uk", "uk_antitank_battery_1941", S.offset(P["kslim"], 0, -250), 0, formation="column"),
     # 砲兵:第137野戦砲兵連隊(2個中隊が橋の手前で撃たれた)、第155野戦砲兵連隊(4.5インチ榴弾砲。直接照準で先頭の戦車を止めた)
     unit("uk-137-fd", "uk", "uk_field_regiment_1941", S.offset(P["kslim"], 750, -250), 0, entrenchment=1),
-    unit("uk-155-fd", "uk", "uk_field_regiment_1941", P["gun155"], 0, entrenchment=1),  # 4.5インチ榴弾砲(編成表は25ポンド砲で代える。TODO)
+    unit("uk-155-fd", "uk", "uk_field_regiment_1941", P["gun155"], 0, entrenchment=1),  # 4.5インチ榴弾砲(編制表は25ポンド砲で代える。TODO)
     # 日本軍:安藤支隊(歩兵第42連隊が基幹)と島田戦車隊(戦車第6連隊の一部。九七式中戦車 約17両+九五式軽戦車 約3両)
-    # 戦車は連隊の編成表の6割で表す(仮置き。両数は出典で15〜30両と食い違う TODO(要裏取り):島田豊作『サムライ戦車隊長』)
+    # 戦車は連隊の編制表の6割で表す(仮置き。両数は出典で15〜30両と食い違う TODO(要裏取り):島田豊作『サムライ戦車隊長』)
     unit("jp-shimada", "jp", "jp_tank_regiment_chiha", S.offset(nodes["north_edge"], 0, -250), 180, formation="column", strength=0.6, training="veteran"),
     unit("jp-42", "jp", "jp_infantry_regiment_1941", S.offset(nodes["north_edge"], 500, -500), 180, training="veteran"),
     # 突撃の前の迫撃砲と砲の射撃(門数・部隊名は不明 TODO)
@@ -228,8 +228,8 @@ scenario["customization"] = L([("jp", L([("units", "all"), ("budgetMultiplier", 
 
 # 史実の結末(結果の画面で、プレイヤーの結果と比べる)。勝ち方の段階は、このシナリオの勝利条件に当てはめたもの
 scenario["historicalOutcome"] = L([("winner", "jp"), ("level", "decisive"), ("summary", "08:30ごろ道路橋を無傷で取り、南への退路を断った。第11インド師団は事実上壊滅した。")])
-# 史実の編成(実数・定数):日英の実数の編成表。島田戦車隊は戦車連隊の定数(49両)に、シナリオの戦力0.6が掛かって約29両になり、
-# 史実の約20両(九七式17・九五式3)より多い(TODO:戦車隊の大きさの編成表)。第28対戦車砲中隊・砲兵は実数の編成表がなく元のまま。
+# 史実の編成(実数・定数):日英の実数の編制表。島田戦車隊は戦車連隊の定数(49両)に、シナリオの戦力0.6が掛かって約29両になり、
+# 史実の約20両(九七式17・九五式3)より多い(TODO:戦車隊の大きさの編制表)。第28対戦車砲中隊・砲兵は実数の編制表がなく元のまま。
 # 英印の大隊の戦力0.6〜0.7はそのまま掛かる
 scenario["presets"] = L([("real", real_presets(
     scenario,

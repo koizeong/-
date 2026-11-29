@@ -14,7 +14,7 @@ const campaigns = { defs: loadCampaigns(dataDir, env), env, generator: loadCampa
 
 type Reply = { snapshot: CampaignSnapshot; view: CampaignView; scenarioId?: string; side?: string; report?: StageReport; errors?: string[] };
 
-describe("キャンペーンの口", () => {
+describe("戦役の口", () => {
   const port = 19000 + Math.floor(Math.random() * 1000);
   const base = `http://localhost:${port}`;
   let server: ReturnType<typeof startServer>;
@@ -41,7 +41,7 @@ describe("キャンペーンの口", () => {
       ws.on("open", () => resolve({ ws, next: () => (queue.length ? Promise.resolve(queue.shift()!) : new Promise((r) => waiters.push(r))) }));
     });
 
-  it("一覧と作戦地図", async () => {
+  it("一覧と戦役地図", async () => {
     const list = (await (await fetch(`${base}/api/campaigns`)).json()) as { id: string; stages: number }[];
     expect(list.map((c) => c.id)).toContain("exercise-river");
     const d = (await (await fetch(`${base}/api/campaign?id=exercise-river`)).json()) as { regions: Record<string, unknown>; links: unknown[] };
@@ -112,7 +112,7 @@ describe("キャンペーンの口", () => {
     expect((await post("/api/campaign/view", { snapshot: tampered })).status).toBe(400);
   });
 
-  it("自動生成のキャンペーン:選べる大きさ・編成と、ID から作った作戦地図で始める", async () => {
+  it("自動生成の戦役:選べる大きさ・編成と、ID から作った戦役地図で始める", async () => {
     const o = (await (await fetch(`${base}/api/campaigns/options`)).json()) as { sizes: { id: string }[]; eras: { id: string }[] };
     expect(o.sizes.map((x) => x.id)).toEqual(["s", "m", "l"]);
     expect(o.eras.map((x) => x.id)).toContain("1944-us-de");

@@ -1,6 +1,6 @@
 {
   "id": "uk",
-  "notes": "英連邦軍の実数の編成表(人員・装備品で書く)。1941年・1944年。根拠は docs/research/equipment-uk.md。小銃の数・両数の内訳などの多くは TODO(要裏取り)(War Establishment の原文を確かめていない)。作り直しは tools/packs/build_uk.py",
+  "notes": "英連邦軍の実数の編制表(人員・装備品で書く)。1941年・1944年。根拠は docs/research/equipment-uk.md。小銃の数・両数の内訳などの多くは TODO(要裏取り)(War Establishment の原文を確かめていない)。作り直しは tools/packs/build_uk.py",
   "toes": {
     "uk-inf-bn-1944": {
       "name": "歩兵大隊(英1944)",

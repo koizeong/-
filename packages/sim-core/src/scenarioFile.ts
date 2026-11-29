@@ -16,7 +16,7 @@ import type { WeaponPack } from "./weapon.js";
 import { terrainSpeed } from "./pathfinding.js";
 import { trainingOf } from "./training.js";
 
-/** 初期配置の部隊。兵科は省略すると編成表の兵科 */
+/** 初期配置の部隊。兵科は省略すると編制表の兵科 */
 const UnitPlacementSchema = z.object({
   id: z.string().min(1),
   side: z.string().min(1),
@@ -62,7 +62,7 @@ const UnitPlacementSchema = z.object({
 
 /**
  * シナリオファイル。地図・道路・部隊・集積所・目標・天候・航空・夜・増援を1つにまとめる。
- * 使うパック(ルール・兵科・武器・編成表)はIDで参照する。
+ * 使うパック(ルール・兵科・武器・編制表)はIDで参照する。
  */
 export const ScenarioFileSchema = z.object({
   id: z.string().min(1),
@@ -82,7 +82,7 @@ export const ScenarioFileSchema = z.object({
     branches: z.string(),
     /** 武器パック。並べると前から順に重ねる(後のパックの同じキーが前を上書き)。汎用のパックに国ごとの兵器を足すときに使う */
     weapons: z.union([z.string(), z.array(z.string()).min(1)]),
-    /** 編成パック。並べ方は武器パックと同じ */
+    /** 編制パック。並べ方は武器パックと同じ */
     toe: z.union([z.string(), z.array(z.string()).min(1)]),
   }),
   /** nation:指揮官の名前を作る国(ルールパックの commanders.names.nations のキー。省略は陣営の ID から) */
@@ -98,14 +98,14 @@ export const ScenarioFileSchema = z.object({
     startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   }),
   visibilityMultiplier: z.number().positive().default(1),
-  /** 霧の濃度の既定値(ルールパックの fog.levels のキー)。試合ごとに上書きできる。省略はルールパックの既定 */
+  /** 霧の濃度の既定値(ルールパックの fog.levels のキー)。戦闘ごとに上書きできる。省略はルールパックの既定 */
   fogDensity: z.string().optional(),
   map: TerrainMapSchema,
   roads: RoadNetworkSchema.default({ nodes: {}, edges: [] }),
   rules: ScenarioRulesSchema,
   units: z.array(UnitPlacementSchema),
   /**
-   * 編成の選択(例 "historical" = 史実の編成)。部隊の編成表を、別のパックの編成表に替えて始める。シナリオの作者が用意するもので、
+   * 編成の選択(例 "historical" = 史実の編成)。部隊の編制表を、別のパックの編制表に替えて始める。シナリオの作者が用意するもので、
    * 点数の上限はない(装備編成の差し替えは、選んだ編成を元にする)
    */
   /**
@@ -116,7 +116,7 @@ export const ScenarioFileSchema = z.object({
     .record(z.string(), z.object({ name: z.string().min(1), side: z.string().min(1), parent: z.string().optional(), units: z.array(z.string()).default([]) }))
     .default({}),
   /**
-   * 指揮区分(ユーザー判断:オンライン対戦で1つの陣営を何人かで分けて受け持つ。2対2・4人で CPU と戦う)。
+   * 指揮区分(ユーザー判断:オンライン対戦で1つの陣営を何人かで分けて受け持つ。2対2・4人で AI と戦う)。
    * 上級部隊 formations(その隷下すべて)か部隊 units で、陣営の部隊を分ける。どれにも入らない部隊は、その陣営の最初の指揮区分。
    * 書かなければ陣営まるごと1つ(ID は陣営の ID)。指揮ポイントと司令部コマンドは陣営で共有する
    */
@@ -133,9 +133,9 @@ export const ScenarioFileSchema = z.object({
       z.object({
         name: z.string().min(1),
         description: z.string().optional(),
-        /** 使うパック(書けばシナリオの packs を置き換える。国ごとの武器・編成表を重ねるときに使う) */
+        /** 使うパック(書けばシナリオの packs を置き換える。国ごとの武器・編制表を重ねるときに使う) */
         packs: z.object({ weapons: z.union([z.string(), z.array(z.string()).min(1)]).optional(), toe: z.union([z.string(), z.array(z.string()).min(1)]).optional() }).optional(),
-        /** 部隊ID(初めからいる部隊・増援) → 編成表 */
+        /** 部隊ID(初めからいる部隊・増援) → 編制表 */
         units: z.record(z.string(), z.string().min(1)),
       }),
     )
@@ -214,21 +214,21 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   const rules = packs.rules[def.packs.rules];
   const branches = packs.branches[def.packs.branches];
   const weapons = mergePacks(def.packs.weapons, packs.weapons, (p) => p.weapons, (id, weapons) => ({ id, weapons }), "packs.weapons", "武器パック", errors);
-  const merged = mergePacks(def.packs.toe, packs.toes, (p) => p.toes, (id, toes) => ({ id, toes }), "packs.toe", "編成パック", errors);
-  // 航空機の兵装の積み替え:兵装ごとの編成表「ID@兵装」を足す(loadouts.ts)
+  const merged = mergePacks(def.packs.toe, packs.toes, (p) => p.toes, (id, toes) => ({ id, toes }), "packs.toe", "編制パック", errors);
+  // 航空機の兵装の積み替え:兵装ごとの編制表「ID@兵装」を足す(loadouts.ts)
   const toes = merged && expandLoadouts(merged);
   if (!rules) errors.push(`packs.rules: ルールパック "${def.packs.rules}" がありません`);
   if (!branches) errors.push(`packs.branches: 兵科パック "${def.packs.branches}" がありません`);
   if (!rules || !branches || !weapons || !toes) return { ok: false, errors };
 
-  // 艦載の水上偵察機:編成表の ship.floatplanes がある艦に、その艦を母艦にした索敵機の航空隊を載せる
+  // 艦載の水上偵察機:編制表の ship.floatplanes がある艦に、その艦を母艦にした索敵機の航空隊を載せる
   const written = new Set([...def.units, ...def.rules.reinforcements].map((u) => u.id));
   for (const u of [...def.units]) {
     const fp = toes.toes[u.toe]?.ship?.floatplanes;
     const id = `${u.id}~fp`;
     if (!fp || written.has(id)) continue;
     if (!toes.toes[fp.toe]?.air) {
-      errors.push(`units.${u.id}: 艦載の水上偵察機の編成表 "${fp.toe}" が航空隊の編成表にありません`);
+      errors.push(`units.${u.id}: 艦載の水上偵察機の編制表 "${fp.toe}" が航空隊の編制表にありません`);
       continue;
     }
     const { side, x, y, facing, training } = u;
@@ -251,7 +251,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     formations: def.formations,
   };
   // 指揮官:シナリオに書いた人と、書かなかった部隊・上級部隊の架空の人
-  // 架空の人は試合の種で付け直す(状態の commanderSeed。seededCommanders)。ここでは種なしの既定(作戦命令の画面など)
+  // 架空の人は戦闘の種で付け直す(状態の commanderSeed。seededCommanders)。ここでは種なしの既定(作戦命令の画面など)
   const autoInput = {
     scenarioId: def.id,
     sides: def.sides,
@@ -293,7 +293,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
       `time: このルールパックの陸の1ターンは ${landTime.turnSeconds} 秒(${landTime.turnSeconds / 60}分)・小ステップ ${landTime.stepSeconds} 秒です(今は ${def.time.turnSeconds} 秒・${def.time.stepSeconds} 秒)`,
     );
   }
-    // 航空司令部:陣営・基地・飛行隊の機種(編成表の air の役割がルールパックの airOps にあること)
+    // 航空司令部:陣営・基地・飛行隊の機種(編制表の air の役割がルールパックの airOps にあること)
   def.rules.airForces.forEach((f, i) => {
     checkSide(`rules.airForces.${i}.side`, f.side);
     if (!rules.airOps) errors.push(`rules.airForces.${i}: ルールパックに airOps がありません`);
@@ -305,7 +305,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     });
     f.squadrons.forEach((sq, j) => {
       const t = toes.toes[sq.toe];
-      if (!t?.air) errors.push(`rules.airForces.${i}.squadrons.${j}: 機種 "${sq.toe}" が編成パックにないか、air がありません`);
+      if (!t?.air) errors.push(`rules.airForces.${i}.squadrons.${j}: 機種 "${sq.toe}" が編制パックにないか、air がありません`);
       else if (rules.airOps && !rules.airOps.roles[t.air.role]) errors.push(`rules.airForces.${i}.squadrons.${j}: 役割 "${t.air.role}" がルールパックの airOps.roles にありません`);
       if (!bases.has(sq.base)) errors.push(`rules.airForces.${i}.squadrons.${j}: 基地 "${sq.base}" がありません`);
     });
@@ -339,7 +339,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     });
   }
 
-  // 部隊:編成表・陣営・姿勢・位置(マップの中で、その部隊が入れる地形)
+  // 部隊:編制表・陣営・姿勢・位置(マップの中で、その部隊が入れる地形)
   const units: Unit[] = [];
   const ids = new Set<string>();
   def.units.forEach((p, i) => {
@@ -349,7 +349,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     checkSide(`${path}.side`, p.side);
     const toe = toes.toes[p.toe];
     if (!toe) {
-      errors.push(`${path}.toe: 編成表 "${p.toe}" がありません`);
+      errors.push(`${path}.toe: 編制表 "${p.toe}" がありません`);
       return;
     }
     if (p.stance !== undefined && !(p.stance in rules.stances)) errors.push(`${path}.stance: 姿勢 "${p.stance}" がありません`);
@@ -402,7 +402,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     if (p.air && p.air.baseId === undefined && !p.air.basePos && !field) errors.push(`${path}.air: 基地(baseId・basePos・airfield)を書いてください`);
     if (p.air?.baseId !== undefined) {
       const base = def.units.find((x) => x.id === p.air!.baseId);
-      // 母艦は空母か、この水偵を載せる戦艦・巡洋艦(編成表の ship.floatplanes)
+      // 母艦は空母か、この水偵を載せる戦艦・巡洋艦(編制表の ship.floatplanes)
       const ok = !!base && base.side === p.side && (!!toes.toes[base.toe]?.carrier || toes.toes[base.toe]?.ship?.floatplanes?.toe === p.toe);
       if (!ok) errors.push(`${path}.air.baseId: 母艦 "${p.air.baseId}" が見つかりません(同じ陣営の、空母の戦隊か、この水偵を載せる艦)`);
     }
@@ -439,7 +439,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   if (errors.length === 0) {
     errors.push(...validatePacks(ctx), ...validateContext(ctx, units, depots));
   }
-  // 編成の選択も、それで読み込めるか確かめる(部隊のIDと編成表の参照)
+  // 編成の選択も、それで読み込めるか確かめる(部隊のIDと編制表の参照)
   if (errors.length === 0) {
     for (const id of Object.keys(def.presets)) {
       const p = presetScenario(def, id);
@@ -456,7 +456,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   };
 }
 
-/** 編成の選択を当てたシナリオ(部隊の編成表とパックを置き換える)。ない選択・ない部隊なら誤り */
+/** 編成の選択を当てたシナリオ(部隊の編制表とパックを置き換える)。ない選択・ない部隊なら誤り */
 export function presetScenario(def: ScenarioFile, presetId: string): ParseResult<ScenarioFile> {
   const p = def.presets[presetId];
   if (!p) return { ok: false, errors: [`編成の選択 "${presetId}" がありません`] };

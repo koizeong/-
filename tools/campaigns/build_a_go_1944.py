@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-あ号作戦とマリアナ諸島の戦い(1944年6月11日〜8月10日)のキャンペーンファイル(v0・概略図)を作る。
+あ号作戦とマリアナ諸島の戦い(1944年6月11日〜8月10日)の戦役ファイル(v0・概略図)を作る。
 
     python3 tools/campaigns/build_a_go_1944.py
 
@@ -38,7 +38,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(x は東、y は北。1度≒111km、経度は北緯15度の値)"""
+    """緯度経度から、戦役地図の上のおおよその km(x は東、y は北。1度≒111km、経度は北緯15度の値)"""
     return round((lon - 120.0) * 111 * math.cos(math.radians(15)), 1), round((lat - 5.0) * 111, 1)
 
 
@@ -148,7 +148,7 @@ DD_JP = "jp-dd-kagero"
 FORMATIONS = [
     # ===== 米軍(陸。第5水陸両用軍団 ホーランド・スミス、南方上陸部隊 ガイガー)=====
     # 6月15日:第2・第4海兵師団がサイパンの南西岸(チャランカノア)に上陸。第27歩兵師団は16〜17日に上がった。
-    # 海兵連隊は陸軍の1944年の歩兵連隊の編成表で代える({TOD}:海兵師団の編成)
+    # 海兵連隊は陸軍の1944年の歩兵連隊の編制表で代える({TOD}:海兵師団の編成)
     division("us-2mar", "us", "第2海兵師団", "saipan-beach", ["2m", "6m", "8m"], tanks=1, arrive=date(1944, 6, 15), training="veteran", landing=True, via="sea-saipan"),
     division("us-4mar", "us", "第4海兵師団", "saipan-beach", ["23m", "24m", "25m"], tanks=1, arrive=date(1944, 6, 15), training="veteran", landing=True, via="sea-saipan"),
     division("us-27div", "us", "第27歩兵師団", "saipan-beach", ["105", "106", "165"], arrive=date(1944, 6, 17), training="regular", landing=True, via="sea-saipan"),
@@ -265,7 +265,7 @@ VICTORY = L([
     ])),
 ])
 
-# 作戦地図に描く位置(表示だけ。レイテと同じ作り)。マリアナの島々は数十 km の内に集まり、ギマラスからエニウェトクまでの 4000km の地図では重なるので、
+# 戦役地図に描く位置(表示だけ。レイテと同じ作り)。マリアナの島々は数十 km の内に集まり、ギマラスからエニウェトクまでの 4000km の地図では重なるので、
 # 島の地域は模式の配置、島の外は島の真ん中から放射状に距離を対数で縮めて描く(x・y は航空隊の行動半径の距離に使うので変えない)
 MAP_UNIT = 25.0
 ISLAND_LAYOUT = {

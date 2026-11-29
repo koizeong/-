@@ -500,10 +500,10 @@ function landPunch(toeId: string, ctx: SimContext): number {
 const REARM_GAIN = 1.3;
 
 /**
- * 兵装の積み替え(編成表の air.loadouts)。敵の艦(空母)を叩くときは艦に効く兵装、陸の目標だけのときは地上に効く兵装にする。
+ * 兵装の積み替え(編制表の air.loadouts)。敵の艦(空母)を叩くときは艦に効く兵装、陸の目標だけのときは地上に効く兵装にする。
  * - 待機中の隊:目標が行動半径の内にいても、今の兵装の効き目がいちばん良い兵装の半分に満たなければ積み替える(半分以上なら今すぐ出す。ミッドウェーの兵装転換の迷い)
  * - 積み直し中の隊:積み直しの後に積み替えが続くだけなので、良くなるなら積み替える
- * 母艦の隊は、敵の艦を知らない間も艦に効く兵装を地上向けに替えない(総ターンの後半を除く)。試合の残りの時間が積み替えの時間より短ければ積み替えない
+ * 母艦の隊は、敵の艦を知らない間も艦に効く兵装を地上向けに替えない(総ターンの後半を除く)。戦闘の残りの時間が積み替えの時間より短ければ積み替えない
  */
 function rearmLoadouts(groups: readonly Own[], view: SideView, ctx: SimContext, candidates: (g: Own) => SideView["contacts"], usable: (g: Own) => boolean): UnitOrder[] {
   const out: UnitOrder[] = [];

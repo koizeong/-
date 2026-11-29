@@ -53,7 +53,7 @@ export interface CampaignSetup {
   env: CampaignEnv;
 }
 
-/** data/campaigns の戦役を読む(なければ空)。始めの状態が作れるか(編成表があるか)まで確かめる */
+/** data/campaigns の戦役を読む(なければ空)。始めの状態が作れるか(編制表があるか)まで確かめる */
 export function loadCampaigns(dataDir: string, env: CampaignEnv): Map<string, CampaignDef> {
   const dir = join(dataDir, "campaigns");
   const out = new Map<string, CampaignDef>();
@@ -260,7 +260,7 @@ export async function handleCampaignRequest(req: IncomingMessage, res: ServerRes
       const r = chooseBattle(def, env, snap, String(body.battleId ?? ""));
       if (!r.ok) return fail(r.errors);
       const sc = playedScenario(def, env, r.value);
-      if (!sc) return fail(["戦闘のシナリオが作れません"]);
+      if (!sc) return fail(["戦場が作れません"]);
       register(sc);
       return ok(def, r.value, { scenarioId: sc.def.id, side: snap.side });
     }
@@ -269,7 +269,7 @@ export async function handleCampaignRequest(req: IncomingMessage, res: ServerRes
       const record = body.record as GameRecord | undefined;
       if (record && snap.battleId) {
         const sc = playedScenario(def, env, snap);
-        if (!sc) return fail(["指揮した戦闘のシナリオが作れません"]);
+        if (!sc) return fail(["指揮した戦闘の戦場が作れません"]);
         if (record.scenarioId !== sc.def.id) return fail(["指揮した戦闘の記録が、この段階の戦闘のものではありません"]);
         played = playedOutcome(sc, record);
       }

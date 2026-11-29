@@ -12,7 +12,7 @@ export interface BootOptions {
   port: number;
   /** ビルド済みの画面のディレクトリ(本番用の起動・デスクトップ版) */
   staticDir?: string;
-  /** 編成エディターの HTTP の口を開くか(省略は開く) */
+  /** 編制エディターの HTTP の口を開くか(省略は開く) */
   editor?: boolean;
   host?: string;
   /** シナリオパック(MOD)を置くフォルダの並び。中の、pack.json を持つ下のフォルダを1つずつ読む */

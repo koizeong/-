@@ -5,7 +5,7 @@ export type AttachmentDraft = { from: string; element: number; to: string };
 
 /**
  * 部隊の階層と配属(戦いの前):上級部隊の木に陣営の部隊を並べ、機甲・戦車駆逐の部隊の中隊を、歩兵の部隊に付ける(中隊単位)。
- * 付けた中隊は、その部隊の編成表の要素になって一緒に動き撃ち合う(歩兵連隊に突撃砲中隊を付けて火力を底上げするなど)。
+ * 付けた中隊は、その部隊の編制表の要素になって一緒に動き撃ち合う(歩兵連隊に突撃砲中隊を付けて火力を底上げするなど)。
  * 戦いの途中で付け替えることはない。正しいかの最終的な検証はサーバーが行う
  */
 export function AttachPanel({
@@ -17,7 +17,7 @@ export function AttachPanel({
 }: {
   info: DevelopmentInfo;
   side: string;
-  /** 部隊のいまの編成表(差し替えの後) */
+  /** 部隊のいまの編制表(差し替えの後) */
   toeOf: (unitId: string) => Toe | undefined;
   attachments: AttachmentDraft[];
   onChange: (next: AttachmentDraft[]) => void;

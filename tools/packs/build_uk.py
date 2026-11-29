@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-英連邦軍の装備品パックと実数の編成パック(data/weapons/uk.json・data/toe/uk.json)を作る。
+英連邦軍の装備品パックと実数の編制パック(data/weapons/uk.json・data/toe/uk.json)を作る。
 
     python3 tools/packs/build_uk.py
 
@@ -103,7 +103,7 @@ item("uk-centurion3", "センチュリオン Mk 3 巡航戦車", "tank", Y(1948,
 item("uk-stokes", "ストークス 3インチ迫撃砲", "mortar", Y(1915, 1918), [("uk-stokes", 1)], crew=5, specs={"弾 kg": 4.84, "最大射程 m": "約730(1,100 とする資料も)"}, desc="塹壕戦のための軽い迫撃砲。旅団の迫撃砲中隊に8門", short="ストークス")
 item("uk-truck", "トラック(3トン)", "truck", Y(1939, 1953), short="トラック")
 
-# ---------------------------------------------------------------- 編成表
+# ---------------------------------------------------------------- 編制表
 el = P.el
 toe = P.toe
 
@@ -304,7 +304,7 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_uk.py"
 )
 T_NOTES = (
-    "英連邦軍の実数の編成表(人員・装備品で書く)。1941年・1944年。根拠は docs/research/equipment-uk.md。小銃の数・両数の内訳などの多くは "
+    "英連邦軍の実数の編制表(人員・装備品で書く)。1941年・1944年。根拠は docs/research/equipment-uk.md。小銃の数・両数の内訳などの多くは "
     "TODO(要裏取り)(War Establishment の原文を確かめていない)。作り直しは tools/packs/build_uk.py"
 )
 P.write(W_NOTES, T_NOTES)

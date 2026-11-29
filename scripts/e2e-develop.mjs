@@ -24,7 +24,7 @@ await page.getByRole("button", { name: "テンプレート" }).click();
 await page.getByTestId("dev-new-template").click();
 const form = page.getByTestId("dev-template-form");
 await form.locator("select").first().selectOption("infantry_regiment");
-await form.getByRole("button", { name: "要素を元の編成表に戻す" }).click();
+await form.getByRole("button", { name: "要素を元の編制表に戻す" }).click();
 const mgSelect = form.locator("table.elements tbody tr").first().locator(".wref select").nth(1);
 const userOpt = await mgSelect.locator("option", { hasText: "★" }).first().getAttribute("value");
 await mgSelect.selectOption(userOpt);
@@ -67,7 +67,7 @@ await page.getByTestId("end-turn").click();
 await page.getByText("再生を飛ばす").waitFor({ timeout: 20000 });
 await page.getByTestId("end-turn").waitFor({ timeout: 30000 });
 console.log("auto Topbar:", (await page.locator(".topbar").innerText()).replace(/\n/g, " | "));
-// 史実の編成を選んで始める(バストーニュ8日間)。第705駆逐戦車大隊が M18 の編成表になる
+// 史実の編成を選んで始める(バストーニュ8日間)。第705駆逐戦車大隊が M18 の編制表になる
 await page.goto("http://localhost:5173/?menu=scenarios");
 await page.getByTestId("scenario-bastogne-1944-12").click();
 await page.getByTestId("preset-bastogne-1944-12").selectOption("historical");

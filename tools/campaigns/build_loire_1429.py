@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ロワール戦役(1429年4月29日〜7月18日。オルレアンの解囲〜パテー〜ランスの戴冠)のキャンペーンファイル(v0・概略図)を作る。百年戦争の時代ルール(medieval)。
+ロワール戦役(1429年4月29日〜7月18日。オルレアンの解囲〜パテー〜ランスの戴冠)の戦役ファイル(v0・概略図)を作る。百年戦争の時代ルール(medieval)。
 
     python3 tools/campaigns/build_loire_1429.py
 
@@ -37,7 +37,7 @@ def stage_of(d: date) -> int:
 
 
 def km(lat: float, lon: float) -> tuple[float, float]:
-    """緯度経度から、作戦地図の上のおおよその km(経度1度は北緯48度で約74km、緯度1度は約111km)"""
+    """緯度経度から、戦役地図の上のおおよその km(経度1度は北緯48度で約74km、緯度1度は約111km)"""
     return round((lon - 0.0) * 111 * math.cos(math.radians(48)), 1), round((lat - 47.0) * 111, 1)
 
 

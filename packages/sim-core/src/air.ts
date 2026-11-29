@@ -20,7 +20,7 @@ export function strikeWindow(ctx: SimContext, side: string, rng: Rng): { from: n
 }
 
 /**
- * 1小ステップ分の空襲の損害。範囲内のユニットは敵味方を問わない(誤射あり)。向きの倍率はかからない。
+ * 1小ステップ分の空襲の損害。範囲内の部隊は敵味方を問わない(誤射あり)。向きの倍率はかからない。
  * 補給線への攻撃は、範囲(radiusM)と叩く相手(only:行軍中の敵の縦隊)を変えて使う
  */
 export function computeAirStrike(
@@ -105,7 +105,7 @@ export function dogfightLosses(here: Record<string, number>, ctx: SimContext): R
   return out;
 }
 
-/** ユニットの対空の力(編成表の武器の antiAir の合計 × 戦力) */
+/** 部隊の対空の力(編制表の武器の antiAir の合計 × 戦力) */
 export function antiAirOf(u: Unit, ctx: SimContext): number {
   const toe = ctx.toes.toes[u.toe]!;
   let s = 0;
@@ -163,7 +163,7 @@ export interface AirDropResult {
 }
 
 /**
- * 空輸の投下(units を書き換える)。投下地点の近くにいる自軍ユニットへ、近い順に不足分を配る。
+ * 空輸の投下(units を書き換える)。投下地点の近くにいる自軍部隊へ、近い順に不足分を配る。
  * 近くに自軍がいなくて敵だけがいれば、敵が受け取る。余りは失われる。
  */
 export function applyAirDrop(m: AirMission, units: Unit[], ctx: SimContext): AirDropResult {
