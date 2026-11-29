@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import type { Game, ProgressPoint } from "./game.js";
 import { clockOf } from "./geo.js";
 import { SIDE_COLORS } from "./MapView.js";
@@ -24,6 +25,7 @@ function rankFor(me: string, winner: string | null, level: string): number {
 export function ResultScreen({ game }: { game: Game }) {
   const { s } = game;
   const [hidden, setHidden] = useState(false);
+  const art = useArt();
   const r = s.last?.result;
   if (s.phase !== "over" || !r || !s.info || !s.view) return null;
   const info = s.info;
@@ -64,6 +66,7 @@ export function ResultScreen({ game }: { game: Game }) {
           <p className="muted">
             {sideName(me)}・{end} 終了
           </p>
+          <Photo img={artFor(art, { scenario: info.id, year: yearOf(info.startDate), naval: !!info.fleet })} tilt={-1.2} className="result-photo" />
           <div className={`verdict-stamp ${myRank > 0 ? "win" : myRank < 0 ? "loss" : "draw"}`} data-testid="verdict">
             {verdict}
           </div>

@@ -1,4 +1,5 @@
 import { DebriefSection } from "./Debrief.js";
+import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import { WarReturn } from "./War.js";
 import { relaxLayout, shortRegionName } from "./opmapLayout.js";
 import type { AirMission, CampaignAirOrder, CampaignSnapshot, CampaignView, StageReport, Echelon } from "@brigade/campaign";
@@ -47,6 +48,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 export function CampaignSection({ game }: { game: Game }) {
   const [list, setList] = useState<Summary[] | null>(null);
   const [saves, setSaves] = useState<CampaignSave[]>(() => listCampaignSaves());
+  const art = useArt();
   const [open, setOpen] = useState<CampaignSave | null>(() => {
     const k = activeCampaign();
     return k ? (getCampaignSave(k) ?? null) : null;
@@ -130,8 +132,9 @@ export function CampaignSection({ game }: { game: Game }) {
       <h3>新しく始める</h3>
       {!list && !error && <p className="muted">読み込んでいます…</p>}
       {list?.length === 0 && <p className="muted">戦役がありません(data/campaigns)。</p>}
-      {list?.map((c) => (
+      {list?.map((c, i) => (
         <div key={c.id} className="card campaign-card">
+          <Photo img={artFor(art, { campaign: c.id, year: yearOf(c.startDate) })} tilt={i % 2 ? 1.2 : -1.2} className="card-photo" />
           <h3>{c.name}</h3>
           <p className="muted">
             {c.startDate} から・{c.stages}段階(1段階 {c.daysPerStage}日)

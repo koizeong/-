@@ -1,4 +1,5 @@
 import type { MonthReport, Posture, UnitTemplate, WarDef, WarDesign, WarOrders, WarResult, WarSnapshot, WarUnit } from "@brigade/campaign";
+import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import { useEffect, useMemo, useState } from "react";
 import { SIDE_COLORS } from "./MapView.js";
 import { campaignKey, putCampaignSave, setActiveCampaign } from "./campaignSaves.js";
@@ -102,6 +103,7 @@ export function WarSection() {
   const [list, setList] = useState<Summary[] | null>(null);
   const [snap, setSnap] = useState<WarSnapshot | null>(() => loadSave());
   const [error, setError] = useState<string | null>(null);
+  const art = useArt();
   useEffect(() => {
     fetch("/api/wars")
       .then((r) => r.json() as Promise<Summary[]>)
@@ -140,6 +142,7 @@ export function WarSection() {
       {list?.length === 0 && <p className="muted">戦争がありません(data/wars)。</p>}
       {list?.map((w) => (
         <div key={w.id} className="paper war-card" data-testid={`war-${w.id}`}>
+          <Photo img={artFor(art, { war: w.id, year: yearOf(w.start) })} tilt={1} className="card-photo" />
           <h3>{w.name}</h3>
           <p>{w.description}</p>
           <p className="muted">

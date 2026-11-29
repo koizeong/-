@@ -1,4 +1,5 @@
 import { CommanderLine } from "./Commander.js";
+import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import type { ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
 import { useEffect, useState } from "react";
 import { OrgModal } from "./Catalog.js";
@@ -34,6 +35,7 @@ export function Briefing({
   onBack: () => void;
 }) {
   const [detail, setDetail] = useState<ScenarioDetail | null>(null);
+  const art = useArt();
   const [hover, setHover] = useState<string | null>(null);
   /** 戦闘序列から開いた編制の線図 */
   const [org, setOrg] = useState<{ toe: string; title: string } | null>(null);
@@ -106,6 +108,7 @@ export function Briefing({
       <div className="briefing-grid">
         <section className="paragraph">
           <h3>一 状況</h3>
+          <Photo img={artFor(art, { scenario: sc.id, year: yearOf(sc.startDate), naval: !!detail?.fleet })} tilt={-1} className="briefing-photo" testId="briefing-photo" />
           {detail ? <MapThumb detail={detail} color={color} highlight={hover} height={320} /> : <div className="thumb-placeholder">地図を広げています…</div>}
           {sc.description && <p className="brief">{sc.description}</p>}
           <h3>二 任務</h3>

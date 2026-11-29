@@ -10,6 +10,7 @@ import { MapThumb } from "./MapThumb.js";
 import { SIDE_COLORS } from "./MapView.js";
 import { OnlineSection } from "./Online.js";
 import { PacksScreen } from "./Packs.js";
+import { ArtCredits, artFor, Photo, useArt, yearOf } from "./Art.js";
 import { listSaves, looksLikeRecord, removeSave, type SaveEntry } from "./saves.js";
 import { tierText } from "./victory.js";
 
@@ -24,6 +25,7 @@ export function Menu({ game }: { game: Game }) {
   const [tutorials, setTutorials] = useState<Tutorial[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [saves, setSaves] = useState<SaveEntry[]>(() => listSaves());
+  const art = useArt();
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -72,6 +74,7 @@ export function Menu({ game }: { game: Game }) {
       <div className="paper title-screen">
         <div className="title-sheet">
           <div className="classified">作戦文書</div>
+          <Photo img={art?.images.title ?? null} caption="1944年7月 フランス、155mm 榴弾砲の砲列" tilt={-2} className="title-photo" testId="title-photo" />
           <h1>
             STRATAGEM<span className="title-ja">戦機</span>
           </h1>
@@ -116,11 +119,12 @@ export function Menu({ game }: { game: Game }) {
             </a>
           </nav>
           {/* 編制エディターは開発用の起動(pnpm dev)でだけ使える */}
-          {import.meta.env.DEV && (
-            <p className="colophon">
-              <a href="/editor.html">編制エディター</a>
-            </p>
-          )}
+          <p className="colophon">
+            <button className="link" onClick={() => setScreen("credits")} data-testid="title-credits">
+              写真の出典
+            </button>
+            {import.meta.env.DEV && <a href="/editor.html">編制エディター</a>}
+          </p>
         </div>
       </div>
     );
@@ -130,7 +134,7 @@ export function Menu({ game }: { game: Game }) {
     <div className="paper menu">
       <header className="menu-head">
         {back}
-        <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック" }[screen]}</h1>
+        <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック", credits: "写真の出典" }[screen]}</h1>
       </header>
       {message && (
         <p className="note">
@@ -151,6 +155,7 @@ export function Menu({ game }: { game: Game }) {
       {screen === "war" && <WarSection />}
       {screen === "catalog" && <CatalogScreen />}
       {screen === "packs" && <PacksScreen scenarios={scenarios} />}
+      {screen === "credits" && <ArtCredits />}
       {screen === "continue" && <Continue game={game} saves={saves} onChange={() => setSaves(listSaves())} onError={setError} />}
       {screen === "online" && scenarios && <OnlineSection game={game} scenarios={scenarios} seed="" />}
       {screen === "tutorials" && (
@@ -229,6 +234,7 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
   const [selectedId, setSelectedId] = useState((scenarios.find((x) => x.startDate) ?? scenarios[0])?.id ?? "");
   const sc = scenarios.find((x) => x.id === selectedId) ?? scenarios[0];
   const [sideId, setSideId] = useState<string>("");
+  const art = useArt();
   const side = sc?.sides.find((x) => x.id === sideId) ?? sc?.sides[0];
   /** 作戦ごとの編成の選択(空は汎用の編成) */
   const [presets, setPresets] = useState<Record<string, string>>({});
@@ -290,6 +296,7 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
       </div>
 
       <article className="dossier">
+        <Photo img={artFor(art, { scenario: sc.id, year: yearOf(sc.startDate), naval: /naval|sea|midway|savo|surigao|strait|java|tassafaronga|coral/.test(sc.id) })} tilt={1.2} className="dossier-photo" testId="dossier-photo" />
         <h2>{sc.name}</h2>
         <p className="muted">
           {sc.startDate ? `${sc.startDate} から ` : ""}

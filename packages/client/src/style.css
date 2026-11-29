@@ -542,3 +542,55 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .command-legend { list-style: none; padding: 0; margin: 0 0 6px; font-size: 12px; }
 .command-legend li { display: flex; align-items: center; gap: 4px; }
 .units .swatch, .command-legend .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; vertical-align: middle; }
+
+/* ---- 史実の写真で飾る(ユーザー判断 2026-11。Art.tsx) ---- */
+/* 書類に貼った写真:白い縁・セピアに焼いた写真・四隅の留め・手書き風の添え書き */
+.photo { margin: 0 auto 14px; display: block; width: fit-content; max-width: 100%; transform-origin: 50% 50%; }
+.photo-frame { position: relative; background: #fbf7ec; padding: 8px 8px 8px; box-shadow: 0 2px 4px rgba(40, 25, 5, 0.25), 0 10px 22px rgba(40, 25, 5, 0.18); }
+.photo-frame img { display: block; max-width: 100%; max-height: 260px; filter: sepia(0.55) contrast(1.05) brightness(0.95) saturate(0.8); }
+.photo-frame::after { content: ""; position: absolute; inset: 8px; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(60, 35, 10, 0.28) 100%); mix-blend-mode: multiply; }
+.photo .corner { position: absolute; width: 18px; height: 18px; background: #2b2418; opacity: 0.82; }
+.photo .corner.tl { top: 2px; left: 2px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.photo .corner.tr { top: 2px; right: 2px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.photo .corner.bl { bottom: 2px; left: 2px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.photo .corner.br { bottom: 2px; right: 2px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+/* 添え書きは写真の幅で折り返す(写真より広げない) */
+.photo figcaption { width: 0; min-width: 100%; margin-top: 6px; font-size: 12px; color: var(--ink-soft); font-style: italic; text-align: center; letter-spacing: 0.05em; }
+.photo figcaption .credit { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.02em; opacity: 0.75; }
+.title-sheet .photo.title-photo { margin-top: 18px; }
+.title-sheet .photo.title-photo img { max-height: 200px; }
+.dossier .photo.dossier-photo img { max-height: 220px; }
+/* 写真の出典の一覧 */
+.art-credits ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.art-credits li { display: flex; gap: 10px; background: #f6efdc; border: 1px solid var(--rule); padding: 8px; font-size: 12px; min-width: 0; }
+.art-credits li img { width: 110px; height: 74px; object-fit: cover; filter: sepia(0.5); flex: none; }
+.art-credits li b { word-break: break-word; }
+.art-credits .desc { margin: 2px 0; max-height: 3.6em; overflow: hidden; }
+.colophon .link + a { margin-left: 14px; }
+.card-photo { float: right; margin: 0 0 8px 12px; }
+.card-photo .photo-frame img { max-height: 120px; max-width: 220px; }
+
+.briefing-photo .photo-frame img { max-height: 200px; }
+.result-photo .photo-frame img { max-height: 180px; }
+@media (max-width: 640px) {
+  .card-photo { float: none; margin: 0 auto 8px; }
+}
+/* 作戦図の等高線と方眼(机に広げた地図の上に書類を置いた見た目。自作の線画) */
+.title-screen, .menu {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%237a6236' stroke-opacity='0.10' stroke-width='1.2'%3E%3Cpath d='M40 300c40-90 150-130 230-110s150 90 200 60'/%3E%3Cpath d='M70 310c40-70 130-100 200-85s120 70 170 45'/%3E%3Cpath d='M105 318c35-50 105-70 165-58s95 50 135 30'/%3E%3Cpath d='M150 322c30-30 75-40 120-32s70 30 95 18'/%3E%3Cellipse cx='380' cy='120' rx='70' ry='40'/%3E%3Cellipse cx='380' cy='120' rx='45' ry='24'/%3E%3Cellipse cx='380' cy='120' rx='20' ry='10'/%3E%3Cpath d='M0 440c80-30 160 10 250-10s190-60 270-30'/%3E%3C/g%3E%3Cg stroke='%237a6236' stroke-opacity='0.07'%3E%3Cpath d='M0 0v520M130 0v520M260 0v520M390 0v520M0 0h520M0 130h520M0 260h520M0 390h520'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(120, 90, 40, 0.12), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(90, 70, 30, 0.035) 0 1px, transparent 1px 4px);
+}
+/* 表紙の写真を留めるクリップ */
+.title-sheet .photo.title-photo { position: relative; }
+.title-sheet .photo.title-photo::before {
+  content: ""; position: absolute; z-index: 2; top: -14px; left: 22%; width: 14px; height: 44px;
+  border: 2.5px solid #8a8f96; border-radius: 8px; box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.25); transform: rotate(8deg);
+}
+/* 書類の題の下の二重線と、題の前の小さな紋 */
+.menu-head { border-bottom: 3px double var(--ink); }
+.menu-head h1::before { content: "◆"; font-size: 12px; color: var(--stamp); margin-right: 8px; vertical-align: 3px; }
+/* 表紙の下の通し番号(タイプライターの印字) */
+.title-sheet::after { content: "No. 1944-12 ・ 複写厳禁"; position: absolute; right: 18px; bottom: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--ink-soft); opacity: 0.7; }

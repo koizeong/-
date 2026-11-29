@@ -1,0 +1,398 @@
+{
+  "note": "tools/assets/fetch_commons_art.py が作る。画像はパブリックドメイン・CC0 だけ。出典は images の source",
+  "images": {
+    "africa": {
+      "file": "africa.jpg",
+      "title": "Churchill_III_tanks_of_'Kingforce',_1st_Armoured_Division,_in_the_Western_Desert,_5_November_1942._E18991_(cropped).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AChurchill_III_tanks_of_%27Kingforce%27%2C_1st_Armoured_Division%2C_in_the_Western_Desert%2C_5_November_1942._E18991_%28cropped%29.jpg"
+    },
+    "air": {
+      "file": "air.jpg",
+      "title": "P-47_Thunderbolts_of_the_33rd_Fighter_Group_in_Kunming_China_20_April_1944.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AP-47_Thunderbolts_of_the_33rd_Fighter_Group_in_Kunming_China_20_April_1944.jpg"
+    },
+    "ardennes": {
+      "file": "ardennes.jpg",
+      "title": "Yanks_Trudge_through_Snow_from_Humpange,_Belgium_to_St._Vith_(16163360437).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "No restrictions",
+      "source": "https://commons.wikimedia.org/wiki/File%3AYanks_Trudge_through_Snow_from_Humpange%2C_Belgium_to_St._Vith_%2816163360437%29.jpg"
+    },
+    "arras": {
+      "file": "arras.jpg",
+      "title": "The_British_Army_in_France_1940_F2140.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AThe_British_Army_in_France_1940_F2140.jpg"
+    },
+    "austerlitz": {
+      "file": "austerlitz.jpg",
+      "title": "La_bataille_d'Austerlitz._2_decembre_1805_(François_Gérard).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALa_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg"
+    },
+    "bastogne": {
+      "file": "bastogne.jpg",
+      "title": "101st_Airborne_in_Bastogne,_Christmas_1944.JPG",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3A101st_Airborne_in_Bastogne%2C_Christmas_1944.JPG"
+    },
+    "burma": {
+      "file": "burma.jpg",
+      "title": "Chindit_leaders_Burma_1944_IWM_MH_7873.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AChindit_leaders_Burma_1944_IWM_MH_7873.jpg"
+    },
+    "cantigny": {
+      "file": "cantigny.jpg",
+      "title": "Cantigny_Probable_Order_of_Battle_-_NARA_-_6997158_(page_1).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ACantigny_Probable_Order_of_Battle_-_NARA_-_6997158_%28page_1%29.jpg"
+    },
+    "carentan": {
+      "file": "carentan.jpg",
+      "title": "SC_190613_-_American_paratroopers_move_up_to_the_front_through_the_debris-filled_streets_of_St._Sauveur._June_16,_1944._(49621947776).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASC_190613_-_American_paratroopers_move_up_to_the_front_through_the_debris-filled_streets_of_St._Sauveur._June_16%2C_1944._%2849621947776%29.jpg"
+    },
+    "coral-sea": {
+      "file": "coral-sea.jpg",
+      "title": "USS_Lexington_(CV-2)_underway_during_the_Battle_of_the_Coral_Sea,_8_May_1942_(80-G-16565).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUSS_Lexington_%28CV-2%29_underway_during_the_Battle_of_the_Coral_Sea%2C_8_May_1942_%2880-G-16565%29.jpg"
+    },
+    "crete": {
+      "file": "crete.jpg",
+      "title": "The_Battle_For_Crete,_May_1941_E3064E.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AThe_Battle_For_Crete%2C_May_1941_E3064E.jpg"
+    },
+    "denmark-strait": {
+      "file": "denmark-strait.jpg",
+      "title": "HMS_Hood_(51)_-_March_17,_1924.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AHMS_Hood_%2851%29_-_March_17%2C_1924.jpg"
+    },
+    "eastfront": {
+      "file": "eastfront.jpg",
+      "title": "J_mmue_210057_00001.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AJ_mmue_210057_00001.jpg"
+    },
+    "guadalcanal": {
+      "file": "guadalcanal.jpg",
+      "title": "United_States_Marines_patrol_on_Guadalcanal_in_August_1942.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Marines_patrol_on_Guadalcanal_in_August_1942.jpg"
+    },
+    "hannut": {
+      "file": "hannut.jpg",
+      "title": "An_abandoned_Somua_S35_tank_of_the_French_army,_May-June_1940.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "No restrictions",
+      "source": "https://commons.wikimedia.org/wiki/File%3AAn_abandoned_Somua_S35_tank_of_the_French_army%2C_May-June_1940.jpg"
+    },
+    "inchon": {
+      "file": "inchon.jpg",
+      "title": "80-G-420027_Inchon_Invasion,_September_1950.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3A80-G-420027_Inchon_Invasion%2C_September_1950.jpg"
+    },
+    "italy": {
+      "file": "italy.jpg",
+      "title": "1944_Chapin_map_of_the_Battle_of_Monte_Cassino_in_Italy_during_World_War_II_for_TIME_Magazine.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3A1944_Chapin_map_of_the_Battle_of_Monte_Cassino_in_Italy_during_World_War_II_for_TIME_Magazine.jpg"
+    },
+    "iwo": {
+      "file": "iwo.jpg",
+      "title": "Tracked_landing_vehicles_(LVTs)_approach_Iwo_Jima;fig14.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ATracked_landing_vehicles_%28LVTs%29_approach_Iwo_Jima%3Bfig14.jpg"
+    },
+    "java-sea": {
+      "file": "java-sea.jpg",
+      "title": "USS_Houston_(CA-30)_off_San_Diego_in_October_1935.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUSS_Houston_%28CA-30%29_off_San_Diego_in_October_1935.jpg"
+    },
+    "korea": {
+      "file": "korea.jpg",
+      "title": "Marines_in_the_Korean_War_001.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMarines_in_the_Korean_War_001.jpg"
+    },
+    "krinkelt": {
+      "file": "krinkelt.jpg",
+      "title": "393rd_Elsenborn_fighting_hole.png",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3A393rd_Elsenborn_fighting_hole.png"
+    },
+    "leyte": {
+      "file": "leyte.jpg",
+      "title": "Douglas_MacArthur_lands_Leyte1.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADouglas_MacArthur_lands_Leyte1.jpg"
+    },
+    "loire": {
+      "file": "loire.jpg",
+      "title": "View_of_Orléans_1428_-_Project_Gutenberg_etext_19488.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AView_of_Orl%C3%A9ans_1428_-_Project_Gutenberg_etext_19488.jpg"
+    },
+    "malaya": {
+      "file": "malaya.jpg",
+      "title": "HMS_Prince_Of_Wales_in_Singapore.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AHMS_Prince_Of_Wales_in_Singapore.jpg"
+    },
+    "midway": {
+      "file": "midway.jpg",
+      "title": "USS_Yorktown_(CV-5)_is_hit_by_a_torpedo_on_4_June_1942.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUSS_Yorktown_%28CV-5%29_is_hit_by_a_torpedo_on_4_June_1942.jpg"
+    },
+    "naval": {
+      "file": "naval.jpg",
+      "title": "USS_Washington_(BB-56)_Scapa_Flow_Apr_1942.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUSS_Washington_%28BB-56%29_Scapa_Flow_Apr_1942.jpg"
+    },
+    "normandy": {
+      "file": "normandy.jpg",
+      "title": "SC_191997_-_GIs_moving_forward_through_breach_in_hedgerow_made_by_bulldozer._25_July,_1944.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASC_191997_-_GIs_moving_forward_through_breach_in_hedgerow_made_by_bulldozer._25_July%2C_1944.jpg"
+    },
+    "norway": {
+      "file": "norway.jpg",
+      "title": "HMS_Warspite,_Norway_1940.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AHMS_Warspite%2C_Norway_1940.jpg"
+    },
+    "okinawa": {
+      "file": "okinawa.jpg",
+      "title": "FG-1D_Corsairs_of_VMF-323_over_Okinawa_1945.jpeg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AFG-1D_Corsairs_of_VMF-323_over_Okinawa_1945.jpeg"
+    },
+    "pacific-carrier": {
+      "file": "pacific-carrier.jpg",
+      "title": "Douglas_SBD_Dauntless_landing_aboard_USS_Ranger_(CV-4),_circa_in_June_1942_(80-G-K-730).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADouglas_SBD_Dauntless_landing_aboard_USS_Ranger_%28CV-4%29%2C_circa_in_June_1942_%2880-G-K-730%29.jpg"
+    },
+    "pratzen": {
+      "file": "pratzen.jpg",
+      "title": "La_bataille_d'Austerlitz._2_decembre_1805_(François_Gérard).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALa_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg"
+    },
+    "savo": {
+      "file": "savo.jpg",
+      "title": "USS_Quincy_(CA-39)_under_fire_during_the_Battle_of_Savo_Island,_9_August_1942_(NH_50346).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUSS_Quincy_%28CA-39%29_under_fire_during_the_Battle_of_Savo_Island%2C_9_August_1942_%28NH_50346%29.jpg"
+    },
+    "sicily": {
+      "file": "sicily.jpg",
+      "title": "The_Campaign_in_Sicily_1943_A18089.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AThe_Campaign_in_Sicily_1943_A18089.jpg"
+    },
+    "st-vith": {
+      "file": "st-vith.jpg",
+      "title": "Yanks_Trudge_through_Snow_from_Humpange,_Belgium_to_St._Vith_(16163360437).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "No restrictions",
+      "source": "https://commons.wikimedia.org/wiki/File%3AYanks_Trudge_through_Snow_from_Humpange%2C_Belgium_to_St._Vith_%2816163360437%29.jpg"
+    },
+    "surigao": {
+      "file": "surigao.jpg",
+      "title": "USS_Cony_(DD-508)_lays_a_smoke_screen_off_Leyte_on_20_October_1944_(80-G-289679).jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AUSS_Cony_%28DD-508%29_lays_a_smoke_screen_off_Leyte_on_20_October_1944_%2880-G-289679%29.jpg"
+    },
+    "title": {
+      "file": "title.jpg",
+      "title": "SC_191890-S_-_Colored_troops_of_a_field_artillery_battery_emplace_a_155mm_howitzer_in_France._They_have_been_following_the_advance_of_the_infantry_and_are_now_setting_up_this_new_position._28_July,_1944.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASC_191890-S_-_Colored_troops_of_a_field_artillery_battery_emplace_a_155mm_howitzer_in_France._They_have_been_following_the_advance_of_the_infantry_and_are_now_setting_up_this_new_position._28_July%2C_1944.jpg"
+    },
+    "war": {
+      "file": "war.jpg",
+      "title": "Yalta_summit_1945_with_Churchill,_Roosevelt,_Stalin.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AYalta_summit_1945_with_Churchill%2C_Roosevelt%2C_Stalin.jpg"
+    }
+  },
+  "scenarios": {
+    "bastogne-1944-12": "bastogne",
+    "bastogne-1944-12-19": "bastogne",
+    "st-vith-1944-12-20": "st-vith",
+    "krinkelt-rocherath-1944-12-17": "krinkelt",
+    "arracourt-1944-09-19": "normandy",
+    "carentan-1944-06-12": "carentan",
+    "nijmegen-1944-09-17": "normandy",
+    "arras-1940-05-21": "arras",
+    "hannut-1940-05-12": "hannut",
+    "cantigny-1918-05-28": "cantigny",
+    "chipyong-ni-1951-02-13": "korea",
+    "inchon-1950-09-15": "inchon",
+    "midway-1942-06-04": "midway",
+    "coral-sea-1942-05-08": "coral-sea",
+    "savo-1942-08-09": "savo",
+    "tassafaronga-1942-11-30": "guadalcanal",
+    "guadalcanal-1942-11-14": "naval",
+    "edson-ridge-1942-09-12": "guadalcanal",
+    "surigao-1944-10-25": "surigao",
+    "denmark-strait-1941-05-24": "denmark-strait",
+    "java-sea-1942-02-27": "java-sea",
+    "malaya-sea-1941-12-10": "malaya",
+    "slim-river-1942-01-07": "malaya",
+    "iwo-suribachi-1945-02-19": "iwo",
+    "ponyri-1943-07-07": "eastfront",
+    "prokhorovka-1943-07-12": "eastfront",
+    "pratzen-1805-12-02": "pratzen"
+  },
+  "campaigns": {
+    "bulge-1944": "ardennes",
+    "normandy-1944": "normandy",
+    "italy-1944": "italy",
+    "sicily-1943": "sicily",
+    "africa-1942": "africa",
+    "crete-1941": "crete",
+    "weserubung-1940": "norway",
+    "fall-gelb-1940": "hannut",
+    "barbarossa-1941": "eastfront",
+    "moscow-1941": "eastfront",
+    "blau-1942": "eastfront",
+    "uranus-1942": "eastfront",
+    "bagration-1944": "eastfront",
+    "malaya-1941": "malaya",
+    "guadalcanal-1942": "guadalcanal",
+    "leyte-1944": "leyte",
+    "a-go-1944": "iwo",
+    "okinawa-1945": "okinawa",
+    "olympic-1945": "okinawa",
+    "coronet-1946": "okinawa",
+    "imphal-1944": "burma",
+    "ichigo-1944": "air",
+    "korea-1950": "korea",
+    "korea-winter-1950": "korea",
+    "austerlitz-1805": "austerlitz",
+    "loire-1429": "loire"
+  },
+  "wars": {
+    "europe-1941": "war"
+  }
+}
