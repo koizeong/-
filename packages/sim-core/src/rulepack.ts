@@ -51,6 +51,11 @@ export const TerrainRulesSchema = z.object({
   navalSpeedMultiplier: z.number().min(0).optional(),
   /** この地形にいる目標を探知できる距離への倍率(森林・町は小さい) */
   concealment: z.number().positive(),
+  /**
+   * 伏撃の掩蔽(撃つまで隠れる姿勢 revealOnFire の部隊に、姿勢の見つかりにくさにさらにかける倍率。省略は1)。
+   * 森林・市街地は小さく(伏撃が決まる)、平地は1(伏撃は見破られる)。ユーザー判断
+   */
+  ambushCover: z.number().positive().default(1),
   /** 標高(m)。見通しの判定に使う */
   elevationM: z.number().default(0),
   /** 遮蔽物(樹木・建物)の高さ(m)。標高に足して見通しをさえぎる */
@@ -114,6 +119,11 @@ const StanceEffectsSchema = z.object({
    * 撃たれたら(見つかったら)待たずに撃ち返す。省略は待たない
    */
   holdFireBeyondM: z.number().positive().optional(),
+  /**
+   * 偵察(斥候・航空偵察の写真)で見つかる見込みにかける倍率(伏撃:目で見つける距離は掩蔽で大きく縮むが、偵察で探られると
+   * 確率で見つかる。省略は signatureMultiplier と同じ)
+   */
+  reconSignatureMultiplier: z.number().positive().optional(),
   /** 死守の姿勢(陣営の「死守の重み」に数え、壊滅すると陣営全体の士気が下がる。省略は false) */
   lastStand: z.boolean().default(false),
   /** 士気・疲労の回復の倍率(予備。省略は1) */

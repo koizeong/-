@@ -109,6 +109,34 @@ describe("任務の生成", () => {
   });
 });
 
+describe("接するまでの余裕(ユーザー判断)", () => {
+  const minGap = (mission: string, seed: number, size: "s" | "m" = "s") => {
+    const f = generateScenario(spec({ mission, seed, size }), data, biomes, packs).file as { units: { side: string; x: number; y: number }[] };
+    const sides = [...new Set(f.units.map((u) => u.side))];
+    let m = Infinity;
+    for (const a of f.units.filter((u) => u.side === sides[0])) for (const b of f.units.filter((u) => u.side === sides[1])) m = Math.min(m, Math.hypot(a.x - b.x, a.y - b.y));
+    return m;
+  };
+  it("期待挙動:攻撃と防御・突破では、両軍が見える距離(3km)より離れて始まる", () => {
+    for (const mission of ["attack-defense", "breakthrough"]) for (const seed of [1, 2, 3]) expect(minGap(mission, seed)).toBeGreaterThan(3000);
+  });
+  it("期待挙動:輸送の護衛では、伏せた部隊のすぐそば(700m の内)に敵の部隊を置かない", () => {
+    for (const seed of [1, 2, 3, 4]) expect(minGap("escort", seed)).toBeGreaterThan(700);
+  });
+  it("輸送の護衛の伏せる部隊は、近くに森林・町があればそこに潜む", () => {
+    const g = generateScenario(spec({ mission: "escort", seed: 1 }), data, biomes, packs);
+    const f = g.file as { units: { stance?: string; x: number; y: number }[]; map: { cellSizeM: number; legend: Record<string, string>; rows: string[] } };
+    const terrainAt = (x: number, y: number) => {
+      const c = Math.floor(x / f.map.cellSizeM), r = f.map.rows.length - 1 - Math.floor(y / f.map.cellSizeM);
+      return f.map.legend[f.map.rows[r]![c]!];
+    };
+    const lying = f.units.filter((u) => u.stance === "ambush");
+    expect(lying.length).toBeGreaterThan(0);
+    const covered = lying.filter((u) => (packs.rules["ww1-korea"]!.terrain[terrainAt(u.x, u.y) ?? ""]?.ambushCover ?? 1) < 1);
+    expect(covered.length).toBeGreaterThan(0);
+  });
+});
+
 describe("町の名前", () => {
   it("編成に町の名前があれば、地形の傾向の名前の代わりに使う(九州の戦場がフランス風の名前にならない)", () => {
     const g = generateScenario(spec({ mission: "attack-defense", era: "1945-kyushu", biome: "western-farmland", seed: 2 }), data, biomes, packs);

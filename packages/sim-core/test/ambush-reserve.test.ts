@@ -1,39 +1,76 @@
 import { describe, expect, it } from "vitest";
-import { counterattackMultiplier, createUnit, holdingZones, resolveTurn, updateFatigue, updateMorale, type GameState } from "../src/index.js";
+import { counterattackMultiplier, createUnit, detectionRange, holdingZones, reconSignature, resolveTurn, stanceSignature, updateFatigue, updateMorale, type GameState } from "../src/index.js";
 import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
 
 const AMBUSH = rules.stances.ambush!;
 const RESERVE = rules.stances.reserve!;
 
-/** 東から行軍で近づく独軍の縦隊を、西で待つ米軍が迎える。N ターン後の状態 */
-function approach(stance: string, mode: "march" | "combat", turns: number) {
-  let s: GameState = state(inf("d", 3000, 2000, { stance, formation: "deployed", facing: 90 }), ger("g", 6500, 2000, { formation: mode === "march" ? "column" : "deployed", facing: 270 }));
+/**
+ * 東から近づく独軍を、西で待つ米軍が迎える。N ターン後の状態。
+ * where="forest" は広いマップの森林(x, y とも 5000〜6000m)の中で待ち、"plain" は平地で待つ
+ */
+function approach(stance: string, mode: "march" | "combat", turns: number, where: "forest" | "plain" = "forest") {
+  // 森林は道路(y=5000 の東西の幹線)の北の縁(y=5150)で、道路を見下ろして待つ。行軍の縦隊は道路を通る
+  const y = where === "forest" ? 5150 : 2000;
+  // 森林の東の縁(x=6000)のすぐ内側で、東の平地を見張る
+  const dx = where === "forest" ? 5950 : 3000;
+  let s: GameState = state(inf("d", dx, y, { stance, formation: "deployed", facing: 90 }), ger("g", dx + 3500, where === "forest" ? 5000 : y, { formation: mode === "march" ? "column" : "deployed", facing: 270 }));
   let firstShot: { t: number; dist: number } | undefined;
+  let gFirst: number | undefined;
   for (let i = 0; i < turns; i++) {
-    const r = resolveTurn(s, i === 0 ? [{ unitId: "g", waypoints: [{ x: 1000, y: 2000 }], moveMode: mode }] : [], wideCtx);
+    const r = resolveTurn(s, i === 0 ? [{ unitId: "g", waypoints: [{ x: dx - 2000, y: where === "forest" ? 5000 : y }], moveMode: mode }] : [], wideCtx);
     const shot = r.shots.find((x) => x.attackerId === "d");
     if (!firstShot && shot) {
       const at = (r.tracks["g"] ?? []).filter((p) => p.t <= shot.t).at(-1);
-      firstShot = { t: shot.t, dist: at ? Math.abs(at.x - 3000) : NaN };
+      firstShot = { t: shot.t, dist: at ? Math.abs(at.x - dx) : NaN };
     }
+    const gs = r.shots.find((x) => x.attackerId === "g");
+    if (gFirst === undefined && gs) gFirst = gs.t;
     s = r.state;
   }
-  return { g: unitOf(s, "g"), d: unitOf(s, "d"), firstShot };
+  return { g: unitOf(s, "g"), d: unitOf(s, "d"), firstShot, gFirst };
 }
 
 describe("伏撃(ユーザー判断で使えるように直した)", () => {
   it("期待挙動:撃ち始める距離の内に敵が入るまで撃たない(標準の部隊は射程いっぱいから撃つ)", () => {
-    const amb = approach("ambush", "march", 3).firstShot!;
-    const std = approach("standard", "march", 3).firstShot!;
+    const amb = approach("ambush", "march", 4).firstShot!;
+    const std = approach("standard", "march", 4).firstShot!;
     expect(std.dist).toBeGreaterThan(AMBUSH.holdFireBeyondM! + 100);
     expect(amb.dist).toBeLessThanOrEqual(AMBUSH.holdFireBeyondM! + 50);
   });
 
-  it("期待挙動:気づかずに踏み込んできた行軍の縦隊には、標準で待つより大きな打撃を与える", () => {
-    const amb = approach("ambush", "march", 4);
-    const std = approach("standard", "march", 4);
-    expect(1 - amb.g.strength).toBeGreaterThan((1 - std.g.strength) * 2);
+  it("期待挙動:森林で待つと、気づかずに踏み込んできた行軍の縦隊に、標準で待つより大きな打撃を与える", () => {
+    const amb = approach("ambush", "march", 5);
+    const std = approach("standard", "march", 5);
+    expect(1 - amb.g.strength).toBeGreaterThan((1 - std.g.strength) * 1.5);
     expect(amb.g.morale).toBeLessThan(std.g.morale - 0.1);
+  });
+
+  it("期待挙動:森林・町では撃ち始める距離より近くまで見つからず、平地では手前で見破られる", () => {
+    const seen = (x: number, y: number) => {
+      const o = createUnit(ger("o", x + 2000, y));
+      return detectionRange(o, createUnit(inf("t", x, y, { stance: "ambush", formation: "deployed" })), wideCtx);
+    };
+    expect(seen(5500, 5500)).toBeLessThan(AMBUSH.holdFireBeyondM!); // 森林
+    expect(seen(2000, 2000)).toBeGreaterThan(AMBUSH.holdFireBeyondM!); // 平地
+  });
+
+  it("期待挙動:平地の伏撃は見破られて決まらない(標準で待つより縦隊に与える打撃が小さい)", () => {
+    const amb = approach("ambush", "march", 5, "plain");
+    const std = approach("standard", "march", 5, "plain");
+    expect(1 - amb.g.strength).toBeLessThan(1 - std.g.strength);
+    // 森林では決まる
+    expect(1 - approach("ambush", "march", 5).g.strength).toBeGreaterThan((1 - amb.g.strength) * 3);
+  });
+
+  it("偵察(斥候・航空写真)には、目で見るより見つかりやすい(確率で見破られる)", () => {
+    const u = createUnit(inf("t", 5500, 5500, { stance: "ambush", formation: "deployed" }));
+    expect(reconSignature(u, rules)).toBeCloseTo(AMBUSH.reconSignatureMultiplier!);
+    expect(stanceSignature(u, wideCtx)).toBeLessThan(reconSignature(u, rules) / 2);
+    // 森林の斥候の見込み(偵察の兵科でない部隊から):2〜5割
+    const chance = rules.patrol.detectChance * rules.terrain.forest!.concealment * reconSignature(u, rules);
+    expect(chance).toBeGreaterThan(0.2);
+    expect(chance).toBeLessThan(0.5);
   });
 
   it("隠れている間は阻止圏で敵を止めない(撃てば止める)", () => {
@@ -44,10 +81,12 @@ describe("伏撃(ユーザー判断で使えるように直した)", () => {
   });
 
   it("撃たれたら、撃ち始める距離を待たずに撃ち返す", () => {
-    // 伏撃の部隊のすぐ近く(見つかる距離の内)にいる敵が先に撃つ。撃ち始める距離の外にもう1つの敵
-    const s0 = state(inf("d", 3000, 2000, { stance: "ambush", formation: "deployed", facing: 90 }), ger("g", 3300, 2000, { formation: "deployed", facing: 270 }));
+    // 平地の伏撃は見つかる距離が撃ち始める距離より長い:700m の敵に撃たれ、撃ち返す
+    const s0 = state(inf("d", 3000, 2000, { stance: "ambush", formation: "deployed", facing: 90 }), ger("g", 3700, 2000, { formation: "deployed", facing: 270 }));
     const r = resolveTurn(s0, [], wideCtx);
-    expect(r.shots.some((x) => x.attackerId === "d")).toBe(true);
+    const g = r.shots.find((x) => x.attackerId === "g")!;
+    const d = r.shots.find((x) => x.attackerId === "d")!;
+    expect(g.t).toBeLessThan(d.t);
   });
 });
 

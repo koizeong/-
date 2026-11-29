@@ -258,6 +258,7 @@
       "entrenchmentCap": 2,
       "speedMultiplier": 0.5,
       "concealment": 0.5,
+      "ambushCover": 0.4,
       "obstacleHeightM": 15
     },
     "town": {
@@ -265,6 +266,7 @@
       "entrenchmentCap": 3,
       "speedMultiplier": 0.8,
       "concealment": 0.6,
+      "ambushCover": 0.4,
       "obstacleHeightM": 10
     },
     "river": {
@@ -306,6 +308,7 @@
       "speedMultiplier": 0.7,
       "vehicleSpeedMultiplier": 0.5,
       "concealment": 0.9,
+      "ambushCover": 0.8,
       "elevationM": 40,
       "damageTakenMultiplier": 0.8,
       "observerVisionMultiplier": 1.3
@@ -316,6 +319,7 @@
       "speedMultiplier": 0.3,
       "vehicleSpeedMultiplier": 0.05,
       "concealment": 0.3,
+      "ambushCover": 0.5,
       "obstacleHeightM": 20
     },
     "plantation": {
@@ -324,6 +328,7 @@
       "speedMultiplier": 0.8,
       "vehicleSpeedMultiplier": 0.6,
       "concealment": 0.7,
+      "ambushCover": 0.6,
       "obstacleHeightM": 10
     },
     "volcanic_sand": {
@@ -339,6 +344,7 @@
       "speedMultiplier": 0.4,
       "vehicleSpeedMultiplier": 0.1,
       "concealment": 0.4,
+      "ambushCover": 0.5,
       "elevationM": 40,
       "damageTakenMultiplier": 0.8,
       "observerVisionMultiplier": 1.3,
@@ -350,7 +356,8 @@
       "entrenchmentCap": 4,
       "speedMultiplier": 0.7,
       "vehicleSpeedMultiplier": 0.3,
-      "concealment": 0.8
+      "concealment": 0.8,
+      "ambushCover": 0.7
     },
     "cave": {
       "name": "坑道陣地(築城)",
@@ -359,6 +366,7 @@
       "speedMultiplier": 0.42,
       "vehicleSpeedMultiplier": 0.15,
       "concealment": 0.45,
+      "ambushCover": 0.5,
       "elevationM": 40,
       "damageTakenMultiplier": 0.8,
       "observerVisionMultiplier": 1.3
@@ -448,10 +456,11 @@
     },
     "ambush": {
       "name": "伏撃",
-      "notes": "動かずに潜む:近くまで見つからない(見つかる距離0.15倍)。敵が500m以内に入るまで撃たず(撃たれたら撃ち返す)、隠れたまま撃ち始めると5分は火力2倍。気づかず踏み込む行軍の縦隊に強い。側面・背後を突かれると損害1.5倍。撃ったターンは露呈する",
+      "notes": "動かずに潜む:森林・町・密林では近くまで見つからないが、平地では見破られる(見つかる距離0.3倍 × 地形の掩蔽。森林・町0.4)。斥候・航空偵察には確率で見つかる。敵が500m以内に入るまで撃たず(撃たれたら撃ち返す)、隠れたまま撃ち始めると5分は火力2倍。気づかず踏み込む行軍の縦隊に強い。側面・背後を突かれると損害1.5倍。撃ったターンは露呈する",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
-      "signatureMultiplier": 0.15,
+      "signatureMultiplier": 0.3,
+      "reconSignatureMultiplier": 0.6,
       "estimateErrorMultiplier": 1.0,
       "firepowerMultiplier": 1.0,
       "damageTakenMultiplier": 1.0,

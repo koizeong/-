@@ -6,7 +6,7 @@ import { frontCoverage, frontOf } from "../frontage.js";
 import { bearing, distance, type Vec2 } from "../geometry.js";
 import { recordSighting, type IntelState } from "../intel.js";
 import type { Rng } from "../rng.js";
-import { stanceOf } from "../stance.js";
+import { reconSignature, stanceOf } from "../stance.js";
 import { toeHitPoints, weaponEffectAgainst, type Toe } from "../toe.js";
 import { trainingOf } from "../training.js";
 import type { Unit } from "../unit.js";
@@ -611,8 +611,7 @@ export function photographWholeMap(side: string, units: readonly Unit[], flightI
   };
   const out: AirPhoto["units"] = [];
   for (const u of enemies) {
-    const st = stanceOf(u, ctx.rules);
-    const signature = st.revealOnFire && u.revealed ? 1 : st.signatureMultiplier;
+    const signature = reconSignature(u, ctx.rules);
     const chance = Math.min(0.98, pr.detectChance * ctx.rules.terrain[ctx.terrain.terrainAt(u.pos)]!.concealment * signature * (u.movedLastTurn ? pr.movingMultiplier : 1) * Math.max(0, 1 - u.entrenchment * pr.entrenchedPerLevel));
     if (rng.next() >= chance) continue;
     out.push({ id: u.id, pos: jitter(u.pos), branch: rng.next() < pr.misidentifyChance ? otherBranch(u.branch) : u.branch, routed: u.routed, movedLastTurn: u.movedLastTurn });

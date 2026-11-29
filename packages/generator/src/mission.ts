@@ -56,6 +56,13 @@ export const GeneratorDataSchema = z.object({
       /** 輸送の護衛:待ち伏せる側の機動部隊のうち、道筋のそばに伏せて始める割合と、そのときの姿勢(ルールパックの姿勢) */
       ambushShare: z.number().min(0).max(1).default(0),
       ambushStance: z.string().optional(),
+      /**
+       * 攻撃と防御:守る側の目標を置く帯(攻める側の端からの、軸の長さに対する割合)。攻める側の始めの位置からの間合いを決める
+       * (ユーザー判断で、接するまでに余裕を持たせるため奥へ下げた)
+       */
+      defenseBand: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0.45, 0.85]),
+      /** 突破:守る側の阻止線の位置(攻める側の端からの割合) */
+      blockAt: z.number().min(0).max(1).default(0.5),
       /** 突破:出口にたどり着いた総戦力の割合(限定的・決定的勝利の下限、食い止める側の上限) */
       exitShare: z.object({ limited: z.number(), decisive: z.number(), deny: z.number() }).optional(),
     }),
@@ -278,7 +285,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
   const inDefenseBand = (p: { x: number; y: number }) => {
     const a = along(p) / L;
     const fromAtt = attacker === 0 ? a : 1 - a;
-    return fromAtt >= 0.45 && fromAtt <= 0.85;
+    return fromAtt >= mission.defenseBand[0] && fromAtt <= mission.defenseBand[1];
   };
   const inMiddle = (p: { x: number; y: number }) => along(p) >= L * 0.25 && along(p) <= L * 0.75;
   const townsBy = [...map.towns].filter((t) => (defense ? inDefenseBand(t) : inMiddle(t)));
@@ -324,7 +331,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
         if (defense ? !inDefenseBand(p) : !inMiddle(p)) continue;
         if (offCenter(p) > 0.42) continue;
         if (!defense && imbalance(p) > data.fairness) continue;
-        const score = (defense ? Math.abs(fromAttacker(p) - 0.6) : imbalance(p)) + offCenter(p) * 0.3 - (rl === "hill" ? 0.08 : 0) + rng.next() * 0.02;
+        const score = (defense ? Math.abs(fromAttacker(p) - (mission.defenseBand[0] + 0.15)) : imbalance(p)) + offCenter(p) * 0.3 - (rl === "hill" ? 0.08 : 0) + rng.next() * 0.02;
         if (Number.isFinite(score)) spots.push({ p, score });
       }
     }
@@ -470,7 +477,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
         const line = Math.max(1, Math.ceil(maneuver.length * 0.7));
         target =
           k < line
-            ? at(fromSide(attacker, 0.5), ((k + 0.5) / line) * P)
+            ? at(fromSide(attacker, mission.blockAt), ((k + 0.5) / line) * P)
             : (() => {
                 const e = objectives[(k - line) % 2]!;
                 return at(along(e) - (attacker === 0 ? 1 : -1) * 2000, across(e));
@@ -493,7 +500,14 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       } else {
         target = at(homeA(0.6), ((k + 0.5) / maneuver.length) * P);
       }
-      const pos = snap(target, isVehicle(toe));
+      const lyingHere = escort && i === attacker && k < Math.round(maneuver.length * mission.ambushShare) && !!mission.ambushStance;
+      // 伏せる部隊は、近く(1.5km の内)に伏撃の掩蔽のある地形(森林・町など)があればそこに潜む(平地の伏撃は見破られる)
+      const coverRules = packs.rules[rulesId]?.terrain;
+      const covered = (q: { x: number; y: number }) => {
+        const [c, r] = cellOf(q);
+        return (coverRules?.[map.map.legend[map.map.rows[r]![c]!] ?? ""]?.ambushCover ?? 1) < 1 && Math.hypot(q.x - target.x, q.y - target.y) <= 1500;
+      };
+      const pos = (lyingHere ? snap(target, isVehicle(toe), covered) : null) ?? snap(target, isVehicle(toe));
       // 阻止線の部隊の位置は、守る側が保持して始める阻止点にする(AI が線を捨てて後ろへ下がらないように)
       if (pos && blocking && k < Math.max(1, Math.ceil(maneuver.length * 0.7))) {
         objectives.push({ id: `line${k + 1}`, name: `阻止点${k + 1}`, x: pos.x, y: pos.y, radiusM: 600, weight: 0, initialHolder: side });
@@ -505,8 +519,10 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
         );
     });
     guns.forEach((toeId, k) => {
-      const backA = holding ? along(objectives[0]!) + (attacker === 0 ? 1 : -1) * 3000 : blocking ? fromSide(attacker, 0.75) : escorting ? along(convoyStart) - (attacker === 0 ? -1 : 1) * 1500 : homeA(0.25);
-      const pos = snap(at(backA, ((k + 1) / (guns.length + 1)) * P), true);
+      const backA = holding ? along(objectives[0]!) + (attacker === 0 ? 1 : -1) * 3000 : blocking ? fromSide(attacker, Math.min(0.85, mission.blockAt + 0.25)) : escorting ? along(convoyStart) - (attacker === 0 ? -1 : 1) * 1500 : homeA(0.25);
+      // 護送する側の砲は、護送の出発点の近く(道筋の手前)に置く。道筋の中ほどのそばに伏せた敵の中に置かない
+      const acrossAt = escorting ? P * 0.06 + k * 900 : ((k + 1) / (guns.length + 1)) * P;
+      const pos = snap(at(backA, acrossAt), true);
       if (pos) units.push(unitOf(side, toeId, pos, facing(i), { formation: "deployed" }));
     });
   }

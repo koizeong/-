@@ -9,7 +9,7 @@ import { distance } from "./geometry.js";
 import type { SimContext } from "./context.js";
 import { fogLevel } from "./fog-density.js";
 import { hasLineOfSight } from "./los.js";
-import { effectiveStance, stanceOf } from "./stance.js";
+import { effectiveStance, stanceOf, stanceSignature } from "./stance.js";
 import type { Unit } from "./unit.js";
 
 /** 0:未探知 / 1:反応あり(位置のみ) / 2:兵種判明 / 3:規模・装備判明 */
@@ -52,8 +52,8 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
     // 制圧された装甲はハッチを閉めるので、視界が落ちる
     (1 - observer.suppression * armorNow(observer, ctx) * rules.combat.armorSuppression.visionPenalty) *
     tgtTerrain.concealment *
-    // 伏撃は、撃って位置が露呈している間は見つかりにくさが効かない
-    (tgtStance.revealOnFire && target.revealed ? 1 : tgtStance.signatureMultiplier) *
+    // 伏撃は、撃って位置が露呈している間は見つかりにくさが効かない。隠れていれば地形の掩蔽も効く
+    stanceSignature(target, ctx) *
     (isInfiltrating(target, ctx) ? rules.night.infiltration.signatureMultiplier : 1) *
     shipSighting(observer, target, ctx, !!obsAir) *
     // 黒色火薬の硝煙(見る側・見られる側の煙の多いほう)

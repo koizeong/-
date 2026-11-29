@@ -343,6 +343,7 @@
       "entrenchmentCap": 2,
       "speedMultiplier": 0.5,
       "concealment": 0.5,
+      "ambushCover": 0.4,
       "obstacleHeightM": 15
     },
     "town": {
@@ -350,6 +351,7 @@
       "entrenchmentCap": 3,
       "speedMultiplier": 0.8,
       "concealment": 0.6,
+      "ambushCover": 0.4,
       "obstacleHeightM": 10
     },
     "river": {
@@ -391,6 +393,7 @@
       "speedMultiplier": 0.7,
       "vehicleSpeedMultiplier": 0.5,
       "concealment": 0.9,
+      "ambushCover": 0.8,
       "elevationM": 40,
       "damageTakenMultiplier": 0.8,
       "observerVisionMultiplier": 1.3
@@ -401,6 +404,7 @@
       "speedMultiplier": 0.3,
       "vehicleSpeedMultiplier": 0.05,
       "concealment": 0.3,
+      "ambushCover": 0.5,
       "obstacleHeightM": 20
     },
     "plantation": {
@@ -409,6 +413,7 @@
       "speedMultiplier": 0.8,
       "vehicleSpeedMultiplier": 0.6,
       "concealment": 0.7,
+      "ambushCover": 0.6,
       "obstacleHeightM": 10
     },
     "volcanic_sand": {
@@ -424,6 +429,7 @@
       "speedMultiplier": 0.4,
       "vehicleSpeedMultiplier": 0.1,
       "concealment": 0.4,
+      "ambushCover": 0.5,
       "elevationM": 40,
       "damageTakenMultiplier": 0.8,
       "observerVisionMultiplier": 1.3,
@@ -435,7 +441,8 @@
       "entrenchmentCap": 4,
       "speedMultiplier": 0.7,
       "vehicleSpeedMultiplier": 0.3,
-      "concealment": 0.8
+      "concealment": 0.8,
+      "ambushCover": 0.7
     },
     "cave": {
       "name": "坑道陣地(築城)",
@@ -444,6 +451,7 @@
       "speedMultiplier": 0.42,
       "vehicleSpeedMultiplier": 0.15,
       "concealment": 0.45,
+      "ambushCover": 0.5,
       "elevationM": 40,
       "damageTakenMultiplier": 0.8,
       "observerVisionMultiplier": 1.3

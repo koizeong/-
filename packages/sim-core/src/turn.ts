@@ -77,7 +77,7 @@ import { captureDepots, currentSupplyRoutes, distributeSupply, type SupplyRoute 
 import { advanceGround, advanceWeather, airAllowed, groundSpeedMultiplier, initialGround, initialWeather, weatherVisibility, type GroundState, type WeatherState } from "./weather.js";
 import { drawSecrets, evaluateVictory, initialHolders, initialObjectiveLog, updateObjectiveLog, type ObjectiveLog, isDarkTurn, isNightTurn, updateHolders, type ObjectiveHolders, type VictoryResult } from "./scenario.js";
 import { Rng, type RngState } from "./rng.js";
-import { effectiveStance, isStanceSpent, stanceOf } from "./stance.js";
+import { effectiveStance, isStanceSpent, reconSignature, stanceOf } from "./stance.js";
 import { consumeAmmo, consumeFuel, fuelRangeM, isOutOfStock, mobilityOf } from "./supply.js";
 import { cloneUnit, createUnit, type Unit } from "./unit.js";
 
@@ -1740,8 +1740,7 @@ export function resolveTurn(
       let found = 0;
       for (const e of units) {
         if (e.side === f.m.side || e.strength <= 0 || distance(e.pos, f.m.target) > r.radiusM) continue;
-        const st = stanceOf(e, ctx.rules);
-        const signature = st.revealOnFire && e.revealed ? 1 : st.signatureMultiplier;
+        const signature = reconSignature(e, ctx.rules);
         const chance = r.detectChance * ctx.rules.terrain[ctx.terrain.terrainAt(e.pos)]!.concealment * signature;
         if (rng.next() >= chance) continue;
         recordSighting(intel, f.m.side, e, t);
@@ -1772,8 +1771,7 @@ export function resolveTurn(
       const failed = rng.next() < pr.failChance;
       let found = 0;
       for (const e of failed ? [] : near) {
-        const st = stanceOf(e, ctx.rules);
-        const signature = st.revealOnFire && e.revealed ? 1 : st.signatureMultiplier;
+        const signature = reconSignature(e, ctx.rules);
         const chance = Math.min(1, pr.detectChance * ctx.rules.terrain[ctx.terrain.terrainAt(e.pos)]!.concealment * signature * scoutish * vis);
         if (rng.next() >= chance) continue;
         recordSighting(intel, p.side, e, t);

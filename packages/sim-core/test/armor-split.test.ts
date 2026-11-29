@@ -103,9 +103,10 @@ describe("戦車の正面装甲と側面", () => {
 });
 
 describe("先手(見えない敵からの射撃)", () => {
-  // 先手の確かめ:伏撃の部隊が 700m から撃てるよう、撃ち始める距離(holdFireBeyondM。ambush-reserve.test.ts で確かめる)は外す
+  // 先手の確かめ:平地の 700m から撃つ伏撃の部隊が見つからないよう、撃ち始める距離(holdFireBeyondM)は外し、
+  // 見つかりにくさを強める(地形ごとの伏撃の掩蔽は ambush-reserve.test.ts で確かめる)
   const { holdFireBeyondM: _hold, ...ambushNoHold } = wideCtx.rules.stances.ambush!;
-  const baseCtx: SimContext = { ...wideCtx, rules: { ...wideCtx.rules, stances: { ...wideCtx.rules.stances, ambush: ambushNoHold } } };
+  const baseCtx: SimContext = { ...wideCtx, rules: { ...wideCtx.rules, stances: { ...wideCtx.rules.stances, ambush: { ...ambushNoHold, signatureMultiplier: 0.1 } } } };
   const noSurprise: SimContext = { ...baseCtx, rules: { ...baseCtx.rules, combat: { ...baseCtx.rules.combat, surprise: undefined } } };
   const shot = (ctx: SimContext, stance: string) => {
     const a = createUnit(ger("a", 1000, 1000, { formation: "deployed", facing: 90, stance }));

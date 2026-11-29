@@ -1138,6 +1138,13 @@ function assaultAfterBarrage(u: OwnUnitView, ready: number, a: Assessment, view:
 function wantsAmbush(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext, arrived: boolean): string | null {
   const id = Object.entries(ctx.rules.stances).find(([, s]) => s.revealOnFire && s.immobile && s.openingFireMultiplier > 1)?.[0];
   if (!id || action.kind !== "hold" || !arrived || u.formation === "column") return null;
+  // 伏撃が決まる地形か(ユーザー判断で、平地の伏撃は見破られる):隠れた見つかる距離が撃ち始める距離より短い所だけ
+  const st = ctx.rules.stances[id]!;
+  const terrain = ctx.rules.terrain[ctx.terrain.terrainAt(u.pos)];
+  if (st.holdFireBeyondM !== undefined && terrain) {
+    const seenAt = ctx.rules.detection.baseRangeM * terrain.concealment * st.signatureMultiplier * terrain.ambushCover;
+    if (seenAt >= st.holdFireBeyondM) return null;
+  }
   const watching = a.threats.filter((c) => distance(c.pos, u.pos) <= AMBUSH_WATCH_M);
   if (watching.length === 0) return null;
   const inAmbush = u.stance === id || u.pendingStance === id;
