@@ -273,6 +273,14 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
       ...(s.branches ? { branches: s.branches } : {}),
       shape: s.shape,
       frontageMultiplier: s.frontageMultiplier,
+      ...(s.whenEncircled
+        ? {
+            whenEncircled: {
+              ...(s.whenEncircled.shape ? { shape: s.whenEncircled.shape } : {}),
+              ...(s.whenEncircled.frontageMultiplier !== undefined ? { frontageMultiplier: s.whenEncircled.frontageMultiplier } : {}),
+            },
+          }
+        : {}),
     })),
     defaultStance: rules.defaultStance,
     branchNames: Object.fromEntries(Object.entries(ctx.branches.branches).map(([id, b]) => [id, b.name])),

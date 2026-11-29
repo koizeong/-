@@ -270,7 +270,7 @@
       "facing": 180,
       "formation": "deployed",
       "training": "veteran",
-      "stance": "all_round",
+      "stance": "defense",
       "entrenchment": 3,
       "strength": 0.55,
       "name": "第4大隊ロイヤル・ウェスト・ケント連隊"
@@ -283,7 +283,7 @@
       "y": 2450,
       "facing": 180,
       "formation": "deployed",
-      "stance": "all_round",
+      "stance": "defense",
       "entrenchment": 3,
       "strength": 0.4,
       "name": "第1大隊アッサム連隊"
@@ -297,7 +297,7 @@
       "facing": 180,
       "formation": "deployed",
       "training": "green",
-      "stance": "all_round",
+      "stance": "defense",
       "entrenchment": 2,
       "strength": 0.6,
       "name": "コヒマの守備隊(シェレ連隊・後方の兵など)"

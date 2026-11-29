@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applyOrders, canBreakThrough, computeFire, createUnit, frontageOf, holdingZones, resolveTurn, Rng, type NewUnit } from "../src/index.js";
 import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
 
-/** 兵科専用の姿勢:機甲の突撃隊形(wedge)と、歩兵の全周防御(all_round) */
+/** 兵科専用の姿勢:機甲の突撃隊形(wedge)。歩兵の全周防御は、包囲されると輪になる死守(defense の whenEncircled)にまとめた */
 
 const holder = (extra: Partial<NewUnit> = {}) => inf("d", 3000, 3000, { formation: "deployed", facing: 270, ...extra });
 const panzer = (extra: Partial<NewUnit> = {}, x = 2000) => ger("pz", x, 3000, { branch: "armor", toe: "panzer_regiment", formation: "deployed", facing: 90, ...extra });
@@ -41,29 +41,35 @@ describe("突撃隊形(機甲)", () => {
   });
 });
 
-describe("全周防御(歩兵)", () => {
-  it("歩兵だけが取れる。機甲に命じても弾かれる", () => {
-    const units = new Map([holder(), panzer()].map((u) => [u.id, createUnit(u)] as const));
-    const rejected = applyOrders(units, [{ unitId: "d", stance: "all_round" }, { unitId: "pz", stance: "all_round" }], wideCtx);
-    expect(rejected.map((r) => r.unitId)).toEqual(["pz"]);
+describe("輪になる死守(ユーザー判断:全周防御を死守にまとめ、包囲されると自動で輪になる)", () => {
+  it("全周防御の姿勢はもうない(命じると弾かれる)", () => {
+    const units = new Map([holder()].map((u) => [u.id, createUnit(u)] as const));
+    expect(applyOrders(units, [{ unitId: "d", stance: "all_round" }], wideCtx).map((r) => r.unitId)).toEqual(["d"]);
   });
 
-  it("期待挙動:側面・背後から撃たれても、正面から撃たれたのと同じ損害(標準なら側面の方が大きい)", () => {
-    const hit = (stance: string, from: { x: number; y: number }) =>
-      computeFire([createUnit(holder({ stance })), createUnit(ger("a", from.x, from.y, { formation: "deployed", facing: 0 }))], wideCtx, Rng.fromSeed(1), new Set()).find((r) => r.targetId === "d")!.damage;
+  it("包囲されていない死守は正面を向いたまま(側面から撃たれると損害が大きい)。包囲されると輪になり、側面も正面と同じ", () => {
+    const hit = (encircled: boolean, from: { x: number; y: number }) => {
+      const d = createUnit(holder({ stance: "defense" }));
+      if (encircled) d.encircledTurns = 1;
+      return computeFire([d, createUnit(ger("a", from.x, from.y, { formation: "deployed", facing: 0 }))], wideCtx, Rng.fromSeed(1), new Set()).find((r) => r.targetId === "d")!.damage;
+    };
     const front = { x: 2500, y: 3000 }; // 西(正面)
     const flank = { x: 3000, y: 3500 }; // 北(側面)
-    expect(hit("standard", flank)).toBeGreaterThan(hit("standard", front) * 1.2);
-    expect(hit("all_round", flank)).toBeCloseTo(hit("all_round", front), 6);
+    expect(hit(false, flank)).toBeGreaterThan(hit(false, front) * 1.2);
+    expect(hit(true, flank)).toBeCloseTo(hit(true, front), 6);
   });
 
-  it("期待挙動:側面・背後がなくなる代わりに、火力は下がる", () => {
-    const fire = (stance: string) =>
-      computeFire([createUnit(holder({ stance })), createUnit(ger("a", 2500, 3000, { formation: "deployed", facing: 90 }))], wideCtx, Rng.fromSeed(1), new Set()).find((r) => r.attackerId === "d")!.damage;
-    expect(fire("all_round")).toBeLessThan(fire("standard"));
+  it("輪になると正面幅が狭くなり(囲みを縮める)、輪の形で描く。標準の姿勢は包囲されても輪にならない", () => {
+    const ringed = createUnit(holder({ stance: "defense" }));
+    ringed.encircledTurns = 2;
+    const open = createUnit(holder({ stance: "defense" }));
+    expect(frontageOf(ringed, wideCtx)).toBeCloseTo(frontageOf(open, wideCtx) * rules.stances.defense!.whenEncircled!.frontageMultiplier!, 6);
+    const std = createUnit(holder());
+    std.encircledTurns = 2;
+    expect(frontageOf(std, wideCtx)).toBeCloseTo(frontageOf(createUnit(holder()), wideCtx), 6);
   });
 
-  it("期待挙動:包囲されても、士気の減り方が小さい", () => {
+  it("期待挙動:包囲されても、死守の部隊は士気の減り方が小さい(輪になる)", () => {
     const C = { x: 5000, y: 2500 };
     const ring = [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
       const r = (deg * Math.PI) / 180;
@@ -73,6 +79,6 @@ describe("全周防御(歩兵)", () => {
       const s0 = state(inf("t", C.x, C.y, { formation: "deployed", branch: "infantry", stance }), ...ring);
       return unitOf(resolveTurn(s0, [], wideCtx).state, "t").morale;
     };
-    expect(after("all_round")).toBeGreaterThan(after("standard"));
+    expect(after("defense")).toBeGreaterThan(after("standard"));
   });
 });

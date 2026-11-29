@@ -82,6 +82,8 @@ describe("包囲", () => {
 
   describe("籠城の限界", () => {
     const E = rules.encirclement;
+    // 死守の部隊は包囲されると輪になり、包囲で失う士気が減る(姿勢の whenEncircled)
+    const ringLoss = E.moraleLoss * (rules.stances.defense!.whenEncircled?.encirclementMoraleMultiplier ?? 1);
     // 撃つ力の弱い包囲網(砲兵大隊)。囲まれるのは、死守している偵察中隊(同じ規模なので突破もできない)
     const garrison = () => inf("t", C.x, C.y, { formation: "deployed", branch: "recon", stance: "defense", entrenchment: 2 });
     const net = () => ring([0, 45, 90, 135, 180, 225, 270, 315], { branch: "artillery" }, 700);
@@ -92,14 +94,14 @@ describe("包囲", () => {
       t.morale = 0.8;
       t.encircledTurns = 1;
       const r = resolveTurn(s0, [], wideCtx);
-      expect(unitOf(r.state, "t").morale).toBeLessThanOrEqual(0.8 - E.moraleLoss + 1e-9);
+      expect(unitOf(r.state, "t").morale).toBeLessThanOrEqual(0.8 - ringLoss + 1e-9);
       expect(unitOf(r.state, "t").encircledTurns).toBe(2);
     });
 
     it("死守していても、士気が尽きれば投降する(潰走しないまま)", () => {
       const s0 = state(garrison(), ...net());
       const t = s0.units.find((u) => u.id === "t")!;
-      t.morale = E.surrenderMoraleBelow + E.moraleLoss - 0.01;
+      t.morale = E.surrenderMoraleBelow + ringLoss - 0.01;
       t.encircledTurns = E.surrenderAfterTurns - 1; // すでに包囲されている(士気が回復せず、このターンで投降までの時間に達する)
       const r = resolveTurn(s0, [], wideCtx);
       expect(r.events.some((e) => e.unitId === "t" && e.type === "surrendered")).toBe(true);

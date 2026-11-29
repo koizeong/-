@@ -15,9 +15,23 @@ export function isStanceSpent(u: Pick<Unit, "stance" | "pendingStance" | "stance
 
 /** 効果の計算に使う姿勢の定義(息切れしていれば spent で上書きしたもの) */
 export function stanceOf(u: Unit, rules: RulePack): RulePack["stances"][string] {
-  const st = rules.stances[effectiveStance(u, rules)]!;
+  let st = rules.stances[effectiveStance(u, rules)]!;
+  // 包囲されている間の効果(死守の部隊は自動で輪になる)。書いた項目だけ上書き
+  if (st.whenEncircled && (u.encircledTurns ?? 0) > 0) st = merged(st, "encircled", st.whenEncircled);
   if (!isStanceSpent(u, rules) || !st.spent) return st;
   // spent に書かれていない項目(undefined)は元の値のまま
-  const overrides = Object.fromEntries(Object.entries(st.spent).filter(([, v]) => v !== undefined));
-  return { ...st, ...overrides };
+  return merged(st, "spent", st.spent);
+}
+
+/** 上書きした姿勢の定義(よく呼ばれるので、元の定義ごとに作り置きする) */
+const mergedCache = new WeakMap<object, Map<string, RulePack["stances"][string]>>();
+function merged(st: RulePack["stances"][string], key: string, over: object): RulePack["stances"][string] {
+  const byStance = mergedCache.get(st) ?? mergedCache.set(st, new Map()).get(st)!;
+  let m = byStance.get(key);
+  if (!m) {
+    const overrides = Object.fromEntries(Object.entries(over).filter(([, v]) => v !== undefined));
+    m = { ...st, ...overrides };
+    byStance.set(key, m);
+  }
+  return m;
 }

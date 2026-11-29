@@ -816,8 +816,9 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext,
   const ambush = !lastStand && wantsAmbush(u, action, a, ctx, arrived);
   // 予備:後方の目標を守っていて近くに敵がいなければ、予備の姿勢で休ませ、反撃に備える
   const reserveId = Object.entries(ctx.rules.stances).find(([, s]) => s.counterattackMultiplier > 1)?.[0];
-  // 全周防御で守っている部隊(囲まれた籠城の陣地)は、敵が見えなくても予備に替えない
-  const ringHolding = !!ctx.rules.stances[u.stance]?.ignoresFacing;
+  // 全周防御で守っている部隊(囲まれた籠城の陣地。輪になった死守も)は、敵が見えなくても予備に替えない
+  const cur = ctx.rules.stances[u.stance];
+  const ringHolding = !!cur?.ignoresFacing || (!!cur?.whenEncircled?.ignoresFacing && u.encircledTurns > 0);
   const reserve =
     !lastStand && !ambush && !ringHolding && !!reserveId && action.kind === "hold" && !a.threats.some((c) => distance(c.pos, action.dest) <= RESERVE_CLEAR_M) ? reserveId : null;
   const stance =
@@ -845,14 +846,20 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext,
           : "standard";
   // 兵科専用の姿勢(ルールパックで兵科を限った姿勢):
   //  - 突撃隊形(阻止圏の中で速く押し込める姿勢):機甲が敵の押さえる目標・敵へ向かうとき、標準の代わりに使う
-  //  - 全周防御(向きの倍率を使わない姿勢):目標を守っていて、敵が2方向以上から迫るとき、標準・死守の代わりに使う
+  //  - 全周防御(向きの倍率を使わない姿勢。ほかのルールパック向け):目標を守っていて、敵が2方向以上から迫るとき、標準・死守の代わりに使う。
+  //    兵科専用の全周防御がなければ、包囲されると輪になる死守を使う
   //    (死守は正面の守りを固めるが、回り込まれた側面・背後には脆いまま)
   const own = (pick: (st: SimContext["rules"]["stances"][string]) => boolean) =>
     Object.entries(ctx.rules.stances).find(([, st]) => st.branches?.includes(u.branch) && pick(st))?.[0];
   const attacking = (action.kind === "seize" && !!action.enemyHeld) || action.kind === "engage" || action.kind === "pursue";
   const wedge = stance === "standard" && attacking && !night ? own((st) => st.zoneSpeedMultiplier > 1 && st.effectTurns === undefined) : undefined;
   // すでに包囲されている部隊(encircledTurns)は、見えている敵の向きが変わっても全周防御を続ける(死守と行ったり来たりすると、切替のターンに包囲の士気を大きく失う)
-  const ringed = (stance === "standard" || stance === lastStandId) && action.kind === "hold" && (surrounded(action.dest, a) || u.encircledTurns > 0) ? own((st) => st.ignoresFacing) : undefined;
+  const besieged = action.kind === "hold" && (surrounded(action.dest, a) || u.encircledTurns > 0);
+  // 輪になる死守(ユーザー判断:死守の部隊は包囲されると自動で輪になる。全周防御の姿勢をまとめた):兵科専用の全周防御がなければ、
+  // 囲まれかけた守備隊は死守する(消耗を抑えたい陣営はしない)
+  const ringLastStand =
+    !!lastStandId && !!ctx.rules.stances[lastStandId]!.whenEncircled?.ignoresFacing && a.preserveDrive === 0 && arrived ? lastStandId : undefined;
+  const ringed = (stance === "standard" || stance === lastStandId) && besieged ? (own((st) => st.ignoresFacing) ?? ringLastStand) : undefined;
   let usableStance = wedge ?? ringed ?? (stance in ctx.rules.stances ? stance : ctx.rules.defaultStance);
   // 兵科どうしの相性の姿勢(方陣・杭・槍の密集):その姿勢で受ける損害が小さくなる兵科の敵(騎兵)が近くに見えていて、
   // 死守・伏撃でなければ、その場でその姿勢を取る(動けない姿勢なので、動く命令のときは下で標準に戻る)

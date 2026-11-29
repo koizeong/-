@@ -174,6 +174,11 @@ export const StanceRulesSchema = StanceEffectsSchema.extend({
   revertWhenSpent: z.boolean().default(false),
   /** 息切れした後の効果(書いた項目だけ上書きする) */
   spent: StanceEffectsSchema.omit({ name: true }).partial().optional(),
+  /**
+   * 包囲されている間の効果(書いた項目だけ上書きする。ユーザー判断:死守の部隊は包囲されると自動で輪になる=
+   * 向きの不利なし・包囲の士気の落ち方を減らす・正面幅を狭めて輪の形)。包囲は部隊の encircledTurns が1以上
+   */
+  whenEncircled: StanceEffectsSchema.omit({ name: true }).partial().optional(),
   /** 説明(画面の札に出す) */
   notes: z.string().optional(),
   /** 命じるとすぐ効き、やめるのもすぐ(艦の回避運動・煙幕。陸の姿勢の切替の1ターンを待たない。省略は false) */

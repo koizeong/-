@@ -51,16 +51,17 @@ describe("自動生成の戦役", () => {
     }
   });
 
+  // 戦数は8(4戦では、五分の対戦でも片方の4連勝が8回に1回起きて、偏りと見分けられない)
   it("AI 同士(小・汎用)で、どちらかに偏らない", () => {
     const wins: Record<string, number> = { blue: 0, red: 0, draw: 0 };
-    for (let seed = 1; seed <= Number(process.env.CAMP_SEEDS ?? 4); seed++) {
+    for (let seed = 1; seed <= Number(process.env.CAMP_SEEDS ?? 8); seed++) {
       const def = make("s", "generic", seed);
       let s = startCampaign(def, env, seed);
       while (!s.result) s = resolveStage(def, s, planStage(def, s, { blue: campaignOrders(def, s, "blue", env), red: campaignOrders(def, s, "red", env) }), env);
       wins[s.result.winner ?? "draw"]!++;
     }
     console.log("自動生成の戦役 AI 同士:", wins);
-    const n = Number(process.env.CAMP_SEEDS ?? 4);
+    const n = Number(process.env.CAMP_SEEDS ?? 8);
     expect(wins.blue!).toBeLessThan(n);
     expect(wins.red!).toBeLessThan(n);
   }, 600000);

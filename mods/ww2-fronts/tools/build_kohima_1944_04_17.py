@@ -66,10 +66,10 @@ MAX_TURNS = NIGHT_TURN + DAY
 units = [
     # 守備隊。12日間の包囲で大きく削られている(第4大隊ロイヤル・ウェスト・ケント連隊は約600名のうち250名以上が負傷とする資料がある)。
     # 戦力・陣地の段階・位置は仮置き(TODO(要裏取り))。インド軍の大隊は英の 1944年の歩兵大隊で代えた
-    # 12日間囲まれて全周の陣地を築いていたので、全周防御から始める
-    unit("uk-4rwk", "uk", "uk-inf-bn-1944", GARRISON, 180, training="veteran", stance="all_round", entrenchment=3, strength=0.55),
-    unit("uk-assam", "uk", "uk-inf-bn-1944", KUKI, 180, stance="all_round", entrenchment=3, strength=0.4),
-    unit("uk-gar", "uk", "ww2f-uk-garrison-1944", FSD, 180, training="green", stance="all_round", entrenchment=2, strength=0.6),
+    # 12日間囲まれて全周の陣地を築いていたので、死守から始める(包囲されると自動で輪になる)
+    unit("uk-4rwk", "uk", "uk-inf-bn-1944", GARRISON, 180, training="veteran", stance="defense", entrenchment=3, strength=0.55),
+    unit("uk-assam", "uk", "uk-inf-bn-1944", KUKI, 180, stance="defense", entrenchment=3, strength=0.4),
+    unit("uk-gar", "uk", "ww2f-uk-garrison-1944", FSD, 180, training="green", stance="defense", entrenchment=2, strength=0.6),
     # 第161旅団の砲兵(第24山砲連隊。3.7インチ山砲)は西のジョツォマから守備隊を支えた。25ポンド砲の野砲連隊で代えた
     unit("uk-art", "uk", "uk-field-regt-25pdr", S.snap((300, 3000)), 90, training="veteran"),
     # 第31師団の第58連隊(宮崎)の3個大隊。包囲の間の夜襲で大きく削られている(戦力は仮置き)。日本は投降しない

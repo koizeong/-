@@ -403,7 +403,11 @@ export function MapView({ game }: { game: Game }) {
     // 自軍部隊の正面幅(展開済みのときだけ。戦力がしきい値を割ると縮む)
     const fr = info.frontage;
     /** 効果の出ている姿勢(切替中は標準) */
-    const stanceNow = (u: OwnUnitView) => info.stances.find((x) => x.id === (u.pendingStance !== null ? info.defaultStance : u.stance));
+    const stanceNow = (u: OwnUnitView) => {
+      const st = info.stances.find((x) => x.id === (u.pendingStance !== null ? info.defaultStance : u.stance));
+      // 包囲されている間の形(死守は輪になる)
+      return st?.whenEncircled && u.encircledTurns > 0 ? { ...st, ...st.whenEncircled } : st;
+    };
     const ownFrontage = (u: OwnUnitView) =>
       u.formation !== "deployed"
         ? 0

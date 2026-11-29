@@ -62,7 +62,18 @@ export interface ScenarioInfo {
   /** 姿勢。lastStand は死守の重みに数える姿勢、immobile は移動できない姿勢(表示用) */
   /** effectTurns:効果の続くターン数(省略は無期限。過ぎると息切れ) */
   /** branches:取れる兵科(省略はすべて)。shape:地図に描く形。frontageMultiplier:正面幅の倍率 */
-  stances: { id: string; name: string; lastStand: boolean; immobile: boolean; effectTurns?: number; branches?: string[]; shape: "line" | "wedge" | "ring"; frontageMultiplier: number }[];
+  stances: {
+    id: string;
+    name: string;
+    lastStand: boolean;
+    immobile: boolean;
+    effectTurns?: number;
+    branches?: string[];
+    shape: "line" | "wedge" | "ring";
+    frontageMultiplier: number;
+    /** 包囲されている間の形と正面幅(死守は輪になる。ルールパックの姿勢の whenEncircled) */
+    whenEncircled?: { shape?: "line" | "wedge" | "ring"; frontageMultiplier?: number };
+  }[];
   defaultStance: string;
   branchNames: Record<string, string>;
   toeNames: Record<string, string>;

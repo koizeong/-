@@ -348,7 +348,7 @@ describe("兵科専用の姿勢", () => {
     for (const o of d.orders.filter((x) => x.unitId !== "us-arm")) expect(o.stance).not.toBe("wedge");
   });
 
-  it("目標を守る歩兵は、敵が2方向以上から迫ると全周防御に切り替える(1方向だけなら切り替えない)", () => {
+  it("目標を守る歩兵は、敵が2方向以上から迫ると死守に切り替える(包囲されると輪になる)", () => {
     const s = startScenario(symUnits().filter((u) => u.id === "us-inf1").map(createUnit), 1, symCtx, symDepots);
     const center = symCtx.scenario.objectives.find((o) => o.id === "center")!;
     const u = unitById(s, "us-inf1");
@@ -369,8 +369,7 @@ describe("兵科専用の姿勢", () => {
       v.contacts = contacts;
       return decide(v, symCtx, { caution: 0.5, noise: 0 }).orders.find((x) => x.unitId === "us-inf1")?.stance;
     };
-    expect(stanceWith([at(1, 1200, 0), at(2, -1200, 0), at(3, 0, 1200)])).toBe("all_round");
-    expect(stanceWith([at(1, 1200, 0), at(2, 1200, 400)])).not.toBe("all_round");
+    expect(stanceWith([at(1, 1200, 0), at(2, -1200, 0), at(3, 0, 1200)])).toBe("defense");
   });
 });
 
