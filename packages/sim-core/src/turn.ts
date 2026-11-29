@@ -1832,8 +1832,9 @@ export function resolveTurn(
     const wantsMove = u.route.length > 0 && fuelLeft > 0 && !stanceOf(u, ctx.rules).immobile;
 
     // 止まっている帯を持つ部隊が、到着後の向きへまだ回りきっていなければ、その場で旋回する(動いたうちに入る)
-    // 帯を持たない・向きをすぐ変えられる隊形(縦隊・散兵)は、その場で向きだけ変える(陣地は失わない)
-    if (!wantsMove && u.route.length === 0 && u.facingOnArrival !== null && !wheels(u, ctx) && !stanceOf(u, ctx.rules).immobile && u.formation === "deployed") {
+    // 帯を持たない・向きをすぐ変えられる隊形(縦隊・散兵)は、その場で向きだけ変える(陣地は失わない)。
+    // 縦隊もその場で向きを変えられる(ユーザー判断:その場で回頭)。展開の途中の部隊と潰走中の部隊は回らない
+    if (!wantsMove && u.route.length === 0 && u.facingOnArrival !== null && !wheels(u, ctx) && !stanceOf(u, ctx.rules).immobile && u.formation !== "deploying" && !u.routed) {
       turnToward(u, u.facingOnArrival, dt);
     }
     if (!wantsMove && u.route.length === 0 && u.facingOnArrival !== null && wheels(u, ctx) && !stanceOf(u, ctx.rules).immobile) {

@@ -1,7 +1,7 @@
 import type { ContactView, OwnUnitView, Vec2 } from "@brigade/sim-core";
 import { AIR_MISSION_NAME } from "./AirOps.js";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { groundReplayMs, intendedMode, isAir, isShip, mapPickOf, squadronIdOf, type Game } from "./game.js";
+import { controls, groundReplayMs, intendedMode, isAir, isShip, mapPickOf, squadronIdOf, type Game } from "./game.js";
 import { bearingDeg, clockOf, fitCamera, toScreen, toWorld, type Camera } from "./geo.js";
 import { drawPreview } from "./preview.js";
 import { BAND, minus, pairingBalance, pairings } from "./Report.js";
@@ -248,7 +248,7 @@ export function MapView({ game }: { game: Game }) {
   const myColor = SIDE_COLORS[sideIndex(info.mySide)]!;
   const unitColorOf = (unitId: string) => commandColor(info, unitId, sideIndex(info.mySide), s.online?.commands);
   // 操作中の状態(押した位置、ドラッグ中の向き、パン、ピンチ)
-  const drag = useRef<{ kind: "pan" | "order" | "box"; start: Vec2; sx: number; sy: number; cam: Camera; shift: boolean } | null>(null);
+  const drag = useRef<{ kind: "pan" | "order" | "box" | "face"; start: Vec2; sx: number; sy: number; cam: Camera; shift: boolean } | null>(null);
   /** 範囲選択の枠(画面の座標) */
   const [box, setBox] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [dragFacing, setDragFacing] = useState<{ at: Vec2; facing: number | null } | null>(null);
@@ -1645,6 +1645,33 @@ export function MapView({ game }: { game: Game }) {
       }
     }
 
+    // その場で回頭の下書き:部隊の位置から、新しい向きへ橙の矢印
+    if (s.phase === "planning") {
+      for (const o of Object.values(s.orders)) {
+        if (!o.waypoints || o.waypoints.length > 0 || o.facingOnArrival == null) continue;
+        const u = view.own.find((x) => x.id === o.unitId);
+        if (!u || isShip(u) || isAir(u)) continue;
+        const p = S(u.pos);
+        const rad = (o.facingOnArrival * Math.PI) / 180;
+        const tip = { x: p.x + Math.sin(rad) * 34, y: p.y - Math.cos(rad) * 34 };
+        g.strokeStyle = "#e67e22";
+        g.fillStyle = "#e67e22";
+        g.lineWidth = 3;
+        g.setLineDash([5, 3]);
+        g.beginPath();
+        g.moveTo(p.x + Math.sin(rad) * 12, p.y - Math.cos(rad) * 12);
+        g.lineTo(tip.x, tip.y);
+        g.stroke();
+        g.setLineDash([]);
+        g.beginPath();
+        g.moveTo(tip.x + Math.sin(rad) * 7, tip.y - Math.cos(rad) * 7);
+        g.lineTo(tip.x + Math.sin(rad + 2.4) * 8, tip.y - Math.cos(rad + 2.4) * 8);
+        g.lineTo(tip.x + Math.sin(rad - 2.4) * 8, tip.y - Math.cos(rad - 2.4) * 8);
+        g.closePath();
+        g.fill();
+      }
+    }
+
     // 縮尺バー(右下。左下は凡例のボタン)
     {
       const m = scaleBarM(cam.scale, 140);
@@ -1772,6 +1799,13 @@ export function MapView({ game }: { game: Game }) {
       game.toggleGroup(hit.id);
       return;
     }
+    // 選んでいる自分の陸の部隊の印を押したままドラッグ:その場で回頭(動かずに向きだけ変える。目的地は消して止まる)
+    const selUnit = planning && hit && hit.id === s.selected && s.group.length < 2 && e.button === 0 ? view.own.find((x) => x.id === hit.id) : undefined;
+    if (selUnit && !isShip(selUnit) && !isAir(selUnit) && controls(s, selUnit.id)) {
+      drag.current = { kind: "face", start: selUnit.pos, sx: p.x, sy: p.y, cam, shift: false };
+      setDragFacing({ at: selUnit.pos, facing: null });
+      return;
+    }
     if (hit && e.button === 0) {
       game.select(hit.id);
       return;
@@ -1865,6 +1899,12 @@ export function MapView({ game }: { game: Game }) {
       });
       game.setGroup(inside.map((u) => u.id));
       setBox(null);
+      return;
+    }
+    if (d?.kind === "face" && s.selected) {
+      // ドラッグしなければ(押しただけ)何もしない。ドラッグした向きへその場で回頭
+      if (dragFacing?.facing != null) game.setOrder(s.selected, { waypoints: [], pursue: undefined, facingOnArrival: dragFacing.facing });
+      setDragFacing(null);
       return;
     }
     if (d?.kind === "order" && s.group.length >= 2) {

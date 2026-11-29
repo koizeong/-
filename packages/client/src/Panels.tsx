@@ -636,11 +636,30 @@ export function UnitPanel({ game }: { game: Game }) {
               <option value="loss">戦力50%未満 → 集積所へ後退</option>
             </select>
           </div>
+          {/* その場で回頭(ユーザー判断):動かずに向きだけ変える。目的地は消して止まる。地図で部隊の印を押したままドラッグでも */}
+          <div className="row" data-testid="turn-in-place">
+            その場で回頭:
+            {(
+              [
+                ["左へ45°", -45],
+                ["右へ45°", 45],
+                ["回れ右", 180],
+              ] as const
+            ).map(([label, d]) => (
+              <button
+                key={label}
+                data-testid={`turn-${d}`}
+                onClick={() => game.setOrder(u.id, { waypoints: [], pursue: undefined, facingOnArrival: (((order.facingOnArrival ?? u.facing) + d) % 360 + 360) % 360 })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <div className="row">
             <button onClick={() => game.setOrder(u.id, { waypoints: [] })}>停止</button>
             <button onClick={() => game.clearOrder(u.id)}>命令を取り消す</button>
           </div>
-          <p className="muted">地図を押すと目的地、押したままドラッグで到着後の向き。Shift を押しながらで経由点を追加。敵の印を押すと追撃(その敵を追い続ける)。</p>
+          <p className="muted">地図を押すと目的地、押したままドラッグで到着後の向き。Shift を押しながらで経由点を追加。敵の印を押すと追撃(その敵を追い続ける)。部隊の印を押したままドラッグすると、その場で回頭(動かずに向きだけ変える)。</p>
         </div>
       )}
     </section>

@@ -181,6 +181,26 @@ describe("正面幅と旋回", () => {
     expect(track[1]!.facing).toBeCloseTo(180, 9);
   });
 
+  it("期待挙動:その場で回頭(ユーザー判断)— 縦隊も向きだけの命令で、動かずに向きを変える", () => {
+    const { unit, track } = turnWith({ facingOnArrival: 135 }, frontCtx, { formation: "column" });
+    expect(unit.facing).toBeCloseTo(135, 9);
+    expect(unit.pos).toEqual({ x: 2500, y: 2500 });
+    expect(track.every((p) => p.x === 2500 && p.y === 2500)).toBe(true);
+  });
+
+  it("期待挙動:その場で回頭 — 動いている部隊に、空の目的地と向きを命じると止まって向きを変える", () => {
+    const s0 = newGameState([createUnit(inf("u", 2500, 2500, { formation: "column", facing: 90 }))], 1);
+    // 1ターン目:東へ行軍
+    const s1 = resolveTurn(s0, [{ unitId: "u", waypoints: [{ x: 7000, y: 2500 }], moveMode: "march" }], frontCtx).state;
+    const moved = unitOf(s1, "u");
+    expect(moved.route.length).toBeGreaterThan(0);
+    // 2ターン目:その場で北を向く(目的地は空)
+    const s2 = resolveTurn(s1, [{ unitId: "u", waypoints: [], facingOnArrival: 0 }], frontCtx).state;
+    const u = unitOf(s2, "u");
+    expect(u.pos).toEqual(moved.pos);
+    expect(u.facing).toBeCloseTo(0, 9);
+  });
+
   it("旋回は動いたうちに入る(陣地は0に戻る)", () => {
     const { unit } = turnWith({ facingOnArrival: 90 }, frontCtx, { entrenchment: 2 });
     expect(unit.entrenchment).toBe(0);
