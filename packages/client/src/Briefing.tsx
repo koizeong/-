@@ -151,8 +151,8 @@ export function Briefing({
             )}
           </ul>
         </section>
-      </div>
 
+      <div className="paragraph briefing-orders">
       {detail?.fleet && (
         <section className="paragraph">
           <h3>任務部隊の編成</h3>
@@ -189,6 +189,8 @@ export function Briefing({
           </button>
         </div>
       </section>
+      </div>
+      </div>
       {org && <OrgModal toeId={org.toe} title={org.title} onClose={() => setOrg(null)} />}
     </div>
   );

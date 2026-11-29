@@ -102,9 +102,13 @@ export function Generate({ game }: { game: Game }) {
       {error && <p className="error">{error}</p>}
       {summary && side && (
         <article className="dossier">
+          <div className="dossier-grid">
+          <div className="dossier-visual">
+          <div className="thumb-wrap">{detail ? <MapThumb detail={detail} color={SIDE_COLORS[sideIndex] ?? "#333"} height={380} /> : <div className="thumb-placeholder">地図を広げています…</div>}</div>
+          </div>
+          <div className="dossier-text">
           <h2>{summary.name}</h2>
           <p className="muted">{summary.maxTurns}ターン</p>
-          <div className="thumb-wrap">{detail ? <MapThumb detail={detail} color={SIDE_COLORS[sideIndex] ?? "#333"} /> : <div className="thumb-placeholder">地図を広げています…</div>}</div>
           {summary.description && <p className="brief">{summary.description}</p>}
           <h3>陣営</h3>
           <table className="victory sides">
@@ -143,6 +147,8 @@ export function Generate({ game }: { game: Game }) {
               })}
             </tbody>
           </table>
+          </div>
+          </div>
         </article>
       )}
     </div>

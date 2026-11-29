@@ -229,6 +229,10 @@ function WarBoard({ snapshot, onChange, onClose, onDiscard }: { snapshot: WarSna
         <span>
           勝利点 {sideName(side)} {view.vp[side]} / {sideName(enemy)} {view.vp[enemy]}
         </span>
+        {/* 月を進めるボタンは上の帯に(右の欄をスクロールしても、いつも見える) */}
+        <button className="primary" disabled={busy || !!view.result || pending} onClick={advance} data-testid="war-advance">
+          {busy ? "解いています…" : pending ? "戦役の結果を待っています" : "月を進める"}
+        </button>
         <button onClick={onClose}>一覧へ</button>
         <button
           onClick={() => {
@@ -400,9 +404,6 @@ function WarBoard({ snapshot, onChange, onClose, onDiscard }: { snapshot: WarSna
               </div>
             )}
           </section>
-          <button className="primary" disabled={busy || !!view.result || pending} onClick={advance} data-testid="war-advance">
-            {busy ? "解いています…" : pending ? "戦役の結果を待っています" : "月を進める"}
-          </button>
           {view.campaignResults.length > 0 && (
             <section className="paper war-log">
               <h4>戦役の結果</h4>

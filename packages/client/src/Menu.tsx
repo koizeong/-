@@ -131,7 +131,7 @@ export function Menu({ game }: { game: Game }) {
   }
 
   return (
-    <div className="paper menu">
+    <div className={`paper menu menu-${screen}`}>
       <header className="menu-head">
         {back}
         <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック", credits: "写真の出典" }[screen]}</h1>
@@ -149,6 +149,7 @@ export function Menu({ game }: { game: Game }) {
           )}
         </p>
       )}
+      <div className="menu-body">
       {screen === "scenarios" && (scenarios ? <ScenarioSelect game={game} scenarios={scenarios} /> : !error && <p className="muted">読み込んでいます…</p>)}
       {screen === "generate" && <Generate game={game} />}
       {screen === "campaign" && <CampaignSection game={game} />}
@@ -171,6 +172,7 @@ export function Menu({ game }: { game: Game }) {
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }
@@ -296,20 +298,24 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
       </div>
 
       <article className="dossier">
+        <div className="dossier-grid">
+        <div className="dossier-visual">
         <Photo img={artFor(art, { scenario: sc.id, year: yearOf(sc.startDate), naval: /naval|sea|midway|savo|surigao|strait|java|tassafaronga|coral/.test(sc.id) })} tilt={1.2} className="dossier-photo" testId="dossier-photo" />
-        <h2>{sc.name}</h2>
-        <p className="muted">
-          {sc.startDate ? `${sc.startDate} から ` : ""}
-          {sc.days}日間・{sc.maxTurns}ターン
-          {sc.pack ? `・シナリオパック「${sc.pack.name}」` : ""}
-        </p>
-        <div className="thumb-wrap">{detail ? <MapThumb detail={detail} color={SIDE_COLORS[sideIndex] ?? "#333"} /> : <div className="thumb-placeholder">地図を広げています…</div>}</div>
+        <div className="thumb-wrap">{detail ? <MapThumb detail={detail} color={SIDE_COLORS[sideIndex] ?? "#333"} height={300} /> : <div className="thumb-placeholder">地図を広げています…</div>}</div>
         {detail && (
           <p className="muted legend-line">
             <span className="swatch" style={{ background: SIDE_COLORS[sideIndex] }} /> {side.name}の初期配置 <span className="swatch hollow" style={{ borderColor: SIDE_COLORS[sideIndex] }} /> 増援{" "}
             <span className="swatch objective" /> 目標(敵の配置は分かっていない)
           </p>
         )}
+        </div>
+        <div className="dossier-text">
+        <h2>{sc.name}</h2>
+        <p className="muted">
+          {sc.startDate ? `${sc.startDate} から ` : ""}
+          {sc.days}日間・{sc.maxTurns}ターン
+          {sc.pack ? `・シナリオパック「${sc.pack.name}」` : ""}
+        </p>
         {sc.description && <p className="brief">{sc.description}</p>}
 
         <h3>陣営</h3>
@@ -374,7 +380,8 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
             </label>
           </details>
         </div>
-
+        </div>
+        </div>
       </article>
     </div>
   );

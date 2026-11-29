@@ -72,7 +72,9 @@ export function MapGenerator() {
     if (!canvas || !map) return;
     const widthM = [...(rows[0] ?? "")].length * cell;
     const maxW = Math.min(1100, (canvas.parentElement?.clientWidth ?? 900) - 8);
-    const scale = Math.min(maxW / widthM, 720 / heightM);
+    // 高さは窓の残り(見出しと条件の行の下)に収める(ページをスクロールさせない)
+    const maxH = Math.max(240, Math.min(720, window.innerHeight - canvas.getBoundingClientRect().top - 16));
+    const scale = Math.min(maxW / widthM, maxH / heightM);
     const dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(widthM * scale * dpr);
     canvas.height = Math.round(heightM * scale * dpr);

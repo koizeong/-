@@ -433,7 +433,9 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
               <h2>戦役の総括</h2>
               <p className="muted">戦闘に出た敵味方の全部隊。戦力は初めて戦闘に出たときと今。与えた損害は戦術の戦闘で敵に失わせた戦力の合計。</p>
             </header>
-            <DebriefSection debrief={view.summary} me={me} sideName={sideName} extra={(u) => `戦闘 ${(u as { battles?: number }).battles ?? 0}回`} />
+            <div className="result-body">
+              <DebriefSection debrief={view.summary} me={me} sideName={sideName} extra={(u) => `戦闘 ${(u as { battles?: number }).battles ?? 0}回`} />
+            </div>
             <nav className="result-actions">
               <button className="primary" onClick={() => setShowSummary(false)} data-testid="campaign-summary-close">
                 閉じる
@@ -1100,10 +1102,19 @@ function useMapZoom(W: number, H: number) {
     const z = Math.min(ZOOM_MAX, Math.max(1, v.z));
     return { z, x: Math.min(0, Math.max(W - W * z, v.x)), y: Math.min(0, Math.max(H - H * z, v.y)) };
   };
-  /** 画面の点を SVG の座標に */
-  const toSvg = (cx: number, cy: number) => {
+  /**
+   * 画面の点を SVG の座標に。地図は窓の高さに収めるので、縦横比が合わなければ真ん中に寄せて余白ができる
+   * (viewBox の既定の xMidYMid meet)。その余白を除いて写す
+   */
+  const fit = () => {
     const r = svgRef.current?.getBoundingClientRect();
-    return r && r.width > 0 ? { x: ((cx - r.left) * W) / r.width, y: ((cy - r.top) * H) / r.height } : { x: W / 2, y: H / 2 };
+    if (!r || r.width <= 0 || r.height <= 0) return null;
+    const k = Math.min(r.width / W, r.height / H);
+    return { k, left: r.left + (r.width - W * k) / 2, top: r.top + (r.height - H * k) / 2 };
+  };
+  const toSvg = (cx: number, cy: number) => {
+    const f = fit();
+    return f ? { x: (cx - f.left) / f.k, y: (cy - f.top) / f.k } : { x: W / 2, y: H / 2 };
   };
   /** 点 (px, py) を動かさずに倍率を f 倍に */
   const zoomAt = (f: number, px: number, py: number) =>
@@ -1125,8 +1136,7 @@ function useMapZoom(W: number, H: number) {
       // 拡大していないときは、ページのスクロールに任せる
       if (zoomRef.current.z <= 1) return;
       e.preventDefault();
-      const r = el.getBoundingClientRect();
-      const k = W / Math.max(1, r.width);
+      const k = 1 / (fit()?.k ?? 1);
       setZoomState((v) => clamp({ ...v, x: v.x - (e.shiftKey ? e.deltaY : e.deltaX) * k, y: v.y - (e.shiftKey ? 0 : e.deltaY) * k }));
     };
     el.addEventListener("wheel", onWheel, { passive: false });
@@ -1161,8 +1171,7 @@ function useMapZoom(W: number, H: number) {
       const dx = now.x - last.x;
       const dy = now.y - last.y;
       if (zoomRef.current.z <= 1 || dx === 0 && dy === 0) return;
-      const r = svgRef.current?.getBoundingClientRect();
-      const k = r ? W / Math.max(1, r.width) : 1;
+      const k = 1 / (fit()?.k ?? 1);
       drag.current.moved = true;
       setZoomState((v) => clamp({ ...v, x: v.x + dx * k, y: v.y + dy * k }));
     },

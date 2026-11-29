@@ -73,6 +73,7 @@ export function ResultScreen({ game }: { game: Game }) {
           <p className="result-line">{resultText}</p>
         </header>
 
+        <div className="result-body">
         {h && (
           <section className="history-compare">
             <h3>史実との比較</h3>
@@ -236,6 +237,7 @@ export function ResultScreen({ game }: { game: Game }) {
             {s.resumed && <p className="muted">続きから再開した戦闘では、再開した後の出来事だけを載せています。</p>}
           </section>
         )}
+        </div>
 
         <nav className="result-actions">
           {info.id.startsWith("camp:") ? (

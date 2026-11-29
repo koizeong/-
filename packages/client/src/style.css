@@ -355,6 +355,7 @@ ol.chronicle li.lost, ol.chronicle li.unitLost { color: var(--stamp); }
 .generator-page {
   padding: 16px;
   min-height: 100vh;
+  box-sizing: border-box;
 }
 .generator-page .row {
   display: flex;
@@ -650,3 +651,115 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
   .compass { width: 44px; height: 44px; bottom: 40px; }
   .op-photo .photo-frame img { max-height: 80px; }
 }
+
+/* ---- 一般的な PC の画面でページ全体をスクロールさせない(ユーザー判断 2026-11) ----
+   各画面は見出しを上に固定し、残りの高さを本文(.menu-body)に。要素の多い一覧はその中だけスクロールする */
+.paper.menu { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 10px; }
+.paper.menu > .menu-head, .paper.menu > .note { flex: none; }
+.menu-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+/* 2つに分けた画面(一覧と詳細):本文の高さいっぱいに広げ、それぞれの欄だけスクロール */
+.menu-body:has(> .select), .menu-body:has(> .briefing), .menu-body:has(> .generate) { overflow: hidden; }
+.menu-body > .select { height: 100%; align-items: stretch; }
+.menu-body > .select > .scenario-lists { overflow-y: auto; min-height: 0; padding-right: 4px; }
+.menu-body > .select > .dossier { overflow-y: auto; min-height: 0; }
+/* 作戦の選択の詳細:左に写真と地図、右に説明・陣営・始めるボタン(広い画面では横に並べ、スクロールなしで収める) */
+.dossier-grid { display: grid; grid-template-columns: minmax(300px, 0.9fr) 1.1fr; gap: 18px; align-items: start; }
+.dossier-visual .thumb-wrap { margin-top: 0; }
+.dossier-text h2 { margin-top: 0; }
+.dossier .photo.dossier-photo img { max-height: 170px; }
+.dossier .brief { margin: 6px 0; }
+.dossier h3 { margin-top: 10px; }
+@media (max-width: 1100px) { .dossier-grid { grid-template-columns: 1fr; } }
+/* 作戦命令:見出しを細くし、状況・任務/戦闘序列/編成と出撃 の3つの欄をそれぞれスクロール。出撃のボタンは3つ目の欄の下にいつも見える */
+.menu-body > .briefing { height: 100%; display: flex; flex-direction: column; padding: 8px 18px 10px; }
+.menu-body > .briefing > .order-head { flex: none; display: flex; align-items: baseline; justify-content: center; gap: 14px; flex-wrap: wrap; padding-bottom: 4px; margin-bottom: 4px; }
+.menu-body > .briefing > .order-head h2 { margin: 2px 0; }
+.menu-body > .briefing > .order-head p { margin: 0; }
+.menu-body > .briefing > .briefing-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1fr); gap: 16px; }
+.briefing-grid > .paragraph { min-height: 0; overflow-y: auto; padding-right: 6px; }
+.briefing-grid > .paragraph > h3:first-child, .briefing-orders > section:first-child > h3 { margin-top: 4px; }
+.briefing-orders { display: flex; flex-direction: column; }
+.briefing-orders .briefing-actions:has([data-testid="custom-go"]) { position: sticky; bottom: 0; z-index: 1; background: #f6efdc; padding: 8px 0 2px; border-top: 1px solid var(--rule); }
+.custom-start.inline { overflow: visible; }
+.menu-body > .briefing .briefing-photo .photo-frame img { max-height: 150px; }
+@media (max-width: 1100px) {
+  .menu-body:has(> .briefing) { overflow-y: auto; }
+  .menu-body > .briefing { height: auto; }
+  .menu-body > .briefing > .briefing-grid { grid-template-columns: 1fr; }
+  .briefing-grid > .paragraph { overflow: visible; }
+}
+/* 表紙:高さの低い画面(ノート PC の 768px など)では写真と余白を詰め、ボタンを2列にして1画面に収める */
+@media (max-height: 1100px) and (min-width: 700px) {
+  .title-sheet { width: min(760px, 100%); padding: 26px 32px 22px; }
+  .title-sheet .photo.title-photo { margin-top: 10px; margin-bottom: 6px; }
+  .title-sheet .photo.title-photo img { max-height: 120px; }
+  .title-sheet h1 { margin-top: 8px; }
+  .title-sheet .subtitle { margin-bottom: 16px; }
+  .title-menu { display: grid; grid-template-columns: 1fr 1fr; width: min(620px, 100%); gap: 8px; }
+  .title-menu button, .title-menu a.button { font-size: 15px; padding: 8px 12px; }
+  .title-menu > .primary { grid-column: 1 / -1; }
+  .colophon { margin-top: 14px; }
+}
+/* 戦場を作る:条件の行を上に、詳細(地図|説明と陣営)を残りの高さに。詳細だけスクロール */
+.menu-body > .generate { height: 100%; display: flex; flex-direction: column; }
+.menu-body > .generate > .gen-controls, .menu-body > .generate > p { flex: none; margin-top: 0; }
+.menu-body > .generate > .dossier { flex: 1; min-height: 0; overflow-y: auto; max-width: none; }
+@media (max-width: 1100px) { .menu-body:has(> .generate) { overflow-y: auto; } .menu-body > .generate { height: auto; } }
+/* 戦役の画面:見出しを上に、戦役地図は残りの高さいっぱい(縦横比を保って真ん中に)、右の欄だけスクロール */
+.menu-body:has(> .campaign) { overflow: hidden; }
+.menu-body > .campaign { height: 100%; display: flex; flex-direction: column; }
+.menu-body > .campaign > .campaign-head, .menu-body > .campaign > .note { flex: none; }
+.menu-body > .campaign > .campaign-body { flex: 1; min-height: 0; flex-wrap: nowrap; align-items: stretch; }
+.menu-body > .campaign .opmap-wrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; }
+.menu-body > .campaign .opmap-wrap > .opmap { width: 100%; height: 100%; }
+.menu-body > .campaign .campaign-side { flex: 0 0 380px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+@media (max-width: 1000px) {
+  .menu-body:has(> .campaign) { overflow-y: auto; }
+  .menu-body > .campaign { height: auto; }
+  .menu-body > .campaign > .campaign-body { flex-wrap: wrap; }
+  .menu-body > .campaign .opmap-wrap > .opmap { height: auto; }
+}
+/* 戦役の一覧:札を広い画面では2列に */
+.menu-campaign .campaigns { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); column-gap: 12px; align-items: start; }
+.menu-campaign .campaigns > h3, .menu-campaign .campaigns > .saves, .menu-campaign .campaigns > p, .menu-campaign .campaigns > .note { grid-column: 1 / -1; }
+.menu-campaign .campaigns .campaign-card { margin: 6px 0; }
+/* 戦争の画面:上の帯(月を進める)を固定し、戦争地図は残りの高さいっぱい、右の欄だけスクロール */
+.menu-body:has(> .war-board) { overflow: hidden; }
+.menu-body > .war-board { height: 100%; }
+.menu-body > .war-board > .war-top, .menu-body > .war-board > .war-result { flex: none; }
+.menu-body > .war-board > .war-main { flex: 1; min-height: 0; flex-wrap: nowrap; align-items: stretch; }
+.menu-body > .war-board .war-map { flex: 1 1 auto; min-width: 0; max-width: none; height: 100%; aspect-ratio: auto; }
+.menu-body > .war-board .war-side { flex: 0 1 440px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+@media (max-width: 1000px) {
+  .menu-body:has(> .war-board) { overflow-y: auto; }
+  .menu-body > .war-board { height: auto; }
+  .menu-body > .war-board > .war-main { flex-wrap: wrap; }
+  .menu-body > .war-board .war-map { height: auto; aspect-ratio: 1 / 1; }
+}
+/* 戦闘詳報:判定(見出し)とボタンをいつも見せ、詳報の本文だけスクロール */
+.result-screen { display: flex; overflow: hidden; }
+.result-screen > .result-sheet { display: flex; flex-direction: column; max-height: 100%; width: 100%; }
+.result-sheet > .result-head, .result-sheet > .result-actions { flex: none; }
+.result-sheet > .result-body { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; }
+.result-sheet > .result-actions { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 6px; }
+@media (max-height: 900px) and (min-width: 700px) {
+  /* 低い画面:見出しを横に並べる(写真は左に小さく) */
+  .result-head { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "photo title stamp" "photo line stamp"; column-gap: 18px; align-items: center; text-align: left; }
+  .result-head > .classified { display: none; }
+  .result-head > .result-photo { grid-area: photo; margin: 0; }
+  .result-head > .result-photo .photo-frame img { max-height: 90px; }
+  .result-head > .result-photo figcaption { display: none; }
+  .result-head > h2, .result-head > p.muted { grid-column: 2; margin: 0; }
+  .result-head > .verdict-stamp { grid-area: stamp; margin: 0; }
+  .result-head > .result-line { grid-column: 2; margin: 2px 0 0; }
+}
+/* 試合待ち(ロビー)は短いので、ふつうに */
+.paper.menu.lobby { display: block; overflow-y: auto; }
+/* 写真の出典:一覧は本文の中でスクロール(見出しはいつも見える) */
+.menu-body > .war-board .paper:not(.war-map) { height: auto; overflow: visible; }
+.menu-body > .war-board .war-map { overflow: visible; }
+/* 作戦命令の3つ目の欄:出撃のボタンは欄をスクロールしてもいつも下に見える */
+.briefing-orders .custom-go-row { position: sticky; bottom: 0; z-index: 1; background: #f6efdc; padding: 8px 0 4px; margin-top: 8px; border-top: 1px solid var(--rule); }
+/* 表紙:高い画面でも外枠ぴったりで1画面に(わずかなはみ出しを出さない) */
+.title-screen { box-sizing: border-box; }
+.generator-page canvas { display: block; }

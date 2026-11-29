@@ -186,7 +186,7 @@ export function CustomStartPanel({
           </select>
         </label>
       )}
-      <div className="row">
+      <div className="row custom-go-row">
         <button className="primary" disabled={!info || over} data-testid="custom-go" onClick={() => onStart({ bundle: usedPart(bundle, subs), substitutions: subs, ...(attachments.length ? { attachments } : {}) }, aiAuto || undefined)}>
           {inline ? "出撃" : "この編成で始める"}
         </button>
