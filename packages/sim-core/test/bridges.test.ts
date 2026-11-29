@@ -153,3 +153,23 @@ describe("橋", () => {
     expect(r.publicEvents.some((e) => e.type === "bridgeDestroyed" && e.by === "airStrike")).toBe(true);
   });
 });
+
+describe("橋の上で止まった部隊(大河の渡河中に攻撃を受けて止まった)", () => {
+  it("期待挙動:橋の上(大河のセル)から、行軍でも戦闘移動でも岸へ動き出せる", () => {
+    const ctx = riverCtx();
+    // 北の橋のまんなか(大河のセル x=5000〜5250)に止まった部隊
+    for (const [formation, moveMode] of [
+      ["column", "march"],
+      ["deployed", "combat"],
+    ] as const) {
+      const s0 = start(ctx, inf("a", 5125, 7125, { formation, facing: 90 }));
+      // 経路は引ける(橋に沿って岸へ下りる)
+      expect(planRoute({ x: 5125, y: 7125 }, [{ x: 6500, y: 7125 }], moveMode, ctx)).not.toBeNull();
+      expect(planRoute({ x: 5125, y: 7125 }, [{ x: 3500, y: 7125 }], moveMode, ctx)).not.toBeNull();
+      // 1ターンで橋を降りて東岸へ進む
+      const r = resolveTurn(s0, [{ unitId: "a", waypoints: [{ x: 6500, y: 7125 }], moveMode }], ctx);
+      const u = unitOf(r.state, "a");
+      expect(u.pos.x).toBeGreaterThan(5250);
+    }
+  });
+});

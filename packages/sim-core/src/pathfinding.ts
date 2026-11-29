@@ -219,6 +219,16 @@ function planLeg(a: Vec2, b: Vec2, mode: MoveMode, ctx: SimContext, mobility: Mo
     if (n === START) {
       link(n, startCell);
       if (startCell === goalCell) link(n, GOAL);
+      // 入れないセル(大河の橋の上など)にいる部隊は、そばの道路の区間(橋)に沿って両端へ降りられる
+      // (渡河中に止まった部隊が、行軍でも戦闘移動でも動き出せるように)
+      if (!Number.isFinite(inv[startCell]!)) {
+        for (const [id, q] of bridgeExits(a, ctx)) {
+          const d = distance(a, q);
+          relax(n, cellIndex(q), d * offF, false);
+          const rn = roadIndex.get(id);
+          if (rn !== undefined) relax(n, rn, (d / rules.roadSpeedMultiplier) * roadF, true);
+        }
+      }
     } else if (n >= nCells) {
       // 道路ノード:含むセルへ降りる + 道路でつながるノードへ
       const id = roadIds[n - nCells]!;
@@ -252,6 +262,36 @@ function planLeg(a: Vec2, b: Vec2, mode: MoveMode, ctx: SimContext, mobility: Mo
     pts.unshift(prevRoad[n] ? { x: px[n]!, y: py[n]!, onRoad: true } : { x: px[n]!, y: py[n]! });
   }
   return smooth(a, pts, ctx, mobility);
+}
+
+/**
+ * 入れないセルにいる部隊が降りられる道路の端:位置からセルの大きさ以内を通る道路の区間の、両端のノード。
+ * 部隊が入れないセルにいるのは、道路(橋)を通っていたときだけ
+ */
+export function bridgeExits(p: Vec2, ctx: SimContext): [string, Vec2][] {
+  const { roads, terrain } = ctx;
+  const tol = terrain.cellSizeM;
+  const out = new Map<string, Vec2>();
+  for (const id of roads.nodeIds) {
+    const a = roads.pos(id);
+    for (const e of roads.edgesOf(id)) {
+      const other = e.a === id ? e.b : e.a;
+      if (other < id) continue;
+      const b = roads.pos(other);
+      if (segmentDistance(p, a, b) > tol) continue;
+      out.set(id, a);
+      out.set(other, b);
+    }
+  }
+  return [...out.entries()];
+}
+
+function segmentDistance(p: Vec2, a: Vec2, b: Vec2): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+  return distance(p, { x: a.x + t * dx, y: a.y + t * dy });
 }
 
 /**

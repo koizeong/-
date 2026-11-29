@@ -35,10 +35,9 @@ export function moveSpeedMps(u: Unit, toward: RoutePoint, ctx: SimContext): numb
     return base * mode * sea * formation * routed * zigzag * shipSpeedMultiplier(u, ctx) * floodingSpeedMultiplier(u, ctx) * commanderEffect(u, "speed", ctx);
   }
   const modeRatio = u.moveMode === "combat" ? ctx.rules.combatMoveSpeedRatio : 1;
-  const ground =
-    toward.onRoad && u.moveMode === "march"
-      ? ctx.rules.roadSpeedMultiplier
-      : terrainSpeed(ctx.terrain.terrainAt(u.pos), mobilityOf(u, ctx), ctx);
+  // 入れない地形(大河)の上にいるのは橋の上だけ:道路の速さ(行軍)か、ふつうの足(戦闘移動)で橋を降りる
+  const here = terrainSpeed(ctx.terrain.terrainAt(u.pos), mobilityOf(u, ctx), ctx);
+  const ground = toward.onRoad && u.moveMode === "march" ? ctx.rules.roadSpeedMultiplier : here > 0 ? here : 1;
   const infiltration = ctx.phase === "night" && u.moveMode === "march" ? ctx.rules.night.infiltration.speedMultiplier : 1;
   // 潰走中は統制を失い、足が鈍る
   const routed = u.routed ? ctx.rules.morale.routedSpeedMultiplier : 1;
