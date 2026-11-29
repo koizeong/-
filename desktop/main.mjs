@@ -132,7 +132,7 @@ app.whenReady().then(async () => {
       width: 1440,
       height: 900,
       autoHideMenuBar: true,
-      title: "戦機 STRATAGEM",
+      title: "STRATAGEM 戦機",
       backgroundColor: "#e9e4d6",
       webPreferences: { preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)) },
     });

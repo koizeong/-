@@ -73,7 +73,7 @@ export function Menu({ game }: { game: Game }) {
         <div className="title-sheet">
           <div className="classified">作戦文書</div>
           <h1>
-            戦機<span className="title-en">STRATAGEM</span>
+            STRATAGEM<span className="title-ja">戦機</span>
           </h1>
           <p className="subtitle">
             作戦 ・ 戦役 ・ 戦争 ― 百年戦争から朝鮮戦争まで

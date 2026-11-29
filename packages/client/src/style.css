@@ -145,7 +145,7 @@ h4 { margin: 8px 0 4px; font-size: 13px; }
 .title-sheet { position: relative; width: min(560px, 100%); padding: 48px 40px 28px; background: #f4ecd6; border: 1px solid var(--rule); box-shadow: 0 1px 0 #fff8 inset, 0 12px 30px rgba(60, 40, 10, 0.25); text-align: center; }
 .title-sheet::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--rule); pointer-events: none; }
 .title-sheet h1 { font-size: 30px; letter-spacing: 0.18em; margin: 18px 0 6px; font-weight: 700; }
-.title-sheet h1 .title-en { display: block; font-size: 13px; letter-spacing: 0.5em; font-weight: 600; margin-top: 4px; color: var(--ink-soft); }
+.title-sheet h1 .title-ja { display: block; font-size: 15px; letter-spacing: 0.6em; font-weight: 600; margin-top: 6px; color: var(--ink-soft); }
 .title-sheet .subtitle { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.08em; margin: 0 0 28px; }
 .classified { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.4em; color: var(--stamp); border: 2px solid var(--stamp); padding: 2px 10px 2px 14px; transform: rotate(-3deg); opacity: 0.85; }
 .title-menu { display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: min(340px, 100%); margin: 0 auto; }
