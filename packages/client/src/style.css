@@ -532,3 +532,8 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .war-card { padding: 10px; margin-bottom: 10px; }
 .war-card button { margin-right: 8px; }
 .war-log div { font-size: 0.9em; }
+/* オンライン対戦:受け持つ指揮区分の選択と待合の席 */
+.online fieldset.commands { border: 1px solid #b9a77a; padding: 4px 8px; margin: 6px 0; }
+.online fieldset.commands label { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; }
+.online .seat-pick { border-top: 1px dashed #b9a77a; margin-top: 8px; padding-top: 6px; }
+.lobby ul.seats { list-style: none; padding: 0; }

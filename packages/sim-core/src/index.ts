@@ -21,6 +21,7 @@ export * from "./commanders.js";
 export * from "./air-groups.js";
 export * from "./loadouts.js";
 export * from "./group.js";
+export * from "./commands.js";
 export * from "./los.js";
 export * from "./fog-density.js";
 export * from "./detection.js";

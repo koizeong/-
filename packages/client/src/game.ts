@@ -22,9 +22,31 @@ export interface OnlineState {
   code: string;
   token: string;
   side: string;
+  /** 座席(p1〜p4)と受け持つ指揮区分(陣営を何人かで受け持つとき) */
+  seat?: string;
+  commands?: string[];
   scenarioName: string;
   status: RoomStatus | null;
   record: OnlineRecord | null;
+}
+
+/**
+ * 自分が命令を出せる部隊か(オンライン対戦で陣営を何人かで受け持つとき、自分の受け持つ指揮区分の部隊だけ)。
+ * 受け持ちの分からない部隊(分遣した航空隊など)は元の部隊の ID で決め、それでも分からなければ出せる(サーバーが確かめる)
+ */
+export function controls(p: Pick<GameState, "online" | "info">, unitId: string): boolean {
+  const mine = p.online?.commands;
+  const map = p.info?.unitCommands;
+  if (!mine || !map) return true;
+  const c = map[unitId] ?? map[unitId.split("~")[0]!];
+  return c === undefined || mine.includes(c);
+}
+
+/** 部隊の指揮区分の名前(仲間の受け持ちを見せる) */
+export function commandName(p: Pick<GameState, "info">, unitId: string): string | null {
+  const map = p.info?.unitCommands;
+  const id = map?.[unitId] ?? map?.[unitId.split("~")[0]!];
+  return id ? (p.info?.commands?.find((c) => c.id === id)?.name ?? id) : null;
 }
 
 /** 司令部コマンドの照準(地図を押すと地点が決まる) */
@@ -418,7 +440,7 @@ export function useGame() {
     } else if (m.type === "roomJoined") {
       // 戻るための鍵をブラウザに残す(切断しても開始画面の「部屋に戻る」で戻れる)
       putRoom({ code: m.code, token: m.token, side: m.side, scenarioName: m.scenarioName });
-      setS((p) => ({ ...p, phase: p.phase === "connecting" ? "lobby" : p.phase, online: { code: m.code, token: m.token, side: m.side, scenarioName: m.scenarioName, status: null, record: null } }));
+      setS((p) => ({ ...p, phase: p.phase === "connecting" ? "lobby" : p.phase, online: { code: m.code, token: m.token, side: m.side, ...(m.seat ? { seat: m.seat } : {}), ...(m.commands ? { commands: m.commands } : {}), scenarioName: m.scenarioName, status: null, record: null } }));
     } else if (m.type === "roomStatus") {
       setS((p) => (p.online ? { ...p, online: { ...p.online, status: m.status } } : p));
     } else if (m.type === "roomRecord") {
@@ -537,6 +559,7 @@ export function useGame() {
 
   const commandPointsUsed = commandPointsOf(Object.values(s.orders)) + s.hq.length;
   const patchOrder = (p: GameState, unitId: string, patch: { [K in keyof UnitOrder]?: UnitOrder[K] | undefined }): Record<string, UnitOrder> => {
+    if (!controls(p, unitId)) return p.orders;
     const next = { ...(p.orders[unitId] ?? { unitId }), ...patch } as UnitOrder;
     for (const k of Object.keys(next) as (keyof UnitOrder)[]) if (next[k] === undefined) delete next[k];
     return { ...p.orders, [unitId]: next };
@@ -561,7 +584,7 @@ export function useGame() {
     /** まとめて選ぶ(範囲選択・上級部隊の隷下)。formation を渡すと、まとめた命令の指揮ポイントが1つになる */
     setGroup: (ids: string[], formation: string | null = null) =>
       setS((p) => {
-        const own = new Set(p.view?.own.filter((u) => !u.routed).map((u) => u.id) ?? []);
+        const own = new Set(p.view?.own.filter((u) => !u.routed && controls(p, u.id)).map((u) => u.id) ?? []);
         const group = ids.filter((id) => own.has(id));
         if (group.length < 2) return { ...p, group: [], groupFormation: null, selected: group[0] ?? null, targeting: null };
         return { ...p, group, groupFormation: formation, selected: group[0]!, targeting: null };
@@ -640,7 +663,7 @@ export function useGame() {
       const p = latest.current;
       if (p.phase !== "planning" || !p.view) return;
       const seaOrders = Object.values(p.seaOrders).filter((o) => Object.keys(o).some((k) => k !== "squadron" && (o as Record<string, unknown>)[k] !== undefined));
-      conn.current?.send({ type: "submitTurn", turn: p.view.turn, orders: Object.values(p.orders).filter(hasContent), hqCommands: p.hq, ...(seaOrders.length ? { seaOrders } : {}) });
+      conn.current?.send({ type: "submitTurn", turn: p.view.turn, orders: Object.values(p.orders).filter((o) => hasContent(o) && controls(p, o.unitId)), hqCommands: p.hq, ...(seaOrders.length ? { seaOrders } : {}) });
       setS((q) => ({ ...q, phase: "waiting", error: null, selected: null, group: [], groupFormation: null, targeting: null }));
     },
     skipReplay: finishReplay,

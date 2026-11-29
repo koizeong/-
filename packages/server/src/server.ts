@@ -191,7 +191,21 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       const code = (new URL(req.url ?? "/", "http://localhost").searchParams.get("code") ?? "").toUpperCase();
       const room = rooms.get(code);
       res.writeHead(room ? 200 : 404, { "content-type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify(room ? { code, scenarioId: room.scenarioId, openSide: room.openSides[0] ?? null, timeLimitSec: room.timeLimitSec, ...(room.preset ? { preset: room.preset } : {}) } : { error: `部屋 "${code}" がありません` }));
+      res.end(
+        JSON.stringify(
+          room
+            ? {
+                code,
+                scenarioId: room.scenarioId,
+                openSide: room.defaultSeat()?.side ?? null,
+                timeLimitSec: room.timeLimitSec,
+                ...(room.preset ? { preset: room.preset } : {}),
+                players: room.players,
+                status: room.status(Date.now()),
+              }
+            : { error: `部屋 "${code}" がありません` },
+        ),
+      );
       return;
     }
     // 装備と編制の図鑑:読み込んだ装備品・武器・編成表
@@ -243,19 +257,19 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
 
   // ---- オンライン対戦の部屋 ----
   const rooms = new Map<string, Room>();
-  /** 部屋ごと・陣営ごとの接続(同じ陣営に入り直したら新しい方だけ) */
+  /** 部屋ごと・座席ごとの接続(同じ座席に入り直したら新しい方だけ) */
   const conns = new Map<string, Map<string, WebSocket>>();
-  const sendTo = (code: string, side: string, m: ServerMessage) => {
-    const ws = conns.get(code)?.get(side);
+  const sendTo = (code: string, seatId: string, m: ServerMessage) => {
+    const ws = conns.get(code)?.get(seatId);
     if (ws && ws.readyState === ws.OPEN) ws.send(JSON.stringify(m));
   };
   const broadcast = (code: string) => {
     const room = rooms.get(code);
     if (!room) return;
     const status = room.status(Date.now());
-    for (const side of room.seats.keys()) sendTo(code, side, { type: "roomStatus", status });
+    for (const id of room.seats.keys()) sendTo(code, id, { type: "roomStatus", status });
     const record = room.record();
-    if (record) for (const side of room.seats.keys()) sendTo(code, side, { type: "roomRecord", record });
+    if (record) for (const id of room.seats.keys()) sendTo(code, id, { type: "roomRecord", record });
   };
   const welcome = (room: Room, side: string): ServerMessage => ({
     type: "welcome",
@@ -263,14 +277,16 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
     view: room.view(side)!,
     modifiers: sideModifiers(room.loaded!, room.current!, side),
   });
-  const createRoom = (scenario: LoadedScenario, seed: number, timeLimitSec: number, preset?: string): Room => {
+  const createRoom = (scenario: LoadedScenario, seed: number, timeLimitSec: number, preset?: string, players?: number): Room => {
     let code = roomCode(Math.random);
     while (rooms.has(code)) code = roomCode(Math.random);
     const room = new Room(code, scenario, opts.packs, seed, timeLimitSec, {
-      resolved: (side, outcome) =>
-        sendTo(code, side, { type: "turnResolved", outcome, view: room.view(side)!, modifiers: sideModifiers(room.loaded!, room.current!, side) }),
+      resolved: (seatId, outcome) => {
+        const side = room.seats.get(seatId)!.side;
+        sendTo(code, seatId, { type: "turnResolved", outcome, view: room.view(side)!, modifiers: sideModifiers(room.loaded!, room.current!, side) });
+      },
       status: () => broadcast(code),
-    }, undefined, preset);
+    }, undefined, preset, players);
     rooms.set(code, room);
     conns.set(code, new Map());
     return room;
@@ -295,18 +311,23 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
 
   wss.on("connection", (ws: WebSocket) => {
     let match: Match | null = null;
-    /** この接続が座っている部屋と陣営 */
-    let seat: { room: Room; side: string } | null = null;
+    /** この接続が座っている部屋と座席・陣営 */
+    let seat: { room: Room; id: string; side: string } | null = null;
     const send = (m: ServerMessage) => ws.send(JSON.stringify(m));
     ws.on("close", () => {
-      if (!seat || conns.get(seat.room.code)?.get(seat.side) !== ws) return;
-      seat.room.disconnect(seat.side, Date.now());
+      if (!seat || conns.get(seat.room.code)?.get(seat.id) !== ws) return;
+      seat.room.disconnect(seat.id, Date.now());
     });
-    const sit = (room: Room, side: string, token: string) => {
-      seat = { room, side };
+    const sit = (room: Room, id: string, token: string) => {
+      const s = room.seats.get(id)!;
+      seat = { room, id, side: s.side };
       lastSeen.set(room.code, Date.now());
-      conns.get(room.code)!.set(side, ws);
-      send({ type: "roomJoined", code: room.code, token, side, scenarioName: room.loaded?.def.name ?? findScenario(room.scenarioId)?.def.name ?? room.scenarioId });
+      conns.get(room.code)!.set(id, ws);
+      send({ type: "roomJoined", code: room.code, token, side: s.side, seat: id, commands: [...s.commands], scenarioName: room.loaded?.def.name ?? findScenario(room.scenarioId)?.def.name ?? room.scenarioId });
+    };
+    /** 揃ったら、全員に試合の始まりを送る */
+    const welcomeAll = (room: Room) => {
+      if (room.started) for (const [id, s] of room.seats) sendTo(room.code, id, welcome(room, s.side));
     };
     ws.on("message", (data) => {
       const parsed = parseClientMessage(data.toString());
@@ -320,45 +341,45 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
           // 編成の選択は部屋ごと(両陣営に同じ)。部屋の元のシナリオにする
           const based = msg.preset ? custom(scenario, msg.side, { preset: msg.preset }) : { ok: true as const, value: scenario };
           if (!based.ok) return send({ type: "error", message: based.errors.join(" / ") });
-          const room = createRoom(based.value, msg.seed ?? Math.floor(Math.random() * 2 ** 31), msg.timeLimitSec, msg.preset);
+          const room = createRoom(based.value, msg.seed ?? Math.floor(Math.random() * 2 ** 31), msg.timeLimitSec, msg.preset, msg.players);
           const token = randomBytes(16).toString("hex");
-          const r = room.sit(msg.side, token, Date.now(), msg.custom, msg.taskOrg);
+          const r = room.sit(msg.side, token, Date.now(), msg.custom, msg.taskOrg, msg.commands);
           if (!r.ok) {
             rooms.delete(room.code);
+            conns.delete(room.code);
             return send({ type: "error", message: r.errors.join(" / ") });
           }
-          sit(room, msg.side, token);
+          sit(room, r.value, token);
           return broadcast(room.code);
         }
         if (msg.type === "joinRoom") {
           const room = rooms.get(msg.code.toUpperCase());
           if (!room) return send({ type: "error", message: `部屋 "${msg.code}" がありません` });
-          const side = room.openSides[0];
+          const side = msg.side ?? room.defaultSeat()?.side;
           if (!side) return send({ type: "error", message: "この部屋は満員です" });
           const token = randomBytes(16).toString("hex");
-          const r = room.sit(side, token, Date.now(), msg.custom, msg.taskOrg);
+          const r = room.sit(side, token, Date.now(), msg.custom, msg.taskOrg, msg.commands);
           if (!r.ok) return send({ type: "error", message: `部屋に入れません:${r.errors.join(" / ")}` });
-          sit(room, side, token);
-          // 揃ったら、両者に試合の始まりを送る
-          if (room.started) for (const s of room.seats.keys()) sendTo(room.code, s, welcome(room, s));
+          sit(room, r.value, token);
+          welcomeAll(room);
           return broadcast(room.code);
         }
         if (msg.type === "rejoinRoom") {
           const room = rooms.get(msg.code.toUpperCase());
-          const side = room?.sideOf(msg.token);
-          if (!room || !side) return send({ type: "error", message: "部屋に戻れません(部屋がなくなったか、鍵が違います)" });
-          sit(room, side, msg.token);
-          room.reconnect(side);
-          if (room.started) send(welcome(room, side));
+          const s = room?.seatOf(msg.token);
+          if (!room || !s) return send({ type: "error", message: "部屋に戻れません(部屋がなくなったか、鍵が違います)" });
+          sit(room, s.id, msg.token);
+          room.reconnect(s.id);
+          if (room.started) send(welcome(room, s.side));
           return broadcast(room.code);
         }
         if (seat) {
-          const { room, side } = seat;
+          const { room, side, id } = seat;
           if (msg.type === "preview") {
             const preview = room.started ? sidePreview(room.loaded!, room.current!, side, msg.unitId, msg.waypoints, msg.moveMode) : null;
             return send({ type: "preview", requestId: msg.requestId, unitId: msg.unitId, preview, ...(preview ? {} : { error: "そのユニットには命令できません" }) });
           }
-          if (msg.type === "submitTurn") return room.submit(side, msg.turn, msg.orders, msg.hqCommands, Date.now(), msg.seaOrders ?? []);
+          if (msg.type === "submitTurn") return room.submit(id, msg.turn, msg.orders, msg.hqCommands, Date.now(), msg.seaOrders ?? []);
           return send({ type: "error", message: "オンライン対戦の部屋では、このメッセージは使えません" });
         }
         if (msg.type === "join") {

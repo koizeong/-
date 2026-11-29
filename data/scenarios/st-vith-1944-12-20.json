@@ -1,0 +1,818 @@
+{
+  "id": "st-vith-1944-12-20",
+  "name": "ザンクト・フィート 1944年12月20〜21日(4人用 v0・概略図)",
+  "description": "アルデンヌ。米第7機甲師団と第9機甲師団B戦闘団、第106・第28歩兵師団の残りが、町を馬蹄形に囲んで守る。独第18・第62国民擲弾兵師団と総統護衛旅団が北・東・南東から締めつける。陣営を指揮区分に分けてあり、2対2のチーム戦や、4人で米軍を受け持って CPU の独軍と戦える。史実では米軍が21日の夜まで町を保ち、23時ごろに西へ下がった。",
+  "notes": "4人用 v0。村の位置・道路・森と高みの広がり、部隊の位置と戦力の多くは TODO(要裏取り)。汎用編成・勝利条件・指揮ポイント・補給量は史実ではない仮置き。根拠は docs/research/st-vith-1944-12.md。作り直しは tools/scenarios/build_st_vith_1944_12_20.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": "ww1-korea-generic",
+    "toe": "ww1-korea-generic"
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 8.5,
+    "startDate": "1944-12-20"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill"
+    },
+    "rows": [
+      "................................................................",
+      "..............FFFFFFFFFFF.......................................",
+      "..............FFFFFFFFFFF.......................................",
+      "..............FFFFFFFFFFF.......................................",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..............FFFFFFFFFFF.................FFFFFFFFFFFFFFFFFFFF..",
+      "..........................................FFFFFFFFFFFFFFFFFFFF..",
+      "..........................................FFFFFFFFFFFFFFFFFFFF..",
+      ".....T....................................FFFFFFFFFFFFFFFFFFFF..",
+      "..........................................FFFFFFFFFFFFFFFFFFFF..",
+      ".............................T............FFFFFFFFFFFFFFFFFFFF..",
+      "................................................................",
+      ".....................................T..........................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      ".................T.................HHHHHH.......................",
+      "...................................HHHHHH......................T",
+      "..............................TTT..HHHHHH.......................",
+      "..............................TTT..HHHHHH.......................",
+      "..............................TTT..HHHHHH.......................",
+      "...................................HHHHHH.......................",
+      "...................................HHHHHH.......................",
+      "...................................HHHHHH.......................",
+      "................................................................",
+      "..........................T.....................................",
+      "................................................................",
+      "................................................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF......................T...................",
+      "........FFFFFFFFFFFFFF........T.................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "........FFFFFFFFFFFFFF..........................................",
+      "................................T...............................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................",
+      "................................................................"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "st_vith": {
+        "x": 7875,
+        "y": 8625
+      },
+      "prumerberg": {
+        "x": 9125,
+        "y": 8375
+      },
+      "hunningen": {
+        "x": 7375,
+        "y": 10875
+      },
+      "wallerode": {
+        "x": 9375,
+        "y": 10375
+      },
+      "rodt": {
+        "x": 4375,
+        "y": 9375
+      },
+      "poteau": {
+        "x": 1375,
+        "y": 11375
+      },
+      "schonberg": {
+        "x": 15875,
+        "y": 9125
+      },
+      "galhausen": {
+        "x": 6625,
+        "y": 7125
+      },
+      "neubruck": {
+        "x": 7625,
+        "y": 5625
+      },
+      "steinebruck": {
+        "x": 11125,
+        "y": 5875
+      },
+      "maldingen": {
+        "x": 8125,
+        "y": 2875
+      },
+      "west_edge": {
+        "x": 125,
+        "y": 12375
+      },
+      "east_edge": {
+        "x": 15875,
+        "y": 9125
+      },
+      "north_edge": {
+        "x": 10875,
+        "y": 15875
+      },
+      "se_edge": {
+        "x": 15875,
+        "y": 3875
+      },
+      "south_edge": {
+        "x": 8125,
+        "y": 125
+      },
+      "sw_edge": {
+        "x": 125,
+        "y": 4125
+      }
+    },
+    "edges": [
+      {
+        "from": "st_vith",
+        "to": "prumerberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "prumerberg",
+        "to": "schonberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schonberg",
+        "to": "east_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "hunningen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hunningen",
+        "to": "wallerode",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wallerode",
+        "to": "north_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "rodt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rodt",
+        "to": "poteau",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "poteau",
+        "to": "west_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "galhausen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "galhausen",
+        "to": "sw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "neubruck",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "neubruck",
+        "to": "maldingen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "maldingen",
+        "to": "south_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "neubruck",
+        "to": "steinebruck",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "steinebruck",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "prumerberg",
+        "to": "wallerode",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 17,
+    "objectives": [
+      {
+        "id": "st_vith",
+        "name": "ザンクト・フィート",
+        "x": 7875,
+        "y": 8625,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "prumerberg",
+        "name": "プリューマーベルク",
+        "x": 9125,
+        "y": 8375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "rodt",
+        "name": "ロート(西への道)",
+        "x": 4375,
+        "y": 9375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "poteau",
+        "name": "ポトー(サルム川への道)",
+        "x": 1375,
+        "y": 11375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "neubruck",
+        "name": "ノイブリュック",
+        "x": 7625,
+        "y": 5625,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "us": {
+        "decisive": {
+          "required": [
+            "st_vith",
+            "rodt",
+            "poteau"
+          ],
+          "minEnemyLoss": 0.2
+        },
+        "limited": {
+          "required": [
+            "st_vith"
+          ]
+        }
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "st_vith",
+            "rodt"
+          ]
+        },
+        "limited": {
+          "required": [
+            "st_vith"
+          ]
+        },
+        "urgency": 1.0
+      }
+    },
+    "commandPoints": {
+      "us": 8,
+      "de": 8
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.08,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.4,
+      "allowed": [
+        "fog",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 9,
+      "hours": 16,
+      "everyTurns": 9
+    },
+    "reinforcements": [
+      {
+        "id": "de-fbb-pz",
+        "side": "de",
+        "toe": "panzer_regiment",
+        "x": 10875,
+        "y": 15875,
+        "facing": 200,
+        "formation": "column",
+        "turn": 14,
+        "strength": 0.6,
+        "name": "総統護衛旅団の戦車"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-ccb7-38",
+      "side": "us",
+      "toe": "armored_task_force",
+      "x": 9375,
+      "y": 8375,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第38機甲歩兵大隊・第31戦車大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-ccb7-87",
+      "side": "us",
+      "toe": "recon_squadron",
+      "x": 8625,
+      "y": 10125,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第87騎兵偵察大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-ccb7-eng",
+      "side": "us",
+      "toe": "infantry_battalion",
+      "x": 9375,
+      "y": 7375,
+      "facing": 110,
+      "formation": "deployed",
+      "strength": 0.6,
+      "name": "第81・第168工兵大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-7ad-arty",
+      "side": "us",
+      "toe": "artillery_group",
+      "x": 2875,
+      "y": 9375,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第7機甲師団砲兵"
+    },
+    {
+      "id": "us-ccb9",
+      "side": "us",
+      "toe": "armor_combat_command",
+      "x": 8625,
+      "y": 5625,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第9機甲師団B戦闘団",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-424",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 8875,
+      "y": 2875,
+      "facing": 110,
+      "formation": "deployed",
+      "strength": 0.55,
+      "training": "green",
+      "name": "第424歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-112",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 6125,
+      "y": 3375,
+      "facing": 150,
+      "formation": "deployed",
+      "strength": 0.6,
+      "training": "regular",
+      "name": "第112歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-cca7",
+      "side": "us",
+      "toe": "armored_task_force",
+      "x": 1875,
+      "y": 11625,
+      "facing": 30,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第7機甲師団A戦闘団",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-ccr7",
+      "side": "us",
+      "toe": "armored_task_force",
+      "x": 6875,
+      "y": 11125,
+      "facing": 30,
+      "formation": "deployed",
+      "strength": 0.8,
+      "training": "veteran",
+      "name": "第7機甲師団R戦闘団",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-14cav",
+      "side": "us",
+      "toe": "recon_squadron",
+      "x": 2875,
+      "y": 12875,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.5,
+      "training": "regular",
+      "name": "第14騎兵群の残り",
+      "entrenchment": 2
+    },
+    {
+      "id": "de-18-293",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 10875,
+      "y": 11875,
+      "facing": 230,
+      "formation": "deployed",
+      "name": "第293擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-18-294",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 12375,
+      "y": 8125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第294擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-18-295",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 15875,
+      "y": 9125,
+      "facing": 270,
+      "formation": "column",
+      "name": "第295擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-18-arty",
+      "side": "de",
+      "toe": "artillery_group",
+      "x": 15875,
+      "y": 7625,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第66軍団・第18国民擲弾兵師団の砲兵"
+    },
+    {
+      "id": "de-62-164",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 12625,
+      "y": 5875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第164擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-62-183",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 13625,
+      "y": 3875,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "第183擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-62-190",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 11625,
+      "y": 3375,
+      "facing": 290,
+      "formation": "deployed",
+      "name": "第190擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-fbb-pg",
+      "side": "de",
+      "toe": "panzergrenadier_regiment",
+      "x": 9875,
+      "y": 13375,
+      "facing": 200,
+      "formation": "column",
+      "strength": 0.8,
+      "name": "総統護衛旅団の擲弾兵"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-vielsalm",
+      "side": "us",
+      "nodeId": "west_edge",
+      "ammoT": 500,
+      "fuelT": 250
+    },
+    {
+      "id": "us-gouvy",
+      "side": "us",
+      "nodeId": "sw_edge",
+      "ammoT": 250,
+      "fuelT": 120
+    },
+    {
+      "id": "de-east",
+      "side": "de",
+      "nodeId": "east_edge",
+      "ammoT": 400,
+      "fuelT": 120
+    },
+    {
+      "id": "de-se",
+      "side": "de",
+      "nodeId": "se_edge",
+      "ammoT": 300,
+      "fuelT": 80
+    },
+    {
+      "id": "de-north",
+      "side": "de",
+      "nodeId": "north_edge",
+      "ammoT": 200,
+      "fuelT": 80
+    }
+  ],
+  "formations": {
+    "us-7ad": {
+      "name": "第7機甲師団",
+      "side": "us",
+      "units": []
+    },
+    "us-7ad-ccb": {
+      "name": "第7機甲師団B戦闘団",
+      "side": "us",
+      "parent": "us-7ad",
+      "units": [
+        "us-ccb7-38",
+        "us-ccb7-87",
+        "us-ccb7-eng",
+        "us-7ad-arty"
+      ]
+    },
+    "us-7ad-cca": {
+      "name": "第7機甲師団A戦闘団",
+      "side": "us",
+      "parent": "us-7ad",
+      "units": [
+        "us-cca7"
+      ]
+    },
+    "us-7ad-ccr": {
+      "name": "第7機甲師団R戦闘団",
+      "side": "us",
+      "parent": "us-7ad",
+      "units": [
+        "us-ccr7"
+      ]
+    },
+    "us-14cav-grp": {
+      "name": "第14騎兵群",
+      "side": "us",
+      "units": [
+        "us-14cav"
+      ]
+    },
+    "us-9ad-ccb": {
+      "name": "第9機甲師団B戦闘団",
+      "side": "us",
+      "units": [
+        "us-ccb9"
+      ]
+    },
+    "us-106id": {
+      "name": "第106歩兵師団",
+      "side": "us",
+      "units": [
+        "us-424"
+      ]
+    },
+    "us-28id": {
+      "name": "第28歩兵師団",
+      "side": "us",
+      "units": [
+        "us-112"
+      ]
+    },
+    "de-lxvi": {
+      "name": "第66軍団",
+      "side": "de",
+      "units": []
+    },
+    "de-18vgd": {
+      "name": "第18国民擲弾兵師団",
+      "side": "de",
+      "parent": "de-lxvi",
+      "units": [
+        "de-18-293",
+        "de-18-294",
+        "de-18-295",
+        "de-18-arty"
+      ]
+    },
+    "de-62vgd": {
+      "name": "第62国民擲弾兵師団",
+      "side": "de",
+      "parent": "de-lxvi",
+      "units": [
+        "de-62-164",
+        "de-62-183",
+        "de-62-190"
+      ]
+    },
+    "de-fbb": {
+      "name": "総統護衛旅団",
+      "side": "de",
+      "units": [
+        "de-fbb-pg",
+        "de-fbb-pz"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-ccb7",
+      "side": "us",
+      "name": "第7機甲師団B戦闘団(町の東)",
+      "formations": [
+        "us-7ad-ccb"
+      ]
+    },
+    {
+      "id": "us-ccb9",
+      "side": "us",
+      "name": "第9機甲師団B戦闘団(南東)",
+      "formations": [
+        "us-9ad-ccb"
+      ]
+    },
+    {
+      "id": "us-inf",
+      "side": "us",
+      "name": "第424・第112歩兵連隊(南)",
+      "formations": [
+        "us-106id",
+        "us-28id"
+      ]
+    },
+    {
+      "id": "us-north",
+      "side": "us",
+      "name": "第7機甲師団A・R戦闘団(北と西)",
+      "formations": [
+        "us-7ad-cca",
+        "us-7ad-ccr",
+        "us-14cav-grp"
+      ]
+    },
+    {
+      "id": "de-18vgd",
+      "side": "de",
+      "name": "第18国民擲弾兵師団(北東・東)",
+      "formations": [
+        "de-18vgd"
+      ]
+    },
+    {
+      "id": "de-62vgd",
+      "side": "de",
+      "name": "第62国民擲弾兵師団(南東)",
+      "formations": [
+        "de-62vgd"
+      ]
+    },
+    {
+      "id": "de-fbb",
+      "side": "de",
+      "name": "総統護衛旅団(北)",
+      "formations": [
+        "de-fbb"
+      ]
+    }
+  ],
+  "presets": {
+    "historical": {
+      "name": "史実の編成(米独1944年)",
+      "description": "部隊の編成表を米独1944年のもの(武器の貫通力と、戦車・駆逐戦車の装甲厚つき)に替える。数値の根拠は docs/research/weapons-1944-us-de.md。汎用の編成より、戦車どうしの撃ち合いで向きと車種の差が大きく出る。アラクールでは独軍寄りになった(docs/research/validation.md)。",
+      "packs": {
+        "weapons": [
+          "ww1-korea-generic",
+          "ww2-1944-us-de"
+        ],
+        "toe": [
+          "ww1-korea-generic",
+          "ww2-1944-us-de"
+        ]
+      },
+      "units": {
+        "us-ccb7-38": "us_armored_task_force_m4",
+        "us-424": "us_infantry_regiment_1944",
+        "us-112": "us_infantry_regiment_1944",
+        "us-cca7": "us_armored_task_force_m4",
+        "us-ccr7": "us_armored_task_force_m4",
+        "de-18-293": "de_volksgrenadier_regiment_1944",
+        "de-18-294": "de_volksgrenadier_regiment_1944",
+        "de-18-295": "de_volksgrenadier_regiment_1944",
+        "de-62-164": "de_volksgrenadier_regiment_1944",
+        "de-62-183": "de_volksgrenadier_regiment_1944",
+        "de-62-190": "de_volksgrenadier_regiment_1944",
+        "de-fbb-pg": "de_panzergrenadier_regiment_1944",
+        "de-fbb-pz": "de_panzer_regiment_1944"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "米軍は21日の日暮れまで町を保った。21日の23時ごろ、押し寄せる独軍を前に西の高みへ下がり、23日にサルム川を渡って退いた。"
+  }
+}

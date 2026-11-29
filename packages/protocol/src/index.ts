@@ -108,6 +108,12 @@ export interface ScenarioInfo {
   attachments: Record<string, AttachmentInfo[]>;
   /** 自陣営の部隊の表示名(部隊ID → 名前。シナリオに書いたものだけ。ないものは ID を出す) */
   unitNames: Record<string, string>;
+  /**
+   * 自陣営の指揮区分(オンライン対戦で陣営を何人かで受け持つ。シナリオの commands。書かれていなければ陣営まるごと1つ)と、
+   * 自陣営の部隊(増援・空挺も)がどの指揮区分に入るか
+   */
+  commands?: { id: string; name: string }[];
+  unitCommands?: Record<string, string>;
   /** 自陣営の指揮官(部隊・上級部隊の指揮官。特性は名前と説明つき)。fictional は架空の人物 */
   commanders: CommanderInfo[];
   /** 自陣営の上級部隊(上級部隊ID → 名前・上の上級部隊・直属の部隊)。隷下をまとめて選び、まとめた命令は上級部隊ごとに指揮ポイント1つ */
@@ -236,7 +242,14 @@ export interface RoomStatus {
   /** 1ターンの制限時間(秒。0は制限なし)と、このターンの残り(秒。制限がなければ null) */
   timeLimitSec: number;
   remainingSec: number | null;
-  seats: { side: string; taken: boolean; connected: boolean; ai: boolean; submitted: boolean }[];
+  /** 座った人(陣営・受け持つ指揮区分)。seat は座席の ID(p1〜p4) */
+  seats: { seat: string; side: string; commands: string[]; connected: boolean; ai: boolean; submitted: boolean }[];
+  /** 部屋の人数(揃ったら始まる) */
+  players: number;
+  /** 人が受け持てる陣営と、まだ空いている指揮区分(始まった後は、受け持つ人のいない指揮区分は味方の AI) */
+  open: { side: string; commands: { id: string; name: string }[] }[];
+  /** 陣営と指揮区分の ID → 名前(待合で見せる) */
+  names?: Record<string, string>;
 }
 
 /** 装備編成をして始める:持ち込み(開発した武器・連隊テンプレート)と、部隊ID → テンプレートのID */
@@ -262,6 +275,8 @@ export interface ScenarioSummary {
   hash: string;
   /** 装備編成で部隊を差し替えられる陣営(なければ空) */
   customizableSides: string[];
+  /** 陣営ごとの指揮区分(オンライン対戦で陣営を何人かで受け持つ。書いたシナリオだけ) */
+  commands?: Record<string, { id: string; name: string }[]>;
   /** 編成の選択(例 史実の編成)。なければ空 */
   presets: { id: string; name: string; description?: string }[];
   /** シナリオパックのシナリオなら、そのパック(基本のデータのシナリオにはない) */
@@ -456,8 +471,10 @@ export interface DevelopmentInfo {
 export type ClientMessage =
   | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg }
   /** オンライン対戦:部屋を作る(陣営を選ぶ)・合言葉で入る(空いている陣営に座る)・鍵で戻る */
-  | { type: "createRoom"; scenarioId: string; side: string; timeLimitSec: number; seed?: number; custom?: CustomStart; preset?: string; taskOrg?: TaskOrg }
-  | { type: "joinRoom"; code: string; custom?: CustomStart; taskOrg?: TaskOrg }
+  /** players:部屋の人数(2〜4。揃ったら始まる)。commands:受け持つ指揮区分(省略は陣営の空いている指揮区分すべて) */
+  | { type: "createRoom"; scenarioId: string; side: string; timeLimitSec: number; seed?: number; custom?: CustomStart; preset?: string; taskOrg?: TaskOrg; players?: number; commands?: string[] }
+  /** side・commands:座る陣営と指揮区分(省略は、人のいない陣営の指揮区分すべて。なければ空いている指揮区分) */
+  | { type: "joinRoom"; code: string; custom?: CustomStart; taskOrg?: TaskOrg; side?: string; commands?: string[] }
   | { type: "rejoinRoom"; code: string; token: string }
   | { type: "submitTurn"; turn: number; orders: UnitOrder[]; hqCommands: HqCommand[]; seaOrders?: SeaOrder[] }
   /** 移動の命令の下書きから経路を見積もる(何度送ってもよい。試合の状態は変えない) */
@@ -516,7 +533,7 @@ export type ServerMessage =
   /** record:人間1人 対 AI の試合の記録(オンライン対戦では送らない。終わってから roomRecord で両陣営の分を送る) */
   | { type: "turnResolved"; outcome: TurnOutcome; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord }
   /** オンライン対戦:部屋に座った(戻るための鍵と陣営)。部屋の様子。終わった試合の記録 */
-  | { type: "roomJoined"; code: string; token: string; side: string; scenarioName: string }
+  | { type: "roomJoined"; code: string; token: string; side: string; scenarioName: string; seat?: string; commands?: string[] }
   | { type: "roomStatus"; status: RoomStatus }
   | { type: "roomRecord"; record: OnlineRecord }
   | { type: "preview"; requestId: number; unitId: string; preview: MovePreview | null; error?: string }
@@ -630,8 +647,17 @@ export const ClientMessageSchema = z.union([
     custom: CustomStartSchema.optional(),
     preset: z.string().max(64).optional(),
     taskOrg: TaskOrgSchema.optional(),
+    players: z.number().int().min(2).max(4).optional(),
+    commands: z.array(z.string().max(64)).max(16).optional(),
   }),
-  z.object({ type: z.literal("joinRoom"), code: z.string().max(16), custom: CustomStartSchema.optional(), taskOrg: TaskOrgSchema.optional() }),
+  z.object({
+    type: z.literal("joinRoom"),
+    code: z.string().max(16),
+    custom: CustomStartSchema.optional(),
+    taskOrg: TaskOrgSchema.optional(),
+    side: z.string().max(64).optional(),
+    commands: z.array(z.string().max(64)).max(16).optional(),
+  }),
   z.object({ type: z.literal("rejoinRoom"), code: z.string().max(16), token: z.string().max(100) }),
   z.object({
     type: z.literal("submitTurn"),

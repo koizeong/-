@@ -115,6 +115,14 @@ export const ScenarioFileSchema = z.object({
   formations: z
     .record(z.string(), z.object({ name: z.string().min(1), side: z.string().min(1), parent: z.string().optional(), units: z.array(z.string()).default([]) }))
     .default({}),
+  /**
+   * 指揮区分(ユーザー判断:オンライン対戦で1つの陣営を何人かで分けて受け持つ。2対2・4人で CPU と戦う)。
+   * 上級部隊 formations(その隷下すべて)か部隊 units で、陣営の部隊を分ける。どれにも入らない部隊は、その陣営の最初の指揮区分。
+   * 書かなければ陣営まるごと1つ(ID は陣営の ID)。指揮ポイントと司令部コマンドは陣営で共有する
+   */
+  commands: z
+    .array(z.object({ id: z.string().min(1), side: z.string().min(1), name: z.string().min(1), formations: z.array(z.string()).default([]), units: z.array(z.string()).default([]) }))
+    .default([]),
   /** 指揮官(部隊の指揮官・上級部隊の指揮官)。特性はルールパックの commanders.traits */
   commanders: z.array(CommanderSchema).default([]),
   /** 指揮官を書かなかった部隊・上級部隊に、架空の指揮官を自動で付ける(左右対称の試験シナリオなどでは false) */
@@ -315,6 +323,20 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
       if (f.parent !== undefined && def.formations[f.parent]?.side !== f.side) errors.push(`formations.${id}.parent: 同じ陣営の上級部隊 "${f.parent}" がありません`);
       for (const u of f.units) if (unitSide.get(u) !== f.side) errors.push(`formations.${id}.units: 同じ陣営の部隊 "${u}" がありません`);
     }
+  }
+
+  // 指揮区分:陣営・上級部隊・部隊の参照
+  {
+    const unitSide = new Map([...def.units.map((u) => [u.id, u.side] as const), ...def.rules.reinforcements.map((r) => [r.id, r.side] as const), ...def.rules.airborne.map((r) => [r.id, r.side] as const)]);
+    const ids = new Set<string>();
+    def.commands.forEach((c, i) => {
+      const path = `commands.${i}(${c.id})`;
+      if (ids.has(c.id)) errors.push(`${path}: IDが重複しています`);
+      ids.add(c.id);
+      checkSide(`${path}.side`, c.side);
+      for (const f of c.formations) if (def.formations[f]?.side !== c.side) errors.push(`${path}.formations: 同じ陣営の上級部隊 "${f}" がありません`);
+      for (const u of c.units) if (unitSide.get(u) !== c.side) errors.push(`${path}.units: 同じ陣営の部隊 "${u}" がありません`);
+    });
   }
 
   // 部隊:編成表・陣営・姿勢・位置(マップの中で、その部隊が入れる地形)

@@ -6,7 +6,7 @@ import type { AttachmentInfo, ScenarioInfo } from "@brigade/protocol";
 import { OrgModal } from "./Catalog.js";
 import { SquadronControls, stopReasonText } from "./Squadron.js";
 import { AirGroupControls, ShipStatus } from "./FleetList.js";
-import { commandPointsOf, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, REPLAY_SPEEDS, type Game } from "./game.js";
+import { commandName, commandPointsOf, controls, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, REPLAY_SPEEDS, type Game } from "./game.js";
 import { clockOf } from "./geo.js";
 import { previewLines } from "./preview.js";
 import { gaugeDelta, ModifierCard, UnitFights } from "./Report.js";
@@ -224,7 +224,7 @@ export function TopBar({ game }: { game: Game }) {
       {s.online && (
         <>
           <span title="オンライン対戦の部屋の合言葉">部屋 {s.online.code}</span>
-          <RoomBadge status={s.online.status} mySide={info.mySide} sideName={(id) => info.sides.find((x) => x.id === id)?.name ?? id} />
+          <RoomBadge status={s.online.status} mySide={info.mySide} mySeat={s.online.seat} sideName={(id) => info.sides.find((x) => x.id === id)?.name ?? id} />
         </>
       )}
       {s.record && (
@@ -309,6 +309,7 @@ export function UnitList({ game }: { game: Game }) {
             <span className="muted">
               {pct(u.strength)} {u.routed ? "潰走" : stateText(u, info)}
               {s.orders[u.id] ? " ●" : ""}
+              {!controls(s, u.id) ? `(仲間:${commandName(s, u.id)})` : ""}
             </span>
           </li>
         ))}
@@ -419,7 +420,9 @@ export function UnitPanel({ game }: { game: Game }) {
   const mode = intendedMode(u, s.orders[u.id]);
   const hasDest = (order.waypoints ?? u.route).length > 0;
   const stance = order.stance ?? u.pendingStance ?? u.stance;
-  const planning = s.phase === "planning";
+  // 陣営を何人かで受け持つとき、仲間の受け持ちの部隊は見るだけ(命令は出せない)
+  const mine = controls(s, u.id);
+  const planning = s.phase === "planning" && mine;
   const night = s.view!.phase === "night";
   const depot = s.view!.depots[0];
   const rest = depot ? info.roads.nodes[depot.nodeId] : undefined;
@@ -447,6 +450,11 @@ export function UnitPanel({ game }: { game: Game }) {
         </button>
       </h3>
       {orgOpen && <OrgModal toeId={u.toe} strength={u.strength} title={`${label(u.id)}の編制`} onClose={() => setOrgOpen(false)} />}
+      {!mine && (
+        <p className="note" data-testid="unit-ally">
+          仲間の受け持ち({commandName(s, u.id)})。見るだけで、命令は出せません。
+        </p>
+      )}
       {commandersFor(u.id, info.commanders ?? [], info.formations).map(({ c, share }) => (
         <p key={c.id} className="commander-row">
           <CommanderLine c={c} share={share} lost={s.view!.commandersLost?.includes(c.id) ?? false} />

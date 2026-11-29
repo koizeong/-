@@ -26,17 +26,44 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
   const [code, setCode] = useState("");
   const [rooms, setRooms] = useState<RoomEntry[]>(listRooms);
   const [error, setError] = useState<string | null>(null);
+  /** 部屋の人数(2〜4)と、自分の受け持つ指揮区分(陣営を何人かで分けるとき。空なら空いているものすべて) */
+  const [players, setPlayers] = useState(2);
+  const [myCommands, setMyCommands] = useState<string[]>([]);
+  /** 入る前に選ぶ席(部屋の空いている陣営と指揮区分) */
+  const [joinSeat, setJoinSeat] = useState<{ open: RoomStatus["open"]; side: string; commands: string[]; players: number; taken: RoomStatus["seats"]; names?: Record<string, string> | undefined } | null>(null);
   /** 装備編成を選んでいる途中(部屋を作る・入る) */
   const [custom, setCustom] = useState<{ scenario: ScenarioSummary; side: string; preset?: string; then: (c: CustomStart) => void } | null>(null);
 
   const sc = scenarios.find((x) => x.id === scenarioId) ?? scenarios[0];
+  const sideLabel = (id: string) => scenarios.flatMap((x) => x.sides).find((x) => x.id === id)?.name ?? id;
   const mySide = side && sc?.sides.some((x) => x.id === side) ? side : sc?.sides[0]?.id;
   const myPreset = preset && sc?.presets.some((p) => p.id === preset) ? preset : "";
+  const sideCmds = (mySide && sc?.commands?.[mySide]) || [];
+  const chosen = myCommands.filter((c) => sideCmds.some((x) => x.id === c));
+  /** 人数に合うか(陣営の指揮区分の合計が人数より少ないシナリオでは、3人・4人は組めない) */
+  const maxPlayers = sc?.commands ? Math.min(4, sc.sides.slice(0, 2).reduce((n, x) => n + (sc.commands?.[x.id]?.length ?? 1), 0)) : 2;
   const create = (c?: CustomStart, org?: TaskOrg) =>
     sc &&
     mySide &&
-    game.start({ type: "createRoom", scenarioId: sc.id, side: mySide, timeLimitSec: timeLimit, ...(seed ? { seed: Number(seed) } : {}), ...(c ? { custom: c } : {}), ...(myPreset ? { preset: myPreset } : {}), ...(org ? { taskOrg: org } : {}) });
-  const join = (c?: CustomStart, org?: TaskOrg) => game.start({ type: "joinRoom", code: code.trim().toUpperCase(), ...(c ? { custom: c } : {}), ...(org ? { taskOrg: org } : {}) });
+    game.start({ type: "createRoom", scenarioId: sc.id, side: mySide, timeLimitSec: timeLimit, ...(players > 2 && players <= maxPlayers ? { players } : {}), ...(chosen.length ? { commands: chosen } : {}), ...(seed ? { seed: Number(seed) } : {}), ...(c ? { custom: c } : {}), ...(myPreset ? { preset: myPreset } : {}), ...(org ? { taskOrg: org } : {}) });
+  const join = (c?: CustomStart, org?: TaskOrg, seat?: { side: string; commands: string[] }) =>
+    game.start({
+      type: "joinRoom",
+      code: code.trim().toUpperCase(),
+      ...(c ? { custom: c } : {}),
+      ...(org ? { taskOrg: org } : {}),
+      ...(seat ? { side: seat.side, ...(seat.commands.length ? { commands: seat.commands } : {}) } : {}),
+    });
+  /** 部屋の空いている席を聞いて、陣営と指揮区分を選ぶ */
+  const pickSeat = () =>
+    fetch(`/api/room?code=${encodeURIComponent(code.trim())}`)
+      .then(async (r) => {
+        const body = (await r.json()) as { status: RoomStatus; openSide: string | null; players: number } | { error: string };
+        if ("error" in body) throw new Error(body.error);
+        if (!body.openSide || body.status.open.length === 0) throw new Error("この部屋は満員です");
+        setJoinSeat({ open: body.status.open, side: body.openSide, commands: [], players: body.players, taken: body.status.seats, names: body.status.names });
+      })
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
   /** 任務部隊を編成している途中(部屋を作る・入る) */
   const [fleetPrep, setFleetPrep] = useState<{ fleet: NonNullable<ScenarioDetail["fleet"]>; then: (org: TaskOrg | undefined) => void } | null>(null);
   const withFleet = (scenarioId: string, s: string, p: string | undefined, then: (org: TaskOrg | undefined) => void) =>
@@ -72,7 +99,10 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
   return (
     <section>
       <h2>オンライン対戦</h2>
-      <p className="muted">同じネットワークの2台で遊べます。部屋を作って合言葉を相手に伝え、相手が合言葉で入ると始まります。両者がターン終了を押すと、同時に解決します。</p>
+      <p className="muted">
+        同じネットワークの2〜4台で遊べます。部屋を作って合言葉を相手に伝え、人数が揃うと始まります。全員がターン終了を押すと、同時に解決します。
+        指揮区分のあるシナリオでは、1つの陣営を何人かで分けて受け持てます(2対2・4人で CPU と戦う)。人のいない陣営と、受け持つ人のいない指揮区分は AI が動かします。
+      </p>
       {desktop && <DesktopConnect />}
       {error && <p className="note">{error}</p>}
       <div className="online">
@@ -98,6 +128,36 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
               ))}
             </select>
           </label>
+          {maxPlayers > 2 && (
+            <label className="field">
+              人数(揃ったら始まる)
+              <select value={Math.min(players, maxPlayers)} onChange={(e) => setPlayers(Number(e.target.value))} data-testid="online-players">
+                {[2, 3, 4]
+                  .filter((n) => n <= maxPlayers)
+                  .map((n) => (
+                    <option key={n} value={n}>
+                      {n}人
+                    </option>
+                  ))}
+              </select>
+            </label>
+          )}
+          {sideCmds.length > 1 && (
+            <fieldset className="field commands" data-testid="online-commands">
+              <legend>自分の受け持ち(選ばなければ、ほかの人の分を残して空いているものすべて)</legend>
+              {sideCmds.map((c) => (
+                <label key={c.id}>
+                  <input
+                    type="checkbox"
+                    checked={chosen.includes(c.id)}
+                    onChange={(e) => setMyCommands(e.target.checked ? [...chosen, c.id] : chosen.filter((x) => x !== c.id))}
+                    data-testid={`online-command-${c.id}`}
+                  />
+                  {c.name}
+                </label>
+              ))}
+            </fieldset>
+          )}
           {sc && sc.presets.length > 0 && (
             <label className="field">
               編成(両陣営に同じ)
@@ -145,6 +205,9 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
             <button className="primary" disabled={code.length < 6} onClick={() => join()} data-testid="online-join">
               入る
             </button>
+            <button disabled={code.length < 6} onClick={pickSeat} data-testid="online-pick-seat">
+              席を選んで入る
+            </button>
             <button disabled={code.length < 6} onClick={joinWithCustom}>
               装備編成して入る
             </button>
@@ -152,6 +215,41 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
               任務部隊を編成して入る
             </button>
           </div>
+          {joinSeat && (
+            <div className="seat-pick" data-testid="online-seat-pick">
+              <p className="muted">
+                {joinSeat.players}人の部屋。座っている人:
+                {joinSeat.taken.map((x) => `${joinSeat.names?.[x.side] ?? sideLabel(x.side)}(${x.commands.map((c) => joinSeat.names?.[c] ?? c).join("・")})`).join("・") || "なし"}
+              </p>
+              <label className="field">
+                陣営
+                <select value={joinSeat.side} onChange={(e) => setJoinSeat({ ...joinSeat, side: e.target.value, commands: [] })} data-testid="online-seat-side">
+                  {joinSeat.open.map((o) => (
+                    <option key={o.side} value={o.side}>
+                      {joinSeat.names?.[o.side] ?? sideLabel(o.side)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <fieldset className="field commands">
+                <legend>受け持ち(選ばなければ空いているものから)</legend>
+                {(joinSeat.open.find((o) => o.side === joinSeat.side)?.commands ?? []).map((c) => (
+                  <label key={c.id}>
+                    <input
+                      type="checkbox"
+                      checked={joinSeat.commands.includes(c.id)}
+                      onChange={(e) => setJoinSeat({ ...joinSeat, commands: e.target.checked ? [...joinSeat.commands, c.id] : joinSeat.commands.filter((x) => x !== c.id) })}
+                      data-testid={`online-seat-command-${c.id}`}
+                    />
+                    {c.name}
+                  </label>
+                ))}
+              </fieldset>
+              <button className="primary" onClick={() => join(undefined, undefined, { side: joinSeat.side, commands: joinSeat.commands })} data-testid="online-seat-join">
+                この席で入る
+              </button>
+            </div>
+          )}
         </div>
         {rooms.length > 0 && (
           <div className="card">
@@ -225,7 +323,20 @@ export function Lobby({ game }: { game: Game }) {
               {o.code}
             </b>
           </p>
-          <p className="muted">相手にこの合言葉を伝えてください。相手が入ると、試合が始まります。</p>
+          <p className="muted">ほかの人にこの合言葉を伝えてください。人数が揃うと、試合が始まります。</p>
+          {o.status && (
+            <ul className="seats" data-testid="room-seats">
+              {o.status.seats.map((x) => (
+                <li key={x.seat}>
+                  {x.seat === o.seat ? "あなた" : x.side === o.side ? "仲間" : "相手"}:{o.status!.names?.[x.side] ?? x.side}
+                  {x.commands.length ? `(受け持ち ${x.commands.map((c) => o.status!.names?.[c] ?? c).join("・")})` : ""}
+                </li>
+              ))}
+              <li className="muted">
+                {o.status.seats.length} / {o.status.players} 人
+              </li>
+            </ul>
+          )}
         </>
       )}
       <button onClick={() => game.toMenu()}>開始画面へ</button>
@@ -234,14 +345,16 @@ export function Lobby({ game }: { game: Game }) {
 }
 
 /** 上の帯に出す、相手の様子と残り時間 */
-export function RoomBadge({ status, mySide, sideName }: { status: RoomStatus | null; mySide: string; sideName: (id: string) => string }) {
+export function RoomBadge({ status, mySide, mySeat, sideName }: { status: RoomStatus | null; mySide: string; mySeat?: string | undefined; sideName: (id: string) => string }) {
   if (!status) return null;
-  const others = status.seats.filter((x) => x.side !== mySide);
+  // 2人の部屋は相手だけ、何人かの部屋は自分のほかの全員(仲間は「仲間」と付ける)
+  const others = status.seats.filter((x) => (mySeat ? x.seat !== mySeat : x.side !== mySide));
   return (
     <span className="room-badge" data-testid="room-status">
       {others.map((x) => (
-        <span key={x.side}>
-          {sideName(x.side)}:{x.ai ? "AIが代行中" : !x.connected ? "切断中" : x.submitted ? "命令済み" : "考え中"}
+        <span key={x.seat}>
+          {x.side === mySide ? "仲間" : sideName(x.side)}
+          {status.players > 2 ? `(${x.seat})` : ""}:{x.ai ? "AIが代行中" : !x.connected ? "切断中" : x.submitted ? "命令済み" : "考え中"}
         </span>
       ))}
       {status.remainingSec !== null && !status.over && (

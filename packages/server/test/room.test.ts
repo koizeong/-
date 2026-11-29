@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import type { ServerMessage, TurnOutcome } from "@brigade/protocol";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { WebSocket } from "ws";
+import { buildScenario, sideCommands, unitCommand } from "@brigade/sim-core";
 import { DISCONNECT_GRACE_MS, loadDataDir, Room, startServer } from "../src/index.js";
 
 const data = loadDataDir(fileURLToPath(new URL("../../../data/", import.meta.url)));
@@ -11,7 +12,7 @@ function makeRoom(timeLimitSec = 0) {
   const got = { us: [] as TurnOutcome[], de: [] as TurnOutcome[] } as Record<"us" | "de", TurnOutcome[]> & Record<string, TurnOutcome[]>;
   let statuses = 0;
   const room = new Room("ABCDEF", sym, data.packs, 5, timeLimitSec, {
-    resolved: (side, o) => got[side]!.push(o),
+    resolved: (seat, o) => got[room.seats.get(seat)!.side]!.push(o),
     status: () => statuses++,
   });
   return { room, got, statuses: () => statuses };
@@ -22,28 +23,28 @@ describe("オンライン対戦の部屋(同時入力)", () => {
     const { room, got } = makeRoom();
     expect(room.sit("us", "t1", 0).ok).toBe(true);
     expect(room.started).toBe(false);
-    expect(room.openSides).toEqual(["de"]);
+    expect(room.openSeats.map((o) => o.side)).toEqual(["de"]);
     expect(room.sit("de", "t2", 0).ok).toBe(true);
     expect(room.started).toBe(true);
-    room.submit("us", 1, [{ unitId: "us-inf1", waypoints: [{ x: 4000, y: 5000 }], moveMode: "march" }], [], 0);
+    room.submit("p1", 1, [{ unitId: "us-inf1", waypoints: [{ x: 4000, y: 5000 }], moveMode: "march" }], [], 0);
     expect(got.us).toHaveLength(0);
     expect(room.status(0).seats.find((s) => s.side === "us")!.submitted).toBe(true);
     // 相手のユニットへの命令は弾く
-    room.submit("de", 1, [{ unitId: "us-inf2", stance: "defense" }], [], 0);
+    room.submit("p2", 1, [{ unitId: "us-inf2", stance: "defense" }], [], 0);
     expect(got.us).toHaveLength(1);
     expect(got.de).toHaveLength(1);
     expect(Object.keys(got.us[0]!.replay.own)).toContain("us-inf1");
     expect(Object.keys(got.de[0]!.replay.own).every((id) => id.startsWith("de-"))).toBe(true);
     expect(got.de[0]!.rejectedOrders).toEqual([{ unitId: "us-inf2", reason: "自陣営のユニットではありません" }]);
     expect(room.current!.turn).toBe(2);
-    expect(() => room.submit("us", 1, [], [], 0)).toThrow("今は 2 ターン目");
+    expect(() => room.submit("p1", 1, [], [], 0)).toThrow("今は 2 ターン目");
   });
 
   it("制限時間:締め切りが来たら、命令を出していない陣営は命令なしで解決する", () => {
     const { room, got } = makeRoom(180);
     room.sit("us", "t1", 0);
     room.sit("de", "t2", 0);
-    room.submit("us", 1, [], [], 1000);
+    room.submit("p1", 1, [], [], 1000);
     expect(room.status(1000).remainingSec).toBe(179);
     room.tick(179_000);
     expect(got.us).toHaveLength(0);
@@ -57,19 +58,19 @@ describe("オンライン対戦の部屋(同時入力)", () => {
     const { room, got } = makeRoom();
     room.sit("us", "t1", 0);
     room.sit("de", "t2", 0);
-    room.disconnect("de", 0);
-    room.submit("us", 1, [], [], 0);
+    room.disconnect("p2", 0);
+    room.submit("p1", 1, [], [], 0);
     room.tick(DISCONNECT_GRACE_MS - 1);
     expect(got.us).toHaveLength(0);
     room.tick(DISCONNECT_GRACE_MS);
     expect(room.status(DISCONNECT_GRACE_MS).seats.find((s) => s.side === "de")!.ai).toBe(true);
     expect(got.us).toHaveLength(1);
     // AI の間は、人間の陣営が出せばすぐ進む
-    room.submit("us", 2, [], [], DISCONNECT_GRACE_MS);
+    room.submit("p1", 2, [], [], DISCONNECT_GRACE_MS);
     expect(room.current!.turn).toBe(3);
-    expect(room.sideOf("t2")).toBe("de");
-    room.reconnect("de");
-    room.submit("us", 3, [], [], DISCONNECT_GRACE_MS);
+    expect(room.seatOf("t2")!.side).toBe("de");
+    room.reconnect("p2");
+    room.submit("p1", 3, [], [], DISCONNECT_GRACE_MS);
     expect(room.current!.turn).toBe(3);
   });
 
@@ -77,8 +78,8 @@ describe("オンライン対戦の部屋(同時入力)", () => {
     const { room } = makeRoom();
     room.sit("us", "t1", 0);
     room.sit("de", "t2", 0);
-    room.submit("us", 1, [], [], 0);
-    room.submit("de", 1, [], [], 0);
+    room.submit("p1", 1, [], [], 0);
+    room.submit("p2", 1, [], [], 0);
     expect(room.record()).toBeNull();
   });
 
@@ -166,12 +167,111 @@ describe("オンライン対戦の部屋の任務部隊の編成", () => {
     const room = new Room("TFORGX", surigao, data.packs, 3, 0, { resolved: () => {}, status: () => {} });
     // 誤った編成(他陣営の戦隊)の陣営は座れない
     expect(room.sit("jp", "t1", 0, undefined, { taskForces: [{ squadrons: ["us-bb", "jp-1yb"] }] }).ok).toBe(false);
-    expect(room.openSides).toContain("jp");
+    expect(room.openSeats.map((o) => o.side)).toContain("jp");
     const ok = new Room("TFORGY", surigao, data.packs, 3, 0, { resolved: () => {}, status: () => {} });
     const org = { taskForces: [{ squadrons: ["us-right", "us-ds54"] }] };
     expect(ok.sit("us", "t1", 0, undefined, org).ok).toBe(true);
     expect(ok.sit("jp", "t2", 0).ok).toBe(true);
     const tfs = ok.current!.taskForces!;
     expect(Object.values(tfs).filter((t) => t.side === "us").map((t) => t.squadrons)).toEqual([["us-right", "us-ds54"]]);
+  });
+});
+
+describe("オンライン対戦の部屋:陣営を何人かで受け持つ(ユーザー判断:2対2・4人で CPU と戦う)", () => {
+  /** 演習の旅団を指揮区分に分けたもの:西軍は4つ(歩兵1・歩兵2・機甲・砲兵と偵察)、東軍は2つ */
+  const split = (() => {
+    const raw = structuredClone(sym.def) as Omit<typeof sym.def, "commands"> & { commands: unknown[] };
+    raw.commands = [
+      { id: "us-a", side: "us", name: "第1歩兵", units: ["us-inf1"] },
+      { id: "us-b", side: "us", name: "第2歩兵", units: ["us-inf2"] },
+      { id: "us-c", side: "us", name: "機甲", units: ["us-arm"] },
+      { id: "us-d", side: "us", name: "砲兵と偵察", units: ["us-art", "us-rec"] },
+      { id: "de-a", side: "de", name: "東の歩兵", units: ["de-inf1", "de-inf2"] },
+      { id: "de-b", side: "de", name: "東の機甲と砲兵", formations: ["de-bde"] },
+    ];
+    const r = buildScenario(raw, data.packs);
+    if (!r.ok) throw new Error(r.errors.join("\n"));
+    return r.value;
+  })();
+  const make = (players: number) => {
+    const got = new Map<string, TurnOutcome[]>();
+    const room = new Room("MULTIP", split, data.packs, 5, 0, { resolved: (seat, o) => got.set(seat, [...(got.get(seat) ?? []), o]), status: () => {} }, undefined, undefined, players);
+    return { room, got };
+  };
+
+  it("指揮区分:部隊・上級部隊の隷下・書いていない部隊は陣営の最初の指揮区分", () => {
+    expect(unitCommand(split.def, "us-rec", "us")).toBe("us-d");
+    expect(unitCommand(split.def, "de-arm", "de")).toBe("de-b");
+    expect(unitCommand(split.def, "de-inf1", "de")).toBe("de-a");
+    expect(sideCommands(sym.def, "us")).toEqual([{ id: "us", side: "us", name: "西軍", formations: [], units: [] }].map((c) => ({ ...c, name: sym.def.sides[0]!.name })));
+  });
+
+  it("2対2:4人揃うまで始まらず、受け持ち外の味方の部隊への命令は弾き、受け持つ人のいない指揮区分は味方の AI が動かす", () => {
+    const { room, got } = make(4);
+    expect(room.sit("us", "t1", 0, undefined, undefined, ["us-a", "us-b"]).ok).toBe(true);
+    expect(room.sit("us", "t2", 0, undefined, undefined, ["us-c"]).ok).toBe(true);
+    // 空いていない指揮区分には座れない
+    expect(room.sit("us", "t3", 0, undefined, undefined, ["us-a"]).ok).toBe(false);
+    expect(room.sit("de", "t3", 0, undefined, undefined, ["de-a"]).ok).toBe(true);
+    expect(room.started).toBe(false);
+    expect(room.sit("de", "t4", 0).ok).toBe(true);
+    expect(room.started).toBe(true);
+    const seats = room.status(0).seats;
+    expect(seats.map((s) => [s.seat, s.side, s.commands])).toEqual([
+      ["p1", "us", ["us-a", "us-b"]],
+      ["p2", "us", ["us-c"]],
+      ["p3", "de", ["de-a"]],
+      ["p4", "de", ["de-b"]],
+    ]);
+    // p2 は機甲だけ。歩兵への命令は弾く
+    room.submit("p1", 1, [{ unitId: "us-inf1", stance: "defense" }], [], 0);
+    room.submit("p2", 1, [{ unitId: "us-inf2", stance: "defense" }, { unitId: "us-arm", waypoints: [{ x: 4000, y: 5000 }], moveMode: "march" }], [], 0);
+    room.submit("p3", 1, [], [], 0);
+    expect(got.size).toBe(0);
+    room.submit("p4", 1, [], [], 0);
+    expect(got.get("p2")![0]!.rejectedOrders).toEqual([{ unitId: "us-inf2", reason: "自分の受け持ちのユニットではありません" }]);
+    // 同じ陣営の人は同じ再生を見る
+    expect(Object.keys(got.get("p1")![0]!.replay.own).sort()).toEqual(Object.keys(got.get("p2")![0]!.replay.own).sort());
+  });
+
+  it("4人で CPU と戦う:1つの陣営に4人が座り、相手の陣営は AI。空いた指揮区分の数で人数の上限を確かめる", () => {
+    const { room } = make(4);
+    for (const [i, c] of ["us-a", "us-b", "us-c"].entries()) expect(room.sit("us", `t${i}`, 0, undefined, undefined, [c]).ok).toBe(true);
+    expect(room.sit("us", "t9", 0).ok).toBe(true);
+    expect(room.started).toBe(true);
+    expect(room.status(0).seats.every((s) => s.side === "us")).toBe(true);
+    for (const id of ["p1", "p2", "p3", "p4"]) room.submit(id, 1, [], [], 0);
+    expect(room.current!.turn).toBe(2);
+    // 東軍は AI が動かした(記録に陣営ごとの命令が残る)
+    // 4人の部屋で、最初の人が西軍を独り占めすると、残り3人の指揮区分は東軍の2つしかない
+    const { room: r2 } = make(4);
+    expect(r2.sit("us", "t1", 0, undefined, undefined, ["us-a", "us-b", "us-c", "us-d"]).ok).toBe(false);
+    // 省けば、残りの人の分を残して受け持つ
+    expect(r2.sit("us", "t1", 0).ok).toBe(true);
+    expect(r2.seats.get("p1")!.commands).toEqual(["us-a", "us-b", "us-c"]);
+  });
+});
+
+describe("4人用のシナリオ:ザンクト・フィート 1944年12月", () => {
+  const stv = data.scenarios.get("st-vith-1944-12-20")!;
+  it("米軍は4つ・独軍は3つの指揮区分で、どの部隊もどれかに入り、2対2と4人で CPU と戦うの両方が組める", () => {
+    expect(sideCommands(stv.def, "us").map((c) => c.id)).toEqual(["us-ccb7", "us-ccb9", "us-inf", "us-north"]);
+    expect(sideCommands(stv.def, "de")).toHaveLength(3);
+    // どの部隊も、上級部隊の木から指揮区分が決まる(陣営の最初の指揮区分へ落ちる部隊がない)
+    for (const u of [...stv.def.units, ...stv.def.rules.reinforcements]) {
+      const c = unitCommand(stv.def, u.id, u.side);
+      expect(stv.def.commands.find((x) => x.id === c)!.formations.length > 0).toBe(true);
+    }
+    expect(unitCommand(stv.def, "de-fbb-pz", "de")).toBe("de-fbb");
+    expect(unitCommand(stv.def, "us-7ad-arty", "us")).toBe("us-ccb7");
+    const r = new Room("STVITH", stv, data.packs, 1, 0, { resolved: () => {}, status: () => {} }, undefined, undefined, 4);
+    for (const [i, c] of ["us-ccb7", "us-ccb9", "us-inf", "us-north"].entries()) expect(r.sit("us", `t${i}`, 0, undefined, undefined, [c]).ok).toBe(true);
+    expect(r.started).toBe(true);
+    const r2 = new Room("STVIT2", stv, data.packs, 1, 0, { resolved: () => {}, status: () => {} }, undefined, undefined, 4);
+    expect(r2.sit("us", "a", 0, undefined, undefined, ["us-ccb7", "us-ccb9"]).ok).toBe(true);
+    expect(r2.sit("us", "b", 0).ok).toBe(true);
+    expect(r2.sit("de", "c", 0, undefined, undefined, ["de-18vgd"]).ok).toBe(true);
+    expect(r2.sit("de", "d", 0).ok).toBe(true);
+    expect(r2.status(0).seats.map((s) => s.commands)).toEqual([["us-ccb7", "us-ccb9"], ["us-inf", "us-north"], ["de-18vgd"], ["de-62vgd", "de-fbb"]]);
   });
 });

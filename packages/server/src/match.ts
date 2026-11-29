@@ -3,6 +3,8 @@ import { DebriefTracker } from "./debrief.js";
 import type { AttachmentInfo, CustomStart, DevelopmentInfo, GameRecord, TaskOrg, ModifiersByUnit, MovePreview, ScenarioDetail, ScenarioInfo, ScenarioSummary, TurnOutcome, UnitSymbols } from "@brigade/protocol";
 import {
   aircraftOf,
+  sideCommands,
+  unitCommand,
   cycleMinutes,
   inRange,
   sortiesPerAircraftPerDay,
@@ -281,6 +283,12 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     unitNames: Object.fromEntries(
       [...def.units, ...def.rules.reinforcements, ...def.rules.airborne].filter((u) => u.side === side && u.name).map((u) => [u.id, u.name!]),
     ),
+    ...(def.commands.some((c) => c.side === side)
+      ? {
+          commands: sideCommands(def, side).map((c) => ({ id: c.id, name: c.name })),
+          unitCommands: Object.fromEntries([...toeOf.keys()].map((id) => [id, unitCommand(def, id, side)])),
+        }
+      : {}),
     formations: Object.fromEntries(
       Object.entries(def.formations)
         .filter(([, f]) => f.side === side)
@@ -455,6 +463,7 @@ export function scenarioSummary(scenario: LoadedScenario): ScenarioSummary {
     victory: Object.fromEntries(Object.entries(ctx.scenario.victory).map(([s, v]) => [s, publicVictory(v)])),
     hash: scenario.hash,
     customizableSides: ctx.rules.development ? Object.keys(def.customization) : [],
+    ...(def.commands.length ? { commands: Object.fromEntries(def.sides.map((s) => [s.id, sideCommands(def, s.id).map((c) => ({ id: c.id, name: c.name }))])) } : {}),
     presets: Object.entries(def.presets).map(([id, p]) => ({ id, name: p.name, ...(p.description ? { description: p.description } : {}) })),
   };
 }
