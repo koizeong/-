@@ -1892,6 +1892,16 @@ export function MapView({ game }: { game: Game }) {
         onContextMenu={(e) => e.preventDefault()}
         data-testid="map"
       />
+      {/* 飾り:地図の縁の額と、手描き風の方位盤(押せない。地図の北は上) */}
+      <div className="map-frame" aria-hidden="true" />
+      <svg className="compass" viewBox="-56 -60 112 112" aria-hidden="true">
+        <circle r="34" fill="none" stroke="currentColor" strokeWidth="1" />
+        <circle r="29" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 2" />
+        <path d="M0 -44 L7 0 L0 6 L-7 0 Z" fill="currentColor" />
+        <path d="M0 44 L7 0 L0 -6 L-7 0 Z" fill="none" stroke="currentColor" strokeWidth="1" />
+        <path d="M44 0 L0 5 L-6 0 L0 -5 Z M-44 0 L0 5 L6 0 L0 -5 Z" fill="none" stroke="currentColor" strokeWidth="0.8" />
+        <text y="-47" textAnchor="middle" fontSize="13" fontWeight="bold" fill="currentColor">N</text>
+      </svg>
       {s.targeting && (
         <div className="hint">
           {s.targeting.kind === "demolishBridge" || s.targeting.kind === "repairBridge" ? "橋の印を押して指定" : "地図を押して地点を指定"}(Esc で取り消し)

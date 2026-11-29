@@ -594,3 +594,59 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .menu-head h1::before { content: "◆"; font-size: 12px; color: var(--stamp); margin-right: 8px; vertical-align: 3px; }
 /* 表紙の下の通し番号(タイプライターの印字) */
 .title-sheet::after { content: "No. 1944-12 ・ 複写厳禁"; position: absolute; right: 18px; bottom: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--ink-soft); opacity: 0.7; }
+
+/* ---- 戦闘中の画面の飾り(ユーザー判断 2026-11):司令部の机に広げた地図と書類 ---- */
+.battle-desk {
+  --bg: #e7dcc0;
+  --panel: #f6efdc;
+  --line: #cbbd98;
+  --text: #2b2418;
+  --muted: #6b5d45;
+  --stamp: #9b2226;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", "MS PMincho", serif;
+  background: var(--bg);
+}
+/* 上の帯:厚紙の帯に二重線、作戦名は明朝 */
+.battle-desk .topbar {
+  background-color: #efe5c9;
+  background-image: repeating-linear-gradient(0deg, rgba(90, 70, 30, 0.04) 0 1px, transparent 1px 4px);
+  border-bottom: 3px double #2b2418;
+  box-shadow: 0 2px 6px rgba(60, 40, 10, 0.18);
+  position: relative;
+  z-index: 2;
+}
+.battle-desk .topbar > strong { font-family: var(--serif); font-size: 15px; letter-spacing: 0.06em; }
+.battle-desk .topbar > strong::before { content: "◆"; color: var(--stamp); font-size: 10px; margin-right: 6px; vertical-align: 2px; }
+/* 横の欄:罫線の入った書類 */
+.battle-desk aside {
+  background-color: var(--panel);
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, rgba(120, 95, 50, 0.07) 23px 24px);
+  border-left: 1px solid #b9a77f;
+  box-shadow: inset 6px 0 10px -8px rgba(60, 40, 10, 0.35);
+}
+.battle-desk aside section { border-bottom: 1px dashed var(--line); }
+.battle-desk aside h3 { font-family: var(--serif); letter-spacing: 0.08em; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.battle-desk aside h3::before { content: "◆"; color: var(--stamp); font-size: 9px; margin-right: 5px; vertical-align: 2px; }
+.battle-desk .units li.sel { background: #f3df9b; }
+.battle-desk .units li:hover { background: #efe5c9; }
+.battle-desk button { background: #fbf7ec; border-color: #b9a77f; }
+.battle-desk button.on, .battle-desk button.primary { background: var(--accent); border-color: var(--accent); }
+.battle-desk .note { background: #f6e0c8; border-left: 3px solid var(--stamp); }
+.battle-desk .mods, .battle-desk .fights li { background: #fbf6e8; }
+/* 地図の額:縁の内側の影と細い二重線(押せない) */
+.map-frame { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(43, 36, 24, 0.55), inset 0 0 0 5px rgba(239, 229, 201, 0.85), inset 0 0 0 6px rgba(43, 36, 24, 0.45), inset 0 0 40px rgba(60, 40, 10, 0.28); }
+/* 方位盤(右下の縮尺の上) */
+.compass { position: absolute; right: 14px; bottom: 46px; width: 64px; height: 64px; color: rgba(43, 36, 24, 0.55); pointer-events: none; }
+/* 横の欄の上の作戦の写真 */
+.op-photo { margin: 2px 0 6px; }
+.op-photo summary { cursor: pointer; font-size: 12px; color: var(--muted); font-family: var(--serif); letter-spacing: 0.1em; }
+.op-photo .photo { margin: 8px auto 6px; }
+.op-photo .photo-frame { padding: 5px; }
+.op-photo .photo-frame img { max-height: 120px; }
+.op-photo .photo figcaption { font-size: 11px; }
+/* 地図の上の小窓(凡例・地図の道具)も紙の色に */
+.battle-desk .legend, .battle-desk .map-tools { background: #f6efdcf2; border-color: #b9a77f; }
+@media (max-width: 760px) {
+  .compass { width: 44px; height: 44px; bottom: 40px; }
+  .op-photo .photo-frame img { max-height: 80px; }
+}

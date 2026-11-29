@@ -139,3 +139,36 @@ export function ArtCredits() {
     </section>
   );
 }
+
+/**
+ * 戦闘中の横の欄の上に貼る、作戦の写真(小さく。畳める。畳んだかはブラウザに覚える)
+ */
+export function OperationPhoto({ scenarioId, startDate, naval }: { scenarioId: string; startDate?: string | undefined; naval: boolean }) {
+  const art = useArt();
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem("brigade.opPhoto") !== "closed";
+    } catch {
+      return true;
+    }
+  });
+  const img = artFor(art, { scenario: scenarioId, year: yearOf(startDate), naval });
+  if (!img) return null;
+  return (
+    <details
+      className="op-photo"
+      open={open}
+      onToggle={(e) => {
+        const o = (e.currentTarget as HTMLDetailsElement).open;
+        setOpen(o);
+        try {
+          localStorage.setItem("brigade.opPhoto", o ? "open" : "closed");
+        } catch {}
+      }}
+      data-testid="op-photo"
+    >
+      <summary>作戦の写真</summary>
+      <Photo img={img} tilt={-1.2} className="side-photo" />
+    </details>
+  );
+}

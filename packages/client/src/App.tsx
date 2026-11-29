@@ -9,6 +9,7 @@ import { BattleReport } from "./Report.js";
 import { Menu } from "./Menu.js";
 import { Lobby } from "./Online.js";
 import { TutorialCoach } from "./Tutorial.js";
+import { OperationPhoto } from "./Art.js";
 
 export function App() {
   const game = useGame();
@@ -28,7 +29,7 @@ export function App() {
     return <div className="loading">{s.error ?? "サーバーに接続しています…(サーバーは pnpm dev で起動します)"}</div>;
   }
   return (
-    <div className="app">
+    <div className="app battle-desk">
       <TopBar game={game} />
       {s.resumed && !s.resumed.sameData && (
         <div className="note banner">
@@ -39,6 +40,7 @@ export function App() {
         <MapView game={game} />
         <TutorialCoach game={game} />
         <aside>
+          <OperationPhoto scenarioId={s.info.id} startDate={s.info.startDate} naval={!!s.info.fleet} />
           <VictoryPanel game={game} />
           {game.s.info?.fleet && game.s.view?.own.some((u) => isShip(u) || isAir(u)) ? <FleetUnitList game={game} /> : <UnitList game={game} />}
           <UnitPanel game={game} />
