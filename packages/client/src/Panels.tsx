@@ -12,7 +12,7 @@ import { previewLines } from "./preview.js";
 import { gaugeDelta, ModifierCard, UnitFights } from "./Report.js";
 import { RoomBadge } from "./Online.js";
 import { downloadRecord } from "./saves.js";
-import { SIDE_COLORS } from "./MapView.js";
+import { commandColor, SIDE_COLORS } from "./MapView.js";
 import { SymbolIcon } from "./SymbolIcon.js";
 import { conditionText, lossGoals, tierText } from "./victory.js";
 import { unitLabel } from "./names.js";
@@ -268,9 +268,32 @@ export function UnitList({ game }: { game: Game }) {
   const planning = s.phase === "planning";
   const formations = Object.entries(info.formations);
   const alive = new Set(s.view!.own.map((u) => u.id));
+  const sideIdx = Math.max(0, info.sides.findIndex((x) => x.id === info.mySide));
+  const colorOf = (id: string) => commandColor(info, id, sideIdx, s.online?.commands);
+  // 指揮区分の色の凡例(受け持つ人:あなた・仲間の座席・AI)
+  const legend =
+    info.commands && info.commands.length > 1
+      ? info.commands.map((c) => {
+          const seat = s.online?.status?.seats.find((x) => x.side === info.mySide && x.commands.includes(c.id));
+          const who = s.online?.commands?.includes(c.id) ? "あなた" : seat ? `仲間(${seat.seat}${seat.ai ? "・AIが代行中" : ""})` : s.online ? "AI" : "";
+          const unit = Object.entries(info.unitCommands ?? {}).find(([, x]) => x === c.id)?.[0];
+          return { id: c.id, name: c.name, who, color: unit ? colorOf(unit) : "#888" };
+        })
+      : null;
   return (
     <section>
       <h3>自軍</h3>
+      {legend && (
+        <ul className="command-legend" data-testid="command-legend">
+          {legend.map((c) => (
+            <li key={c.id}>
+              <span className="swatch" style={{ background: c.color }} />
+              {c.name}
+              {c.who && <span className="muted">:{c.who}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
       {planning && formations.length > 0 && (
         <ul className="units formations" data-testid="formation-list">
           {formations.map(([id, f]) => {
@@ -305,7 +328,10 @@ export function UnitList({ game }: { game: Game }) {
             onClick={(e) => (e.shiftKey && planning ? game.toggleGroup(u.id) : game.select(u.id))}
             data-testid={`unit-${u.id}`}
           >
-            <span>{label(u.id)}</span>
+            <span>
+              {legend && <span className="swatch" style={{ background: colorOf(u.id) }} />}
+              {label(u.id)}
+            </span>
             <span className="muted">
               {pct(u.strength)} {u.routed ? "潰走" : stateText(u, info)}
               {s.orders[u.id] ? " ●" : ""}

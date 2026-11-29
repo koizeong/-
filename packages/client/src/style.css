@@ -538,3 +538,7 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .online fieldset.commands label { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; }
 .online .seat-pick { border-top: 1px dashed #b9a77a; margin-top: 8px; padding-top: 6px; }
 .lobby ul.seats { list-style: none; padding: 0; }
+/* 指揮区分の色の凡例(何人かで受け持つとき) */
+.command-legend { list-style: none; padding: 0; margin: 0 0 6px; font-size: 12px; }
+.command-legend li { display: flex; align-items: center; gap: 4px; }
+.units .swatch, .command-legend .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; vertical-align: middle; }

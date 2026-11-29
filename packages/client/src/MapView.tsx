@@ -44,6 +44,38 @@ export const TERRAIN_COLORS: Record<string, string> = {
   impassable_high: "#8a7a6a",
 };
 export const SIDE_COLORS: Record<number, string> = { 0: "#2f6db5", 1: "#c0392b" };
+/**
+ * 指揮区分ごとの色(ユーザー判断:何人かで受け持つとき、担当の部隊を陣営の色と同じ系統の違う色で塗り分ける)。
+ * 先頭は陣営の色。経路の下書きの橙(#e67e22)・選択の黄とぶつからない色にした
+ */
+export const COMMAND_SHADES: Record<number, string[]> = {
+  0: ["#2f6db5", "#0e8fa8", "#5b4bc4", "#1b3f7a"],
+  1: ["#c0392b", "#8e1f4a", "#d4572a", "#a8326e"],
+};
+
+/**
+ * 部隊の色:陣営に指揮区分が2つ以上あれば、指揮区分の色。自分が受け持っている(mine)ときは、自分の受け持ちが
+ * 陣営の色(先頭)になるよう並べ替える。区分がなければ陣営の色
+ */
+export function commandColor(
+  info: { commands?: { id: string }[] | undefined; unitCommands?: Record<string, string> | undefined },
+  unitId: string,
+  side: number,
+  mine?: string[] | undefined,
+): string {
+  const base = SIDE_COLORS[side] ?? "#333";
+  const cmds = info.commands;
+  if (!cmds || cmds.length < 2) return base;
+  const id = info.unitCommands?.[unitId] ?? info.unitCommands?.[unitId.split("~")[0]!];
+  if (!id) return base;
+  const order = mine?.length ? [...cmds.filter((c) => mine.includes(c.id)), ...cmds.filter((c) => !mine.includes(c.id))] : cmds;
+  const mineCount = mine?.length ? cmds.filter((c) => mine.includes(c.id)).length : 0;
+  const i = order.findIndex((c) => c.id === id);
+  const shades = COMMAND_SHADES[side] ?? [base];
+  // 自分の受け持ちはどれも陣営の色、仲間は残りの色を順に
+  const k = mine?.length ? (i < mineCount ? 0 : 1 + ((i - mineCount) % (shades.length - 1))) : i % shades.length;
+  return shades[k] ?? base;
+}
 /** 地図の倍率の範囲(1m あたりのピクセル)と、ボタン・キー1回の拡大率 */
 const MIN_SCALE = 0.005;
 const MAX_SCALE = 0.5;
@@ -214,6 +246,7 @@ export function MapView({ game }: { game: Game }) {
   const sideIndex = (side: string) => Math.max(0, info.sides.findIndex((x) => x.id === side));
   const enemyColor = SIDE_COLORS[sideIndex(info.mySide) === 0 ? 1 : 0]!;
   const myColor = SIDE_COLORS[sideIndex(info.mySide)]!;
+  const unitColorOf = (unitId: string) => commandColor(info, unitId, sideIndex(info.mySide), s.online?.commands);
   // 操作中の状態(押した位置、ドラッグ中の向き、パン、ピンチ)
   const drag = useRef<{ kind: "pan" | "order" | "box"; start: Vec2; sx: number; sy: number; cam: Camera; shift: boolean } | null>(null);
   /** 範囲選択の枠(画面の座標) */
@@ -1228,6 +1261,8 @@ export function MapView({ game }: { game: Game }) {
         }
       }
       const p = S(pos);
+      // 何人かで受け持つとき、指揮区分ごとに同じ系統の違う色で塗り分ける(自分の受け持ちは陣営の色)
+      const uColor = unitColorOf(u.id);
       const order = s.orders[u.id];
       const sea = isShip(u) || isAir(u);
       // 艦は戦隊ごとに1つの印(先導の艦の位置)。ほかの艦は小さな点で、列の形だけ見せる
@@ -1236,7 +1271,7 @@ export function MapView({ game }: { game: Game }) {
       // 退避群(落伍艦の心得で自動で退く艦)は、選んでいなければ薄い小さな印だけ(名前は群れでまとめて1つ)
       if (fleetId && view.squadrons![fleetId]!.retiring && !fleetShips.some((x) => x.id === s.selected)) {
         g.globalAlpha = 0.45;
-        g.fillStyle = myColor;
+        g.fillStyle = uColor;
         g.strokeStyle = "#333";
         g.lineWidth = 1;
         g.beginPath();
@@ -1251,7 +1286,7 @@ export function MapView({ game }: { game: Game }) {
         // 戦隊の印(先頭の艦)の内側に入る点は描かない(艦種の略号を隠さないように)
         const lp = S(replaying ? (along(s.last!.replay.own[fleetShips[0].id] ?? [], replayT) ?? fleetShips[0].pos) : fleetShips[0].pos);
         if (Math.abs(lp.x - p.x) < 18 && Math.abs(lp.y - p.y) < 14) continue;
-        g.fillStyle = myColor;
+        g.fillStyle = uColor;
         g.globalAlpha = s.selected && fleetShips.some((x) => x.id === s.selected) ? 0.9 : 0.55;
         g.beginPath();
         g.arc(p.x, p.y, 3, 0, Math.PI * 2);
@@ -1260,7 +1295,7 @@ export function MapView({ game }: { game: Game }) {
         continue;
       }
       // 正面幅(陸の部隊の展開した横の広がり)は艦・航空隊にはない
-      if (!sea) drawFront(pos, facing, ownFrontage(u), u.routed ? "#888" : myColor, 0.55, stanceNow(u)?.shape ?? "line");
+      if (!sea) drawFront(pos, facing, ownFrontage(u), u.routed ? "#888" : uColor, 0.55, stanceNow(u)?.shape ?? "line");
       // 航空隊の行き先と帰り(下書きの命令か、飛んでいる今の任務):基地 → 行き先 → 基地の線と、着く・引き返す・帰着の時刻
       const plan = !replaying && isAir(u) ? sortiePlan(u, order, view, info) : null;
       if (plan) {
@@ -1416,7 +1451,7 @@ export function MapView({ game }: { game: Game }) {
       if (column) {
         for (const i of [2, 1]) {
           g.globalAlpha = 0.3 + 0.15 * (2 - i);
-          drawSymbol(g, p.x - Math.sin(rad) * 8 * i, p.y + Math.cos(rad) * 8 * i, { ...spec, echelon: undefined }, { color: myColor, muted: u.routed }, k);
+          drawSymbol(g, p.x - Math.sin(rad) * 8 * i, p.y + Math.cos(rad) * 8 * i, { ...spec, echelon: undefined }, { color: uColor, muted: u.routed }, k);
         }
         g.globalAlpha = 1;
       }
@@ -1427,14 +1462,14 @@ export function MapView({ game }: { game: Game }) {
       g.moveTo(p.x + Math.sin(rad) * 10, p.y - Math.cos(rad) * 10);
       g.lineTo(p.x + Math.sin(rad) * 26, p.y - Math.cos(rad) * 26);
       g.stroke();
-      drawSymbol(g, p.x, p.y, spec, { color: myColor, muted: u.routed, dashed: u.formation === "deploying", highlight: selected ? "#ffd400" : undefined }, k);
+      drawSymbol(g, p.x, p.y, spec, { color: uColor, muted: u.routed, dashed: u.formation === "deploying", highlight: selected ? "#ffd400" : undefined }, k);
       // 配属された中隊(歩兵直協の戦車・突撃砲など):記号の右上に小さな記号を重ね、数を添える
       const att = info.attachments[u.toe];
       if (att) {
         att.forEach((a, i) => {
           const ax = p.x + bw / 2 - 2 - i * 13 * k;
           const ay = p.y - bh / 2 - 3 * k;
-          drawSymbol(g, ax, ay, { affiliation: "friend", icon: info.symbols.branches[a.branch] ?? "armor", modifiers: [] }, { color: myColor, muted: u.routed }, 0.42 * k);
+          drawSymbol(g, ax, ay, { affiliation: "friend", icon: info.symbols.branches[a.branch] ?? "armor", modifiers: [] }, { color: uColor, muted: u.routed }, 0.42 * k);
           if (a.count > 1) {
             g.fillStyle = "#111";
             g.font = "bold 9px sans-serif";

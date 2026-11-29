@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 // 4人のオンライン対戦を画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-online4.mjs [スクリーンショットの出力先] [2v2|4vcpu]
 // ザンクト・フィート(指揮区分つき)で部屋を作り、ほかの3人が席を選んで入り、4人がターン終了して1ターン進む。
-// 仲間の受け持ちの部隊は見るだけ(命令の欄に「仲間の受け持ち」)
+// 仲間の受け持ちの部隊は見るだけ(命令の欄に「仲間の受け持ち」)。地図と一覧は指揮区分ごとに同じ系統の違う色
 import { mkdirSync } from "node:fs";
 const out = process.argv[2] ?? "test-results";
 const mode = process.argv[3] ?? "2v2";
@@ -54,6 +54,8 @@ for (let i = 1; i < 4; i++) {
 }
 for (const p of pages) await p.getByTestId("end-turn").waitFor({ timeout: 20000 });
 console.log("A:", (await a.locator(".topbar").innerText()).replace(/\n/g, " | "));
+// 指揮区分の色の凡例(自分の受け持ちは陣営の色、仲間は同じ系統の違う色)
+console.log("A legend:", (await a.getByTestId("command-legend").innerText()).replace(/\n/g, " / "));
 
 // A の一覧で、仲間の受け持ちの部隊を選ぶと「見るだけ」
 const ally = mode === "4vcpu" ? "us-424" : "us-cca7";
