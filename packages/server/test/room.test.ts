@@ -280,6 +280,7 @@ describe("4人用のシナリオ:ザンクト・フィート 1944年12月", () =
 const BIG: [string, [string, string[]], [string, string[]], string][] = [
   ["northern-bulge-1944-12-16", ["us", ["us-north", "us-center"]], ["de", ["de-1ss-pz"]], "de-18-294"],
   ["gazala-1942-05-27", ["br", ["br-north", "br-1ad"]], ["ax", ["ax-dak"]], "ax-90-155"],
+  ["market-garden-1944-09-17", ["al", ["al-xxx", "al-82"]], ["de", ["de-9ss"]], "de-walther-6fj"],
 ];
 
 describe("4人用の大地図(ユーザー判断)", () => {
@@ -289,9 +290,11 @@ describe("4人用の大地図(ユーザー判断)", () => {
     const sc = data.scenarios.get(id)!;
     it(`${id}:地図は今までの最大(バストーニュ)の4倍以上の広さで、部隊は50以上。両軍とも4つの指揮区分で、どの部隊もどれかに入る`, () => {
       expect(area(sc.def) / area(bastogne.def)).toBeGreaterThanOrEqual(4);
-      expect(sc.def.units.length + sc.def.rules.reinforcements.length).toBeGreaterThanOrEqual(50);
+      // 空挺部隊(地図の外で待ち、降下で盤上に出る)も数える
+      const all = [...sc.def.units, ...sc.def.rules.reinforcements, ...sc.def.rules.airborne];
+      expect(all.length).toBeGreaterThanOrEqual(50);
       for (const side of sc.def.sides.map((x) => x.id)) expect(sideCommands(sc.def, side)).toHaveLength(4);
-      for (const u of [...sc.def.units, ...sc.def.rules.reinforcements]) {
+      for (const u of all) {
         const c = unitCommand(sc.def, u.id, u.side);
         expect(sc.def.commands.find((x) => x.id === c)!.formations.length, u.id).toBeGreaterThan(0);
       }
