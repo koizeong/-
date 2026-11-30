@@ -1,0 +1,2307 @@
+{
+  "id": "northern-bulge-1944-12-16",
+  "name": "バルジの戦い 北部 1944年12月16〜19日(4人用・大地図 v0・概略図)",
+  "description": "アルデンヌ攻勢の北半分。60×50kmの地図に両軍あわせて約80の連隊・戦闘団。独第6装甲軍はモンシャウからロースハイム・ギャップで穴を開け、第1SS装甲師団のパイパー戦闘団をマース川へ走らせる。第5装甲軍の第66軍団はシュネー・アイフェルの米第106歩兵師団を挟み、ザンクト・フィートの道の結び目を狙う。米軍はエルゼンボルンの高地を守り、第1・第30歩兵師団、第7機甲師団、第82空挺師団が駆けつける。両軍とも4つの指揮区分に分けてあり、4人までで遊べる。人の座らない指揮区分は味方の AI が動かす。史実では米軍が北の肩を守りきり、パイパー戦闘団はストゥモンで止まり、ザンクト・フィートは21日まで持ちこたえた。",
+  "notes": "4人用・大地図 v0(ユーザー判断)。村の位置は概略、川・森・高地の広がりと部隊の位置・戦力・着いた時刻の多くは TODO(要裏取り)。地図の起伏と森の一部は自動で敷いた(史実の地形ではない)。汎用編成・勝利条件・指揮ポイント・補給量は史実ではない仮置き。根拠は docs/research/northern-bulge-1944-12.md。作り直しは tools/scenarios/build_northern_bulge_1944_12_16.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": "ww1-korea-generic",
+    "toe": "ww1-korea-generic"
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7.5,
+    "startDate": "1944-12-16"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "~": "river"
+    },
+    "rows": [
+      "............H.....................................FFFFFFFF.....FFFF...........FFFFFFFFFFF..................................................................................HHHHHHHHFFFHHH................FFFFFFFFF..............................",
+      "....................................................FFFFFF.....FFF..............FFFFFFFFF........................F..........................................................HHHHHHHFFFHHHH...............FFFFFFFF...............................",
+      ".....................................................FFFFF....................................................FFFFF..........................................................HHHHHHFFFHHHH................FFFFFF................................",
+      "......................................................FFFF................................................FFFFFFFFFF..........................................................HHHHHHHHHHHH.................FFFF.................................",
+      ".......................HHHHH...........................FFF...............................................FFFFFFFFFFF.........................H................................FFFHHHHHHHH.......................................................",
+      "FFF...................HHHHHHH...........................FFFF..........HHHHH..............................FFHHHHFFFFF........................HHHHH..........FFFFFFFFFFF.........FFFHHHHHHH..........................................HHHHHH.......",
+      "FFFFF..FFFFFFFFF......HHHHHHHHH.........................FFFFF.........HHHHH.............................FFHHHHHHFFFF........................HHHHH..........FFFFFFFFFFFFF........FFHHHHHH..........................................HHHHHHHHHH....",
+      "FFFFFFFFFFFFFFFF......HHHHHHHHHH........................FFFFFF........HHHHH.............................FFHHHHHHFFF.........................HHHHHH........FFFFFFFFFFFFFFFFF.....FFHHHHHH..........................................HHHHHHHHHH....",
+      "FFFFFFFFFFFFFFFF......HHHHHHHHHH.........................FFFF.........HHHHH.............................FFHHHHHHFFFF........................HHHHHH........FFFFFFFFFFFFFFFF......FFHHHHHH..........................................HHHHHHHHHH....",
+      "FFFF..FFFFFFFFFFF......HHHHHHHH.......................................HHHHH.............................FFFHHHHHFFFFFFFFFF..................HHHHHH........FFFFFFFFFFFFF..........FFFHFF............................................HHHHHH.......",
+      "......FFFFFFFFFFFF.....................................................HH..............................FFFFFFFFFFFFFFFFFFFFF.................HHHHH.........FFFFFFFFF............................................................................",
+      "......FFFFFFFFFFFFF....................................................................................FFFFF..FFFFFFFFFFFFFFF................HHHHHH.............................................................................................",
+      "......FFFFFFFFFFFFF....................................................................................F........FFFFFFHHHFFFFFF..............HHHHHH.............................................................................................",
+      ".......FFFFFFFFFFFFF.............................................................................................FFFFHHHHHFFFFFF..........FFFFHHHH..............................................H...............................................",
+      ".......FFFFFFFFFFFFF..........................FFFF................................................................FFFFHHHHFFFFFF.........FFFFFFHHHF...........................................HHHH..............................................",
+      "........FFFFFFFFFFFF....................H.....FFFF................................................................FFFFFHHHFFFFFFF.......FFFFFFFFFFF...........................................HHHH..............................................",
+      "........FFFFFFFFFFFF.............HHHHHHHHH.....FF.........HHHHHHH.................................................FFFFFFHFFFFFFFF.......FFFFFFFFFFF...........................................HHHH..............................................",
+      ".........FFFFFFFFFFF............HHHHHHHHHH...............HHHHHHHHHHH...FFF.......................................FFFFFFFFFFFFFFFFF.....FFFFFFFFFFFF............................................HHH....................FFFF......................",
+      ".............FFFFFFFF...........HHHHHHHHHH..............HHHHHHHHHHHHH.FFFFF......................................FFFFFFFFFFFFFFFFF.....FFFFFFFFFFFF............................................HHH..................FFFFFFF.....................",
+      "..............FFFFFFF...........HHHHHHHHHH.............HHHHHHHHHHHHHH.FFFFF.H....................................FFFFFFFFFFFFFFFFF.....FFFFFFFFFFFF.............................................HH..................FFFFFFF.....................",
+      ".............FFFFFFF............HHHHHHHHHH.............HHHHHHHHHHHHHH.FFFFF..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFF....FFFFFFFFFFFF.............................................H...................FFFFFFF.....................",
+      ".........FFFFFFFFFFF............HHHHHHHH................HHHHHHHHHHHHHHHHHHHH.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFF...FFFFFFFFFFTTT..................................................................FFFFFF.....................",
+      ".........FFFFFFFFFF..............HHHHHH..................HHHHHHHHH...HHHHHHH.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFF.........TTT..................................................................FFFFFFF....................",
+      ".........FFFFFFFFF...............HHHHH...............................HHHHHHHFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFF.........TTT.......HHHH........................................................FFFFFFF...................",
+      ".........FFFFFFFF..................HH................................HHHHHHHFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFF..................HHHHHH.......................................................FFFFFFFF..................",
+      ".........FFFFFFF.....................................................HHHHHHHFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFF..................HHHHHH.............................................H.........FFFFFFFFF.................",
+      "..........FFFFFF.....................................................FHHHHHFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFF..................HHHHHH...........................................HHHH.......FFFFFFFFFFF................",
+      ".....................................................................FHHHHHFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFF...................HHHH................................FFFFFFFF....HHHHH.....FFFFFFFFFFFF................",
+      ".....................HHHHH...........................................FHHHHFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.FFFFFFFFF..................FFFFF.............................FFFFFFFFFFF...HHHHHH...FFFFFFFFFFFFFF...............",
+      "...................HHHHHHHH......................................FFFFFHHHHFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..FFFFFFFF..........T.......FFFFFF............................FFFFFFFFFFFF.HHHHHHHH..FFFFFFFFFFFFFF...............",
+      "HH................HHHHHHHHH.....................................FFFFFFHHHHFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFF.................FFFFFFFF...........................FFFFFFFFFFFF.HHHHHHHHH.FFFFFFFFFFHHHHHHHHH..........",
+      "HH................HHHHHHHHH.....................................FFFFFFHHHHFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFF.................FFFFFFFF...........................FFFFFFFFFFFF.HHHHHHHHHHFFFFFFFFFFHHHHHHHHH..........",
+      "HH................HHHHHHHHH.....................................FFFFFFFHHFFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFF.................FFFFFFFF...........................FFFFFFFFFFFF.HHHHHHHHHHFFFFFFFFFFHHHHHHHHH..........",
+      "....................HHHHHH..................................................FHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFF.................FFFFFFFF...........................FFFFFFFFFFFF..HHHHHHHHHFFFFFFFFFFFFFF...............",
+      ".............................................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFF.................FFFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....HHHHHFFFFFFFFFFFFFFF...............",
+      "............................................................F................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFFF...............FFFFFFF..........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........FFFFFFHHFFFFFFF................",
+      "..........................................................FFFF...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...FFFFFFFF..T..........FFFFFFFFF..........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........FFFFHHHHHFFFFF.................",
+      "..........................................................FFFF...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....FFFFFFF.............FFFFFFFF...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........FFFFFHHHHFFFFF.................",
+      ".........................................................FFFFF...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....FFFFF..............FFFFFFFF...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........FFFFFHHHHFFFFF.................",
+      ".........................................................FFFFF...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................FFFFFFFFFF..........FFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........FFFFFFHHHFFFF..................",
+      "FFF.....................................................FFFFFFF..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................FFFFFFFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFFFFFF............FFFFFFFFFFFFF..................",
+      "FFFF...............................HHHH........FFFFF....FFFFFFF..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................FFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............FFFFFFFFFFFFF..................",
+      "FFFFF.............................HHHHHHH.....FFFFFFFF.FFFFFFFF..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................FFFFFFFFFFFFF...FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............FFFFFFFFFFFFF.................H",
+      "FFFFF............................HHHHHHHHH....FFFFFFFFFFFFFFFFF..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFF...FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............FFFFFFFFFFFFF.................H",
+      "FFFFF............................HHHHHHHHH....FFFFFFFFFFFFFFFFF..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............FFFFFFFFFFFFF.................H",
+      "FFFFF...........................HHHHHHHHHH....FFFFFFFFFFFFFFFFF..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............FFFFFFFFFFFF..................",
+      "FFFFFF.........................HHHHHHHHHH.....FFFFFFFFFFFFFFFF...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....................FFF...................",
+      "FFFFFF........................HHHHHHHHHHH.....FFFFFFFFFFFF...................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFFFFF...FFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "FFFFFFF......................HHHHHHHHHHHH.........FFFFFFF....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFFFFF....FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "FFFFFFF.....................HHHHHHHHHHHH..............F......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......F................FFFFFFFFFFFFFFFF....FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "FFFFFFFF....................HHHHHHHHHHHH.....................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......FF...............FFFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "FFFFFFFFF...................HHHHHHHHHH.......................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................FFFFFFFFFFF.......FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHFFFFFFF..................HHHHH............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................FFFFFFFF........FFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................HH",
+      "HHHHFFFFFFFFFFFFF............HH..............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................FFFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................HH",
+      "HHHHFFFFFFFFFFFFFF...........................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................FFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................HH",
+      "HHHHFFFFFFFFFFFFFF...........................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........H................FFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................HH",
+      "HHHHFFFFFFFFFFFFFF...........................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........H................FFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................HH",
+      "HHHHFFFFFFFFFFFFF............................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........H................FFFFF..........FFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................HH",
+      "HHHHFFFFFFFFFFFF........HH...................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF........................................HHH",
+      "HHHFFFFFFFFFFFF........HHHH..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF........................................HHH",
+      "HHHFFFFFFFFFF.........HHHHH..............................................................................................................................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HFFFFFFFFFF...........HHHHHH...............................FFFFFFF......................................................................FFF..............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFH..........................................",
+      "......................HHHHHH.............................FFFFFFFFFFF..................................................................FFFFFF.............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFHH.........................................",
+      "...........FF........HHHHHHH...........................FFFFFFFFFFFFF...............................................................FFFFFFFFFFF...........................FFFFFFFFFFFFFFFFFFFFFFFFFFFFHHH........................................",
+      "...........FFF......HHHHHHHH..........................FFFFFFFFFFFFFFF.............................................................FFFFFFFFF..............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHH.......................................",
+      "...........FFF...HHHHHHHHHH..........................FFFFFFFFFFFFFFFFF............................................................FFFFFFFFF.T.F.HHHHHHHHHHHHHH...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHH.....................................F",
+      "...........FFF..HHHHHHHHHHH.........................FFFFFFFFFFFFFFFFFF.HHH........................................................FFFFFFFFF...F.HHHHHHHHHHHHHH...........FFFFFFFFFFFFFFFFFFFFTFFFFFFFHHHHH....................................FF",
+      "...........FFF..HHHHHHHHHHH.........................FFFFFFFFFFFFFFFFFF.HHH........................................................FFFFFFFFFFFFF.HHHHHHHHHHHHHH...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHH....................................FF",
+      "...........FFF..HHHHHHHHHHHH........................FFFFFFFFFFFFFFFFFFFHHH........................................................FFFFFFFFFFFFF.HHHHHHHHHHHHHH..........HFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHH....................................FF",
+      "...........FFF..HHHHHHHHHHHH.........................FFFFFFFFFFFFFFFFFHHHHH.......................................................FFFFFFFFFFFFFFHHHHHHHHHHHHHH.........HHFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHH......................................F",
+      "HHHHH......FFF..HHHHHHHHHHHHHH........................FFFFFFFFFFFFFFFFHHHHH.......................................................FFFFFFFFFFFFFFHHHHHHHHHHHHHH.........HHFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHHHHH.....F...HHHHHHHHHHHHHHHH.......................FFFFFFFFFFFFFFFHHHHH.......................................................FFFFFFFFFFFFFFHHHHHHHHHHHHHH........HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHHHHHHH......HHHHHHHHHHHHHHHHHHH......................FFFFFFFFFFFFFHHHHHHH......................................................FFFFFFFFFFFFFFHHHHHHHHHHHHHH........HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHHHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........FFFFFFFFFFFFHHHHHHH.................................~~~~.................FFFFFFFFFFFFFFFFFFF.................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHHHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........FFFFFFFFFFFFHHHHHHH...................FFF.......~~~~....~~~~~............FFFFFFFFFFFFFFFFFFF.................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "H........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........FFFFFFFFFFFFHHHHHHH...................FFFF..~~~~............~~~~.........FFFFFFFFFFFFFFFFFFF.............T...HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........FFFFFFFFFFHHHHHHHH..................FFF~~~~~...................~~~~.....FFFFFFFFFFFFFFFFFFFF................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF................................FFFFFF.....",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..........FFFFFFFFFHHHHHHHH.................~~~~~F.........................~~~~..FFFFFF...FFFHHHHHFFF...........T....HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............................FFFFFFFFF.....",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........HHHHHHHFFFHHHHHHHHHH............~~~~~FFFFF.............................~~~~FFF.....HHHHHHHFFF.T..............HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF............................FFFFFFFFFF.....",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........HHHHHHHHFFHHHHHHHHHH.......TTT~~~...FFFFFF...............................FF~~~~...HHHHHHHHFFF................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHH.........................FFFFFFFFFF.....",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........HHHHHHHFFFHHHHHHHHHH......~TTT......FFFFFFF..............................FFFF.T...HHHHHHHHFFF................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF............................FFFFFFFFFF.....",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........HHHHHHFFFFHHHHHHHH......~~TTT......FFFFFFF..............................FFFF.....HHHHHHHHFFFF...............HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............................FFFFFFF.......",
+      "~~~......FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........FFHFFFFFFFFF..........~~...........FFFFFFFF..............................FFFFFFFFHHHHHHHHFFFFF.................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HH.~~~...FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........FFFFFFFFFFFF.........~~~............FFFFFFFFF.............................FFFFFFFFHHHHHHHHFFFFFF................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHH.~~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......FFFFFFFFFFFFF........~~..............FFFFFFFFF.......T.......................FFFFFFF...HHHFFFFFFF................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHHH....~~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......FFFFFFFFFFFFF......~~................FFFFFFFFF................................FFFFFF.T.FFFFFFFFFF................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "HHH......FF~~~~FFFFFFFFFFFFFFFFFFTFFFFFFFFFFFFFFF......FFFFFFFFFFFFF.....~~..................FFFFFFFFF.................FFF.............FFFFF...FFFFFF..............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      ".........FFFFFF~~~FFFFTFFFFFFFFFFFFFFFFFFFFFFFFFF......FFFFFFFFFFFF....~~~....................FFFFFFF..................FFF..............FFFFFFFFFFFFF.T............F...FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............................HHHH..........",
+      ".........FFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFF......FFFFFFFFFF.....~~......................FFFFFF...............T....FF.................FFFFFFFFFF..............F.T.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................HHHHHHHHHHHH........",
+      ".........FFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFF......FFFFFFFFF....~~........................FFFFF........................FFF.........................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....................HHHHHHHHHHHHHH........",
+      "...FF....FFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFF......FFFFFFFFF..~~..........................FFFFF........................FFFFF....................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....................HHHHHHHHHHHHHH........",
+      "FFFFFF...FFFFFFFFFFFFFFFFFF~~~~FFFFFFFFFFFFFFFFFF......FFFFFFFFF..~...........................FFFF.........................FFFFF....................................FFFFFFFFFFF...........................................HHHHHHHHHHHHHH........",
+      "..FF.....FFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFFFFFFFF......F...FFFFF...............................FFF........................FFFFFF....................................FFFFFFFFFFF...........................................HHHHHHHHHHHHHH........",
+      ".........FFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFFFFFFF......F.T~~~~F................................FFF.....................FFFFFFFF.................................T....FFFFFFFF...........................................HHHHHHHHHHHHHHHH........",
+      ".........FFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFFFFFF......F~~.FF~~~~~~~~~~~~~~~~.........................................FFFFFFFFF.T....................................FFFFFFFF.T........................................HHH.....HHHHHHHHH........",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFFFFF.....~~....................~~~~~~...................................FFFFFFFFF........................................FFFFFFF..........................................HHH......HHHHHHHH........",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFFFF...~~...........................~~~~~~..............................FFFFFFFFF............FFF.........................FFFFFFFF..........................................H........HHHHHHHH.......",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFFFF~~~..................................~~~~~........................FFFFFFFFFF...........FFFF.............T...........FFFFFFFF...................................................HHHHHHHH.......",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFF~~FFFF.....................................~~~T~...................FFFFFFFFFF...........FFF..........................FFFFFFFF...................................................HHHHHHHH.......",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFF~~FFFFF..........................................~~~.................FFFFFFFFFF...........FFF..........................FFFFFFFF.......T...........................................HHHHHHHH.......",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFF~~~FFFFFF.............................................~~~.............FFFFFFFFFFF...........FFF..........................FFFFFFF.....................................................HHHHHH........",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFF~~FFFFFFF................................................~~~~..FFFFF..FFFFFFFFFFFF..........FFFF..........................FFFFFFF.....................................................HHHHH........H",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FF~~FFFFFFFFF....................................................~~~FFFFFFFFFFFFFFFFF...........FFFF..............HHHHH.......FFFFFFF.....................................................FHHFF.......HH",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFT~~FFFFFFFFFF.....................................................F~~~FFFFFFFFFFFFFFF..........FFFFF..............HHHHH.......FFFFFFF.....................................................FFFFF.......HH",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFF.....................................................FFF~~~FFFFFFFFFFFFF...........FFFF..............HHHHH.......FF...F..~~..................................................FFFFF.......HH",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFF.......F............................................FFFFFF~~~FFFFFFFFFFF...............................H.........FF.T.F..~...................................................FFFFFF.....HHH",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFF......FFFFF.........................................FFFHFFFF~~~FFFFFFFFF.........................................FF.....~....................................................FFFFFF.....HHH",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFF.....FFFFFFF.......................................FFHHHHFFFFF~~~FFFFFFF.........................................FFFFF.~.....................................................FFFFFFF....HHH",
+      ".........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFF.....FFFFFFFF......................................FHHHHHHFFFFFF~~~FFFFF.........................................FFFF.~.....................................................FFFFFFFF...HHHH",
+      "................................FFFFFFFFFF~FFFFFFFFFF....FFFFFFFFFFF....................................FHHHHHHHFFFFFFF~~~F...........................................FFFF~..........................FF..........................FFFFFFFFF...HHH",
+      "...............................FFFFFFFFFFF~FFFFFFFFFF....FFFFFFFFFFF....................................HHHHHHHHFFFFFFFFF~~~.........................................FFFF~~........................FFFF..........................FFFFFFFFF...HHH",
+      "...............................FFFFFFFFFFF~FFFFFFFFFF....FFFFFFFFFFFF...................................FHHHHHHHFFFFFFFFFF.~~~......................................FFFFF~FF...................FFFFFFFF...T......................FFFFFFFFF...HHH",
+      "..............................FFFFFFFFFFFFF~FFFFFFFFFF.FFFFFFFFFFFFFFFFFF...............................FHHHHHHHHFFFFFFFFF...~T.....................................FFFF~FFFF.................FFFFFFFFF................HHH......FFFFFFFFFFF...HH",
+      "..............................FFFFFFFFFFFFF~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............................FHHHHHHHHFFFFFFFF..........................................FFF~FFFFF................FFFFFFFFFF................HHHH....FFFFFFFFFFF....HH",
+      "............H.................FFFFFFFFFFFFF~FF......FFFFFFFFFFFF....FFFFFFFF.............................FHHHHHHHHFFFFFFFF.........................................FFF~FFFFFFF...............FFFFFFFFF.................HHHH...FFFFFFFFFFFF....HH",
+      "............H.................FFFFFFFFFFFFF~~F......FFFFFFFFFFF.....FFFFFFFFF............................FH...HHHHFFFFFFFF.........................................FF~~FFFFFFF...............FFFFFFFFF.................HHHH...FFFFFFFFFFFF....HH",
+      "............H.................FFFFFFFFFFFFFF~F......FFFFFFFFFFFF....FFFFFFFF.............................FH.T.HHHHFFFFFFFF.........................................F~~FFFFFFFF...............FFFFFFFFF.................HHHH...FFFFFFFFFFFF.....H",
+      "..............................FFFFFFFFFFFFFF~F......FFFFFFFFFFFFFFFFFFFFFFFF............................FFH...HHHHFFFFFFFFF........................................~~FFFFFFFFF...............FFFFFFFFF..................H......FFFFFFFFFFF......",
+      "...............................FFFFFFFFFFFFF~~.......FFFFFFFFFFFFFFFFFFFFFFF............................FFFHHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...................~~FFFFFFFFF...............FFFFFFFFFF.........................FFFFFFFFFF.......",
+      "FF...............................FFFFFFFFFFF.~.........FF.....FFFFFFFFFFFFFF............................FFFHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................~~........................FFFFFFFFFF..........................FFFFFFFFFF.......",
+      "FFF....................FFF...................~................FFFFFFFFFFFFF..............T.............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................~..........T.............FFFFFFFFFFF..........................FFFFFFFFFF.......",
+      "FFF...................FFFFF..................~~...............FFFFFFFFFFFFF............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................~.........................FFFFFFFFFFF..........................FFFFFFFFF........",
+      "FFF..................FFFFFFF..................~.......FFFFFFFFFFFFFFFFFFFF.............................FFFFFFFFFFFF.FFFFFF.FFFFFFFFFFFFFFFFFFFF................~........FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................FFFFFFFFFF........",
+      "FFFF................FFFFFFFFF.................~......FFFFFFFFFFFFFFFF..................................FFFFFFFFFFFFF.FFFFF.FFFFFFFFFFFFFFFFFFFF...............~.........FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................FFFFFFFFFFFF........",
+      "FFFF...............FFFFFFFFFFF..............FF~~FFFFFFFFFFFFFFFFFFFF....................................FFFFFFFFFFFFF......FFFFFFFFFFFFFFFFFFFF..............~~.........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....................FFFFFFFFFFFFF........",
+      "HFFFF.............FFFFFFFFFFFFF............FFFF~FFFFFFFFFFFFFFFFFFF.......................................FFFFFFFFFFF......FFFFFFFFFFFFFFFFFFFF.............~~..........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...................FFFFFFFFFFFFFF........",
+      "HFFFFF...........FFFFFFFFFFFFFF...........FFFFF~FFFFFFFFFFFFFFFFFF............................................FFFFFFF......FFFFFFFFFFFFFFFFFFFF.............~...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFFFFFFFFFFF........",
+      "HHFFFF...........FFFFFFFFFFFFFF...........FFFFF~~FFFFFFFFFFFFFFFFF.............................................FFFFFF......FFFFFFFFFFFFFFFFFFFF............~..T.........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFFFFFFFFFFF........",
+      "HFFFFF...........FFFFFFFFFFFFFF...........FFFFFF~FFFFFFFFFFFFFFFFF............................................FFFFFFF......FFFFFFFFFFFFFFFFFFFF...........~~............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFFFFFFFFFFF........",
+      "FFFFFF............FFFFFFFFFFFFF............FFFF.~..FFFFFFFFFFFFFF.............................................FFFFFF.......FFFFFFFFFFFFFFFFFFFF..........~~.............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF................FFFFFFFFFFFFFFFF.........",
+      "FFFFFFF.............FFFFFFFFFF...................~....FFFFFFFFFFF............................................FFFFFFF.......FFFFFFFFFFFFFFFFFFFF..........~..............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...............FFFFFFFFFFFFF.............",
+      "FFFFFFF..........................................~......FFFFFFF.............................................FFFFFFF........FFFFFFFFFFFFFFFFFFFF.........~...............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...............FFFFFFFFFFFF...............",
+      "FFFFFFF..........................................~....................................T....................................FFFFFFFFFFFFFFFFFFFF........~................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF...............FFFFFFFFFFFF................",
+      "..FFFFF...........................................~........................................................HHH.............FFFFFFFFFFFFFFFFFFFF.......~~................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF................FFFFFFFF...................",
+      "..FFFF............................................~........................................................HHHH............FFFFFFFFFFFFFFFFFFFF......~~.................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFF.....................",
+      "FFFFF.............................................~~.......................................................HHHH......................................~..................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................................",
+      "FFFF...............................................~.......................................................HHH......................................~...................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........................................",
+      "FFFF...............................................~................................H.......................H......................................~....................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................",
+      "FFFF...............................................~~.............................HHHH............................................................~~....................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......................................",
+      "FFFF................................................~.............................HHHH...........................................................~~.....................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......................................",
+      "FFFF................................................~.............................HHHH.............................HHHHHHH.......................~......................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................",
+      "FFFF.................................................~.............................HHH.............................HHHHHHH......................T.......................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................",
+      "FFFF.................................................T..............................H..........................TTT.HHHHHHH......................~......................HFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "FFFF.................................................~.........................................................TTT.HHHHHHH.....................~......................HHFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................",
+      "FFFF.................................................~.........................................................TTT.HHHHHHH.....................~......................HHFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFF....................",
+      "FFFF.................................................~.............................................................HHHHHHH.....................~.....................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................FFFFFFFF..................",
+      "FFF..................................................~~............................................................HHHHHHH....................~......................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFF....HHHH.........FFFFFFFFF.................",
+      "FF....................................................~............................................................HHHHHHH....................~......................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHH........FFFFFFFFF.................",
+      "......................................................~....................................FFFFFFFFFFFFFFFF...FFFF............................~......................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHH........FFFFFFFF..................",
+      "......................................................~...................................FFFFFFFFFFFFFFFFFFFFFFFFFF....................FFF..~.......................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHHH.......FFFFFFF...................",
+      ".......................FFFFF..........................~..................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFF.~.......................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHHH............F....................",
+      "......................FFFFFFF.........................~..................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFF~~.......................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHHH.................................",
+      "......................FFFFFFF..........................~.................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF..................FFFFF~........................HHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHHH.................................",
+      "......................FFFFFF...........................~.................................FFFFFFFFFFFFFFFFFFFFFFFFFFF....................FFF.~...........................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHHH.................................",
+      ".......................FFFF............................~...............FFF...............FFFFFFFFFFFFFFFFFF................................~~...........................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHHHHH......FF..........................",
+      ".......................FFFF............................~..............FFFFF..............FFFFFFFFFFFFFFFFF.....................FFFFFFF.....~............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHHH.......FFFFFF........................",
+      ".......................FFF.............................~..............FFFFFF.............FFFFFFFFFFFFFFFF......................FFFFFFF.....~............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHH........FFFFFFFF.......................",
+      ".......................FFF.............................~~............FFFFFFF.............FFFFFFFFFFFFFFFF.......................FFFFFF....~~............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFHHH....FFFFFFFFFFFFF.......................",
+      "..........FFFF..........FF..............................~............FFFFFFF.............FFFFFFFFFFFFFFF..........................FFF.....~.............................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFHH....FFFFFFFFFFFFFFF......................",
+      "........FFFFFFF....................FFFF.................~............FFFFFFF.............FFFFFFFFFFFFFF...................................~.....H.......................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFH....FFFFFFFFFFFFFFFFF.....................",
+      ".....FFFFFFFFFFF...............FFFFFFFFFF...............~............FHHHHHHHHH..........FFFFFFFFFFFFFF..................................~....HHHH......................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFF.....................",
+      "....FFFFFFFFFFFFF.............FFFFFFFFFFF.....HHHH......~............HHHHHHHHHHH.........FFFFFFFFFFFFFF..................................~..HHHHHHH.....................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFF....................",
+      "....FFFFFFFFFFFFFF...........FFFFFFFFFFFF.....HHHHH.....~...........HHHHHHHHHHHH.........FFFFFFFFFFFFFF..................................~.HHHHHHHH.....................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFFF...................",
+      "....FFFFFFFFFFFFFF...........FFFFFFFFFFFFF....HHHHH......~..........HHHHHHHHHHHHH........FFFFFFFFFFFFFF.................................~..HHHHHHHH.....................FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFFF...................",
+      "....FFFFFFFFFFFFFF...........FFFFFFFFFFFF.....HHHHH......~..........HHHHHHHHHHHH.........FFFFFFFFFFFFFF.................................~..HHHHHHHH............T................FFFFFFFFF......HHH........FFFFFFFFFFFFFFFFFFF...................",
+      "....FFFFFFFFFFFFFF............FFFFFFFFFFF.....HHHHH......~...........HHHHHHHHHH..........FFFFFFFFFFFFFF................................~~...HHHHHHH.............................FFFFFFFF.......HHHH......FFFFFFFFFFFFFFFFFFFF...................",
+      "....FFFFFFFFFFFFFF..............FFFFFFFFF......HHHH......~............HHHHHHHH.........................................................~....FHHHHHH...............................FFFFF........HHHH......FFFFFFFFFFFFFFFFFFFF...................",
+      "....FFFFFFFFFFFFFF.................FFFF........HHH.....................HHHH............................................................~..FFFFHHHHH............................................HHHH.....FFFFFFFFFFFFFFFFFFFFFF..................",
+      ".....FFFFFFFFFFFFF....................................................................................................................~~.FFFFFHHHHH............................................HHH.....FFFFFFFFFFFFFFFFFFFFFFF..................",
+      ".....FFFFFFFFFFFF.....................................................................................................................~..FFFFF.HHH.....................................................FFFFFFFFFFFFFFFFFFFFFFF..................",
+      ".........FFFHFF.........F.............................................................................................................~...FFF..HHH.....................................................FFFFFFFFFFFFFFFFFFFFFFF..................",
+      "..........HHHH.........FF............................................................................................................~~.........H.......FFFFFF.........................................FFF....FFFFFFFFFFFFFFFF..................",
+      "FFF......HHHHHH........FFF...........................................................................................................~.T...............FFFFFFFF........................................FF.....FFFFFFFFFFFFFFFF..................",
+      "FFF....HHHHHHHH........FFF...........................................................................................................~.................FFFFFFFFF...............................................FFFFFFFFFFFFFFF..................",
+      "FFFF..HHHHHHHHH........FFF...........................................................................................................~.................FFFFFFFFFF..............................................FFFFFFFFFFFFFFF..................",
+      "FFFF.HHHHHHHHHHH.......FFF....................................................................................................FF.....~.................FFFFFFFFFF..............................................FFFFFFFFFFFFFFF..................",
+      "FFFF.HHHHHHHHHH.........FF...........................................................................................................~.................FFFFFFFFFF...................................T..........FFFFFFFFFFFFFFF..................",
+      "FFF...HHHHHHHHH.....................................................................................................................~...................FFFFFFFFF...............................................FFFFFFFFFFFFF...................",
+      "....................................................................................................................................~....................FFFFFFF.................................................FFFFFFFFFFF....................",
+      "....................................................................................................................................~.....................FFFFFF....................................................FFFFFFF.....................",
+      "....................................................................................................................................~.....................FFFFF.........HH......................................................................",
+      "...................................................................................FFF..............................................~......................FFF.........HHHH.....................................................................",
+      "...................................................................................HHHF........HHH.................................~...................................HHHH.....................FF..............................................",
+      ".................................................................................HHHHHH........HHH.................................~...................................HHHH....................FFFF.............................................",
+      "................................................................................HHHHHHHHH.....HHHH.................................~....................................HH.....................FFF..................................H...........",
+      "FFF...........................................HHHHH..........................FFFHHHHHHHHHHHHHHH..HHHHH.............................~...........................................................FFF................................HHHHH.........",
+      "FFF...........................HHHHHHHHH......HHHHHHH.......................FFFFFHHHHHHHHHHHHHHH...HHHHH............................~...........................................................FFF......................F........HHHHHHH........",
+      "FFF........................HHHHHHHHHHHH......HHHHHHH.......................FFFFFHHHHHHHHHHHHHHH...HHHHHH..........................~............................................................FFF.....................FFF.......HHHHHHH........",
+      "FFF.........................HHHHHHHHHHH......HHHHHHH........................FFFFHHHHHHHHHHHHHH....HHHHH...........................~............................................................FFF.....................FFF.......HHHHHHH........",
+      "FFF.............................HHHHHH........HHHHHH..........................FFHHHHHHHHHHHHH.......HHH...........................~...........................................................FFFFF....................FFF........HHHHH.........",
+      "FF............................................HHHHHH............................HHHHHHHHH.........................................~...........................................................FFFFFF..................FFFF..........F...........",
+      "................................................HH..............................HHHHHHHHH.........................................~..........................................................FFFFFFFF.................FFFF.........FFF..........",
+      "................................................................................HHHHHHHH.........................................~...........................................................FFFFFFFFF...............FFFFF........FFFF..........",
+      "H...............................................................................HHHHHHHH.........................................~...........................................................FFFFFFFFFFF..........FFFFFFFF.......FFFFFF.........",
+      "HH..............................................................................HHHHHHHH.........................................~..................................................F........FFFFFFFFFFFF........FFFFFFFFF.......FFFFFF.........",
+      "HH...................................................FFFFFFFFFF..................HHHHHH......................................F...~.....................................FFFF..................FFFFFFFFFFFF.......FFFFFFFFFF.......FFFFFFF........",
+      "HH........................................FFFFFFFFFFFFFFFFFFFFFF.................HHHHHH................................FFFFFF....~...................................FFFFFFF................FFFFFFFFFFFFFF.....FFFFFFFF...........FFFFFFFFF.....",
+      "HH.........HHHH..........................FFFFFFFFFFFFFFFFFFFFFFF..................HHHHH...............................FFFFFFF...~...................................FFFFFFFF.............FFFFFFFFFFFFFFFFFF...FFFFFFFF............FFFFFFFFFFF...",
+      "HH........HHHHHH........................FFFFFFFFFFFFFFFFFFFFFFFF...................HHH................................FFFFFFF...~...................................FFFFFFFF............FFFFFFF...FFFFFFFFFF.FFFFFFFFF.............FFFFFFFFFFFF.",
+      "HH........HHHHHH........................FFFFFFFFFFFFFFFFFFFFFFFF...................FHH...............................FFFFFFFF...~...................................FFFFFFFF............FFFFFF....FFFFFFFFFFFFFFFFFFFF.............FFFFFFFFFFFFF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "monschau": {
+        "x": 36375,
+        "y": 44375
+      },
+      "hofen": {
+        "x": 36625,
+        "y": 42625
+      },
+      "kalterherberg": {
+        "x": 34875,
+        "y": 40875
+      },
+      "wahlerscheid": {
+        "x": 41625,
+        "y": 37875
+      },
+      "rocherath": {
+        "x": 40625,
+        "y": 31125
+      },
+      "krinkelt": {
+        "x": 40375,
+        "y": 30625
+      },
+      "wirtzfeld": {
+        "x": 37875,
+        "y": 30375
+      },
+      "elsenborn_camp": {
+        "x": 39125,
+        "y": 32125
+      },
+      "elsenborn": {
+        "x": 35125,
+        "y": 33625
+      },
+      "butgenbach": {
+        "x": 33875,
+        "y": 29875
+      },
+      "dom_butgenbach": {
+        "x": 35375,
+        "y": 28625
+      },
+      "bullingen": {
+        "x": 37625,
+        "y": 28125
+      },
+      "murringen": {
+        "x": 41375,
+        "y": 27875
+      },
+      "hunningen": {
+        "x": 40125,
+        "y": 26625
+      },
+      "honsfeld": {
+        "x": 38625,
+        "y": 25625
+      },
+      "losheimergraben": {
+        "x": 43625,
+        "y": 26375
+      },
+      "losheim": {
+        "x": 45375,
+        "y": 25125
+      },
+      "lanzerath": {
+        "x": 42375,
+        "y": 23625
+      },
+      "manderfeld": {
+        "x": 43125,
+        "y": 19875
+      },
+      "hollerath": {
+        "x": 47375,
+        "y": 33375
+      },
+      "hallschlag": {
+        "x": 50625,
+        "y": 22125
+      },
+      "waimes": {
+        "x": 27375,
+        "y": 28875
+      },
+      "faymonville": {
+        "x": 28875,
+        "y": 27875
+      },
+      "schoppen": {
+        "x": 32125,
+        "y": 26375
+      },
+      "malmedy": {
+        "x": 21375,
+        "y": 29875
+      },
+      "baugnez": {
+        "x": 23125,
+        "y": 27875
+      },
+      "ligneuville": {
+        "x": 23875,
+        "y": 25375
+      },
+      "stavelot": {
+        "x": 14375,
+        "y": 26625
+      },
+      "trois_ponts": {
+        "x": 10125,
+        "y": 24125
+      },
+      "la_gleize": {
+        "x": 8375,
+        "y": 28375
+      },
+      "stoumont": {
+        "x": 5625,
+        "y": 28125
+      },
+      "vielsalm": {
+        "x": 13375,
+        "y": 14375
+      },
+      "poteau": {
+        "x": 21625,
+        "y": 16875
+      },
+      "recht": {
+        "x": 22375,
+        "y": 19875
+      },
+      "born": {
+        "x": 27125,
+        "y": 20875
+      },
+      "amel": {
+        "x": 31625,
+        "y": 21875
+      },
+      "st_vith": {
+        "x": 28125,
+        "y": 14125
+      },
+      "schonberg": {
+        "x": 36125,
+        "y": 14625
+      },
+      "auw": {
+        "x": 39625,
+        "y": 18125
+      },
+      "bleialf": {
+        "x": 39875,
+        "y": 8875
+      },
+      "winterspelt": {
+        "x": 33875,
+        "y": 6875
+      },
+      "schnee_eifel": {
+        "x": 44875,
+        "y": 14375
+      },
+      "prum": {
+        "x": 49125,
+        "y": 5875
+      },
+      "north_monschau": {
+        "x": 38375,
+        "y": 49875
+      },
+      "ne_simmerath": {
+        "x": 45375,
+        "y": 49875
+      },
+      "north_eupen": {
+        "x": 26125,
+        "y": 49875
+      },
+      "nw_spa": {
+        "x": 125,
+        "y": 34375
+      },
+      "west_werbomont": {
+        "x": 125,
+        "y": 25625
+      },
+      "west_vielsalm": {
+        "x": 125,
+        "y": 14375
+      },
+      "south_gouvy": {
+        "x": 22125,
+        "y": 125
+      },
+      "south_winterspelt": {
+        "x": 33875,
+        "y": 125
+      },
+      "east_prum": {
+        "x": 59875,
+        "y": 5875
+      },
+      "east_hallschlag": {
+        "x": 59875,
+        "y": 22125
+      },
+      "east_hollerath": {
+        "x": 59875,
+        "y": 33375
+      }
+    },
+    "edges": [
+      {
+        "from": "north_monschau",
+        "to": "monschau",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_simmerath",
+        "to": "monschau",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_simmerath",
+        "to": "wahlerscheid",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "monschau",
+        "to": "hofen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hofen",
+        "to": "kalterherberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kalterherberg",
+        "to": "elsenborn",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "north_eupen",
+        "to": "elsenborn",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "elsenborn",
+        "to": "butgenbach",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "elsenborn",
+        "to": "elsenborn_camp",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "elsenborn_camp",
+        "to": "wirtzfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wirtzfeld",
+        "to": "krinkelt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "krinkelt",
+        "to": "rocherath",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rocherath",
+        "to": "wahlerscheid",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wahlerscheid",
+        "to": "hofen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rocherath",
+        "to": "east_hollerath",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hollerath",
+        "to": "east_hollerath",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hollerath",
+        "to": "losheimergraben",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "krinkelt",
+        "to": "murringen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "murringen",
+        "to": "hunningen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hunningen",
+        "to": "losheimergraben",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "losheimergraben",
+        "to": "losheim",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "losheim",
+        "to": "east_hallschlag",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hallschlag",
+        "to": "east_hallschlag",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "krinkelt",
+        "to": "bullingen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wirtzfeld",
+        "to": "bullingen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bullingen",
+        "to": "dom_butgenbach",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "dom_butgenbach",
+        "to": "butgenbach",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "butgenbach",
+        "to": "waimes",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "waimes",
+        "to": "malmedy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "losheim",
+        "to": "lanzerath",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "lanzerath",
+        "to": "honsfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "honsfeld",
+        "to": "bullingen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bullingen",
+        "to": "schoppen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schoppen",
+        "to": "faymonville",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "faymonville",
+        "to": "waimes",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schoppen",
+        "to": "baugnez",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "malmedy",
+        "to": "baugnez",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "baugnez",
+        "to": "ligneuville",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ligneuville",
+        "to": "stavelot",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "malmedy",
+        "to": "stavelot",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stavelot",
+        "to": "trois_ponts",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "trois_ponts",
+        "to": "la_gleize",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stavelot",
+        "to": "la_gleize",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "la_gleize",
+        "to": "stoumont",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stoumont",
+        "to": "west_werbomont",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "trois_ponts",
+        "to": "west_werbomont",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "la_gleize",
+        "to": "nw_spa",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "malmedy",
+        "to": "north_eupen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ligneuville",
+        "to": "recht",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "recht",
+        "to": "poteau",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "poteau",
+        "to": "vielsalm",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vielsalm",
+        "to": "west_vielsalm",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vielsalm",
+        "to": "trois_ponts",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "poteau",
+        "to": "st_vith",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "born",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "born",
+        "to": "recht",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "born",
+        "to": "amel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "amel",
+        "to": "schoppen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "amel",
+        "to": "honsfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "schonberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schonberg",
+        "to": "auw",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "auw",
+        "to": "manderfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "manderfeld",
+        "to": "losheim",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "manderfeld",
+        "to": "lanzerath",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schonberg",
+        "to": "bleialf",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bleialf",
+        "to": "prum",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "prum",
+        "to": "east_prum",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "winterspelt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "winterspelt",
+        "to": "south_winterspelt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_vith",
+        "to": "south_gouvy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vielsalm",
+        "to": "south_gouvy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schonberg",
+        "to": "schnee_eifel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schnee_eifel",
+        "to": "prum",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 36,
+    "objectives": [
+      {
+        "id": "elsenborn_camp",
+        "name": "エルゼンボルンの高地",
+        "x": 39125,
+        "y": 32125,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "twin_villages",
+        "name": "双子村(クリンケルト=ロッヒェラート)",
+        "x": 40625,
+        "y": 30875,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "butgenbach",
+        "name": "ビュトゲンバッハ",
+        "x": 33875,
+        "y": 29875,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "bullingen",
+        "name": "ビュリンゲン",
+        "x": 37625,
+        "y": 28125,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "monschau",
+        "name": "モンシャウ",
+        "x": 36375,
+        "y": 44375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "malmedy",
+        "name": "マルメディ",
+        "x": 21375,
+        "y": 29875,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "stavelot",
+        "name": "スタヴロ(アンブレーヴ川の橋)",
+        "x": 14375,
+        "y": 26625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "trois_ponts",
+        "name": "トロワ・ポン(サルム川の橋)",
+        "x": 10125,
+        "y": 24125,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "st_vith",
+        "name": "ザンクト・フィート",
+        "x": 28125,
+        "y": 14125,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "schonberg",
+        "name": "シェーンベルク",
+        "x": 36125,
+        "y": 14625,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "exit_werbomont",
+        "name": "ウェルボモンへの出口",
+        "x": 125,
+        "y": 25625,
+        "radiusM": 1500,
+        "weight": 0,
+        "initialHolder": null
+      },
+      {
+        "id": "exit_vielsalm",
+        "name": "ヴィールザルムの西への出口",
+        "x": 125,
+        "y": 14375,
+        "radiusM": 1500,
+        "weight": 0,
+        "initialHolder": null
+      }
+    ],
+    "victory": {
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:elsenborn_camp",
+            "type": "hold",
+            "objective": "elsenborn_camp",
+            "points": 3
+          },
+          {
+            "id": "hold:butgenbach",
+            "type": "hold",
+            "objective": "butgenbach",
+            "points": 2
+          },
+          {
+            "id": "hold:malmedy",
+            "type": "hold",
+            "objective": "malmedy",
+            "points": 2
+          },
+          {
+            "id": "hold:stavelot",
+            "type": "hold",
+            "objective": "stavelot",
+            "points": 1
+          },
+          {
+            "id": "hold:st_vith",
+            "type": "hold",
+            "objective": "st_vith",
+            "points": 3
+          },
+          {
+            "id": "hold:monschau",
+            "type": "hold",
+            "objective": "monschau",
+            "points": 1
+          },
+          {
+            "id": "hold:twin_villages",
+            "type": "hold",
+            "objective": "twin_villages",
+            "points": 1
+          },
+          {
+            "id": "deny-exit",
+            "type": "exitShare",
+            "objectives": [
+              "exit_werbomont",
+              "exit_vielsalm"
+            ],
+            "side": "de",
+            "max": 0.05,
+            "points": 2
+          },
+          {
+            "id": "loss-ratio",
+            "type": "lossRatio",
+            "max": 1,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 15,
+          "requires": [
+            "hold:elsenborn_camp",
+            "hold:st_vith",
+            "deny-exit"
+          ]
+        },
+        "limited": {
+          "minPoints": 7,
+          "requires": [
+            "hold:elsenborn_camp"
+          ]
+        }
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "exit",
+            "type": "exitShare",
+            "objectives": [
+              "exit_werbomont",
+              "exit_vielsalm"
+            ],
+            "min": 0.08,
+            "points": 4
+          },
+          {
+            "id": "hold:st_vith",
+            "type": "hold",
+            "objective": "st_vith",
+            "points": 3
+          },
+          {
+            "id": "hold:elsenborn_camp",
+            "type": "hold",
+            "objective": "elsenborn_camp",
+            "points": 3
+          },
+          {
+            "id": "hold:stavelot",
+            "type": "hold",
+            "objective": "stavelot",
+            "points": 2
+          },
+          {
+            "id": "hold:malmedy",
+            "type": "hold",
+            "objective": "malmedy",
+            "points": 1
+          },
+          {
+            "id": "hold:bullingen",
+            "type": "hold",
+            "objective": "bullingen",
+            "points": 1
+          },
+          {
+            "id": "hold:schonberg",
+            "type": "hold",
+            "objective": "schonberg",
+            "points": 1
+          },
+          {
+            "id": "hold:trois_ponts",
+            "type": "hold",
+            "objective": "trois_ponts",
+            "points": 1
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "exit"
+          ]
+        },
+        "limited": {
+          "minPoints": 7,
+          "requires": [
+            "hold:st_vith"
+          ]
+        },
+        "urgency": 1.0
+      }
+    },
+    "commandPoints": {
+      "us": 24,
+      "de": 24
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.08,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.4,
+      "allowed": [
+        "fog",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 10,
+      "hours": 16,
+      "everyTurns": 9
+    },
+    "reinforcements": [
+      {
+        "id": "us-1-26",
+        "side": "us",
+        "toe": "infantry_regiment",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 11,
+        "name": "第26歩兵連隊"
+      },
+      {
+        "id": "us-1-18",
+        "side": "us",
+        "toe": "infantry_regiment",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 22,
+        "name": "第18歩兵連隊"
+      },
+      {
+        "id": "us-1-16",
+        "side": "us",
+        "toe": "infantry_regiment",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 29,
+        "name": "第16歩兵連隊"
+      },
+      {
+        "id": "us-7-ccb",
+        "side": "us",
+        "toe": "armored_task_force",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 14,
+        "name": "第7機甲師団B戦闘団"
+      },
+      {
+        "id": "us-7-arty",
+        "side": "us",
+        "toe": "artillery_group",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "formation": "column",
+        "turn": 16,
+        "name": "第7機甲師団砲兵"
+      },
+      {
+        "id": "us-7-ccr",
+        "side": "us",
+        "toe": "armored_task_force",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 20,
+        "name": "第7機甲師団R戦闘団"
+      },
+      {
+        "id": "us-7-cca",
+        "side": "us",
+        "toe": "armored_task_force",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 21,
+        "name": "第7機甲師団A戦闘団"
+      },
+      {
+        "id": "us-30-120",
+        "side": "us",
+        "toe": "infantry_regiment",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 20,
+        "name": "第120歩兵連隊"
+      },
+      {
+        "id": "us-30-117",
+        "side": "us",
+        "toe": "infantry_regiment",
+        "x": 125,
+        "y": 34375,
+        "facing": 120,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 21,
+        "name": "第117歩兵連隊"
+      },
+      {
+        "id": "us-30-119",
+        "side": "us",
+        "toe": "infantry_regiment",
+        "x": 125,
+        "y": 34375,
+        "facing": 120,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 24,
+        "name": "第119歩兵連隊"
+      },
+      {
+        "id": "us-30-arty",
+        "side": "us",
+        "toe": "artillery_group",
+        "x": 125,
+        "y": 34375,
+        "facing": 120,
+        "formation": "column",
+        "turn": 25,
+        "name": "第30歩兵師団砲兵"
+      },
+      {
+        "id": "us-3-ccb",
+        "side": "us",
+        "toe": "armored_task_force",
+        "x": 125,
+        "y": 34375,
+        "facing": 150,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 30,
+        "name": "第3機甲師団B戦闘団"
+      },
+      {
+        "id": "us-82-504",
+        "side": "us",
+        "toe": "airborne_regiment",
+        "x": 125,
+        "y": 25625,
+        "facing": 90,
+        "formation": "column",
+        "training": "elite",
+        "turn": 29,
+        "name": "第504落下傘歩兵連隊"
+      },
+      {
+        "id": "us-82-505",
+        "side": "us",
+        "toe": "airborne_regiment",
+        "x": 125,
+        "y": 25625,
+        "facing": 90,
+        "formation": "column",
+        "training": "elite",
+        "turn": 30,
+        "name": "第505落下傘歩兵連隊"
+      },
+      {
+        "id": "us-82-508",
+        "side": "us",
+        "toe": "airborne_regiment",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "formation": "column",
+        "training": "elite",
+        "turn": 31,
+        "name": "第508落下傘歩兵連隊"
+      },
+      {
+        "id": "us-82-325",
+        "side": "us",
+        "toe": "glider_infantry_regiment",
+        "x": 125,
+        "y": 25625,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 32,
+        "name": "第325グライダー歩兵連隊"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-38cav",
+      "side": "us",
+      "toe": "recon_squadron",
+      "x": 36875,
+      "y": 42875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第38騎兵偵察大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-99-395",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 40125,
+      "y": 39375,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第395歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-99-393",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 43875,
+      "y": 31625,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第393歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-2-9",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 42125,
+      "y": 39125,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第9歩兵連隊"
+    },
+    {
+      "id": "us-2-38",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 41375,
+      "y": 38125,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第38歩兵連隊"
+    },
+    {
+      "id": "us-2-23",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 38625,
+      "y": 32625,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第23歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-741-tk",
+      "side": "us",
+      "toe": "armored_task_force",
+      "x": 37875,
+      "y": 30875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第741戦車大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-644-td",
+      "side": "us",
+      "toe": "tank_destroyer_battalion",
+      "x": 39625,
+      "y": 31875,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第644駆逐戦車大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-2id-arty",
+      "side": "us",
+      "toe": "artillery_group",
+      "x": 35125,
+      "y": 35125,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2歩兵師団砲兵"
+    },
+    {
+      "id": "us-99id-arty",
+      "side": "us",
+      "toe": "artillery_group",
+      "x": 36625,
+      "y": 33125,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第99歩兵師団砲兵"
+    },
+    {
+      "id": "us-99-394",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 42375,
+      "y": 26625,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第394歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-v-arty",
+      "side": "us",
+      "toe": "artillery_group",
+      "x": 31375,
+      "y": 31375,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第5軍団砲兵"
+    },
+    {
+      "id": "us-ccb9",
+      "side": "us",
+      "toe": "armor_combat_command",
+      "x": 28875,
+      "y": 27875,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第9機甲師団B戦闘団"
+    },
+    {
+      "id": "us-291eng",
+      "side": "us",
+      "toe": "infantry_battalion",
+      "x": 21625,
+      "y": 29875,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.5,
+      "training": "regular",
+      "name": "第291工兵戦闘大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-14cav-18",
+      "side": "us",
+      "toe": "recon_squadron",
+      "x": 43625,
+      "y": 19875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第18騎兵偵察大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-14cav-32",
+      "side": "us",
+      "toe": "recon_squadron",
+      "x": 28625,
+      "y": 20875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第32騎兵偵察大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-106-422",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 44875,
+      "y": 16875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第422歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-106-423",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 44375,
+      "y": 11875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第423歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-106-424",
+      "side": "us",
+      "toe": "infantry_regiment",
+      "x": 34875,
+      "y": 7875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第424歩兵連隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "us-106-arty",
+      "side": "us",
+      "toe": "artillery_group",
+      "x": 33625,
+      "y": 14625,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第106歩兵師団砲兵"
+    },
+    {
+      "id": "us-168eng",
+      "side": "us",
+      "toe": "infantry_battalion",
+      "x": 28875,
+      "y": 14125,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.6,
+      "training": "regular",
+      "name": "第168工兵戦闘大隊",
+      "entrenchment": 2
+    },
+    {
+      "id": "de-326-751",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 39875,
+      "y": 44875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第751擲弾兵連隊"
+    },
+    {
+      "id": "de-326-752",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 40125,
+      "y": 42125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第752擲弾兵連隊"
+    },
+    {
+      "id": "de-326-753",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 40875,
+      "y": 38875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第753擲弾兵連隊"
+    },
+    {
+      "id": "de-272-980",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 38875,
+      "y": 48875,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "第980擲弾兵連隊"
+    },
+    {
+      "id": "de-67-arty",
+      "side": "de",
+      "toe": "artillery_group",
+      "x": 44375,
+      "y": 46375,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第67軍団砲兵"
+    },
+    {
+      "id": "de-277-989",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 47125,
+      "y": 33625,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第989擲弾兵連隊"
+    },
+    {
+      "id": "de-277-990",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 46875,
+      "y": 30625,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第990擲弾兵連隊"
+    },
+    {
+      "id": "de-277-991",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 47375,
+      "y": 29375,
+      "facing": 280,
+      "formation": "deployed",
+      "name": "第991擲弾兵連隊"
+    },
+    {
+      "id": "de-12vg-27",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 46125,
+      "y": 26875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第27フュージリア連隊"
+    },
+    {
+      "id": "de-12vg-48",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 46625,
+      "y": 24875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第48擲弾兵連隊"
+    },
+    {
+      "id": "de-12vg-89",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 48875,
+      "y": 26625,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第89擲弾兵連隊"
+    },
+    {
+      "id": "de-3fj-5",
+      "side": "de",
+      "toe": "infantry_regiment",
+      "x": 45375,
+      "y": 23125,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第5降下猟兵連隊"
+    },
+    {
+      "id": "de-3fj-9",
+      "side": "de",
+      "toe": "infantry_regiment",
+      "x": 45875,
+      "y": 24625,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第9降下猟兵連隊"
+    },
+    {
+      "id": "de-3fj-8",
+      "side": "de",
+      "toe": "infantry_regiment",
+      "x": 47125,
+      "y": 19875,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第8降下猟兵連隊"
+    },
+    {
+      "id": "de-1ss-arty",
+      "side": "de",
+      "toe": "artillery_group",
+      "x": 52375,
+      "y": 25125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第1SS装甲軍団砲兵"
+    },
+    {
+      "id": "de-1ss-peiper",
+      "side": "de",
+      "toe": "panzer_regiment",
+      "x": 51875,
+      "y": 24625,
+      "facing": 270,
+      "formation": "column",
+      "training": "elite",
+      "name": "パイパー戦闘団"
+    },
+    {
+      "id": "de-1ss-hansen",
+      "side": "de",
+      "toe": "panzergrenadier_regiment",
+      "x": 52875,
+      "y": 22625,
+      "facing": 270,
+      "formation": "column",
+      "training": "elite",
+      "name": "ハンゼン戦闘団(第1SS装甲擲弾兵連隊)"
+    },
+    {
+      "id": "de-1ss-sandig",
+      "side": "de",
+      "toe": "panzergrenadier_regiment",
+      "x": 56625,
+      "y": 20625,
+      "facing": 270,
+      "formation": "column",
+      "training": "elite",
+      "name": "ザンディヒ戦闘団(第2SS装甲擲弾兵連隊)"
+    },
+    {
+      "id": "de-1ss-knittel",
+      "side": "de",
+      "toe": "recon_squadron",
+      "x": 55625,
+      "y": 22125,
+      "facing": 270,
+      "formation": "column",
+      "training": "elite",
+      "name": "クニッテル戦闘団(第1SS偵察大隊)"
+    },
+    {
+      "id": "de-12ss-pzr",
+      "side": "de",
+      "toe": "panzer_regiment",
+      "x": 53375,
+      "y": 31375,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第12SS戦車連隊"
+    },
+    {
+      "id": "de-12ss-25",
+      "side": "de",
+      "toe": "panzergrenadier_regiment",
+      "x": 53875,
+      "y": 33375,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第25SS装甲擲弾兵連隊"
+    },
+    {
+      "id": "de-12ss-26",
+      "side": "de",
+      "toe": "panzergrenadier_regiment",
+      "x": 54375,
+      "y": 29875,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第26SS装甲擲弾兵連隊"
+    },
+    {
+      "id": "de-12ss-jg",
+      "side": "de",
+      "toe": "tank_destroyer_battalion",
+      "x": 54875,
+      "y": 34875,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第12SS戦車駆逐大隊"
+    },
+    {
+      "id": "de-18-294",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 43125,
+      "y": 19625,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第294擲弾兵連隊"
+    },
+    {
+      "id": "de-18-295",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 48625,
+      "y": 16375,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第295擲弾兵連隊"
+    },
+    {
+      "id": "de-18-293",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 43375,
+      "y": 7875,
+      "facing": 290,
+      "formation": "deployed",
+      "name": "第293擲弾兵連隊"
+    },
+    {
+      "id": "de-62-164",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 37375,
+      "y": 5875,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "第164擲弾兵連隊"
+    },
+    {
+      "id": "de-62-183",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 37875,
+      "y": 3375,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "第183擲弾兵連隊"
+    },
+    {
+      "id": "de-62-190",
+      "side": "de",
+      "toe": "volksgrenadier_regiment",
+      "x": 35875,
+      "y": 1875,
+      "facing": 320,
+      "formation": "deployed",
+      "name": "第190擲弾兵連隊"
+    },
+    {
+      "id": "de-66-arty",
+      "side": "de",
+      "toe": "artillery_group",
+      "x": 51125,
+      "y": 7375,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第66軍団砲兵"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-eupen",
+      "side": "us",
+      "nodeId": "north_eupen",
+      "ammoT": 1200,
+      "fuelT": 500
+    },
+    {
+      "id": "us-spa",
+      "side": "us",
+      "nodeId": "nw_spa",
+      "ammoT": 800,
+      "fuelT": 400
+    },
+    {
+      "id": "us-vielsalm",
+      "side": "us",
+      "nodeId": "west_vielsalm",
+      "ammoT": 600,
+      "fuelT": 300
+    },
+    {
+      "id": "us-monschau",
+      "side": "us",
+      "nodeId": "north_monschau",
+      "ammoT": 400,
+      "fuelT": 150
+    },
+    {
+      "id": "us-gouvy",
+      "side": "us",
+      "nodeId": "south_gouvy",
+      "ammoT": 300,
+      "fuelT": 150
+    },
+    {
+      "id": "de-hollerath",
+      "side": "de",
+      "nodeId": "east_hollerath",
+      "ammoT": 700,
+      "fuelT": 150
+    },
+    {
+      "id": "de-hallschlag",
+      "side": "de",
+      "nodeId": "east_hallschlag",
+      "ammoT": 700,
+      "fuelT": 200
+    },
+    {
+      "id": "de-prum",
+      "side": "de",
+      "nodeId": "east_prum",
+      "ammoT": 600,
+      "fuelT": 120
+    },
+    {
+      "id": "de-simmerath",
+      "side": "de",
+      "nodeId": "ne_simmerath",
+      "ammoT": 300,
+      "fuelT": 60
+    }
+  ],
+  "formations": {
+    "us-v-corps": {
+      "name": "第5軍団",
+      "side": "us",
+      "units": [
+        "us-v-arty"
+      ]
+    },
+    "us-2id": {
+      "name": "第2歩兵師団",
+      "side": "us",
+      "parent": "us-v-corps",
+      "units": [
+        "us-2-9",
+        "us-2-38",
+        "us-2-23",
+        "us-741-tk",
+        "us-644-td",
+        "us-2id-arty"
+      ]
+    },
+    "us-99id-n": {
+      "name": "第99歩兵師団(北)",
+      "side": "us",
+      "parent": "us-v-corps",
+      "units": [
+        "us-99-395",
+        "us-99-393",
+        "us-99id-arty"
+      ]
+    },
+    "us-99id-s": {
+      "name": "第99歩兵師団(南)",
+      "side": "us",
+      "parent": "us-v-corps",
+      "units": [
+        "us-99-394"
+      ]
+    },
+    "us-1id": {
+      "name": "第1歩兵師団",
+      "side": "us",
+      "parent": "us-v-corps",
+      "units": [
+        "us-1-26",
+        "us-1-18",
+        "us-1-16"
+      ]
+    },
+    "us-102cav": {
+      "name": "第102騎兵群",
+      "side": "us",
+      "parent": "us-v-corps",
+      "units": [
+        "us-38cav"
+      ]
+    },
+    "us-9ad-ccb": {
+      "name": "第9機甲師団B戦闘団",
+      "side": "us",
+      "parent": "us-viii-corps",
+      "units": [
+        "us-ccb9"
+      ]
+    },
+    "us-30id": {
+      "name": "第30歩兵師団",
+      "side": "us",
+      "units": [
+        "us-30-117",
+        "us-30-119",
+        "us-30-120",
+        "us-30-arty"
+      ]
+    },
+    "us-82ab": {
+      "name": "第82空挺師団",
+      "side": "us",
+      "units": [
+        "us-82-504",
+        "us-82-505",
+        "us-82-508",
+        "us-82-325"
+      ]
+    },
+    "us-3ad-ccb": {
+      "name": "第3機甲師団B戦闘団",
+      "side": "us",
+      "units": [
+        "us-3-ccb"
+      ]
+    },
+    "us-291eng": {
+      "name": "第291工兵戦闘大隊",
+      "side": "us",
+      "units": [
+        "us-291eng"
+      ]
+    },
+    "us-viii-corps": {
+      "name": "第8軍団",
+      "side": "us",
+      "units": []
+    },
+    "us-106id": {
+      "name": "第106歩兵師団",
+      "side": "us",
+      "parent": "us-viii-corps",
+      "units": [
+        "us-106-422",
+        "us-106-423",
+        "us-106-424",
+        "us-106-arty",
+        "us-168eng"
+      ]
+    },
+    "us-14cav": {
+      "name": "第14騎兵群",
+      "side": "us",
+      "parent": "us-viii-corps",
+      "units": [
+        "us-14cav-18",
+        "us-14cav-32"
+      ]
+    },
+    "us-7ad": {
+      "name": "第7機甲師団",
+      "side": "us",
+      "units": [
+        "us-7-ccb",
+        "us-7-cca",
+        "us-7-ccr",
+        "us-7-arty"
+      ]
+    },
+    "de-6pzarmee": {
+      "name": "第6装甲軍",
+      "side": "de",
+      "units": []
+    },
+    "de-lxvii": {
+      "name": "第67軍団",
+      "side": "de",
+      "parent": "de-6pzarmee",
+      "units": [
+        "de-326-751",
+        "de-326-752",
+        "de-326-753",
+        "de-272-980",
+        "de-67-arty"
+      ]
+    },
+    "de-isspk": {
+      "name": "第1SS装甲軍団",
+      "side": "de",
+      "parent": "de-6pzarmee",
+      "units": []
+    },
+    "de-277vgd": {
+      "name": "第277国民擲弾兵師団",
+      "side": "de",
+      "parent": "de-isspk",
+      "units": [
+        "de-277-989",
+        "de-277-990",
+        "de-277-991"
+      ]
+    },
+    "de-12vgd": {
+      "name": "第12国民擲弾兵師団",
+      "side": "de",
+      "parent": "de-isspk",
+      "units": [
+        "de-12vg-27",
+        "de-12vg-48",
+        "de-12vg-89"
+      ]
+    },
+    "de-3fjd": {
+      "name": "第3降下猟兵師団",
+      "side": "de",
+      "parent": "de-isspk",
+      "units": [
+        "de-3fj-5",
+        "de-3fj-8",
+        "de-3fj-9"
+      ]
+    },
+    "de-1sspk-arty": {
+      "name": "第1SS装甲軍団砲兵",
+      "side": "de",
+      "parent": "de-isspk",
+      "units": [
+        "de-1ss-arty"
+      ]
+    },
+    "de-1sspd": {
+      "name": "第1SS装甲師団",
+      "side": "de",
+      "parent": "de-isspk",
+      "units": [
+        "de-1ss-peiper",
+        "de-1ss-hansen",
+        "de-1ss-sandig",
+        "de-1ss-knittel"
+      ]
+    },
+    "de-12sspd": {
+      "name": "第12SS装甲師団",
+      "side": "de",
+      "parent": "de-isspk",
+      "units": [
+        "de-12ss-pzr",
+        "de-12ss-25",
+        "de-12ss-26",
+        "de-12ss-jg"
+      ]
+    },
+    "de-5pzarmee": {
+      "name": "第5装甲軍",
+      "side": "de",
+      "units": []
+    },
+    "de-lxvi": {
+      "name": "第66軍団",
+      "side": "de",
+      "parent": "de-5pzarmee",
+      "units": [
+        "de-18-293",
+        "de-18-294",
+        "de-18-295",
+        "de-62-164",
+        "de-62-183",
+        "de-62-190",
+        "de-66-arty"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-north",
+      "side": "us",
+      "name": "北:第2・第99歩兵師団(モンシャウ〜双子村)",
+      "formations": [
+        "us-2id",
+        "us-99id-n",
+        "us-102cav"
+      ]
+    },
+    {
+      "id": "us-center",
+      "side": "us",
+      "name": "中:第394歩兵連隊・第1歩兵師団(ビュトゲンバッハ〜ワイメ)",
+      "formations": [
+        "us-99id-s",
+        "us-1id",
+        "us-v-corps"
+      ]
+    },
+    {
+      "id": "us-west",
+      "side": "us",
+      "name": "西:第30歩兵師団・第82空挺師団・第3機甲師団B戦闘団(マルメディ〜ストゥモン)",
+      "formations": [
+        "us-30id",
+        "us-82ab",
+        "us-3ad-ccb",
+        "us-291eng"
+      ]
+    },
+    {
+      "id": "us-south",
+      "side": "us",
+      "name": "南:第106歩兵師団・第14騎兵群・第7機甲師団・第9機甲師団B戦闘団(ロースハイム・ギャップ〜ザンクト・フィート)",
+      "formations": [
+        "us-106id",
+        "us-14cav",
+        "us-7ad",
+        "us-9ad-ccb"
+      ]
+    },
+    {
+      "id": "de-67",
+      "side": "de",
+      "name": "第67軍団(モンシャウ)",
+      "formations": [
+        "de-lxvii"
+      ]
+    },
+    {
+      "id": "de-1ss-inf",
+      "side": "de",
+      "name": "第1SS装甲軍団の歩兵(双子村〜ランツェラート)",
+      "formations": [
+        "de-277vgd",
+        "de-12vgd",
+        "de-3fjd",
+        "de-1sspk-arty"
+      ]
+    },
+    {
+      "id": "de-1ss-pz",
+      "side": "de",
+      "name": "第1SS・第12SS装甲師団(突破)",
+      "formations": [
+        "de-1sspd",
+        "de-12sspd"
+      ]
+    },
+    {
+      "id": "de-66",
+      "side": "de",
+      "name": "第66軍団(シュネー・アイフェル〜ザンクト・フィート)",
+      "formations": [
+        "de-lxvi"
+      ]
+    }
+  ],
+  "presets": {
+    "historical": {
+      "name": "史実の編成(米独1944年)",
+      "description": "部隊の編制表を米独1944年のもの(武器の貫通力と、戦車・駆逐戦車の装甲厚つき)に替える。数値の根拠は docs/research/weapons-1944-us-de.md。汎用の編成より、戦車どうしの撃ち合いで向きと車種の差が大きく出る。アラクールでは独軍寄りになった(docs/research/validation.md)。",
+      "packs": {
+        "weapons": [
+          "ww1-korea-generic",
+          "ww2-1944-us-de"
+        ],
+        "toe": [
+          "ww1-korea-generic",
+          "ww2-1944-us-de"
+        ]
+      },
+      "units": {
+        "us-99-395": "us_infantry_regiment_1944",
+        "us-99-393": "us_infantry_regiment_1944",
+        "us-2-9": "us_infantry_regiment_1944",
+        "us-2-38": "us_infantry_regiment_1944",
+        "us-2-23": "us_infantry_regiment_1944",
+        "us-741-tk": "us_armored_task_force_m4",
+        "us-99-394": "us_infantry_regiment_1944",
+        "us-106-422": "us_infantry_regiment_1944",
+        "us-106-423": "us_infantry_regiment_1944",
+        "us-106-424": "us_infantry_regiment_1944",
+        "de-326-751": "de_volksgrenadier_regiment_1944",
+        "de-326-752": "de_volksgrenadier_regiment_1944",
+        "de-326-753": "de_volksgrenadier_regiment_1944",
+        "de-272-980": "de_volksgrenadier_regiment_1944",
+        "de-277-989": "de_volksgrenadier_regiment_1944",
+        "de-277-990": "de_volksgrenadier_regiment_1944",
+        "de-277-991": "de_volksgrenadier_regiment_1944",
+        "de-12vg-27": "de_volksgrenadier_regiment_1944",
+        "de-12vg-48": "de_volksgrenadier_regiment_1944",
+        "de-12vg-89": "de_volksgrenadier_regiment_1944",
+        "de-1ss-peiper": "de_panzer_regiment_1944",
+        "de-1ss-hansen": "de_panzergrenadier_regiment_1944",
+        "de-1ss-sandig": "de_panzergrenadier_regiment_1944",
+        "de-12ss-pzr": "de_panzer_regiment_1944",
+        "de-12ss-25": "de_panzergrenadier_regiment_1944",
+        "de-12ss-26": "de_panzergrenadier_regiment_1944",
+        "de-18-294": "de_volksgrenadier_regiment_1944",
+        "de-18-295": "de_volksgrenadier_regiment_1944",
+        "de-18-293": "de_volksgrenadier_regiment_1944",
+        "de-62-164": "de_volksgrenadier_regiment_1944",
+        "de-62-183": "de_volksgrenadier_regiment_1944",
+        "de-62-190": "de_volksgrenadier_regiment_1944",
+        "us-1-26": "us_infantry_regiment_1944",
+        "us-1-18": "us_infantry_regiment_1944",
+        "us-1-16": "us_infantry_regiment_1944",
+        "us-7-ccb": "us_armored_task_force_m4",
+        "us-7-ccr": "us_armored_task_force_m4",
+        "us-7-cca": "us_armored_task_force_m4",
+        "us-30-120": "us_infantry_regiment_1944",
+        "us-30-117": "us_infantry_regiment_1944",
+        "us-30-119": "us_infantry_regiment_1944",
+        "us-3-ccb": "us_armored_task_force_m4",
+        "us-82-504": "us_airborne_regiment_1944",
+        "us-82-505": "us_airborne_regiment_1944",
+        "us-82-508": "us_airborne_regiment_1944",
+        "us-82-325": "us_glider_infantry_regiment_1944"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "北の肩(エルゼンボルンの高地・ビュトゲンバッハ)は持ちこたえ、モンシャウも落ちなかった。双子村は19日の夜に命令で下がった。パイパー戦闘団はスタヴロ・トロワ・ポンで橋を落とされ、ストゥモンで第30歩兵師団と第82空挺師団に止められた。シュネー・アイフェルの第422・第423歩兵連隊は19日に投降した(約7,000人)。ザンクト・フィートは21日まで持ちこたえた。"
+  }
+}

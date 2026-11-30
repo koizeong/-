@@ -491,11 +491,18 @@ export function UnitPanel({ game }: { game: Game }) {
         </button>
       </h3>
       {orgOpen && <OrgModal toeId={u.toe} strength={u.strength} title={`${label(u.id)}の編制`} onClose={() => setOrgOpen(false)} />}
-      {!mine && (
-        <p className="note" data-testid="unit-ally">
-          仲間の受け持ち({commandName(s, u.id)})。見るだけで、命令は出せません。
-        </p>
-      )}
+      {!mine &&
+        (() => {
+          // 人の座らない指揮区分は味方の AI が動かす(仲間の席が AI に引き継がれているときも)
+          const cid = info.unitCommands?.[u.id] ?? info.unitCommands?.[u.id.split("~")[0]!];
+          const seat = s.online?.status?.seats.find((x) => x.side === info.mySide && cid !== undefined && x.commands.includes(cid));
+          const who = !seat ? "味方の AI の受け持ち" : seat.ai ? `仲間の受け持ち(AI が代行中)` : "仲間の受け持ち";
+          return (
+            <p className="note" data-testid="unit-ally">
+              {who}({commandName(s, u.id)})。見るだけで、命令は出せません。
+            </p>
+          );
+        })()}
       {commandersFor(u.id, info.commanders ?? [], info.formations).map(({ c, share }) => (
         <p key={c.id} className="commander-row">
           <CommanderLine c={c} share={share} lost={s.view!.commandersLost?.includes(c.id) ?? false} />
