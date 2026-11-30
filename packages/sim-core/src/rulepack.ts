@@ -441,6 +441,12 @@ export const CombatRulesSchema = z.object({
     })
     .optional(),
   /**
+   * 続けての砲撃(ユーザー判断):前のターンにも砲撃(砲兵の間接射撃・艦砲射撃)を受けた部隊は、壕に入り伏せることを覚えているので、
+   * このターンの砲撃で失う戦力を strengthMultiplier 倍にする。制圧・士気への打撃は変えない(撃たれ続ければ頭は上げられない)。
+   * 1ターン砲撃を受けなければ元に戻る。省略すると使わない
+   */
+  repeatedBombardment: z.object({ strengthMultiplier: z.number().min(0).max(1) }).optional(),
+  /**
    * 対砲兵戦。revealChance:砲撃(司令部コマンド)を撃ち始めたとき、その砲兵の位置が敵に標定される確率(1ターン・1回の砲撃ごと。
    * 発砲の閃光・音源の標定。標定された砲兵は、敵の地図に兵種つきのゴーストとして出て、砲撃の目標にできる)。
    * blockWhenUnderFire:前のターンに撃たれた(直接射撃・砲撃・空襲のどれでも)砲兵は、砲撃を要請できない。

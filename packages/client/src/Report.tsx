@@ -77,6 +77,11 @@ export function ModifierCard({ mods, strength }: { mods: UnitModifiers | undefin
       </div>
       <Chips factors={mods.firepower} goodAbove />
       <Chips factors={mods.damageTaken} goodAbove={false} />
+      {mods.repeatedBombardment !== undefined && (
+        <div className="muted" data-testid="repeated-bombardment">
+          続けて砲撃を受けて壕に入っている:砲撃で失う戦力 ×{mods.repeatedBombardment}(制圧・士気は変わらない。1ターン砲撃を受けなければ元に戻る)
+        </div>
+      )}
       {mods.orderDelayMinutes > 0 && <div className="muted">練度が低く、新しい命令は {mods.orderDelayMinutes} 分後から効く(それまでは前の命令のまま)</div>}
       {(mods.armor > 0 || mods.moraleCeiling < 0.995) && (
         <div className="muted">

@@ -334,9 +334,15 @@ export function computeNavalGunfire(m: NavalMission, units: readonly Unit[], ctx
       moraleStateDamageTaken(t, ctx);
     const points = firepower * covered * minutes * c.damageScale * c.indirectDamageScale * taken * rng.spread(c.damageSpread);
     const frac = armoredDamageFraction(t, ctx, w.effectiveness.soft, w.effectiveness.armored);
-    results.push({ attackerId: `naval:${m.side}`, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: w.suppression, ...(frac !== undefined ? { armoredFraction: frac } : {}) });
+    results.push({ attackerId: `naval:${m.side}`, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: w.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });
   }
   return results;
+}
+
+/** 続けての砲撃(combat.repeatedBombardment):前のターンにも砲撃を受けた部隊は、戦力への損害だけが下がる */
+function repeatedShelling(t: Unit, ctx: SimContext): { strengthMultiplier?: number } {
+  const r = ctx.rules.combat.repeatedBombardment;
+  return r && (t.shelledTurns ?? 0) > 0 ? { strengthMultiplier: r.strengthMultiplier } : {};
 }
 
 /** 予約された砲撃。turn のターンの戦闘フェイズ全体に均等に着弾する */
@@ -708,7 +714,7 @@ export function computeIndirectFire(
         moraleStateDamageTaken(t, ctx);
       const points = firepower * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * rng.spread(c.damageSpread);
       const frac = armoredDamageFraction(t, ctx, toeFire(aToe, ctx.weapons, d, 0, true).firepower, toeFire(aToe, ctx.weapons, d, 1, true).firepower);
-      results.push({ attackerId: a.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: fire.suppression, ...(frac !== undefined ? { armoredFraction: frac } : {}) });
+      results.push({ attackerId: a.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: fire.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });
     }
 
     fired.push(m);

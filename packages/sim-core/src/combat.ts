@@ -32,6 +32,8 @@ export interface FireResult {
   damage: number;
   /** 士気への打撃の倍率(夜襲など。省略は1) */
   moraleMultiplier?: number;
+  /** 戦力への損害だけにかける倍率(続けての砲撃。制圧・士気には効かない。省略は1) */
+  strengthMultiplier?: number;
   /** 制圧への効きの倍率(武器の制圧のしやすさ。省略は1) */
   suppressionMultiplier?: number;
   /** 損害のうち、装甲の部分に当たる割合(装甲と非装甲を分けて持つ目標だけ) */
@@ -73,6 +75,8 @@ export interface UnitModifiers {
   armor: number;
   /** 命令が効き始めるまでの遅れ(分。練度による) */
   orderDelayMinutes: number;
+  /** 続けての砲撃で、砲撃で失う戦力にかかる倍率(combat.repeatedBombardment。前のターンに砲撃を受けた部隊だけ) */
+  repeatedBombardment?: number;
 }
 
 /** 倍率の積 */
@@ -144,7 +148,15 @@ const FORMATION_NAME: Record<string, string> = { column: "縦隊", deploying: "�
 
 /** 部隊にいま効いている補正(画面用) */
 export function unitModifiers(u: Unit, ctx: SimContext): UnitModifiers {
-  return { firepower: firepowerFactors(u, ctx), damageTaken: damageTakenFactors(u, ctx), moraleCeiling: moraleCeiling(u, ctx), armor: armorNow(u, ctx), orderDelayMinutes: trainingOf(u, ctx.rules).orderDelayMinutes };
+  const rb = ctx.rules.combat.repeatedBombardment;
+  return {
+    firepower: firepowerFactors(u, ctx),
+    damageTaken: damageTakenFactors(u, ctx),
+    moraleCeiling: moraleCeiling(u, ctx),
+    armor: armorNow(u, ctx),
+    orderDelayMinutes: trainingOf(u, ctx.rules).orderDelayMinutes,
+    ...(rb && (u.shelledTurns ?? 0) > 0 ? { repeatedBombardment: rb.strengthMultiplier } : {}),
+  };
 }
 
 export interface GaugeChange {
@@ -577,7 +589,7 @@ export function applyFire(units: Map<string, Unit>, results: readonly FireResult
     const pursued = t.routed && !(ctx.rules.combat.routedStrengthWeightDirectOnly && r.aspect === "indirect");
     const strengthWeight = w.strength * (pursued ? ctx.rules.combat.routedStrengthWeightMultiplier : 1) * holdOn;
     // 装甲と非装甲を分けて持つ目標は、それぞれの部分を減らす(なくなった部分に当たった分は消える)
-    applySplitLoss(t, ctx, Math.max(0, r.damage * strengthWeight), r.armoredFraction);
+    applySplitLoss(t, ctx, Math.max(0, r.damage * strengthWeight * (r.strengthMultiplier ?? 1)), r.armoredFraction);
     if (r.shipHits) addShipDamage(t, r.shipHits);
     t.suppression = clamp01(t.suppression + r.damage * w.suppression * (r.suppressionMultiplier ?? 1));
     t.morale = clamp01(

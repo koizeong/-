@@ -1150,6 +1150,8 @@ export function resolveTurn(
   const hitThisTurn = new Set<string>();
   /** このターンに直接射撃で撃たれた部隊(条件付き命令の「撃たれたら」。砲撃・空襲は hitThisTurn) */
   const shotAtThisTurn = new Set<string>();
+  /** このターンに砲撃(砲兵の間接射撃・艦砲射撃)で損害を受けた部隊(続けての砲撃 combat.repeatedBombardment) */
+  const shelledThisTurn = new Set<string>();
   // このターンに肉薄した部隊(1ターンに1回)
   const assaultDone = new Set<string>();
   /** このターンに砲撃を撃ち始めた砲兵(標定の判定は1回の砲撃につき1度) */
@@ -1456,6 +1458,7 @@ export function resolveTurn(
     };
     for (const m of indirect.fired) noteStrike(artSource(m));
     for (const r of indirect.results) {
+      if (r.damage > 0) shelledThisTurn.add(r.targetId);
       const m = indirect.fired.find((x) => x.unitId === r.attackerId);
       if (m) sourceOf.set(r, artSource(m));
     }
@@ -1502,7 +1505,10 @@ export function resolveTurn(
       const res = computeNavalGunfire(m, units, ctx, rng);
       const src = { key: `naval:${activeNaval.indexOf(m)}`, side: m.side, kind: "naval" as const, target: { ...m.target }, effect: [] };
       noteStrike(src);
-      for (const r of res) sourceOf.set(r, src);
+      for (const r of res) {
+        sourceOf.set(r, src);
+        if (r.damage > 0) shelledThisTurn.add(r.targetId);
+      }
       air.push(...res);
     }
     // 近接航空支援:飛来している間、支援する味方の近くの、見えている敵を叩く
@@ -2257,6 +2263,9 @@ export function resolveTurn(
     // 露呈:このターンに撃たなかった部隊は、また隠れる
     u.revealed = firedThisTurn.has(u.id);
     delete u.releasedFrom;
+    // 続けての砲撃:このターンに砲撃を受けた部隊は数を重ね、受けなかった部隊は元に戻る
+    if (shelledThisTurn.has(u.id)) u.shelledTurns = (u.shelledTurns ?? 0) + 1;
+    else delete u.shelledTurns;
     // 後手からの一撃の判定用:このターンに動いたか
     u.movedLastTurn = moved.has(u.id);
     if (hitThisTurn.has(u.id)) u.underFire = true;

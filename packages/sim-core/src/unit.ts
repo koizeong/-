@@ -37,6 +37,8 @@ export interface Unit {
    * 0 以下になったステップで切り替わる(ターンの終わりを待たない)。ターンの終わりに残っていれば次のターンへ持ち越す
    */
   stanceChangeSec?: number;
+  /** 続けて砲撃を受けたターン数(前のターンまで。combat.repeatedBombardment。1以上なら砲撃の戦力への損害が下がる)。受けなかったターンで消える */
+  shelledTurns?: number;
   /** このターンにすぐ出た姿勢(予備 releaseImmediate)。このターンの反撃の好機には、出た姿勢の倍率も使う。ターンの終わりに消す */
   releasedFrom?: string;
   /** 黒色火薬の硝煙(0〜1。ルールパックの combat.smoke)。撃つとたまり、時間で晴れる。撃つ側・撃たれる側の煙は当たりと見通しを下げる */
