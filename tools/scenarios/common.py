@@ -387,8 +387,15 @@ def formations(scenario, spec):
             f["parent"] = parent
         f["units"] = [u for u in units if u in ids]
         out[fid] = f
-    # 隷下が1つもなく、下の上級部隊もないものは除く
-    used = {f.get("parent") for f in out.values() if f["units"]}
+    # 隷下が1つもなく、下の上級部隊(孫より下も)もないものは除く
+    used = set()
+    for k, f in out.items():
+        if not f["units"]:
+            continue
+        p = f.get("parent")
+        while p and p not in used:
+            used.add(p)
+            p = out.get(p, {}).get("parent")
     return L((k, f) for k, f in out.items() if f["units"] or k in used)
 
 

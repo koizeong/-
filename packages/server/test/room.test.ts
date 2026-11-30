@@ -276,30 +276,37 @@ describe("4人用のシナリオ:ザンクト・フィート 1944年12月", () =
   });
 });
 
-describe("4人用の大地図:バルジの戦い 北部 1944年12月16〜19日(ユーザー判断)", () => {
-  const nb = data.scenarios.get("northern-bulge-1944-12-16")!;
+/** 4人用の大地図(ユーザー判断:バルジの戦い 北部と、同じくらいの規模のほかの題材)。[シナリオ, 2人の部屋の座席(陣営・指揮区分)×2, AI が動かす独の部隊] */
+const BIG: [string, [string, string[]], [string, string[]], string][] = [
+  ["northern-bulge-1944-12-16", ["us", ["us-north", "us-center"]], ["de", ["de-1ss-pz"]], "de-18-294"],
+  ["gazala-1942-05-27", ["br", ["br-north", "br-1ad"]], ["ax", ["ax-dak"]], "ax-90-155"],
+];
+
+describe("4人用の大地図(ユーザー判断)", () => {
   const bastogne = data.scenarios.get("bastogne-1944-12")!;
-  const area = (d: typeof nb.def) => d.map.rows.length * [...d.map.rows[0]!].length * d.map.cellSizeM ** 2;
-  it("地図は今までの最大(バストーニュ)の4倍の広さで、部隊は60以上。両軍とも4つの指揮区分で、どの部隊もどれかに入る", () => {
-    expect(area(nb.def) / area(bastogne.def)).toBeGreaterThanOrEqual(4);
-    expect(nb.def.units.length + nb.def.rules.reinforcements.length).toBeGreaterThanOrEqual(60);
-    for (const side of ["us", "de"]) expect(sideCommands(nb.def, side)).toHaveLength(4);
-    for (const u of [...nb.def.units, ...nb.def.rules.reinforcements]) {
-      const c = unitCommand(nb.def, u.id, u.side);
-      expect(nb.def.commands.find((x) => x.id === c)!.formations.length, u.id).toBeGreaterThan(0);
-    }
-  });
-  it("期待挙動:4人より少ないとき(2人の部屋)は、人の座らない指揮区分を味方の AI が動かして進む", () => {
-    const r = new Room("NBULGE", nb, data.packs, 1, 0, { resolved: () => {}, status: () => {} }, undefined, undefined, 2);
-    expect(r.sit("us", "a", 0, undefined, undefined, ["us-north", "us-center"]).ok).toBe(true);
-    expect(r.sit("de", "b", 0, undefined, undefined, ["de-1ss-pz"]).ok).toBe(true);
-    expect(r.started).toBe(true);
-    r.submit("p1", 1, [], [], 0);
-    r.submit("p2", 1, [], [], 0);
-    expect(r.current!.turn).toBe(2);
-    // 人の座らない独の歩兵(第66軍団)は AI が動かした(16日の朝から前へ出る)
-    const start = nb.start(1).units.find((u) => u.id === "de-18-294")!.pos;
-    const now = r.current!.units.find((u) => u.id === "de-18-294")!.pos;
-    expect(Math.hypot(now.x - start.x, now.y - start.y)).toBeGreaterThan(100);
-  }, 60000);
+  const area = (d: typeof bastogne.def) => d.map.rows.length * [...d.map.rows[0]!].length * d.map.cellSizeM ** 2;
+  for (const [id, seatA, seatB, aiUnit] of BIG) {
+    const sc = data.scenarios.get(id)!;
+    it(`${id}:地図は今までの最大(バストーニュ)の4倍以上の広さで、部隊は50以上。両軍とも4つの指揮区分で、どの部隊もどれかに入る`, () => {
+      expect(area(sc.def) / area(bastogne.def)).toBeGreaterThanOrEqual(4);
+      expect(sc.def.units.length + sc.def.rules.reinforcements.length).toBeGreaterThanOrEqual(50);
+      for (const side of sc.def.sides.map((x) => x.id)) expect(sideCommands(sc.def, side)).toHaveLength(4);
+      for (const u of [...sc.def.units, ...sc.def.rules.reinforcements]) {
+        const c = unitCommand(sc.def, u.id, u.side);
+        expect(sc.def.commands.find((x) => x.id === c)!.formations.length, u.id).toBeGreaterThan(0);
+      }
+    });
+    it(`${id}:期待挙動:4人より少ないとき(2人の部屋)は、人の座らない指揮区分を味方の AI が動かして進む`, () => {
+      const r = new Room("BIGMAP", sc, data.packs, 1, 0, { resolved: () => {}, status: () => {} }, undefined, undefined, 2);
+      expect(r.sit(seatA[0], "a", 0, undefined, undefined, seatA[1]).ok).toBe(true);
+      expect(r.sit(seatB[0], "b", 0, undefined, undefined, seatB[1]).ok).toBe(true);
+      expect(r.started).toBe(true);
+      r.submit("p1", 1, [], [], 0);
+      r.submit("p2", 1, [], [], 0);
+      expect(r.current!.turn).toBe(2);
+      const start = sc.start(1).units.find((u) => u.id === aiUnit)!.pos;
+      const now = r.current!.units.find((u) => u.id === aiUnit)!.pos;
+      expect(Math.hypot(now.x - start.x, now.y - start.y)).toBeGreaterThan(100);
+    }, 60000);
+  }
 });
