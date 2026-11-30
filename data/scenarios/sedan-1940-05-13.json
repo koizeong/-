@@ -1,0 +1,1650 @@
+{
+  "id": "sedan-1940-05-13",
+  "name": "セダン突破〜ストンヌ 1940年5月13〜15日(4人用・大地図 v0・概略図)",
+  "description": "黄作戦の要。グデーリアンの第19軍団がセダンでマース川を渡り、仏第55・第71歩兵師団の線を破る。仏は第10軍団の予備で反撃し、第3予備機甲師団の B1 bis と第3自動車化歩兵師団をストンヌの高地へ送る。60×56kmに両軍あわせて約55の連隊・大隊。両軍とも4つの指揮区分に分けてあり、4人までで遊べる。史実では独軍は13日の夕方にマルフェの高地を取り、14日にシェムリで仏の反撃を退けて西へ向きを変えた。ストンヌは15〜17日に17回持ち主を替えた。",
+  "notes": "4人用・大地図 v0(ユーザー判断)。地名の位置・川・森・高地は概略、連隊ごとの戦闘序列・位置・時刻の多くは TODO(要裏取り)。マース川は強行渡河を表さず、渡れる川として遅く渡る。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/sedan-1940-05.md。作り直しは tools/scenarios/build_sedan_1940_05_13.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "de",
+      "fr",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "de",
+      "fr",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    },
+    {
+      "id": "fr",
+      "name": "フランス軍",
+      "nation": "fr"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1940-05-13"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "~": "river"
+    },
+    "rows": [
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FF~~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFF~~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFF~~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFF~~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~~TTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTT~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF~~FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "..................HH......................H.FFFFFFF~~FFFFFFHHHHFFFFFFFF..................FHFF..FF...............................HHH...H.FF............",
+      "..................H......HH..............HHFFFFFFFF..~FFFFFHHHHFFFFFFFFFF................HHHFFFFHH..............................HHHH.HHHFF............",
+      ".........................................HHFFFFFFFFFFF~FFFFHHHFFFFFFFFFFF................HHHFFFFFF..............................HHHH..H...............",
+      ".........................................HHH.F....FFFFF~~.FHHHFFFF......F................HHHF..FFF..............................HHHH..................",
+      "........................................HHHH......FFFFFF~~~HHHFFF...HHHHH................H......F...............................HHH...................",
+      "........................................HHHH.......FFFFF..~~HHFF.........................F.T....................................HHH...................",
+      "......H..............................................FFFF.HH~~H............HH..T...................H....HHH...........................................",
+      "......HH..................................FFFFF......FFF~FHHH~~~H.........HHH~~...................HHH...HHH...................HH...................F..",
+      "......H..............................................FFF~FHHHHH~~..........~~.~~...................H....HHH...........................................",
+      ".......................................HHHHH..........FF~FF.H....~~......~~....~~........................HHH..........................................",
+      "....H..................................HHHHH............~.........~~~...~~......~TTT......H...........................................................",
+      "...HHH.HHHH............................HHHHH............~........FF.~~.~.........TTTHHHHHHH....................FFFFF..................................",
+      "...HHHHHHHHHH............................HHH....F.......~H.....FFFFF..T..........TTTHHHHH.....................FFFFFF.................................F",
+      "...HHHHHHHHHHH....................HH......H....HHH....HH~H.....FFFFFF......H.....HH~~HHHH.....................FFFFFF.................................F",
+      "...HHHHHHHHHHH........................................HH~H.....FFFFFF............H..~~HHH.....................FFFFFF..................................",
+      "......FFHHHHHH........................................HH~~.....FFFFF...............T.~~H........................FFFF..................................",
+      ".....FFF..HHHH........................................HHH~H....FFFFF..................~~.........................FFF..................................",
+      ".....FFF...HHH..................................F....HHHH~H....FFFFF..................F~~........................FFF..................................",
+      ".....FFF.....................FFF..............FFFFF..HHHH~~....FFFFFFF.........T......F.T~.......................FFFF.....................H...........",
+      ".....FFF.....................FFFF.......HHH...FFFFF..HHHH.~....FFFFFFFF...HHHHHHHHHHHHH...~......................FFFF....................HHH..........",
+      ".....FF......................FFF...............FFFF..HHHH.~.....FF.FFFF...HHHHHHHHHHHHHFFFF~T....................FFF......................HH..........",
+      "............................FFFF......................HH...~........FFF...HHHHHHHHHHHHHFFFF.~.....................FF..................................",
+      "............................FFFF...........................~........FFF...HHHHHHHHHHHHHFFFFFF~........................................................",
+      ".............................FF........F...................~H........FFFFFHHHHHHHHHHHHH.FFFFF.~...FF..................................................",
+      "......................................FFFF...........HHH...H~H........FFFFHHHHHHHHHHHHH...FFFFF~FF....H...........................FFFFF.............FF",
+      "...........FFF........................FFFFF..........HHH..HH~H........FFFFHHHHHHHHHHHHH.....FFFF~F....H......................FFFFFFFFFF.............FF",
+      "...........FFF...............T.........FFFF..........HHH...H~H........FFFF...HHH..........H..FFF~~...HHH.....................FFFFFFFFFF..............F",
+      "............F..................FF....................HHH.....~........FFFFF..............HHH....F~~..HHH.....................FFFFFFFFF................",
+      "............................FFFFF.....................HH.....~.......FFFFFF..............HHH......~~.HHH....................FFFFFFFFFF................",
+      "............................FFFFF............................~T.....FFFFFFF..............HHH.......~.HHH....................FFFFFFFFFF................",
+      "H..............FFF..........FFFFF............................~~..FFFF.FFFF..............HHHH........~HHH....................FFFFFFFFFF................",
+      "H..............FFFFFFF......FFFFF.........H...................~..FFF...FFF......T.F....HH............~H.....................FFFFFFFFFF................",
+      "H...............F...F........FFFF.............................~..FFF...FFF............................~.....................FFFFFFFFFF................",
+      "..............................................................~..FF....................................~.......................FFFF...................",
+      "............................................................FF.~.......................................~~......F................FF....................",
+      "..................H.................HH......................FF.~..........................FF............~~......F.H....HH...........HHHH..............",
+      "..HHHHHH......HHHHHHFF.............HHHH....................FFF.~....................T....FFF.............~~......HHHHHHHHH.F.......HHHHHHHHHH.........",
+      "..HHHHHHH.H..HHHHHHHFFF............HHHH................T...FFF.~~........................FFFF.........F...T......HHHHHHHHHHFF.....HHHHHHHHHHH.........",
+      ".....HHHH....HHHHHHHHF.............HHH......................F...~...........T............FFF..........F....~.....HHHHHHHHH.........HHHHHHHHHH.........",
+      "......HH.....HHHHHHHHH...................FF.....................~..T.......................................~~.....FHHHHHHH.........HHH...HHH..........",
+      "..............HHHHHHHH..................FFFF...................~......HHHH..................................~.......HHHHHH..........H.....FF..........",
+      "...............HHHHHHH...................FFF..................~~......HHHH...................................~....HHHHHHHH...FFF......................",
+      "....FFFFF.......HHHHHHH...................FFF........HH......~~.........H...FFFF...............HHH...........~~...HHHHHHHH..FFFF......................",
+      "....FFFFF.......F..HHHH...................FFFF.....HHHHH.....~..............FFFFF.............HHHHH...........~..HHHHHHHHH..FFFF......................",
+      ".....FFFF.......FFFHHH...................FFFF.......HHHH....~...........H...FFFFF..............HHH.............~..HHHHHHHH..FFFF......................",
+      ".........F......FFFF.....................FFF...............~~..........HHH..F...FF.............................~~..............................HH.....",
+      "..........FFFFFFFFFF....................FFFF...............~.....FFFFFFFFFFF....FFF.............................~.............................HHH.....",
+      "...........FFFFFFFFF................H...FFFF...FFF........~FF....FFFFFFFFFFF.....FF...............T..............~...........................FHHHHFFF.",
+      "...........FFFFFFFFF...............HHH...FFFF.FFFFFF.....~FFFF...FFFFFFFFFFF.....................................~~...FFFFF..............HHHFFFHHHFFF.",
+      "H..........FFFFFFFFF...............HHH...FFFFFFFFFFF....~~FFFF...FFFFFFFFFFF.......T..............................~...FFFFF..............HHHFFFHHHFFFF",
+      "H..........FFFFFFFF................HHH...FFFFFFFFFFF....~.FFFF...FFFFFFFFFFHHHHHHHHH...............................~..FFFFF...............HFFFFHHHFFF.",
+      "....................................H....FFFFFFFFFFF...~~.FFF....FFFFFFFFFFHHHHHHHHH...............................~~.FFFFF..................F........",
+      ".....HH..................................FFFFFFFFFFF...~........HFFFTFFFFFFHHHHHHHHH................................~..FFFF...........................",
+      ".....HHH.................................FFFFFFFHHHH..~~........HFFFFFFFFFFHHHTHHHHH..................FF.............~.FFF..HHHH......................",
+      ".....HHHH................................FFF...HHHHH..~..........FFFFFFFFFFHHHHHHHHH.....HHH.........FFFF............~FFFHHHHHHHH.....................",
+      ".....HHHHH................................FF...HHHHH.~~..........FFFFFFFFFFHHHHHHHHH....HHHH.........FFFF.............~FHHHHHHHHHH....................",
+      ".....FHHH......................................HHHHH.~...........FFFFFFFFFFHHHHHHHHH.....HHH.........FFFF.............~~F.HHHHHHH.....................",
+      "...F.........................................FFHHH..~~...........FFFFFFFFFFF..........................F................~.....HH.......................",
+      "..FFF........................................FFFF...~.F................FFFFFFFFFFFFFFFFFFFFF............................~.............................",
+      "HFFF............................HH.................~~.F........T.......FFFFFFFFFFFFFFFFFFFFF............................~~............................",
+      "HHFF.............HHH...HH.......HHH................~...................FFFFFFFFFFFFFFFFFFFFF.............................~.....................HHHH...",
+      "HHF..............HHH...HHH......HHHH..............~~...................FFFFFFFFFFFFFFFFFFFFF..............................~...................HHHHHH..",
+      "HHF..............HHHH...H......HHHH...............T....................FFFFFFFFFFFFFFFFFFFFF..............................~~...................HHH....",
+      "HH...............HHHH...........HH................~....................FFFFFFFFFFFFFFFFFFFFF...............................~..........................",
+      ".................HHH..................FFF.......F.~....................FFFFFFFFFFFFFFFFFFFFF................................~.........................",
+      "..................H...................FFF......FFF~....................FFFFFFFFFFFFFFFFFFFFF...................F............~~........................",
+      "...................................FFFFFF......FF~~.............HHHHH..FFFFFFFFFFFFFFFFFFFFF.................FFFFFFF.........~....FHHHHH..............",
+      "..............FF...................FFFFF.......FF~..............HHHHH..FFFFFFFFFFFFFFFFFFFFF................FFFFFFFF..........~...FHHHHHH.............",
+      "...................................FFF..........F~..............HHHH...FFFFFFFFFFFFFFFFFFFFF................FFFFFFFF..........~~..FHHHHH..............",
+      "............F.....H..............................~.....................FFFFFFFFFFFFFFFFFFFFF...................................~...FFFF...............",
+      ".................HHH.............................~.............................................................................~...FFF................",
+      "................HHHHH.....................HHH....~.HH...................F......................................................~...FFF...............H",
+      "..............HHHHHHHHHHH...........HHHHHHHHH....~.HHH...F.............FFF.....................................................~...FHF..............HH",
+      "........HHH...HHHHHHHHHHHH..........HHHHHHHHH....~.HHHHHHHF............FFFF....................................................~...FHH..............HH",
+      ".........HH...HHHHHHHHHHHH..........HHHHHHHHH...~~.HHHHHFF.............FFFF....................................................~....HH..............HH",
+      "..........HH.HHHH...HHHHHH.............HHHHH....~..HHHHH.......................................................................~~...H.................",
+      "...........HHHHH.....HHH.......................H~HHHHHHH........................................................................~...H.................",
+      "............HHH...............................HH~HHHHHHH.....................FFFF.........H...........FF........................~...HH................",
+      "..............................................HH~HHHHHHH.....................FFFF........HHHH.......HHHHFFFFFFFF.......FFF......~..HHH................",
+      "......F......................................HHH~HHHHHHH.....................FFFFF......HHHHHHH.....HHHHHFFFFFFF.......FFF......~..HHH................",
+      "................................................~HHHHHH......................FFFF........HHHHH.......HHHHFFFFFFF.......FFF......~...HH..........F.....",
+      "................................................~HHH..........................FF...........................FFF.......FFFFFF.....~..............FF.....",
+      "...............................................~~HH..................................................................FFFFFFF....~............FFFFF....",
+      "......H........................................~HH.............F......................................................FF.FFF....~........HHHFFFFF.....",
+      ".....HHH...FFF......................F..........~HH..........FFFFF........................................H......................~........HHHFFFF......",
+      ".....HHHH..FFF....H................FF.........H~HH.........FFFFFFF......................................HHHHH...................~........HHHFFF.......",
+      ".....HHH...FF.......................F.........H~HH.........FFFFFF.......................................HHHHH...................~........HHHFFF.......",
+      "............................................HHH~...........FFFFFF....................................HHHH...............F.......~........HHHFF........",
+      "...................................HHHH.HHHHHH.~...........FFFFF.....................................HHHH........................~.......FHH..........",
+      "FFFF...............................HHHHHHHHHH..~...F.......HHH.F....................HH...............HHHH........................~.......FFF..........",
+      "FFF...........................HHH.HHHHHHHH..FF~~FFF.FFFF....H...FFFF...............HHH...............HHH...FF....................~........F...........",
+      "FFF..........................HHHHHHHHHHHH...FF~FFFF.FFHFF.......FFFFF..............HHH.....................FFF...................~........F..........F",
+      "FFF...........................HHHH.........FFF~FFFF..FFFF.......FFFFF..............HHH.....................FF....................~........F...........",
+      "FFF.......................................F...~FFF...FFF...........................HHH...........................................~.......FF...........",
+      "FF............................................~FFF.................................HHH...........................................~......FFF...........",
+      "....................................................................................HH................................................................",
+      "...................................................................................HHH...............................H.........................HH.....",
+      "...................................................................................HHH.............F.................H..........FF............HHHH....",
+      "................................................................................................................................FF.............HH.....",
+      ".............................................H..................................................................................FF......FFF...........",
+      "................................................................................................................................FF.....FFFF...........",
+      "................................................F......................................................................................FFFF...........",
+      "...............................................FFF.....................FFF...............................................................FFF..........",
+      "...............................................FFFF...................FFFF.............H.................................................FFF.........."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "bouillon": {
+        "x": 42200,
+        "y": 47400
+      },
+      "givonne": {
+        "x": 36600,
+        "y": 39400
+      },
+      "sedan": {
+        "x": 33000,
+        "y": 37000
+      },
+      "floing": {
+        "x": 31800,
+        "y": 39000
+      },
+      "bazeilles": {
+        "x": 35400,
+        "y": 34200
+      },
+      "charleville": {
+        "x": 17000,
+        "y": 44600
+      },
+      "donchery": {
+        "x": 28200,
+        "y": 36600
+      },
+      "wadelincourt": {
+        "x": 33400,
+        "y": 35400
+      },
+      "frenois": {
+        "x": 31800,
+        "y": 34200
+      },
+      "remilly": {
+        "x": 37000,
+        "y": 33400
+      },
+      "bulson": {
+        "x": 32200,
+        "y": 29000
+      },
+      "raucourt": {
+        "x": 33800,
+        "y": 27000
+      },
+      "maisoncelle": {
+        "x": 30600,
+        "y": 26200
+      },
+      "chemery": {
+        "x": 27000,
+        "y": 25800
+      },
+      "omicourt": {
+        "x": 25000,
+        "y": 29800
+      },
+      "vendresse": {
+        "x": 22200,
+        "y": 26600
+      },
+      "poix_terron": {
+        "x": 11800,
+        "y": 31000
+      },
+      "mouzon": {
+        "x": 42600,
+        "y": 26600
+      },
+      "la_besace": {
+        "x": 33400,
+        "y": 21800
+      },
+      "stonne": {
+        "x": 31400,
+        "y": 20200
+      },
+      "mont_dieu": {
+        "x": 27400,
+        "y": 20600
+      },
+      "tannay": {
+        "x": 25400,
+        "y": 17800
+      },
+      "le_chesne": {
+        "x": 20200,
+        "y": 16600
+      },
+      "beaumont": {
+        "x": 39400,
+        "y": 22600
+      },
+      "n_bouillon": {
+        "x": 42200,
+        "y": 55800
+      },
+      "n_charleville": {
+        "x": 17000,
+        "y": 55800
+      },
+      "w_rethel": {
+        "x": 200,
+        "y": 27000
+      },
+      "s_vouziers": {
+        "x": 18200,
+        "y": 200
+      },
+      "s_stenay": {
+        "x": 45400,
+        "y": 200
+      }
+    },
+    "edges": [
+      {
+        "from": "n_bouillon",
+        "to": "bouillon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bouillon",
+        "to": "givonne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "givonne",
+        "to": "sedan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "givonne",
+        "to": "bazeilles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sedan",
+        "to": "floing",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sedan",
+        "to": "bazeilles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "n_charleville",
+        "to": "charleville",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "charleville",
+        "to": "floing",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "charleville",
+        "to": "poix_terron",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "floing",
+        "to": "donchery",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sedan",
+        "to": "wadelincourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bazeilles",
+        "to": "remilly",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "donchery",
+        "to": "frenois",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wadelincourt",
+        "to": "frenois",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "frenois",
+        "to": "bulson",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wadelincourt",
+        "to": "remilly",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "remilly",
+        "to": "raucourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bulson",
+        "to": "maisoncelle",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "maisoncelle",
+        "to": "chemery",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bulson",
+        "to": "raucourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "raucourt",
+        "to": "la_besace",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bulson",
+        "to": "la_besace",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "donchery",
+        "to": "omicourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "omicourt",
+        "to": "chemery",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "omicourt",
+        "to": "vendresse",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chemery",
+        "to": "vendresse",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vendresse",
+        "to": "poix_terron",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "poix_terron",
+        "to": "w_rethel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vendresse",
+        "to": "le_chesne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chemery",
+        "to": "mont_dieu",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mont_dieu",
+        "to": "tannay",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "la_besace",
+        "to": "stonne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stonne",
+        "to": "tannay",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tannay",
+        "to": "le_chesne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "le_chesne",
+        "to": "s_vouziers",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stonne",
+        "to": "beaumont",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "beaumont",
+        "to": "mouzon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mouzon",
+        "to": "remilly",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "beaumont",
+        "to": "s_stenay",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "la_besace",
+        "to": "beaumont",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 48,
+    "objectives": [
+      {
+        "id": "frenois",
+        "name": "マルフェの高地(フレノワ)",
+        "x": 31800,
+        "y": 34200,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "bulson",
+        "name": "ビュルソン",
+        "x": 32200,
+        "y": 29000,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "chemery",
+        "name": "シェムリ",
+        "x": 27000,
+        "y": 25800,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "vendresse",
+        "name": "ヴァンドレス",
+        "x": 22200,
+        "y": 26600,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "stonne",
+        "name": "ストンヌ",
+        "x": 31400,
+        "y": 20200,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "le_chesne",
+        "name": "ル・シェーヌ",
+        "x": 20200,
+        "y": 16600,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "exit_west",
+        "name": "西への出口(レテル・海峡の方角)",
+        "x": 200,
+        "y": 27000,
+        "radiusM": 2500,
+        "weight": 0,
+        "initialHolder": null
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:frenois",
+            "type": "hold",
+            "objective": "frenois",
+            "points": 2
+          },
+          {
+            "id": "hold:bulson",
+            "type": "hold",
+            "objective": "bulson",
+            "points": 1
+          },
+          {
+            "id": "hold:chemery",
+            "type": "hold",
+            "objective": "chemery",
+            "points": 2
+          },
+          {
+            "id": "hold:vendresse",
+            "type": "hold",
+            "objective": "vendresse",
+            "points": 1
+          },
+          {
+            "id": "hold:stonne",
+            "type": "hold",
+            "objective": "stonne",
+            "points": 2
+          },
+          {
+            "id": "hold:le_chesne",
+            "type": "hold",
+            "objective": "le_chesne",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          },
+          {
+            "id": "exit",
+            "type": "exitShare",
+            "objectives": [
+              "exit_west"
+            ],
+            "min": 0.08,
+            "points": 3
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:chemery",
+            "exit"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:frenois"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "fr": {
+        "conditions": [
+          {
+            "id": "hold:frenois",
+            "type": "hold",
+            "objective": "frenois",
+            "points": 2
+          },
+          {
+            "id": "hold:bulson",
+            "type": "hold",
+            "objective": "bulson",
+            "points": 1
+          },
+          {
+            "id": "hold:chemery",
+            "type": "hold",
+            "objective": "chemery",
+            "points": 1
+          },
+          {
+            "id": "hold:vendresse",
+            "type": "hold",
+            "objective": "vendresse",
+            "points": 1
+          },
+          {
+            "id": "hold:stonne",
+            "type": "hold",
+            "objective": "stonne",
+            "points": 3
+          },
+          {
+            "id": "hold:le_chesne",
+            "type": "hold",
+            "objective": "le_chesne",
+            "points": 1
+          },
+          {
+            "id": "deny-exit",
+            "type": "exitShare",
+            "objectives": [
+              "exit_west"
+            ],
+            "side": "de",
+            "max": 0.03,
+            "points": 2
+          },
+          {
+            "id": "loss-ratio",
+            "type": "lossRatio",
+            "max": 1,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:frenois",
+            "hold:stonne",
+            "deny-exit"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:stonne"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 24,
+      "fr": 24
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 15,
+      "hours": 8,
+      "everyTurns": 17
+    },
+    "reinforcements": [
+      {
+        "id": "fr-3dcr-41",
+        "side": "fr",
+        "toe": "fr-b1-bn-1940",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "green",
+        "turn": 24,
+        "name": "第41戦車大隊(B1 bis)"
+      },
+      {
+        "id": "fr-3dcr-49",
+        "side": "fr",
+        "toe": "fr-b1-bn-1940",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "green",
+        "turn": 26,
+        "name": "第49戦車大隊(B1 bis)"
+      },
+      {
+        "id": "fr-3dcr-42",
+        "side": "fr",
+        "toe": "fr-h39-bn-1940",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "green",
+        "turn": 24,
+        "name": "第42戦車大隊(H39)"
+      },
+      {
+        "id": "fr-3dcr-45",
+        "side": "fr",
+        "toe": "fr-h39-bn-1940",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "green",
+        "turn": 26,
+        "name": "第45戦車大隊(H39)"
+      },
+      {
+        "id": "fr-3dcr-16bcp",
+        "side": "fr",
+        "toe": "fr-ir-1940",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.4,
+        "turn": 25,
+        "name": "第16猟兵大隊"
+      },
+      {
+        "id": "fr-3dcr-arty",
+        "side": "fr",
+        "toe": "fr-art-grp-75",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "turn": 27,
+        "name": "第3予備機甲師団砲兵"
+      },
+      {
+        "id": "fr-3dim-51",
+        "side": "fr",
+        "toe": "fr-ir-1940",
+        "x": 45400,
+        "y": 200,
+        "facing": 330,
+        "formation": "column",
+        "training": "regular",
+        "turn": 28,
+        "name": "第51歩兵連隊"
+      },
+      {
+        "id": "fr-3dim-67",
+        "side": "fr",
+        "toe": "fr-ir-1940",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "regular",
+        "turn": 29,
+        "name": "第67歩兵連隊"
+      },
+      {
+        "id": "fr-3dim-91",
+        "side": "fr",
+        "toe": "fr-ir-1940",
+        "x": 45400,
+        "y": 200,
+        "facing": 330,
+        "formation": "column",
+        "training": "regular",
+        "turn": 34,
+        "name": "第91歩兵連隊"
+      },
+      {
+        "id": "fr-3dim-arty",
+        "side": "fr",
+        "toe": "fr-art-grp-75",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "turn": 34,
+        "name": "第3自動車化歩兵師団砲兵"
+      },
+      {
+        "id": "fr-5dlc",
+        "side": "fr",
+        "toe": "fr-s35-sqn-grp-1940",
+        "x": 200,
+        "y": 27000,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.6,
+        "turn": 21,
+        "name": "第5軽騎兵師団の機械化騎兵"
+      },
+      {
+        "id": "fr-spahi",
+        "side": "fr",
+        "toe": "fr-ir-1940",
+        "x": 200,
+        "y": 27000,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.6,
+        "turn": 23,
+        "name": "第3スパヒ旅団"
+      },
+      {
+        "id": "de-29mot-15",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "turn": 21,
+        "name": "第29自動車化歩兵師団の第15連隊"
+      },
+      {
+        "id": "de-29mot-71",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "turn": 23,
+        "name": "第29自動車化歩兵師団の第71連隊"
+      },
+      {
+        "id": "de-29mot-arty",
+        "side": "de",
+        "toe": "de-art-abt-lefh18",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "formation": "column",
+        "turn": 25,
+        "name": "第29自動車化歩兵師団砲兵"
+      },
+      {
+        "id": "de-xiv-a",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "turn": 34,
+        "name": "第14自動車化軍団の歩兵連隊(第2の師団)"
+      },
+      {
+        "id": "de-xiv-b",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "turn": 36,
+        "name": "第14自動車化軍団の歩兵連隊(第2の師団)"
+      },
+      {
+        "id": "de-xiv-arty",
+        "side": "de",
+        "toe": "de-art-abt-sfh18",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "formation": "column",
+        "turn": 36,
+        "name": "第14自動車化軍団砲兵"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "de-luftflotte3",
+        "side": "de",
+        "name": "第2・第8航空軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jg",
+            "name": "戦闘機(Bf 109)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 130
+          },
+          {
+            "id": "stg",
+            "name": "急降下爆撃機(Ju 87)",
+            "toe": "gen_air_dive_bomber",
+            "base": "b1",
+            "aircraft": 300
+          },
+          {
+            "id": "kg",
+            "name": "爆撃機(Do 17 ほか)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 150
+          }
+        ],
+        "allotment": {
+          "min": 0.5,
+          "max": 0.8
+        },
+        "notes": "機数はアニューの第8航空軍団と同じ仮置き。13日のセダンの急降下爆撃の出撃数・機数は TODO(要裏取り)"
+      },
+      {
+        "id": "fr-zoan",
+        "side": "fr",
+        "name": "仏 北東空軍・英 前進航空打撃部隊",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "gc",
+            "name": "戦闘機",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "gb",
+            "name": "爆撃機(バトル・LeO 451 ほか)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 60
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "14日に連合の爆撃機がセダンの橋を攻めて大きな損害を出した(機数・出撃数は TODO(要裏取り))。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "de-1pz-pz1",
+      "side": "de",
+      "toe": "de-pz-abt-1940",
+      "x": 33800,
+      "y": 40600,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1戦車連隊"
+    },
+    {
+      "id": "de-1pz-pz2",
+      "side": "de",
+      "toe": "de-pz-abt-1940",
+      "x": 35400,
+      "y": 41800,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第2戦車連隊"
+    },
+    {
+      "id": "de-1pz-sr1",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 33000,
+      "y": 38600,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1狙撃兵連隊"
+    },
+    {
+      "id": "de-1pz-k1",
+      "side": "de",
+      "toe": "de-recon-coy",
+      "x": 34600,
+      "y": 39800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1オートバイ狙撃兵大隊"
+    },
+    {
+      "id": "de-gd",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 31400,
+      "y": 39000,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "グロースドイッチュラント歩兵連隊"
+    },
+    {
+      "id": "de-1pz-arty",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 32600,
+      "y": 40600,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第1装甲師団砲兵"
+    },
+    {
+      "id": "de-2pz-pz3",
+      "side": "de",
+      "toe": "de-pz-abt-1940",
+      "x": 27800,
+      "y": 43000,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第3戦車連隊"
+    },
+    {
+      "id": "de-2pz-pz4",
+      "side": "de",
+      "toe": "de-pz-abt-1940",
+      "x": 29400,
+      "y": 44600,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第4戦車連隊"
+    },
+    {
+      "id": "de-2pz-sr2",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 28600,
+      "y": 39000,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第2狙撃兵連隊"
+    },
+    {
+      "id": "de-2pz-k2",
+      "side": "de",
+      "toe": "de-recon-coy",
+      "x": 26200,
+      "y": 41400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第2オートバイ狙撃兵大隊"
+    },
+    {
+      "id": "de-2pz-arty",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 29800,
+      "y": 41800,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第2装甲師団砲兵"
+    },
+    {
+      "id": "de-10pz-pz7",
+      "side": "de",
+      "toe": "de-pz-abt-1940",
+      "x": 37800,
+      "y": 37400,
+      "facing": 200,
+      "formation": "column",
+      "training": "regular",
+      "name": "第7戦車連隊"
+    },
+    {
+      "id": "de-10pz-pz8",
+      "side": "de",
+      "toe": "de-pz-abt-1940",
+      "x": 39400,
+      "y": 39000,
+      "facing": 200,
+      "formation": "column",
+      "training": "regular",
+      "name": "第8戦車連隊"
+    },
+    {
+      "id": "de-10pz-sr69",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 34600,
+      "y": 35800,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第69狙撃兵連隊"
+    },
+    {
+      "id": "de-10pz-sr86",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 36200,
+      "y": 35000,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第86狙撃兵連隊"
+    },
+    {
+      "id": "de-10pz-arty",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 36200,
+      "y": 37400,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "第10装甲師団砲兵"
+    },
+    {
+      "id": "de-19-arty",
+      "side": "de",
+      "toe": "de-art-abt-sfh18",
+      "x": 31400,
+      "y": 41400,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第19軍団砲兵"
+    },
+    {
+      "id": "de-19-flak",
+      "side": "de",
+      "toe": "de-flak88-bty-1940",
+      "x": 30200,
+      "y": 39800,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "高射砲(8.8cm。対地にも使った)"
+    },
+    {
+      "id": "fr-55-147a",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 29400,
+      "y": 35800,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第147要塞歩兵連隊(西)",
+      "entrenchment": 3
+    },
+    {
+      "id": "fr-55-147b",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 32200,
+      "y": 35000,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第147要塞歩兵連隊(東)",
+      "entrenchment": 3
+    },
+    {
+      "id": "fr-55-331",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 31000,
+      "y": 33000,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第331歩兵連隊(マルフェ)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-55-295",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 31400,
+      "y": 29400,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第295歩兵連隊(ビュルソン)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-55-arty",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 30200,
+      "y": 30200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第55歩兵師団砲兵"
+    },
+    {
+      "id": "fr-10-arty",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 33400,
+      "y": 28600,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第10軍団砲兵"
+    },
+    {
+      "id": "fr-71-a",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 35400,
+      "y": 33800,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第71歩兵師団の連隊(ワドランクールの東)",
+      "entrenchment": 3
+    },
+    {
+      "id": "fr-71-b",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 38600,
+      "y": 31400,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第71歩兵師団の連隊(レミイ)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-71-c",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 41400,
+      "y": 27400,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第71歩兵師団の連隊(ムーゾンの西)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-71-arty",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 37400,
+      "y": 28200,
+      "facing": 330,
+      "formation": "deployed",
+      "name": "第71歩兵師団砲兵"
+    },
+    {
+      "id": "fr-213",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 25800,
+      "y": 24600,
+      "facing": 20,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第213歩兵連隊"
+    },
+    {
+      "id": "fr-205",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 33800,
+      "y": 24200,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第205歩兵連隊"
+    },
+    {
+      "id": "fr-7bcc",
+      "side": "fr",
+      "toe": "fr-h39-bn-1940",
+      "x": 27000,
+      "y": 25000,
+      "facing": 20,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第7戦車大隊(FCM 36)"
+    },
+    {
+      "id": "fr-4bcc",
+      "side": "fr",
+      "toe": "fr-h39-bn-1940",
+      "x": 34600,
+      "y": 23400,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第4戦車大隊(R35)"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-bouillon",
+      "side": "de",
+      "nodeId": "givonne",
+      "ammoT": 900,
+      "fuelT": 300
+    },
+    {
+      "id": "de-charleville",
+      "side": "de",
+      "nodeId": "n_charleville",
+      "ammoT": 500,
+      "fuelT": 150
+    },
+    {
+      "id": "fr-vouziers",
+      "side": "fr",
+      "nodeId": "s_vouziers",
+      "ammoT": 900,
+      "fuelT": 250
+    },
+    {
+      "id": "fr-stenay",
+      "side": "fr",
+      "nodeId": "s_stenay",
+      "ammoT": 600,
+      "fuelT": 150
+    },
+    {
+      "id": "fr-rethel",
+      "side": "fr",
+      "nodeId": "w_rethel",
+      "ammoT": 400,
+      "fuelT": 100
+    }
+  ],
+  "formations": {
+    "de-a": {
+      "name": "A軍集団",
+      "side": "de",
+      "units": []
+    },
+    "de-19k": {
+      "name": "第19軍団",
+      "side": "de",
+      "parent": "de-a",
+      "units": [
+        "de-19-arty",
+        "de-19-flak"
+      ]
+    },
+    "de-1pzd": {
+      "name": "第1装甲師団",
+      "side": "de",
+      "parent": "de-19k",
+      "units": [
+        "de-1pz-pz1",
+        "de-1pz-pz2",
+        "de-1pz-sr1",
+        "de-1pz-k1",
+        "de-gd",
+        "de-1pz-arty"
+      ]
+    },
+    "de-2pzd": {
+      "name": "第2装甲師団",
+      "side": "de",
+      "parent": "de-19k",
+      "units": [
+        "de-2pz-pz3",
+        "de-2pz-pz4",
+        "de-2pz-sr2",
+        "de-2pz-k2",
+        "de-2pz-arty"
+      ]
+    },
+    "de-10pzd": {
+      "name": "第10装甲師団",
+      "side": "de",
+      "parent": "de-19k",
+      "units": [
+        "de-10pz-pz7",
+        "de-10pz-pz8",
+        "de-10pz-sr69",
+        "de-10pz-sr86",
+        "de-10pz-arty"
+      ]
+    },
+    "de-xivk": {
+      "name": "第14自動車化軍団",
+      "side": "de",
+      "parent": "de-a",
+      "units": [
+        "de-29mot-15",
+        "de-29mot-71",
+        "de-29mot-arty",
+        "de-xiv-a",
+        "de-xiv-b",
+        "de-xiv-arty"
+      ]
+    },
+    "fr-2a": {
+      "name": "第2軍",
+      "side": "fr",
+      "units": []
+    },
+    "fr-10k": {
+      "name": "第10軍団",
+      "side": "fr",
+      "parent": "fr-2a",
+      "units": []
+    },
+    "fr-55di": {
+      "name": "第55歩兵師団",
+      "side": "fr",
+      "parent": "fr-10k",
+      "units": [
+        "fr-55-147a",
+        "fr-55-147b",
+        "fr-55-331",
+        "fr-55-295",
+        "fr-55-arty",
+        "fr-10-arty"
+      ]
+    },
+    "fr-71di": {
+      "name": "第71歩兵師団",
+      "side": "fr",
+      "parent": "fr-10k",
+      "units": [
+        "fr-71-a",
+        "fr-71-b",
+        "fr-71-c",
+        "fr-71-arty"
+      ]
+    },
+    "fr-10res": {
+      "name": "第10軍団の予備",
+      "side": "fr",
+      "parent": "fr-10k",
+      "units": [
+        "fr-213",
+        "fr-205",
+        "fr-7bcc",
+        "fr-4bcc"
+      ]
+    },
+    "fr-21k": {
+      "name": "第21軍団",
+      "side": "fr",
+      "parent": "fr-2a",
+      "units": []
+    },
+    "fr-3dcr": {
+      "name": "第3予備機甲師団",
+      "side": "fr",
+      "parent": "fr-21k",
+      "units": [
+        "fr-3dcr-41",
+        "fr-3dcr-49",
+        "fr-3dcr-42",
+        "fr-3dcr-45",
+        "fr-3dcr-16bcp",
+        "fr-3dcr-arty"
+      ]
+    },
+    "fr-3dim": {
+      "name": "第3自動車化歩兵師団",
+      "side": "fr",
+      "parent": "fr-21k",
+      "units": [
+        "fr-3dim-51",
+        "fr-3dim-67",
+        "fr-3dim-91",
+        "fr-3dim-arty"
+      ]
+    },
+    "fr-west": {
+      "name": "西の騎兵",
+      "side": "fr",
+      "parent": "fr-2a",
+      "units": [
+        "fr-5dlc",
+        "fr-spahi"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "de-1pz",
+      "side": "de",
+      "name": "第1装甲師団とグロースドイッチュラント(セダン)",
+      "formations": [
+        "de-1pzd",
+        "de-19k"
+      ]
+    },
+    {
+      "id": "de-2pz",
+      "side": "de",
+      "name": "第2装甲師団(ドンシェリ)",
+      "formations": [
+        "de-2pzd"
+      ]
+    },
+    {
+      "id": "de-10pz",
+      "side": "de",
+      "name": "第10装甲師団(ワドランクール〜ストンヌ)",
+      "formations": [
+        "de-10pzd"
+      ]
+    },
+    {
+      "id": "de-xiv",
+      "side": "de",
+      "name": "第14自動車化軍団(後続)",
+      "formations": [
+        "de-xivk"
+      ]
+    },
+    {
+      "id": "fr-55",
+      "side": "fr",
+      "name": "第55歩兵師団と第10軍団砲兵(セダンの正面)",
+      "formations": [
+        "fr-55di"
+      ]
+    },
+    {
+      "id": "fr-71",
+      "side": "fr",
+      "name": "第71歩兵師団と第10軍団の予備(反撃)",
+      "formations": [
+        "fr-71di",
+        "fr-10res"
+      ]
+    },
+    {
+      "id": "fr-3dcr",
+      "side": "fr",
+      "name": "第3予備機甲師団と西の騎兵",
+      "formations": [
+        "fr-3dcr",
+        "fr-west"
+      ]
+    },
+    {
+      "id": "fr-3dim",
+      "side": "fr",
+      "name": "第3自動車化歩兵師団(ストンヌ)",
+      "formations": [
+        "fr-3dim"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "decisive",
+    "summary": "独軍は13日の夕方にマース川を渡ってマルフェの高地を取り、14日にビュルソン・シェムリで仏の反撃を退けた。グデーリアンは西へ向きを変えて海峡へ走り、第10装甲師団とグロースドイッチュラントはストンヌで仏第3予備機甲師団・第3自動車化歩兵師団と戦った。"
+  }
+}
