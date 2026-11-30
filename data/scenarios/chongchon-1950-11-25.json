@@ -1,0 +1,1438 @@
+{
+  "id": "chongchon-1950-11-25",
+  "name": "清川江の戦い 1950年11月25〜27日(4人用・大地図 v0・概略図)",
+  "description": "朝鮮戦争。国連軍の「クリスマスまでに帰る」攻勢の2日目の夕方、中国人民志願軍の第13兵団が山伝いに夜襲をかける。米第2・第25歩兵師団は清川江の谷に、韓国第2軍団は右翼の徳川にいる。第38軍が徳川を破れば、軍隅里の後ろ(順川への道)が危うい。60×55kmの山地に両軍あわせて約50の連隊。夜は暗い時間として1時間ごとに解く。両軍とも4つの指揮区分に分けてあり、4人までで遊べる。史実では韓国第2軍団が崩れ、第8軍は清川江から退き、第2歩兵師団は30日に軍隅里の南の道で大きな損害を受けた。",
+  "notes": "4人用・大地図 v0(ユーザー判断)。地名の位置・川・山は概略(起伏と森は自動で敷いた)、連隊の位置・戦力・時刻の多くは TODO(要裏取り)。韓国軍・トルコ旅団は汎用の歩兵連隊、志願軍の師団は2〜3部隊で表した。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/chongchon-1950-11.md。作り直しは tools/scenarios/build_chongchon_1950_11_25.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "su",
+      "korea-north",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "su",
+      "korea-north",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "un",
+      "name": "国連軍",
+      "nation": "us"
+    },
+    {
+      "id": "cn",
+      "name": "中国人民志願軍",
+      "nation": "cn"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 16,
+    "startDate": "1950-11-25"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "~": "river"
+    },
+    "rows": [
+      "HH.......HHHHHHHHHHHHHHH.HHH............F.................................H...FHHH....HHHHHH..................H......~.....HHHHH.....................F",
+      "HH.......HHHHHHHHHHHHHHH.HH....HH.............................................HHHHHHHHHHHHHH................HHHH....~......HHHH......HHHH............F",
+      "HH......HHHHHHHHHHHHHHHH.HH.FFFF........F....................................HHHHHHHHHHHHHHH................HHHH...~.......HHHHH......HHH............F",
+      "HHH.....HHHHHHHHHHHHHHH...H.FFFF........F.......................HHH...........HHHHHHHHHHHHHH............H...HH....~....FF..HHHHH......HH.HH.........FF",
+      "HH.......HHHHHHHHHHHHHHHHHHHFFFF.................................HH..........HHH....HHHHHHHH................H....~.....FF..HHHHH..........HH.........F",
+      "HH.......HHHHHHHHHHHHHHHHHHHFFFF..................HHHHHH.........HH........HHH........HHHHHH.......FFF..FFF.....~...H..FFF.HHHH...........HHH........F",
+      "H....FF......HHHHHHHHHHHHHHHHFFFF.................HHHHHHH................HHHH.................FFFFFFFFFFHHFF...~...HHF.....HHHHH..........HHF.........",
+      "..HFFHHHH......FHHHHHHHHHHHHHFFFF...........FF....HHHHHHF................HHHH.................FFFFFFFFFFHHFFH.~...HHH......HHHHHH.........H.F.........",
+      "...HHHF......FFFF..HHHHHHHHHHHFFF...........FFF..HHHHHHHH.................HHH.................FFFFFFFFFFHHH..~...HHHH......HHHHHH.........HHF.........",
+      "...HHF.......FHFFF.HHH.HHHHHHHHFFF..........FFF.HHHHHH.HH..............HH.....................HFFFFFFFFFFHH.~....HHHH......HHHHHH......HHH.HH.........",
+      "...HHHH.....FFFFF..HHH.....HHHHHFFFFF.......FF..H...........H.F.........HHHH.HHHH.............HH.FFFFFFFHHH~................HH.......HHHHH............",
+      "...HHHHH..HFFFFFF..H.H......HHHHHFFFF..HHH...HHH...........HHHFF.FF......HHHHHHHH.........F...HHHHHFFFFHHH~..........................HHHHH............",
+      "...HHHHH.FHFFFFFF..HHH......HHHHHFFFF..HHHHH...HH..........HHHFFFFFF.HHHHHHHHHHHHH.......FF..HHHHHFFFFFHH~H..........................HHHHH............",
+      "....HHH..HHHFFFF....HH......HHHHFFFFF...HHHH..FHHHH........FFFFFFFF..HHHHHHHHHHHHH.FFF.........HH.FFFF.~~HHF.........................HHHHH............",
+      "....H...HHHHHFFF....HH.......HHH..........HHHHHHHHH..........FFFFF...HHHHHHHHHHHHH.FFF.....FF.........~~HHHF.......HHH...............HHHHH............",
+      "..HHH..HHHHHHH......HHHHHHHH..HH........FFFHHHHHHHHHH..................HHHHHHHH....FFF..FFFFF........~~HHHHH...FFHHHHHHHH.........H...HHHH......F.....",
+      "HHHH....HHHHHHH.......HHHHHHHHH.......FFFFHHHHHHHHHH.................HHHHHHHHH.....FFFFFF...........~~HHHHHH.FFFFHHHHHHHHH..FFF...H..HHHHF.FF.........",
+      "HHHH....HHHHHHHHH.....HHHHHHHHHF......FFFFHHHHHHHHHH.................HHHHHHHHH.....FFFFFF.....FF...~~.HHHHHHHF.FFHHHHHHHHH..FFF.....HHHHFFFFFF..HHHH..",
+      "HHHH....HHHHHH.HH......HHHHHHHHH.......FFFHHHHHHHHHHH.................HHHHHHHH......FFFFF....FFF..~~..HHHHHHH..FFFHHHHHHHH..FFF......HHHFF.FFF...HHH..",
+      "HHH.....HHHHH..HHHHHH....HHHHHHHH.........HHHHHHHHHHHH.....................HHH........FFFFFFFFFF.~~...HHHHHHH......HHHHHHH......H.....HHFHH.FF....HH..",
+      "H........FHHHHHHHHHHHHH...H..HHHH........HHH.FHHHHHHHHHHHH.HHHH............HH..........FFFFFFFFF~~....HHHHHH..........HHHH............FHHHHHHH........",
+      "H........FF.HHHHHHHHHHH........HH.......HHH.....HHHHHHHHHHHHHHHH......F.................FFFFFFF~~.....HHHHHH.............HH...........FFHHHHHH........",
+      "FF.......FF.HHHHHHHHHHH......HHHH......HHHH.....HHHHHHHHHHHHHHHH........................FFFFFF~~HHHHHHHHHHHH..........................FFFHHHHHH.......",
+      "FFH.......F.HHHHHHHHHH........HH.......HHHH.....HHHHHHHHHHHHHH..........................FFFFF~~HHHHHHHHHHHHHH.........................HFF.HHHHH.......",
+      "......HH....HHHHHHHHHH.................HHHH.....HHHHHHHHHHHHHH..........................FFFF~~.HHHHHHHHHHHHHH.............................HHHHH.......",
+      "HH.HHHHHH....HHHHHHFFF......H......HHH...HHH...HHHHHHH..HHHH.........HHHHHHHH.......F...FFF~~...HHHHHHHHHHFHH.........F.....H...HHHHH.....HHHHH.......",
+      "HHHHHHHH....HHHHHH.FFFF...........HHHH....HHH..HHHHHH................HHHHHHHH..........FFF~~....HHHHHHHHHHF.H.........FF...HHHHHHHHHH.....HHHHH.......",
+      ".HHHHHHH....HHHHHH.FFFF..........HHHH.....HHHH.HHHHH........H........HHHHHHHH.........FF.~~F...HHHHHHHHHHF.................HHHHHHHHHH.....HHHHH......~",
+      ".HHHHHHH....HHHHHH.FFFF..........HHHH......HHHHHHHHH........H........HHHHHHHH.........FF~FF.....HHHHHHHHHHH................HHHHHHHHH......HHHHH.....~~",
+      "....F..HH...HHHHH..FFF........H...HH..........HHHHHH.......HH.........HHHHHHHH.........F~F........HHF...HHH.........HHHH..HHHHHHHHHH.....HHHHH......~.",
+      "........HHHHHHHHH..FFFF.......H.............................H..........HHHHHHHHHHH..H..~..........................HHHHHHHHHHHHHHHHHHHHHH.HH.F.......~.",
+      ".........HHHHH..H..FFFF...F...H........HHHH.......................FFFFFHHHHHHHHHHH.HH.~~....F..FFF..............HHHHHHHHHHHHHHHHHHHHHHHHHH.FFFF...F~~.",
+      "........HHHHH.......FFFF.FF...H........HHHHH......................FFFFFFHHHHHHHHHHHHHH~......FFFFF...........FFFHHHHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFFF~FF",
+      "........HHHHH.......HHF...F..HHH.......HHHHH.........................FFF.HHHHHHHHH.HH~~......FFF.............FF.HHHHHHHHHHHHHHHHHHHHHHHHFFF..FFFFF.~..",
+      ".H......HHHHH................HHH.......HHHH..........................FFF.HHHHHHHHH.HH~H..........................HHHHHHHHHHHHHHHHHHHHHHHFFFFFFFFFF~~..",
+      "HHHH....HHHHH...H............HH...................HH............HHHHHFF..HHHHHHHHH.H~~H...H.................F....HHHHHHFF.HHHHHH.FFF.HHH...FFFFFFF~..H",
+      "HHH.....HHHH................HHHHH...............HHHHH.......FF.HHHHHHFFF.HHHHHHHHH..~HHH.HHH....................FFHHFFFFFFHHHHHH.FFF..HHH.FFFFFFFF~.HH",
+      "HHH.....HHHH..H...HHHHH.....HHHHH......HHH......HHHHH.......FFHHHHHHHFFFFHHHHHHHHH.~HHHHHHHHH.............F.....FF.FFFFFFFHHHHHH.FFF..HHH.FFFFFFF~FHHH",
+      "HH......HHHH......H...H.....HHHHH...H..HHH......HHHHH.......F..HHHHHFFFF.HHHHHHHH..~.....HHHHH...........FF.....FFFFFFFFFFHHHHHH..F...HHH......FF~FHHH",
+      "HH......HHHHH.....H.........HHHH....HHHH.........HHH...........HHHHH.FF....HHHH...~........HHHHHHHH.....FFFFF...FFFHHHFFFFHHHHH......HHH........H~HHHH",
+      "HH..FF..HHHH.................HHHH.....H...........H.FFF........HHHH.........H....~~......HHHHHHHHHF......FFFFF.FHHHHHHHHHHHHHHH......HHHH.......~HHHHH",
+      "HH.FFFFFHHHH........FF.......HHHHHH................FFFFFH.......HHH..............~......HHHHHHHHHHFFFFF...FFFFFHHHHHHHHHHHH..........HHHHH.....H~HHHHH",
+      "HH.FFFFF...........FFF.......HHHHH...............F.FFFFFFF......HHHH............~~.......HHHHHHHHHHFFFFFFFFFFFFFHHHHHHHHHHHH........HHHHHH.....~~HHHHH",
+      "HHH..FF.H.....H...FFFF.FFF...HHH...................FFFFFFF......HHHH............~.........HHHHHHHHHFFFFFFF...FFFF.HHHHHHHHHHH...HH.HHHHHHH.....~HHHHHH",
+      "HHH.................HHH.FF...HHH.HHHH...............FFFFF......HHHHH...........~..............HHHHH...FF.....FF...HHHHHHHHHHH...HHHHHHHHHH....H~HHHHHH",
+      "HHHHHHH........HHHHHHHH..FF.....HHHHHH.HHH....................HHHHHH...........~..H..HHHH.......HHHH.HH.............FF.HHH......HHHHHHHHHHHHHH~~HHHHHH",
+      "HHHHHHHH.....HHHHHHHHHHHHHF......HHHHHHHHH..................HHHHHHHH..........~......HH...........HHHHHH.F.................HHHHHHHHHHHHHHHHHHH~HHHHHFF",
+      "HHHH.HHH.....HHHHHHHHHHHHHH......HHHHHHHHHH.FFF.......F....HHHHHHHHH..........~.......H...........HHHHHHHF.................HHHHHHHHHHHH..HHHHH~HHHHH.F",
+      "HHHHHHH.....HHHHHHHHHHHHHHH......HHHHHHHHHHFFFF..............HHHHHHH.........~....................HHHHHHFF................HHHHHHHHHHHHHHHHHHH~~HHHHH.F",
+      ".HHHH......HH......HHHHH..H.....HHHHHHHHHHHFFFFF...............HHHHH........~~..H........HH........HHHH...................HHHHHHHHHHHHHHHH.HH~HHHH....",
+      "....H.......H......HHH.......HHHHHHHHHHHHHHHHHH.......FFF...............H...~........HHHHHHHHHHHHHHHHH......HHH.....FF.....HHHHHHHHHHH.....HH~HHH.....",
+      "....HFF.....H.......H.......HHHHHHHHHHHHHHHHHHHH......FFF...HHH....FFFF...H~~.....HH.HHHHHHHHHHHHHH.........HHHH...FFFF....HHHHHHHHHH......H~H........",
+      "...FFFF.............H.......HHHHHHHHHHHHHHHHHHHHH.....FFFFH.......FFFF..T.H~.......HHHHHHHHHHHHHHHHH.........HHHH..FFFF....HHHHHHHHHHF......~.........",
+      "..FFFFFF.HHH......HHH......HHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFH.......FFF.H...~~..HHHH.HHHHHHHHHHHHHHHHHHHH.......HHH..........HHHHHHHHHH...H...~.........",
+      "..FFFFFF..H.......H.........HHHHHHHHHHHHH...HHHH....HHHH.............F...H~HHHHH...HHHHHHHHHHHHHHHHHH.........HH.......HHHHHHHHHHHHHH......~..........",
+      "...FFFFF.....HHHHHH...HHH....HHHHHHH......T.HHH.....HHHHH............FFFFH~HHHH...HHHHHHHH...HHHHHHHF........HHH.T...HHHHHHHHHHHHHHHHH.....~H...HHHHHH",
+      "...FFFF......HHHHHHHHHHHHH......H...................HHHHH............FFF.~HHHHHHHHHHHHHHH....HHHHHHHFFHHHHHHHHFH......HHHHHHHHHHHHHHHH.HHHH~HH.HHHHHHH",
+      "....FF......HH...HHHHH.HHH......H....................HHHH............FFF.~HHHHHHHHHHHHHHH...HHHHHHHFFHHHHHHHHHFFF.....HHHHHHHHHHHHHHHHHHHH~HHHHHHHHHHH",
+      "...FFF......HHHHHHHHHH.HHH........................FF.HHHH............FF.~~HHHHHHHHHHHHHHH....HHHHHFFFFHHHHHHHHHH......HHHHHHHHHHHHHHHHHHHH~HHH.HHHHHHH",
+      "...FFFF...HHHH..H.......HH.HH...............HH..FFFF..HHH.............F.~HHHHHHHHHHHHHHHH.....FF......HHHHHHHHHH......HHHHHHHHHHHHHHHH.HHH~.H......HHH",
+      "HHHFFF..................HHHHH...............HHHHFFFFF..............HHHHH~HHHHHHHHHHHHHHHHHH....F......HHHHHHHHHHH.....HHHHHHHH..H...H....~~..........H",
+      "HHHFFF....F.............HHHH.HHH..........FFHHHHF..FF............HHHHHH~..H..HHHHHHHHHHHHHHH...FF.....HHHHHHHHHHHFFFFFHHHHHHHH...........~............",
+      "HHHFFF..FFF.............HHHH.HHHH.........FHHHHHFF.FFF......F....HHHHHH~H....HHHHHHHHHHHHHHH....F.....HHHHHHHHHHH....FHHHHHHHH...........~............",
+      "HH.FFF.FFF..............HHHH..HHH.........FHHHHFF...FFF.....FFFFFHHHHH~~H....HHHHHHHHHHHHHHH..........HHHHHHHHHHH.....HHHHHH.HH...F......~............",
+      "HH..FF..................HHHHF.............FFHHFFF...F..HHH.FHHHHHHHHHH~HH.....HHHHHHHHHHHHHHH............HHHHHHHH.....HHHHHHHHHH.FFF..HH~.............",
+      "H.......................HHHHF.............FFHF.........HHHHHHHHHHHHHHH~HH.....HH.HHH...HHHHHHHHH.HH.........FHHHH....HHHHHHHHHHHHFFFFHHH~HH...HHHH....",
+      "......................HHHHHFF.............FFFF.......HHHHHHHHHHHHHHHH~~HH.........FFFF.HHHHHHHHHHH..........FHHH.....HHHHHHHHHHHHHFHHHHH~HHHHHHHHHH...",
+      "..F.................HHHHFFFFF..............FFF......HHHHHHHHHHHHHHHHH~H...........FFFFFHHHHHHHHHHH.FF.H.....FFHH......HHHHHHHHHHHHHHHHHH~HHHHH...HH...",
+      "...................HHHH.FFFF................FF.......HHHHHHHHHHHHHHHH~.............FFFFHHHHHHHHHH..FF........HHHH.....HHHHHHHHHHHHHHHHH~HHHHHF.HHHH...",
+      "...................HHH..HFF...........H.....FF.......HHHHHHHHHHHHHHH~H..............F..HHHHHHHHHH.FFFF.......HHHHH....HHHH.HHHHHHHHHHHH~HH..FF.HHHHH..",
+      ".......HHHHH......HHHHHHHHF.......HHHHHHH..HHHHH....HHHHHHHHHHHH...H~HHHHH..................HHHHHFFFFF........HHH...........HFF.HHHHHHH~HFFFFFFHHHH...",
+      ".....HHHHHHH..FFF.HHHHHHHHF......HHHHHHHHHHHHHHHH..HHHHHHHH..HH....~~HHHHHHH.HHHH............HHHHF............H.........F....FF...H..H~~HFFFFFFFHHH...",
+      "....HHHHHHHH.FFFF.HHHHHHHHH......HHHHHHHHHHHHHHHHHHHHHHHHHH..HH....~.HHHHHHH.HHHH............HHHHF............H.........F....F....H..H~HHFFFFFFFHHH...",
+      "...HHHHHHHHHHFFFF.HHHHHHHHHH.....HHHHHHH.HHHHHHHHHHHHHHHHHH..HH....~.HHHHHHH.HHHHH............FHHF..F.......HHH...................HHHH~HFFFFFFFFHHHF..",
+      "...HHHHHHHHHHHFFFF.HHHHHHHHH......HHHHHH.HHHHHHHHHHHHHHHHHHH.HH...~H.HHHHHHHHHHHHHH...........HHH.F.........H................HHH....HH~HHH......HHHH..",
+      "...HHHHHHHHHHHHHHF..HFF.HH..........HHH....HHHHHHHHHHH.HHHHH..HH.H~H..FFFHHHHHHHHHHH.HH.......HH..F........HH.........HHH...HHHHH...H~HHHHHH.....HHH..",
+      "...HHHHHHHHHHHHFFFFFFF................H....HHHHHHHHHHH.HHHHH.HHHH~~HHFFFFHHHHHHHHHHHHHHHHHFFHHHHH..FF.....H...........HHHHHHHHHH....H~HHHHHHHHHH......",
+      "...HHHHHHHHHHH.FFFFFFF..F.H...F.......HH..HHHHHH.HHHHHH..HHH.HHHH~HHHFFFFHHHHHHHHHHHHHHHHHHHHHHHHH.FF.....H............HHHHH.HH.....H~HHHHHHHHHH......",
+      "...HHHHHHHHHHHH.F..FFFFFF.............HH...HHHHH....HHH..HHH.HHHH~HHHFFFFHHHHHHHHHHHHHHHHHHHHHHHH..FF....HH............HHHHHHHH...FF~~HHHHHHHHHH......",
+      "..HHHHHHHHHHHHH......FFF...........HHHH......HH............HHHHH~HHH....FHHHHHHHHHHHHHHHHH.HHHHHH.FFF...HHHH...............HHHHH....~F..HHHHHHHH......",
+      "HHHHHHHHHH.HHHHHF............HH..HHHH......FF.............HHHHH.~.......F.HHHHHHHHHHHHHHHHHHHH..HFFF...HHHHH.HHH..H.......HHHH..F.T.~FFFF.HHHHHH......",
+      "HHHHHH..H..HHHHHFFF.......F.HHHH.HHH.....FFFFF............HHHHH~........F..FHHHH.HHHHHHHHHHHH..FFFF....HHHHHHHHHHHH...H...HHHFFFF...~.FFFFHHHHHH......",
+      "HHHHHHH.......FFF............HHHHHHHH....FFFFFF...........HHHH~~.........FFFHH...HHHHHHHHHHHHHFFFFF....HHHHHHHHHH....HH.....H....HH.~FFFFFHHHHHHF.....",
+      "HHHHHHHH.....FFFHH............HHHHHH.........FF...........HHH~~..........FFFHF..F.HHHHHHHHHHHHFFF......HHHHHHHHHH...HHHHH.F.....HHHH~FFF.FHHHHHHF.....",
+      "HHHHHHHH.HH...HHHH.........HHHHHHHHHHHH......FF...........HHH~H...........FF....F.....HHHHHHHH..H......HHHHHHHHHH..HHHHHHH......HHHH~.....HHHHHH...HH.",
+      "HHHHHHHHHHHHHHHHHH.....HHHHHHHHH....HHHHHHH...F...F...FF.HHH~HH.FF.FFFF.H.......F..........HH..HHHHHHHHHHHHHHHHHH..HHHFHHH..F....HHH~........FHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHH.....HHHHHHHHHH.....HHHHH.....FHHHHHHF.HH~~HHHFFHFFFF.H.......F.............HHHHHHHHHHHHHH.HHHH.FFHHHHHH.......HH~.........HHHHHHHHH",
+      "..HHHHHHHHHHHHHHHHH....HHHHHHHHHH.....HHHHH.....FHHHHHHHHHH~HHHHHHHHHH.HH.......F.............HHHHHH.HHHHHHH....H.FFFHHHHH.......HH~........HHHHHHHHHH",
+      "FFHHHHHHHHHHHHHHHHH....HHHHHHHHHH.....HHHHH.....FHHHHHHHHH~HHHHHHH.HHHHHH.......F.............HHHHHHHHHHHHHHH.....FFFFFHHH.......HH~.......HHHHHHHHHHH",
+      "F.HH...HHHHHHHHHHH..H..HHHHHHHHHH.....HHHHH...H..HHHHHHHH~HHHHHHHH.HHHHHHHH.....FF.............HHHHHHHHHHHHHHHH...FFFFFF.........HH~HH....HHHHHHHHHHHH",
+      "........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..HHHHHHHHHH~~HHHHHHHHHHHHHHHHHH...FFFF...............HHHHHHH..HHHHHH.FFFFF..........HH~HH..HHHHHHHHHHHHHH",
+      ".........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..H.~HHHHHHHHHHHHHHHHHHHH...FFFFFF.HH...H...T.HHHHH.....HHHHH..FFF..........HHH~HH.HHHHHHHHHHHHHHF",
+      "........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....~.HHHHHHHHHHHHHHHHHHHH..FFFFHHHHHHH..H......HHH......HHHHHFFFF...........HHH~HHHHHHHHHHHHHHHHHF",
+      "........HHHHHHHHHHHHHHHHHHH...F.HHHHHHHHHHHHHHHHH.....~..HHHHHHHHHHHHHHH.HHHH.FFFFFHHHHHHH..HHH....HHH..HHHHHHHHHFFFF............HH~HHHHHHHHHHHHHHHHH.",
+      "........HHHHHH..HHH...HHHHH..HHHHHHHHHFHHH......H....~~..HHH..HHHHHHHHHHHHHHH......FHHHHH....HHHH.....H...HHHHHH.FFF.............HH~.HHHHHHHHHHHHHHHH.",
+      ".FFF..H..HHH....F.....FFFHHHHHHHH.....F...........FF~~HHHHH.....HHHHHH.HHHHH.........HH......HHHHH....HHFHHH............HH.........~..H..FHHHHHHHHHH..",
+      "..FFHHHH......FFFF....FFF...HHHHH.......T........~~~~HHHHHH.....HHHHHH.HH.FF........HHHH.....HHHHH.....HHHH......FFF..HHHHHH.......~.FFF..FHHHHHHHHHH.",
+      "F..FHHHHH.....FFFF....FFF...HHHH......H...F....~~~FFHH.HHH......HHHHHH.HH.FF........HHHH.....HHHHHH.FFFHHHH.....FFFFFHHHHHHH......~..FFF.....HHHHHHHH.",
+      "FFFFHHHHH.....FFFF.........HHHHH........FF..~~~.FF..HHH.........HHHHH..HH..........HHHHH......HHHHH..FFHHHHH......FF..HHHHHHHH....~..FFFF...HHHHHHHHHH",
+      "FFFF.HHHHHHHHFFF......H..HHHHHHH.........~~~~.......HHH.T......HHHHH....HHH.....HHHHHHHH......HH.HH...HHHHHH..........HHHH.HHHHH..~..HHHHH.HHH.HHHHHHH",
+      "FF...HHHHHHHHFFFF....HHH.HHHHHHFF......~~~...FFFF...H..........HHHHH....HHHH.HHHHHHH..HHHHH...........HH.HHHH..........HH...HH....~.HHHHHH....HHHHHHHH",
+      "FF....HHHHHHHHHFF.HHHHHHHH.HHFFFFFF.~~~.H...HFFFF.........HH.HHHHHHH..FF.HHHHHHHHHH.....HHHHH...............H.....................~HHHHHHHFFF.H....HHH",
+      "FF.....HHHHHHHHHFHHHHHHHHH..FFFFF~~~~...HH..HFF............HHHHHHHHH..FF..HHHHHHHHHH...HHHHHH...............HH..................HH~HHHHHHHFFF.....HHHH",
+      "FF......HHHHHHHHHHHHHHHHHH..FFF~~~.FF....HHH..........HHH..HHHHHHHHH..F......HHHHHHHHHHHHHHH............HH..HH..............H...HH~HHHHHHHHFF....HHH.H",
+      "FF......HHHHHHHHHHHHHHHHHH..~~~FFF.FH...........H.H....HHH.HHHHHHH....F..HHHHHHHHHHHHHHHHHHHHHH.........H.........................~.HHHHHH......HHHHHH",
+      "........HHHHHHHHHH.....HH~~~~...FFHHHHF.........HHHH....HHHH.HHHH...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHFFFF.H...........F.............~...F.H.....HHHHHHHH",
+      "........HHHHHHHHH......~~~HH......HHHHFFF.......HHHH....H...........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHF..........F..FFFF.HHFF......~............HHHHHHH",
+      ".........HHHHHHH.....~~HHHHHH.....HHHFFFF.......HHHHHHHHH...........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............FFFFHHHHFFFF...~.......HHH..HHHHHHH",
+      "....H....HHHHHH....~~..HHHHH.....HHHHH.FF...HHHHHHHHHHH..............HHHHHHHHH.HHHHH.HHHHHHHFHHHHHHHHH............FFFFFHHHFFFF...~........HH..HHHHHHHH",
+      "....HHHHHHHHH....~~....HHHHH.....HHHHH......HHHHHHHHHH..................HH..HH.HHHHH...HHHHFFHHHHHHHHF......HHH...F.....H..FF....~.......HH...HHHHHHHH",
+      "F...HHHHHHHHH..~~.......HHH......HHHHH......HHHHHHHHH..F.......................HHHH...F...FFF.HH..H..........HHH........H...FFF..~......HHH.......HHHH",
+      "FFH..HHHHHHHH~~.........HHH.......HHHHH....HHHHHHHHH..FFF......................HHHHF.FF.................FHHH.HHHHHHHHHH.....FFF..~......HHH........HHH",
+      "FFH...HHHHH~~...F.......H........HHHHHH....HHHHHHHHH.FFFFF....................FHHHFFFFFF.FF.............F..HHHHHHHHHHH......FFF..~......H.........HHHH",
+      "..H.....H~~H.....................HHHHH....HHHHHHHHHHFFFFFF.....................HFFFFFFFFFFF.............F..HHHHHHHHH.........FF..~..........H.....HHHH",
+      "FF.....~~~HHH....................HHHH.....HHHHHHHHHHH...............................FFFF................FFHHHHHHHHHH.............~.................HHH",
+      "FF...~~~HH.HH.......F.....................HHHHHHHH.HH...............HHH...........................H...HHFHHH.HHH....H............~F...H.....F.H.....HH",
+      "F..~~~..........F..FF......................HHHHHHH..H...............HHHH..............F..............FHHFHHH........F...........F~FF.HHHH..FFF......HH",
+      ".~~~......HH....FFFFF......................HHHHHHH..................HHHHHH...........FF.........FFF..FFHHHHH.....................~HHHHHHHHHHHF.....HHH",
+      "T~........H........FF...F..................HHHHHH...H...............HHHHH............F...........FF...HHHHHH.....................~FFFHHHHHHHHHH....HHH",
+      "~........HHH.......FFF.FF....................HHH....HHHH.HH.....HH.HHHHH..................H......HHHHHHH....H.....HHH...........~.F...HHFFHHFHH.....HH",
+      "~........HHHH.....FFFF..HHHH...................HHH...HH..HHH...HHHHHHHHHH................HHHH...HHHHHHHH.........HHHHHH.........~....HHHHHHHHHF.......",
+      "~.......HHHHHHFFFFFFFF.HHHHH...................HHHHH....FHHH.HHHHHHHHHHHH.FFFFFFF........HHHHH..HHHHHHHH........HHHHHHHHHH..F.H.~....HHHHHHHHHFFFFF...",
+      "~.......HHHHHH.FFFFFFF.HHHHHH..................HHHHH..HHFHHHHHHHHHHHHHHHH.FF.FFFFF......HHHHHHH.HHHHHHH.........HHHHHHHHHHHHHHH.~FF..HHHHHHHHHFFFFFF.F",
+      "~......HHHHHH...FFFFFF.HHHHHH.................HHHHHH.HHHFHHHHHH...HHHHHHH......FFF......HHHHHHH...HHHH...........HHHHHHHHHHHHH..~FFF.HHHHHHHHH.FFFF...",
+      "~H.....HHHHHH......FFFFHHHHHH................HHHHHHHHHHF.HHHHHH....HHH.HH...............HHHHHHH...HHHH............HHHHHHHHH.....~.....H..HHHHH..FFFF..",
+      "HHHH..HHHFFHH......FFFFHHHHHH...HHHHH......HHHHHHHHHHHFF..HHHHH................HH.........FF.......HHH.............HHHHHHH......~HHH.........HH.FFFF..",
+      "HHHHHHHHHFFFF.....HHHHFHHHHHH...HHHHHH....HHHHHHHHHHHHHFFHHHHHH...........HH.HHHHHH.....FFFF.......FFF.................FFF.....~HHHH.............FF...",
+      "HHHHHHHHHFFFF....HHHHHHHHHHHHH..HHHHHH....HHHHHHHHHHHHHFFHHHHHH..........HHHHHHHHHHH..FFHF.FF......FFF.........................~HHHH........H.......F.",
+      "HHHHHHHHFFFF.....HHHHHHHHHHHH...HHHHHH.....HHHHHHHHHHHFFFHHHHHH..........HHH.HHHHHHHH.FHHFF........FFF.........................~HHHHH.......HH........",
+      "HHHHHHH..FH...H...HHHHHH.HHH...HHHHHHH.....HHHHHHHHH....HHHHHHHH...............HHHHHHHHHH...............................HHH...~.HH.HH.......HHH.FFF...",
+      "HH............HH.HHHHFF......HHHHHHHH......HHHHHHHHH......HHHH..........F......HHHHHHHHHHH...............H........HHHH..HH....~....HH.......HHHHHHHHH.",
+      "..............HHHHHHFFF......HHHHHH.....H..HHHHHHHH.........H..........FF.....HHHHHHHHHHHH...............HH..FF..HHHHH..H.....~.........HH.....HHHHHHH",
+      "H............HHH.HHHFFF.....HHHHHH........HHHHHHHHH..................FFFF.....HHHHHHHHHHHHHH............HHH......HHHHHHHH....~~...H...H..HH....HHHHHHH",
+      "HH...........HHH..HHFFF.....HHHHHF........HHHHHHHHH..................FFF......HHHHHHHHHHHHHH............HHH.......HHHHHHH....~...HHH..H...HH...HHHHHHH",
+      "..............HH............HHHHHH........HHHHHHHHH.......HHHHH.......FF......HHHHHHHHHHHHHH............HHH.......HHHHHHHH...~...HHH..H........HHHHHHH",
+      "F..............HH...........HHHHHHHHHH..HHH....HHH.......HHHHHH.......FHH....HHHHHHH.HHH..H.............HHHH.......HHHHHHHHH~~...HHHH.........HHHHHHFF",
+      "F.............HHH...........HHHHHHHHHHH......HHHH.......HHHHHHH......HHHH....HHHHHH......HHH.............HHHF.......HHHHHHHH~...HHHHH..........HHHHHFF",
+      "........HH...HHHHH.........HHH.HHHHHHHH.....HHHH......HHHHHHHHH.....HHHHHH.....HHFF......HHH..HFF........HHHF........HHHHHH.~.HHHHHHH..........HHHHHHF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "anju": {
+        "x": 200,
+        "y": 7800
+      },
+      "kaechon": {
+        "x": 16200,
+        "y": 16600
+      },
+      "kunuri": {
+        "x": 22600,
+        "y": 15400
+      },
+      "pass": {
+        "x": 25800,
+        "y": 5400
+      },
+      "ipsok": {
+        "x": 17000,
+        "y": 33000
+      },
+      "kujangdong": {
+        "x": 29000,
+        "y": 34200
+      },
+      "wawon": {
+        "x": 38600,
+        "y": 18600
+      },
+      "yongwon": {
+        "x": 45400,
+        "y": 33000
+      },
+      "tokchon": {
+        "x": 52200,
+        "y": 23000
+      },
+      "s_sunchon": {
+        "x": 25800,
+        "y": 200
+      },
+      "sw_anju": {
+        "x": 200,
+        "y": 7800
+      },
+      "n_huichon": {
+        "x": 43000,
+        "y": 55000
+      },
+      "n_unsan": {
+        "x": 13000,
+        "y": 55000
+      },
+      "e_maengsan": {
+        "x": 59800,
+        "y": 16600
+      }
+    },
+    "edges": [
+      {
+        "from": "s_sunchon",
+        "to": "pass",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass",
+        "to": "kunuri",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kunuri",
+        "to": "kaechon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kaechon",
+        "to": "anju",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "anju",
+        "to": "sw_anju",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kunuri",
+        "to": "wawon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wawon",
+        "to": "tokchon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tokchon",
+        "to": "e_maengsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kunuri",
+        "to": "kujangdong",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kujangdong",
+        "to": "n_huichon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kaechon",
+        "to": "ipsok",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ipsok",
+        "to": "n_unsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ipsok",
+        "to": "kujangdong",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kujangdong",
+        "to": "yongwon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yongwon",
+        "to": "tokchon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass",
+        "to": "wawon",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 49,
+    "objectives": [
+      {
+        "id": "kunuri",
+        "name": "軍隅里",
+        "x": 22600,
+        "y": 15400,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "un"
+      },
+      {
+        "id": "pass",
+        "name": "軍隅里の南の峠(順川への道)",
+        "x": 25800,
+        "y": 5400,
+        "radiusM": 800,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "tokchon",
+        "name": "徳川",
+        "x": 52200,
+        "y": 23000,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "wawon",
+        "name": "瓦院",
+        "x": 38600,
+        "y": 18600,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "un"
+      },
+      {
+        "id": "kujangdong",
+        "name": "球場洞",
+        "x": 29000,
+        "y": 34200,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "un"
+      },
+      {
+        "id": "ipsok",
+        "name": "立石",
+        "x": 17000,
+        "y": 33000,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "un"
+      },
+      {
+        "id": "anju",
+        "name": "安州(清川江の渡し)",
+        "x": 200,
+        "y": 7800,
+        "radiusM": 800,
+        "weight": 2,
+        "initialHolder": "un"
+      }
+    ],
+    "victory": {
+      "cn": {
+        "conditions": [
+          {
+            "id": "hold:kunuri",
+            "type": "hold",
+            "objective": "kunuri",
+            "points": 3
+          },
+          {
+            "id": "hold:pass",
+            "type": "hold",
+            "objective": "pass",
+            "points": 3
+          },
+          {
+            "id": "hold:tokchon",
+            "type": "hold",
+            "objective": "tokchon",
+            "points": 2
+          },
+          {
+            "id": "hold:wawon",
+            "type": "hold",
+            "objective": "wawon",
+            "points": 1
+          },
+          {
+            "id": "hold:kujangdong",
+            "type": "hold",
+            "objective": "kujangdong",
+            "points": 1
+          },
+          {
+            "id": "hold:ipsok",
+            "type": "hold",
+            "objective": "ipsok",
+            "points": 1
+          },
+          {
+            "id": "hold:anju",
+            "type": "hold",
+            "objective": "anju",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:kunuri",
+            "hold:pass"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:tokchon"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "un": {
+        "conditions": [
+          {
+            "id": "hold:kunuri",
+            "type": "hold",
+            "objective": "kunuri",
+            "points": 3
+          },
+          {
+            "id": "hold:pass",
+            "type": "hold",
+            "objective": "pass",
+            "points": 2
+          },
+          {
+            "id": "hold:tokchon",
+            "type": "hold",
+            "objective": "tokchon",
+            "points": 2
+          },
+          {
+            "id": "hold:wawon",
+            "type": "hold",
+            "objective": "wawon",
+            "points": 1
+          },
+          {
+            "id": "hold:kujangdong",
+            "type": "hold",
+            "objective": "kujangdong",
+            "points": 1
+          },
+          {
+            "id": "hold:ipsok",
+            "type": "hold",
+            "objective": "ipsok",
+            "points": 1
+          },
+          {
+            "id": "hold:anju",
+            "type": "hold",
+            "objective": "anju",
+            "points": 2
+          },
+          {
+            "id": "loss-ratio",
+            "type": "lossRatio",
+            "max": 1,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 12,
+          "requires": [
+            "hold:kunuri",
+            "hold:pass",
+            "hold:tokchon"
+          ]
+        },
+        "limited": {
+          "minPoints": 9,
+          "requires": [
+            "hold:kunuri",
+            "hold:pass"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "un": 20,
+      "cn": 20
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast",
+        "snow"
+      ]
+    },
+    "air": {},
+    "reinforcements": [
+      {
+        "id": "un-1cd-5",
+        "side": "un",
+        "toe": "us-ir-1950",
+        "x": 25800,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "turn": 40,
+        "name": "第5騎兵連隊"
+      },
+      {
+        "id": "un-1cd-8",
+        "side": "un",
+        "toe": "us-ir-1950",
+        "x": 25800,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 42,
+        "name": "第8騎兵連隊"
+      },
+      {
+        "id": "un-1cd-7",
+        "side": "un",
+        "toe": "us-ir-1950",
+        "x": 200,
+        "y": 7800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "turn": 44,
+        "name": "第7騎兵連隊"
+      },
+      {
+        "id": "un-1cd-fa",
+        "side": "un",
+        "toe": "us-fa-bn-105",
+        "x": 25800,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "turn": 43,
+        "name": "第1騎兵師団砲兵"
+      },
+      {
+        "id": "cn-42-126b",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 59800,
+        "y": 16600,
+        "facing": 270,
+        "formation": "deployed",
+        "turn": 27,
+        "name": "第126師の連隊(2)"
+      }
+    ],
+    "darkTurns": [
+      {
+        "from": 2,
+        "to": 15
+      },
+      {
+        "from": 26,
+        "to": 39
+      }
+    ],
+    "airForces": [
+      {
+        "id": "un-5af",
+        "side": "un",
+        "name": "第5空軍(近接航空支援)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(F-51・F-80・F4U ほか)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 45
+          }
+        ],
+        "allotment": {
+          "min": 0.4,
+          "max": 0.7
+        },
+        "notes": "機数はチピョンニと同じ仮置き。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "un-2id-9",
+      "side": "un",
+      "toe": "us-ir-1950",
+      "x": 31000,
+      "y": 37000,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第9歩兵連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-2id-38",
+      "side": "un",
+      "toe": "us-ir-1950",
+      "x": 35800,
+      "y": 31400,
+      "facing": 30,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第38歩兵連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-2id-23",
+      "side": "un",
+      "toe": "us-ir-1950",
+      "x": 27400,
+      "y": 27800,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第23歩兵連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-2id-72tk",
+      "side": "un",
+      "toe": "us-tank-bn-1950-e8",
+      "x": 25800,
+      "y": 21000,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第72戦車大隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-2id-fa105",
+      "side": "un",
+      "toe": "us-fa-bn-105",
+      "x": 28200,
+      "y": 25400,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2歩兵師団砲兵(105mm)"
+    },
+    {
+      "id": "un-2id-fa155",
+      "side": "un",
+      "toe": "us-fa-bn-155",
+      "x": 25000,
+      "y": 18600,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2歩兵師団砲兵(155mm)"
+    },
+    {
+      "id": "un-25id-24",
+      "side": "un",
+      "toe": "us-ir-1950",
+      "x": 13000,
+      "y": 41000,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第24歩兵連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-25id-35",
+      "side": "un",
+      "toe": "us-ir-1950",
+      "x": 7000,
+      "y": 38600,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第35歩兵連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-25id-27",
+      "side": "un",
+      "toe": "us-ir-1950",
+      "x": 15400,
+      "y": 28600,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第27歩兵連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-25id-89tk",
+      "side": "un",
+      "toe": "us-tank-bn-1950-e8",
+      "x": 17000,
+      "y": 25400,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第89戦車大隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-25id-fa105",
+      "side": "un",
+      "toe": "us-fa-bn-105",
+      "x": 13000,
+      "y": 27800,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第25歩兵師団砲兵(105mm)"
+    },
+    {
+      "id": "un-25id-fa155",
+      "side": "un",
+      "toe": "us-fa-bn-155",
+      "x": 14600,
+      "y": 23000,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第25歩兵師団砲兵(155mm)"
+    },
+    {
+      "id": "un-rok7-a",
+      "side": "un",
+      "toe": "infantry_regiment",
+      "x": 47000,
+      "y": 34200,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.7,
+      "name": "韓国第7師団の連隊(西)",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok7-b",
+      "side": "un",
+      "toe": "infantry_regiment",
+      "x": 53000,
+      "y": 35400,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.7,
+      "name": "韓国第7師団の連隊(東)",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok8-a",
+      "side": "un",
+      "toe": "infantry_regiment",
+      "x": 57400,
+      "y": 28600,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.7,
+      "name": "韓国第8師団の連隊(北)",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok8-b",
+      "side": "un",
+      "toe": "infantry_regiment",
+      "x": 58200,
+      "y": 24200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.7,
+      "name": "韓国第8師団の連隊(南)",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok6",
+      "side": "un",
+      "toe": "infantry_regiment",
+      "x": 47000,
+      "y": 25400,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.7,
+      "name": "韓国第6師団の連隊",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok-arty",
+      "side": "un",
+      "toe": "us-fa-bn-105",
+      "x": 50600,
+      "y": 23000,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "韓国第2軍団砲兵"
+    },
+    {
+      "id": "un-turk",
+      "side": "un",
+      "toe": "infantry_regiment",
+      "x": 24600,
+      "y": 16600,
+      "facing": 90,
+      "formation": "column",
+      "training": "regular",
+      "name": "トルコ旅団"
+    },
+    {
+      "id": "un-ix-fa155",
+      "side": "un",
+      "toe": "us-fa-bn-155",
+      "x": 21400,
+      "y": 14200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第9軍団砲兵"
+    },
+    {
+      "id": "cn-40-118a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 30200,
+      "y": 44200,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第118師の連隊(1)"
+    },
+    {
+      "id": "cn-40-118b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 25800,
+      "y": 45400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第118師の連隊(2)"
+    },
+    {
+      "id": "cn-40-119a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 35800,
+      "y": 45800,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第119師の連隊(1)"
+    },
+    {
+      "id": "cn-40-119b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 38600,
+      "y": 43000,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第119師の連隊(2)"
+    },
+    {
+      "id": "cn-40-120a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 32600,
+      "y": 48600,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第120師の連隊(1)"
+    },
+    {
+      "id": "cn-40-120b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 28200,
+      "y": 49800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第120師の連隊(2)"
+    },
+    {
+      "id": "cn-39-115a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 13000,
+      "y": 48600,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第115師の連隊(1)"
+    },
+    {
+      "id": "cn-39-115b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 8600,
+      "y": 49800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第115師の連隊(2)"
+    },
+    {
+      "id": "cn-39-116a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 4200,
+      "y": 47400,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第116師の連隊(1)"
+    },
+    {
+      "id": "cn-39-116b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 1800,
+      "y": 51000,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第116師の連隊(2)"
+    },
+    {
+      "id": "cn-39-117a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 19800,
+      "y": 46200,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第117師の連隊(1)"
+    },
+    {
+      "id": "cn-39-117b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 17000,
+      "y": 51000,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第117師の連隊(2)"
+    },
+    {
+      "id": "cn-38-112a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 47800,
+      "y": 44200,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第112師の連隊(1)"
+    },
+    {
+      "id": "cn-38-112b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 44600,
+      "y": 45400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第112師の連隊(2)"
+    },
+    {
+      "id": "cn-38-112c",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 46200,
+      "y": 47400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第112師の連隊(3)"
+    },
+    {
+      "id": "cn-38-113a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 53800,
+      "y": 43000,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第113師の連隊(1)"
+    },
+    {
+      "id": "cn-38-113b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 57400,
+      "y": 44200,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第113師の連隊(2)"
+    },
+    {
+      "id": "cn-38-113c",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 55800,
+      "y": 46200,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第113師の連隊(3)"
+    },
+    {
+      "id": "cn-38-114a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 51400,
+      "y": 48600,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第114師の連隊(1)"
+    },
+    {
+      "id": "cn-38-114b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 49800,
+      "y": 51000,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第114師の連隊(2)"
+    },
+    {
+      "id": "cn-38-114c",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 53000,
+      "y": 51800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 1.0,
+      "name": "第114師の連隊(3)"
+    },
+    {
+      "id": "cn-42-124a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 59400,
+      "y": 33000,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第124師の連隊(1)"
+    },
+    {
+      "id": "cn-42-124b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 59400,
+      "y": 36600,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第124師の連隊(2)"
+    },
+    {
+      "id": "cn-42-125a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 59400,
+      "y": 27800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第125師の連隊(1)"
+    },
+    {
+      "id": "cn-42-125b",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 59400,
+      "y": 19800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第125師の連隊(2)"
+    },
+    {
+      "id": "cn-42-126a",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 59400,
+      "y": 41000,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "strength": 1.0,
+      "name": "第126師の連隊(1)"
+    }
+  ],
+  "depots": [
+    {
+      "id": "un-sunchon",
+      "side": "un",
+      "nodeId": "s_sunchon",
+      "ammoT": 1200,
+      "fuelT": 400
+    },
+    {
+      "id": "un-anju",
+      "side": "un",
+      "nodeId": "sw_anju",
+      "ammoT": 800,
+      "fuelT": 250
+    },
+    {
+      "id": "un-kunuri",
+      "side": "un",
+      "nodeId": "kunuri",
+      "ammoT": 400,
+      "fuelT": 150
+    },
+    {
+      "id": "cn-huichon",
+      "side": "cn",
+      "nodeId": "n_huichon",
+      "ammoT": 300,
+      "fuelT": 20
+    },
+    {
+      "id": "cn-unsan",
+      "side": "cn",
+      "nodeId": "n_unsan",
+      "ammoT": 300,
+      "fuelT": 20
+    },
+    {
+      "id": "cn-maengsan",
+      "side": "cn",
+      "nodeId": "e_maengsan",
+      "ammoT": 200,
+      "fuelT": 10
+    }
+  ],
+  "formations": {
+    "un-8a": {
+      "name": "米第8軍",
+      "side": "un",
+      "units": []
+    },
+    "un-ix": {
+      "name": "第9軍団",
+      "side": "un",
+      "parent": "un-8a",
+      "units": []
+    },
+    "un-2id": {
+      "name": "米第2歩兵師団",
+      "side": "un",
+      "parent": "un-ix",
+      "units": [
+        "un-2id-9",
+        "un-2id-38",
+        "un-2id-23",
+        "un-2id-72tk",
+        "un-2id-fa105",
+        "un-2id-fa155"
+      ]
+    },
+    "un-25id": {
+      "name": "米第25歩兵師団",
+      "side": "un",
+      "parent": "un-ix",
+      "units": [
+        "un-25id-24",
+        "un-25id-35",
+        "un-25id-27",
+        "un-25id-89tk",
+        "un-25id-fa105",
+        "un-25id-fa155"
+      ]
+    },
+    "un-ixres": {
+      "name": "第9軍団の予備",
+      "side": "un",
+      "parent": "un-ix",
+      "units": [
+        "un-turk",
+        "un-ix-fa155",
+        "un-1cd-5",
+        "un-1cd-8",
+        "un-1cd-7",
+        "un-1cd-fa"
+      ]
+    },
+    "un-rokii": {
+      "name": "韓国第2軍団",
+      "side": "un",
+      "parent": "un-8a",
+      "units": [
+        "un-rok7-a",
+        "un-rok7-b",
+        "un-rok8-a",
+        "un-rok8-b",
+        "un-rok6",
+        "un-rok-arty"
+      ]
+    },
+    "cn-13": {
+      "name": "第13兵団",
+      "side": "cn",
+      "units": []
+    },
+    "cn-40a": {
+      "name": "第40軍",
+      "side": "cn",
+      "parent": "cn-13",
+      "units": [
+        "cn-40-118a",
+        "cn-40-118b",
+        "cn-40-119a",
+        "cn-40-119b",
+        "cn-40-120a",
+        "cn-40-120b"
+      ]
+    },
+    "cn-39a": {
+      "name": "第39軍",
+      "side": "cn",
+      "parent": "cn-13",
+      "units": [
+        "cn-39-115a",
+        "cn-39-115b",
+        "cn-39-116a",
+        "cn-39-116b",
+        "cn-39-117a",
+        "cn-39-117b"
+      ]
+    },
+    "cn-38a": {
+      "name": "第38軍",
+      "side": "cn",
+      "parent": "cn-13",
+      "units": [
+        "cn-38-112a",
+        "cn-38-112b",
+        "cn-38-112c",
+        "cn-38-113a",
+        "cn-38-113b",
+        "cn-38-113c",
+        "cn-38-114a",
+        "cn-38-114b",
+        "cn-38-114c"
+      ]
+    },
+    "cn-42a": {
+      "name": "第42軍",
+      "side": "cn",
+      "parent": "cn-13",
+      "units": [
+        "cn-42-124a",
+        "cn-42-124b",
+        "cn-42-125a",
+        "cn-42-125b",
+        "cn-42-126a",
+        "cn-42-126b"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "un-2id",
+      "side": "un",
+      "name": "米第2歩兵師団(清川江の谷)",
+      "formations": [
+        "un-2id"
+      ]
+    },
+    {
+      "id": "un-25id",
+      "side": "un",
+      "name": "米第25歩兵師団(立石)",
+      "formations": [
+        "un-25id"
+      ]
+    },
+    {
+      "id": "un-rok",
+      "side": "un",
+      "name": "韓国第2軍団(徳川)",
+      "formations": [
+        "un-rokii"
+      ]
+    },
+    {
+      "id": "un-ix",
+      "side": "un",
+      "name": "第9軍団の予備(トルコ旅団・第1騎兵師団)",
+      "formations": [
+        "un-ixres"
+      ]
+    },
+    {
+      "id": "cn-40",
+      "side": "cn",
+      "name": "第40軍",
+      "formations": [
+        "cn-40a"
+      ]
+    },
+    {
+      "id": "cn-39",
+      "side": "cn",
+      "name": "第39軍",
+      "formations": [
+        "cn-39a"
+      ]
+    },
+    {
+      "id": "cn-38",
+      "side": "cn",
+      "name": "第38軍",
+      "formations": [
+        "cn-38a"
+      ]
+    },
+    {
+      "id": "cn-42",
+      "side": "cn",
+      "name": "第42軍",
+      "formations": [
+        "cn-42a"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "cn",
+    "level": "decisive",
+    "summary": "25日の夜からの攻撃で韓国第2軍団は徳川で崩れ、第38軍は第8軍の右翼の後ろへ回った。第8軍は清川江から退き始め、第2歩兵師団は30日に軍隅里の南の道(ガントレット)で大きな損害を受けた。"
+  }
+}
