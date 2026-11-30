@@ -285,6 +285,7 @@ const BIG: [string, [string, string[]], [string, string[]], string][] = [
   ["sedan-1940-05-13", ["fr", ["fr-55", "fr-71"]], ["de", ["de-1pz"]], "de-10pz-pz7"],
   ["dubno-1941-06-26", ["su", ["su-8mc", "su-15mc"]], ["de", ["de-11pz"]], "de-16pz-pz2"],
   ["chongchon-1950-11-25", ["un", ["un-2id", "un-25id"]], ["cn", ["cn-38"]], "cn-40-118a"],
+  ["goodwood-1944-07-18", ["de", ["de-21pz", "de-lah"]], ["br", ["br-11ad"]], "br-3cdn-8"],
 ];
 
 describe("4人用の大地図(ユーザー判断)", () => {
