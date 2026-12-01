@@ -37,17 +37,22 @@ export function App() {
         </div>
       )}
       <main>
-        <MapView game={game} />
-        <TutorialCoach game={game} />
-        <aside>
+        {/* 左の欄は戦況を読むもの(作戦の写真・勝利条件・部隊の一覧・戦況の報告・出来事)、右の欄は命令を出すもの(選んだ部隊・航空司令部・司令部コマンド)。ユーザー判断 */}
+        <aside className="side-left">
           <OperationPhoto scenarioId={s.info.id} startDate={s.info.startDate} naval={!!s.info.fleet} />
           <VictoryPanel game={game} />
           {game.s.info?.fleet && game.s.view?.own.some((u) => isShip(u) || isAir(u)) ? <FleetUnitList game={game} /> : <UnitList game={game} />}
-          <UnitPanel game={game} />
           <BattleReport game={game} />
+          <EventLog game={game} />
+        </aside>
+        <div className="map-col">
+          <MapView game={game} />
+          <TutorialCoach game={game} />
+        </div>
+        <aside className="side-right">
+          <UnitPanel game={game} />
           <AirOpsPanel game={game} />
           <HqPanel game={game} />
-          <EventLog game={game} />
         </aside>
       </main>
       {s.error && (
