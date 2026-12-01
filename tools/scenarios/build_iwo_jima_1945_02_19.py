@@ -205,14 +205,14 @@ JP = [
     unit("jp-312", "jp", "jp_infantry_battalion_1944", P["base_n"], 0, stance="defense", name="独立歩兵第312大隊"),
     unit("jp-suri-navy", "jp", "jp_infantry_battalion_1944", S.offset(P["summit"], 0, 200), 0, strength=0.6, stance="defense", training="green", name="摺鉢山の海軍部隊"),
     unit("jp-10at", "jp", "jp_antitank_battalion_1944", S.offset(P["base_n"], 200, -150), 45, name="独立速射砲第10大隊"),
-    unit("jp-suri-guns", "jp", "artillery_battalion", P["summit"], 45, strength=0.25, name="摺鉢山の砲台(艦砲射撃の後の残り)"),
+    unit("jp-suri-guns", "jp", "artillery_battalion", P["summit"], 45, strength=0.7, name="摺鉢山の砲台(艦砲射撃の後の残り)"),
     # ======== 日本 混成第2旅団(千田少将):独立歩兵第309〜311大隊ほか。南の飛行場の周り〜東の岸(第4海兵師団の正面)。受け持ちは TODO(要裏取り) ========
     unit("jp-309", "jp", "jp_infantry_battalion_1944", S.offset(P["airfield1"], 300, 300), 135, stance="defense", name="独立歩兵第309大隊"),
     unit("jp-310", "jp", "jp_infantry_battalion_1944", S.offset(P["quarry"], -100, 200), 150, stance="defense", name="独立歩兵第310大隊"),
     unit("jp-311", "jp", "jp_infantry_battalion_1944", S.offset(P["minami"], -100, -100), 180, stance="defense", name="独立歩兵第311大隊"),
-    unit("jp-2mb-arty", "jp", "artillery_battalion", S.offset(P["hill382"], 0, 300), 200, strength=0.25, name="混成第2旅団砲兵"),
+    unit("jp-2mb-arty", "jp", "artillery_battalion", S.offset(P["hill382"], 0, 300), 200, strength=0.7, name="混成第2旅団砲兵"),
     unit("jp-2mb-at", "jp", "jp_antitank_battalion_1944", S.offset(P["airfield2"], 400, -300), 150, name="独立速射砲大隊(東)"),
-    unit("jp-2mb-mortar", "jp", "artillery_battalion", S.offset(P["minami"], 300, 300), 200, strength=0.25, name="迫撃砲大隊(東)"),
+    unit("jp-2mb-mortar", "jp", "artillery_battalion", S.offset(P["minami"], 300, 300), 200, strength=0.7, name="迫撃砲大隊(東)"),
     # ======== 日本 歩兵第145連隊(池田大佐、約2,700名):第2飛行場の西〜元山の台地の西。受け持ちは TODO(要裏取り) ========
     unit("jp-1-145", "jp", "jp_infantry_battalion_1944", S.offset(P["airfield2"], -400, -500), 180, stance="defense", name="歩兵第145連隊 第1大隊"),
     unit("jp-2-145", "jp", "jp_infantry_battalion_1944", S.offset(P["airfield2"], 200, -400), 180, stance="defense", name="歩兵第145連隊 第2大隊"),
@@ -220,15 +220,15 @@ JP = [
     unit("jp-145-guns", "jp", "jp_antitank_battalion_1944", S.offset(P["airfield2"], -200, 200), 180, name="歩兵第145連隊の連隊砲・速射砲"),
     unit("jp-26tk", "jp", "jp_tank_regiment_chiha", S.offset(P["motoyama"], -300, 300), 180, strength=0.5, name="戦車第26連隊(西中佐)"),
     # ======== 日本 師団の直轄と海軍(栗林中将・市丸少将):砲兵・迫撃砲・噴進砲・海軍の陸戦隊。北部の洞窟 ========
-    unit("jp-109-arty", "jp", "artillery_battalion", S.offset(P["motoyama"], 0, 300), 180, strength=0.25, name="第109師団砲兵"),
-    unit("jp-109-mortar", "jp", "artillery_battalion", S.offset(P["hill382"], -300, 400), 200, strength=0.25, name="迫撃砲大隊(師団直轄)"),
+    unit("jp-109-arty", "jp", "artillery_battalion", S.offset(P["motoyama"], 0, 300), 180, strength=0.7, name="第109師団砲兵"),
+    unit("jp-109-mortar", "jp", "artillery_battalion", S.offset(P["hill382"], -300, 400), 200, strength=0.7, name="迫撃砲大隊(師団直轄)"),
     unit("jp-navy-a", "jp", "jp_infantry_battalion_1944", S.offset(P["airfield3"], 200, 300), 180, training="green", strength=0.8, name="海軍 南方空・警備隊(元山)"),
     unit("jp-navy-b", "jp", "jp_infantry_battalion_1944", S.offset(P["kitano"], 0, -300), 180, training="green", strength=0.8, name="海軍 陸戦隊(北部)"),
     unit("jp-109-at", "jp", "jp_antitank_battalion_1944", S.offset(P["airfield3"], 300, -200), 180, name="独立速射砲大隊(師団直轄)"),
 ]
-# 日本の砲兵・迫撃砲は戦力0.25、噴進砲と海軍の砲台は外した(上陸前の3日間の艦砲射撃で多くが壊れた=摺鉢山で13門。島の全体の数は TODO(要裏取り))。
+# 日本の砲兵・迫撃砲は戦力0.7、噴進砲と海軍の砲台は外した(上陸前の3日間の艦砲射撃で多くが壊れた=摺鉢山で13門。島の全体の数は TODO(要裏取り))。
 # 最初は満員(師団砲兵1・迫撃砲0.7・噴進砲0.5・海軍砲台0.5)で、AI 同士で米の損耗が64〜84%(史実の D+4 までは上陸した兵の1割ほど)になり、
-# 損害の多くが小さな橋頭堡に詰まった大隊への日本の砲撃だった。3〜5割に下げても米の損耗は48〜84%で、戦果の記録の上位はなお砲兵・迫撃砲だった
+# 損害の多くが小さな橋頭堡に詰まった大隊への日本の砲撃だった。3〜5割に下げても米の損耗は48〜84%で、戦果の記録の上位はなお砲兵・迫撃砲だった。0.25・0.4 では勝利の段階を直した後に米の限定的5〜6と米に寄りすぎた
 for u in JP:
     # 坑道と陣地:築城の地形の上は5(坑道陣地)・4(塹壕線)まで、ほかは3(前もって築いた陣地。地形の上限で切られる)
     u["entrenchment"] = 5
@@ -309,7 +309,7 @@ victory = L(
                 (9, ["hold:summit", "hold:airfield1"]),
                 # 限定的は摺鉢山を守り、米により大きな出血を強いる(損耗比)。最初は「摺鉢山と第2飛行場」だったが、
                 # AI 同士でいつも満たし(坑道陣地の山はこの仕組みでは落ちにくい。摺鉢山のシナリオと同じ傾向)、日本寄り・引き分けばかりになった
-                (6, ["hold:summit", "loss-ratio"]),
+                (5, ["hold:summit", "loss-ratio"]),
             ),
         ),
     ]

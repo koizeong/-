@@ -547,7 +547,7 @@
           ]
         },
         "limited": {
-          "minPoints": 6,
+          "minPoints": 5,
           "requires": [
             "hold:summit",
             "loss-ratio"
@@ -1060,7 +1060,7 @@
       "y": 1450,
       "facing": 45,
       "formation": "deployed",
-      "strength": 0.25,
+      "strength": 0.7,
       "name": "摺鉢山の砲台(艦砲射撃の後の残り)",
       "entrenchment": 5
     },
@@ -1108,7 +1108,7 @@
       "y": 5850,
       "facing": 200,
       "formation": "deployed",
-      "strength": 0.25,
+      "strength": 0.7,
       "name": "混成第2旅団砲兵",
       "entrenchment": 5
     },
@@ -1131,7 +1131,7 @@
       "y": 5450,
       "facing": 200,
       "formation": "deployed",
-      "strength": 0.25,
+      "strength": 0.7,
       "name": "迫撃砲大隊(東)",
       "entrenchment": 5
     },
@@ -1202,7 +1202,7 @@
       "y": 5950,
       "facing": 180,
       "formation": "deployed",
-      "strength": 0.25,
+      "strength": 0.7,
       "name": "第109師団砲兵",
       "entrenchment": 5
     },
@@ -1214,7 +1214,7 @@
       "y": 5950,
       "facing": 200,
       "formation": "deployed",
-      "strength": 0.25,
+      "strength": 0.7,
       "name": "迫撃砲大隊(師団直轄)",
       "entrenchment": 5
     },
