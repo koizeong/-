@@ -277,7 +277,8 @@ describe("4人用のシナリオ:ザンクト・フィート 1944年12月", () =
 });
 
 /** 4人用の大地図(ユーザー判断:バルジの戦い 北部と、同じくらいの規模のほかの題材)。[シナリオ, 2人の部屋の座席(陣営・指揮区分)×2, AI が動かす独の部隊] */
-const BIG: [string, [string, string[]], [string, string[]], string][] = [
+// 4つ目の "*":部隊を決めず、人の座らない指揮区分のどれかの部隊が動けばよい。5つ目の small:地図が小さい4人用のシナリオ(硫黄島の全島。島が約21km²しかない)。広さの確かめだけ外す
+const BIG: [string, [string, string[]], [string, string[]], string, boolean?][] = [
   ["northern-bulge-1944-12-16", ["us", ["us-north", "us-center"]], ["de", ["de-1ss-pz"]], "de-18-294"],
   ["gazala-1942-05-27", ["br", ["br-north", "br-1ad"]], ["ax", ["ax-dak"]], "ax-90-155"],
   ["market-garden-1944-09-17", ["al", ["al-xxx", "al-82"]], ["de", ["de-9ss"]], "de-walther-6fj"],
@@ -286,15 +287,16 @@ const BIG: [string, [string, string[]], [string, string[]], string][] = [
   ["dubno-1941-06-26", ["su", ["su-8mc", "su-15mc"]], ["de", ["de-11pz"]], "de-16pz-pz2"],
   ["chongchon-1950-11-25", ["un", ["un-2id", "un-25id"]], ["cn", ["cn-38"]], "cn-40-118a"],
   ["goodwood-1944-07-18", ["de", ["de-21pz", "de-lah"]], ["br", ["br-11ad"]], "br-3cdn-8"],
+  ["iwo-jima-1945-02-19", ["us", ["us-4md", "us-28"]], ["jp", ["jp-2mb"]], "*", true],
 ];
 
 describe("4人用の大地図(ユーザー判断)", () => {
   const bastogne = data.scenarios.get("bastogne-1944-12")!;
   const area = (d: typeof bastogne.def) => d.map.rows.length * [...d.map.rows[0]!].length * d.map.cellSizeM ** 2;
-  for (const [id, seatA, seatB, aiUnit] of BIG) {
+  for (const [id, seatA, seatB, aiUnit, small] of BIG) {
     const sc = data.scenarios.get(id)!;
     it(`${id}:地図は今までの最大(バストーニュ)の4倍以上の広さで、部隊は50以上。両軍とも4つの指揮区分で、どの部隊もどれかに入る`, () => {
-      expect(area(sc.def) / area(bastogne.def)).toBeGreaterThanOrEqual(4);
+      if (!small) expect(area(sc.def) / area(bastogne.def)).toBeGreaterThanOrEqual(4);
       // 空挺部隊(地図の外で待ち、降下で盤上に出る)も数える
       const all = [...sc.def.units, ...sc.def.rules.reinforcements, ...sc.def.rules.airborne];
       expect(all.length).toBeGreaterThanOrEqual(50);
@@ -312,9 +314,20 @@ describe("4人用の大地図(ユーザー判断)", () => {
       r.submit("p1", 1, [], [], 0);
       r.submit("p2", 1, [], [], 0);
       expect(r.current!.turn).toBe(2);
-      const start = sc.start(1).units.find((u) => u.id === aiUnit)!.pos;
-      const now = r.current!.units.find((u) => u.id === aiUnit)!.pos;
-      expect(Math.hypot(now.x - start.x, now.y - start.y)).toBeGreaterThan(100);
+      const moved = (id: string) => {
+        const start = sc.start(1).units.find((u) => u.id === id)!.pos;
+        const now = r.current!.units.find((u) => u.id === id)!.pos;
+        return Math.hypot(now.x - start.x, now.y - start.y);
+      };
+      if (aiUnit !== "*") {
+        expect(moved(aiUnit)).toBeGreaterThan(100);
+      } else {
+        // 部隊を決めない:人の座らない指揮区分の部隊のどれかが動いた
+        const seated = new Set([...seatA[1], ...seatB[1]]);
+        const free = sc.start(1).units.filter((u) => !seated.has(unitCommand(sc.def, u.id, u.side)) && r.current!.units.some((x) => x.id === u.id));
+        // 動いたの物差しは 100m とセルの半分の小さいほう(硫黄島は 100m のセルで、海岸の火山砂と阻止圏で1ターンに100m 進めない)
+        expect(Math.max(...free.map((u) => moved(u.id)))).toBeGreaterThan(Math.min(100, sc.def.map.cellSizeM / 2));
+      }
     }, 60000);
   }
 });

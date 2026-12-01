@@ -1,0 +1,1569 @@
+{
+  "id": "iwo-jima-1945-02-19",
+  "name": "硫黄島の戦い 全島 1945年2月19〜23日(4人用 v0・概略図)",
+  "description": "第4・第5海兵師団が南東の海岸に上陸し、摺鉢山を孤立させて登り、第1飛行場を取って、元山の台地へ向かう。栗林中将の第109師団は水際で戦わず、坑道でつないだ摺鉢山と北部の台地の陣地で待つ。海岸の火山砂で戦車は埋まる。8.8×8.6kmの島に両軍あわせて約55の大隊。両軍とも4つの指揮区分に分けてあり、4人までで遊べる。史実では19日の夜までに島の首を横断し、20日に第1飛行場を取り、23日10:20に摺鉢山の山頂に星条旗が立った。第2飛行場の前の陣地の帯は24日以降まで持ちこたえた。",
+  "notes": "4人用 v0(ユーザー判断)。島の形・海岸・飛行場・陣地の帯は概略、日本軍の大隊の受け持ちの地区と人数・海兵の連隊ごとの上陸時刻の多くは TODO(要裏取り)。上陸の流れは表さず、第1波が海岸に着いた 09:00 から始める。日本軍は投降しない。勝利条件・指揮ポイント・補給量・航空・艦砲は仮置き。根拠は docs/research/iwo-jima-1945-02.md。作り直しは tools/scenarios/build_iwo_jima_1945_02_19.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "ww2-pacific",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "ww2-pacific",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍(第5水陸両用軍団)",
+      "nation": "us"
+    },
+    {
+      "id": "jp",
+      "name": "日本軍(第109師団)",
+      "nation": "jp"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 9,
+    "startDate": "1945-02-19"
+  },
+  "map": {
+    "cellSizeM": 100,
+    "legend": {
+      ".": "plain",
+      "S": "sea",
+      "V": "volcanic_sand",
+      "H": "hill",
+      "Z": "fortified_slope",
+      "W": "trench",
+      "F": "cave"
+    },
+    "rows": [
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHH...HHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHHHHHHHHHHHHHH.....HHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHFHHHHHHHHHHHHHH.......HHHHHHHHHHHHHHHHHHHHSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHFFFFFHHHHHHHHHHHH.......HHHHHHHHHHHHHHHHHHHHSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHFFFFFFFHHHHHHHHHHH.......HHHHHHHHHHHHHHHHHHHHHSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHFFFFFFFHHHHHHHHHHHH.....HHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHFFFFFFFFFHHHHHHHHHHHH...HHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHFFFFFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHFFFFFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSHHHHHHHFFFFFHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZFZZZZZZZZZZZZZZFZZZZZZZZFFFFFZZZZZZZZZZZSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZFFFFFZZZZZFFFFFFFZZZZZZZZZSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZZFFFFFZZZZFFFFFFFFFZZZZZZZSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZFFFFFFFZZZFFFFFFFFFZZZZZZZSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZZZFFFFFZZZZFFFFFFFFFZZZZZZSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZZZFFFFFZZZZFFFFFFFFFZFZZZSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZZZZZFZZZZZZFFFFFFFFFFFFFSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZFFFFFFFFFFFSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZZ.....ZZZZZZZZZZZFFFFFFFFFSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSZZZZZZZZZZZZZZZZZZZZ.......ZZZZZZZZZZZZZZZZFFSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSS...........................................FSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSS...........................................SSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSS.........................................SSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSS........................................SSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSS............................FFF.......SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSS............................FFFFF.....SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSS............................FFFFF...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFF.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSWWWWWWWWWWWWWWWWWWWWWWWWWWWW.FFF.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSWWWWWWWWWWWWWWWWWWWWWWWWVVWW...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS.......................VVVVV...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS......................VVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS....................VVVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS...................VVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS.................VVVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS................VVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS...............VVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSS.............VVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS.............VVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS...............VVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS................VSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS..............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS.......VV....SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS......VVV...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS..V...VVVV.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSS.VV..VVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSVVV.VVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSVVVVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSFFFVVVVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSFFFFFFVVVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSFFFFFFFFVVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSFFFFFFFFFFVSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSFFFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSFFFFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSFFFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSFFFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSFFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "summit": {
+        "x": 1650,
+        "y": 1450
+      },
+      "base_n": {
+        "x": 1750,
+        "y": 1850
+      },
+      "neck_w": {
+        "x": 2050,
+        "y": 2150
+      },
+      "green": {
+        "x": 2350,
+        "y": 1950
+      },
+      "red1": {
+        "x": 2650,
+        "y": 2350
+      },
+      "red2": {
+        "x": 2950,
+        "y": 2650
+      },
+      "yellow1": {
+        "x": 3350,
+        "y": 2950
+      },
+      "yellow2": {
+        "x": 3750,
+        "y": 3150
+      },
+      "blue1": {
+        "x": 4250,
+        "y": 3550
+      },
+      "boat_basin": {
+        "x": 5050,
+        "y": 4050
+      },
+      "quarry": {
+        "x": 5050,
+        "y": 4350
+      },
+      "airfield1": {
+        "x": 3050,
+        "y": 2750
+      },
+      "airfield2": {
+        "x": 4550,
+        "y": 4750
+      },
+      "motoyama": {
+        "x": 5050,
+        "y": 5650
+      },
+      "hill382": {
+        "x": 6150,
+        "y": 5550
+      },
+      "minami": {
+        "x": 6750,
+        "y": 5150
+      },
+      "hill362a": {
+        "x": 3550,
+        "y": 6350
+      },
+      "airfield3": {
+        "x": 5350,
+        "y": 6650
+      },
+      "higashi": {
+        "x": 6950,
+        "y": 6450
+      },
+      "kitano": {
+        "x": 5150,
+        "y": 7550
+      }
+    },
+    "edges": [
+      {
+        "from": "summit",
+        "to": "base_n",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "base_n",
+        "to": "neck_w",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "base_n",
+        "to": "green",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "green",
+        "to": "red1",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "red1",
+        "to": "red2",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "red2",
+        "to": "yellow1",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "yellow1",
+        "to": "yellow2",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "yellow2",
+        "to": "blue1",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "blue1",
+        "to": "boat_basin",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "boat_basin",
+        "to": "quarry",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "neck_w",
+        "to": "airfield1",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "red2",
+        "to": "airfield1",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "yellow1",
+        "to": "airfield1",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "airfield1",
+        "to": "airfield2",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "yellow2",
+        "to": "airfield2",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "quarry",
+        "to": "airfield2",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "quarry",
+        "to": "minami",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "airfield2",
+        "to": "motoyama",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "motoyama",
+        "to": "hill382",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "hill382",
+        "to": "minami",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "minami",
+        "to": "higashi",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "motoyama",
+        "to": "airfield3",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "airfield3",
+        "to": "higashi",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "airfield3",
+        "to": "kitano",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "airfield2",
+        "to": "hill362a",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "hill362a",
+        "to": "kitano",
+        "capacityTPerHour": 50
+      },
+      {
+        "from": "hill382",
+        "to": "airfield3",
+        "capacityTPerHour": 50
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 62,
+    "objectives": [
+      {
+        "id": "summit",
+        "name": "摺鉢山の山頂",
+        "x": 1650,
+        "y": 1450,
+        "radiusM": 250,
+        "weight": 3,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "neck",
+        "name": "島の首(西海岸)",
+        "x": 2050,
+        "y": 2150,
+        "radiusM": 300,
+        "weight": 1,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "airfield1",
+        "name": "第1飛行場",
+        "x": 3050,
+        "y": 2750,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "quarry",
+        "name": "石切り場",
+        "x": 5050,
+        "y": 4350,
+        "radiusM": 300,
+        "weight": 1,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "airfield2",
+        "name": "第2飛行場",
+        "x": 4550,
+        "y": 4750,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "motoyama",
+        "name": "元山村",
+        "x": 5050,
+        "y": 5650,
+        "radiusM": 350,
+        "weight": 2,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "hill382",
+        "name": "382高地",
+        "x": 6150,
+        "y": 5550,
+        "radiusM": 350,
+        "weight": 1,
+        "initialHolder": "jp"
+      }
+    ],
+    "victory": {
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:summit",
+            "type": "hold",
+            "objective": "summit",
+            "points": 3
+          },
+          {
+            "id": "hold:neck",
+            "type": "hold",
+            "objective": "neck",
+            "points": 1
+          },
+          {
+            "id": "hold:airfield1",
+            "type": "hold",
+            "objective": "airfield1",
+            "points": 3
+          },
+          {
+            "id": "hold:quarry",
+            "type": "hold",
+            "objective": "quarry",
+            "points": 1
+          },
+          {
+            "id": "hold:airfield2",
+            "type": "hold",
+            "objective": "airfield2",
+            "points": 2
+          },
+          {
+            "id": "hold:motoyama",
+            "type": "hold",
+            "objective": "motoyama",
+            "points": 2
+          },
+          {
+            "id": "hold:hill382",
+            "type": "hold",
+            "objective": "hill382",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 1
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:summit",
+            "hold:airfield1",
+            "hold:airfield2"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:airfield1",
+            "hold:neck"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "jp": {
+        "conditions": [
+          {
+            "id": "hold:summit",
+            "type": "hold",
+            "objective": "summit",
+            "points": 2
+          },
+          {
+            "id": "hold:airfield1",
+            "type": "hold",
+            "objective": "airfield1",
+            "points": 1
+          },
+          {
+            "id": "hold:quarry",
+            "type": "hold",
+            "objective": "quarry",
+            "points": 1
+          },
+          {
+            "id": "hold:airfield2",
+            "type": "hold",
+            "objective": "airfield2",
+            "points": 2
+          },
+          {
+            "id": "hold:motoyama",
+            "type": "hold",
+            "objective": "motoyama",
+            "points": 2
+          },
+          {
+            "id": "hold:hill382",
+            "type": "hold",
+            "objective": "hill382",
+            "points": 2
+          },
+          {
+            "id": "loss-ratio",
+            "type": "lossRatio",
+            "max": 1,
+            "points": 3
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:summit",
+            "hold:airfield1"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:summit",
+            "loss-ratio"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 20,
+      "jp": 14
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.0,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "schedule": [
+        {
+          "turn": 12,
+          "weather": "rain"
+        },
+        {
+          "turn": 25,
+          "weather": "overcast"
+        },
+        {
+          "turn": 38,
+          "weather": "rain"
+        }
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 11,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "reinforcements": [
+      {
+        "id": "us-3-28",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 2350,
+        "y": 1950,
+        "facing": 270,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 3,
+        "name": "第28海兵連隊 第3大隊"
+      },
+      {
+        "id": "us-3-27",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 2950,
+        "y": 2650,
+        "facing": 300,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 4,
+        "name": "第27海兵連隊 第3大隊"
+      },
+      {
+        "id": "us-5tk-a",
+        "side": "us",
+        "toe": "usmc_tank_company_1944",
+        "x": 2950,
+        "y": 2650,
+        "facing": 300,
+        "formation": "deployed",
+        "turn": 5,
+        "name": "第5戦車大隊(A・B中隊)"
+      },
+      {
+        "id": "us-5tk-c",
+        "side": "us",
+        "toe": "usmc_tank_company_1944",
+        "x": 2650,
+        "y": 2350,
+        "facing": 270,
+        "formation": "deployed",
+        "turn": 5,
+        "name": "第5戦車大隊 C中隊"
+      },
+      {
+        "id": "us-3-13",
+        "side": "us",
+        "toe": "artillery_battalion",
+        "x": 2550,
+        "y": 2550,
+        "facing": 225,
+        "formation": "deployed",
+        "turn": 7,
+        "name": "第13海兵連隊 第3大隊(105mm)"
+      },
+      {
+        "id": "us-2-13",
+        "side": "us",
+        "toe": "usmc_pack_howitzer_battalion",
+        "x": 2950,
+        "y": 2850,
+        "facing": 300,
+        "formation": "deployed",
+        "turn": 8,
+        "name": "第13海兵連隊 第2大隊"
+      },
+      {
+        "id": "us-1-26",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 2950,
+        "y": 2650,
+        "facing": 300,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 8,
+        "name": "第26海兵連隊 第1大隊"
+      },
+      {
+        "id": "us-2-26",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 2650,
+        "y": 2350,
+        "facing": 300,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 9,
+        "name": "第26海兵連隊 第2大隊"
+      },
+      {
+        "id": "us-3-26",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 2950,
+        "y": 2650,
+        "facing": 300,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 13,
+        "name": "第26海兵連隊 第3大隊"
+      },
+      {
+        "id": "us-3-23",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 4,
+        "name": "第23海兵連隊 第3大隊"
+      },
+      {
+        "id": "us-2-25",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 4250,
+        "y": 3550,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 4,
+        "name": "第25海兵連隊 第2大隊"
+      },
+      {
+        "id": "us-4tk-a",
+        "side": "us",
+        "toe": "usmc_tank_company_1944",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "formation": "deployed",
+        "turn": 5,
+        "name": "第4戦車大隊(A・B中隊)"
+      },
+      {
+        "id": "us-4tk-c",
+        "side": "us",
+        "toe": "usmc_tank_company_1944",
+        "x": 3750,
+        "y": 3150,
+        "facing": 330,
+        "formation": "deployed",
+        "turn": 6,
+        "name": "第4戦車大隊 C中隊"
+      },
+      {
+        "id": "us-1-24",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3750,
+        "y": 3150,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 7,
+        "name": "第24海兵連隊 第1大隊"
+      },
+      {
+        "id": "us-2-24",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 8,
+        "name": "第24海兵連隊 第2大隊"
+      },
+      {
+        "id": "us-3-24",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 4250,
+        "y": 3550,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 13,
+        "name": "第24海兵連隊 第3大隊"
+      },
+      {
+        "id": "us-1-14",
+        "side": "us",
+        "toe": "usmc_pack_howitzer_battalion",
+        "x": 3250,
+        "y": 3050,
+        "facing": 330,
+        "formation": "deployed",
+        "turn": 8,
+        "name": "第14海兵連隊 第1大隊"
+      },
+      {
+        "id": "us-3-14",
+        "side": "us",
+        "toe": "artillery_battalion",
+        "x": 3650,
+        "y": 3250,
+        "facing": 330,
+        "formation": "deployed",
+        "turn": 13,
+        "name": "第14海兵連隊 第3大隊(105mm)"
+      },
+      {
+        "id": "us-1-21",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 32,
+        "name": "第21海兵連隊 第1大隊"
+      },
+      {
+        "id": "us-2-21",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3750,
+        "y": 3150,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 33,
+        "name": "第21海兵連隊 第2大隊"
+      },
+      {
+        "id": "us-3-21",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 34,
+        "name": "第21海兵連隊 第3大隊"
+      },
+      {
+        "id": "us-3tk",
+        "side": "us",
+        "toe": "usmc_tank_company_1944",
+        "x": 2950,
+        "y": 2650,
+        "facing": 330,
+        "formation": "deployed",
+        "turn": 40,
+        "name": "第3戦車大隊の一部"
+      },
+      {
+        "id": "us-1-9",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3750,
+        "y": 3150,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 52,
+        "name": "第9海兵連隊 第1大隊"
+      },
+      {
+        "id": "us-2-9",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "formation": "deployed",
+        "training": "veteran",
+        "turn": 53,
+        "name": "第9海兵連隊 第2大隊"
+      },
+      {
+        "id": "us-corps-arty",
+        "side": "us",
+        "toe": "artillery_battalion",
+        "x": 3050,
+        "y": 2850,
+        "facing": 330,
+        "formation": "deployed",
+        "turn": 28,
+        "name": "第5水陸両用軍団砲兵(155mm)"
+      }
+    ],
+    "naval": {
+      "us": {
+        "gunfire": {
+          "missionsPerDay": 10,
+          "weapon": "naval_gun",
+          "count": 12,
+          "rangeFromSeaM": 8000
+        }
+      }
+    },
+    "noSurrender": [
+      "jp"
+    ],
+    "airForces": [
+      {
+        "id": "us-tg522",
+        "side": "us",
+        "name": "護衛空母群と第58任務部隊(近接航空支援)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(F6F・FM-2・F4U)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 240
+          },
+          {
+            "id": "vt",
+            "name": "雷撃機(TBM。爆弾・ロケット)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 120
+          }
+        ],
+        "allotment": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "notes": "20日の545回出撃からの仮置き。内訳・距離は TODO(要裏取り)。docs/research/iwo-suribachi-1945-02.md"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-1-28",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 2150,
+      "y": 2050,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第28海兵連隊 第1大隊"
+    },
+    {
+      "id": "us-2-28",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 2250,
+      "y": 1750,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第28海兵連隊 第2大隊"
+    },
+    {
+      "id": "us-2-27",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 2650,
+      "y": 2350,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第27海兵連隊 第2大隊"
+    },
+    {
+      "id": "us-1-27",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 2950,
+      "y": 2650,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第27海兵連隊 第1大隊"
+    },
+    {
+      "id": "us-1-23",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 3350,
+      "y": 2950,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第23海兵連隊 第1大隊"
+    },
+    {
+      "id": "us-2-23",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 3750,
+      "y": 3150,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第23海兵連隊 第2大隊"
+    },
+    {
+      "id": "us-1-25",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 4250,
+      "y": 3550,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第25海兵連隊 第1大隊"
+    },
+    {
+      "id": "us-3-25",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 4450,
+      "y": 3750,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第25海兵連隊 第3大隊(石切り場へ)"
+    },
+    {
+      "id": "jp-312",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 1750,
+      "y": 1850,
+      "facing": 0,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "独立歩兵第312大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-suri-navy",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 1650,
+      "y": 1650,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.6,
+      "stance": "defense",
+      "training": "green",
+      "name": "摺鉢山の海軍部隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-10at",
+      "side": "jp",
+      "toe": "jp_antitank_battalion_1944",
+      "x": 1950,
+      "y": 1750,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "独立速射砲第10大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-suri-guns",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 1650,
+      "y": 1450,
+      "facing": 45,
+      "formation": "deployed",
+      "strength": 0.25,
+      "name": "摺鉢山の砲台(艦砲射撃の後の残り)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-309",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 3350,
+      "y": 3050,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "独立歩兵第309大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-310",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 4950,
+      "y": 4550,
+      "facing": 150,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "独立歩兵第310大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-311",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 6650,
+      "y": 5050,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "独立歩兵第311大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-2mb-arty",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 6150,
+      "y": 5850,
+      "facing": 200,
+      "formation": "deployed",
+      "strength": 0.25,
+      "name": "混成第2旅団砲兵",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-2mb-at",
+      "side": "jp",
+      "toe": "jp_antitank_battalion_1944",
+      "x": 4950,
+      "y": 4450,
+      "facing": 150,
+      "formation": "deployed",
+      "name": "独立速射砲大隊(東)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-2mb-mortar",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 7050,
+      "y": 5450,
+      "facing": 200,
+      "formation": "deployed",
+      "strength": 0.25,
+      "name": "迫撃砲大隊(東)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-1-145",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 4150,
+      "y": 4250,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "歩兵第145連隊 第1大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-2-145",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 4750,
+      "y": 4350,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "歩兵第145連隊 第2大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-3-145",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 3550,
+      "y": 6150,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "name": "歩兵第145連隊 第3大隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-145-guns",
+      "side": "jp",
+      "toe": "jp_antitank_battalion_1944",
+      "x": 4350,
+      "y": 4950,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "歩兵第145連隊の連隊砲・速射砲",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-26tk",
+      "side": "jp",
+      "toe": "jp_tank_regiment_chiha",
+      "x": 4750,
+      "y": 5950,
+      "facing": 180,
+      "formation": "deployed",
+      "strength": 0.5,
+      "name": "戦車第26連隊(西中佐)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-109-arty",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 5050,
+      "y": 5950,
+      "facing": 180,
+      "formation": "deployed",
+      "strength": 0.25,
+      "name": "第109師団砲兵",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-109-mortar",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 5850,
+      "y": 5950,
+      "facing": 200,
+      "formation": "deployed",
+      "strength": 0.25,
+      "name": "迫撃砲大隊(師団直轄)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-navy-a",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 5550,
+      "y": 6950,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.8,
+      "name": "海軍 南方空・警備隊(元山)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-navy-b",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 5150,
+      "y": 7250,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "green",
+      "strength": 0.8,
+      "name": "海軍 陸戦隊(北部)",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-109-at",
+      "side": "jp",
+      "toe": "jp_antitank_battalion_1944",
+      "x": 5650,
+      "y": 6450,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "独立速射砲大隊(師団直轄)",
+      "entrenchment": 5
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-beach-red",
+      "side": "us",
+      "nodeId": "red2",
+      "ammoT": 1500,
+      "fuelT": 300
+    },
+    {
+      "id": "us-beach-yellow",
+      "side": "us",
+      "nodeId": "yellow1",
+      "ammoT": 1500,
+      "fuelT": 300
+    },
+    {
+      "id": "jp-suribachi",
+      "side": "jp",
+      "nodeId": "summit",
+      "ammoT": 300,
+      "fuelT": 20
+    },
+    {
+      "id": "jp-motoyama",
+      "side": "jp",
+      "nodeId": "motoyama",
+      "ammoT": 800,
+      "fuelT": 60
+    },
+    {
+      "id": "jp-kitano",
+      "side": "jp",
+      "nodeId": "kitano",
+      "ammoT": 600,
+      "fuelT": 40
+    }
+  ],
+  "formations": {
+    "us-vac": {
+      "name": "第5水陸両用軍団",
+      "side": "us",
+      "units": []
+    },
+    "us-5mardiv": {
+      "name": "第5海兵師団",
+      "side": "us",
+      "parent": "us-vac",
+      "units": []
+    },
+    "us-28mar": {
+      "name": "第28海兵連隊",
+      "side": "us",
+      "parent": "us-5mardiv",
+      "units": [
+        "us-1-28",
+        "us-2-28",
+        "us-3-28"
+      ]
+    },
+    "us-13mar": {
+      "name": "第13海兵連隊",
+      "side": "us",
+      "parent": "us-5mardiv",
+      "units": [
+        "us-3-13",
+        "us-2-13"
+      ]
+    },
+    "us-27mar": {
+      "name": "第27海兵連隊",
+      "side": "us",
+      "parent": "us-5mardiv",
+      "units": [
+        "us-1-27",
+        "us-2-27",
+        "us-3-27"
+      ]
+    },
+    "us-26mar": {
+      "name": "第26海兵連隊",
+      "side": "us",
+      "parent": "us-5mardiv",
+      "units": [
+        "us-1-26",
+        "us-2-26",
+        "us-3-26"
+      ]
+    },
+    "us-5tk": {
+      "name": "第5戦車大隊",
+      "side": "us",
+      "parent": "us-5mardiv",
+      "units": [
+        "us-5tk-a",
+        "us-5tk-c"
+      ]
+    },
+    "us-4mardiv": {
+      "name": "第4海兵師団",
+      "side": "us",
+      "parent": "us-vac",
+      "units": []
+    },
+    "us-23mar": {
+      "name": "第23海兵連隊",
+      "side": "us",
+      "parent": "us-4mardiv",
+      "units": [
+        "us-1-23",
+        "us-2-23",
+        "us-3-23"
+      ]
+    },
+    "us-25mar": {
+      "name": "第25海兵連隊",
+      "side": "us",
+      "parent": "us-4mardiv",
+      "units": [
+        "us-1-25",
+        "us-2-25",
+        "us-3-25"
+      ]
+    },
+    "us-24mar": {
+      "name": "第24海兵連隊",
+      "side": "us",
+      "parent": "us-4mardiv",
+      "units": [
+        "us-1-24",
+        "us-2-24",
+        "us-3-24"
+      ]
+    },
+    "us-4div-sup": {
+      "name": "第4戦車大隊・第14海兵連隊",
+      "side": "us",
+      "parent": "us-4mardiv",
+      "units": [
+        "us-4tk-a",
+        "us-4tk-c",
+        "us-1-14",
+        "us-3-14"
+      ]
+    },
+    "us-3mardiv": {
+      "name": "第3海兵師団",
+      "side": "us",
+      "parent": "us-vac",
+      "units": [
+        "us-1-21",
+        "us-2-21",
+        "us-3-21",
+        "us-3tk",
+        "us-1-9",
+        "us-2-9"
+      ]
+    },
+    "us-corps": {
+      "name": "軍団砲兵",
+      "side": "us",
+      "parent": "us-vac",
+      "units": [
+        "us-corps-arty"
+      ]
+    },
+    "jp-109div": {
+      "name": "第109師団(小笠原兵団)",
+      "side": "jp",
+      "units": []
+    },
+    "jp-suri": {
+      "name": "摺鉢山地区隊",
+      "side": "jp",
+      "parent": "jp-109div",
+      "units": [
+        "jp-312",
+        "jp-suri-navy",
+        "jp-10at",
+        "jp-suri-guns"
+      ]
+    },
+    "jp-2mb": {
+      "name": "混成第2旅団",
+      "side": "jp",
+      "parent": "jp-109div",
+      "units": [
+        "jp-309",
+        "jp-310",
+        "jp-311",
+        "jp-2mb-arty",
+        "jp-2mb-at",
+        "jp-2mb-mortar"
+      ]
+    },
+    "jp-145": {
+      "name": "歩兵第145連隊",
+      "side": "jp",
+      "parent": "jp-109div",
+      "units": [
+        "jp-1-145",
+        "jp-2-145",
+        "jp-3-145",
+        "jp-145-guns"
+      ]
+    },
+    "jp-26tk": {
+      "name": "戦車第26連隊",
+      "side": "jp",
+      "parent": "jp-109div",
+      "units": [
+        "jp-26tk"
+      ]
+    },
+    "jp-109hq": {
+      "name": "師団の直轄",
+      "side": "jp",
+      "parent": "jp-109div",
+      "units": [
+        "jp-109-arty",
+        "jp-109-mortar",
+        "jp-109-at"
+      ]
+    },
+    "jp-navy": {
+      "name": "海軍部隊(市丸少将)",
+      "side": "jp",
+      "parent": "jp-109div",
+      "units": [
+        "jp-navy-a",
+        "jp-navy-b"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-28",
+      "side": "us",
+      "name": "第28海兵連隊と第13海兵連隊(摺鉢山)",
+      "formations": [
+        "us-28mar",
+        "us-13mar"
+      ]
+    },
+    {
+      "id": "us-5md",
+      "side": "us",
+      "name": "第5海兵師団(第27・第26海兵連隊・第5戦車大隊。西の岸)",
+      "formations": [
+        "us-27mar",
+        "us-26mar",
+        "us-5tk"
+      ]
+    },
+    {
+      "id": "us-4md",
+      "side": "us",
+      "name": "第4海兵師団(第23・第25・第24海兵連隊。飛行場と東の岸)",
+      "formations": [
+        "us-4mardiv"
+      ]
+    },
+    {
+      "id": "us-3md",
+      "side": "us",
+      "name": "第3海兵師団と軍団砲兵(予備)",
+      "formations": [
+        "us-3mardiv",
+        "us-corps"
+      ]
+    },
+    {
+      "id": "jp-suri",
+      "side": "jp",
+      "name": "摺鉢山地区隊(厚地大佐)",
+      "formations": [
+        "jp-suri"
+      ]
+    },
+    {
+      "id": "jp-2mb",
+      "side": "jp",
+      "name": "混成第2旅団(千田少将。南と東)",
+      "formations": [
+        "jp-2mb"
+      ]
+    },
+    {
+      "id": "jp-145",
+      "side": "jp",
+      "name": "歩兵第145連隊と戦車第26連隊(第2飛行場の西)",
+      "formations": [
+        "jp-145",
+        "jp-26tk"
+      ]
+    },
+    {
+      "id": "jp-109",
+      "side": "jp",
+      "name": "師団の直轄と海軍(北部の洞窟)",
+      "formations": [
+        "jp-109hq",
+        "jp-navy"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "19日の夜までに島の首を横断して摺鉢山を孤立させ、20日に第1飛行場を取り、23日10:20に摺鉢山の山頂に星条旗が立った。第2飛行場の前の陣地の帯は持ちこたえ、元山の台地の戦いは3月まで続いた。"
+  }
+}
