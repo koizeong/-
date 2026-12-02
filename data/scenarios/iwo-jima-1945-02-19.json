@@ -1285,8 +1285,8 @@
       "nodeId": "red2",
       "ammoT": 1500,
       "fuelT": 300,
-      "ammoPerDayT": 600,
-      "fuelPerDayT": 150
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 60
     },
     {
       "id": "us-beach-yellow",
@@ -1294,8 +1294,8 @@
       "nodeId": "yellow1",
       "ammoT": 1500,
       "fuelT": 300,
-      "ammoPerDayT": 600,
-      "fuelPerDayT": 150
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 60
     },
     {
       "id": "jp-suribachi",

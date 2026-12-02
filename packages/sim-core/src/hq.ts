@@ -659,6 +659,8 @@ export function computeIndirectFire(
   const { rules } = ctx;
   const c = rules.combat;
   const minutes = ctx.stepSeconds / 60;
+  // 砲弾を分ける時代の撃つ速さ(損害と消費の両方にかける)
+  const rate = rules.supply.shells?.fireRateMultiplier ?? 1;
   const results: FireResult[] = [];
   const fired: FireMission[] = [];
   const sortedUnits = [...units].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -716,13 +718,13 @@ export function computeIndirectFire(
         rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
         stanceOf(t, rules).damageTakenMultiplier *
         moraleStateDamageTaken(t, ctx);
-      const points = firepower * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * rng.spread(c.damageSpread);
+      const points = firepower * rate * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * rng.spread(c.damageSpread);
       const frac = armoredDamageFraction(t, ctx, toeFire(aToe, ctx.weapons, d, 0, true).firepower, toeFire(aToe, ctx.weapons, d, 1, true).firepower);
       results.push({ attackerId: a.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: fire.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });
     }
 
     fired.push(m);
-    const used = toeIndirectAmmoPerMin(aToe, ctx.weapons, d) * minutes * stanceOf(a, rules).ammoConsumptionMultiplier;
+    const used = toeIndirectAmmoPerMin(aToe, ctx.weapons, d) * rate * minutes * stanceOf(a, rules).ammoConsumptionMultiplier;
     if (rules.supply.shells) {
       // 砲弾:撃った分(トン)を砲弾の携行の量で割って減らす
       const shellCap = toeShellCapacityT(aToe, ctx.weapons, rules.supply.shells);

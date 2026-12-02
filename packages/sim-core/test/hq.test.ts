@@ -62,12 +62,12 @@ describe("司令部コマンド:砲撃", () => {
     expect(loss(r2.state, "g")).toBe(0);
   });
 
-  it("撃つと砲弾を消費し、直接射撃の弾薬は減らない(ユーザー判断 2026-12:砲弾を分ける。基数100発・毎分1発で、30分のターンに3割)", () => {
+  it("撃つと砲弾を消費し、直接射撃の弾薬は減らない(ユーザー判断 2026-12:砲弾を分ける。基数100発・毎分1発・撃つ速さ0.5で、30分のターンに15%)", () => {
     const r1 = resolveTurn(state(art(), ger("g", 6000, 6500)), [], wideCtx, [mission()]);
     const r2 = resolveTurn(r1.state, [], wideCtx);
     const a = unitOf(r2.state, "art");
-    // 基数100発・毎分1発で30分 → 3割減る(補給のない所。集積所がない)
-    expect(a.indirectAmmo).toBeCloseTo(0.7, 2);
+    // 基数100発・毎分1発・撃つ速さ0.5で30分 → 15%減る(補給のない所。集積所がない)
+    expect(a.indirectAmmo).toBeCloseTo(0.85, 2);
     expect(a.ammo).toBe(1);
   });
 
@@ -78,10 +78,10 @@ describe("司令部コマンド:砲撃", () => {
   });
 
   it("期待挙動:砲弾を撃ち尽くしたら、残りの時間は撃たない(連続の砲撃は基数で縛られる)", () => {
-    // 続けて撃つと4ターン目の途中で砲弾が尽き、その後は要請も弾かれる
+    // 続けて撃つと7ターン目の途中で砲弾が尽き、その後は要請も弾かれる
     let s = state(art(), ger("g", 6000, 6500));
     const rejected: string[] = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 9; i++) {
       const r = resolveTurn(s, [], wideCtx, [mission()]);
       rejected.push(...r.rejectedHqCommands.map((x) => x.reason));
       s = r.state;

@@ -387,8 +387,11 @@ scenario = write_scenario(
     depots=[
         # 米の海岸の集積所:船から毎日揚がる(1日の量は仮置き。TODO(要裏取り):出典候補 Bartley『Iwo Jima: Amphibious Epic』の揚陸の記録、
         # 米海軍『Amphibious Operations: Capture of Iwo Jima』)
-        depot("us-beach-red", "us", "red2", 1500, 300, 600, 150),
-        depot("us-beach-yellow", "us", "yellow1", 1500, 300, 600, 150),
+        # 1日の量の目安(docs/research/supply-redesign.md の 2.3):盤上の米の砲兵の砲弾を1門1日65発(米の105mm の推奨の割り当て)
+        # = 砲弾の携行の量の0.65倍 ≈ 60t と、歩兵・戦車の激しい日の弾薬(携行の量の約1/3)≈ 190t。2つの海岸で約250t → 1つ150t。
+        # 前の600t ずつは、この盤の部隊の数に比べて4倍ほど多かった
+        depot("us-beach-red", "us", "red2", 1500, 300, 150, 60),
+        depot("us-beach-yellow", "us", "yellow1", 1500, 300, 150, 60),
         # 洞窟の備蓄(量は仮置き)
         depot("jp-suribachi", "jp", "summit", 300, 20),
         depot("jp-motoyama", "jp", "motoyama", 800, 60),

@@ -276,6 +276,9 @@ export const SupplyRulesSchema = z.object({
       basicLoadRounds: z.number().positive(),
       /** 武器の ammoPerMin が表す発射の速さ(発/分) */
       roundsPerMinute: z.number().positive(),
+      /** 砲撃(1時間)で実際に撃つ速さの倍率。損害と砲弾の消費の両方にかかる(既定1)。
+       *  0.5 = 1門毎分0.5発・1時間で約30発(史実の補給の良い戦場の1日分の半分ほど。docs/research/artillery-supply-history.md) */
+      fireRateMultiplier: z.number().positive().optional(),
     })
     .optional(),
   /**

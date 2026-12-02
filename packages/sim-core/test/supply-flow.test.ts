@@ -17,12 +17,24 @@ describe("段列の速さ(1ターンに戻る量の上限)", () => {
     expect(u.indirectAmmo).toBeLessThan(u.ammo);
   });
 
-  it("期待挙動:夜の長いターン(12時間)にはまとめて届き、満タンに戻る", () => {
+  it("期待挙動:夜の長いターン(12時間)にはまとめて届き、弾薬と燃料は満タンに戻る。砲弾は時間の割合だけ", () => {
+    const rs = wideCtx.rules.supply.resupply!;
     const u = art({ ammo: 0, indirectAmmo: 0, fuel: 0 });
     distributeSupply([u], [depot()], hoursCtx(12));
     expect(u.ammo).toBe(1);
-    expect(u.indirectAmmo).toBe(1);
     expect(u.fuel).toBe(1);
+    expect(u.indirectAmmo).toBeCloseTo(Math.min(1, 12 / rs.indirectHoursToFull), 5);
+  });
+
+  it("期待挙動:続けて撃てる砲弾は1門1日に史実の補給の良い戦場の目安(約30〜65発。米の105mm の推奨の割り当て60〜65発)に近い", () => {
+    // docs/research/artillery-supply-history.md
+    const { resupply, shells } = wideCtx.rules.supply;
+    const roundsPerDay = (24 / resupply!.indirectHoursToFull) * shells!.basicLoadRounds;
+    expect(roundsPerDay).toBeGreaterThanOrEqual(30);
+    expect(roundsPerDay).toBeLessThanOrEqual(80);
+    // 1回(1時間)の砲撃は、その1日分を超えない
+    const perMission = 60 * shells!.roundsPerMinute * (shells!.fireRateMultiplier ?? 1);
+    expect(perMission).toBeLessThan(roundsPerDay);
   });
 
   it("砲弾も集積所の弾薬の在庫から出す(在庫が足りなければ弾薬と砲弾に割合で分ける)", () => {
