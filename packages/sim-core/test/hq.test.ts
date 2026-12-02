@@ -62,12 +62,32 @@ describe("司令部コマンド:砲撃", () => {
     expect(loss(r2.state, "g")).toBe(0);
   });
 
-  it("撃つと弾薬を消費する(1ターン撃ち続けて1割ほど。激戦で数日もつ)", () => {
+  it("撃つと砲弾を消費し、直接射撃の弾薬は減らない(ユーザー判断 2026-12:砲弾を分ける。基数100発・毎分1発で、30分のターンに3割)", () => {
     const r1 = resolveTurn(state(art(), ger("g", 6000, 6500)), [], wideCtx, [mission()]);
     const r2 = resolveTurn(r1.state, [], wideCtx);
-    const ammo = unitOf(r2.state, "art").ammo;
-    expect(ammo).toBeLessThan(0.95);
-    expect(ammo).toBeGreaterThan(0.8);
+    const a = unitOf(r2.state, "art");
+    // 基数100発・毎分1発で30分 → 3割減る(補給のない所。集積所がない)
+    expect(a.indirectAmmo).toBeCloseTo(0.7, 2);
+    expect(a.ammo).toBe(1);
+  });
+
+  it("期待挙動:砲弾が尽きた砲兵は砲撃を要請できない", () => {
+    const s0 = state(art({ indirectAmmo: 0 }), ger("g", 6000, 6500));
+    const r = resolveTurn(s0, [], wideCtx, [mission()]);
+    expect(r.rejectedHqCommands.map((x) => x.reason)).toEqual(["砲弾がありません(補給を待ってください)"]);
+  });
+
+  it("期待挙動:砲弾を撃ち尽くしたら、残りの時間は撃たない(連続の砲撃は基数で縛られる)", () => {
+    // 続けて撃つと4ターン目の途中で砲弾が尽き、その後は要請も弾かれる
+    let s = state(art(), ger("g", 6000, 6500));
+    const rejected: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      const r = resolveTurn(s, [], wideCtx, [mission()]);
+      rejected.push(...r.rejectedHqCommands.map((x) => x.reason));
+      s = r.state;
+    }
+    expect(unitOf(s, "art").indirectAmmo).toBe(0);
+    expect(rejected).toContain("砲弾がありません(補給を待ってください)");
   });
 
   it("不正な要請は理由をつけて弾く", () => {

@@ -181,6 +181,8 @@ export interface ScenarioInfo {
   patrolsPerDay: number;
   /** 自陣営の砲兵部隊の間接射撃の射程(m)。部隊ID → 射程 */
   artilleryRanges: Record<string, number>;
+  /** 砲弾を弾薬と分ける時代か(ルールパックの supply.shells)。部隊の欄に砲弾のゲージを出す */
+  shellsSeparate?: boolean;
   /** 対砲兵戦:前のターンに撃たれた砲兵は砲撃を要請できない(ルールパックの combat.counterBattery) */
   fireBlockedUnderFire: boolean;
   /** 自陣営の部隊の直接射撃の射程(m)。部隊ID → 射程(表示用) */

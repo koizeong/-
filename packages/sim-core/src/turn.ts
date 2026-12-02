@@ -2393,6 +2393,7 @@ export function resolveTurn(
         ...(r.strength !== undefined ? { strength: r.strength } : {}),
         ...(r.morale !== undefined ? { morale: r.morale } : {}),
         ...(r.ammo !== undefined ? { ammo: r.ammo } : {}),
+        ...(r.indirectAmmo !== undefined ? { indirectAmmo: r.indirectAmmo } : {}),
         ...(r.fuel !== undefined ? { fuel: r.fuel } : {}),
         ...(r.fatigue !== undefined ? { fatigue: r.fatigue } : {}),
       }),

@@ -5,4 +5,10 @@ export interface Depot {
   nodeId: string;
   ammoT: number;
   fuelT: number;
+  /**
+   * 1日に入ってくる量(トン。ユーザー判断 2026-12)。上陸の海岸・鉄道の終点・港など、後方から届く分。
+   * ターンごとに時間の割合だけ在庫に足す。省略は0(始めの在庫だけ。孤立した守備隊など)
+   */
+  ammoPerDayT?: number;
+  fuelPerDayT?: number;
 }

@@ -19,6 +19,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = json.loads((ROOT / "data/rulepacks/ww1-korea.json").read_text())
+# 砲弾を弾薬と分ける決まりと段列の速さ(ユーザー判断 2026-12)は WWI〜朝鮮のもの。ナポレオン戦争・中世の砲は直接射撃が主で、
+# 弾薬と馬の段列の扱いは別に調べる(TODO(要裏取り))ので持ち込まない(前の決まりのまま)
+BASE["supply"].pop("shells", None)
+BASE["supply"].pop("resupply", None)
 
 STANCE_KEYS = ["name", "entrenchmentCapModifier", "visionMultiplier", "signatureMultiplier", "estimateErrorMultiplier", "firepowerMultiplier", "damageTakenMultiplier", "ammoConsumptionMultiplier"]
 

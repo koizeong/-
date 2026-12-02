@@ -522,7 +522,8 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
   const sideIds = era.sides.map((s) => s.id);
   const forceUnit = (id: string): ForceUnit => {
     const u = state.units[id]!;
-    return { id, toe: u.toe, strength: Math.max(0.01, u.strength), morale: u.morale, ammo: u.ammo, fuel: u.fuel, fatigue: u.fatigue, training: u.training };
+    // 戦役は弾薬を1本で持つ。戦術の戦闘へは砲弾(間接射撃の弾)も同じ割合で渡す(ユーザー判断 2026-12)
+    return { id, toe: u.toe, strength: Math.max(0.01, u.strength), morale: u.morale, ammo: u.ammo, indirectAmmo: u.ammo, fuel: u.fuel, fatigue: u.fatigue, training: u.training };
   };
   // 始めに置く部隊と、第2梯団(後から増援として入る部隊)
   // 戦闘正面幅:始めから展開する部隊・後から入る部隊・加わらない部隊(ユーザー判断 2026-11)
@@ -610,7 +611,7 @@ export function battleScenario(def: CampaignDef, state: CampaignState, battle: C
 /** 戦術の戦闘の結果を、戦役の決着に直す(出た部隊の終わったときの状態) */
 export function outcomeOf(
   result: VictoryResult,
-  finalUnits: readonly { id: string; strength: number; morale: number; ammo: number; fuel: number; fatigue: number }[],
+  finalUnits: readonly { id: string; strength: number; morale: number; ammo: number; indirectAmmo?: number; fuel: number; fatigue: number }[],
   played: boolean,
   escaped: readonly string[] = [],
   airGroups?: Record<string, { fighters: number; attack: number }>,
@@ -626,7 +627,8 @@ export function outcomeOf(
     ...(airGroups && Object.keys(airGroups).length ? { airGroups: structuredClone(airGroups) } : {}),
     winner: result.winner,
     level: result.level,
-    units: Object.fromEntries(finalUnits.map((u) => [u.id, { strength: u.strength, morale: u.morale, ammo: u.ammo, fuel: u.fuel, fatigue: u.fatigue }])),
+    // 戦役の弾薬は、戦闘の後の弾薬と砲弾の少ないほう(砲兵は砲弾を撃ち尽くせば弾が足りない)
+    units: Object.fromEntries(finalUnits.map((u) => [u.id, { strength: u.strength, morale: u.morale, ammo: Math.min(u.ammo, u.indirectAmmo ?? 1), fuel: u.fuel, fatigue: u.fatigue }])),
     played,
   };
 }

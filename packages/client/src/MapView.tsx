@@ -740,7 +740,9 @@ export function MapView({ game }: { game: Game }) {
       g.stroke();
       g.font = "11px sans-serif";
       g.fillStyle = "#0b4d1f";
-      g.fillText(`集積所 弾${Math.round(d.ammoT)}t 燃${Math.round(d.fuelT)}t`, p.x + 11, p.y + 4);
+      // 1日に入ってくる量があれば添える(後方からの補給。ユーザー判断 2026-12)
+      const inflow = d.ammoPerDayT || d.fuelPerDayT ? ` (+弾${Math.round(d.ammoPerDayT ?? 0)}・燃${Math.round(d.fuelPerDayT ?? 0)}t/日)` : "";
+      g.fillText(`集積所 弾${Math.round(d.ammoT)}t 燃${Math.round(d.fuelT)}t${inflow}`, p.x + 11, p.y + 4);
     }
 
     // スコールと煙幕(目で見るのをさえぎる雲)

@@ -10,7 +10,11 @@ import {
   type GameState,
   type NewUnit,
 } from "../src/index.js";
-import { bypassRoads, ger, inf, unitOf, unwrap, wideCtx } from "./helpers.js";
+import { bypassRoads, ger, inf, unitOf, unwrap, wideCtx as baseCtx, withoutSupplyTrains } from "./helpers.js";
+
+// この試験は道路の輸送能力・距離・遮断・奪取の決まりを確かめる。段列の速さ(1ターンに戻る量の上限)は外して、1ターンで満タンまで戻す
+// (段列の速さの試験は supply-flow.test.ts)
+const wideCtx = withoutSupplyTrains(baseCtx);
 
 const usDepot = (over: Partial<Depot> = {}): Depot => ({ id: "us-dump", side: "us", nodeId: "n0", ammoT: 500, fuelT: 500, ...over });
 const game = (units: NewUnit[], depots: Depot[]) => newGameState(units.map(createUnit), 1, depots);

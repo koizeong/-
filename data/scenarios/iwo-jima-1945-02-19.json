@@ -1060,7 +1060,7 @@
       "y": 1450,
       "facing": 45,
       "formation": "deployed",
-      "strength": 0.7,
+      "strength": 0.4,
       "name": "摺鉢山の砲台(艦砲射撃の後の残り)",
       "entrenchment": 5
     },
@@ -1108,7 +1108,6 @@
       "y": 5850,
       "facing": 200,
       "formation": "deployed",
-      "strength": 0.7,
       "name": "混成第2旅団砲兵",
       "entrenchment": 5
     },
@@ -1131,7 +1130,7 @@
       "y": 5450,
       "facing": 200,
       "formation": "deployed",
-      "strength": 0.7,
+      "strength": 0.6,
       "name": "迫撃砲大隊(東)",
       "entrenchment": 5
     },
@@ -1202,7 +1201,6 @@
       "y": 5950,
       "facing": 180,
       "formation": "deployed",
-      "strength": 0.7,
       "name": "第109師団砲兵",
       "entrenchment": 5
     },
@@ -1254,6 +1252,30 @@
       "formation": "deployed",
       "name": "独立速射砲大隊(師団直轄)",
       "entrenchment": 5
+    },
+    {
+      "id": "jp-109-rocket",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 5150,
+      "y": 6650,
+      "facing": 180,
+      "formation": "deployed",
+      "strength": 0.5,
+      "name": "噴進砲中隊",
+      "entrenchment": 5
+    },
+    {
+      "id": "jp-navy-guns",
+      "side": "jp",
+      "toe": "artillery_battalion",
+      "x": 6950,
+      "y": 6250,
+      "facing": 200,
+      "formation": "deployed",
+      "strength": 0.5,
+      "name": "海軍の砲台(東)",
+      "entrenchment": 5
     }
   ],
   "depots": [
@@ -1262,14 +1284,18 @@
       "side": "us",
       "nodeId": "red2",
       "ammoT": 1500,
-      "fuelT": 300
+      "fuelT": 300,
+      "ammoPerDayT": 600,
+      "fuelPerDayT": 150
     },
     {
       "id": "us-beach-yellow",
       "side": "us",
       "nodeId": "yellow1",
       "ammoT": 1500,
-      "fuelT": 300
+      "fuelT": 300,
+      "ammoPerDayT": 600,
+      "fuelPerDayT": 150
     },
     {
       "id": "jp-suribachi",
@@ -1476,7 +1502,8 @@
       "units": [
         "jp-109-arty",
         "jp-109-mortar",
-        "jp-109-at"
+        "jp-109-at",
+        "jp-109-rocket"
       ]
     },
     "jp-navy": {
@@ -1485,7 +1512,8 @@
       "parent": "jp-109div",
       "units": [
         "jp-navy-a",
-        "jp-navy-b"
+        "jp-navy-b",
+        "jp-navy-guns"
       ]
     }
   },

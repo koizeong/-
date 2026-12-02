@@ -6,7 +6,8 @@ import { frontCoverage, frontOf } from "./frontage.js";
 import { bearing, distance, type Vec2 } from "./geometry.js";
 import type { Rng } from "./rng.js";
 import { effectiveStance, stanceOf } from "./stance.js";
-import { toeFire, toeHitPoints, toeIndirectAmmoPerMin, toeIndirectMaxRange, weaponEffectAgainst } from "./toe.js";
+import { toeFire, toeHitPoints, toeIndirectAmmoPerMin,
+  toeShellCapacityT, toeIndirectMaxRange, weaponEffectAgainst } from "./toe.js";
 import { formationDamageTaken, moraleStateDamageTaken, suppressionFirepowerMultiplier, type FireResult } from "./combat.js";
 import { canAttack, type Unit } from "./unit.js";
 import { terrainSpeed } from "./pathfinding.js";
@@ -636,6 +637,7 @@ function validateFire(
   if (distance(u.pos, c.target) > range) return "着弾地点が射程外です";
   if (used.has(c.unitId)) return "同じ部隊への砲撃要請が重複しています";
   if (ctx.rules.combat.counterBattery?.blockWhenUnderFire && u.underFire) return "撃たれているため砲撃できません(前のターンに攻撃を受けた)";
+  if (ctx.rules.supply.shells && u.indirectAmmo <= 0) return "砲弾がありません(補給を待ってください)";
   return null;
 }
 
@@ -668,6 +670,8 @@ export function computeIndirectFire(
       if ((m.fromMinute ?? 0) > elapsedMinutes) return false;
       const a = byId.get(m.unitId);
       if (!a || !canAttack(a) || a.strength <= 0 || movedThisStep.has(a.id)) return false;
+      // 砲弾を分ける時代は、砲弾が尽きたら撃ち止める(残りの砲撃はしない)
+      if (rules.supply.shells && a.indirectAmmo <= 0) return false;
       return distance(a.pos, m.target) <= toeIndirectMaxRange(ctx.toes.toes[a.toe]!, ctx.weapons);
     });
   // 集中射撃:同じ陣営で同じ地点(着弾範囲の半径以内)へ撃つ砲兵の数に応じて、撃ち始めの間だけ損害を上乗せ
@@ -691,7 +695,7 @@ export function computeIndirectFire(
       a.strength *
       suppressionFirepowerMultiplier(a, ctx) *
       stanceOf(a, rules).firepowerMultiplier *
-      (a.ammo <= 0 ? rules.supply.outOfAmmoFirepowerMultiplier : 1) *
+      (!rules.supply.shells && a.ammo <= 0 ? rules.supply.outOfAmmoFirepowerMultiplier : 1) *
       (a.morale < rules.morale.shakenBelow ? rules.morale.shakenFirepowerMultiplier : 1) *
       fatigueFirepowerMultiplier(a, ctx);
 
@@ -718,10 +722,14 @@ export function computeIndirectFire(
     }
 
     fired.push(m);
-    const cap = aToe.supply.ammoCapacityT;
-    if (cap > 0 && a.ammo > 0) {
-      const used = toeIndirectAmmoPerMin(aToe, ctx.weapons, d) * minutes * stanceOf(a, rules).ammoConsumptionMultiplier;
-      a.ammo = Math.max(0, a.ammo - used / cap);
+    const used = toeIndirectAmmoPerMin(aToe, ctx.weapons, d) * minutes * stanceOf(a, rules).ammoConsumptionMultiplier;
+    if (rules.supply.shells) {
+      // 砲弾:撃った分(トン)を砲弾の携行の量で割って減らす
+      const shellCap = toeShellCapacityT(aToe, ctx.weapons, rules.supply.shells);
+      if (shellCap > 0) a.indirectAmmo = Math.max(0, a.indirectAmmo - used / shellCap);
+    } else {
+      const cap = aToe.supply.ammoCapacityT;
+      if (cap > 0 && a.ammo > 0) a.ammo = Math.max(0, a.ammo - used / cap);
     }
   }
   return { results, fired, massing };

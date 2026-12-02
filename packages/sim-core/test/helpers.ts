@@ -132,6 +132,12 @@ export function withoutFatigue(c: SimContext): SimContext {
   return { ...c, rules: { ...c.rules, fatigue: zero } };
 }
 
+/** 段列の速さ(supply.resupply)を外した文脈(道路の輸送能力・距離・遮断の決まりだけを確かめたいテスト用。1ターンで満タンまで戻る) */
+export function withoutSupplyTrains(c: SimContext): SimContext {
+  const { resupply: _r, ...supply } = c.rules.supply;
+  return { ...c, rules: { ...c.rules, supply } };
+}
+
 /** data/ 以下のパックをすべて読み込み、IDごとにまとめる(サーバー側の読み込みと同じ役割のテスト用) */
 export function loadPacks(): PackSet {
   const dir = (sub: string) => readdirSync(new URL(`../../../data/${sub}/`, import.meta.url)).filter((f) => f.endsWith(".json"));

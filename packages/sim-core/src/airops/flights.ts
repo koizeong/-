@@ -8,6 +8,7 @@ import { recordSighting, type IntelState } from "../intel.js";
 import type { Rng } from "../rng.js";
 import { reconSignature, stanceOf } from "../stance.js";
 import { toeHitPoints, weaponEffectAgainst, type Toe } from "../toe.js";
+import { addAmmoT, ammoNeedT } from "../supply.js";
 import { trainingOf } from "../training.js";
 import type { Unit } from "../unit.js";
 import { weaponPowerAt } from "../weapon.js";
@@ -546,7 +547,7 @@ function dropSupplies(f: Flight, units: readonly Unit[], ctx: SimContext): { uni
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   const need = near.map((u) => {
     const cap = ctx.toes.toes[u.toe]!.supply;
-    return { u, cap, ammo: (1 - u.ammo) * cap.ammoCapacityT, fuel: (1 - u.fuel) * cap.fuelCapacityT };
+    return { u, cap, ammo: ammoNeedT(u, ctx), fuel: (1 - u.fuel) * cap.fuelCapacityT };
   });
   const ammoNeed = need.reduce((n, x) => n + x.ammo, 0);
   const fuelNeed = need.reduce((n, x) => n + x.fuel, 0);
@@ -561,7 +562,7 @@ function dropSupplies(f: Flight, units: readonly Unit[], ctx: SimContext): { uni
   for (const { u, cap, ammo, fuel } of need) {
     const ammoT = ammo * ka;
     const fuelT = fuel * kf;
-    if (cap.ammoCapacityT > 0) u.ammo = Math.min(1, u.ammo + ammoT / cap.ammoCapacityT);
+    addAmmoT(u, ammoT, ctx);
     if (cap.fuelCapacityT > 0) u.fuel = Math.min(1, u.fuel + fuelT / cap.fuelCapacityT);
     if (ammoT > 0 || fuelT > 0) out.push({ unitId: u.id, ammoT, fuelT });
   }

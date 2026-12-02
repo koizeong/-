@@ -105,6 +105,11 @@ const PATROL_SEEN_NEAR_M = 1500;
 const AIR_RECON_MIN_CONTROL = 0.4;
 /** 空挺降下をするのは、制空権がこの割合以上のとき(輸送機が迎撃されにくい) */
 const AIRBORNE_MIN_CONTROL = 0.5;
+/** 射撃の規律(砲弾を分ける時代):砲弾がこれより少ない砲兵は撃たない */
+const SHELL_EMPTY_BELOW = 0.05;
+/** 砲弾がこれより少ない砲兵は、味方の SHELL_RESERVE_THREAT_M 以内に迫った、今見えている敵にだけ撃つ(仮置き) */
+const SHELL_RESERVE = 0.4;
+const SHELL_RESERVE_THREAT_M = 2000;
 /** 空挺降下の降下先は、この距離以内に敵が見えていない目標 */
 const AIRBORNE_CLEAR_M = 2000;
 /** 空挺の砲兵は、味方のまとまりから敵と反対の方へ、この距離だけ下げて降ろす */
@@ -1225,6 +1230,9 @@ function fireMissions(view: SideView, a: Assessment, ctx: SimContext, plan: Assa
   const busy = new Set(view.fireMissions.map((m) => m.unitId));
   // 対砲兵戦:前のターンに撃たれた砲兵は、砲撃を要請できない
   if (ctx.rules.combat.counterBattery?.blockWhenUnderFire) for (const u of view.own) if (u.underFire) busy.add(u.id);
+  // 射撃の規律(ユーザー判断 2026-12。砲弾を分ける時代だけ):砲弾がほとんどない砲兵は撃たない
+  const shellsOn = !!ctx.rules.supply.shells;
+  if (shellsOn) for (const u of view.own) if (u.indirectAmmo < SHELL_EMPTY_BELOW) busy.add(u.id);
   // 総攻撃の準備砲撃:届く砲兵(展開済み・予約なし)をすべて目標へ
   if (plan?.requestBarrage) {
     for (const u of [...view.own].sort((x, y) => (x.id < y.id ? -1 : 1))) {
@@ -1261,10 +1269,16 @@ function fireMissions(view: SideView, a: Assessment, ctx: SimContext, plan: Assa
     if (u.strength <= 0 || u.routed || !isArtillery(u, ctx)) continue;
     if (busy.has(u.id)) continue;
     const range = toeIndirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons);
+    // 砲弾が少ない砲兵は、味方に迫っている今見えている敵にだけ撃つ(見えていない目標への探り撃ち・古い情報の目標には撃たない)
+    const sparing = shellsOn && u.indirectAmmo < SHELL_RESERVE;
     let target: { pos: Vec2; value: number; id: string } | null = null;
     for (const c of [...a.threats, ...heldByEnemy]) {
       const already = taken.get(c.contactId) ?? 0;
       if (marginal(already) <= 0 || distance(c.pos, u.pos) > range || nearPlan(c.pos)) continue;
+      if (sparing) {
+        if (c.contactId.startsWith("objective:") || c.currentLevel <= 0) continue;
+        if (!view.own.some((f) => !isArtillery(f, ctx) && f.strength > 0 && distance(f.pos, c.pos) <= SHELL_RESERVE_THREAT_M)) continue;
+      }
       // 見えている敵と同じ場所の目標は二重に数えない
       if (c.contactId.startsWith("objective:") && a.threats.some((t) => distance(t.pos, c.pos) <= ctx.rules.combat.indirectImpactRadiusM)) continue;
       if (view.own.some((f) => distance(f.pos, c.pos) < (dugIn(f) ? closeSafety : safety))) continue;

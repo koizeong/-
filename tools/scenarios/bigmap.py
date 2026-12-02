@@ -139,8 +139,14 @@ def write_scenario(
     return scenario
 
 
-def depot(did, side, node, ammo, fuel):
-    return L([("id", did), ("side", side), ("nodeId", node), ("ammoT", ammo), ("fuelT", fuel)])
+def depot(did, side, node, ammo, fuel, ammo_per_day=None, fuel_per_day=None):
+    """ammo_per_day・fuel_per_day:後方から1日に入ってくる量(トン。ユーザー判断 2026-12。省略は0=始めの在庫だけ)"""
+    d = L([("id", did), ("side", side), ("nodeId", node), ("ammoT", ammo), ("fuelT", fuel)])
+    if ammo_per_day:
+        d["ammoPerDayT"] = ammo_per_day
+    if fuel_per_day:
+        d["fuelPerDayT"] = fuel_per_day
+    return d
 
 
 def count(units, reinforcements, side):

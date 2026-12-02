@@ -1,3 +1,4 @@
+import { toeShellCapacityT } from "./toe.js";
 import { openFireRangeM } from "./linear.js";
 import type { SimContext } from "./context.js";
 import { distance } from "./geometry.js";
@@ -70,6 +71,29 @@ export function consumeAmmo(a: Unit, targets: readonly Unit[], moved: boolean, c
     stanceOf(a, rules).ammoConsumptionMultiplier *
     (moved ? rules.supply.combatMoveAmmoMultiplier : 1);
   a.ammo = Math.max(0, a.ammo - used / cap);
+}
+
+/** 砲弾の携行の量(トン)。ルールパックに supply.shells がない時代・間接射撃の武器のない部隊は0 */
+export function indirectCapacityT(u: Unit, ctx: SimContext): number {
+  return toeShellCapacityT(ctx.toes.toes[u.toe]!, ctx.weapons, ctx.rules.supply.shells);
+}
+
+/** 弾薬(直接射撃)と砲弾の足りない分の合計(トン)。投下・空輸の弾薬の量を分けるのに使う */
+export function ammoNeedT(u: Unit, ctx: SimContext): number {
+  return (1 - u.ammo) * ctx.toes.toes[u.toe]!.supply.ammoCapacityT + (1 - u.indirectAmmo) * indirectCapacityT(u, ctx);
+}
+
+/** 弾薬 t トンを、弾薬と砲弾の足りない分の割合で分けて積む */
+export function addAmmoT(u: Unit, t: number, ctx: SimContext): void {
+  const cap = ctx.toes.toes[u.toe]!.supply.ammoCapacityT;
+  const shellCap = indirectCapacityT(u, ctx);
+  const needA = (1 - u.ammo) * cap;
+  const needS = (1 - u.indirectAmmo) * shellCap;
+  const need = needA + needS;
+  if (need <= 0 || t <= 0) return;
+  const k = Math.min(1, t / need);
+  if (cap > 0) u.ammo = Math.min(1, u.ammo + (needA * k) / cap);
+  if (shellCap > 0) u.indirectAmmo = Math.min(1, u.indirectAmmo + (needS * k) / shellCap);
 }
 
 /** 携行備蓄が切れているか(弾薬、または燃料を使う部隊の燃料) */

@@ -170,6 +170,8 @@ export interface ForceUnit {
   strength?: number;
   morale?: number;
   ammo?: number;
+  /** 砲弾(間接射撃の弾)の携行の割合。省略は満タン */
+  indirectAmmo?: number;
   fuel?: number;
   fatigue?: number;
   training?: string;
@@ -726,7 +728,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     } else if (e.type === "entrench") {
       fortify(e.level, e.works, e.fallbackLevel);
     } else if (e.type === "ammo") {
-      for (const u of units) if (u.side === sideId(d.side)) u.ammo = e.level;
+      for (const u of units) if (u.side === sideId(d.side)) Object.assign(u, { ammo: e.level, indirectAmmo: e.level });
     } else if (e.type === "delay") {
       // 引いた陣営の機動部隊の最後の何個かを、陣営の端の道路の入口から遅れて着かせる
       const entry = map.entries.find((x) => x.side === d.side) ?? { x: at(d.side === 0 ? 0 : L, P / 2).x, y: at(d.side === 0 ? 0 : L, P / 2).y };
@@ -756,6 +758,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
         ...(u.strength !== undefined ? { strength: Math.min(1, Math.max(0.01, u.strength)) } : {}),
         ...(u.morale !== undefined ? { morale: u.morale } : {}),
         ...(u.ammo !== undefined ? { ammo: u.ammo } : {}),
+        ...(u.indirectAmmo !== undefined ? { indirectAmmo: u.indirectAmmo } : {}),
         ...(u.fuel !== undefined ? { fuel: u.fuel } : {}),
         ...(u.fatigue !== undefined ? { fatigue: u.fatigue } : {}),
         ...(u.training !== undefined ? { training: u.training } : {}),

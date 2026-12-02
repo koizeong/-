@@ -8,6 +8,7 @@ import type { Rng } from "./rng.js";
 import { effectiveStance, stanceOf } from "./stance.js";
 import { toeHitPoints, weaponEffectAgainst } from "./toe.js";
 import type { Unit } from "./unit.js";
+import { addAmmoT, ammoNeedT } from "./supply.js";
 import { weaponPowerAt } from "./weapon.js";
 
 /** 空襲の時間帯:ターン中のランダムなステップから strikeMinutes の間。乱数はミッションごとに1回 */
@@ -179,9 +180,9 @@ export function applyAirDrop(m: AirMission, units: Unit[], ctx: SimContext): Air
   const deliveries: AirDropResult["deliveries"] = [];
   for (const u of recipients.filter((x) => x.side === receiver)) {
     const cap = ctx.toes.toes[u.toe]!.supply;
-    const ammoT = Math.min(ammoLeft, (1 - u.ammo) * cap.ammoCapacityT);
+    const ammoT = Math.min(ammoLeft, ammoNeedT(u, ctx));
     const fuelT = Math.min(fuelLeft, (1 - u.fuel) * cap.fuelCapacityT);
-    if (cap.ammoCapacityT > 0) u.ammo = Math.min(1, u.ammo + ammoT / cap.ammoCapacityT);
+    addAmmoT(u, ammoT, ctx);
     if (cap.fuelCapacityT > 0) u.fuel = Math.min(1, u.fuel + fuelT / cap.fuelCapacityT);
     ammoLeft -= ammoT;
     fuelLeft -= fuelT;

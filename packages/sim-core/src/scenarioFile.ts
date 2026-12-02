@@ -30,6 +30,8 @@ const UnitPlacementSchema = z.object({
   formation: z.enum(["column", "deploying", "deployed"]).optional(),
   entrenchment: z.number().int().optional(),
   ammo: z.number().min(0).max(1).optional(),
+  /** 砲弾(間接射撃の弾)の携行の割合。省略は満タン */
+  indirectAmmo: z.number().min(0).max(1).optional(),
   fuel: z.number().min(0).max(1).optional(),
   fatigue: z.number().min(0).max(1).optional(),
   /** 練度(ルールパックの training.levels のキー)。省略はルールパックの既定 */
@@ -155,6 +157,9 @@ export const ScenarioFileSchema = z.object({
         nodeId: z.string().min(1),
         ammoT: z.number().min(0),
         fuelT: z.number().min(0),
+        /** 1日に入ってくる量(トン)。省略は0 */
+        ammoPerDayT: z.number().min(0).optional(),
+        fuelPerDayT: z.number().min(0).optional(),
       }),
     )
     .default([]),
@@ -383,6 +388,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
       ...(p.formation !== undefined ? { formation: p.formation } : toe.naval ? { formation: "deployed" as const } : {}),
       ...(p.entrenchment !== undefined ? { entrenchment: p.entrenchment } : {}),
       ...(p.ammo !== undefined ? { ammo: p.ammo } : {}),
+      ...(p.indirectAmmo !== undefined ? { indirectAmmo: p.indirectAmmo } : {}),
       ...(p.fuel !== undefined ? { fuel: p.fuel } : {}),
       ...(p.fatigue !== undefined ? { fatigue: p.fatigue } : {}),
       ...(p.strength !== undefined ? { strength: p.strength } : {}),
@@ -435,7 +441,11 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     checkSide(`rules.knownAtStart.${i}.side`, k.side);
     if (!def.units.some((x) => x.id === k.unitId)) errors.push(`rules.knownAtStart.${i}.unitId: 部隊 "${k.unitId}" がありません`);
   });
-  const depots: Depot[] = def.depots.map((d) => ({ ...d }));
+  const depots: Depot[] = def.depots.map(({ ammoPerDayT, fuelPerDayT, ...d }) => ({
+    ...d,
+    ...(ammoPerDayT !== undefined ? { ammoPerDayT } : {}),
+    ...(fuelPerDayT !== undefined ? { fuelPerDayT } : {}),
+  }));
   if (errors.length === 0) {
     errors.push(...validatePacks(ctx), ...validateContext(ctx, units, depots));
   }

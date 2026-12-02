@@ -12,7 +12,7 @@ import {
   type NewUnit,
   type SimContext,
 } from "../src/index.js";
-import { ger, inf, rules, unitOf, wideCtx } from "./helpers.js";
+import { ger, inf, rules, unitOf, wideCtx, withoutSupplyTrains } from "./helpers.js";
 
 const A = rules.air;
 const strikeCfg = (groups: number) => ({ groups, replacementPerDay: 0, weapon: "ground_attack_aircraft", count: 12, strikeMinutes: 10 });
@@ -164,7 +164,8 @@ describe("対空砲", () => {
 
 describe("補給線への攻撃", () => {
   it("期待挙動:叩いた道路は輸送力が落ち、その先への補給が減る", () => {
-    const ctx = ctxWith();
+    // 段列の速さの上限を外して、道路の輸送力だけで比べる
+    const ctx = withoutSupplyTrains(ctxWith());
     const depot = { id: "us-dump", side: "us", nodeId: "n0", ammoT: 5000, fuelT: 5000 };
     const supplied = (interdictions: { side: string; target: { x: number; y: number }; until: number }[]) => {
       const u = createUnit(inf("a", 9500, 5200, { ammo: 0 }));

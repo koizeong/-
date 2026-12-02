@@ -369,6 +369,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     },
     patrolsPerDay: rules.patrol.perDay,
     artilleryRanges,
+    ...(rules.supply.shells ? { shellsSeparate: true } : {}),
     fireBlockedUnderFire: rules.combat.counterBattery?.blockWhenUnderFire ?? false,
     directRanges,
     shakenBelow: rules.morale.shakenBelow,

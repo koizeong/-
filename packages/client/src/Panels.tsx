@@ -552,6 +552,7 @@ export function UnitPanel({ game }: { game: Game }) {
           <Bar name="疲労" value={u.fatigue} bad />
           {u.disorder !== undefined ? <Bar name="隊形の乱れ" value={u.disorder} bad /> : null}
           <Bar name="弾薬" value={u.ammo} />
+          {info.shellsSeparate && (info.artilleryRanges[u.id] ?? 0) > 0 ? <Bar name="砲弾" value={u.indirectAmmo} /> : null}
           {u.fuel < 1 || info.branchNames[u.branch] !== "歩兵" ? <Bar name="燃料" value={u.fuel} /> : null}
           <p className="muted">
             {FORMATION[u.formation]}・陣地 {u.entrenchment}・{u.supplied ? "補給あり" : "補給切れ"}

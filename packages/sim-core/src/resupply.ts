@@ -6,6 +6,7 @@ import type { Unit } from "./unit.js";
 import { contestedObjectives } from "./scenario.js";
 import type { Interdiction } from "./hq.js";
 import { isNaval } from "./naval.js";
+import { toeShellCapacityT } from "./toe.js";
 
 /** 陸の補給・道路の押さえに関わる部隊(艦艇と航空隊は陸の補給を受けず、道路も押さえない) */
 function onLand(u: Unit, ctx: SimContext): boolean {
@@ -82,6 +83,11 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
   const deliveries: SupplyDelivery[] = [];
   // 集積所が1つもない海戦の戦場は、陸の補給の仕組みを使わない(島の守備隊などは備蓄を持っているものとし、補給切れにしない)
   if (depots.length === 0 && units.some((u) => isNaval(u, ctx))) return deliveries;
+  // 集積所に後方から入ってくる分(1日の量 × このターンの時間)
+  for (const d of depots) {
+    if (d.ammoPerDayT) d.ammoT += (d.ammoPerDayT * hours) / 24;
+    if (d.fuelPerDayT) d.fuelT += (d.fuelPerDayT * hours) / 24;
+  }
   const sides = [...new Set(units.map((u) => u.side))].sort();
 
   // 拮抗している目標(範囲内の両陣営の部隊が同数)の範囲内では、どちらも補給を受けられない。範囲内の道路も通れない
@@ -117,27 +123,41 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
         continue;
       }
       const depot = stocked().find((d) => d.nodeId === path.source)!;
-      const cap = ctx.toes.toes[u.toe]!.supply;
-      let ammoT = Math.min((1 - u.ammo) * cap.ammoCapacityT, depot.ammoT);
-      let fuelT = Math.min((1 - u.fuel) * cap.fuelCapacityT, depot.fuelT);
+      const toe = ctx.toes.toes[u.toe]!;
+      const cap = toe.supply;
+      const shellCap = toeShellCapacityT(toe, ctx.weapons, rules.shells);
+      // 段列の速さ:1ターンに戻るのは 時間 ÷ 満タンまでの時間 の割合まで(ルールパックの supply.resupply。省略は満タンまで)
+      const rs = rules.resupply;
+      const share = (full: number | undefined) => (full === undefined ? 1 : Math.min(1, hours / full));
+      let ammoT = Math.min((1 - u.ammo) * cap.ammoCapacityT, share(rs?.ammoHoursToFull) * cap.ammoCapacityT);
+      let shellT = Math.min((1 - u.indirectAmmo) * shellCap, share(rs?.indirectHoursToFull) * shellCap);
+      // 弾薬と砲弾は同じ集積所の弾薬の在庫から出す(足りなければ割合で分ける)
+      if (ammoT + shellT > depot.ammoT) {
+        const k = depot.ammoT / (ammoT + shellT);
+        ammoT *= k;
+        shellT *= k;
+      }
+      let fuelT = Math.min((1 - u.fuel) * cap.fuelCapacityT, share(rs?.fuelHoursToFull) * cap.fuelCapacityT, depot.fuelT);
 
       const decay = 1 / (1 + path.lengthM / rules.distanceScaleM);
       const bottleneck = Math.min(Infinity, ...path.edges.map(capLeft));
       // 道路の輸送能力は使い切ると負になりうるので、0 で止める(要らない部隊に 0÷0 の NaN を作らない)
       const maxT = Math.max(0, bottleneck * decay);
-      if (ammoT + fuelT > 0 && ammoT + fuelT > maxT) {
-        const k = maxT / (ammoT + fuelT);
+      if (ammoT + shellT + fuelT > 0 && ammoT + shellT + fuelT > maxT) {
+        const k = maxT / (ammoT + shellT + fuelT);
         ammoT *= k;
+        shellT *= k;
         fuelT *= k;
       }
       // 減衰で失われる分も道路の輸送能力を使う
-      const used = (ammoT + fuelT) / decay;
+      const used = (ammoT + shellT + fuelT) / decay;
       for (const e of path.edges) remaining.set(e.index, capLeft(e) - used);
-      depot.ammoT -= ammoT;
+      depot.ammoT -= ammoT + shellT;
       depot.fuelT -= fuelT;
       if (cap.ammoCapacityT > 0) u.ammo = Math.min(1, u.ammo + ammoT / cap.ammoCapacityT);
+      if (shellCap > 0) u.indirectAmmo = Math.min(1, u.indirectAmmo + shellT / shellCap);
       if (cap.fuelCapacityT > 0) u.fuel = Math.min(1, u.fuel + fuelT / cap.fuelCapacityT);
-      deliveries.push({ unitId: u.id, supplied: true, ammoT, fuelT, route: { depotId: depot.id, edges: path.edges.map((e) => e.index), accessNodeId: access! } });
+      deliveries.push({ unitId: u.id, supplied: true, ammoT: ammoT + shellT, fuelT, route: { depotId: depot.id, edges: path.edges.map((e) => e.index), accessNodeId: access! } });
     }
   }
   return deliveries;

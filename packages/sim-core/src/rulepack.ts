@@ -264,6 +264,32 @@ export const SupplyRulesSchema = z.object({
   accessRangeM: z.number().positive(),
   /** 距離による減衰の基準(m)。経路の長さがこの距離のとき、届く量は輸送能力の半分 */
   distanceScaleM: z.number().positive(),
+  /**
+   * 砲弾(ユーザー判断 2026-12。docs/research/supply-redesign.md):砲兵・迫撃砲の間接射撃の弾を、直接射撃の弾薬と別の携行備蓄にする。
+   * 省略すると前の決まり(間接射撃も弾薬を使う。ナポレオン戦争・中世のルールパック)。
+   * 携行の量 = 間接射撃の武器の門数 × 基数(1門あたりの発数) × 1発の重さ。1発の重さは武器の ammoPerMin ÷ roundsPerMinute
+   * (ammoPerMin は毎分 roundsPerMinute 発撃ったときの重さとして書いてある)
+   */
+  shells: z
+    .object({
+      /** 1門あたりの基数(発)。武器の basicLoadRounds で書き換え */
+      basicLoadRounds: z.number().positive(),
+      /** 武器の ammoPerMin が表す発射の速さ(発/分) */
+      roundsPerMinute: z.number().positive(),
+    })
+    .optional(),
+  /**
+   * 段列(弾薬・燃料の車列)が部隊へ運べる速さ(ユーザー判断 2026-12)。空の携行備蓄が満タンに戻るまでの時間(時間)で書き、
+   * 1ターンに戻るのは 時間 ÷ この時間 の割合まで(夜の長いターンはまとめて戻る)。省略すると前の決まり(道路と在庫の許す限り満タン)
+   */
+  resupply: z
+    .object({
+      ammoHoursToFull: z.number().positive(),
+      /** 砲弾(supply.shells があるとき) */
+      indirectHoursToFull: z.number().positive(),
+      fuelHoursToFull: z.number().positive(),
+    })
+    .optional(),
 });
 
 export const CombatRulesSchema = z.object({

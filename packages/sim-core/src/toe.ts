@@ -491,6 +491,23 @@ export function toeIndirectAmmoPerMin(toe: Toe, weapons: WeaponPack, d: number):
   return total;
 }
 
+/**
+ * 砲弾の携行の量(トン)。間接射撃の武器の門数 × 基数 × 1発の重さ(ammoPerMin ÷ 発射の速さ)。
+ * shells はルールパックの supply.shells(省略=砲弾を分けない時代は0)
+ */
+export function toeShellCapacityT(toe: Toe, weapons: WeaponPack, shells: { basicLoadRounds: number; roundsPerMinute: number } | undefined): number {
+  if (!shells) return 0;
+  let total = 0;
+  for (const e of toe.elements) {
+    for (const ref of e.weapons) {
+      const w = weapons.weapons[ref.weapon];
+      if (!w?.indirect || w.ammoPerMin <= 0) continue;
+      total += e.count * ref.count * (w.basicLoadRounds ?? shells.basicLoadRounds) * (w.ammoPerMin / shells.roundsPerMinute);
+    }
+  }
+  return total;
+}
+
 /** 斉射の武器(武器の volley)を持つか */
 export function toeHasVolley(toe: Toe, weapons: WeaponPack): boolean {
   return toe.elements.some((e) => e.weapons.some((r) => !!weapons.weapons[r.weapon]?.volley));

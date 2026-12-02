@@ -69,6 +69,11 @@ export interface Unit {
   /** 携行備蓄。編制表の上限に対する割合(0〜1) */
   ammo: number;
   fuel: number;
+  /**
+   * 砲弾(間接射撃の弾。0〜1)。ルールパックに supply.shells があるときだけ使い、直接射撃の弾薬 ammo とは別に減り、別に補給される。
+   * 間接射撃の武器のない部隊は1のまま。艦の主砲の弾(shells)とは別
+   */
+  indirectAmmo: number;
   /** 直近のターン終了時に、補給路で味方の集積所とつながっていたか */
   supplied: boolean;
   /** 潰走中(命令を受け付けず、撃たない) */
@@ -209,6 +214,7 @@ export interface NewUnit {
   /** 携行備蓄の割合。省略すると満タン */
   ammo?: number;
   fuel?: number;
+  indirectAmmo?: number;
   moveMode?: MoveMode;
   /** 艦艇の戦隊の陣形。省略はルールパックの既定 */
   navalFormation?: string;
@@ -247,6 +253,7 @@ export function createUnit(u: NewUnit): Unit {
     fatigue: u.fatigue ?? 0,
     ammo: u.ammo ?? 1,
     fuel: u.fuel ?? 1,
+    indirectAmmo: u.indirectAmmo ?? 1,
     supplied: true,
     routed: false,
     revealed: false,
