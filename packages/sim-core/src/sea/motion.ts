@@ -9,7 +9,7 @@ import type { Unit } from "../unit.js";
 import { toeIndirectMaxRange } from "../toe.js";
 import { hullSpeedMultiplier } from "./damage.js";
 import { stationPointOf, type TaskForces } from "./taskforce.js";
-import { bandMeters, reform, sideOf, spacingOf, squadronMembers, straightTrail, type SquadronState, type Squadrons } from "./squadron.js";
+import { bandMeters, echelonOffsets, reform, sideOf, spacingOf, squadronMembers, straightTrail, type SquadronState, type Squadrons } from "./squadron.js";
 
 /**
  * 艦の動き(docs/naval-design.md の3)。小ステップの中を SUB_SEC 秒刻みで進める。
@@ -29,6 +29,31 @@ const LOOKAHEAD_M = 300;
 const LAND_LOOKAHEAD_M = 1500;
 /** 梯陣の後ろの艦がこれ以上(持ち場の間隔に足して)離れたら、単縦陣に組み直す */
 const SCATTER_M = 3000;
+/** 戦隊の持ち場からこれより離れた艦は、航跡をたどらずに持ち場へ近道し、遅れていれば全速で追いつく */
+const FAR_FROM_STATION_M = 1000;
+
+/** 持ち場とのずれ:距離と、針路に沿った前後(正=持ち場が前=遅れている) */
+function stationError(pos: Vec2, spot: Vec2, course: number): { gap: number; along: number } {
+  const rad = (course * Math.PI) / 180;
+  return { gap: distance(pos, spot), along: (spot.x - pos.x) * Math.sin(rad) + (spot.y - pos.y) * Math.cos(rad) };
+}
+
+/**
+ * 持ち場を保つ速さ:先導の艦の速さに、前後のずれを足し引きする。遅れが大きければ全速、出過ぎていれば緩める
+ * (止まりきると回れないので、持ち場から遠いときは先導の艦の半分の速さは残す)
+ */
+function keepSpeed(leadSpeed: number, along: number, gap: number, vmax: number): number {
+  if (gap > FAR_FROM_STATION_M && along > 0) return vmax;
+  const floor = gap > FAR_FROM_STATION_M ? leadSpeed * 0.5 : 0;
+  return Math.min(vmax, Math.max(floor, leadSpeed + along / 60));
+}
+
+/** 持ち場へ寄る向き:針路から横のずれの分だけ(最大45度)切る */
+function correctionHeading(course: number, pos: Vec2, spot: Vec2, gap: number): number {
+  const rel = ((bearing(pos, spot) - course + 540) % 360) - 180;
+  const cut = Math.max(-45, Math.min(45, rel * Math.min(1, gap / FAR_FROM_STATION_M)));
+  return course + cut;
+}
 
 export function handlingOf(u: Unit, ctx: SimContext): ShipHandling {
   const m = ctx.rules.naval!.motion!;
@@ -206,21 +231,35 @@ export function stepSquadrons(inp: SeaMoveInput): Set<string> {
       const station = ctx.rules.naval!.formations[sq.formation]?.station ?? { kind: "column" as const, spacingM: spacingOf(ctx) };
       // 梯陣で後ろの艦が大きく離れた(陸に阻まれた・遅れた)ら、単縦陣に組み直して先頭の航跡に集まる
       if (!sq.inLine && members.some((u, k) => k > 0 && distance(u.pos, lead.pos) > (k + 1) * station.spacingM + SCATTER_M)) reform(sq, byId);
+      // 梯陣の持ち場は先導の艦からのずれ。先導の艦が替わった(沈んだ・離れた)ら、今の位置で取り直す
+      if (!sq.inLine && sq.echelon && sq.echelon.lead !== lead.id) sq.echelon = echelonOffsets(sq, byId);
+      const leadSpeed = lead.speedMps ?? fleetSpeed;
       for (let k = 1; k < members.length; k++) {
         const u = members[k]!;
         if (u.combing) continue;
         if (!sq.inLine) {
-          // 梯陣:先導の艦と同じ針路・速さ
-          steer(u, avoidLand(u.pos, normalizeBearing(sq.course + zig), ctx, u.facing), fleetSpeed, h, inp);
+          // 梯陣:先導の艦と同じ針路・速さで、一斉回頭のときのずれ(持ち場)を保つように直す(ユーザー判断:戦隊の中でも隊形を整える)
+          const off = sq.echelon?.offsets[u.id];
+          if (!off) {
+            steer(u, avoidLand(u.pos, normalizeBearing(sq.course + zig), ctx, u.facing), fleetSpeed, h, inp);
+            continue;
+          }
+          const spot = { x: lead.pos.x + off.x, y: lead.pos.y + off.y };
+          const { gap, along } = stationError(u.pos, spot, sq.course);
+          const heading = gap < 150 ? sq.course + zig : correctionHeading(sq.course + zig, u.pos, spot, gap);
+          steer(u, avoidLand(u.pos, normalizeBearing(heading), ctx, u.facing), keepSpeed(leadSpeed, along, gap, maxSpeedMps(u, ctx)), h, inp);
           continue;
         }
         if (station.kind === "column") {
           const spot = trailPoint(sq.trail, lead.pos, k * station.spacingM);
           const aim = trailPoint(sq.trail, lead.pos, Math.max(0, k * station.spacingM - LOOKAHEAD_M));
-          const gap = distance(u.pos, spot);
-          const ahead = Math.cos(((bearing(u.pos, spot) - u.facing) * Math.PI) / 180) >= 0 ? 1 : -1;
-          const want = Math.max(0, (lead.speedMps ?? fleetSpeed) + (ahead * gap) / 60);
-          steer(u, gap < 30 ? lead.facing : bearing(u.pos, aim), want, h, inp);
+          // 持ち場の前後のずれは、持ち場での航跡の向きに沿って測る(前は自分の向きで測っていたので、持ち場から大きく離れて
+          // 向きを変えている間は「持ち場が後ろ」とみなして止まり、止まりかけの艦は回れずに取り残された)
+          const tangent = distance(spot, aim) > 1 ? bearing(spot, aim) : lead.facing;
+          const { gap, along } = stationError(u.pos, spot, tangent);
+          // 持ち場から大きく離れていれば、航跡をたどらずに持ち場へ近道する
+          const heading = gap < 30 ? lead.facing : gap > FAR_FROM_STATION_M ? bearing(u.pos, spot) : bearing(u.pos, aim);
+          steer(u, heading, keepSpeed(leadSpeed, along, gap, maxSpeedMps(u, ctx)), h, inp);
         } else {
           const spot = stationSpot(station, lead, sq.course, k);
           const gap = distance(u.pos, spot);

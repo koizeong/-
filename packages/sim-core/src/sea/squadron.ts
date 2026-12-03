@@ -25,6 +25,11 @@ export interface SquadronState {
   turnMode: "succession" | "together";
   /** 単縦陣で航跡をたどっているか(一斉回頭の後は false=梯陣。逐次回頭か陣形を命じ直すと組み直す) */
   inLine: boolean;
+  /**
+   * 梯陣(一斉回頭の後)の持ち場:一斉回頭したときの先導の艦から各艦への位置のずれ(地図の向き)。
+   * 全艦がその場で向きを変えるので、ずれは回頭の後も変わらない。各艦はこのずれを保つように舵と速さを直す
+   */
+  echelon?: { lead: string; offsets: Record<string, Vec2> } | undefined;
   formation: string;
   formationChange?: { to: string; leftSec: number };
   /** 交戦:目標は敵の艦の本当の ID(霧のフィルタで接触の ID に替えて見せる) */
@@ -226,7 +231,11 @@ export function applySeaOrders(
       if (o.toward && o.route?.length) sq.route = o.route.map((p) => ({ ...p }));
       if (o.follow) sq.follow = o.follow;
       // 一斉回頭:列のまま全艦が同時に向きを変える(梯陣になる)。逐次回頭を命じると単縦陣に組み直す
-      if (sq.turnMode === "together") sq.inLine = false;
+      if (sq.turnMode === "together") {
+        // 梯陣の持ち場:今の位置のずれをそのまま保つ(すでに梯陣なら前の持ち場を引き継ぐ)
+        if (sq.inLine || !sq.echelon) sq.echelon = echelonOffsets(sq, byId);
+        sq.inLine = false;
+      }
     }
     if (o.turn === "succession" && !sq.inLine) reform(sq, byId);
     if (o.speed) sq.speed = o.speed;
@@ -367,6 +376,14 @@ export function steerRetiring(
   }
 }
 
+/** 梯陣の持ち場:先導の艦から各艦への今の位置のずれ */
+export function echelonOffsets(sq: SquadronState, byId: ReadonlyMap<string, Unit>): SquadronState["echelon"] {
+  const members = squadronMembers(sq, byId);
+  const lead = members[0];
+  if (!lead) return undefined;
+  return { lead: lead.id, offsets: Object.fromEntries(members.slice(1).map((u) => [u.id, { x: u.pos.x - lead.pos.x, y: u.pos.y - lead.pos.y }])) };
+}
+
 /** 梯陣の戦隊を単縦陣に組み直す:針路の向きでいちばん前の艦が先頭になり、前から順に並ぶ。航跡は新しい先頭からまっすぐ後ろへ */
 export function reform(sq: SquadronState, byId: ReadonlyMap<string, Unit>): void {
   const rad = (sq.course * Math.PI) / 180;
@@ -374,6 +391,7 @@ export function reform(sq: SquadronState, byId: ReadonlyMap<string, Unit>): void
   const members = squadronMembers(sq, byId).sort((a, b) => ahead(b) - ahead(a) || (a.id < b.id ? -1 : 1));
   sq.ships = [...members.map((u) => u.id), ...sq.ships.filter((id) => !members.some((u) => u.id === id))];
   sq.inLine = true;
+  delete sq.echelon;
   const lead = members[0];
   if (lead) sq.trail = straightTrail(lead.pos, lead.facing, members.length * 600 + 2000);
 }

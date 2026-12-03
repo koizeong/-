@@ -116,6 +116,42 @@ describe("海戦の命令と艦の動き", () => {
     expect(s.squadrons!["w-crudiv"]!.inLine).toBe(false);
   });
 
+  it("期待挙動:持ち場から遅れた列の艦は、持ち場へ近道して追いつく(止まって取り残されない)", () => {
+    const sc = load();
+    const ctx = fixed(sc.ctx);
+    let s = resolveTurn(sc.start(1), [], ctx, [], [{ squadron: "w-crudiv", course: 90, speed: "battle" }]).state;
+    // 最後尾の艦を列から 4km 南へずらし、逆を向かせて止める
+    const last = unit(s, "w-dd8");
+    last.pos = { x: last.pos.x, y: last.pos.y - 4000 };
+    last.facing = 270;
+    last.speedMps = 0;
+    const gap0 = distance(last.pos, unit(s, "w-dd7").pos);
+    s = resolveTurn(s, [], ctx, [], []).state;
+    s = resolveTurn(s, [], ctx, [], []).state;
+    const spacing = distance(unit(s, "w-dd6").pos, unit(s, "w-dd7").pos);
+    const gap = distance(unit(s, "w-dd8").pos, unit(s, "w-dd7").pos);
+    expect(gap).toBeLessThan(gap0 / 2);
+    expect(Math.abs(gap - spacing)).toBeLessThan(1000);
+  });
+
+  it("期待挙動:一斉回頭の梯陣は、回頭したときの艦どうしの位置のずれを保って進む", () => {
+    const sc = load();
+    const ctx = fixed(sc.ctx);
+    let s = resolveTurn(sc.start(1), [], ctx, [], [{ squadron: "w-crudiv", course: 90, speed: "battle" }]).state;
+    s = resolveTurn(s, [], ctx, [], [{ squadron: "w-crudiv", course: 0, turn: "together" }]).state;
+    const ech = s.squadrons!["w-crudiv"]!.echelon!;
+    expect(ech).toBeDefined();
+    for (let i = 0; i < 2; i++) s = resolveTurn(s, [], ctx, [], []).state;
+    const lead = unit(s, ech.lead);
+    for (const [id, off] of Object.entries(ech.offsets)) {
+      const u = unit(s, id);
+      expect(distance(u.pos, { x: lead.pos.x + off.x, y: lead.pos.y + off.y })).toBeLessThan(300);
+    }
+    // 単縦陣に戻すと梯陣の持ち場は消える
+    s = resolveTurn(s, [], ctx, [], [{ squadron: "w-crudiv", formation: "line_ahead" }]).state;
+    expect(s.squadrons!["w-crudiv"]!.inLine && s.squadrons!["w-crudiv"]!.echelon).toBeFalsy();
+  });
+
   it("期待挙動:交戦の距離の帯を「保つ」にすると、目標との距離を帯の中に保ち、目標を舷側に置く", () => {
     // 東の巡洋艦の戦隊を、西の巡洋艦の戦隊から 30km 東に置き、止めておく。互いに見えるようにしておく
     const sc = load((f) => {
