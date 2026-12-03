@@ -27,6 +27,8 @@ await page.screenshot({ path: `${out}/attach-02-map.png` });
 await page.getByTestId("end-turn").click();
 await page.getByText("再生を飛ばす").click({ timeout: 30000 });
 await page.getByTestId("end-turn").waitFor({ timeout: 30000 });
+// 部隊を選ぶと右の欄は「命令」のタブになるので、「自軍の一覧」のタブへ戻して選び直す
+await page.getByTestId("side-tab-units").click();
 await page.getByText("inf1", { exact: false }).first().click();
 console.log("after 1 turn:", (await att.innerText()).replace(/\n/g, " | "));
 console.log("browser logs:", logs.join("\n") || "(none)");

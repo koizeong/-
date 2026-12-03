@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { isAir, isShip, useGame } from "./game.js";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { isAir, isShip, useGame, type Game } from "./game.js";
 import { MapView } from "./MapView.js";
 import { AirOpsPanel } from "./AirOps.js";
 import { EventLog, HqPanel, TopBar, UnitList, UnitPanel, VictoryPanel } from "./Panels.js";
@@ -37,11 +37,10 @@ export function App() {
         </div>
       )}
       <main>
-        {/* 左の欄は戦況を読むもの(作戦の写真・勝利条件・部隊の一覧・戦況の報告・出来事)、右の欄は命令を出すもの(選んだ部隊・航空司令部・司令部コマンド)。ユーザー判断 */}
+        {/* 左の欄は戦況を読むもの(作戦の写真・勝利条件・戦況の報告・出来事)、右の欄は操作するもの(タブで 自軍の一覧 / 命令=選んだ部隊・航空司令部・司令部コマンド)。ユーザー判断 */}
         <aside className="side-left">
           <OperationPhoto scenarioId={s.info.id} startDate={s.info.startDate} naval={!!s.info.fleet} />
           <VictoryPanel game={game} />
-          {game.s.info?.fleet && game.s.view?.own.some((u) => isShip(u) || isAir(u)) ? <FleetUnitList game={game} /> : <UnitList game={game} />}
           <BattleReport game={game} />
           <EventLog game={game} />
         </aside>
@@ -49,11 +48,17 @@ export function App() {
           <MapView game={game} />
           <TutorialCoach game={game} />
         </div>
-        <aside className="side-right">
-          <UnitPanel game={game} />
-          <AirOpsPanel game={game} />
-          <HqPanel game={game} />
-        </aside>
+        <SideTabs
+          game={game}
+          units={game.s.info?.fleet && game.s.view?.own.some((u) => isShip(u) || isAir(u)) ? <FleetUnitList game={game} /> : <UnitList game={game} />}
+          orders={
+            <>
+              <UnitPanel game={game} />
+              <AirOpsPanel game={game} />
+              <HqPanel game={game} />
+            </>
+          }
+        />
       </main>
       {s.error && (
         <div className="toast" onClick={game.dismissError}>
@@ -62,5 +67,44 @@ export function App() {
       )}
       <ResultScreen game={game} />
     </div>
+  );
+}
+
+/**
+ * 右の欄のタブ(ユーザー判断 2026-12):自軍の一覧と、命令(選んだ部隊・航空司令部・司令部コマンド)。
+ * 部隊を選ぶと命令のタブへ移る。手引きが光らせる部品のあるタブは自動で開く。両方とも描いておき、見えないほうは隠すだけ
+ */
+function SideTabs({ game, units, orders }: { game: Game; units: ReactNode; orders: ReactNode }) {
+  const { s } = game;
+  const [tab, setTab] = useState<"units" | "orders">(s.selected ? "orders" : "units");
+  const prevSelected = useRef(s.selected);
+  useEffect(() => {
+    if (s.selected && s.selected !== prevSelected.current) setTab("orders");
+    prevSelected.current = s.selected;
+  }, [s.selected]);
+  const highlight = s.tutorial?.def.steps[s.tutorial.step]?.highlight;
+  useEffect(() => {
+    if (!highlight) return;
+    const el = document.querySelector(`[data-testid="${CSS.escape(highlight)}"]`);
+    if (el?.closest(".side-tab-units")) setTab("units");
+    else if (el?.closest(".side-tab-orders")) setTab("orders");
+  }, [highlight]);
+  return (
+    <aside className="side-right">
+      <div className="side-tabs" role="tablist">
+        <button role="tab" aria-selected={tab === "units"} className={tab === "units" ? "on" : ""} onClick={() => setTab("units")} data-testid="side-tab-units">
+          自軍の一覧
+        </button>
+        <button role="tab" aria-selected={tab === "orders"} className={tab === "orders" ? "on" : ""} onClick={() => setTab("orders")} data-testid="side-tab-orders">
+          命令{s.selected ? "(選択中)" : ""}
+        </button>
+      </div>
+      <div className="side-tab-units" hidden={tab !== "units"}>
+        {units}
+      </div>
+      <div className="side-tab-orders" hidden={tab !== "orders"}>
+        {orders}
+      </div>
+    </aside>
   );
 }

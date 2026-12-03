@@ -16,6 +16,8 @@ const fail = (msg) => {
 await page.goto("http://localhost:5173/?scenario=test-air&side=us&seed=1");
 await page.getByTestId("end-turn").waitFor({ timeout: 15000 });
 const map = await page.getByTestId("map").boundingBox();
+// 右の欄の「命令」のタブ(航空司令部・司令部コマンド)
+await page.getByTestId("side-tab-orders").click();
 const panel = page.getByTestId("air-force-us-af");
 await panel.waitFor({ timeout: 5000 });
 const text = await panel.innerText();
