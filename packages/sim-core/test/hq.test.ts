@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { resolveTurn, toeHitPoints, viewForSide, type GameState, type HqCommand } from "../src/index.js";
-import { ger, inf, state, toes, unitOf, wideCtx } from "./helpers.js";
+import { ger, inf, noObservation, state, toes, unitOf, wideCtx as baseCtx } from "./helpers.js";
+
+// 弾着観測(地図射撃の散布)は observation.test.ts で確かめる。ここでは散らない砲撃で、ほかの決まりを確かめる
+const wideCtx = noObservation(baseCtx);
 
 const art = (extra = {}) => inf("art", 1000, 1000, { branch: "artillery", formation: "deployed", ...extra });
 const mission = (target = { x: 6000, y: 6500 }, over: Partial<Extract<HqCommand, { type: "fireMission" }>> = {}): HqCommand => ({

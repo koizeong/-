@@ -160,3 +160,9 @@ export function loadScenarioJson(name: string): unknown {
 
 /** 広いマップで、編制表の正面幅を効かせたもの */
 export const frontCtx: SimContext = { ...wideCtx, toes: frontToes };
+
+/** 弾着観測(地図射撃の散布・試射)を外した文脈。砲撃のほかの決まりを確かめる試験で使う(弾着観測は observation.test.ts) */
+export function noObservation<T extends SimContext>(c: T): T {
+  const { observation: _obs, ...combat } = c.rules.combat;
+  return { ...c, rules: { ...c.rules, combat } };
+}

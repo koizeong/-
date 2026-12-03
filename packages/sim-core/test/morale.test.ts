@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { computeFire, createUnit, replayForSide, resolveTurn, Rng, viewForSide, type GameState, type HqCommand } from "../src/index.js";
-import { ger, inf, rules, state, unitOf, wideCtx, withoutFatigue } from "./helpers.js";
+import { ger, inf, rules, state, unitOf, wideCtx as baseWideCtx, withoutFatigue, noObservation } from "./helpers.js";
+
+// 弾着観測(地図射撃の散布)は observation.test.ts で確かめる。ここでは散らない砲撃で確かめる
+const wideCtx = noObservation(baseWideCtx);
 
 const m = rules.morale;
 const turnRecovery = m.recoveryPerMin * 30;

@@ -11,7 +11,7 @@ describe("AI同士の自動対戦", () => {
       ...symCtx,
       rules: {
         ...symCtx.rules,
-        combat: { ...symCtx.rules.combat, damageSpread: 0 },
+        combat: { ...symCtx.rules.combat, damageSpread: 0, ...(symCtx.rules.combat.observation ? { observation: { ...symCtx.rules.combat.observation, unobservedScatterM: 0 } } : {}) },
         detection: { ...symCtx.rules.detection, sizeEstimateError: 0 },
         // 斥候は見つけるかどうか・何もつかめずに戻るかを乱数で決める(両陣営が同じ乱数列を順に引くので、東西で結果が揃わない)ので出さない
         patrol: { ...symCtx.rules.patrol, perDay: 0 },

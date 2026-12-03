@@ -12,7 +12,10 @@ import {
   TerrainMap,
   type SimContext,
 } from "../src/index.js";
-import { ger, inf, rules, state, unitOf, unwrap, wideCtx } from "./helpers.js";
+import { ger, inf, rules, state, unitOf, unwrap, wideCtx as baseWideCtx, noObservation } from "./helpers.js";
+
+// 弾着観測(地図射撃の散布)は observation.test.ts で確かめる。ここでは散らない砲撃で確かめる
+const wideCtx = noObservation(baseWideCtx);
 
 /**
  * 10km四方の平地に、x=5000〜5250 の南北の帯を1本置いたマップ。道路はなし

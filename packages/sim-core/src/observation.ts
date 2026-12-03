@@ -49,6 +49,7 @@ export function prepareFireMissions(
       return { ...m, observation: best !== null ? ("ground" as const) : ("air" as const), aim: { ...m.target }, effectFromMinute: from + obs.adjustMinutes * k };
     }
     // 地図射撃:着弾の中心がずれる(向きは一様、距離はレイリー分布)
+    if (obs.unobservedScatterM <= 0) return { ...m, observation: "unobserved" as const, aim: { ...m.target }, effectFromMinute: from };
     const angle = rng.next() * 2 * Math.PI;
     const r = obs.unobservedScatterM * Math.sqrt(-2 * Math.log(1 - rng.next() * 0.999999));
     return { ...m, observation: "unobserved" as const, aim: { x: m.target.x + Math.cos(angle) * r, y: m.target.y + Math.sin(angle) * r }, effectFromMinute: from };

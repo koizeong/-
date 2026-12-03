@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { computeFire, createUnit, factorProduct, replayForSide, resolveTurn, Rng, unitModifiers, type HqCommand } from "../src/index.js";
-import { ger, inf, state, unitOf, wideCtx } from "./helpers.js";
+import { ger, inf, state, unitOf, wideCtx as baseWideCtx, noObservation } from "./helpers.js";
+
+// 弾着観測(地図射撃の散布)は observation.test.ts で確かめる。ここでは散らない砲撃で確かめる
+const wideCtx = noObservation(baseWideCtx);
 
 describe("いま効いている補正(画面用の内訳)", () => {
   it("陣地・姿勢・疲労などの倍率を、名前つきで並べる(1の要因は出さない)", () => {

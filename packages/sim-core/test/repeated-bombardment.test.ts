@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { applyFire, createUnit, resolveTurn, type GameState, type HqCommand } from "../src/index.js";
-import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
+import { ger, inf, rules, state, unitOf, wideCtx as baseWideCtx, noObservation } from "./helpers.js";
+
+// 弾着観測(地図射撃の散布)は observation.test.ts で確かめる。ここでは散らない砲撃で確かめる
+const wideCtx = noObservation(baseWideCtx);
 
 const R = rules.combat.repeatedBombardment!;
 

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { resolveTurn, type HqCommand, type SimContext } from "../src/index.js";
-import { ger, inf, state, unitOf, wideCtx } from "./helpers.js";
+import { ger, inf, state, unitOf, wideCtx as baseWideCtx, noObservation } from "./helpers.js";
+
+// 弾着観測(地図射撃の散布)は observation.test.ts で確かめる。ここでは散らない砲撃で確かめる
+const wideCtx = noObservation(baseWideCtx);
 
 /** 潰走の割り増しを以前のまま(縦隊の倍率・振り分けの2倍を砲撃にも)にした文脈 */
 const old: SimContext = {
