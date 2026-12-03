@@ -232,6 +232,13 @@ JP = [
 # 前は砲撃の弾が撃ち放題だった(1回の砲撃が1時間の連続射撃で、補給がターンごとに満タンに戻した)ため、米の損耗が64〜84%になり、
 # 砲兵の戦力を0.25〜0.7に下げて隠していた。砲弾を弾薬と分け、段列の速さと集積所の1日の量で縛った(ユーザー判断 2026-12)ので戻した。
 # 日本の集積所は始めの在庫だけ(孤立した島。後方から入る量は0)
+# 弾の少なさ(ユーザー判断 2026-12):守備隊に届いた弾薬は「1個師団の1回の会戦に足りる量」の6割で、栗林中将は砲・迫撃砲・噴進砲の弾を
+# ため込めず撃つ量を絞った(NPS『Closing In』sec5、DTIC『Analysis of the Battle of Iwo Jima』。docs/research/artillery-supply-history.md)。
+# 砲兵・迫撃砲の始めの砲弾を6割に、集積所の在庫を前の1割に。会戦分のトン数は TODO(要裏取り):出典候補『戦史叢書 中部太平洋陸軍作戦(2)』。
+# 撃ち始めの効き(combat.openingFire)を入れた後、前の在庫(300・800・600t)と満タンの砲弾では米の損耗が60〜100%に戻った
+for u in JP:
+    if u["toe"] == "artillery_battalion":
+        u["indirectAmmo"] = 0.6
 for u in JP:
     # 坑道と陣地:築城の地形の上は5(坑道陣地)・4(塹壕線)まで、ほかは3(前もって築いた陣地。地形の上限で切られる)
     u["entrenchment"] = 5
@@ -392,10 +399,10 @@ scenario = write_scenario(
         # 前の600t ずつは、この盤の部隊の数に比べて4倍ほど多かった
         depot("us-beach-red", "us", "red2", 1500, 300, 150, 60),
         depot("us-beach-yellow", "us", "yellow1", 1500, 300, 150, 60),
-        # 洞窟の備蓄(量は仮置き)
-        depot("jp-suribachi", "jp", "summit", 300, 20),
-        depot("jp-motoyama", "jp", "motoyama", 800, 60),
-        depot("jp-kitano", "jp", "kitano", 600, 40),
+        # 洞窟の備蓄(量は仮置き。弾の少なさで前の1割に=上の JP の説明)
+        depot("jp-suribachi", "jp", "summit", 30, 20),
+        depot("jp-motoyama", "jp", "motoyama", 80, 60),
+        depot("jp-kitano", "jp", "kitano", 60, 40),
     ],
     formation_spec=FORMATIONS,
     commands=COMMANDS,

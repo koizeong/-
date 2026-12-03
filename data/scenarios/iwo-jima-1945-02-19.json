@@ -1062,6 +1062,7 @@
       "formation": "deployed",
       "strength": 0.4,
       "name": "摺鉢山の砲台(艦砲射撃の後の残り)",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     },
     {
@@ -1109,6 +1110,7 @@
       "facing": 200,
       "formation": "deployed",
       "name": "混成第2旅団砲兵",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     },
     {
@@ -1132,6 +1134,7 @@
       "formation": "deployed",
       "strength": 0.6,
       "name": "迫撃砲大隊(東)",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     },
     {
@@ -1202,6 +1205,7 @@
       "facing": 180,
       "formation": "deployed",
       "name": "第109師団砲兵",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     },
     {
@@ -1214,6 +1218,7 @@
       "formation": "deployed",
       "strength": 0.7,
       "name": "迫撃砲大隊(師団直轄)",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     },
     {
@@ -1263,6 +1268,7 @@
       "formation": "deployed",
       "strength": 0.5,
       "name": "噴進砲中隊",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     },
     {
@@ -1275,6 +1281,7 @@
       "formation": "deployed",
       "strength": 0.5,
       "name": "海軍の砲台(東)",
+      "indirectAmmo": 0.6,
       "entrenchment": 5
     }
   ],
@@ -1301,21 +1308,21 @@
       "id": "jp-suribachi",
       "side": "jp",
       "nodeId": "summit",
-      "ammoT": 300,
+      "ammoT": 30,
       "fuelT": 20
     },
     {
       "id": "jp-motoyama",
       "side": "jp",
       "nodeId": "motoyama",
-      "ammoT": 800,
+      "ammoT": 80,
       "fuelT": 60
     },
     {
       "id": "jp-kitano",
       "side": "jp",
       "nodeId": "kitano",
-      "ammoT": 600,
+      "ammoT": 60,
       "fuelT": 40
     }
   ],
