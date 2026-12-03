@@ -692,6 +692,9 @@ export function computeIndirectFire(
     const aToe = ctx.toes.toes[a.toe]!;
     const d = distance(a.pos, m.target);
     const massed = massing.get(m) ?? 1;
+    // 撃ち始めの効き:撃ち始めの数分は相手がまだ伏せていない
+    const of = c.openingFire;
+    const opening = of && elapsedMinutes - (m.fromMinute ?? 0) < of.minutes ? of.multiplier : 1;
 
     const attackerFactor =
       a.strength *
@@ -718,7 +721,7 @@ export function computeIndirectFire(
         rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
         stanceOf(t, rules).damageTakenMultiplier *
         moraleStateDamageTaken(t, ctx);
-      const points = firepower * rate * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * rng.spread(c.damageSpread);
+      const points = firepower * rate * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * opening * rng.spread(c.damageSpread);
       const frac = armoredDamageFraction(t, ctx, toeFire(aToe, ctx.weapons, d, 0, true).firepower, toeFire(aToe, ctx.weapons, d, 1, true).firepower);
       results.push({ attackerId: a.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: fire.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });
     }

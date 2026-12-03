@@ -55,6 +55,20 @@ describe("司令部コマンド:砲撃", () => {
     expect(points("tank_destroyer", "tank_destroyer_battalion")).toBeLessThan(points("infantry", "infantry_regiment") * 0.5);
   });
 
+  it("期待挙動:撃ち始めの効き(openingFire)があると、同じ弾数の砲撃でも損害が大きい(相手がまだ伏せていない)", () => {
+    const shellWith = (openingFire?: { minutes: number; multiplier: number }) => {
+      const { openingFire: _drop, ...combat } = wideCtx.rules.combat;
+      const ctx = { ...wideCtx, rules: { ...wideCtx.rules, combat: { ...combat, ...(openingFire ? { openingFire } : {}) } } };
+      const r1 = resolveTurn(state(art(), ger("g", 6000, 6500, { formation: "deployed" })), [], ctx, [mission()]);
+      const r2 = resolveTurn(r1.state, [], ctx);
+      return { loss: loss(r2.state, "g"), shells: unitOf(r2.state, "art").indirectAmmo };
+    };
+    const plain = shellWith();
+    const opening = shellWith({ minutes: 10, multiplier: 4 });
+    expect(opening.loss).toBeGreaterThan(plain.loss * 1.3);
+    expect(opening.shells).toBeCloseTo(plain.shells, 5);
+  });
+
   it("着弾のターンに砲兵が動いていたら撃たない", () => {
     const r1 = resolveTurn(state(art(), ger("g", 6000, 6500)), [], wideCtx, [mission()]);
     // ターンの最後まで動き続ける距離(戦闘移動 75m/分 × 30分 より遠く)

@@ -470,6 +470,11 @@ export const CombatRulesSchema = z.object({
     })
     .optional(),
   /**
+   * 撃ち始めの効き(ユーザー判断 2026-12):どの砲撃も、撃ち始めの minutes 分は損害を multiplier 倍にする(相手がまだ伏せていない)。
+   * 史実では死傷の多くは着弾の最初の数秒に出る(docs/research/artillery-casualties.md の1)。集中射撃 massedFire とは重ねてかける。省略すると使わない
+   */
+  openingFire: z.object({ minutes: z.number().positive(), multiplier: z.number().min(1) }).optional(),
+  /**
    * 続けての砲撃(ユーザー判断):前のターンにも砲撃(砲兵の間接射撃・艦砲射撃)を受けた部隊は、壕に入り伏せることを覚えているので、
    * このターンの砲撃で失う戦力を strengthMultiplier 倍にする。制圧・士気への打撃は変えない(撃たれ続ければ頭は上げられない)。
    * 1ターン砲撃を受けなければ元に戻る。省略すると使わない
