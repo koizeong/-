@@ -220,6 +220,21 @@ function drawIcon(g: CanvasRenderingContext2D, x: number, y: number, bw: number,
       g.stroke();
       break;
     }
+    case "engineer": {
+      // 工兵:NATO の印(横の線と、下へ下りる3本の脚=伏せた「Ш」)
+      const w = bw * 0.6;
+      const top = y - bh * 0.3;
+      const foot = y + bh * 0.35;
+      g.beginPath();
+      g.moveTo(x - w, foot);
+      g.lineTo(x - w, top);
+      g.lineTo(x + w, top);
+      g.lineTo(x + w, foot);
+      g.moveTo(x, top);
+      g.lineTo(x, foot);
+      g.stroke();
+      break;
+    }
     case "aircraft": {
       // 航空隊:プロペラ機の形(胴体と主翼・尾翼)
       g.beginPath();

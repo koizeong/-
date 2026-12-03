@@ -912,6 +912,8 @@ export function MapView({ game }: { game: Game }) {
     for (const c of s.hq) {
       // 橋の爆破・修理は橋の印のところに描いた
       if (c.type === "demolishBridge" || c.type === "repairBridge") continue;
+      // 工兵の作業は障害物の線と一緒に描く
+      if (c.type === "layMines" || c.type === "buildObstacle" || c.type === "continueObstacle" || c.type === "breachObstacle") continue;
       // 撤退は撤退する部隊のまわりに
       if (c.type === "retreat") {
         const u = view.own.find((x) => x.id === c.unitId);

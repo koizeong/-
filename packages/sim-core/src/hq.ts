@@ -13,6 +13,26 @@ import { formationDamageTaken, moraleStateDamageTaken, suppressionFirepowerMulti
 import { canAttack, type Unit } from "./unit.js";
 import { terrainSpeed } from "./pathfinding.js";
 import { findBridges, nearBridge, type BridgeStates } from "./bridges.js";
+import {
+  builtEnd,
+  engineerCapacityT,
+  engineerManpower,
+  engineerStoresOf,
+  nearestOnSegment,
+  obstacleLength,
+  workSpec,
+  type Density,
+  type EngineerOrder,
+  type MineType,
+  type Obstacle,
+} from "./engineering.js";
+
+/** 工兵の司令部コマンド(指揮ポイントを使わない) */
+export const ENGINEER_COMMANDS = ["layMines", "buildObstacle", "continueObstacle", "breachObstacle"] as const;
+type EngineerCommand = Extract<HqCommand, { type: (typeof ENGINEER_COMMANDS)[number] }>;
+function isEngineerCommand(c: HqCommand): c is EngineerCommand {
+  return (ENGINEER_COMMANDS as readonly string[]).includes(c.type);
+}
 
 /**
  * 司令部コマンド:陣営の司令部が、隷下のリソースを前線に投下する。
@@ -123,6 +143,43 @@ export type HqCommand =
        */
       type: "repairBridge";
       bridgeId: string;
+    }
+  | {
+      side: string;
+      /**
+       * 地雷原を敷く(工兵。docs/research/engineers.md):工兵の要素のある部隊 unitId が、from から to への線に地雷を敷く。
+       * 人手と時間で少しずつ出来(出来た分だけ効く)、工兵資材を使う。作業の間、部隊が動くと止まる。指揮ポイントは使わない。夜も頼める
+       */
+      type: "layMines";
+      unitId: string;
+      from: Vec2;
+      to: Vec2;
+      mines: MineType;
+      density?: Density;
+    }
+  | {
+      side: string;
+      /** 障害物を作る(工兵):鉄条網(徒歩を止める)・対戦車壕(車両を止める)。地雷原と同じく少しずつ出来る */
+      type: "buildObstacle";
+      unitId: string;
+      from: Vec2;
+      to: Vec2;
+      obstacle: "wire" | "ditch";
+    }
+  | {
+      side: string;
+      /** 作りかけの自軍の障害物 obstacleId の作業を、工兵の部隊 unitId で続ける */
+      type: "continueObstacle";
+      unitId: string;
+      obstacleId: string;
+    }
+  | {
+      side: string;
+      /** 啓開(工兵):知っている敵の障害物 obstacleId の at の所に、通路を1本開ける。通路の内は損害なく通れる */
+      type: "breachObstacle";
+      unitId: string;
+      obstacleId: string;
+      at: Vec2;
     }
   | {
       side: string;
@@ -388,6 +445,8 @@ export function scheduleHqCommands(
   isObserved: (side: string, target: Vec2) => boolean = () => false,
   /** 橋の状態(爆破・修理の検証に使う) */
   bridgeStates: BridgeStates = {},
+  /** 障害物(工兵の作業の検証に使う) */
+  obstacles: readonly Obstacle[] = [],
 ): {
   bridgeWorks: BridgeWork[];
   missions: FireMission[];
@@ -396,8 +455,10 @@ export function scheduleHqCommands(
   closeSupport: CloseAirSupport[];
   patrols: Patrol[];
   retreats: Retreat[];
+  engineerOrders: EngineerOrder[];
   rejected: RejectedHqCommand[];
 } {
+  const engineerOrders: EngineerOrder[] = [];
   const retreats: Retreat[] = [];
   const patrols: Patrol[] = [];
   const bridgeWorks: BridgeWork[] = [];
@@ -437,7 +498,9 @@ export function scheduleHqCommands(
   // 航空司令部への命令(哨戒の空域・上空援護)は、ここでは扱わない(airops)
   for (const c of commands.filter((x): x is Exclude<HqCommand, { type: "airRequest" }> => x.type !== "airRequest")) {
     const reason =
-      c.type === "retreat"
+      isEngineerCommand(c)
+        ? validateEngineer(c, units, obstacles, engineerOrders, ctx)
+        : c.type === "retreat"
         ? validateRetreat(c, units, retreats, currentTurn, ctx)
         : c.type === "demolishBridge" || c.type === "repairBridge"
         ? validateBridge(c, units, bridgeStates, bridgeWorks, ctx)
@@ -464,6 +527,11 @@ export function scheduleHqCommands(
                 : validateAir(c, airLeft(c.side), ctx);
     if (reason) {
       rejected.push({ command: c, reason });
+      continue;
+    }
+    // 工兵の作業は指揮ポイントを使わない(作業する部隊が止まることが代償。ユーザー判断)
+    if (isEngineerCommand(c)) {
+      engineerOrders.push(engineerOrder(c));
       continue;
     }
     if (!spend(c.side)) {
@@ -495,7 +563,7 @@ export function scheduleHqCommands(
       airMissions.push({ side: c.side, kind: c.type, target: { ...c.target }, turn: currentTurn + 1, ...escort });
     }
   }
-  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, rejected };
+  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, rejected };
 }
 
 /** 撤退できる脱出路(その陣営の、開いている脱出路で、地点から半径以内のもの) */
@@ -535,6 +603,58 @@ function validateRetreat(c: Extract<HqCommand, { type: "retreat" }>, units: Read
   if (!escapeRouteAt(c.side, u.pos, turn, ctx)) return "脱出路の上にいません";
   const clear = ctx.rules.escape.enemyClearM;
   for (const e of units.values()) if (e.side !== c.side && e.strength > 0 && Math.hypot(e.pos.x - u.pos.x, e.pos.y - u.pos.y) <= clear) return "近くに敵がいるので撤退できません";
+  return null;
+}
+
+function engineerOrder(c: EngineerCommand): EngineerOrder {
+  switch (c.type) {
+    case "layMines":
+      return { side: c.side, unitId: c.unitId, kind: "build", obstacle: "minefield", mines: c.mines, density: c.density ?? "standard", from: { ...c.from }, to: { ...c.to } };
+    case "buildObstacle":
+      return { side: c.side, unitId: c.unitId, kind: "build", obstacle: c.obstacle, density: "standard", from: { ...c.from }, to: { ...c.to } };
+    case "continueObstacle":
+      return { side: c.side, unitId: c.unitId, kind: "continue", obstacleId: c.obstacleId };
+    case "breachObstacle":
+      return { side: c.side, unitId: c.unitId, kind: "breach", obstacleId: c.obstacleId, at: { ...c.at } };
+  }
+}
+
+function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, obstacles: readonly Obstacle[], queued: readonly EngineerOrder[], ctx: SimContext): string | null {
+  const rules = ctx.rules.engineering;
+  if (!rules) return "この時代には工兵の作業がありません";
+  const u = units.get(c.unitId);
+  if (!u || u.strength <= 0) return "存在しない部隊です";
+  if (u.side !== c.side) return "自陣営の部隊ではありません";
+  if (u.routed) return "潰走中の部隊は作業できません";
+  if (engineerManpower(u, ctx) <= 0) return "工兵のいない部隊です";
+  if (queued.some((o) => o.unitId === c.unitId)) return "この部隊には、このターンもう作業を命じています";
+  const inMap = (p: Vec2) => Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= 0 && p.y >= 0 && p.x <= ctx.terrain.widthM && p.y <= ctx.terrain.heightM;
+  if (c.type === "layMines" || c.type === "buildObstacle") {
+    if (!inMap(c.from) || !inMap(c.to)) return "地点がマップの外です";
+    const len = Math.hypot(c.to.x - c.from.x, c.to.y - c.from.y);
+    if (len < rules.minLengthM) return `${rules.minLengthM}m より長い線を選んでください`;
+    if (len > rules.maxLengthM) return `1回に作れるのは ${rules.maxLengthM}m までです`;
+    if (nearestOnSegment(u.pos, c.from, c.to).dist > rules.workRangeM) return `線から${rules.workRangeM}m以内の部隊に命じてください`;
+    const spec = c.type === "layMines" ? workSpec("minefield", c.mines, rules) : workSpec(c.obstacle, undefined, rules);
+    if (!spec) return "この時代には作れません";
+    if (spec.storesPer100mT > 0 && engineerStoresOf(u) * engineerCapacityT(u, ctx) <= 1e-9) return "工兵資材がありません";
+    return null;
+  }
+  const o = obstacles.find((x) => x.id === c.obstacleId);
+  if (!o) return "存在しない障害物です";
+  if (c.type === "continueObstacle") {
+    if (o.side !== c.side) return "自軍の障害物ではありません";
+    if (o.builtM >= obstacleLength(o) - 1e-6) return "もう出来ています";
+    if (nearestOnSegment(u.pos, o.a, o.b).dist > rules.workRangeM) return `障害物から${rules.workRangeM}m以内の部隊に命じてください`;
+    const spec = workSpec(o.kind, o.mines, rules);
+    if (spec && spec.storesPer100mT > 0 && engineerStoresOf(u) * engineerCapacityT(u, ctx) <= 1e-9) return "工兵資材がありません";
+    return null;
+  }
+  if (o.side === c.side) return "自軍の障害物です";
+  if (!o.knownBy.includes(c.side)) return "知らない障害物です";
+  if (!inMap(c.at)) return "地点がマップの外です";
+  if (nearestOnSegment(c.at, o.a, builtEnd(o)).dist > rules.breach.laneRadiusM) return "通路を開ける地点を障害物の上で選んでください";
+  if (Math.hypot(u.pos.x - c.at.x, u.pos.y - c.at.y) > rules.workRangeM) return `通路の地点から${rules.workRangeM}m以内の部隊に命じてください`;
   return null;
 }
 

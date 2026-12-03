@@ -18,6 +18,10 @@ export interface Unit {
   toe: string;
   /** 空襲の足止めの残り(秒)。この間は移動の速さがルールパックの airOps.effects.pin.speedMultiplier 倍 */
   airPinnedSec?: number;
+  /** 障害物(地雷原・鉄条網・対戦車壕)で止まっている残り(秒)。この間は動けない(engineering.ts) */
+  obstacleHaltSec?: number;
+  /** 工兵資材の残り(0〜1。省略は満タン)。上限は工兵の人員 × ルールパックの engineering.storesPerEngineerT */
+  engineerStores?: number;
 
   pos: Vec2;
   /** 正面の方位(度、北0・時計回り) */

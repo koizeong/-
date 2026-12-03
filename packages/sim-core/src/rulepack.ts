@@ -1,6 +1,7 @@
 import { SeaDamageSchema, SeaFireControlSchema } from "./sea/rules.js";
 import { AirOpsRulesSchema } from "./airops/rules.js";
 import { z } from "zod";
+import { EngineeringRulesSchema } from "./engineering-rules.js";
 
 /**
  * 時代ルールパック。時代ごとに変わる数値はここに置き、コードに直書きしない。
@@ -1678,6 +1679,8 @@ export const RulePackSchema = z
     /** 空の作り直し(航空司令部・飛行隊・要請・盤上の飛行。docs/air-design.md)。省略はシナリオの airForces を使えない */
     airOps: AirOpsRulesSchema.optional(),
     patrol: PatrolRulesSchema,
+    /** 工兵の作業と障害物(地雷原・鉄条網・対戦車壕。docs/research/engineers.md)。省略は工兵の司令部コマンドを使えない */
+    engineering: EngineeringRulesSchema.optional(),
     bridges: BridgeRulesSchema.default({ workRangeM: 1000, demolitionSuccess: 0.85, repairHours: 8, repairClearM: 2000, airStrikeChance: 0.25 }),
     night: NightRulesSchema,
     fatigue: FatigueRulesSchema,

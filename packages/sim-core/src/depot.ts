@@ -11,4 +11,7 @@ export interface Depot {
    */
   ammoPerDayT?: number;
   fuelPerDayT?: number;
+  /** 工兵資材(地雷・鉄条網。トン)と1日に入ってくる量。省略は0 */
+  engineerT?: number;
+  engineerPerDayT?: number;
 }

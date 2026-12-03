@@ -620,6 +620,11 @@ export const HqCommandSchema = z.union([
   z.object({ side: z.string(), type: z.literal("demolishBridge"), bridgeId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("repairBridge"), bridgeId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("retreat"), unitId: z.string().max(200) }),
+  // 工兵(docs/research/engineers.md)
+  z.object({ side: z.string(), type: z.literal("layMines"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, mines: z.enum(["at", "ap", "mixed"]), density: z.enum(["light", "standard", "dense"]).optional() }),
+  z.object({ side: z.string(), type: z.literal("buildObstacle"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, obstacle: z.enum(["wire", "ditch"]) }),
+  z.object({ side: z.string(), type: z.literal("continueObstacle"), unitId: z.string().max(200), obstacleId: z.string().max(200) }),
+  z.object({ side: z.string(), type: z.literal("breachObstacle"), unitId: z.string().max(200), obstacleId: z.string().max(200), at: Vec2Schema }),
   z.object({ side: z.string(), type: z.literal("airRequest"), force: z.string().max(100), kind: z.enum(["support", "onCall", "recon", "airlift"]), target: Vec2Schema, turn: z.number().int().optional(), unitId: z.string().max(200).optional() }),
 ]);
 

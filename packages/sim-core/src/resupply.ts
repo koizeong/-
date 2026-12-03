@@ -7,6 +7,7 @@ import { contestedObjectives } from "./scenario.js";
 import type { Interdiction } from "./hq.js";
 import { isNaval } from "./naval.js";
 import { toeShellCapacityT } from "./toe.js";
+import { engineerCapacityT } from "./engineering.js";
 
 /** 陸の補給・道路の押さえに関わる部隊(艦艇と航空隊は陸の補給を受けず、道路も押さえない) */
 function onLand(u: Unit, ctx: SimContext): boolean {
@@ -87,6 +88,7 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
   for (const d of depots) {
     if (d.ammoPerDayT) d.ammoT += (d.ammoPerDayT * hours) / 24;
     if (d.fuelPerDayT) d.fuelT += (d.fuelPerDayT * hours) / 24;
+    if (d.engineerPerDayT) d.engineerT = (d.engineerT ?? 0) + (d.engineerPerDayT * hours) / 24;
   }
   const sides = [...new Set(units.map((u) => u.side))].sort();
 
@@ -103,7 +105,7 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
     const damaged = (e: RoadEdge) => hitBy.some((x) => distance(roads.pos(e.a), x.target) <= it.radiusM || distance(roads.pos(e.b), x.target) <= it.radiusM);
     const capLeft = (e: RoadEdge) => remaining.get(e.index) ?? e.capacityTPerHour * hours * (damaged(e) ? it.capacityMultiplier : 1);
     const ownDepots = () => depots.filter((d) => d.side === side).sort(byId);
-    const stocked = () => ownDepots().filter((d) => d.ammoT > 0 || d.fuelT > 0);
+    const stocked = () => ownDepots().filter((d) => d.ammoT > 0 || d.fuelT > 0 || (d.engineerT ?? 0) > 0);
 
     // 経路の短い順に並べる(在庫の有無に関わらず、味方の集積所とつながっているか)
     const candidates = units
@@ -138,22 +140,31 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
         shellT *= k;
       }
       let fuelT = Math.min((1 - u.fuel) * cap.fuelCapacityT, share(rs?.fuelHoursToFull) * cap.fuelCapacityT, depot.fuelT);
+      // 工兵資材(地雷・鉄条網):弾薬と同じ段列の速さで、集積所の工兵資材から
+      const engCap = engineerCapacityT(u, ctx);
+      let engT = engCap > 0 ? Math.min((1 - (u.engineerStores ?? 1)) * engCap, share(rs?.ammoHoursToFull) * engCap, depot.engineerT ?? 0) : 0;
 
       const decay = 1 / (1 + path.lengthM / rules.distanceScaleM);
       const bottleneck = Math.min(Infinity, ...path.edges.map(capLeft));
       // 道路の輸送能力は使い切ると負になりうるので、0 で止める(要らない部隊に 0÷0 の NaN を作らない)
       const maxT = Math.max(0, bottleneck * decay);
-      if (ammoT + shellT + fuelT > 0 && ammoT + shellT + fuelT > maxT) {
-        const k = maxT / (ammoT + shellT + fuelT);
+      const sum = ammoT + shellT + fuelT + engT;
+      if (sum > 0 && sum > maxT) {
+        const k = maxT / sum;
         ammoT *= k;
         shellT *= k;
         fuelT *= k;
+        engT *= k;
       }
       // 減衰で失われる分も道路の輸送能力を使う
-      const used = (ammoT + shellT + fuelT) / decay;
+      const used = (ammoT + shellT + fuelT + engT) / decay;
       for (const e of path.edges) remaining.set(e.index, capLeft(e) - used);
       depot.ammoT -= ammoT + shellT;
       depot.fuelT -= fuelT;
+      if (engT > 0) {
+        depot.engineerT = (depot.engineerT ?? 0) - engT;
+        u.engineerStores = Math.min(1, (u.engineerStores ?? 1) + engT / engCap);
+      }
       if (cap.ammoCapacityT > 0) u.ammo = Math.min(1, u.ammo + ammoT / cap.ammoCapacityT);
       if (shellCap > 0) u.indirectAmmo = Math.min(1, u.indirectAmmo + shellT / shellCap);
       if (cap.fuelCapacityT > 0) u.fuel = Math.min(1, u.fuel + fuelT / cap.fuelCapacityT);

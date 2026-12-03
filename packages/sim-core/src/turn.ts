@@ -72,6 +72,7 @@ import {
 import { updateMorale } from "./morale.js";
 import { planRoute, terrainSpeed, type RoutePoint } from "./pathfinding.js";
 import { moveSpeedMps } from "./route-preview.js";
+import { cloneObstacle, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle } from "./engineering.js";
 import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, type BridgeStates } from "./bridges.js";
 import { captureDepots, currentSupplyRoutes, distributeSupply, type SupplyRoute } from "./resupply.js";
 import { OBSERVATION_LABELS, prepareFireMissions, registerFired, type Registrations } from "./observation.js";
@@ -189,6 +190,10 @@ export interface GameState {
   lastStand: Record<string, number>;
   /** 橋の状態(壊れたかは両陣営に公開。修理の進み具合は修理する陣営だけ)。載っていない橋は無事 */
   bridges: BridgeStates;
+  /** 障害物(地雷原・鉄条網・対戦車壕。霧のフィルタでは自陣営のものと、知っている敵のものだけ見せる) */
+  obstacles?: Obstacle[];
+  /** 工兵の作業(ターンをまたいで進む。霧のフィルタでは自陣営の分だけ) */
+  engineerWorks?: EngineerWork[];
   /** 地面の状態(ぬかるみ・積雪。両陣営に公開)。これから解決するターンの移動に効く */
   ground: GroundState;
   rngState: RngState;
@@ -275,6 +280,8 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "fired"; at: Vec2 }
   /** この部隊が撃たれた。各ゲージの変化量 */
   | { t: number; unitId: string; type: "hit"; strength: number; suppression: number; morale: number }
+  /** 敵の障害物(地雷原・鉄条網・対戦車壕)を越え、失った戦力(地雷)と止まった(engineering.ts) */
+  | { t: number; unitId: string; type: "obstacleStruck"; obstacleId: string; kind: Obstacle["kind"]; strength: number; at: Vec2 }
   /** 燃料切れで動けなかった(ターンに1回まで) */
   | { t: number; unitId: string; type: "outOfFuel" }
   /** 対砲兵戦:砲撃の最中に撃たれ、このターンの残りの砲撃をやめた */
@@ -374,7 +381,9 @@ export type HqEvent =
   /** 橋の修理を始めた */
   | { t: number; side: string; type: "bridgeRepairStarted"; bridgeId: string }
   /** 対砲兵戦:敵の砲兵が砲撃を撃ち始め、その位置(at)を標定した */
-  | { t: number; side: string; type: "batteryLocated"; at: Vec2 };
+  | { t: number; side: string; type: "batteryLocated"; at: Vec2 }
+  /** 工兵の作業の進み・終わり・止まった理由、敵の障害物に気づいた */
+  | ({ t: number } & EngineerEvent);
 
 /** 陣営に関わる公開イベント(目標の奪取など)。部隊のイベントとは別に、両陣営へ送る */
 export type PublicEvent =
@@ -527,6 +536,7 @@ export function startScenario(units: readonly Unit[], seed: number, ctx: SimCont
   s.supplyRoutes = currentSupplyRoutes(s.units, s.depots, ctx);
   s.phase = isNightTurn(ctx.scenario, 1) ? "night" : "day";
   s.bridges = initialBridges(ctx);
+  if (ctx.scenario.obstacles?.length) s.obstacles = initialObstacles(ctx.scenario.obstacles, Object.keys(ctx.scenario.victory));
   s.ground = initialGround(ctx);
   // 前もって標定した地点(弾着観測のある時代だけ)
   if (ctx.rules.combat.observation && Object.keys(ctx.scenario.preRegistered ?? {}).length > 0) {
@@ -801,7 +811,14 @@ export function resolveTurn(
   }, { left: state.navalLeft, pending: state.navalMissions }, state.patrolsLeft, (side, target) =>
     Object.values(state.intel[side]?.entries ?? {}).some(
       (e) => e.currentLevel > 0 && !e.confirmedDestroyed && distance(e.lastSeenPos, target) <= ctx.rules.combat.indirectImpactRadiusM,
-    ), state.bridges);
+    ), state.bridges, state.obstacles ?? []);
+  // 工兵の作業を命じた部隊は、その場で作業する(経路と追撃をやめる。このターンに後から動けば作業は止まる)
+  for (const o of scheduled.engineerOrders) {
+    const u = byId.get(o.unitId);
+    if (!u) continue;
+    u.route = [];
+    delete u.pursuing;
+  }
   // 艦砲射撃:このターンに着弾するのは前のターンまでに予約した分(夜は撃たない。要請の時点で弾いているが念のため)
   const activeNaval = night ? [] : state.navalMissions.filter((m) => m.turn === state.turn);
   const laterNaval = state.navalMissions.filter((m) => m.turn > state.turn);
@@ -1175,6 +1192,8 @@ export function resolveTurn(
   };
   const startedDeployed = new Map(units.map((u) => [u.id, u.formation === "deployed"]));
   const moved = new Set<string>();
+  /** 障害物(越えると地雷を踏み・止まる。知った陣営を書き足すので写しを持つ) */
+  const obstacles = (state.obstacles ?? []).map(cloneObstacle);
   /** 追撃で最後に経路を引いた行き先(部隊ID → 行き先)。行き先が PURSUIT_REPLAN_M 以上ずれたら引き直す */
   const pursuitPlanned = new Map<string, Vec2>();
   /** このターンに並行移動・小さな向きの直しだけをした部隊(陣地は失わないが、このターンは築き進めない) */
@@ -1714,11 +1733,16 @@ export function resolveTurn(
       }
     }
     movedThisStep = new Set();
-    // 空襲の足止めの残りを減らす
+    // 空襲の足止め・障害物での足止めの残りを減らす
     for (const u of units) {
-      if (!u.airPinnedSec) continue;
-      if (u.airPinnedSec > ctx.stepSeconds) u.airPinnedSec -= ctx.stepSeconds;
-      else delete u.airPinnedSec;
+      if (u.airPinnedSec) {
+        if (u.airPinnedSec > ctx.stepSeconds) u.airPinnedSec -= ctx.stepSeconds;
+        else delete u.airPinnedSec;
+      }
+      if (u.obstacleHaltSec) {
+        if (u.obstacleHaltSec > ctx.stepSeconds) u.obstacleHaltSec -= ctx.stepSeconds;
+        else delete u.obstacleHaltSec;
+      }
     }
     zones = holdingZones(units, ctx);
     // 航空隊:基地に乗ったまま・飛んで行き先へ・攻撃・帰投(飛べない天候・夜なら帰投)
@@ -2109,6 +2133,8 @@ export function resolveTurn(
 
   /** dt 秒だけ経路に沿って進む。区間ごとに速度を出し直す。燃料が尽きればそこで止まる */
   function moveAlongRoute(u: Unit, dt: number, tEnd: number) {
+    // 障害物で止まっている(地雷を探り、道を探している)
+    if (u.obstacleHaltSec && u.obstacleHaltSec > 0) return;
     // 並行移動は向きを保ったままずれる。陣地は失わない(動いたうちに入れない)
     const shift = isShift(u);
     if (shift) {
@@ -2162,12 +2188,19 @@ export function resolveTurn(
       }
       if (zone.approaching) speed *= ctx.rules.breakthrough.zoneSpeedMultiplier * stanceOf(u, ctx.rules).zoneSpeedMultiplier;
       const go = Math.min(len, timeLeft * speed, fuelLeft);
-      if (go >= d) {
-        u.pos = { x: target.x, y: target.y };
-        u.route.shift();
-      } else if (d > 0) {
-        u.pos = lerp(u.pos, target, go / d);
+      // 敵の障害物を越える:地雷原は損害と足止め、鉄条網・壕は足止め。越えた所で止まる(経路は残る)
+      const dest = go >= d ? { x: target.x, y: target.y } : d > 0 ? lerp(u.pos, target, go / d) : u.pos;
+      const struck = obstacles.length && ctx.rules.engineering && !isNaval(u, ctx) && !isAirGroup(u, ctx) ? obstacleCrossed(u.pos, dest, u.side, obstacles, ctx.rules.engineering) : null;
+      if (struck) {
+        traveled += distance(u.pos, struck.at);
+        u.pos = { ...struck.at };
+        const lost = strikeObstacle(u, struck.obstacle, mobilityOf(u, ctx) !== "foot", ctx);
+        if (lost > 0) hitThisTurn.add(u.id);
+        events.push({ t: tEnd - timeLeft, unitId: u.id, type: "obstacleStruck", obstacleId: struck.obstacle.id, kind: struck.obstacle.kind, strength: lost, at: { ...struck.at } });
+        break;
       }
+      u.pos = dest;
+      if (go >= d) u.route.shift();
       traveled += go;
       fuelLeft -= go;
       // 展開した隊形で森・村・川などを越えると、整列が乱れる
@@ -2601,6 +2634,23 @@ export function resolveTurn(
     }
   }
 
+  // 工兵の作業:このターンに命じた作業を加え、動かなかった部隊の作業を進め、敵の障害物の近くの部隊が気づく
+  const engineerWorks: EngineerWork[] = (state.engineerWorks ?? []).map((w) => ({ ...w, ...(w.at ? { at: { ...w.at } } : {}) }));
+  if (boundary && ctx.rules.engineering) {
+    for (const e of progressEngineering({
+      obstacles,
+      works: engineerWorks,
+      orders: scheduled.engineerOrders,
+      units: survivors,
+      moved,
+      underFire: new Set([...hitThisTurn, ...shotAtThisTurn]),
+      hours: ctx.turnSeconds / 3600,
+      turn: state.turn,
+      ctx,
+    }))
+      hqEvents.push({ t: tTurnEnd, ...e });
+  }
+
   // 次のターンの天候
   const weather = { ...state.weather };
   const before = weather.current;
@@ -2661,6 +2711,8 @@ export function resolveTurn(
       ownLoss,
       lastStand: Object.fromEntries(Object.entries(lastStand).map(([side, g]) => [side, Math.max(0, g - (boundary ? ls.decayPerTurn : 0))])),
       bridges,
+      ...(obstacles.length ? { obstacles } : {}),
+      ...(engineerWorks.length ? { engineerWorks } : {}),
       // このターンの天候が続いた分だけ、地面がぬかるむ・雪が積もる(乾く・解ける)
       ground: boundary ? advanceGround(state.ground ?? { mud: 0, snow: 0 }, state.weather.current, ctx.turnSeconds / 3600, ctx) : (state.ground ?? { mud: 0, snow: 0 }),
       phase: isNightTurn(ctx.scenario, boundary ? state.turn + 1 : state.turn) ? "night" : "day",

@@ -25,6 +25,11 @@ export const ToeElementSchema = z.object({
    */
   skirmishers: z.boolean().optional(),
   /**
+   * 工兵の要素(工兵中隊・小隊。docs/research/engineers.md)。人員(personnel)が作業の人手になり、工兵の司令部コマンドで
+   * 地雷原・障害物を作り、啓開する。工兵の兵科(engineer)の編制表は、書かなくてもすべての要素が工兵
+   */
+  engineer: z.boolean().optional(),
+  /**
    * 戦いの前に別の部隊から配属された中隊(歩兵直協の戦車・突撃砲など)。from は元の部隊の ID、branch は元の部隊の兵科(地図の印に使う)。
    * 戦闘の計算はほかの要素と同じ(部隊の一部として撃ち、撃たれる)。表示と、配属の内訳を出すのに使う
    */

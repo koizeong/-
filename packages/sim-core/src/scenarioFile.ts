@@ -160,6 +160,9 @@ export const ScenarioFileSchema = z.object({
         /** 1日に入ってくる量(トン)。省略は0 */
         ammoPerDayT: z.number().min(0).optional(),
         fuelPerDayT: z.number().min(0).optional(),
+        /** 工兵資材(地雷・鉄条網。トン)と1日に入ってくる量。省略は0 */
+        engineerT: z.number().min(0).optional(),
+        engineerPerDayT: z.number().min(0).optional(),
       }),
     )
     .default([]),
@@ -443,8 +446,10 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     checkSide(`rules.knownAtStart.${i}.side`, k.side);
     if (!def.units.some((x) => x.id === k.unitId)) errors.push(`rules.knownAtStart.${i}.unitId: 部隊 "${k.unitId}" がありません`);
   });
-  const depots: Depot[] = def.depots.map(({ ammoPerDayT, fuelPerDayT, ...d }) => ({
+  const depots: Depot[] = def.depots.map(({ ammoPerDayT, fuelPerDayT, engineerT, engineerPerDayT, ...d }) => ({
     ...d,
+    ...(engineerT !== undefined ? { engineerT } : {}),
+    ...(engineerPerDayT !== undefined ? { engineerPerDayT } : {}),
     ...(ammoPerDayT !== undefined ? { ammoPerDayT } : {}),
     ...(fuelPerDayT !== undefined ? { fuelPerDayT } : {}),
   }));

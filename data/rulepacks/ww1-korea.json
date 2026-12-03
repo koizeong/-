@@ -655,6 +655,30 @@
     "screen": { "radiusM": 500, "caughtChance": 0.5 },
     "misreport": { "positionErrorM": 100, "misidentifyChance": 0.1, "falseReportChance": 0.1, "nightMultiplier": 2, "phantomMinutes": 180, "phantomClearM": 800 }
   },
+  "engineering": {
+    "_notes": "数値はすべて仮置き(docs/research/engineers.md の3)。人時は FM 5-34(1962)の100m あたり 230〜445 人時の間、啓開は エル・アラメインの探知器の組(9人で通路1本・時速約200m)から、資材は テラー地雷 約9kg × クルスクの第1線の密度 1km あたり約1,250個 ≒ 100m で1.1t。地雷の損害は、クルスクで地雷が独の戦車の損失の15〜20%・多くは修理できた から小さめに、足止めを主に",
+    "workRangeM": 1000,
+    "maxLengthM": 2000,
+    "minLengthM": 50,
+    "storesPerEngineerT": 0.01,
+    "underFireMultiplier": 0.5,
+    "densities": { "light": 0.5, "standard": 1, "dense": 1.6 },
+    "build": {
+      "minefield:at": { "manHoursPer100m": 250, "storesPer100mT": 1.1 },
+      "minefield:ap": { "manHoursPer100m": 150, "storesPer100mT": 0.3 },
+      "minefield:mixed": { "manHoursPer100m": 300, "storesPer100mT": 1.4 },
+      "wire": { "manHoursPer100m": 60, "storesPer100mT": 0.5 },
+      "ditch": { "manHoursPer100m": 400, "storesPer100mT": 0 }
+    },
+    "breach": { "manHours": 40, "maxWorkers": 30, "laneRadiusM": 60 },
+    "mines": { "atLoss": 0.04, "apLoss": 0.03, "suppression": 0.3, "morale": 0.05, "haltMinutes": 20 },
+    "obstacles": {
+      "wire": { "footHaltMinutes": 15, "vehicleHaltMinutes": 0 },
+      "ditch": { "footHaltMinutes": 5, "vehicleHaltMinutes": 60 }
+    },
+    "discoverRangeM": 300,
+    "engineerDiscoverRangeM": 600
+  },
   "bridges": {
     "workRangeM": 1000,
     "demolitionSuccess": 0.85,

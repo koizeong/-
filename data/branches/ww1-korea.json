@@ -56,6 +56,13 @@
       "deployMultiplier": 0.25,
       "symbol": "artillery"
     },
+    "engineer": {
+      "name": "工兵",
+      "marchSpeedMpm": 60,
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1,
+      "symbol": "engineer"
+    },
     "recon": {
       "name": "偵察",
       "marchSpeedMpm": 300,

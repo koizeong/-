@@ -4,6 +4,7 @@ import type { TaskForces } from "./sea/taskforce.js";
 import type { AirForceState, AirOpsState } from "./airops/plan.js";
 import { contactView, type ContactView } from "./intel.js";
 import type { DetectionLevel } from "./detection.js";
+import { cloneObstacle, type EngineerWork, type Obstacle } from "./engineering.js";
 import type { GameState, HqEvent, PublicEvent, StrikeReport, TrackPoint, TurnEvent, TurnResult } from "./turn.js";
 import type { Factor } from "./combat.js";
 import type { Aspect } from "./facing.js";
@@ -86,6 +87,10 @@ export interface SideView {
   bridges: Record<string, { destroyed: boolean; repairSec?: number }>;
   /** 地面の状態(ぬかるみ・積雪。0〜1。両陣営に公開) */
   ground: { mud: number; snow: number };
+  /** 自陣営の障害物と、知っている敵の障害物(地雷原・鉄条網・対戦車壕。engineering.ts) */
+  obstacles?: Obstacle[];
+  /** 自陣営の工兵の作業 */
+  engineerWorks?: EngineerWork[];
   /** 漂っている煙幕の雲(両陣営に公開。見えるもの) */
   smoke?: { x: number; y: number }[];
   contacts: ContactView[];
@@ -142,6 +147,10 @@ export function viewForSide(state: GameState, side: string, ctx?: SimContext): S
     ...(state.dark ? { dark: true } : {}),
     ...(state.commanderSeed !== undefined ? { commanderSeed: state.commanderSeed } : {}),
     ground: { ...(state.ground ?? { mud: 0, snow: 0 }) },
+    ...(state.obstacles?.some((o) => o.side === side || o.knownBy.includes(side))
+      ? { obstacles: state.obstacles.filter((o) => o.side === side || o.knownBy.includes(side)).map((o) => ({ ...cloneObstacle(o), knownBy: o.side === side ? [...o.knownBy] : [] })) }
+      : {}),
+    ...(state.engineerWorks?.some((w) => w.side === side) ? { engineerWorks: state.engineerWorks.filter((w) => w.side === side).map((w) => ({ ...w, ...(w.at ? { at: { ...w.at } } : {}) })) } : {}),
     ...(state.smoke?.length ? { smoke: state.smoke.map(({ x, y }) => ({ x, y })) } : {}),
     bridges: Object.fromEntries(
       Object.entries(state.bridges ?? {}).map(([id, b]) => [id, { destroyed: b.destroyed, ...(b.repair?.side === side ? { repairSec: b.repair.progressSec } : {}) }]),

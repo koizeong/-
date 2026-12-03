@@ -1,5 +1,6 @@
 import { AirForceSchema } from "./airops/rules.js";
 import { z } from "zod";
+import { ScenarioObstacleSchema } from "./engineering-rules.js";
 import type { SimContext } from "./context.js";
 import { distance } from "./geometry.js";
 import { parseWith, type ParseResult } from "./rulepack.js";
@@ -353,6 +354,8 @@ const ScenarioRulesObject = z
       .default([]),
     /** 初めから壊れている橋(橋のID = 道路の区間の "from~to")。どの区間が橋かは地図から決まる(bridges.ts) */
     destroyedBridges: z.array(z.string().min(1)).default([]),
+    /** 前もって作ってある障害物(地雷原・鉄条網・対戦車壕。engineering.ts) */
+    obstacles: z.array(ScenarioObstacleSchema).default([]),
   })
   .superRefine((s, ctx) => {
     if (s.night && s.night.turn > s.maxTurns) ctx.addIssue({ code: "custom", path: ["night", "turn"], message: "夜間フェイズが規定ターンの外です" });
@@ -423,6 +426,7 @@ export function emptyScenario(maxTurns = 999): ScenarioRules {
     squalls: [],
     airborne: [],
     destroyedBridges: [],
+    obstacles: [],
   };
 }
 
