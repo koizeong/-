@@ -930,6 +930,52 @@
       ],
       "formationId": "de-lehr",
       "note": "装甲教導師団長"
+    },
+    {
+      "id": "kokott",
+      "name": "ハインツ・コーコット",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "少将",
+      "formationId": "de-26vgd",
+      "note": "第26国民擲弾兵師団長。包囲の輪を受け持った"
+    },
+    {
+      "id": "lauchert",
+      "name": "フォン・ラウヒェルト",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "mobile"
+      ],
+      "rank": "大佐",
+      "formationId": "de-2pz",
+      "note": "第2装甲師団長。バストーニュを迂回してムーズ川へ急いだ"
+    },
+    {
+      "id": "heilmann",
+      "name": "ルートヴィヒ・ハイルマン",
+      "side": "de",
+      "traits": [
+        "tenacious"
+      ],
+      "formationId": "de-5fj",
+      "note": "第5降下猟兵師団長。南の側面を守った"
+    },
+    {
+      "id": "gaffey",
+      "name": "ヒュー・ギャフィー",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "us-4ad",
+      "note": "第4機甲師団長。26日の救援"
     }
   ],
   "customization": {

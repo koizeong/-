@@ -2092,5 +2092,106 @@
     "winner": "de",
     "level": "limited",
     "summary": "独軍は3日で第1陣地帯を破り、第2SS装甲軍団はヤコヴレヴォ・ポクロフカ・テテレヴィノの辺りまで、第48装甲軍団はペナ川まで食い込んだ。ケンプフ軍支隊はドネツ川の東で手間取り、オボヤンにもプロホロフカにも届かなかった。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "manstein",
+      "name": "エーリッヒ・フォン・マンシュタイン",
+      "side": "de",
+      "traits": [
+        "observant",
+        "mobile"
+      ],
+      "rank": "元帥",
+      "formationId": "de-sud",
+      "note": "南方軍集団司令官"
+    },
+    {
+      "id": "hoth",
+      "name": "ヘルマン・ホト",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "mobile"
+      ],
+      "rank": "上級大将",
+      "formationId": "de-4pza",
+      "note": "第4装甲軍司令官"
+    },
+    {
+      "id": "knobelsdorff",
+      "name": "オットー・フォン・クノーベルスドルフ",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "de-48pzk",
+      "note": "第48装甲軍団長。第4装甲軍の左を進んだ"
+    },
+    {
+      "id": "hausser",
+      "name": "パウル・ハウサー",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "formationId": "de-iissk",
+      "note": "第2SS装甲軍団長"
+    },
+    {
+      "id": "kempf",
+      "name": "ヴェルナー・ケンプフ",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "de-kempf",
+      "note": "ケンプフ軍支隊"
+    },
+    {
+      "id": "vatutin",
+      "name": "ニコライ・ヴァトゥーチン",
+      "side": "su",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "formationId": "su-vf",
+      "note": "ヴォロネジ方面軍司令官"
+    },
+    {
+      "id": "chistyakov",
+      "name": "イワン・チスチャコフ",
+      "side": "su",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "中将",
+      "formationId": "su-6ga",
+      "note": "第6親衛軍司令官。オボヤンの南を守った"
+    },
+    {
+      "id": "katukov",
+      "name": "ミハイル・カトゥコフ",
+      "side": "su",
+      "traits": [
+        "tenacious",
+        "mobile"
+      ],
+      "formationId": "su-1ta",
+      "note": "第1戦車軍司令官。オボヤンへの道を塞いだ"
+    },
+    {
+      "id": "shumilov",
+      "name": "ミハイル・シュミロフ",
+      "side": "su",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "中将",
+      "formationId": "su-7g",
+      "note": "第7親衛軍司令官"
+    }
+  ]
 }

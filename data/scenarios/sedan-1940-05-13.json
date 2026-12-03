@@ -1646,5 +1646,50 @@
     "winner": "de",
     "level": "decisive",
     "summary": "独軍は13日の夕方にマース川を渡ってマルフェの高地を取り、14日にビュルソン・シェムリで仏の反撃を退けた。グデーリアンは西へ向きを変えて海峡へ走り、第10装甲師団とグロースドイッチュラントはストンヌで仏第3予備機甲師団・第3自動車化歩兵師団と戦った。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "guderian",
+      "name": "ハインツ・グデーリアン",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "mobile",
+        "reckless"
+      ],
+      "formationId": "de-19k",
+      "note": "第19軍団長。ムーズ川を渡って突破の先頭に立った"
+    },
+    {
+      "id": "huntziger",
+      "name": "シャルル・アンツィジェール",
+      "side": "fr",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "fr-2a",
+      "note": "第2軍司令官。ドイツ軍がセダンを攻めるとは思わないと言っていた"
+    },
+    {
+      "id": "grandsard",
+      "name": "グランサール",
+      "side": "fr",
+      "traits": [
+        "cautious",
+        "methodical"
+      ],
+      "formationId": "fr-10k",
+      "note": "第10軍団長。主攻は東のムーゾンと見ていた"
+    },
+    {
+      "id": "lafontaine",
+      "name": "ラフォンテーヌ",
+      "side": "fr",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "fr-55di",
+      "note": "第55歩兵師団長。13日夜の反撃の命令は9時間遅れた"
+    }
+  ]
 }

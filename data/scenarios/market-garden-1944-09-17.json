@@ -1728,5 +1728,190 @@
     "winner": "al",
     "level": "limited",
     "summary": "回廊はアイントホーフェン(18日)・グラーヴェ・ナイメーヘンの道路橋(20日の夕方、第504連隊のワール川の渡河と近衛機甲師団で)までつながった。アルンヘムの橋の北のたもとはフロストの第2大隊が持ちこたえたが、21日の朝に落ちた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "browning",
+      "name": "フレデリック・ブラウニング",
+      "side": "al",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "中将",
+      "formationId": "al-1abcorps",
+      "note": "第1空挺軍団長"
+    },
+    {
+      "id": "taylor",
+      "name": "マクスウェル・テイラー",
+      "side": "al",
+      "traits": [
+        "methodical",
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "al-101ab",
+      "note": "第101空挺師団長"
+    },
+    {
+      "id": "gavin",
+      "name": "ジェームズ・ギャヴィン",
+      "side": "al",
+      "traits": [
+        "aggressive",
+        "inspiring",
+        "mobile"
+      ],
+      "rank": "准将",
+      "note": "第82空挺師団長",
+      "formationId": "al-82ab"
+    },
+    {
+      "id": "urquhart",
+      "name": "ロイ・アーカート",
+      "side": "al",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "少将",
+      "formationId": "al-1ab",
+      "note": "英第1空挺師団長"
+    },
+    {
+      "id": "horrocks",
+      "name": "ブライアン・ホロックス",
+      "side": "al",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "rank": "中将",
+      "note": "第30軍団長",
+      "formationId": "al-xxx"
+    },
+    {
+      "id": "tucker",
+      "name": "ルーベン・タッカー",
+      "side": "al",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "note": "第504落下傘歩兵連隊長。ワール川の舟艇での渡河",
+      "unitId": "al-82-504"
+    },
+    {
+      "id": "model",
+      "name": "ヴァルター・モーデル",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "rank": "元帥",
+      "formationId": "de-b",
+      "note": "B軍集団司令官。降下の日はオーステルベークの司令部にいた"
+    },
+    {
+      "id": "walther",
+      "name": "エーリヒ・ヴァルター",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "大佐",
+      "formationId": "de-walther",
+      "note": "戦闘団ヴァルター"
+    },
+    {
+      "id": "feldt",
+      "name": "フェルト",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "de-feldt",
+      "note": "フェルト軍団の長"
+    },
+    {
+      "id": "bittrich",
+      "name": "ヴィルヘルム・ビットリッヒ",
+      "side": "de",
+      "traits": [
+        "observant",
+        "methodical"
+      ],
+      "formationId": "de-iiss",
+      "note": "第2SS装甲軍団長"
+    },
+    {
+      "id": "harmel",
+      "name": "ハインツ・ハルメル",
+      "side": "de",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "note": "第10SS装甲師団(フルンツベルク)長",
+      "formationId": "de-10ss"
+    },
+    {
+      "id": "harzer",
+      "name": "ヴァルター・ハルツァー",
+      "side": "de",
+      "traits": [
+        "tenacious",
+        "aggressive"
+      ],
+      "rank": "SS中佐",
+      "formationId": "de-9ss",
+      "note": "第9SS装甲師団(ホーエンシュタウフェン)の残りを率いた"
+    },
+    {
+      "id": "henke",
+      "name": "フリッツ・ヘンケ",
+      "side": "de",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "note": "戦闘団ヘンケ。ナイメーヘンの鉄道橋と公園を守った",
+      "unitId": "de-henke"
+    },
+    {
+      "id": "spindler",
+      "name": "ルートヴィヒ・シュピンドラー",
+      "side": "de",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "SS中佐",
+      "unitId": "de-9ss-spindler",
+      "note": "第9SS砲兵連隊を核にした阻止線"
+    },
+    {
+      "id": "allworden",
+      "name": "アルヴェルデン",
+      "side": "de",
+      "traits": [
+        "tenacious"
+      ],
+      "unitId": "de-9ss-allworden",
+      "note": "オーステルベークの北の阻止線"
+    },
+    {
+      "id": "tettau",
+      "name": "ハンス・フォン・テッタウ",
+      "side": "de",
+      "traits": [
+        "cautious",
+        "methodical"
+      ],
+      "rank": "中将",
+      "unitId": "de-tettau-a",
+      "note": "戦闘団テッタウ。西から空挺の降下地を攻めた"
+    }
+  ]
 }

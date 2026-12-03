@@ -135,6 +135,8 @@ def write_scenario(
     scenario["commands"] = [L([("id", cid), ("side", side), ("name", nm), ("formations", fs)]) for cid, side, nm, fs in commands]
     winner, level, summary = outcome
     scenario["historicalOutcome"] = L([("winner", winner), ("level", level), ("summary", summary)])
+    # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
+    __import__("historical_commanders").apply(scenario)
     out.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return scenario
 

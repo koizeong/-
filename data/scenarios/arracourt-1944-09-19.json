@@ -726,5 +726,54 @@
         "de-11pz-pgr"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "wood",
+      "name": "ジョン・S・ウッド",
+      "side": "us",
+      "traits": [
+        "mobile",
+        "aggressive"
+      ],
+      "formationId": "us-4ad",
+      "note": "第4機甲師団長"
+    },
+    {
+      "id": "clarke-cca",
+      "name": "ブルース・C・クラーク",
+      "side": "us",
+      "traits": [
+        "observant",
+        "mobile"
+      ],
+      "rank": "大佐",
+      "formationId": "us-4ad-cca",
+      "note": "第4機甲師団A戦闘団長。2つの装甲旅団を退けた"
+    },
+    {
+      "id": "abrams",
+      "name": "クレイトン・エイブラムス",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "mobile",
+        "gunnery"
+      ],
+      "rank": "中佐",
+      "unitId": "us-cca-abrams",
+      "note": "第37戦車大隊長"
+    },
+    {
+      "id": "manteuffel",
+      "name": "ハッソ・フォン・マントイフェル",
+      "side": "de",
+      "traits": [
+        "mobile",
+        "aggressive"
+      ],
+      "formationId": "de-5pza",
+      "note": "第5装甲軍司令官"
+    }
+  ]
 }

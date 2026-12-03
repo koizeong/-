@@ -2303,5 +2303,284 @@
     "winner": "us",
     "level": "limited",
     "summary": "北の肩(エルゼンボルンの高地・ビュトゲンバッハ)は持ちこたえ、モンシャウも落ちなかった。双子村は19日の夜に命令で下がった。パイパー戦闘団はスタヴロ・トロワ・ポンで橋を落とされ、ストゥモンで第30歩兵師団と第82空挺師団に止められた。シュネー・アイフェルの第422・第423歩兵連隊は19日に投降した(約7,000人)。ザンクト・フィートは21日まで持ちこたえた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "gerow",
+      "name": "レナード・T・ジロー",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-v-corps",
+      "note": "第5軍団長"
+    },
+    {
+      "id": "robertson",
+      "name": "ウォルター・M・ロバートソン",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "rank": "少将",
+      "note": "第2歩兵師団長",
+      "formationId": "us-2id"
+    },
+    {
+      "id": "lauer",
+      "name": "ウォルター・E・ラウアー",
+      "side": "us",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "少将",
+      "note": "第99歩兵師団長",
+      "formationId": "us-99id-n"
+    },
+    {
+      "id": "andrus",
+      "name": "アンドラス",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "准将",
+      "formationId": "us-1id",
+      "note": "第1歩兵師団長"
+    },
+    {
+      "id": "hoge",
+      "name": "ウィリアム・ホージ",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "准将",
+      "note": "第9機甲師団B戦闘団長",
+      "formationId": "us-9ad-ccb"
+    },
+    {
+      "id": "hobbs",
+      "name": "リーランド・ホッブス",
+      "side": "us",
+      "traits": [
+        "tenacious"
+      ],
+      "formationId": "us-30id",
+      "note": "第30歩兵師団長"
+    },
+    {
+      "id": "gavin",
+      "name": "ジェームズ・ギャビン",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "formationId": "us-82ab",
+      "note": "第82空挺師団長。ラ・グレーズ・パイパーの進路に布陣した"
+    },
+    {
+      "id": "middleton",
+      "name": "トロイ・ミドルトン",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "formationId": "us-viii-corps",
+      "note": "第8軍団長"
+    },
+    {
+      "id": "ajones",
+      "name": "アラン・W・ジョーンズ",
+      "side": "us",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "少将",
+      "note": "第106歩兵師団長。18日には師団の掌握を失った",
+      "formationId": "us-106id"
+    },
+    {
+      "id": "devine",
+      "name": "マーク・ディヴァイン",
+      "side": "us",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "大佐",
+      "note": "第14騎兵群の長",
+      "formationId": "us-14cav"
+    },
+    {
+      "id": "hasbrouck",
+      "name": "ロバート・ハスブルック",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "准将",
+      "note": "第7機甲師団長",
+      "formationId": "us-7ad"
+    },
+    {
+      "id": "clarke",
+      "name": "ブルース・C・クラーク",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "mobile",
+        "observant"
+      ],
+      "rank": "准将",
+      "note": "第7機甲師団B戦闘団長。ザンクト・フィートを21日まで守った",
+      "unitId": "us-7-ccb"
+    },
+    {
+      "id": "dietrich",
+      "name": "ヨーゼフ・ディートリヒ",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "reckless"
+      ],
+      "formationId": "de-6pzarmee",
+      "note": "第6装甲軍司令官"
+    },
+    {
+      "id": "priess",
+      "name": "ヘルマン・プリース",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "note": "第1SS装甲軍団長",
+      "formationId": "de-isspk"
+    },
+    {
+      "id": "viebig",
+      "name": "ヴィルヘルム・フィービッヒ",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "大佐",
+      "note": "第277国民擲弾兵師団長",
+      "formationId": "de-277vgd"
+    },
+    {
+      "id": "engel",
+      "name": "ゲルハルト・エンゲル",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "de-12vgd",
+      "note": "第12国民擲弾兵師団長"
+    },
+    {
+      "id": "wadehn",
+      "name": "ヴァルター・ヴァーデーン",
+      "side": "de",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "少将",
+      "formationId": "de-3fjd",
+      "note": "第3降下猟兵師団長"
+    },
+    {
+      "id": "mohnke",
+      "name": "ヴィルヘルム・モーンケ",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "de-1sspd",
+      "note": "第1SS装甲師団長"
+    },
+    {
+      "id": "kraas",
+      "name": "フーゴー・クラース",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "SS大佐",
+      "note": "第12SS装甲師団長",
+      "formationId": "de-12sspd"
+    },
+    {
+      "id": "manteuffel",
+      "name": "ハッソ・フォン・マントイフェル",
+      "side": "de",
+      "traits": [
+        "mobile",
+        "aggressive",
+        "observant"
+      ],
+      "formationId": "de-5pzarmee",
+      "note": "第5装甲軍司令官"
+    },
+    {
+      "id": "lucht",
+      "name": "ヴァルター・ルヒト",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "note": "第66軍団長",
+      "formationId": "de-lxvi"
+    },
+    {
+      "id": "peiper",
+      "name": "ヨアヒム・パイパー",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "mobile",
+        "reckless"
+      ],
+      "rank": "SS中佐",
+      "unitId": "de-1ss-peiper",
+      "note": "第1SS装甲連隊長。パイパー戦闘団を率いてムーズ川を目指した"
+    },
+    {
+      "id": "hansen",
+      "name": "マックス・ハンゼン",
+      "side": "de",
+      "traits": [
+        "tenacious"
+      ],
+      "unitId": "de-1ss-hansen",
+      "note": "第1SS装甲擲弾兵連隊。ハンゼン戦闘団"
+    },
+    {
+      "id": "sandig",
+      "name": "ルドルフ・ザンディヒ",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "unitId": "de-1ss-sandig",
+      "note": "第2SS装甲擲弾兵連隊。ザンディヒ戦闘団"
+    },
+    {
+      "id": "knittel",
+      "name": "グスタフ・クニッテル",
+      "side": "de",
+      "traits": [
+        "mobile",
+        "observant"
+      ],
+      "unitId": "de-1ss-knittel",
+      "note": "第1SS偵察大隊。クニッテル戦闘団"
+    }
+  ]
 }

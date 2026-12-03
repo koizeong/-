@@ -423,5 +423,30 @@
     "winner": "jp",
     "level": "decisive",
     "summary": "米は電探で先に見つけたが、前衛の駆逐艦の雷撃は遠すぎて全部外れた。巡洋艦の砲火は警戒艦の高波に集まって沈めたが、その閃光を目印に田中の駆逐艦が九三式魚雷を放ち、ノーザンプトンが沈み、ミネアポリス・ニューオーリンズ・ペンサコラが大破した。日本は補給物資を落とせずに引き揚げた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "tanaka",
+      "name": "田中頼三",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "observant",
+        "precise"
+      ],
+      "formationId": "jp-2sdf",
+      "note": "第二水雷戦隊司令官。輸送の途中に襲われ、魚雷で反撃した"
+    },
+    {
+      "id": "wright",
+      "name": "カールトン・H・ライト",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-tf67",
+      "note": "第67任務部隊の指揮官。電探で先に見つけたが、魚雷の発射を遅らせた"
+    }
+  ]
 }

@@ -355,5 +355,39 @@
     "winner": "de",
     "level": "decisive",
     "summary": "05:52 に砲戦が始まり、06:00 ごろビスマルクの斉射がフッドの弾薬庫を貫いてフッドは爆沈した(生存者3名)。プリンス・オブ・ウェールズも被弾し、主砲の故障もあって煙幕を張って退いた。ビスマルクも3発を受けて燃料が漏れ、リュッチェンスは作戦を打ち切ってサン=ナゼールへ向かったが、5月27日に英の艦隊に捉えられて沈んだ。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "lutjens",
+      "name": "ギュンター・リュッチェンス",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "cautious"
+      ],
+      "formationId": "de-rhine",
+      "note": "艦隊司令長官。ライン演習作戦"
+    },
+    {
+      "id": "holland",
+      "name": "ランスロット・ホランド",
+      "side": "uk",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "uk-h",
+      "note": "巡洋戦艦の戦隊の指揮官。フッドとともに沈んだ"
+    },
+    {
+      "id": "wakewalker",
+      "name": "フレデリック・ウェイク=ウォーカー",
+      "side": "uk",
+      "traits": [
+        "cautious",
+        "observant"
+      ],
+      "formationId": "uk-cs1",
+      "note": "第1巡洋艦戦隊。ビスマルクに触接し続けた"
+    }
+  ]
 }

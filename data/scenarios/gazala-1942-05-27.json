@@ -1526,5 +1526,96 @@
     "winner": "br",
     "level": "limited",
     "summary": "27〜29日、枢軸の機甲は英の機甲旅団・ナイツブリッジ・ビル・アケイムに阻まれてアクロマに届かず、燃料と弾が尽きかけて英の地雷原の中の「大釜」に籠った。英の機甲も大きく減った。第150旅団の箱は6月1日に落ち、ビル・アケイムは6月11日まで持ちこたえた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "rommel",
+      "name": "エルヴィン・ロンメル",
+      "side": "ax",
+      "traits": [
+        "aggressive",
+        "mobile",
+        "reckless"
+      ],
+      "formationId": "ax-pzarmee",
+      "note": "アフリカ装甲軍司令官。ビル・アケイムの南を回り込んだ"
+    },
+    {
+      "id": "nehring",
+      "name": "ヴァルター・ネーリング",
+      "side": "ax",
+      "traits": [
+        "aggressive",
+        "mobile"
+      ],
+      "formationId": "ax-dak",
+      "note": "ドイツアフリカ軍団長"
+    },
+    {
+      "id": "cruwell",
+      "name": "ルートヴィヒ・クリューウェル",
+      "side": "ax",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "ax-cruwell",
+      "note": "クリューウェル集団。ガザラ線の正面を押さえた"
+    },
+    {
+      "id": "ritchie",
+      "name": "ニール・リッチー",
+      "side": "br",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "中将",
+      "formationId": "br-8army",
+      "note": "第8軍司令官。6月25日に解任された"
+    },
+    {
+      "id": "norrie",
+      "name": "ウィロビー・ノリー",
+      "side": "br",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "中将",
+      "formationId": "br-xxx",
+      "note": "第30軍団長。第1・第7機甲師団"
+    },
+    {
+      "id": "gott",
+      "name": "W・H・E・ゴット",
+      "side": "br",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "中将",
+      "formationId": "br-xiii",
+      "note": "第13軍団長。歩兵の大部分"
+    },
+    {
+      "id": "pienaar",
+      "name": "D・H・ピーナール",
+      "side": "br",
+      "traits": [
+        "cautious",
+        "tenacious"
+      ],
+      "formationId": "br-1sa",
+      "note": "第1南アフリカ師団長"
+    },
+    {
+      "id": "ramsden",
+      "name": "ラムズデン",
+      "side": "br",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "少将",
+      "formationId": "br-50-north",
+      "note": "第50師団長"
+    }
+  ]
 }

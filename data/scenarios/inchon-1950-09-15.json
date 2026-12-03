@@ -698,5 +698,42 @@
         "nk-918-city"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "osmith",
+      "name": "オリバー・P・スミス",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "cautious"
+      ],
+      "rank": "少将",
+      "formationId": "us-1mardiv",
+      "note": "第1海兵師団長"
+    },
+    {
+      "id": "puller",
+      "name": "ルイス・プラー",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring",
+        "tenacious"
+      ],
+      "formationId": "us-1mar",
+      "note": "第1海兵連隊長。ソウルへの道を進んだ"
+    },
+    {
+      "id": "murray",
+      "name": "レイモンド・マレー",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "formationId": "us-5mar",
+      "note": "第5海兵連隊長"
+    }
+  ]
 }

@@ -1434,5 +1434,37 @@
     "winner": "cn",
     "level": "decisive",
     "summary": "25日の夜からの攻撃で韓国第2軍団は徳川で崩れ、第38軍は第8軍の右翼の後ろへ回った。第8軍は清川江から退き始め、第2歩兵師団は30日に軍隅里の南の道(ガントレット)で大きな損害を受けた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "walker",
+      "name": "ウォルトン・ウォーカー",
+      "side": "un",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "un-8a",
+      "note": "米第8軍司令官。右翼の危険が見えても前進を続けさせた"
+    },
+    {
+      "id": "coulter",
+      "name": "ジョン・B・コールター",
+      "side": "un",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "un-ix",
+      "note": "第9軍団長"
+    },
+    {
+      "id": "keiser",
+      "name": "ローレンス・カイザー",
+      "side": "un",
+      "traits": [
+        "tenacious"
+      ],
+      "formationId": "un-2id",
+      "note": "第2歩兵師団長。軍隅里で師団が崩れ、戦いの終わりに解任された"
+    }
+  ]
 }

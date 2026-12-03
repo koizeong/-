@@ -531,5 +531,29 @@
     "winner": "jp",
     "level": "decisive",
     "summary": "第八艦隊はサボ島の南を回って南方部隊を、続いて北方部隊を雷撃と砲撃で叩き、キャンベラ・クインシー・ヴィンセンス・アストリアを沈めた。日本の損傷は小さかったが、三川は輸送船団を叩かずに引き揚げた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "mikawa",
+      "name": "三川軍一",
+      "side": "jp",
+      "traits": [
+        "aggressive",
+        "observant"
+      ],
+      "formationId": "jp-8f",
+      "note": "第八艦隊司令長官。夜襲で連合軍の巡洋艦を次々に沈めた"
+    },
+    {
+      "id": "crutchley",
+      "name": "ヴィクター・クラッチリー",
+      "side": "al",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "少将",
+      "formationId": "al-screen",
+      "note": "護衛部隊の指揮官(英)。会議のため戦場を離れていた"
+    }
+  ]
 }

@@ -431,5 +431,42 @@
         "jp-58-3"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "sato",
+      "name": "佐藤幸徳",
+      "side": "jp",
+      "traits": [
+        "cautious",
+        "tenacious"
+      ],
+      "rank": "中将",
+      "formationId": "jp-31",
+      "note": "第31師団長。補給の途絶から独断で退いた"
+    },
+    {
+      "id": "miyazaki",
+      "name": "宮崎繁三郎",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "aggressive"
+      ],
+      "formationId": "jp-58",
+      "note": "左突進隊。4個大隊でコヒマの尾根を押さえた"
+    },
+    {
+      "id": "richards",
+      "name": "ヒュー・リチャーズ",
+      "side": "uk",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "大佐",
+      "formationId": "uk-kohima",
+      "note": "コヒマの守備隊長(もとチンディット)"
+    }
+  ]
 }

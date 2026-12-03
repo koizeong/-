@@ -537,5 +537,63 @@
         "de-17ss-stug"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "taylor",
+      "name": "マクスウェル・テイラー",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "us-101abn",
+      "note": "第101空挺師団長"
+    },
+    {
+      "id": "sink",
+      "name": "ロバート・シンク",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "大佐",
+      "unitId": "us-506-pir",
+      "note": "第506落下傘歩兵連隊長"
+    },
+    {
+      "id": "hjohnson",
+      "name": "ハワード・R・ジョンソン",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "reckless"
+      ],
+      "unitId": "us-501-pir",
+      "note": "第501落下傘歩兵連隊長"
+    },
+    {
+      "id": "vonderheydte",
+      "name": "フリードリヒ・フォン・デア・ハイデ",
+      "side": "de",
+      "traits": [
+        "tenacious",
+        "observant"
+      ],
+      "unitId": "de-fjr6",
+      "note": "第6降下猟兵連隊長。ヒトラーの死守の命令の下で、弾が尽きて12日の夜に退いた"
+    },
+    {
+      "id": "ostendorff",
+      "name": "ヴェルナー・オステンドルフ",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "de-17ss",
+      "note": "第17SS装甲擲弾兵師団長"
+    }
+  ]
 }

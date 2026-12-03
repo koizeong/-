@@ -438,5 +438,41 @@
         "jp-tail"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "shibasaki",
+      "name": "柴崎恵次",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "jp-3sbf",
+      "note": "タラワの守備隊の指揮官。初日に艦砲射撃で戦死"
+    },
+    {
+      "id": "jsmith",
+      "name": "ジュリアン・C・スミス",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-2mardiv",
+      "note": "第2海兵師団長"
+    },
+    {
+      "id": "shoup",
+      "name": "デヴィッド・シャウプ",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "formationId": "us-2mar",
+      "note": "第2海兵連隊長(前の連隊長が病気で代わった)。名誉勲章"
+    }
+  ]
 }

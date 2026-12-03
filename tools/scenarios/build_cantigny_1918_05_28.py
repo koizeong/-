@@ -177,6 +177,8 @@ scenario["formations"] = formations(
         ("de-82rd", "第82予備師団", "de", None, ["de-82r-a", "de-82r-art", "de-82r-art2", "de-82r-b", "de-82r-c"]),
     ],
 )
+# 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
+__import__("historical_commanders").apply(scenario)
 OUT.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 if __name__ == "__main__":
     print(f"wrote {OUT.relative_to(ROOT)}(規定 {MAX_TURNS} ターン)")

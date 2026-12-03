@@ -1600,5 +1600,135 @@
     "winner": "us",
     "level": "limited",
     "summary": "19日の夜までに島の首を横断して摺鉢山を孤立させ、20日に第1飛行場を取り、23日10:20に摺鉢山の山頂に星条旗が立った。第2飛行場の前の陣地の帯は持ちこたえ、元山の台地の戦いは3月まで続いた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "kuribayashi",
+      "name": "栗林忠道",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "methodical",
+        "inspiring"
+      ],
+      "rank": "中将",
+      "formationId": "jp-109div",
+      "note": "第109師団長・小笠原兵団長。水際を捨てて島の地下に陣地を掘り、持久で米軍に出血を強いた"
+    },
+    {
+      "id": "atsuchi",
+      "name": "厚地兼彦",
+      "side": "jp",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "note": "摺鉢山地区隊長。艦砲射撃で戦死",
+      "formationId": "jp-suri"
+    },
+    {
+      "id": "senda",
+      "name": "千田貞季",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "jp-2mb",
+      "note": "混成第2旅団長"
+    },
+    {
+      "id": "ikeda",
+      "name": "池田",
+      "side": "jp",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "formationId": "jp-145",
+      "note": "歩兵第145連隊長"
+    },
+    {
+      "id": "nishi",
+      "name": "西竹一",
+      "side": "jp",
+      "traits": [
+        "mobile",
+        "inspiring"
+      ],
+      "rank": "中佐",
+      "formationId": "jp-26tk",
+      "note": "戦車第26連隊長。ロサンゼルス五輪の馬術の金メダリスト(バロン西)"
+    },
+    {
+      "id": "ichimaru",
+      "name": "市丸利之助",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "少将",
+      "formationId": "jp-navy",
+      "note": "第27航空戦隊司令官。島の海軍部隊を率いた。戦死後に中将"
+    },
+    {
+      "id": "schmidt",
+      "name": "ハリー・シュミット",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-vac",
+      "note": "第5水陸両用軍団長"
+    },
+    {
+      "id": "rockey",
+      "name": "ケラー・E・ロッキー",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-5mardiv",
+      "note": "第5海兵師団長"
+    },
+    {
+      "id": "cates",
+      "name": "クリフトン・B・ケーツ",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-4mardiv",
+      "note": "第4海兵師団長"
+    },
+    {
+      "id": "gerskine",
+      "name": "グレイヴス・B・アースキン",
+      "side": "us",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "us-3mardiv",
+      "note": "第3海兵師団長"
+    },
+    {
+      "id": "liversedge",
+      "name": "ハリー・B・リヴァセッジ",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "大佐",
+      "formationId": "us-28mar",
+      "note": "第28海兵連隊長。摺鉢山を落とした"
+    }
+  ]
 }

@@ -360,5 +360,18 @@
         "de-82r-c"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "bullard",
+      "name": "ロバート・リー・ブラード",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "aggressive"
+      ],
+      "formationId": "us-1id",
+      "note": "第1師団長"
+    }
+  ]
 }

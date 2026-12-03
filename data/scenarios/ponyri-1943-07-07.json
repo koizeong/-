@@ -758,5 +758,30 @@
         "su-6gd-b"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "harpe",
+      "name": "ヨーゼフ・ハルペ",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "aggressive"
+      ],
+      "formationId": "de-xli",
+      "note": "第41装甲軍団長。ポヌイリへ攻め寄せた"
+    },
+    {
+      "id": "yenshin",
+      "name": "ミハイル・エンシン",
+      "side": "su",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "少将",
+      "formationId": "su-307",
+      "note": "第307狙撃兵師団長。ポヌイリを守り抜いた"
+    }
+  ]
 }

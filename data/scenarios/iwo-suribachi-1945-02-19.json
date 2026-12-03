@@ -531,5 +531,54 @@
     "winner": "us",
     "level": "decisive",
     "summary": "19日夜に摺鉢山を孤立させ、23日10:20に最初の星条旗が山頂に立った。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "kuribayashi",
+      "name": "栗林忠道",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "methodical",
+        "inspiring"
+      ],
+      "rank": "中将",
+      "formationId": "jp-109div",
+      "note": "第109師団長・小笠原兵団長。水際を捨てて島の地下に陣地を掘り、持久で米軍に出血を強いた"
+    },
+    {
+      "id": "atsuchi",
+      "name": "厚地兼彦",
+      "side": "jp",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "note": "摺鉢山地区隊長。艦砲射撃で戦死",
+      "formationId": "jp-suribachi"
+    },
+    {
+      "id": "rockey",
+      "name": "ケラー・E・ロッキー",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-5mardiv",
+      "note": "第5海兵師団長"
+    },
+    {
+      "id": "liversedge",
+      "name": "ハリー・B・リヴァセッジ",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "大佐",
+      "formationId": "us-28mar",
+      "note": "第28海兵連隊長。摺鉢山を落とした"
+    }
+  ]
 }

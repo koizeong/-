@@ -1557,5 +1557,59 @@
     "winner": "de",
     "level": "decisive",
     "summary": "ソ連の機械化軍団の反撃はまとまらず、第8機械化軍団の第34戦車師団(ポペリの集団)は27日にドゥブノの近くまで出たが囲まれた。機械化軍団は戦車の大半を失い、独は勝ったが、キエフへの進撃は1週間ほど遅れた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "kleist",
+      "name": "エーヴァルト・フォン・クライスト",
+      "side": "de",
+      "traits": [
+        "mobile",
+        "methodical"
+      ],
+      "formationId": "de-pg1",
+      "note": "第1装甲集団司令官"
+    },
+    {
+      "id": "kirponos",
+      "name": "ミハイル・キルポノス",
+      "side": "su",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "su-swf",
+      "note": "南西方面軍司令官。兵力を集める前に反撃を命じられた"
+    },
+    {
+      "id": "ryabyshev",
+      "name": "ドミトリー・リャビシェフ",
+      "side": "su",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "formationId": "su-8mc",
+      "note": "第8機械化軍団長"
+    },
+    {
+      "id": "karpezo",
+      "name": "カルペゾ",
+      "side": "su",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "su-15mc",
+      "note": "第15機械化軍団長。司令部が叩かれて負傷した"
+    },
+    {
+      "id": "feklenko",
+      "name": "フェクレンコ",
+      "side": "su",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "su-19mc",
+      "note": "第19機械化軍団長。26日にドゥブノの数 km 手前まで迫った"
+    }
+  ]
 }

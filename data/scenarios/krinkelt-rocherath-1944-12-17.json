@@ -621,5 +621,62 @@
     "winner": "us",
     "level": "decisive",
     "summary": "米軍が19日まで双子村と退路(ヴィルツフェルト)を保ち、独軍の戦車に大きな損害を与えて、命令でエルゼンボルンの高地へ下がった。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "robertson",
+      "name": "ウォルター・M・ロバートソン",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "rank": "少将",
+      "note": "第2歩兵師団長",
+      "formationId": "us-2id"
+    },
+    {
+      "id": "lauer",
+      "name": "ウォルター・E・ラウアー",
+      "side": "us",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "少将",
+      "note": "第99歩兵師団長",
+      "formationId": "us-99id"
+    },
+    {
+      "id": "priess",
+      "name": "ヘルマン・プリース",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "note": "第1SS装甲軍団長",
+      "formationId": "de-1sspzk"
+    },
+    {
+      "id": "kraas",
+      "name": "フーゴー・クラース",
+      "side": "de",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "SS大佐",
+      "note": "第12SS装甲師団長",
+      "formationId": "de-12ss"
+    },
+    {
+      "id": "viebig",
+      "name": "ヴィルヘルム・フィービッヒ",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "大佐",
+      "note": "第277国民擲弾兵師団長",
+      "formationId": "de-277vgd"
+    }
+  ]
 }

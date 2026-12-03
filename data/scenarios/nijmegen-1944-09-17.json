@@ -872,5 +872,77 @@
         "de-ii-fj-b"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "gavin",
+      "name": "ジェームズ・ギャヴィン",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring",
+        "mobile"
+      ],
+      "rank": "准将",
+      "note": "第82空挺師団長",
+      "formationId": "us-82abn"
+    },
+    {
+      "id": "tucker",
+      "name": "ルーベン・タッカー",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "note": "第504落下傘歩兵連隊長。ワール川の舟艇での渡河",
+      "formationId": "us-504"
+    },
+    {
+      "id": "horrocks",
+      "name": "ブライアン・ホロックス",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "rank": "中将",
+      "note": "第30軍団長",
+      "formationId": "gb-xxx"
+    },
+    {
+      "id": "adair",
+      "name": "アラン・アデア",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "note": "近衛機甲師団長",
+      "formationId": "gb-gds"
+    },
+    {
+      "id": "henke",
+      "name": "フリッツ・ヘンケ",
+      "side": "de",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "note": "戦闘団ヘンケ。ナイメーヘンの鉄道橋と公園を守った",
+      "formationId": "de-kg-henke"
+    },
+    {
+      "id": "harmel",
+      "name": "ハインツ・ハルメル",
+      "side": "de",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "note": "第10SS装甲師団(フルンツベルク)長",
+      "formationId": "de-10ss"
+    }
+  ]
 }

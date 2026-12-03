@@ -462,5 +462,30 @@
     "winner": "us",
     "level": "decisive",
     "summary": "日本の駆逐艦の雷撃と砲撃で米の駆逐艦3隻(ウォーク・プレストン・ベンハム)が沈み、電路が落ちたサウスダコタは日本艦の砲火を浴びて退いた。しかし電探で射撃したワシントンが霧島を撃ち沈め(綾波も沈んだ)、近藤は飛行場を砲撃できずに引き揚げた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "kondo",
+      "name": "近藤信竹",
+      "side": "jp",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "jp-kondo",
+      "note": "前進部隊の指揮官。飛行場の砲撃に向かった"
+    },
+    {
+      "id": "lee",
+      "name": "ウィリス・A・リー",
+      "side": "us",
+      "traits": [
+        "gunnery",
+        "tenacious",
+        "observant"
+      ],
+      "rank": "少将",
+      "formationId": "us-tf64",
+      "note": "第64任務部隊の指揮官。ワシントンに座乗し、電探の射撃で霧島を沈めた"
+    }
+  ]
 }

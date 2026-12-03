@@ -661,5 +661,49 @@
         "de-tk-pgr"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "rotmistrov",
+      "name": "パーヴェル・ロトミストロフ",
+      "side": "su",
+      "traits": [
+        "aggressive",
+        "reckless"
+      ],
+      "formationId": "su-5gta",
+      "note": "第5親衛戦車軍司令官。4つの戦車軍団を波のように突っ込ませた"
+    },
+    {
+      "id": "kirichenko",
+      "name": "I・F・キリチェンコ",
+      "side": "su",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "su-29tc",
+      "note": "第29戦車軍団長。約170両の T-34・T-70 で回廊の南半分を攻めた"
+    },
+    {
+      "id": "bakharov",
+      "name": "バハロフ",
+      "side": "su",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "su-18tc",
+      "note": "第18戦車軍団長。プショール川沿いの北半分を進んだ"
+    },
+    {
+      "id": "hausser",
+      "name": "パウル・ハウサー",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "formationId": "de-iiss",
+      "note": "第2SS装甲軍団長"
+    }
+  ]
 }

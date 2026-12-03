@@ -953,5 +953,70 @@
     "winner": "us",
     "level": "decisive",
     "summary": "魚雷艇の雷撃は当たらなかったが、両岸からの駆逐艦の雷撃で扶桑が沈み、満潮・山雲が沈んで朝雲が艦首を失った。北の出口で T 字を描いた戦艦と巡洋艦の電探射撃で山城が沈み、最上は大破(翌朝に沈む)。時雨だけが逃れた。遅れて来た志摩は混乱の中で引き揚げた。米の損害は味方撃ちを受けたアルバート・W・グラントの1隻ほどだった。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "nishimura",
+      "name": "西村祥治",
+      "side": "jp",
+      "traits": [
+        "reckless",
+        "tenacious"
+      ],
+      "formationId": "jp-1yb",
+      "note": "第一遊撃部隊第三部隊の指揮官。海峡へ突っ込み山城とともに沈んだ"
+    },
+    {
+      "id": "shima",
+      "name": "志摩清英",
+      "side": "jp",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "jp-2yb",
+      "note": "第二遊撃部隊の指揮官。西村の後を追い、引き返した"
+    },
+    {
+      "id": "oldendorf",
+      "name": "ジェシー・オルデンドルフ",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "observant"
+      ],
+      "formationId": "us-tg77-2",
+      "note": "第77.2任務群の指揮官。ルイヴィルに座乗し、左翼の巡洋艦も率いた"
+    },
+    {
+      "id": "weyler",
+      "name": "ウェイラー",
+      "side": "us",
+      "traits": [
+        "gunnery"
+      ],
+      "formationId": "us-bb",
+      "note": "戦艦の戦列の指揮官(ミシシッピに座乗)"
+    },
+    {
+      "id": "berkey",
+      "name": "バーキー",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "us-right",
+      "note": "右翼の巡洋艦の指揮官"
+    },
+    {
+      "id": "coward",
+      "name": "カワード",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "precise"
+      ],
+      "formationId": "us-ds54",
+      "note": "第54駆逐隊の指揮官。最初の雷撃を行った"
+    }
+  ]
 }

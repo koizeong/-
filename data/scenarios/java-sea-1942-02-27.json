@@ -789,5 +789,29 @@
     "winner": "jp",
     "level": "decisive",
     "summary": "昼の遠い距離の撃ち合いでは両軍とも多くの弾を撃ってほとんど当たらず、羽黒の20cm 弾がエクセターの缶室を止めて戦列が乱れた。日本の雷撃でコルテノールが沈み、エレクトラは砲撃で沈んだ。夜、那智と羽黒の魚雷がデ・ロイテルとジャワを沈め、ドールマンは戦死した。連合は船団に届かず、日本の損傷は朝雲の1隻ほどだった。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "takagi",
+      "name": "高木武雄",
+      "side": "jp",
+      "traits": [
+        "cautious",
+        "methodical"
+      ],
+      "formationId": "jp-east",
+      "note": "東部攻略部隊の護衛の指揮官"
+    },
+    {
+      "id": "doorman",
+      "name": "カレル・ドールマン",
+      "side": "al",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "formationId": "al-strike",
+      "note": "ABDA 打撃部隊の指揮官(蘭)。デ・ロイテルとともに沈んだ"
+    }
+  ]
 }

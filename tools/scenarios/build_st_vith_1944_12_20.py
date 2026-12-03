@@ -249,6 +249,8 @@ scenario["presets"] = historical_presets(scenario)
 scenario["historicalOutcome"] = L(
     [("winner", "us"), ("level", "limited"), ("summary", "米軍は21日の日暮れまで町を保った。21日の23時ごろ、押し寄せる独軍を前に西の高みへ下がり、23日にサルム川を渡って退いた。")]
 )
+# 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
+__import__("historical_commanders").apply(scenario)
 OUT.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 if __name__ == "__main__":
     print(f"wrote {OUT.relative_to(ROOT)}(規定 {MAX_TURNS} ターン)")

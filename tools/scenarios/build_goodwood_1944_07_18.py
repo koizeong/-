@@ -348,6 +348,8 @@ add_air_forces(
         ),
     ],
 )
+# 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
+__import__("historical_commanders").apply(scenario)
 OUT.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 if __name__ == "__main__":
     print(f"wrote {OUT.relative_to(ROOT)}(規定 {D.max_turns} ターン、部隊 英加 {count(units, reinforcements, 'br')}・独 {count(units, reinforcements, 'de')})")

@@ -501,5 +501,39 @@
         "cn-b4"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "freeman",
+      "name": "ポール・フリーマン",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "formationId": "us-23rct",
+      "note": "第23連隊戦闘団長。負傷しても指揮を続けた"
+    },
+    {
+      "id": "monclar",
+      "name": "ラルフ・モンクラール",
+      "side": "us",
+      "traits": [
+        "inspiring",
+        "tenacious"
+      ],
+      "unitId": "fr-bn",
+      "note": "フランス大隊の長(本名マグラン=ヴェルヌレ。将官から階級を下げて大隊を率いた)"
+    },
+    {
+      "id": "crombez",
+      "name": "クロンベズ",
+      "side": "us",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "us-tf-crombez",
+      "note": "第5騎兵連隊長。戦車の任務部隊で包囲を破った"
+    }
+  ]
 }

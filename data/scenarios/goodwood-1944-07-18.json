@@ -1703,5 +1703,153 @@
     "winner": "de",
     "level": "limited",
     "summary": "英の機甲師団はカニー・グランテヴィルまで出たが、ブルゲビュの尾根の前で高射砲・ティーガー・ライプシュタンダルテに止められ、多くの戦車を失った。カナダ軍はヴォーセルを取り、カーンの全体が連合軍のものになった。20日の雷雨で作戦は止まった。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "dempsey",
+      "name": "マイルズ・デンプシー",
+      "side": "br",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "中将",
+      "formationId": "br-2a",
+      "note": "英第2軍司令官。作戦を立てた"
+    },
+    {
+      "id": "oconnor",
+      "name": "リチャード・オコーナー",
+      "side": "br",
+      "traits": [
+        "aggressive",
+        "mobile"
+      ],
+      "rank": "中将",
+      "formationId": "br-viii",
+      "note": "第8軍団長。3つの機甲師団で主攻を担った"
+    },
+    {
+      "id": "roberts",
+      "name": "ピップ・ロバーツ",
+      "side": "br",
+      "traits": [
+        "aggressive",
+        "observant"
+      ],
+      "rank": "少将",
+      "formationId": "br-11ad",
+      "note": "第11機甲師団長。計画に強い疑いを持っていた"
+    },
+    {
+      "id": "adair",
+      "name": "アラン・アデア",
+      "side": "br",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "note": "近衛機甲師団長",
+      "formationId": "br-gds"
+    },
+    {
+      "id": "erskine",
+      "name": "ボビー・アースキン",
+      "side": "br",
+      "traits": [
+        "cautious",
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "br-7ad",
+      "note": "第7機甲師団長"
+    },
+    {
+      "id": "crocker",
+      "name": "ジョン・クロッカー",
+      "side": "br",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "br-3id",
+      "note": "第1軍団長"
+    },
+    {
+      "id": "simonds",
+      "name": "ガイ・シモンズ",
+      "side": "br",
+      "traits": [
+        "methodical",
+        "observant"
+      ],
+      "formationId": "br-cdn",
+      "note": "カナダ第2軍団長"
+    },
+    {
+      "id": "eberbach",
+      "name": "ハインリヒ・エーベルバッハ",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "formationId": "de-pgw",
+      "note": "西方装甲集団司令官"
+    },
+    {
+      "id": "dietrich",
+      "name": "ゼップ・ディートリヒ",
+      "side": "de",
+      "traits": [
+        "tenacious",
+        "aggressive"
+      ],
+      "formationId": "de-1ssk",
+      "note": "第1SS装甲軍団長"
+    },
+    {
+      "id": "feuchtinger",
+      "name": "エドガー・フォイヒティンガー",
+      "side": "de",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "de-21pzd",
+      "note": "第21装甲師団長"
+    },
+    {
+      "id": "luck",
+      "name": "ハンス・フォン・ルック",
+      "side": "de",
+      "traits": [
+        "tenacious",
+        "observant",
+        "mobile"
+      ],
+      "rank": "少佐",
+      "unitId": "de-21-125",
+      "note": "第125装甲擲弾兵連隊長。戦闘団ルックでブルゲビュの尾根の前で英の機甲を止めた"
+    },
+    {
+      "id": "becker",
+      "name": "アルフレート・ベッカー",
+      "side": "de",
+      "traits": [
+        "observant",
+        "gunnery"
+      ],
+      "rank": "少佐",
+      "unitId": "de-21-stug200",
+      "note": "第200突撃砲大隊"
+    },
+    {
+      "id": "obstfelder",
+      "name": "ハンス・フォン・オプストフェルダー",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "de-86k",
+      "note": "第86軍団長"
+    }
+  ]
 }

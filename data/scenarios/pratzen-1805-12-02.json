@@ -615,5 +615,60 @@
         "ru-guard-art"
       ]
     }
-  }
+  },
+  "commanders": [
+    {
+      "id": "soult",
+      "name": "スルト",
+      "side": "fr",
+      "traits": [
+        "observant",
+        "methodical"
+      ],
+      "formationId": "fr-4c",
+      "note": "第4軍団長。ゴルトバッハの谷に隠れて高地を突いた"
+    },
+    {
+      "id": "sainthilaire",
+      "name": "サン=ティレール",
+      "side": "fr",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "formationId": "fr-sh",
+      "note": "師団長"
+    },
+    {
+      "id": "vandamme",
+      "name": "ヴァンダム",
+      "side": "fr",
+      "traits": [
+        "aggressive"
+      ],
+      "formationId": "fr-va",
+      "note": "師団長"
+    },
+    {
+      "id": "kolowrat",
+      "name": "コロヴラート",
+      "side": "co",
+      "traits": [
+        "methodical"
+      ],
+      "formationId": "co-4col",
+      "note": "第4縦隊のオーストリアの部隊を率いた"
+    },
+    {
+      "id": "miloradovich",
+      "name": "ミロラドヴィチ",
+      "side": "co",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "unitId": "ru-milo-1",
+      "note": "第4縦隊のロシアの部隊を率いた"
+    }
+  ]
 }

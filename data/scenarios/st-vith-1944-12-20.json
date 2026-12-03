@@ -814,5 +814,97 @@
     "winner": "us",
     "level": "limited",
     "summary": "米軍は21日の日暮れまで町を保った。21日の23時ごろ、押し寄せる独軍を前に西の高みへ下がり、23日にサルム川を渡って退いた。"
-  }
+  },
+  "commanders": [
+    {
+      "id": "hasbrouck",
+      "name": "ロバート・ハスブルック",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "准将",
+      "note": "第7機甲師団長",
+      "formationId": "us-7ad"
+    },
+    {
+      "id": "clarke",
+      "name": "ブルース・C・クラーク",
+      "side": "us",
+      "traits": [
+        "tenacious",
+        "mobile",
+        "observant"
+      ],
+      "rank": "准将",
+      "note": "第7機甲師団B戦闘団長。ザンクト・フィートを21日まで守った",
+      "formationId": "us-7ad-ccb"
+    },
+    {
+      "id": "hoge",
+      "name": "ウィリアム・ホージ",
+      "side": "us",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "准将",
+      "note": "第9機甲師団B戦闘団長",
+      "formationId": "us-9ad-ccb"
+    },
+    {
+      "id": "devine",
+      "name": "マーク・ディヴァイン",
+      "side": "us",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "大佐",
+      "note": "第14騎兵群の長",
+      "formationId": "us-14cav-grp"
+    },
+    {
+      "id": "ajones",
+      "name": "アラン・W・ジョーンズ",
+      "side": "us",
+      "traits": [
+        "cautious"
+      ],
+      "rank": "少将",
+      "note": "第106歩兵師団長。18日には師団の掌握を失った",
+      "formationId": "us-106id"
+    },
+    {
+      "id": "lucht",
+      "name": "ヴァルター・ルヒト",
+      "side": "de",
+      "traits": [
+        "methodical"
+      ],
+      "note": "第66軍団長",
+      "formationId": "de-lxvi"
+    },
+    {
+      "id": "hoffmann-schoenborn",
+      "name": "ギュンター・ホフマン=シェーンボルン",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "aggressive"
+      ],
+      "formationId": "de-18vgd",
+      "note": "第18国民擲弾兵師団長。シュネー・アイフェルを囲んだ"
+    },
+    {
+      "id": "remer",
+      "name": "オットー・エルンスト・レーマー",
+      "side": "de",
+      "traits": [
+        "cautious"
+      ],
+      "formationId": "de-fbb",
+      "note": "総統護衛旅団長。ザンクト・フィートへの正面攻撃を避けた"
+    }
+  ]
 }
