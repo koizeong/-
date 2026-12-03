@@ -216,7 +216,7 @@ describe("航空", () => {
 });
 
 describe("夜", () => {
-  it("次のターンが夜なら、砲撃も航空も要請しない", () => {
+  it("次のターンが夜なら航空は要請しない。砲撃は(弾着観測の時代は)このターンのうちに着弾するので要請する。夜のターンには砲撃もしない", () => {
     const units = symUnits().filter((u) => ["us-art", "us-rec", "de-inf1"].includes(u.id));
     let s = startScenario(units.map(createUnit), 1, symCtx, symDepots);
     unitById(s, "us-art").formation = "deployed";
@@ -225,7 +225,11 @@ describe("夜", () => {
     s = resolveTurn(s, [], symCtx).state;
     expect(decide(viewForSide(s, "us"), symCtx).hqCommands.length).toBeGreaterThan(0);
     s.turn = symCtx.scenario.night!.turn - 1; // 次は夜
-    expect(decide(viewForSide(s, "us"), symCtx).hqCommands).toEqual([]);
+    const dusk = decide(viewForSide(s, "us"), symCtx).hqCommands;
+    expect(dusk.length).toBeGreaterThan(0);
+    expect(dusk.every((c) => c.type === "fireMission")).toBe(true);
+    s.turn = symCtx.scenario.night!.turn; // 夜
+    expect(decide(viewForSide(s, "us"), symCtx).hqCommands.filter((c) => c.type === "fireMission")).toEqual([]);
   });
 
   it("夜は、近くのはっきり弱い敵にだけ夜襲(戦闘移動)し、ほかの移動は浸透移動(行軍)", () => {

@@ -429,9 +429,11 @@ export function scheduleHqCommands(
   // 近接航空支援はこのターンに飛ぶので、このターンが夜かで判定する
   const nextIsNight = isNightTurn(ctx.scenario, currentTurn + 1);
   const nowIsNight = isNightTurn(ctx.scenario, currentTurn);
-  // 観測射撃:見えている敵の近くへの砲撃は、このターンのうちに着弾する(昼だけ)
+  // 観測射撃:見えている敵の近くへの砲撃は、このターンのうちに着弾する(昼だけ)。
+  // 弾着観測(combat.observation)のある時代は、地図射撃もこのターンのうちに着弾する(ユーザー判断 2026-12)。
+  // 当たりの違いは observation.ts で付ける
   const observedNow = (c: Extract<HqCommand, { type: "fireMission" }>) =>
-    ctx.rules.combat.observedFireDelayMinutes !== undefined && !nowIsNight && isObserved(c.side, c.target);
+    ctx.rules.combat.observedFireDelayMinutes !== undefined && !nowIsNight && (!!ctx.rules.combat.observation || isObserved(c.side, c.target));
   // 航空司令部への命令(哨戒の空域・上空援護)は、ここでは扱わない(airops)
   for (const c of commands.filter((x): x is Exclude<HqCommand, { type: "airRequest" }> => x.type !== "airRequest")) {
     const reason =

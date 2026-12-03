@@ -16,7 +16,7 @@ import {
   type SimContext,
 } from "../src/index.js";
 import { branches, ger, inf, rules, unitOf, unwrap, wideCtx } from "./helpers.js";
-import { withoutFatigue } from "./helpers.js";
+import { noObservation, withoutFatigue } from "./helpers.js";
 
 /** 1ターン目が昼、2ターン目が夜(14時間)、それで終わり */
 const nightCtx: SimContext = {
@@ -49,9 +49,22 @@ describe("夜間フェイズ", () => {
   });
 
   it("夜は砲撃も航空も要請できない(夜に実行される要請はその場で弾く)", () => {
+    // 弾着観測のない時代:夜の前のターンの要請は、夜に実行されるのでその場で弾く
+    const old = noObservation(nightCtx);
+    const s0 = startScenario([inf("art", 1000, 1000, { branch: "artillery", formation: "deployed" }), ger("g", 6000, 6000)].map(createUnit), 1, old);
+    const r = resolveTurn(s0, [], old, [{ side: "us", type: "fireMission", unitId: "art", target: { x: 6000, y: 6000 } }]);
+    expect(r.rejectedHqCommands.map((x) => x.reason)).toEqual(["夜間フェイズには使えません"]);
+    // 弾着観測のある時代:夜のターンの要請は、夜のうちには着弾しない
+    const s1 = dusk(inf("art", 1000, 1000, { branch: "artillery", formation: "deployed" }), ger("g", 6000, 6000));
+    const r1 = resolveTurn(s1, [], nightCtx, [{ side: "us", type: "fireMission", unitId: "art", target: { x: 6000, y: 6000 } }]);
+    expect(r1.impacts.filter((i) => i.kind === "artillery")).toEqual([]);
+  });
+
+  it("期待挙動:弾着観測のある時代は、次のターンが夜でも、昼のうちに要請した砲撃はそのターンに着弾する", () => {
     const s0 = start(inf("art", 1000, 1000, { branch: "artillery", formation: "deployed" }), ger("g", 6000, 6000));
     const r = resolveTurn(s0, [], nightCtx, [{ side: "us", type: "fireMission", unitId: "art", target: { x: 6000, y: 6000 } }]);
-    expect(r.rejectedHqCommands.map((x) => x.reason)).toEqual(["夜間フェイズには使えません"]);
+    expect(r.rejectedHqCommands).toEqual([]);
+    expect(r.impacts.some((i) => i.kind === "artillery" && i.side === "us")).toBe(true);
   });
 
   it("夜でも、展開は昼の1ターン分(30分)で終わる", () => {

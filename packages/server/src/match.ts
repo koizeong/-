@@ -371,6 +371,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     artilleryRanges,
     ...(rules.supply.shells ? { shellsSeparate: true } : {}),
     fireBlockedUnderFire: rules.combat.counterBattery?.blockWhenUnderFire ?? false,
+    ...(rules.combat.observation && rules.combat.observedFireDelayMinutes !== undefined ? { fireSameTurn: true } : {}),
     directRanges,
     shakenBelow: rules.morale.shakenBelow,
     bridges: findBridges(ctx).map((b) => ({

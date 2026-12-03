@@ -322,7 +322,8 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
   // 航空司令部への要請・前線の印(指揮ポイントは使わない別枠なので、指揮ポイントで削る並びには入れない)
   const airOps = airOpsCommands(view, a, ctx, plan);
   const hq = interleave([
-    night ? [] : fireMissions(view, a, ctx, plan),
+    // 弾着観測のある時代は、砲撃は要請したターンのうちに着弾する(このターンが夜でなければ撃てる)
+    (ctx.rules.combat.observation && ctx.rules.combat.observedFireDelayMinutes !== undefined ? isNightTurn(ctx.scenario, view.turn) : night) ? [] : fireMissions(view, a, ctx, plan),
     night ? [] : airCommands(view, a, ctx),
     night ? [] : navalCommands(view, a, ctx),
     patrolCommands(view, a, ctx),

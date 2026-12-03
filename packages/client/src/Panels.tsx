@@ -763,13 +763,15 @@ export function HqPanel({ game }: { game: Game }) {
   const esc = Math.min(escort, Math.max(0, left.fighter));
   const hasAir = info.air.fighters || info.air.strike || info.air.airlift;
   const nextNight = isNightTurn({ night: info.night }, view.turn + 1);
+  // 弾着観測のある時代は、砲撃は要請したターンのうちに着弾する(このターンが夜でなければ撃てる)
+  const fireNow = !!info.fireSameTurn && !isNightTurn({ night: info.night }, view.turn);
   const artillery = view.own.filter((u) => info.artilleryRanges[u.id] && !u.routed);
   const patrolsLeft = (view.patrolsLeft ?? info.patrolsPerDay) - s.hq.filter((c) => c.type === "patrol").length;
   return (
     <section>
       <h3>司令部</h3>
-      {nextNight && <p className="note">次のターンは夜です。砲撃・航空は使えません。</p>}
-      {!nextNight &&
+      {nextNight && <p className="note">{fireNow ? "次のターンは夜です。航空は使えません(砲撃はこのターンのうちに着弾します)。" : "次のターンは夜です。砲撃・航空は使えません。"}</p>}
+      {(!nextNight || fireNow) &&
         artillery.map((u) => {
           // 前のターンに撃たれた砲兵は、撃ち返されている間は砲撃できない(対砲兵戦)
           const pinned = info.fireBlockedUnderFire && !!u.underFire;

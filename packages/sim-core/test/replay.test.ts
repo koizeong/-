@@ -23,8 +23,8 @@ describe("再生用の撃ち合いと着弾(霧のフィルタつき)", () => {
   it("砲撃の着弾は、要請した陣営と、近くに部隊がいる陣営にだけ見える", () => {
     const ctx: SimContext = wideCtx;
     let s = state(inf("art", 1000, 1000, { branch: "artillery", formation: "deployed" }), ger("near", 8000, 1000, { formation: "deployed" }), ger("far", 8000, 9000, { formation: "deployed", side: "xx" }));
-    s = resolveTurn(s, [], ctx, [{ side: "us", type: "fireMission", unitId: "art", target: { x: 8000, y: 1000 } }]).state;
-    const r = resolveTurn(s, [], ctx);
+    // 弾着観測のあるルールパックでは、要請したターンのうちに着弾する
+    const r = resolveTurn(s, [], ctx, [{ side: "us", type: "fireMission", unitId: "art", target: { x: 8000, y: 1000 } }]);
     expect(replayForSide(r, "us").impacts.length).toBeGreaterThan(0);
     expect(replayForSide(r, "us").impacts.every((i) => i.own && i.kind === "artillery")).toBe(true);
     expect(replayForSide(r, "de").impacts.some((i) => !i.own)).toBe(true);

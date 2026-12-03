@@ -8,11 +8,11 @@ const target = { x: 6000, y: 6500 };
 const mission: HqCommand = { side: "us", type: "fireMission", unitId: "art", target };
 const loss = (s: GameState, id: string) => 1 - unitOf(s, id).strength;
 const st = (seed: number, ...units: NewUnit[]) => newGameState(units.map(createUnit), seed);
-/** 要請して、次のターンに撃つ。着弾の中心と、目標の損害・砲弾を返す */
+/** 要請して撃つ(弾着観測のあるルールパックでは要請したターンのうちに着弾する)。着弾の中心と、2ターン後の目標の損害・砲弾を返す */
 function shoot(s0: GameState, ctx: SimContext = wideCtx) {
   const r1 = resolveTurn(s0, [], ctx, [mission]);
   const r2 = resolveTurn(r1.state, [], ctx);
-  const imp = r2.impacts.filter((i) => i.kind === "artillery" && i.side === "us");
+  const imp = [...r1.impacts, ...r2.impacts].filter((i) => i.kind === "artillery" && i.side === "us");
   return { state: r2.state, impact: imp[0], loss: loss(r2.state, "g"), shells: unitOf(r2.state, "art").indirectAmmo };
 }
 const enemy = () => ger("g", 6000, 6500, { formation: "deployed" });
@@ -51,6 +51,14 @@ describe("弾着観測", () => {
     const registered = shoot({ ...st(3, art(), enemy(), observer()), registrations: { us: [{ ...target }] } });
     expect(registered.loss).toBeGreaterThan(first.loss);
     expect(registered.shells).toBeLessThan(first.shells);
+  });
+
+  it("期待挙動:地図射撃(観測なし)も、観測射撃と同じく要請したターンのうちに着弾する", () => {
+    const blind = resolveTurn(st(1, art(), enemy()), [], wideCtx, [mission]);
+    expect(blind.impacts.some((i) => i.kind === "artillery" && i.side === "us")).toBe(true);
+    const seen = resolveTurn(st(1, art(), enemy(), observer()), [], wideCtx, [mission]);
+    expect(seen.impacts.some((i) => i.kind === "artillery" && i.side === "us")).toBe(true);
+    expect(loss(seen.state, "g")).toBeGreaterThan(0);
   });
 
   it("期待挙動:観測のない砲撃は標定した地点にならない", () => {

@@ -11,7 +11,8 @@ describe("AI同士の自動対戦", () => {
       ...symCtx,
       rules: {
         ...symCtx.rules,
-        combat: { ...symCtx.rules.combat, damageSpread: 0, ...(symCtx.rules.combat.observation ? { observation: { ...symCtx.rules.combat.observation, unobservedScatterM: 0 } } : {}) },
+        // 対砲兵の標定も乱数を両陣営が順に引くので、0にする(砲撃は要請したターンのうちに撃つので、撃ち合いが同じターンに重なる)
+        combat: { ...symCtx.rules.combat, damageSpread: 0, ...(symCtx.rules.combat.counterBattery ? { counterBattery: { ...symCtx.rules.combat.counterBattery, revealChance: 0 } } : {}), ...(symCtx.rules.combat.observation ? { observation: { ...symCtx.rules.combat.observation, unobservedScatterM: 0 } } : {}) },
         detection: { ...symCtx.rules.detection, sizeEstimateError: 0 },
         // 斥候は見つけるかどうか・何もつかめずに戻るかを乱数で決める(両陣営が同じ乱数列を順に引くので、東西で結果が揃わない)ので出さない
         patrol: { ...symCtx.rules.patrol, perDay: 0 },

@@ -185,6 +185,8 @@ export interface ScenarioInfo {
   shellsSeparate?: boolean;
   /** 対砲兵戦:前のターンに撃たれた砲兵は砲撃を要請できない(ルールパックの combat.counterBattery) */
   fireBlockedUnderFire: boolean;
+  /** 砲撃は要請したターンのうちに着弾するか(弾着観測のある時代。combat.observation)。夜の前のターンでも昼なら撃てる */
+  fireSameTurn?: boolean;
   /** 自陣営の部隊の直接射撃の射程(m)。部隊ID → 射程(表示用) */
   directRanges: Record<string, number>;
   /** 自陣営の空挺部隊(マップの外で待機。司令部コマンドで降ろす) */
