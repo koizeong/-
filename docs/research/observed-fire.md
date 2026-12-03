@@ -50,7 +50,7 @@
 砲撃(司令部コマンドの砲撃)の各ミッションを、ターンの始めに次のどれかに分ける(`observation.ts` の `prepareFireMissions`)。
 
 1. **標定した地点**:同じ陣営が前に観測して撃った地点(`registrationRadiusM` の内)。散らず、試射もいらない
-2. **観測射撃**:目標の着弾範囲の内にいる敵を、味方の陸の部隊が見ている(探知の段階1以上)か、陣営に観測機があって(シナリオの `rules.airObservers`)昼で飛べる天候。散らないが、撃ち始めの `adjustMinutes` 分は試射で効き目と砲弾の消費が `adjustEffect` 倍。試射の長さは観測する者の兵科の `fireObserverMultiplier`(偵察は速い)。効力射の始めの効き(`openingFire`)は、試射で相手に気づかれるので上乗せの `adjustedOpeningShare` だけ
+2. **観測射撃**:目標の着弾範囲の内にいる敵を、味方の陸の部隊が見ている(探知の段階1以上)か、陣営に観測機があって(シナリオの `rules.airObservers`)昼で飛べる天候。散らないが、撃ち始めの `adjustMinutes` 分は試射で効き目と砲弾の消費が `adjustEffect` 倍。試射の長さは観測する者の兵科の `fireObserverMultiplier`(偵察は速い)。効力射の始めの効き(`openingFire`)は試射のあとから数え、上乗せは `adjustedOpeningShare` の割合
 3. **地図射撃(観測なし)**:着弾の中心が `unobservedScatterM` を目安に散り、効き目は `unobservedEffect` 倍。試射はなく、撃ち始めの効きはまるごと(奇襲)
 
 観測して撃った地点は、その陣営の標定した地点になる(新しいものから `registrationMax` まで)。
@@ -63,7 +63,7 @@
 | `unobservedEffect` | 0.7 | 散った弾が広がる分 |
 | `adjustMinutes` | 6 | 米の基準点なし約9分・独10〜15分から、要請の遅れ(観測射撃の `observedFireDelayMinutes` 5分)を引いたくらい |
 | `adjustEffect` | 0.25 | 試射は1門か1個中隊だけ |
-| `adjustedOpeningShare` | 0.5 | 試射で気づかれる |
+| `adjustedOpeningShare` | 1 | 0.5 だと戦果のうち砲兵の割合が下がりすぎた(3の表)。試射は1門で撃ち、効力射の最初の斉射はそろって落ちる(同時弾着)ので、不意打ちは効力射にも残るとみなす |
 | `registrationRadiusM` | 300 | |
 | `registrationMax` | 16 | |
 
