@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CustomBundleSchema, SeaOrderSchema } from "@brigade/sim-core";
 import type {
   AirRole,
+  FireObservationRules,
   SeaOrder,
   CustomBundle,
   DevelopmentRules,
@@ -187,6 +188,8 @@ export interface ScenarioInfo {
   fireBlockedUnderFire: boolean;
   /** 砲撃は要請したターンのうちに着弾するか(弾着観測のある時代。combat.observation)。夜の前のターンでも昼なら撃てる */
   fireSameTurn?: boolean;
+  /** 砲撃の観測の見込みに使う決まり(弾着観測のある時代だけ。sim-core の previewFireObservation に渡す) */
+  fireObservation?: FireObservationRules;
   /** 自陣営の部隊の直接射撃の射程(m)。部隊ID → 射程(表示用) */
   directRanges: Record<string, number>;
   /** 自陣営の空挺部隊(マップの外で待機。司令部コマンドで降ろす) */

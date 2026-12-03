@@ -510,6 +510,11 @@ export function startScenario(units: readonly Unit[], seed: number, ctx: SimCont
   s.phase = isNightTurn(ctx.scenario, 1) ? "night" : "day";
   s.bridges = initialBridges(ctx);
   s.ground = initialGround(ctx);
+  // 前もって標定した地点(弾着観測のある時代だけ)
+  if (ctx.rules.combat.observation && Object.keys(ctx.scenario.preRegistered ?? {}).length > 0) {
+    const max = ctx.rules.combat.observation.registrationMax;
+    s.registrations = Object.fromEntries(Object.entries(ctx.scenario.preRegistered).map(([side, pts]) => [side, pts.slice(-max).map((p) => ({ x: p.x, y: p.y }))]));
+  }
   const secrets = drawSecrets(ctx.scenario, seed);
   if (Object.keys(secrets).length > 0) s.secrets = secrets;
   // 始めから位置を知られている部隊

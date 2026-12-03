@@ -167,6 +167,26 @@ describe("守る側の前もって築いた陣地", () => {
   });
 });
 
+describe("守る側の前もって標定した地点", () => {
+  it("期待挙動:攻撃と防御・突破の守る側だけが、前もって標定した地点(目標と陣地の前)を持って始まる。遭遇戦は持たない", () => {
+    for (const mission of ["attack-defense", "breakthrough"]) {
+      const g = generateScenario(spec({ mission, seed: 2 }), data, biomes, packs, { cards: [] });
+      const r = buildScenario(g.file, packs);
+      if (!r.ok) throw new Error(r.errors.join("\n"));
+      const st = r.value.start(1);
+      const sides = Object.keys(st.registrations ?? {});
+      expect(sides.length).toBe(1);
+      const pts = st.registrations![sides[0]!]!;
+      expect(pts.length).toBeGreaterThan(0);
+      expect(pts.length).toBeLessThanOrEqual(r.value.ctx.rules.combat.observation!.registrationMax);
+      // 守る側の陣地の部隊がいる陣営
+      expect(st.units.some((u) => u.side === sides[0] && u.entrenchment > 0)).toBe(true);
+    }
+    const enc = generateScenario(spec({ mission: "encounter", seed: 2 }), data, biomes, packs, { cards: [] });
+    expect((enc.file.rules as { preRegistered?: unknown }).preRegistered).toBeUndefined();
+  });
+});
+
 describe("偶然の条件のカード", () => {
   for (const [id, card] of Object.entries(data.cards)) {
     it(`${id}(${card.name}):効き目がシナリオに入り、読めて1ターン解ける`, () => {

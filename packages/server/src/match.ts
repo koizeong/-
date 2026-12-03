@@ -3,6 +3,7 @@ import { DebriefTracker } from "./debrief.js";
 import type { AttachmentInfo, CustomStart, DevelopmentInfo, GameRecord, TaskOrg, ModifiersByUnit, MovePreview, ScenarioDetail, ScenarioInfo, ScenarioSummary, TurnOutcome, UnitSymbols } from "@brigade/protocol";
 import {
   aircraftOf,
+  fireObservationRules,
   sideCommands,
   unitCommand,
   cycleMinutes,
@@ -372,6 +373,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     ...(rules.supply.shells ? { shellsSeparate: true } : {}),
     fireBlockedUnderFire: rules.combat.counterBattery?.blockWhenUnderFire ?? false,
     ...(rules.combat.observation && rules.combat.observedFireDelayMinutes !== undefined ? { fireSameTurn: true } : {}),
+    ...(rules.combat.observation ? { fireObservation: fireObservationRules(side, ctx)! } : {}),
     directRanges,
     shakenBelow: rules.morale.shakenBelow,
     bridges: findBridges(ctx).map((b) => ({

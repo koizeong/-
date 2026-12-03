@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createUnit, newGameState, resolveTurn, type GameState, type HqCommand, type SimContext } from "../src/index.js";
-import { inf, ger, unitOf, wideCtx, type NewUnit } from "./helpers.js";
+import { createUnit, newGameState, previewFireObservation, fireObservationRules, resolveTurn, startScenario, viewForSide, type GameState, type HqCommand, type NewUnit, type SimContext } from "../src/index.js";
+import { inf, ger, unitOf, wideCtx } from "./helpers.js";
 
 // 弾着観測(docs/research/observed-fire.md、ルールパックの combat.observation)
 const art = (extra = {}) => inf("art", 1000, 1000, { branch: "artillery", formation: "deployed", ...extra });
@@ -77,5 +77,31 @@ describe("弾着観測", () => {
     const withInf = shoot(st(4, art(), enemy(), inf("obs", 7500, 6500, { formation: "deployed", facing: 270 }))).loss;
     const withRecon = shoot(st(4, art(), enemy(), observer())).loss;
     expect(withRecon).toBeGreaterThan(withInf);
+  });
+
+  it("期待挙動:シナリオの前もって標定した地点は、始めから標定済みで、そこへの砲撃は試射なしで当たる", () => {
+    const pre: SimContext = { ...wideCtx, scenario: { ...wideCtx.scenario, preRegistered: { us: [{ ...target }] } } };
+    const s0 = startScenario([art(), enemy(), observer()].map(createUnit), 3, pre);
+    expect(s0.registrations?.us).toEqual([target]);
+    // 観測者がいても、標定した地点なら試射のない分だけ効き目が大きい
+    const withPre = shoot(s0, pre);
+    const without = shoot(startScenario([art(), enemy(), observer()].map(createUnit), 3, wideCtx));
+    expect(withPre.loss).toBeGreaterThan(without.loss);
+  });
+
+  it("要請する前の見込み:標定した地点・観測射撃・観測機・地図射撃を、霧の内側の情報から見積もる", () => {
+    const r = fireObservationRules("us", wideCtx)!;
+    // 見えている敵の近く
+    let s = resolveTurn(st(1, art(), enemy(), observer()), [], wideCtx).state;
+    expect(previewFireObservation(viewForSide(s, "us"), target, r)).toBe("ground");
+    // 敵の見えていない地点は地図射撃
+    expect(previewFireObservation(viewForSide(s, "us"), { x: 2000, y: 9000 }, r)).toBe("unobserved");
+    // 標定した地点
+    s = { ...s, registrations: { us: [{ x: 2000, y: 9000 }] } };
+    expect(previewFireObservation(viewForSide(s, "us"), { x: 2100, y: 9000 }, r)).toBe("registered");
+    // 観測機のある陣営は、昼で飛べれば観測機
+    expect(previewFireObservation(viewForSide(s, "us"), { x: 9000, y: 2000 }, { ...r, airObserver: true })).toBe(
+      r.airWeathers.includes(s.weather.current) ? "air" : "unobserved",
+    );
   });
 });

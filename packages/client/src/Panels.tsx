@@ -1,6 +1,6 @@
 import { onRoute as onEscapeRoute } from "./escape.js";
 import { CommanderLine, commandersFor } from "./Commander.js";
-import { estimateEnemyLoss, isNightTurn, type HqCommand, type OwnUnitView, type TurnEvent, type UnitOrder } from "@brigade/sim-core";
+import { estimateEnemyLoss, isNightTurn, previewFireObservation, type FireObservation, type HqCommand, type OwnUnitView, type TurnEvent, type UnitOrder } from "@brigade/sim-core";
 import { useState } from "react";
 import type { AttachmentInfo, ScenarioInfo } from "@brigade/protocol";
 import { OrgModal } from "./Catalog.js";
@@ -744,6 +744,9 @@ function airCost(kind: string, escort = 0): { fighter: number; attack: number; t
   return { fighter: 0, attack: 0, transport: 0 };
 }
 
+/** 砲撃の観測の見込み(短い文。弾着観測) */
+const OBS_SHORT: Record<FireObservation, string> = { registered: "標定した地点", ground: "観測射撃", air: "観測機", unobserved: "地図射撃・散る" };
+
 export function HqPanel({ game }: { game: Game }) {
   const { s } = game;
   const info = s.info!;
@@ -931,7 +934,7 @@ export function HqPanel({ game }: { game: Game }) {
         {s.hq.map((c, i) => (
           <li key={i}>
             {c.type === "fireMission"
-              ? `砲撃 ${label(c.unitId)}`
+              ? `砲撃 ${label(c.unitId)}${info.fireObservation ? `(${OBS_SHORT[previewFireObservation(view, c.target, info.fireObservation)]})` : ""}`
               : c.type === "airStrike"
                 ? `空襲${c.escort ? `(護衛${c.escort})` : ""}`
                 : c.type === "interdiction"

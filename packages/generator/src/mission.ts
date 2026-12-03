@@ -12,6 +12,11 @@ const RosterSchema = z.array(z.object({ toe: z.string().min(1), min: z.number().
 export const GeneratorDataSchema = z.object({
   id: z.string(),
   notes: z.string().optional(),
+  /**
+   * 前もって標定した地点(弾着観測のあるルールパックだけ):攻守のはっきりした戦闘(攻撃と防御・突破)の守る側は、
+   * 陣地の部隊の正面の前 aheadM(m)の地点と、自陣営の目標を前もって測ってある(docs/research/observed-fire.md)
+   */
+  preRegister: z.object({ aheadM: z.array(z.number().positive()) }).optional(),
   rules: z.string(),
   branches: z.string(),
   eras: z.record(
@@ -788,6 +793,28 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     }
   }
 
+  // 前もって標定した地点:守る側の目標と、陣地の部隊の正面の前(近い所から。ルールパックの標定の数まで)
+  const preRegistered: Record<string, { x: number; y: number }[]> = {};
+  const obsRules = packs.rules[rulesId]?.combat.observation;
+  if ((defense || breakthrough) && obsRules && data.preRegister) {
+    const def = sideId(defender);
+    const pts: { x: number; y: number }[] = [];
+    const add = (p: { x: number; y: number }) => {
+      if (p.x < 0 || p.y < 0 || p.x > size.widthM || p.y > size.heightM) return;
+      if (pts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) <= obsRules.registrationRadiusM)) return;
+      pts.push({ x: Math.round(p.x), y: Math.round(p.y) });
+    };
+    for (const o of objectives) if (o.initialHolder === def) add({ x: o.x, y: o.y });
+    for (const d of data.preRegister.aheadM) {
+      for (const u of units) {
+        if (u.side !== def || typeof u.entrenchment !== "number") continue;
+        const f = (Number(u.facing ?? 0) * Math.PI) / 180;
+        add({ x: Number(u.x) + Math.sin(f) * d, y: Number(u.y) + Math.cos(f) * d });
+      }
+    }
+    if (pts.length) preRegistered[def] = pts.slice(0, obsRules.registrationMax);
+  }
+
   const file = {
     id: opts.id ?? specId(spec),
     name: opts.name ?? `${mission.name}(${biome.name})`,
@@ -807,6 +834,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       ...rulesExtra,
       ...(Object.keys(air).length ? { air } : {}),
       ...(reinforcements.length ? { reinforcements } : {}),
+      ...(Object.keys(preRegistered).length ? { preRegistered } : {}),
     },
     units,
     depots,

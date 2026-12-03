@@ -256,6 +256,11 @@ const ScenarioRulesObject = z
     /** 観測機(パイパー・カブ・オースターなど)で弾着観測ができる陣営。昼で飛べる天候なら、見えていない敵の上でも観測射撃になる(docs/research/observed-fire.md) */
     airObservers: z.array(z.string().min(1)).default([]),
     /**
+     * 前もって標定した地点(陣営 → 地点)。守る側が陣地の前・自陣営の目標を前もって測っておいたもの。
+     * 始めから陣営の標定した地点で、そこへの砲撃は試射なしで当たる(docs/research/observed-fire.md)
+     */
+    preRegistered: z.record(z.string(), z.array(z.object({ x: z.number(), y: z.number() }))).default({}),
+    /**
      * 戦場からの離脱:turn のターンの始めに、その部隊がマップから去る(史実で別の方面へ転用された部隊など)。
      * 損耗ではない(去った時点で残っていた戦力は、損耗率の分母からも除く)。すでに失われていれば何もしない
      */
@@ -407,6 +412,7 @@ export function emptyScenario(maxTurns = 999): ScenarioRules {
     darkTurns: [],
     noSurrender: [],
     airObservers: [],
+    preRegistered: {},
     reinforcements: [],
     withdrawals: [],
     escapeRoutes: [],

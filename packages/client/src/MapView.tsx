@@ -1,4 +1,4 @@
-import type { ContactView, OwnUnitView, Vec2 } from "@brigade/sim-core";
+import { previewFireObservation, type ContactView, type FireObservation, type OwnUnitView, type Vec2 } from "@brigade/sim-core";
 import { AIR_MISSION_NAME } from "./AirOps.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { controls, groundReplayMs, intendedMode, isAir, isShip, mapPickOf, squadronIdOf, type Game } from "./game.js";
@@ -231,6 +231,15 @@ function along(track: { t: number; x: number; y: number; facing?: number }[], t:
   return track[track.length - 1]!;
 }
 
+/** 砲撃の観測の見込みの色と文(弾着観測。docs/research/observed-fire.md) */
+const OBS_COLOR: Record<FireObservation, string> = { registered: "#2e7d32", ground: "#1565c0", air: "#1565c0", unobserved: "#c0392b" };
+const OBS_PREVIEW: Record<FireObservation, string> = {
+  registered: "標定した地点(試射なしで当たる)",
+  ground: "観測射撃(味方が見ている。数分の試射のあと効力射)",
+  air: "観測機の弾着観測(数分の試射のあと効力射)",
+  unobserved: "地図射撃(観測なし。着弾が散り、効き目が落ちる)",
+};
+
 export function MapView({ game }: { game: Game }) {
   const { s } = game;
   const info = s.info!;
@@ -252,6 +261,8 @@ export function MapView({ game }: { game: Game }) {
   /** 範囲選択の枠(画面の座標) */
   const [box, setBox] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [dragFacing, setDragFacing] = useState<{ at: Vec2; facing: number | null } | null>(null);
+  /** 砲撃の地点を選んでいる間の、指している地点(観測の見込みを出す) */
+  const [fireHover, setFireHover] = useState<Vec2 | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ d: number; scale: number } | null>(null);
   const [showSupply, setShowSupply] = useState(true);
@@ -835,6 +846,29 @@ export function MapView({ game }: { game: Game }) {
       ring(m.target, info.ranges.indirectImpactRadiusM, "#a35200", "砲撃(このターンに着弾)");
       crosshair(m.target, info.ranges.indirectImpactRadiusM, "#a35200");
     }
+    // 弾着観測:砲撃の地点を選んでいる間は、標定した地点と、指している地点の観測の見込みを出す
+    const fo = info.fireObservation;
+    if (fo && !replaying && s.targeting?.kind === "fireMission") {
+      for (const p of view.registrations ?? []) {
+        const q = S(p);
+        const rr = Math.max(4, fo.registrationRadiusM * cam.scale);
+        g.strokeStyle = OBS_COLOR.registered;
+        g.setLineDash([3, 3]);
+        g.beginPath();
+        g.arc(q.x, q.y, rr, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+        g.beginPath();
+        g.arc(q.x, q.y, 3, 0, Math.PI * 2);
+        g.fillStyle = OBS_COLOR.registered;
+        g.fill();
+      }
+      if (fireHover) {
+        const kind = previewFireObservation(view, fireHover, fo);
+        ring(fireHover, fo.impactRadiusM, OBS_COLOR[kind], OBS_PREVIEW[kind]);
+        crosshair(fireHover, fo.impactRadiusM, OBS_COLOR[kind]);
+      }
+    }
     for (const m of view.navalMissions) {
       ring(m.target, info.ranges.indirectImpactRadiusM, "#1f4e79", "艦砲射撃(このターンに着弾)");
       crosshair(m.target, info.ranges.indirectImpactRadiusM, "#1f4e79");
@@ -931,7 +965,10 @@ export function MapView({ game }: { game: Game }) {
         continue;
       }
       const r = c.type === "fireMission" ? info.ranges.indirectImpactRadiusM : c.type === "airStrike" ? info.ranges.strikeRadiusM : info.ranges.dropRadiusM;
-      ring(c.target, r, "#e67e22", c.type === "fireMission" ? "砲撃(要請中:見えている敵の近くならこのターン、ほかは次ターン)" : c.type === "airStrike" ? "空襲(要請中・次ターン)" : "空輸(要請中・次ターン)");
+      const fireLabel = info.fireObservation
+        ? `砲撃(要請中・このターン):${OBS_PREVIEW[previewFireObservation(view, c.target, info.fireObservation)]}`
+        : "砲撃(要請中:見えている敵の近くならこのターン、ほかは次ターン)";
+      ring(c.target, r, "#e67e22", c.type === "fireMission" ? fireLabel : c.type === "airStrike" ? "空襲(要請中・次ターン)" : "空輸(要請中・次ターン)");
       if (c.type !== "airDrop") crosshair(c.target, r, "#e67e22");
     }
 
@@ -1891,6 +1928,8 @@ export function MapView({ game }: { game: Game }) {
 
   const onPointerMove = (e: React.PointerEvent) => {
     const p = local(e);
+    if (s.targeting?.kind === "fireMission" && info.fireObservation) setFireHover(toWorld(cam, p.x, p.y, size.w, size.h));
+    else if (fireHover) setFireHover(null);
     if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, p);
     if (pinch.current && pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
@@ -1970,6 +2009,9 @@ export function MapView({ game }: { game: Game }) {
       {s.targeting && (
         <div className="hint">
           {s.targeting.kind === "demolishBridge" || s.targeting.kind === "repairBridge" ? "橋の印を押して指定" : "地図を押して地点を指定"}(Esc で取り消し)
+          {s.targeting.kind === "fireMission" && info.fireObservation && fireHover && (
+            <span data-testid="fire-preview"> ― {OBS_PREVIEW[previewFireObservation(view, fireHover, info.fireObservation)]}</span>
+          )}
         </div>
       )}
       <div className="map-tools">

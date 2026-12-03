@@ -39,6 +39,8 @@ export interface SideView {
   depots: Depot[];
   /** 自陣営が予約した砲撃 */
   fireMissions: FireMission[];
+  /** 自陣営の標定した地点(弾着観測。前もって標定した地点と、観測して撃った地点) */
+  registrations?: { x: number; y: number }[];
   /** 自陣営の「死守の重み」(次のターンの始めの値) */
   lastStand: number;
   /** 自陣営の損耗率(正確な値)。敵の損耗率は見せない(霧の内側から estimateEnemyLoss で見積もる) */
@@ -126,6 +128,7 @@ export function viewForSide(state: GameState, side: string): SideView {
       .filter((u) => u.side === side)
       .map(({ inContactWith: _hidden, ...rest }) => structuredClone(rest)),
     depots: state.depots.filter((d) => d.side === side).map((d) => ({ ...d })),
+    ...(state.registrations?.[side]?.length ? { registrations: state.registrations[side]!.map((p) => ({ x: p.x, y: p.y })) } : {}),
     objectives: { ...state.objectives },
     weather: state.weather.current,
     phase: state.phase,

@@ -5,6 +5,7 @@ import { distance, type Vec2 } from "./geometry.js";
 import type { FireMission } from "./hq.js";
 import { isNaval } from "./naval.js";
 import type { Rng } from "./rng.js";
+import type { SideView } from "./fog.js";
 import type { Unit } from "./unit.js";
 
 /**
@@ -54,6 +55,43 @@ export function prepareFireMissions(
     const r = obs.unobservedScatterM * Math.sqrt(-2 * Math.log(1 - rng.next() * 0.999999));
     return { ...m, observation: "unobserved" as const, aim: { x: m.target.x + Math.cos(angle) * r, y: m.target.y + Math.sin(angle) * r }, effectFromMinute: from };
   });
+}
+
+/** 要請する前の見込みに使う決まりの要約(試合の情報で画面へ渡す) */
+export interface FireObservationRules {
+  registrationRadiusM: number;
+  impactRadiusM: number;
+  /** この陣営に観測機があるか(シナリオの rules.airObservers) */
+  airObserver: boolean;
+  /** 航空機が飛べる天候 */
+  airWeathers: string[];
+}
+
+export function fireObservationRules(side: string, ctx: SimContext): FireObservationRules | null {
+  const obs = ctx.rules.combat.observation;
+  if (!obs) return null;
+  return {
+    registrationRadiusM: obs.registrationRadiusM,
+    impactRadiusM: ctx.rules.combat.indirectImpactRadiusM,
+    airObserver: (ctx.scenario.airObservers ?? []).includes(side),
+    airWeathers: Object.entries(ctx.rules.weather.types).filter(([, w]) => w.airAllowed).map(([k]) => k),
+  };
+}
+
+/**
+ * 要請する前の見込み:この地点への砲撃が、標定した地点・観測射撃・観測機・地図射撃のどれになりそうか。
+ * 霧の内側(自陣営の見えている敵と標定した地点)だけで見積もる。実際の分け方はターンの始めに prepareFireMissions が決める
+ */
+export function previewFireObservation(
+  view: Pick<SideView, "contacts" | "registrations" | "phase" | "dark" | "weather">,
+  target: Vec2,
+  r: FireObservationRules,
+): FireObservation {
+  if ((view.registrations ?? []).some((p) => distance(p, target) <= r.registrationRadiusM)) return "registered";
+  if (view.contacts.some((c) => c.currentLevel > 0 && !c.destroyed && distance(c.pos, target) <= r.impactRadiusM)) return "ground";
+  const flyable = view.phase === "day" && !view.dark && r.airWeathers.includes(view.weather);
+  if (flyable && r.airObserver) return "air";
+  return "unobserved";
 }
 
 /** 観測して撃った地点を標定した地点に加える(近くに前からあれば置き換える) */
