@@ -168,6 +168,7 @@
     "indirectImpactRadiusM": 400,
     "indirectDamageScale": 1.5,
     "observedFireDelayMinutes": 5,
+    "observation": { "unobservedScatterM": 250, "unobservedEffect": 0.7, "adjustMinutes": 6, "adjustEffect": 0.25, "adjustedOpeningShare": 0.5, "registrationRadiusM": 300, "registrationMax": 16, "airAdjustMultiplier": 1 },
     "directFireMoraleMultiplier": 2.0,
     "targetPriority": {
       "distanceScaleM": 300,

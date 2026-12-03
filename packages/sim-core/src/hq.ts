@@ -5,6 +5,7 @@ import { isDarkTurn, isNightTurn } from "./scenario.js";
 import { frontCoverage, frontOf } from "./frontage.js";
 import { bearing, distance, type Vec2 } from "./geometry.js";
 import type { Rng } from "./rng.js";
+import { observationFactors, type FireObservation } from "./observation.js";
 import { effectiveStance, stanceOf } from "./stance.js";
 import { toeFire, toeHitPoints, toeIndirectAmmoPerMin,
   toeShellCapacityT, toeIndirectMaxRange, weaponEffectAgainst } from "./toe.js";
@@ -357,6 +358,12 @@ export interface FireMission {
    * 省略は0分目から(前のターンに予約した射撃)
    */
   fromMinute?: number;
+  /** 弾着観測の分け方(ターンの始めに決める。observation.ts) */
+  observation?: FireObservation;
+  /** 実際の着弾の中心(地図射撃は散る。省略は target) */
+  aim?: Vec2;
+  /** 効力射を始める分(試射の終わり。省略は fromMinute) */
+  effectFromMinute?: number;
 }
 
 export interface RejectedHqCommand {
@@ -681,8 +688,9 @@ export function computeIndirectFire(
   const mf = c.massedFire;
   if (mf) {
     for (const m of firing) {
-      const n = firing.filter((o) => o.side === m.side && distance(o.target, m.target) <= c.indirectImpactRadiusM).length;
-      const opening = elapsedMinutes - (m.fromMinute ?? 0) < mf.firstMinutes;
+      const n = firing.filter((o) => o.side === m.side && distance(o.aim ?? o.target, m.aim ?? m.target) <= c.indirectImpactRadiusM).length;
+      const start = m.effectFromMinute ?? m.fromMinute ?? 0;
+      const opening = elapsedMinutes >= start && elapsedMinutes - start < mf.firstMinutes;
       if (n > 1 && opening) massing.set(m, Math.min(mf.max, 1 + mf.perExtraBattery * (n - 1)));
     }
   }
@@ -693,8 +701,12 @@ export function computeIndirectFire(
     const d = distance(a.pos, m.target);
     const massed = massing.get(m) ?? 1;
     // 撃ち始めの効き:撃ち始めの数分は相手がまだ伏せていない
+    // 弾着観測:地図射撃は散って効き目が落ち、観測射撃は試射の間は小さく、撃ち始めの効きは一部だけ
+    const ob = observationFactors(m, elapsedMinutes, ctx);
+    const aim = m.aim ?? m.target;
     const of = c.openingFire;
-    const opening = of && elapsedMinutes - (m.fromMinute ?? 0) < of.minutes ? of.multiplier : 1;
+    const start = m.effectFromMinute ?? m.fromMinute ?? 0;
+    const opening = of && !ob.adjusting && elapsedMinutes - start < of.minutes ? 1 + (of.multiplier - 1) * ob.openingShare : 1;
 
     const attackerFactor =
       a.strength *
@@ -707,7 +719,7 @@ export function computeIndirectFire(
     for (const t of sortedUnits) {
       if (t.strength <= 0) continue;
       // 着弾範囲にかかった帯(正面幅)の割合だけ効く
-      const covered = frontCoverage(frontOf(t, ctx), m.target, c.indirectImpactRadiusM);
+      const covered = frontCoverage(frontOf(t, ctx), aim, c.indirectImpactRadiusM);
       if (covered <= 0) continue;
       const tToe = ctx.toes.toes[t.toe]!;
       const armor = armorNow(t, ctx);
@@ -721,13 +733,13 @@ export function computeIndirectFire(
         rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
         stanceOf(t, rules).damageTakenMultiplier *
         moraleStateDamageTaken(t, ctx);
-      const points = firepower * rate * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * opening * rng.spread(c.damageSpread);
+      const points = firepower * rate * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * opening * ob.effect * rng.spread(c.damageSpread);
       const frac = armoredDamageFraction(t, ctx, toeFire(aToe, ctx.weapons, d, 0, true).firepower, toeFire(aToe, ctx.weapons, d, 1, true).firepower);
       results.push({ attackerId: a.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: fire.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });
     }
 
     fired.push(m);
-    const used = toeIndirectAmmoPerMin(aToe, ctx.weapons, d) * rate * minutes * stanceOf(a, rules).ammoConsumptionMultiplier;
+    const used = toeIndirectAmmoPerMin(aToe, ctx.weapons, d) * rate * ob.ammo * minutes * stanceOf(a, rules).ammoConsumptionMultiplier;
     if (rules.supply.shells) {
       // 砲弾:撃った分(トン)を砲弾の携行の量で割って減らす
       const shellCap = toeShellCapacityT(aToe, ctx.weapons, rules.supply.shells);

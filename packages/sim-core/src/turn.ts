@@ -74,6 +74,7 @@ import { planRoute, terrainSpeed, type RoutePoint } from "./pathfinding.js";
 import { moveSpeedMps } from "./route-preview.js";
 import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, type BridgeStates } from "./bridges.js";
 import { captureDepots, currentSupplyRoutes, distributeSupply, type SupplyRoute } from "./resupply.js";
+import { OBSERVATION_LABELS, prepareFireMissions, registerFired, type Registrations } from "./observation.js";
 import { advanceGround, advanceWeather, airAllowed, groundSpeedMultiplier, initialGround, initialWeather, weatherVisibility, type GroundState, type WeatherState } from "./weather.js";
 import { drawSecrets, evaluateVictory, initialHolders, initialObjectiveLog, updateObjectiveLog, type ObjectiveLog, isDarkTurn, isNightTurn, updateHolders, type ObjectiveHolders, type VictoryResult } from "./scenario.js";
 import { Rng, type RngState } from "./rng.js";
@@ -118,6 +119,8 @@ export interface GameState {
   depots: Depot[];
   /** 予約済みの砲撃(着弾するターンを持つ) */
   fireMissions: FireMission[];
+  /** 陣営ごとの標定した地点(観測して撃った地点。弾着観測 combat.observation) */
+  registrations?: Registrations;
   /** 目標地点の保持陣営(両陣営に公開) */
   objectives: ObjectiveHolders;
   /** 目標の保持の記録(勝利点の判定用。省略は開始時の保持から始める) */
@@ -788,7 +791,7 @@ export function resolveTurn(
   }
   // 夜間フェイズには砲撃しない(要請の時点で弾いているが、念のため)
   // 観測射撃(このターンに要請し、このターンのうちに着弾する)も加える
-  const activeMissions = night ? [] : [...state.fireMissions.filter((m) => m.turn === state.turn), ...scheduled.missions.filter((m) => m.turn === state.turn)];
+  const rawMissions = night ? [] : [...state.fireMissions.filter((m) => m.turn === state.turn), ...scheduled.missions.filter((m) => m.turn === state.turn)];
   const laterMissions = state.fireMissions.filter((m) => m.turn > state.turn);
 
   // 航空:このターンの天候で飛べなければ中止(出撃枠は使わない)。飛べば出撃枠を使う
@@ -820,6 +823,9 @@ export function resolveTurn(
   // 暗い時間(darkTurns)も、盤上の航空隊は発進せず、飛んでいれば帰る
   const flyable = !night && !isDarkTurn(ctx.scenario, state.turn) && airAllowed(state.weather, ctx);
   const rng = Rng.fromState(state.rngState);
+  // 弾着観測:このターンに撃つ砲撃を、標定した地点・観測射撃・地図射撃に分ける(docs/research/observed-fire.md)
+  const activeMissions = prepareFireMissions(rawMissions, units, state.registrations ?? {}, flyable, ctx, rng);
+  const firedMissions = new Set<FireMission>();
   const spendSorties = (side: string, cost: AirPools) => {
     const p = (airSortiesLeft[side] ??= { fighter: 0, attack: 0, transport: 0 });
     p.fighter -= cost.fighter;
@@ -1454,9 +1460,14 @@ export function resolveTurn(
     const indirect = computeIndirectFire(firing, units, byId, ctx, rng, movedThisStep, (t - t0) / 60 - ctx.stepSeconds / 60);
     const artSource = (m: FireMission) => {
       const k = indirect.massing.get(m);
-      return { key: `art:${m.unitId}:${m.turn}`, side: m.side, kind: "artillery" as const, target: { ...m.target }, unitId: m.unitId, effect: k ? [{ id: "massed", label: "集中射撃(撃ち始め)", value: k }] : [] };
+      // 弾着観測の分け方(地図射撃は効き目の倍率つき)
+      const ob = m.observation ? [{ id: m.observation, label: OBSERVATION_LABELS[m.observation], value: m.observation === "unobserved" ? ctx.rules.combat.observation!.unobservedEffect : 1 }] : [];
+      return { key: `art:${m.unitId}:${m.turn}`, side: m.side, kind: "artillery" as const, target: { ...(m.aim ?? m.target) }, unitId: m.unitId, effect: [...(k ? [{ id: "massed", label: "集中射撃(撃ち始め)", value: k }] : []), ...ob] };
     };
-    for (const m of indirect.fired) noteStrike(artSource(m));
+    for (const m of indirect.fired) {
+      noteStrike(artSource(m));
+      firedMissions.add(m);
+    }
     for (const r of indirect.results) {
       if (r.damage > 0) shelledThisTurn.add(r.targetId);
       const m = indirect.fired.find((x) => x.unitId === r.attackerId);
@@ -1476,9 +1487,10 @@ export function resolveTurn(
       }
     }
     for (const m of indirect.fired) {
-      events.push({ t, unitId: m.unitId, type: "fired", at: { ...m.target } });
+      events.push({ t, unitId: m.unitId, type: "fired", at: { ...(m.aim ?? m.target) } });
       const radiusM = ctx.rules.combat.indirectImpactRadiusM;
-      impacts.push({ t, side: m.side, kind: "artillery", x: m.target.x, y: m.target.y, radiusM, seenBy: impactSeenBy(m.side, m.target) });
+      const aim = m.aim ?? m.target;
+      impacts.push({ t, side: m.side, kind: "artillery", x: aim.x, y: aim.y, radiusM, seenBy: impactSeenBy(m.side, aim) });
     }
     // 空襲:時間帯に入っているものだけ
     const stepIndex = Math.round((t - t0) / ctx.stepSeconds) - 1;
@@ -2594,6 +2606,7 @@ export function resolveTurn(
       intel,
       depots,
       fireMissions: [...laterMissions, ...scheduled.missions.filter((m) => m.turn > state.turn)].filter((m) => alive.has(m.unitId)),
+      ...(ctx.rules.combat.observation ? { registrations: registerFired(state.registrations ?? {}, [...firedMissions], ctx) } : {}),
       objectives,
       objectiveLog,
       ...(state.secrets ? { secrets: state.secrets } : {}),

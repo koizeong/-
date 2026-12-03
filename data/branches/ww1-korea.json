@@ -61,7 +61,8 @@
       "marchSpeedMpm": 300,
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.5,
-      "symbol": "recon"
+      "symbol": "recon",
+      "fireObserverMultiplier": 0.7
     },
     "anti_aircraft": {
       "name": "対空",

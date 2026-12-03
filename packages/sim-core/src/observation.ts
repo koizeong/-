@@ -1,0 +1,92 @@
+import { isAirGroup } from "./air-groups.js";
+import type { SimContext } from "./context.js";
+import { detectionLevel } from "./detection.js";
+import { distance, type Vec2 } from "./geometry.js";
+import type { FireMission } from "./hq.js";
+import { isNaval } from "./naval.js";
+import type { Rng } from "./rng.js";
+import type { Unit } from "./unit.js";
+
+/**
+ * 弾着観測(docs/research/observed-fire.md、ルールパックの combat.observation)。
+ * このターンに撃つ砲撃を、標定した地点・観測射撃・地図射撃(観測なし)に分け、
+ * 着弾の中心(aim)・試射の終わり(effectFromMinute)・効き目の倍率を決める。
+ */
+export type FireObservation = "registered" | "ground" | "air" | "unobserved";
+
+/** 陣営ごとの標定した地点(新しいものが後ろ) */
+export type Registrations = Record<string, Vec2[]>;
+
+export function prepareFireMissions(
+  missions: readonly FireMission[],
+  units: readonly Unit[],
+  registrations: Registrations,
+  /** 観測機が飛べるか(昼で、飛べる天候) */
+  airFlyable: boolean,
+  ctx: SimContext,
+  rng: Rng,
+): FireMission[] {
+  const obs = ctx.rules.combat.observation;
+  if (!obs) return [...missions];
+  const radius = ctx.rules.combat.indirectImpactRadiusM;
+  const airSides = new Set(ctx.scenario.airObservers ?? []);
+  return missions.map((m) => {
+    const from = m.fromMinute ?? 0;
+    const registered = (registrations[m.side] ?? []).some((p) => distance(p, m.target) <= obs.registrationRadiusM);
+    if (registered) return { ...m, observation: "registered" as const, aim: { ...m.target }, effectFromMinute: from };
+    // 陸の観測者:着弾範囲の内の敵を見ている味方の部隊。いちばん試射の速い兵科を使う
+    const enemies = units.filter((e) => e.side !== m.side && e.strength > 0 && !isAirGroup(e, ctx) && distance(e.pos, m.target) <= radius);
+    let best: number | null = null;
+    for (const o of units) {
+      if (o.side !== m.side || o.strength <= 0 || isAirGroup(o, ctx) || isNaval(o, ctx)) continue;
+      if (!enemies.some((e) => detectionLevel(o, e, ctx) > 0)) continue;
+      const k = ctx.branches.branches[o.branch]?.fireObserverMultiplier ?? 1;
+      if (best === null || k < best) best = k;
+    }
+    const air = best === null && airFlyable && airSides.has(m.side) ? obs.airAdjustMultiplier : null;
+    const k = best ?? air;
+    if (k !== null) {
+      return { ...m, observation: best !== null ? ("ground" as const) : ("air" as const), aim: { ...m.target }, effectFromMinute: from + obs.adjustMinutes * k };
+    }
+    // 地図射撃:着弾の中心がずれる(向きは一様、距離はレイリー分布)
+    const angle = rng.next() * 2 * Math.PI;
+    const r = obs.unobservedScatterM * Math.sqrt(-2 * Math.log(1 - rng.next() * 0.999999));
+    return { ...m, observation: "unobserved" as const, aim: { x: m.target.x + Math.cos(angle) * r, y: m.target.y + Math.sin(angle) * r }, effectFromMinute: from };
+  });
+}
+
+/** 観測して撃った地点を標定した地点に加える(近くに前からあれば置き換える) */
+export function registerFired(registrations: Registrations, fired: readonly FireMission[], ctx: SimContext): Registrations {
+  const obs = ctx.rules.combat.observation;
+  if (!obs) return registrations;
+  const out: Registrations = structuredClone(registrations);
+  for (const m of fired) {
+    if (m.observation !== "ground" && m.observation !== "air") continue;
+    const list = (out[m.side] ?? []).filter((p) => distance(p, m.target) > obs.registrationRadiusM);
+    list.push({ x: Math.round(m.target.x), y: Math.round(m.target.y) });
+    out[m.side] = list.slice(-obs.registrationMax);
+  }
+  return out;
+}
+
+/**
+ * この小ステップの、観測による効き目の倍率と、撃ち始めの効き(openingFire)の上乗せに掛ける割合。
+ * 試射の間は効き目も砲弾の消費も adjustEffect 倍
+ */
+export function observationFactors(m: FireMission, elapsedMinutes: number, ctx: SimContext): { effect: number; ammo: number; openingShare: number; adjusting: boolean } {
+  const obs = ctx.rules.combat.observation;
+  if (!obs || !m.observation) return { effect: 1, ammo: 1, openingShare: 1, adjusting: false };
+  if (m.observation === "unobserved") return { effect: obs.unobservedEffect, ammo: 1, openingShare: 1, adjusting: false };
+  if (m.observation === "registered") return { effect: 1, ammo: 1, openingShare: 1, adjusting: false };
+  const adjusting = elapsedMinutes < (m.effectFromMinute ?? 0);
+  return adjusting
+    ? { effect: obs.adjustEffect, ammo: obs.adjustEffect, openingShare: 0, adjusting: true }
+    : { effect: 1, ammo: 1, openingShare: obs.adjustedOpeningShare, adjusting: false };
+}
+
+export const OBSERVATION_LABELS: Record<FireObservation, string> = {
+  registered: "標定した地点",
+  ground: "観測射撃",
+  air: "観測機の弾着観測",
+  unobserved: "地図射撃(観測なし)",
+};

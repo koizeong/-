@@ -36,6 +36,7 @@ export * from "./depot.js";
 export * from "./resupply.js";
 export * from "./combat.js";
 export * from "./hq.js";
+export * from "./observation.js";
 export * from "./air.js";
 export * from "./morale.js";
 export * from "./scenario.js";

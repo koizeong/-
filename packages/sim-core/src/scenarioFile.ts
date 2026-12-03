@@ -318,6 +318,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   def.rules.reinforcements.forEach((r, i) => checkSide(`rules.reinforcements.${i}.side`, r.side));
   def.rules.airborne.forEach((r, i) => checkSide(`rules.airborne.${i}.side`, r.side));
   def.rules.noSurrender.forEach((side, i) => checkSide(`rules.noSurrender.${i}`, side));
+  def.rules.airObservers.forEach((side, i) => checkSide(`rules.airObservers.${i}`, side));
   def.depots.forEach((d, i) => checkSide(`depots.${i}.side`, d.side));
   if (def.historicalOutcome?.winner) checkSide("historicalOutcome.winner", def.historicalOutcome.winner);
   // 上級部隊:陣営・上の上級部隊・隷下の部隊の参照

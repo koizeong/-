@@ -438,6 +438,31 @@ export const CombatRulesSchema = z.object({
    */
   observedFireDelayMinutes: z.number().min(0).optional(),
   /**
+   * 弾着観測(docs/research/observed-fire.md)。省略すると、観測してもしなくても当たりは同じ。
+   * 観測のない砲撃(地図射撃)は着弾の中心が散って効き目が落ち、観測した砲撃は試射の間は効き目が小さく、
+   * 撃ち始めの効きは一部だけ。観測して撃った地点は標定した地点になり、次からは試射なしで当たる
+   */
+  observation: z
+    .object({
+      /** 地図射撃の着弾の中心のずれの目安(m。レイリー分布の尺度) */
+      unobservedScatterM: z.number().min(0),
+      /** 地図射撃の効き目の倍率 */
+      unobservedEffect: z.number().min(0).max(1),
+      /** 試射の長さ(分) */
+      adjustMinutes: z.number().min(0),
+      /** 試射の間の効き目と砲弾の消費の倍率 */
+      adjustEffect: z.number().min(0).max(1),
+      /** 試射のあとの撃ち始めの効き(openingFire)の上乗せのうち、残る割合 */
+      adjustedOpeningShare: z.number().min(0).max(1),
+      /** 標定した地点とみなす距離(m) */
+      registrationRadiusM: z.number().min(0),
+      /** 陣営ごとに覚えておく標定した地点の数 */
+      registrationMax: z.number().int().min(0),
+      /** 観測機が試射の長さにかける倍率(省略は1) */
+      airAdjustMultiplier: z.number().positive().default(1),
+    })
+    .optional(),
+  /**
    * 直接射撃の士気への効きの倍率(gaugeWeights.morale に掛ける。砲撃・空襲には掛けない。省略は1)。
    * 撃ち合いは、損害より先に士気・制圧で決着がつく(撃ち負けた側が先に崩れる)ようにする
    */
