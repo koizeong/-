@@ -806,12 +806,16 @@ export function MapView({ game }: { game: Game }) {
       labelRows.set(key, row + 1);
       g.fillText(label, q.x - g.measureText(label).width / 2, q.y - Math.max(5, r * cam.scale) - 10 - row * 14);
     };
-    /** 斥候の扇形:部隊を要に、選んだ地点の方向へ(長さ・半角はルールパック) */
-    const sector = (from: Vec2, toward: Vec2, color: string, label: string) => {
+    /** 部隊ごとの斥候の進出距離(サーバーが部隊ごとに出す。古い試合はルールパックの一律の長さ) */
+    const patrolRangeOfUnit = (id: string) => view.patrolRanges?.[id] ?? info.ranges.patrolRangeM;
+    /** 斥候の進む距離:選んだ地点までを進出距離で切り詰める */
+    const patrolReach = (id: string, from: Vec2, to: Vec2) => (view.patrolRanges ? Math.min(patrolRangeOfUnit(id), Math.hypot(to.x - from.x, to.y - from.y)) : info.ranges.patrolRangeM);
+    /** 斥候の扇形:部隊を要に、選んだ地点の方向へ(長さは選んだ地点まで・進出距離まで、半角はルールパック) */
+    const sector = (from: Vec2, toward: Vec2, color: string, label: string, reachM = info.ranges.patrolRangeM) => {
       const q = S(from);
       const b = Math.atan2(toward.x - from.x, toward.y - from.y);
       const half = (info.ranges.patrolHalfAngleDeg * Math.PI) / 180;
-      const r = info.ranges.patrolRangeM * cam.scale;
+      const r = reachM * cam.scale;
       // 画面の角度は東が0で時計回り(北の方位0は −90度)
       const mid = b - Math.PI / 2;
       g.beginPath();
@@ -941,7 +945,7 @@ export function MapView({ game }: { game: Game }) {
           g.stroke();
           g.setLineDash([]);
         }
-        if (u) sector(u.pos, c.target, "#00838f", "斥候(このターン)");
+        if (u) sector(u.pos, c.target, "#00838f", "斥候(このターン)", patrolReach(u.id, u.pos, c.target));
         continue;
       }
       if (c.type === "airRecon") {
@@ -1240,10 +1244,15 @@ export function MapView({ game }: { game: Game }) {
         g.strokeStyle = "#00838f";
         g.setLineDash([6, 4]);
         g.beginPath();
-        g.arc(p.x, p.y, info.ranges.patrolRangeM * cam.scale, 0, Math.PI * 2);
+        g.arc(p.x, p.y, patrolRangeOfUnit(src.id) * cam.scale, 0, Math.PI * 2);
         g.stroke();
         g.setLineDash([]);
       }
+    }
+    // 出ていて、まだ報告の届かない斥候(前のターンに出したもの)
+    for (const po of view.patrolsOut ?? []) {
+      const u = view.own.find((x) => x.id === po.unitId);
+      if (u) sector(u.pos, po.target, "#00838f", "斥候(報告待ち)", po.reachM);
     }
 
     // 選んでいる部隊の阻止圏と射程(作戦フェイズ)

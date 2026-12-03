@@ -717,7 +717,7 @@ describe("斥候", () => {
     const s = pres.start(1);
     const center = pres.ctx.scenario.objectives.find((o) => o.id === "center")!;
     const patrols = (st: GameState) => decide(viewForSide(st, "de"), pres.ctx, { caution: 0.5, noise: 0 }).hqCommands.filter((c) => c.type === "patrol");
-    for (const u of s.units) if (u.side === "de") u.pos = { x: center.x + pres.ctx.rules.patrol.maxRangeM + 1000, y: center.y };
+    for (const u of s.units) if (u.side === "de") u.pos = { x: center.x + 12000, y: center.y };
     expect(patrols(s)).toEqual([]); // 届く範囲(扇形の長さ)に部隊がいない
     unitById(s, "de-rec").pos = { x: center.x + 2500, y: center.y };
     const p = patrols(s);

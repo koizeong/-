@@ -11,6 +11,9 @@ import type { Depot } from "./depot.js";
 import type { AirMission, AirPools, FireMission, Interdiction, NavalMission } from "./hq.js";
 import type { SupplyRoute } from "./resupply.js";
 import type { Unit } from "./unit.js";
+import type { SimContext } from "./context.js";
+import type { Vec2 } from "./geometry.js";
+import { patrolRangeOf } from "./patrol.js";
 
 /**
  * 霧のフィルタ(設計ルール3)。サーバーはこれを通したものだけをクライアントに送る。
@@ -63,6 +66,10 @@ export interface SideView {
   supplyRoutes: Record<string, SupplyRoute>;
   /** 今日の残りの斥候の回数(省略は満タン = ルールパックの patrol.perDay) */
   patrolsLeft?: number;
+  /** 自軍の部隊ごとの斥候の進出距離(m。viewForSide に ctx を渡したときだけ) */
+  patrolRanges?: Record<string, number>;
+  /** 出ていて、まだ報告の届かない自陣営の斥候 */
+  patrolsOut?: { unitId: string; target: Vec2; reachM: number; reportAt: number }[];
   /** 自陣営が引いた秘密の副目標の ID(シナリオの secretPool から)。相手の分は見せない */
   secrets?: string[];
   /** 目標地点の保持陣営(両陣営に公開) */
@@ -93,7 +100,7 @@ export interface SideView {
   commandersLost?: string[];
 }
 
-export function viewForSide(state: GameState, side: string): SideView {
+export function viewForSide(state: GameState, side: string, ctx?: SimContext): SideView {
   const entries = state.intel[side]?.entries ?? {};
   // 撃ち合いの優劣:自軍が関わった組を、見えている敵の contactId でまとめる
   const ownIds = new Set(state.units.filter((u) => u.side === side).map((u) => u.id));
@@ -159,6 +166,10 @@ export function viewForSide(state: GameState, side: string): SideView {
         .map(([id, r]) => [id, { ...r, edges: [...r.edges] }]),
     ),
     ...(state.patrolsLeft[side] !== undefined ? { patrolsLeft: state.patrolsLeft[side] } : {}),
+    ...(ctx ? { patrolRanges: Object.fromEntries(state.units.filter((u) => u.side === side && u.strength > 0).map((u) => [u.id, patrolRangeOf(u, ctx)])) } : {}),
+    ...(state.patrols?.some((p) => p.side === side)
+      ? { patrolsOut: state.patrols.filter((p) => p.side === side).map((p) => ({ unitId: p.unitId, target: { ...p.target }, reachM: p.reachM, reportAt: p.reportAt })) }
+      : {}),
     ...(state.secrets?.[side] ? { secrets: [...state.secrets[side]] } : {}),
     fireMissions: state.fireMissions.filter((m) => m.side === side).map((m) => ({ ...m, target: { ...m.target } })),
     lastStand: state.lastStand[side] ?? 0,

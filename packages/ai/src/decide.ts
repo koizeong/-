@@ -10,6 +10,7 @@ import {
   baseAirControl,
   missionCost,
   mobilityOf,
+  patrolRangeOf,
   navalInRange,
   findBridges,
   Rng,
@@ -385,7 +386,7 @@ function patrolCommands(view: SideView, a: Assessment, ctx: SimContext): HqComma
   for (const o of targets) {
     if (out.length >= limit) break;
     const src = view.own
-      .filter((u) => u.strength > 0 && !u.routed && !isArtillery(u, ctx) && !used.has(u.id) && distance(u.pos, o) <= pr.maxRangeM)
+      .filter((u) => u.strength > 0 && !u.routed && !isArtillery(u, ctx) && !used.has(u.id) && distance(u.pos, o) <= (view.patrolRanges?.[u.id] ?? patrolRangeOf(u as Unit, ctx)))
       .sort((p, q) => distance(p.pos, o) - distance(q.pos, o) || (p.id < q.id ? -1 : 1))[0];
     if (!src) continue;
     used.add(src.id);

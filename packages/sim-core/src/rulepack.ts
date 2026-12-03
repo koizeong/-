@@ -755,6 +755,35 @@ export const PatrolRulesSchema = z.object({
   /** 斥候が見つかったときに、出した部隊が失う戦力・士気 */
   caughtStrengthLoss: z.number().min(0).max(1),
   caughtMoraleLoss: z.number().min(0).max(1),
+  /**
+   * 出す部隊ごとの進出距離(m。docs/research/patrols.md)。徒歩の戦う部隊・偵察の兵科(徒歩)・車両の偵察部隊。
+   * 書けば、探る扇形の長さは選んだ地点までの距離(この上限まで)になり、結果は実際の距離と足の速さで遅れて出る。
+   * 省略は前の決まり(どの部隊からも maxRangeM、扇形の半分の距離の分だけ遅れる)
+   */
+  rangeM: z.object({ foot: z.number().positive(), recon: z.number().positive(), vehicle: z.number().positive() }).optional(),
+  /** 車両の偵察部隊の 1km あたりの時間(分。省略は minutesPerKm) */
+  vehicleMinutesPerKm: z.number().min(0).optional(),
+  /** 夜・暗い時間の、進む時間の倍率 */
+  nightTimeMultiplier: z.number().positive().optional(),
+  /** 着いてから見て回る時間(分) */
+  lookMinutes: z.number().min(0).optional(),
+  /** 無線のない斥候(偵察の兵科でない部隊から出したもの)は、帰ってくるまで報告が届かない */
+  roundTrip: z.boolean().optional(),
+  /** 失敗の見込みを状況で:failChance + 1kmごと + 夜 + 探る先の地形の隠れやすさ(1 - 隠蔽)× cover。上限 max */
+  fail: z.object({ perKm: z.number().min(0), night: z.number().min(0), cover: z.number().min(0), max: z.number().min(0).max(1) }).optional(),
+  /** 敵の警戒の幕:行く道筋から radiusM の内に敵がいれば、そこで引き返す(その先は見ない)。そのときの見つかる見込み */
+  screen: z.object({ radiusM: z.number().positive(), caughtChance: z.number().min(0).max(1) }).optional(),
+  /** 誤報:位置のずれ(1km 先あたりの m)・兵種の取り違え・いない部隊の報告。夜はどれも nightMultiplier 倍。いない部隊の報告は phantomMinutes で消え、自陣営の部隊が phantomClearM まで来ても消える */
+  misreport: z
+    .object({
+      positionErrorM: z.number().min(0),
+      misidentifyChance: z.number().min(0).max(1),
+      falseReportChance: z.number().min(0).max(1),
+      nightMultiplier: z.number().min(0),
+      phantomMinutes: z.number().positive(),
+      phantomClearM: z.number().positive(),
+    })
+    .optional(),
 });
 
 export const NightRulesSchema = z.object({

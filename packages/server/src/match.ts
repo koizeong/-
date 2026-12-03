@@ -124,7 +124,7 @@ export class Match {
   }
 
   view(): SideView {
-    return viewForSide(this.state, this.humanSide);
+    return viewForSide(this.state, this.humanSide, this.scenario.ctx);
   }
 
   /** 霧のかかっていない今の状態(サーバーの中だけで使う。戦役で、戦闘の結果を持ち越すのに) */

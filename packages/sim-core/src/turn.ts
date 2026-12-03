@@ -79,6 +79,7 @@ import { advanceGround, advanceWeather, airAllowed, groundSpeedMultiplier, initi
 import { drawSecrets, evaluateVictory, initialHolders, initialObjectiveLog, updateObjectiveLog, type ObjectiveLog, isDarkTurn, isNightTurn, updateHolders, type ObjectiveHolders, type VictoryResult } from "./scenario.js";
 import { Rng, type RngState } from "./rng.js";
 import { effectiveStance, isStanceSpent, reconSignature, stanceOf } from "./stance.js";
+import { clearPatrolPhantoms, deliverPatrol, observePatrol, planPatrol, type PendingPatrol } from "./patrol.js";
 import { consumeAmmo, consumeFuel, fuelRangeM, isOutOfStock, mobilityOf } from "./supply.js";
 import { cloneUnit, createUnit, type Unit } from "./unit.js";
 
@@ -121,6 +122,8 @@ export interface GameState {
   fireMissions: FireMission[];
   /** 陣営ごとの標定した地点(観測して撃った地点。弾着観測 combat.observation) */
   registrations?: Registrations;
+  /** 行って見ている途中・報告を待っている斥候(結果がターンをまたぐもの。docs/research/patrols.md) */
+  patrols?: PendingPatrol[];
   /** 目標地点の保持陣営(両陣営に公開) */
   objectives: ObjectiveHolders;
   /** 目標の保持の記録(勝利点の判定用。省略は開始時の保持から始める) */
@@ -339,7 +342,22 @@ export type HqEvent =
   /** 航空任務が迎撃されて失敗した */
   | { t: number; side: string; type: "airIntercepted"; kind: AirMission["kind"] | "closeAirSupport"; target: Vec2 }
   /** 斥候が戻った(found は見つけた敵の数、caught は斥候が見つかったか) */
-  | { t: number; side: string; type: "patrol"; unitId: string; target: Vec2; found: number; caught: boolean; failed?: boolean }
+  | {
+      t: number;
+      side: string;
+      type: "patrol";
+      unitId: string;
+      target: Vec2;
+      found: number;
+      caught: boolean;
+      failed?: boolean;
+      /** 敵の警戒の幕に当たって手前で引き返した */
+      screened?: boolean;
+      /** 探った時刻(報告が届いた時刻より前のとき。帰ってきてから報告した斥候) */
+      observedAt?: number;
+      /** 探った深さ(m) */
+      depthM?: number;
+    }
   /** 航空偵察で撮影した(found は見つけた敵の数) */
   | { t: number; side: string; type: "airRecon"; target: Vec2; found: number }
   /** 艦砲射撃が始まった */
@@ -941,12 +959,20 @@ export function resolveTurn(
 
   const patrolsLeft = { ...state.patrolsLeft };
   for (const p of scheduled.patrols) patrolsLeft[p.side] = (patrolsLeft[p.side] ?? ctx.rules.patrol.perDay) - 1;
-  // 斥候:扇形の半分の距離に応じて、そのターンのうちに遅れて結果が出る
-  const patrols = scheduled.patrols.map((p) => {
-    const d = ctx.rules.patrol.maxRangeM / 2;
-    const delay = Math.round((d / 1000) * ctx.rules.patrol.minutesPerKm * 60 / ctx.stepSeconds);
-    return { p, step: Math.min(reconSteps - 1, Math.max(0, delay)) };
-  });
+  // 斥候:行って見る時刻と報告が届く時刻を、実際の距離と足の速さで決める。このターンに届かない斥候は次のターン以降に持ち越す
+  const patrolDark = night || !!ctx.dark;
+  const patrols: PendingPatrol[] = [
+    ...(state.patrols ?? []).map((p) => ({ ...p, ...(p.result ? { result: { ...p.result } } : {}) })),
+    ...scheduled.patrols.filter((p) => byId.has(p.unitId)).map((p) => planPatrol(p, byId.get(p.unitId)!, state.time, patrolDark, ctx)),
+  ];
+  if (!ctx.rules.patrol.rangeM) {
+    // 前の決まり:そのターンのうちに結果が出る(最後の小ステップまで)
+    const last = state.time + (reconSteps - 1) * ctx.stepSeconds + ctx.stepSeconds;
+    for (const p of patrols) {
+      p.observeAt = Math.min(p.observeAt, last);
+      p.reportAt = Math.min(p.reportAt, last);
+    }
+  }
 
   // 4) 空挺降下:次のターンの始め(このターンの始め)に、降下地点のまわりに散らばって降りる。展開途中の状態で、少し戦力を失う。
   // 迎撃されたら中止ではなく、大きく散らばり、大きな損害を受けて降りる。悪天候なら中止して待機に戻す
@@ -1773,42 +1799,32 @@ export function resolveTurn(
     }
   }
 
-  /**
-   * 斥候。探る範囲の敵を、地形の隠蔽・姿勢の見つかりにくさ・視程に応じた確率で、兵種まで見つける
-   * (偵察の兵科・偵察重視の部隊から出せば見つけやすい)。範囲に敵がいれば斥候が見つかることがあり、
-   * 出した部隊が小さな損害を受け、敵にその部隊の位置を知られる
-   */
-  function scout(stepIndex: number, t: number) {
-    const pr = ctx.rules.patrol;
-    for (const { p } of patrols.filter((x) => x.step === stepIndex)) {
-      const src = byId.get(p.unitId);
-      if (!src || src.strength <= 0) continue;
-      const scoutish =
-        ctx.branches.branches[src.branch]!.visionMultiplier > 1 || stanceOf(src, ctx.rules).visionMultiplier > 1 ? pr.reconBonus : 1;
-      const vis = Math.min(1, ctx.visibilityMultiplier);
-      // 出した部隊を要に、選んだ方向へ広がる扇形の中の敵
-      const near = units.filter(
-        (e) => e.side !== p.side && e.strength > 0 && distance(src.pos, e.pos) <= pr.maxRangeM && angleBetween(bearing(src.pos, e.pos), p.bearing) <= pr.halfAngleDeg,
-      );
-      // 何もつかめずに戻ってくることがある(このときは見つけない。見つかる危険は変わらない)
-      const failed = rng.next() < pr.failChance;
-      let found = 0;
-      for (const e of failed ? [] : near) {
-        const signature = reconSignature(e, ctx.rules);
-        const chance = Math.min(1, pr.detectChance * ctx.rules.terrain[ctx.terrain.terrainAt(e.pos)]!.concealment * signature * scoutish * vis);
-        if (rng.next() >= chance) continue;
-        recordSighting(intel, p.side, e, t);
-        found++;
+  /** 斥候:探る時刻が来たら探り(見つかれば出した部隊が損害)、報告の届く時刻が来たら陣営の情報へ(docs/research/patrols.md) */
+  function scout(_stepIndex: number, t: number) {
+    const vis = Math.min(1, ctx.visibilityMultiplier);
+    clearPatrolPhantoms(intel, units, t, ctx);
+    for (const p of patrols) {
+      if (!p.result && p.observeAt <= t) p.result = observePatrol(p, byId.get(p.unitId), units, t, patrolDark, vis, intel, ctx, rng);
+      if (p.result && p.reportAt <= t) {
+        deliverPatrol(p, intel);
+        const r = p.result;
+        hqEvents.push({
+          t,
+          side: p.side,
+          type: "patrol",
+          unitId: p.unitId,
+          target: { ...p.target },
+          found: r.sightings.length,
+          caught: r.caught,
+          ...(r.failed ? { failed: true } : {}),
+          ...(r.screened ? { screened: true } : {}),
+          ...(r.observedAt < t - 1 ? { observedAt: r.observedAt } : {}),
+          depthM: Math.round(r.depthM),
+        });
+        p.reportAt = -1;
       }
-      let caught = false;
-      if (near.length > 0 && rng.next() < pr.caughtChance) {
-        caught = true;
-        src.strength = Math.max(0, src.strength - pr.caughtStrengthLoss);
-        src.morale = Math.max(0, src.morale - pr.caughtMoraleLoss);
-        for (const side of [...new Set(near.map((e) => e.side))].sort()) recordSighting(intel, side, src, t);
-      }
-      hqEvents.push({ t, side: p.side, type: "patrol", unitId: p.unitId, target: { ...p.target }, found, caught, ...(failed ? { failed } : {}) });
     }
+    for (let k = patrols.length - 1; k >= 0; k--) if (patrols[k]!.reportAt === -1) patrols.splice(k, 1);
   }
 
   /** 戦隊の旗艦の速さの上限(m/秒):いちばん遅い艦の速さ × naval.stationSpeedMargin。旗艦でない・1隻だけなら上限なし */
@@ -2611,6 +2627,7 @@ export function resolveTurn(
       intel,
       depots,
       fireMissions: [...laterMissions, ...scheduled.missions.filter((m) => m.turn > state.turn)].filter((m) => alive.has(m.unitId)),
+      ...(patrols.length ? { patrols: patrols.filter((p) => survivors.some((u) => u.side === p.side)) } : {}),
       ...(ctx.rules.combat.observation ? { registrations: registerFired(state.registrations ?? {}, [...firedMissions], ctx) } : {}),
       objectives,
       objectiveLog,

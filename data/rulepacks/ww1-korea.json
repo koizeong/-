@@ -639,13 +639,21 @@
     "perDay": 6,
     "maxRangeM": 6000,
     "halfAngleDeg": 30,
-    "failChance": 0.25,
+    "failChance": 0.1,
     "minutesPerKm": 15,
     "detectChance": 0.9,
     "reconBonus": 1.3,
     "caughtChance": 0.3,
     "caughtStrengthLoss": 0.01,
-    "caughtMoraleLoss": 0.03
+    "caughtMoraleLoss": 0.03,
+    "rangeM": { "foot": 2000, "recon": 5000, "vehicle": 10000 },
+    "vehicleMinutesPerKm": 4,
+    "nightTimeMultiplier": 1.5,
+    "lookMinutes": 10,
+    "roundTrip": true,
+    "fail": { "perKm": 0.02, "night": 0.1, "cover": 0.15, "max": 0.6 },
+    "screen": { "radiusM": 500, "caughtChance": 0.5 },
+    "misreport": { "positionErrorM": 100, "misidentifyChance": 0.1, "falseReportChance": 0.1, "nightMultiplier": 2, "phantomMinutes": 180, "phantomClearM": 800 }
   },
   "bridges": {
     "workRangeM": 1000,

@@ -396,7 +396,7 @@ export class Room {
   }
 
   view(side: string) {
-    return this.state ? viewForSide(this.state, side) : null;
+    return this.state ? viewForSide(this.state, side, this.scenario?.ctx) : null;
   }
 }
 
