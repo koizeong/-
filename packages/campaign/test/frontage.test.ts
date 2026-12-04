@@ -72,6 +72,22 @@ describe("戦役の戦闘正面幅(ユーザー判断:地形で並べられる�
     expect(height(narrow)).toBeLessThan(height(wide));
   });
 
+  it("期待挙動:自動の第1梯団は戦う部隊を先にし、砲兵だけにならない(沖縄で守る陣地に誰もいなかった不具合)", () => {
+    const def = CampaignDefSchema.parse(json("campaigns/okinawa-1945.json"));
+    const s = startCampaign(def, env, 1);
+    const ids = Object.keys(s.units).filter((id) => s.units[id]!.side === "jp" && !s.units[id]!.base);
+    const art = ids.filter((id) => /how|art|mortar|rocket/.test(s.units[id]!.toe));
+    const inf = ids.filter((id) => /inf/.test(s.units[id]!.toe));
+    expect(art.length).toBeGreaterThan(0);
+    expect(inf.length).toBeGreaterThan(0);
+    // 砲兵を先に並べた戦闘でも、正面幅(2)の第1梯団は歩兵になり、砲兵は後から入る
+    const battle = { id: "b", region: Object.keys(def.regions).find((r) => !def.regions[r]!.sea)!, mission: "attack-defense" as const, attacker: "us", sides: { jp: { units: [...art.slice(0, 2), ...inf.slice(0, 2)] }, us: { units: [] } } };
+    const narrow = CampaignDefSchema.parse({ ...json("campaigns/okinawa-1945.json"), regions: Object.fromEntries(Object.entries(json("campaigns/okinawa-1945.json").regions).map(([k, r]: [string, any]) => [k, { ...r, frontage: 2 }])) });
+    const l = battleLineup(narrow, s, battle as never, "jp", env);
+    expect(l.first).toEqual(inf.slice(0, 2));
+    expect(art.slice(0, 2).every((id) => l.waves.has(id))).toBe(true);
+  });
+
   it("期待挙動:第1梯団に選んだ部隊は始めから置かれ、参加しない部隊は戦わずに状態を保って地域に残る", () => {
     const { def, s, plan, battle, side } = setup(1);
     const units = battle.sides[side]!.units;

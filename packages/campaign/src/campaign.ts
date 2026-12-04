@@ -217,14 +217,23 @@ export function frontageWidthScale(def: CampaignDef, frontage: number): number {
  * 後から入る部隊(正面幅を超えた first・自動と second。正面幅ずつ reserveWaveTurns ターンおきに着く)、加わらない部隊(none)。
  * 全部を none・second にしても、始めから1つは展開する
  */
-export function battleLineup(def: CampaignDef, state: Pick<CampaignState, "echelons" | "stage"> | undefined, battle: CampaignBattle, side: string): { first: string[]; waves: Map<string, number>; out: string[]; frontage: number } {
+export function battleLineup(
+  def: CampaignDef,
+  state: (Pick<CampaignState, "echelons" | "stage"> & Partial<Pick<CampaignState, "units">>) | undefined,
+  battle: CampaignBattle,
+  side: string,
+  env?: CampaignEnv,
+): { first: string[]; waves: Map<string, number>; out: string[]; frontage: number } {
   const units = battle.sides[side]?.units ?? [];
   const frontage = battle.mission === "naval" ? units.length : regionFrontage(def, battle.region, state?.stage ?? 1);
   if (battle.mission === "naval") return { first: [...units], waves: new Map(), out: [], frontage };
   const ech = state?.echelons ?? {};
   const out = units.filter((id) => ech[id] === "none");
   const chosen = units.filter((id) => ech[id] === "first");
-  const auto = units.filter((id) => ech[id] === undefined);
+  // 自動の部隊は、土地を押さえて戦う部隊を先に、砲兵(兵科が土地を押さえない部隊)を後にする。
+  // 正面幅の狭い戦場で第1梯団が砲兵だけになり、守る陣地に誰もいない・攻めても取れない、を防ぐ(沖縄の不具合)
+  const support = supportOf(def, state, env);
+  const auto = [...units.filter((id) => ech[id] === undefined && !support(id)), ...units.filter((id) => ech[id] === undefined && support(id))];
   const second = units.filter((id) => ech[id] === "second");
   const queue = [...chosen, ...auto, ...second];
   if (queue.length === 0 && out.length > 0) queue.push(out.shift()!);
@@ -234,6 +243,18 @@ export function battleLineup(def: CampaignDef, state: Pick<CampaignState, "echel
   const waves = new Map<string, number>();
   rest.forEach((id, i) => waves.set(id, 1 + def.rules.reserveWaveTurns * (1 + Math.floor(i / frontage))));
   return { first, waves, out, frontage };
+}
+
+/** 部隊が後ろから支える部隊(兵科が土地を押さえない=砲兵・自走砲兵など)か。分からなければ false */
+function supportOf(def: CampaignDef, state: Partial<Pick<CampaignState, "units">> | undefined, env: CampaignEnv | undefined): (id: string) => boolean {
+  if (!env || !state?.units) return () => false;
+  const branchesId = env.generator.eras[def.era]?.branches ?? env.generator.branches;
+  const branches = env.packs.branches[branchesId]?.branches ?? {};
+  const toes = campaignToes(def, env);
+  return (id) => {
+    const t = toes[state.units![id]?.toe ?? ""];
+    return !!t && (branches[t.branch]?.holdingMultiplier ?? 1) < 1;
+  };
 }
 
 export function regionBiome(def: CampaignDef, region: string, stage: number): string {
@@ -484,8 +505,8 @@ export function planStage(def: CampaignDef, state: CampaignState, orders: Record
  * 部隊は戦力の大きい順に並んでいて、先頭の maxUnitsPerBattle は始めから地図に置く。残りは maxUnitsPerBattle ずつ、
  * 1 + reserveWaveTurns × 何番目の波 のターンに着く(ユーザー判断:大軍の全部隊が戦いに加わる)
  */
-export function reserveTurns(def: CampaignDef, battle: CampaignBattle, side: string, state?: Pick<CampaignState, "echelons" | "stage">): Map<string, number> {
-  return battleLineup(def, state, battle, side).waves;
+export function reserveTurns(def: CampaignDef, battle: CampaignBattle, side: string, state?: Pick<CampaignState, "echelons" | "stage"> & Partial<Pick<CampaignState, "units">>, env?: CampaignEnv): Map<string, number> {
+  return battleLineup(def, state, battle, side, env).waves;
 }
 
 /** 戦闘の大きさ(出る部隊の数から) */
@@ -527,7 +548,7 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
   };
   // 始めに置く部隊と、第2梯団(後から増援として入る部隊)
   // 戦闘正面幅:始めから展開する部隊・後から入る部隊・加わらない部隊(ユーザー判断 2026-11)
-  const lineups = sideIds.map((s) => battleLineup(def, state, battle, s));
+  const lineups = sideIds.map((s) => battleLineup(def, state, battle, s, env));
   const waves = lineups.map((l) => l.waves);
   const forces = lineups.map((l) => l.first.map(forceUnit)) as [ForceUnit[], ForceUnit[]];
   const reserves = sideIds.map((s, i) => battle.sides[s]!.units.filter((id) => waves[i]!.has(id)).map((id) => ({ unit: forceUnit(id), turn: waves[i]!.get(id)! }))) as [

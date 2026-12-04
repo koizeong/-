@@ -406,11 +406,11 @@ export function campaignView(def: CampaignDef, env: CampaignEnv, snap: CampaignS
         attacker: b.attacker,
         playable: playable.has(b.id),
         ...(b.airRaid ? { airRaid: true } : {}),
-        ...(b.mission !== "naval" ? { frontage: battleLineup(def, state, b, snap.side).frontage } : {}),
+        ...(b.mission !== "naval" ? { frontage: battleLineup(def, state, b, snap.side, env).frontage } : {}),
         ...(b.mission !== "naval" && (b.sides[snap.side]?.units.length ?? 0) > 0
           ? {
               lineup: (() => {
-                const l = battleLineup(def, state, b, snap.side);
+                const l = battleLineup(def, state, b, snap.side, env);
                 return b.sides[snap.side]!.units.map((id) => {
                   const u = state.units[id]!;
                   return {
