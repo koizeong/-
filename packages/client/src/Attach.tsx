@@ -11,9 +11,10 @@ export type AttachmentDraft = { from: string; element: number; to: string };
 export function AttachPanel({
   info,
   side,
-  toeOf,
+  toeOf: toeOfIn,
   attachments,
   onChange,
+  engineerOnly = false,
 }: {
   info: DevelopmentInfo;
   side: string;
@@ -21,16 +22,30 @@ export function AttachPanel({
   toeOf: (unitId: string) => Toe | undefined;
   attachments: AttachmentDraft[];
   onChange: (next: AttachmentDraft[]) => void;
+  /** 工兵の中隊の配属だけ(装備編成のない作戦) */
+  engineerOnly?: boolean;
 }) {
-  const rule = info.development.attachment;
-  const units = (info.sides[side]?.units ?? []).filter((u) => u.reinforcementTurn === undefined);
-  if (!rule || units.length === 0) return null;
+  const rule = engineerOnly ? undefined : info.development.attachment;
+  const eng = info.engineer;
+  // 装備編成で差し替えてよい部隊と、工兵の配属ならその陣営の初めからいる部隊すべて
+  const base = engineerOnly ? [] : (info.sides[side]?.units ?? []).filter((u) => u.reinforcementTurn === undefined);
+  const units = [...base, ...(eng?.units[side] ?? []).filter((u) => !base.some((b) => b.id === u.id))];
+  if ((!rule && !eng) || units.length === 0) return null;
+  const toeOf = (id: string) => toeOfIn(id) ?? info.toes.toes[units.find((u) => u.id === id)?.toe ?? ""];
+  const inBase = (id: string) => base.some((u) => u.id === id);
   const branchOf = (id: string) => toeOf(id)?.branch ?? "";
-  const hosts = units.filter((u) => rule.toBranches.includes(branchOf(u.id)));
-  const sources = units.filter((u) => { const t = toeOf(u.id); return !!t && canAttachFrom(t, rule); });
-  if (hosts.length === 0 || sources.length === 0) return null;
+  const isEngineer = (id: string) => !!eng && branchOf(id) === "engineer";
+  /** 部隊 from の中隊を付けられる部隊 */
+  const hostsFor = (from: string) =>
+    isEngineer(from) ? units.filter((u) => u.id !== from && eng!.toBranches.includes(branchOf(u.id))) : rule && inBase(from) ? units.filter((u) => inBase(u.id) && u.id !== from && rule.toBranches.includes(branchOf(u.id))) : [];
+  const sources = units.filter((u) => {
+    const t = toeOf(u.id);
+    return !!t && (isEngineer(u.id) || (!!rule && inBase(u.id) && canAttachFrom(t, rule))) && hostsFor(u.id).length > 0;
+  });
+  if (sources.length === 0) return null;
   const used = (from: string, element: number) => attachments.filter((a) => a.from === from && a.element === element).length;
-  const perHost = (to: string) => attachments.filter((a) => a.to === to).length;
+  const perHost = (to: string, engineer: boolean) => attachments.filter((a) => a.to === to && isEngineer(a.from) === engineer).length;
+  const maxFor = (from: string) => (isEngineer(from) ? eng!.maxPerHost : (rule?.maxPerHost ?? 0));
   const name = (id: string) => `${id}(${toeOf(id)?.name ?? "?"})`;
 
   // 上級部隊の木(陣営の分)。どの上級部隊にも入っていない部隊は「直轄・その他」
@@ -59,8 +74,8 @@ export function AttachPanel({
                       onChange={(ev) => ev.target.value && onChange([...attachments, { from: id, element: ei, to: ev.target.value }])}
                     >
                       <option value="">1個中隊を配属…</option>
-                      {hosts
-                        .filter((h) => perHost(h.id) < rule.maxPerHost)
+                      {hostsFor(id)
+                        .filter((h) => perHost(h.id, isEngineer(id)) < maxFor(id))
                         .map((h) => (
                           <option key={h.id} value={h.id}>
                             {name(h.id)}へ
@@ -101,10 +116,17 @@ export function AttachPanel({
   const others = units.filter((u) => !listed.has(u.id));
   return (
     <section className="attach" data-testid="attach-panel">
-      <h4>部隊の階層と配属</h4>
-      <p className="muted">
-        機甲・戦車駆逐の部隊の中隊を、歩兵の部隊に付けられます(1部隊に{rule.maxPerHost}個中隊まで。戦いの途中では付け替えません)。付けた中隊は歩兵の足で一緒に動き、歩兵が近くで護衛します。
-      </p>
+      <h4>{engineerOnly ? "工兵の配属" : "部隊の階層と配属"}</h4>
+      {rule && (
+        <p className="muted">
+          機甲・戦車駆逐の部隊の中隊を、歩兵の部隊に付けられます(1部隊に{rule.maxPerHost}個中隊まで。戦いの途中では付け替えません)。付けた中隊は歩兵の足で一緒に動き、歩兵が近くで護衛します。
+        </p>
+      )}
+      {eng && sources.some((u) => isEngineer(u.id)) && (
+        <p className="muted">
+          工兵大隊は、大隊のまま使うか、中隊に分けて歩兵・機甲などの部隊に配属できます(1部隊に工兵{eng.maxPerHost}個中隊まで)。配属した工兵中隊のある部隊は、架橋・対戦車壕を含むすべての工兵の作業ができます。歩兵連隊の常設の工兵小隊は、地雷原・鉄条網・啓開・橋の爆破だけで、作業も遅くなります。
+        </p>
+      )}
       <ul className="tree">
         {tree(undefined)}
         {others.length > 0 && (

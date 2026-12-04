@@ -1,6 +1,7 @@
 import { CommanderLine } from "./Commander.js";
 import { artFor, Photo, useArt, yearOf } from "./Art.js";
-import type { ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
+import type { DevelopmentInfo, ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
+import { AttachPanel, type AttachmentDraft } from "./Attach.js";
 import { useEffect, useState } from "react";
 import { OrgModal } from "./Catalog.js";
 import { CustomStartPanel } from "./CustomStart.js";
@@ -39,6 +40,8 @@ export function Briefing({
   const [hover, setHover] = useState<string | null>(null);
   /** 戦闘序列から開いた編制の線図 */
   const [org, setOrg] = useState<{ toe: string; title: string } | null>(null);
+  /** 装備編成のない作戦の、工兵の中隊の配属 */
+  const [engAttach, setEngAttach] = useState<AttachmentDraft[]>([]);
   const sideIndex = sc.sides.findIndex((x) => x.id === side);
   const sideName = sc.sides[sideIndex]?.name ?? side;
   const color = SIDE_COLORS[sideIndex] ?? "#333";
@@ -176,11 +179,18 @@ export function Briefing({
             }}
           />
         ) : (
-          <p className="muted">この作戦では装備編成はできません(作戦の編成のまま出撃します)。</p>
+          <>
+            <p className="muted">この作戦では装備編成はできません(作戦の編成のまま出撃します。工兵大隊の中隊の配属だけはできます)。</p>
+            <EngineerAttach scenarioId={sc.id} side={side} {...(preset ? { preset } : {})} attachments={engAttach} onChange={setEngAttach} />
+          </>
         )}
         <div className="row briefing-actions">
           {!sc.customizableSides.includes(side) && (
-            <button className="primary" data-testid="custom-go" onClick={() => game.start(how)}>
+            <button
+              className="primary"
+              data-testid="custom-go"
+              onClick={() => game.start({ ...how, ...(engAttach.length ? { custom: { bundle: { version: 1, designs: {}, templates: {} }, substitutions: {}, attachments: engAttach } } : {}) })}
+            >
               出撃
             </button>
           )}
@@ -194,4 +204,19 @@ export function Briefing({
       {org && <OrgModal toeId={org.toe} title={org.title} onClose={() => setOrg(null)} />}
     </div>
   );
+}
+
+/** 装備編成のない作戦の、工兵大隊の中隊の配属だけ(ユーザー判断 2026-12) */
+function EngineerAttach({ scenarioId, side, preset, attachments, onChange }: { scenarioId: string; side: string; preset?: string; attachments: AttachmentDraft[]; onChange: (a: AttachmentDraft[]) => void }) {
+  const [info, setInfo] = useState<DevelopmentInfo | null>(null);
+  useEffect(() => {
+    onChange([]);
+    fetch(`/api/development?scenario=${encodeURIComponent(scenarioId)}${preset ? `&preset=${encodeURIComponent(preset)}` : ""}`)
+      .then(async (r) => (r.ok ? ((await r.json()) as DevelopmentInfo) : null))
+      .then(setInfo)
+      .catch(() => setInfo(null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scenarioId, preset, side]);
+  if (!info?.engineer) return null;
+  return <AttachPanel info={info} side={side} toeOf={() => undefined} attachments={attachments} onChange={onChange} engineerOnly />;
 }

@@ -2630,15 +2630,15 @@ export function resolveTurn(
   const bridgeList = findBridges(ctx);
   const bridgeOf = (id: string) => bridgeList.find((b) => b.id === id)!;
   // 橋のそばに工兵の要素のある自軍の部隊がいるか(爆破が確かになり、修理が速い)
-  const engineersAt = (b: (typeof bridgeList)[number], side: string) =>
-    survivors.some((u) => u.side === side && u.strength > 0 && !u.routed && distance(u.pos, b.pos) <= br.workRangeM && engineerManpower(u, ctx) > 0);
+  const engineersAt = (b: (typeof bridgeList)[number], side: string, task: "demolish" | "repair") =>
+    survivors.some((u) => u.side === side && u.strength > 0 && !u.routed && distance(u.pos, b.pos) <= br.workRangeM && engineerManpower(u, ctx, task) > 0);
   for (const b of bridgeList) {
     const st = bridges[b.id];
     if (!st?.repair) continue;
     const { side } = st.repair;
     // 橋のそばに自軍がいて、近くに敵がいないあいだだけ進む
     if (!nearBridge(b, survivors, side, br.workRangeM) || nearBridge(b, survivors, side, br.repairClearM, false)) continue;
-    st.repair.progressSec += boundary ? ctx.turnSeconds * (engineersAt(b, side) ? (br.engineerRepairMultiplier ?? 1) : 1) : 0;
+    st.repair.progressSec += boundary ? ctx.turnSeconds * (engineersAt(b, side, "repair") ? (br.engineerRepairMultiplier ?? 1) : 1) : 0;
     if (st.repair.progressSec >= br.repairHours * 3600) {
       bridges[b.id] = { destroyed: false };
       publicEvents.push({ t: tTurnEnd, type: "bridgeRepaired", bridgeId: b.id });
@@ -2659,7 +2659,7 @@ export function resolveTurn(
       hqEvents.push({ t: tTurnEnd, side: w.side, type: "bridgeDemolition", bridgeId: b.id, success: false, reason: "橋のそばに自軍の部隊がいなくなった" });
       continue;
     }
-    const success = rng.next() < (engineersAt(b, w.side) ? (br.engineerDemolitionSuccess ?? br.demolitionSuccess) : br.demolitionSuccess);
+    const success = rng.next() < (engineersAt(b, w.side, "demolish") ? (br.engineerDemolitionSuccess ?? br.demolitionSuccess) : br.demolitionSuccess);
     hqEvents.push({ t: tTurnEnd, side: w.side, type: "bridgeDemolition", bridgeId: b.id, success });
     if (success) {
       bridges[b.id] = { destroyed: true };

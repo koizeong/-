@@ -9,6 +9,10 @@ export type ObstacleKind = (typeof OBSTACLE_KINDS)[number];
 export const DENSITIES = ["light", "standard", "dense"] as const;
 export type Density = (typeof DENSITIES)[number];
 
+/** 工兵の作業の種類(常設の工兵小隊にできる作業を絞るのに使う) */
+export const ENGINEER_TASKS = ["minefield", "wire", "ditch", "breach", "bridge", "demolish", "repair"] as const;
+export type EngineerTask = (typeof ENGINEER_TASKS)[number];
+
 export const WorkSpecSchema = z.object({
   /** 100m(標準の密度)を作るのにかかる人時 */
   manHoursPer100m: z.number().positive(),
@@ -58,6 +62,23 @@ export const EngineeringRulesSchema = z.object({
    * 両端から道路網へつなぐ距離(この内のいちばん近い道路の点と結ぶ)、100m あたりに使う工兵資材(トン。浮舟・踏板そのものは
    * 架橋段列の器材として数えず、錨・索・取り付け道の資材などの使い切る分だけ。進んだ人時の割合で引く。足りなければ進まない)
    */
+  /**
+   * 常設の工兵小隊(ユーザー判断 2026-12):歩兵連隊などの中の工兵の要素(編制表の要素の engineer。工兵の兵科の部隊と、
+   * 工兵の部隊から配属された中隊は除く)は、限られた作業しかできない。できる作業 tasks、1人あたりの作業の速さの倍率
+   * workMultiplier、常設の小隊だけの部隊が1回に作れる線の長さの上限 maxLengthM。省略すれば常設の小隊も工兵の部隊と同じ
+   */
+  organic: z
+    .object({
+      tasks: z.array(z.enum(ENGINEER_TASKS)),
+      workMultiplier: z.number().min(0).max(1),
+      maxLengthM: z.number().positive(),
+    })
+    .optional(),
+  /**
+   * 工兵の配属(ユーザー判断 2026-12):戦いの前に、工兵の兵科の部隊(工兵大隊)の中隊を toBranches の部隊へ付ける。
+   * 装備編成のない作戦でも選べる。1つの部隊に maxPerHost 個中隊まで
+   */
+  attachment: z.object({ toBranches: z.array(z.string()).min(1), maxPerHost: z.number().int().positive() }).optional(),
   bridging: z
     .object({
       manHoursPer100m: z.number().positive(),

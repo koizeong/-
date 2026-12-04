@@ -10,9 +10,9 @@ import type { Unit } from "./unit.js";
  * 地雷・鉄条網の資材は工兵資材(部隊の携行と集積所の備蓄。補給路で運ぶ)。数値はルールパックの engineering(仮置き)
  */
 
-export { MINE_TYPES, OBSTACLE_KINDS, DENSITIES, EngineeringRulesSchema, ScenarioObstacleSchema } from "./engineering-rules.js";
+export { MINE_TYPES, OBSTACLE_KINDS, DENSITIES, ENGINEER_TASKS, EngineeringRulesSchema, ScenarioObstacleSchema, type EngineerTask } from "./engineering-rules.js";
 export type { MineType, ObstacleKind, Density, EngineeringRules, ScenarioObstacle } from "./engineering-rules.js";
-import type { MineType, ObstacleKind, Density, EngineeringRules, ScenarioObstacle, WorkSpec } from "./engineering-rules.js";
+import type { MineType, ObstacleKind, Density, EngineeringRules, EngineerTask, ScenarioObstacle, WorkSpec } from "./engineering-rules.js";
 
 /** 障害物。a から b へ向かって builtM まで出来ている(出来た分だけ効く) */
 export interface Obstacle {
@@ -73,22 +73,52 @@ export type EngineerEvent =
   | { side: string; type: "engineerStopped"; unitId: string; obstacleId: string; reason: string }
   | { side: string; type: "obstacleFound"; obstacleId: string };
 
-const engineerCache = new WeakMap<Toe, number>();
-/** 編制表の工兵の人員(要素の engineer、工兵の兵科ならすべての要素。人員 personnel を書いた要素だけ数える) */
-export function toeEngineers(toe: Toe): number {
+const engineerCache = new WeakMap<Toe, { full: number; organic: number }>();
+/**
+ * 編制表の工兵の人員を、工兵の部隊の人員 full(工兵の兵科の編制表のすべての要素と、工兵の部隊から配属された中隊)と、
+ * 常設の工兵小隊 organic(ほかの兵科の編制表の、要素の engineer)に分ける。人員 personnel を書いた要素だけ数える
+ */
+export function toeEngineerSplit(toe: Toe): { full: number; organic: number } {
   const hit = engineerCache.get(toe);
-  if (hit !== undefined) return hit;
+  if (hit) return hit;
   const all = toe.branch === "engineer";
-  const n = toe.elements.reduce((s, e) => s + (all || e.engineer ? (e.personnel ?? 0) * e.count : 0), 0);
-  engineerCache.set(toe, n);
-  return n;
+  let full = 0;
+  let organic = 0;
+  for (const e of toe.elements) {
+    const n = (e.personnel ?? 0) * e.count;
+    if (all || e.attachedFrom?.branch === "engineer") full += n;
+    else if (e.engineer) organic += n;
+  }
+  const r = { full, organic };
+  engineerCache.set(toe, r);
+  return r;
 }
 
-/** 作業の人手(工兵の人員 × 戦力)。工兵のいない部隊・艦・航空隊は0 */
-export function engineerManpower(u: Unit, ctx: SimContext): number {
+/** 編制表の工兵の人員(工兵の部隊と常設の小隊の合計。携行する工兵資材の上限に使う) */
+export function toeEngineers(toe: Toe): number {
+  const s = toeEngineerSplit(toe);
+  return s.full + s.organic;
+}
+
+/**
+ * 作業の人手(工兵の人員 × 戦力)。task を渡せば、その作業に使える人手:常設の工兵小隊は、ルールパックの engineering.organic の
+ * tasks にない作業には使えず、使えるときも workMultiplier を掛ける。task を省けば、できる作業のある人手。工兵のいない部隊・艦・航空隊は0
+ */
+export function engineerManpower(u: Unit, ctx: SimContext, task?: EngineerTask): number {
   const toe = ctx.toes.toes[u.toe];
   if (!toe || toe.naval || toe.air || toe.ship) return 0;
-  return toeEngineers(toe) * Math.max(0, u.strength);
+  const { full, organic } = toeEngineerSplit(toe);
+  const o = ctx.rules.engineering?.organic;
+  const org = !o ? organic : task && !o.tasks.includes(task) ? 0 : organic * o.workMultiplier;
+  return (full + org) * Math.max(0, u.strength);
+}
+
+/** 工兵の部隊の人員がなく、常設の工兵小隊だけの部隊か(できる作業・線の長さが限られる) */
+export function onlyOrganicEngineers(u: Unit, ctx: SimContext): boolean {
+  const toe = ctx.toes.toes[u.toe];
+  if (!toe || !ctx.rules.engineering?.organic) return false;
+  const { full, organic } = toeEngineerSplit(toe);
+  return full <= 0 && organic > 0;
 }
 
 /** 工兵資材の携行の上限(トン) */
@@ -302,7 +332,7 @@ export function progressEngineering(args: {
       }
       const fire = underFire.has(u!.id) ? rules.underFireMultiplier : 1;
       const need = pontoonManHours(p, rules);
-      let step = Math.min(engineerManpower(u!, ctx) * hours * fire, need - p.doneManHours);
+      let step = Math.min(engineerManpower(u!, ctx, "bridge") * hours * fire, need - p.doneManHours);
       // 使い切る資材は、進んだ人時の割合で引く(足りなければその分しか進まない)
       const totalT = (rules.bridging.storesPer100mT * distance(p.a, p.b)) / 100;
       if (totalT > 0 && step > 0) {
@@ -349,7 +379,7 @@ export function progressEngineering(args: {
     const fire = underFire.has(u.id) ? rules.underFireMultiplier : 1;
     const d = rules.densities[o.density];
     if (w.kind === "breach") {
-      const workers = Math.min(engineerManpower(u, ctx), rules.breach.maxWorkers);
+      const workers = Math.min(engineerManpower(u, ctx, "breach"), rules.breach.maxWorkers);
       w.doneManHours = (w.doneManHours ?? 0) + workers * hours * fire;
       const need = rules.breach.manHours * d;
       if (w.doneManHours >= need) {
@@ -365,7 +395,7 @@ export function progressEngineering(args: {
       continue;
     }
     const len = obstacleLength(o);
-    let meters = ((engineerManpower(u, ctx) * hours * fire) / (spec.manHoursPer100m * d)) * 100;
+    let meters = ((engineerManpower(u, ctx, o.kind) * hours * fire) / (spec.manHoursPer100m * d)) * 100;
     meters = Math.min(meters, len - o.builtM);
     const perM = (spec.storesPer100mT * d) / 100;
     const cap = engineerCapacityT(u, ctx);

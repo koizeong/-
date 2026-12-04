@@ -17,6 +17,7 @@ import {
   builtEnd,
   engineerCapacityT,
   engineerManpower,
+  onlyOrganicEngineers,
   engineerStoresOf,
   nearestOnSegment,
   obstacleLength,
@@ -27,6 +28,7 @@ import {
   type Obstacle,
   type Pontoon,
 } from "./engineering.js";
+import type { EngineerTask } from "./engineering-rules.js";
 
 /** 工兵の司令部コマンド(指揮ポイントを使わない) */
 export const ENGINEER_COMMANDS = ["layMines", "buildObstacle", "continueObstacle", "breachObstacle", "bridgeRiver"] as const;
@@ -634,6 +636,22 @@ function engineerOrder(c: EngineerCommand): EngineerOrder {
   }
 }
 
+/** 工兵の命令の作業の種類(常設の工兵小隊にできるかを見る) */
+function engineerTaskOf(c: EngineerCommand, obstacles: readonly Obstacle[], pontoons: readonly Pontoon[]): EngineerTask | undefined {
+  switch (c.type) {
+    case "layMines":
+      return "minefield";
+    case "buildObstacle":
+      return c.obstacle;
+    case "bridgeRiver":
+      return "bridge";
+    case "breachObstacle":
+      return "breach";
+    case "continueObstacle":
+      return pontoons.some((p) => p.id === c.obstacleId) ? "bridge" : obstacles.find((o) => o.id === c.obstacleId)?.kind;
+  }
+}
+
 function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, obstacles: readonly Obstacle[], queued: readonly EngineerOrder[], ctx: SimContext, pontoons: readonly Pontoon[] = []): string | null {
   const rules = ctx.rules.engineering;
   if (!rules) return "この時代には工兵の作業がありません";
@@ -642,6 +660,10 @@ function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, 
   if (u.side !== c.side) return "自陣営の部隊ではありません";
   if (u.routed) return "潰走中の部隊は作業できません";
   if (engineerManpower(u, ctx) <= 0) return "工兵のいない部隊です";
+  // 常設の工兵小隊にできない作業(架橋・対戦車壕など)は、工兵の部隊(配属された工兵中隊を含む)だけ
+  const task = engineerTaskOf(c, obstacles, pontoons);
+  if (task && engineerManpower(u, ctx, task) <= 0) return "常設の工兵小隊ではできない作業です(工兵の部隊か、配属した工兵中隊が要ります)";
+  const organicOnly = onlyOrganicEngineers(u, ctx);
   if (queued.some((o) => o.unitId === c.unitId)) return "この部隊には、このターンもう作業を命じています";
   const inMap = (p: Vec2) => Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= 0 && p.y >= 0 && p.x <= ctx.terrain.widthM && p.y <= ctx.terrain.heightM;
   if (c.type === "layMines" || c.type === "buildObstacle") {
@@ -649,6 +671,7 @@ function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, 
     const len = Math.hypot(c.to.x - c.from.x, c.to.y - c.from.y);
     if (len < rules.minLengthM) return `${rules.minLengthM}m より長い線を選んでください`;
     if (len > rules.maxLengthM) return `1回に作れるのは ${rules.maxLengthM}m までです`;
+    if (organicOnly && rules.organic && len > rules.organic.maxLengthM) return `常設の工兵小隊が1回に作れるのは ${rules.organic.maxLengthM}m までです`;
     if (nearestOnSegment(u.pos, c.from, c.to).dist > rules.workRangeM) return `線から${rules.workRangeM}m以内の部隊に命じてください`;
     const spec = c.type === "layMines" ? workSpec("minefield", c.mines, rules) : workSpec(c.obstacle, undefined, rules);
     if (!spec) return "この時代には作れません";

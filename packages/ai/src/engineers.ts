@@ -46,6 +46,8 @@ const MINE_LENGTH_M = 800;
 const MINE_SPACING_M = 500;
 /** 作業の場所へ寄るとき、作業の届く距離からさらに詰める分(m) */
 const APPROACH_MARGIN_M = 150;
+/** 工兵の兵科でない部隊が足を止めて啓開する、すぐ前の障害物までの距離(m) */
+const HELPER_BREACH_M = 500;
 /** 道があっても、まっすぐの何倍より遠回りなら架橋する */
 const DETOUR_RATIO = 2.5;
 
@@ -56,7 +58,11 @@ export function engineerPlan(view: SideView, a: Assessment, ctx: SimContext): En
   const engineers = view.own
     .filter((u) => u.strength > 0 && !u.routed && u.branch === "engineer" && engineerManpower(u as never, ctx) > 0)
     .sort((p, q) => (p.id < q.id ? -1 : 1));
-  if (engineers.length === 0) return plan;
+  // 工兵の兵科でない部隊(常設の工兵小隊・配属した工兵中隊のある歩兵・機甲)は、すぐ前の知っている敵の障害物の啓開だけ
+  const helpers = view.own
+    .filter((u) => u.strength > 0 && !u.routed && u.branch !== "engineer" && engineerManpower(u as never, ctx, "breach") > 0)
+    .sort((p, q) => (p.id < q.id ? -1 : 1));
+  if (engineers.length === 0 && helpers.length === 0) return plan;
   const working = new Set((view.engineerWorks ?? []).map((w) => w.unitId));
   const known = (view.obstacles ?? []).filter((o) => o.side !== view.side && o.builtM > 0);
   const ownObstacles = (view.obstacles ?? []).filter((o) => o.side === view.side);
@@ -130,6 +136,19 @@ export function engineerPlan(view: SideView, a: Assessment, ctx: SimContext): En
     claimed.push(line.mid);
     if (nearestOnSegment(u.pos, line.from, line.to).dist <= rules.workRangeM - 50) order(u.id, { side: view.side, type: "layMines", unitId: u.id, from: line.from, to: line.to, mines: "mixed" });
     else approach(u.id, u.pos, line.mid);
+  }
+  for (const u of helpers) {
+    if (working.has(u.id)) {
+      plan.busy.add(u.id);
+      continue;
+    }
+    const breach = known
+      .map((o) => ({ o, hit: nearestOnSegment(u.pos, o.a, builtEnd(o)) }))
+      .filter(({ o, hit }) => hit.dist <= Math.min(rules.workRangeM - 50, HELPER_BREACH_M) && !o.lanes.some((l) => distance(l, hit.point) <= rules.breach.laneRadiusM * 2) && !claimed.some((c) => distance(c, hit.point) <= rules.breach.laneRadiusM * 2))
+      .sort((p, q) => p.hit.dist - q.hit.dist)[0];
+    if (!breach) continue;
+    claimed.push(breach.hit.point);
+    order(u.id, { side: view.side, type: "breachObstacle", unitId: u.id, obstacleId: breach.o.id, at: breach.hit.point });
   }
   return plan;
 }

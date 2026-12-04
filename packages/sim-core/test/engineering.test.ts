@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   createUnit,
+  customizeScenario,
   distributeSupply,
   emptyScenario,
   engineerCapacityT,
@@ -18,7 +20,7 @@ import {
   type SimContext,
   type Toe,
 } from "../src/index.js";
-import { ger, inf, unitOf, wideCtx, withoutFatigue } from "./helpers.js";
+import { ger, inf, loadPacks, unitOf, wideCtx, withoutFatigue } from "./helpers.js";
 
 /** 試験用の工兵大隊(3個中隊・1中隊200人。人時と資材を数えやすい形) */
 const ENGINEER_BN: Toe = {
@@ -263,5 +265,77 @@ describe("知っている敵の障害物を経路で避ける", () => {
     expect(routeCrossesKnownObstacle(u.pos, u.route, "us", stateContext(ctx, s))).toBe(true);
     const r = resolveTurn(s, [], ctx);
     expect(r.events.some((e) => e.type === "obstacleStruck")).toBe(false);
+  });
+});
+
+describe("常設の工兵小隊と工兵の配属(ユーザー判断 2026-12)", () => {
+  /** 歩兵連隊に常設の工兵小隊(40人)が1つ */
+  const INF_PIONEERS: Toe = {
+    name: "歩兵連隊(工兵小隊つき・試験)",
+    branch: "infantry",
+    armorRatio: 0,
+    supply: { ammoCapacityT: 20, fuelCapacityT: 0, fuelPerKmT: 0 },
+    elements: [
+      { name: "歩兵大隊", count: 3, hitPoints: 300, personnel: 800, weapons: [{ weapon: "small_arms", count: 10 }] },
+      { name: "工兵小隊", count: 1, hitPoints: 10, personnel: 40, engineer: true, weapons: [{ weapon: "small_arms", count: 1 }] },
+    ],
+    frontageM: 1500,
+    amphibious: false,
+  };
+  const pioCtx = (): SimContext => {
+    const c = engCtx();
+    return { ...c, toes: { ...c.toes, toes: { ...c.toes.toes, test_inf_pio: INF_PIONEERS } } };
+  };
+  const pio = (id: string, x: number, y: number) => inf(id, x, y, { toe: "test_inf_pio" });
+
+  it("期待挙動:常設の工兵小隊は、できる作業(地雷原・啓開など)にだけ、工兵大隊の人より遅い人手で働く", () => {
+    const ctx = pioCtx();
+    const o = ctx.rules.engineering!.organic!;
+    const u = unitOf(start(ctx, pio("p", 3000, 5000)), "p");
+    expect(engineerManpower(u, ctx, "minefield")).toBeCloseTo(40 * o.workMultiplier);
+    expect(engineerManpower(u, ctx, "bridge")).toBe(0);
+    expect(engineerManpower(u, ctx, "ditch")).toBe(0);
+    // 工兵大隊は作業を選ばない
+    const e = unitOf(start(ctx, eng("e", 3000, 5000)), "e");
+    expect(engineerManpower(e, ctx, "bridge")).toBe(600);
+  });
+
+  it("期待挙動:常設の工兵小隊だけの部隊は、対戦車壕・長い地雷原を命じても弾かれ、短い地雷原は敷ける", () => {
+    const ctx = pioCtx();
+    const s = start(ctx, pio("p", 3000, 5500));
+    const ditch: HqCommand = { side: "us", type: "buildObstacle", unitId: "p", obstacle: "ditch", from: { x: 2500, y: 5500 }, to: { x: 2700, y: 5500 } };
+    const r1 = resolveTurn(s, [], ctx, [ditch]);
+    expect(r1.rejectedHqCommands[0]?.reason).toContain("常設の工兵小隊ではできない");
+    const r2 = resolveTurn(s, [], ctx, [lay("p")]);
+    expect(r2.rejectedHqCommands[0]?.reason).toContain("常設の工兵小隊");
+    const r3 = resolveTurn(s, [], ctx, [lay("p", { from: { x: 2900, y: 5500 }, to: { x: 3150, y: 5500 } })]);
+    expect(r3.rejectedHqCommands).toEqual([]);
+    expect((r3.state.obstacles ?? []).length).toBe(1);
+  });
+});
+
+describe("工兵大隊の中隊の配属(装備編成のない作戦でも)", () => {
+  const file = () => JSON.parse(readFileSync(new URL("../../../data/scenarios/test-engineers.json", import.meta.url), "utf-8"));
+  it("期待挙動:工兵大隊の中隊を歩兵連隊に配属すると、その連隊は工兵の部隊と同じ作業(架橋)ができ、工兵大隊はその分小さくなる", () => {
+    const packs = loadPacks();
+    const def = file();
+    expect(def.customization ?? {}).toEqual({});
+    const r = customizeScenario(def, packs, "us", { version: 1, designs: {}, templates: {} }, {}, [{ from: "us-eng", element: 0, to: "us-inf1" }]);
+    if (!r.ok) throw new Error(r.errors.join("\n"));
+    const { ctx, units } = r.value.scenario;
+    const host = units.find((u) => u.id === "us-inf1")!;
+    const src = units.find((u) => u.id === "us-eng")!;
+    expect(engineerManpower(host, ctx, "bridge")).toBe(180);
+    expect(engineerManpower(src, ctx)).toBe(180 * 2 + 120);
+  });
+  it("期待挙動:装備編成のない作戦では、工兵でない部隊の配属や差し替えはできない。工兵の中隊は砲兵へは配属できない", () => {
+    const packs = loadPacks();
+    const empty = { version: 1 as const, designs: {}, templates: {} };
+    const tank = customizeScenario(file(), packs, "us", empty, {}, [{ from: "us-arm", element: 0, to: "us-inf1" }]);
+    expect(tank.ok).toBe(false);
+    const art = customizeScenario(file(), packs, "us", empty, {}, [{ from: "us-eng", element: 0, to: "us-art" }]);
+    expect(art.ok).toBe(false);
+    const over = customizeScenario(file(), packs, "us", empty, {}, [0, 0, 0].map(() => ({ from: "us-eng", element: 0, to: "us-inf1" })));
+    expect(over.ok).toBe(false);
   });
 });

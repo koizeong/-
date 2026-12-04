@@ -1017,12 +1017,15 @@ function EngineerCommands({ game }: { game: Game }) {
     ...(view.pontoons ?? []).filter((p) => p.side === info.mySide && !p.done && Math.hypot(u.pos.x - p.a.x, u.pos.y - p.a.y) <= rules.workRangeM).map((p) => ({ id: p.id, name: "浮橋" })),
   ].filter((x) => x.id !== working?.obstacleId);
   const knownEnemy = (view.obstacles ?? []).some((o) => o.side !== info.mySide && o.builtM > 0);
+  /** 常設の工兵小隊だけの部隊は、できる作業が限られる */
+  const can = (task: string) => !eng.organic || eng.organic.tasks.includes(task as never);
   const line = (work: "mines" | "wire" | "ditch" | "bridge") => game.setTargeting({ kind: "engineerLine", unitId: u.id, work, ...(work === "mines" ? { mines, density } : {}) });
   const off = queued;
   return (
     <div className="engineer" data-testid="engineer-commands">
       <p className="muted">
         工兵:{label(u.id)}・人手 {eng.manpower}人・工兵資材 {storesT.toFixed(1)}t / {eng.capacityT.toFixed(1)}t
+        {eng.organic ? `・常設の工兵小隊(地雷原・鉄条網・啓開・橋の爆破だけ、1回 ${eng.organic.maxLengthM}m まで)` : ""}
         {working ? `・${working.kind === "breach" ? "啓開" : working.kind === "bridge" ? "架橋" : "作業"}中(動かすと止まります)` : ""}
       </p>
       <div className="row">
@@ -1039,24 +1042,24 @@ function EngineerCommands({ game }: { game: Game }) {
         <button
           data-testid="eng-mines"
           onClick={() => line("mines")}
-          disabled={off || storesT <= 0}
+          disabled={off || storesT <= 0 || !can("minefield")}
           title={`地図で線の始めと終わりを押します(${rules.minLengthM}〜${rules.maxLengthM}m、部隊から ${rules.workRangeM / 1000}km 以内)。人手と時間で少しずつ出来、出来た分だけ効きます。工兵資材を使います。指揮ポイントは使いません。`}
         >
           地雷原を敷く
         </button>
       </div>
       <div className="row">
-        <button onClick={() => line("wire")} disabled={off || storesT <= 0} title="鉄条網:徒歩の部隊を止めます(損害はなし)。工兵資材を使います。">
+        <button onClick={() => line("wire")} disabled={off || storesT <= 0 || !can("wire")} title="鉄条網:徒歩の部隊を止めます(損害はなし)。工兵資材を使います。">
           鉄条網
         </button>
-        <button onClick={() => line("ditch")} disabled={off} title="対戦車壕:車両を長く止めます。資材は使いませんが、時間がかかります。">
+        <button onClick={() => line("ditch")} disabled={off || !can("ditch")} title={can("ditch") ? "対戦車壕:車両を長く止めます。資材は使いませんが、時間がかかります。" : "常設の工兵小隊ではできません(工兵の部隊か、配属した工兵中隊が要ります)"}>
           対戦車壕
         </button>
         {rules.bridgingMaxM !== undefined && (
           <button
             data-testid="eng-bridge"
             onClick={() => line("bridge")}
-            disabled={off}
+            disabled={off || !can("bridge")}
             title={`川・大河に浮橋を架けます。手前の岸(部隊から ${rules.workRangeM / 1000}km 以内)と向こう岸を押します(${rules.bridgingMaxM}m まで)。出来ると次のターンから行軍の道と補給路になります。${rules.bridgingStoresPer100mT ? `工兵資材を100mあたり${rules.bridgingStoresPer100mT}t使います。` : ""}爆破・空襲で落ちます。`}
           >
             架橋
@@ -1064,7 +1067,7 @@ function EngineerCommands({ game }: { game: Game }) {
         )}
         <button
           onClick={() => game.setTargeting({ kind: "breachObstacle", unitId: u.id })}
-          disabled={off || !knownEnemy}
+          disabled={off || !knownEnemy || !can("breach")}
           title="知っている敵の地雷原・障害物の上を押して、通路を1本開けます。通路の中は損害なく通れます。"
         >
           啓開

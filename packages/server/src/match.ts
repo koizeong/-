@@ -626,6 +626,14 @@ export function developmentInfo(scenario: LoadedScenario): DevelopmentInfo | nul
     branchNames: Object.fromEntries(Object.entries(ctx.branches.branches).map(([id, b]) => [id, b.name])),
     sides,
     formations: def.formations,
+    ...(ctx.rules.engineering?.attachment
+      ? {
+          engineer: {
+            ...ctx.rules.engineering.attachment,
+            units: Object.fromEntries(def.sides.map((s) => [s.id, def.units.filter((u) => u.side === s.id).map((u) => ({ id: u.id, toe: u.toe }))])),
+          },
+        }
+      : {}),
   };
 }
 

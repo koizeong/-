@@ -89,7 +89,10 @@ function customizeSides(
   const errors: string[] = [];
   for (const [side, c] of Object.entries(perSide)) {
     if (!def.customization[side]) {
-      errors.push(`陣営 "${side}" はこの作戦で部隊を差し替えられません`);
+      // 装備編成のない作戦でも、工兵の配属だけはできる(ユーザー判断 2026-12。配属は下で確かめる)
+      if (Object.keys(c.subs).length > 0 || Object.keys(c.bundle.designs ?? {}).length > 0 || Object.keys(c.bundle.templates ?? {}).length > 0) {
+        errors.push(`陣営 "${side}" はこの作戦で部隊を差し替えられません(工兵の配属だけができます)`);
+      }
       continue;
     }
     // テンプレートの元の編制表はシナリオの編制表だけ(相手の持ち込みを元にはできない)
@@ -113,33 +116,43 @@ function customizeSides(
   const budgets: Record<string, CustomizationBudget> = {};
   const startIds = new Set(def.units.map((u) => u.id));
   const att = dev.attachment;
+  /** 工兵の配属の決まり(工兵大隊の中隊を歩兵・機甲などへ。装備編成のない作戦でもできる) */
+  const engAtt = ctx.rules.engineering?.attachment;
   /** 配属を当てる。誤りがあれば errors に足して false */
   const attach = (list: readonly Attachment[], side: string, allowed: ReadonlySet<string>): boolean => {
     if (list.length === 0) return true;
-    if (!att) {
-      errors.push("このルールパックでは配属ができません");
-      return false;
-    }
     const n0 = errors.length;
     const current = (id: string) => toes.toes[toeOf.get(id) ?? placements.get(id)!.toe]!;
     const work = new Map<string, Toe>();
     const get = (id: string) => work.get(id) ?? structuredClone(current(id));
     const perHost = new Map<string, number>();
+    const perHostEng = new Map<string, number>();
     for (const [i, a] of list.entries()) {
       const where = `attachments.${i}(${a.from} → ${a.to})`;
       const pf = placements.get(a.from);
       const pt = placements.get(a.to);
-      if (!pf || !pt || pf.side !== side || pt.side !== side || !allowed.has(a.from) || !allowed.has(a.to)) {
-        errors.push(`${where}: 自陣営の、差し替えてよい部隊どうしでだけ配属できます`);
+      // 工兵の部隊からの配属は、装備編成で差し替えてよい部隊でなくてもできる
+      const engineer = !!engAtt && !!pf && ctx.toes.toes[toeOf.get(a.from) ?? pf.toe]?.branch === "engineer";
+      if (!pf || !pt || pf.side !== side || pt.side !== side || (!engineer && (!allowed.has(a.from) || !allowed.has(a.to)))) {
+        errors.push(`${where}: 自陣営の、差し替えてよい部隊どうしでだけ配属できます(工兵の部隊の中隊は、自陣営のどの部隊へも)`);
         continue;
       }
       if (!startIds.has(a.from) || !startIds.has(a.to) || a.from === a.to) {
         errors.push(`${where}: 初めからいる別の部隊どうしでだけ配属できます(増援は配属できません)`);
         continue;
       }
+      if (!engineer && !att) {
+        errors.push(`${where}: このルールパックでは配属ができません`);
+        continue;
+      }
       const src = get(a.from);
       const host = get(a.to);
-      if (!canAttachFrom(src, att) || !att.toBranches.includes(host.branch)) {
+      if (engineer) {
+        if (!engAtt!.toBranches.includes(host.branch)) {
+          errors.push(`${where}: 工兵の中隊は${ctx.branches.branches[host.branch]?.name ?? host.branch}へは配属できません`);
+          continue;
+        }
+      } else if (!canAttachFrom(src, att!) || !att!.toBranches.includes(host.branch)) {
         errors.push(`${where}: ${ctx.branches.branches[src.branch]?.name ?? src.branch}から${ctx.branches.branches[host.branch]?.name ?? host.branch}へは配属できません`);
         continue;
       }
@@ -148,12 +161,14 @@ function customizeSides(
         errors.push(`${where}: 配属に出せる中隊がありません`);
         continue;
       }
-      const n = (perHost.get(a.to) ?? 0) + 1;
-      if (n > att.maxPerHost) {
-        errors.push(`${where}: 1つの部隊に配属できるのは ${att.maxPerHost} 個中隊までです`);
+      const counter = engineer ? perHostEng : perHost;
+      const max = engineer ? engAtt!.maxPerHost : att!.maxPerHost;
+      const n = (counter.get(a.to) ?? 0) + 1;
+      if (n > max) {
+        errors.push(`${where}: 1つの部隊に配属できるのは${engineer ? "工兵の中隊を " : " "}${max} 個中隊までです`);
         continue;
       }
-      perHost.set(a.to, n);
+      counter.set(a.to, n);
       // 補給は中隊の耐久の割合だけ移す
       const share = e.hitPoints / src.elements.reduce((s, x) => s + x.count * x.hitPoints, 0);
       const moved = { ammoCapacityT: src.supply.ammoCapacityT * share, fuelCapacityT: src.supply.fuelCapacityT * share, fuelPerKmT: src.supply.fuelPerKmT * share };
@@ -203,6 +218,7 @@ function customizeSides(
     // 配属:差し替えの後の編制表から、中隊を移す
     const attached = attach(perSide[side]!.attachments ?? [], side, allowed);
     if (!attached) continue;
+    if (!def.customization[side]) continue;
     // 点数:差し替えてよい部隊の元の点数の合計 × 倍率が上限(配属は移すだけなので、合計はほぼ変わらない)
     const costOf = (toeId: string) => toeCost(toes.toes[toeId]!, weapons, dev.cost);
     let before = 0;

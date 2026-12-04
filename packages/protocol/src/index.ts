@@ -490,6 +490,10 @@ export interface DevelopmentInfo {
   sides: Record<string, { name: string; budgetMultiplier: number; units: { id: string; toe: string; reinforcementTurn?: number }[] }>;
   /** 上級部隊(階層の木) */
   formations: Record<string, { name: string; side: string; parent?: string | undefined; units: string[] }>;
+  /**
+   * 工兵の配属(ユーザー判断 2026-12。装備編成のない作戦でもできる):決まり(付けられる兵科・1部隊の上限)と、陣営ごとの初めからいる部隊
+   */
+  engineer?: { toBranches: string[]; maxPerHost: number; units: Record<string, { id: string; toe: string }[]> };
 }
 
 export type ClientMessage =
