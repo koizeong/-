@@ -3,6 +3,7 @@ import { seaPoint } from "./breakoff.js";
 import type { SimContext } from "./context.js";
 import { detectionLevel } from "./detection.js";
 import { canEngage } from "./identify.js";
+import { submerged } from "./sea/submarine.js";
 
 const withPower = (m: number | undefined) => (m === undefined ? {} : { powerOutMin: m });
 import { bearing, distance, type Vec2 } from "./geometry.js";
@@ -218,7 +219,8 @@ export function advanceTorpedoes(salvos: TorpedoSalvo[], units: readonly Unit[],
     const to = ahead(s.pos, s.heading, step);
     const w = ctx.weapons.weapons[s.weapon]!;
     for (const e of ships) {
-      if (e.side === s.side || s.passed.includes(e.id) || s.count <= 0) continue;
+      // 潜っている潜水艦の上は魚雷が通り過ぎる
+      if (e.side === s.side || s.passed.includes(e.id) || s.count <= 0 || submerged(e)) continue;
       // このステップに、斉射の先頭が艦の前後の位置を通り過ぎ、そのとき艦が扇の中にいれば判定する
       const { along, lateral } = alongTrack(e.pos, s.pos, s.heading);
       if (along <= 0 || along > step) continue;

@@ -4,6 +4,7 @@ import { isNaval, isShip } from "./naval.js";
 import type { Unit } from "./unit.js";
 import { distance } from "./geometry.js";
 import { stanceOf } from "./stance.js";
+import { submerged } from "./sea/submarine.js";
 
 /**
  * 見分け(海戦):電探の反応だけの艦(目では見えていない)は、敵か味方か・何の艦かを見分けるまで撃たない(砲も魚雷も)。
@@ -20,6 +21,8 @@ export function identifyMinutesNeeded(u: Unit, ctx: SimContext): number {
 export function canEngage(a: Unit, t: Unit, ctx: SimContext): boolean {
   // 戦闘配置についていない艦は撃てない
   if (a.unready && isNaval(t, ctx)) return false;
+  // 潜水艦:深深度からは何も撃てない。潜っている潜水艦は砲・魚雷では撃てない(爆雷だけ。sea/submarine.ts の stepAsw)
+  if (a.sub?.depth === "deep" || submerged(t)) return false;
   if (!ctx.rules.naval?.identification || !isShip(a, ctx) || !isNaval(t, ctx)) return true;
   if (t.revealed || detectionLevel(a, t, ctx) >= 2) return true;
   return (a.identifying?.[t.id] ?? 0) >= identifyMinutesNeeded(a, ctx);

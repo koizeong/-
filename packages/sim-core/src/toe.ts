@@ -113,7 +113,7 @@ export const ToeSchema = z.object({
    */
   ship: z
     .object({
-      type: z.enum(["battleship", "battlecruiser", "heavy_cruiser", "light_cruiser", "destroyer", "carrier", "light_carrier", "escort", "auxiliary"]),
+      type: z.enum(["battleship", "battlecruiser", "heavy_cruiser", "light_cruiser", "destroyer", "carrier", "light_carrier", "escort", "auxiliary", "submarine"]),
       displacementT: z.number().positive().optional(),
       /** 旋回の直径(m、全速で舵いっぱい)。省略はルールパックの艦種ごとの値(naval.motion.handling) */
       turnDiameterM: z.number().positive().optional(),
@@ -136,6 +136,13 @@ export const ToeSchema = z.object({
        * シナリオを読むとき、この艦を母艦にした航空隊「艦の ID~fp」を自動で載せる(シナリオに同じ ID があれば足さない)
        */
       floatplanes: z.object({ toe: z.string().min(1) }).optional(),
+      /**
+       * 潜水艦(type が submarine のとき。docs/research/submarines.md)。submergedKnots:水中の最大の速さ(ノット)、
+       * batteryHours:満充電で低速(lowKnots)のまま潜っていられる時間(時間)。速く走ると naval.submarines.battery.drainExponent の割合で早く減る
+       */
+      submarine: z.object({ submergedKnots: z.number().positive(), batteryHours: z.number().positive(), lowKnots: z.number().positive().default(3) }).optional(),
+      /** 対潜の装備(探信儀・聴音機と爆雷)。depthCharges:爆雷の攻撃(1回の散布)の回数 */
+      asw: z.object({ depthCharges: z.number().int().min(0) }).optional(),
       /** 地図の印に描く艦種の略号(省略は艦種から。艦種の決まりに合わない小艦艇=魚雷艇の PT など) */
       abbr: z.string().min(1).max(4).optional(),
       batteries: z

@@ -1,6 +1,7 @@
 import { expandLoadouts } from "./loadouts.js";
 import { autoCommanders, CommanderSchema } from "./commanders.js";
 import { z } from "zod";
+import { initialSubState } from "./sea/submarine.js";
 import type { BranchPack } from "./branch.js";
 import type { SimContext } from "./context.js";
 import type { Depot } from "./depot.js";
@@ -49,6 +50,8 @@ const UnitPlacementSchema = z.object({
   torpedoReloads: z.number().int().min(0).optional(),
   /** 艦の哨戒の点:巡航の速さで順に回り、最後の点の次は最初の点へ。命令を受けるとやめる(1隻ずつの艦の戦隊の旗艦・単独の艦) */
   patrol: z.array(z.object({ x: z.number(), y: z.number() })).min(1).optional(),
+  /** 潜水艦の始めの深さ(浮上・潜望鏡深度・深深度。省略は潜望鏡深度) */
+  subDepth: z.enum(["surface", "periscope", "deep"]).optional(),
   /** 艦が戦闘配置についていない(乗員が休んでいる警戒配備)。敵を見つけてから naval.battleStations の時間は撃てない */
   unready: z.boolean().optional(),
   /** 航空隊の基地:母艦(空母の戦隊の ID)か、陸の飛行場の位置。航空隊だけ */
@@ -414,6 +417,8 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
         ? { air: { ...(p.air.baseId !== undefined ? { baseId: p.air.baseId } : {}), ...(p.air.basePos ? { basePos: p.air.basePos } : {}), ...(field && fieldPos ? { basePos: fieldPos, airfield: { ...field } } : {}) } }
         : {}),
     });
+    if (toe.ship?.type === "submarine") u.sub = initialSubState(p.subDepth);
+    else if (p.subDepth !== undefined) errors.push(`${path}.subDepth: 潜水艦でない部隊に深さは書けません`);
     if (p.navalFormation !== undefined && (!toe.naval || !rules.naval || !(p.navalFormation in rules.naval.formations))) errors.push(`${path}.navalFormation: 陣形 "${p.navalFormation}" は使えません(艦艇の戦隊で、ルールパックの naval.formations にあるもの)`);
     if (!!p.air !== !!toe.air) errors.push(toe.air ? `${path}.air: 航空隊には基地(baseId か basePos)が要ります` : `${path}.air: 航空隊でない部隊に基地は書けません`);
     if (p.air && p.air.baseId === undefined && !p.air.basePos && !field) errors.push(`${path}.air: 基地(baseId・basePos・airfield)を書いてください`);

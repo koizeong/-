@@ -4,6 +4,7 @@ import { bearing, distance, normalizeBearing, type Vec2 } from "./geometry.js";
 import type { NavalFormation } from "./rulepack.js";
 import type { Toe } from "./toe.js";
 import type { Unit } from "./unit.js";
+import { submergedSpeedCapMps } from "./sea/submarine.js";
 
 /**
  * 海戦:艦艇の戦隊(編制表の naval)。戦隊1つが1部隊で、陣形(単縦陣・単横陣・輪形陣など。ルールパックの naval.formations)を持つ。
@@ -173,7 +174,7 @@ export function stationPoint(leader: Unit, k: number, n: number, ctx: Pick<SimCo
 export function shipTopSpeed(u: Unit, ctx: SimContext): number {
   const toe = ctx.toes.toes[u.toe]!;
   const flood = floodingSpeedMultiplier(u, ctx);
-  return (toe.speedMpm ?? 0) * shipSpeedMultiplier(u, ctx) * flood;
+  return Math.min(submergedSpeedCapMps(u, ctx) * 60, (toe.speedMpm ?? 0) * shipSpeedMultiplier(u, ctx) * flood);
 }
 
 /** 旗艦の命令(行き先・追撃・向き・速さ・陣形)を、次の旗艦に引き継ぐ */

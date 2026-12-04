@@ -500,6 +500,8 @@ export function launchEvents(before: ReadonlyMap<string, AirState["status"]>, un
 export function dropOrdnance(g: Unit, target: Unit, aa: number, units: readonly Unit[], ctx: SimContext, rng: Rng): GunneryResult {
   const o = ctx.rules.airGroups!.ordnance!;
   const out: GunneryResult = { hp: 0, hits: 0, penetrating: 0, fire: 0, flooding: 0, gunsLost: 0 };
+  // 深深度に潜った潜水艦には当たらない
+  if (target.sub?.depth === "deep") return out;
   const tToe = ctx.toes.toes[target.toe]!;
   const size = Math.pow((tToe.ship?.displacementT ?? 10000) / 10000, o.sizeExponent);
   const formation = navalFormationOf(target, ctx)?.airDamageTakenMultiplier ?? 1;
@@ -544,6 +546,7 @@ export function dropOrdnance(g: Unit, target: Unit, aa: number, units: readonly 
  * 兵装中・発艦待ちの隊を載せた空母は、当たると甲板の上の機が燃える
  */
 function dropOrdnanceSea(g: Unit, target: Unit, aa: number, units: readonly Unit[], ctx: SimContext, rng: Rng): number {
+  if (target.sub?.depth === "deep") return 0;
   const o = ctx.rules.airGroups!.ordnance!;
   const tToe = ctx.toes.toes[target.toe]!;
   const size = Math.pow((tToe.ship?.displacementT ?? 10000) / 10000, o.sizeExponent);

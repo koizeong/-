@@ -1,6 +1,7 @@
 import { SeaDamageSchema, SeaFireControlSchema } from "./sea/rules.js";
 import { AirOpsRulesSchema } from "./airops/rules.js";
 import { z } from "zod";
+import { SubmarineRulesSchema } from "./sea/submarine.js";
 import { EngineeringRulesSchema } from "./engineering-rules.js";
 
 /**
@@ -1402,6 +1403,8 @@ export const NavalRulesSchema = z
      * (サボ島沖でキャンベラは1発も撃てずに航行不能、北方部隊は南の砲声を味方の撃ち合いと思った)。省略は使わない
      */
     battleStations: z.object({ minutes: z.number().min(0), notes: z.string().optional() }).optional(),
+    /** 潜水艦の深さ・電池・探知と、簡単な対潜戦(sea/submarine.ts、docs/research/submarines.md)。省略は潜水艦を使わない */
+    submarines: SubmarineRulesSchema.optional(),
     identification: z.object({ minutes: z.number().min(0), byTraining: z.record(z.string(), z.number().min(0)).default({}) }).optional(),
     sighting: z
       .object({

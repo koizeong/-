@@ -4,6 +4,7 @@ import type { IntelState } from "../intel.js";
 import { isShip } from "../naval.js";
 import type { Unit } from "../unit.js";
 import type { SeaBand, SeaOrder, SeaReaction, SeaSpeed } from "./orders.js";
+import { orderDepth } from "./submarine.js";
 
 /**
  * 戦隊の状態(docs/naval-design.md の2・3)。命令の中身と、先頭の艦の航跡を持つ。
@@ -252,6 +253,7 @@ export function applySeaOrders(
     if (o.torpedoes) sq.torpedoes = o.torpedoes;
     if (o.smoke !== undefined) sq.smoke = o.smoke;
     if (o.evade !== undefined) sq.evade = o.evade;
+    if (o.depth) for (const u of squadronMembers(sq, byId)) orderDepth(u, o.depth, ctx);
     for (const id of o.detach ?? []) detachShip(squadrons, o.squadron, id, byId, ctx);
     for (const id of o.rejoin ?? []) {
       const own = squadrons[id];

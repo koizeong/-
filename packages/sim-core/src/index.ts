@@ -63,6 +63,7 @@ export * from "./sea/damage.js";
 export * from "./sea/gunnery.js";
 export * from "./sea/rules.js";
 export * from "./sea/taskforce.js";
+export * from "./sea/submarine.js";
 export * from "./airops/rules.js";
 export * from "./airops/plan.js";
 export * from "./airops/day.js";

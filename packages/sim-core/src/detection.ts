@@ -2,6 +2,7 @@ import { smokeVisionMultiplier } from "./blackpowder.js";
 import { commanderEffect } from "./commanders.js";
 import { isAirborne, isAirGroup } from "./air-groups.js";
 import { isNaval, isShip } from "./naval.js";
+import { subSignature, submerged } from "./sea/submarine.js";
 import { trainingOf } from "./training.js";
 import { armorNow } from "./armor.js";
 import { unitClosestPoints } from "./frontage.js";
@@ -56,6 +57,7 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
     stanceSignature(target, ctx) *
     (isInfiltrating(target, ctx) ? rules.night.infiltration.signatureMultiplier : 1) *
     shipSighting(observer, target, ctx, !!obsAir) *
+    subSignature(target, ctx) *
     // 黒色火薬の硝煙(見る側・見られる側の煙の多いほう)
     smokeVisionMultiplier(observer, target, ctx),
   );
@@ -149,6 +151,13 @@ export function isInfiltrating(u: Unit, ctx: SimContext): boolean {
 }
 
 export function detectionLevel(observer: Unit, target: Unit, ctx: SimContext): DetectionLevel {
+  // 潜水艦:潜っていれば電探では見えず、深深度は目でも見えない。探信儀で探知したか、雷撃で知られた陣営には位置が分かる
+  if (target.sub && observer.side !== target.side) {
+    const known: DetectionLevel = target.sub.known?.includes(observer.side) ? 1 : 0;
+    if (submerged(target)) return Math.max(known, target.sub.depth === "periscope" ? visualLevel(observer, target, ctx) : 0) as DetectionLevel;
+  }
+  // 潜っている潜水艦からは、潜望鏡深度なら目で(電探なし)、深深度なら何も見えない(聴音で分かることは入れない)
+  if (submerged(observer)) return observer.sub!.depth === "periscope" ? visualLevel(observer, target, ctx) : 0;
   // 航空隊:基地で待っている間は見つけられず、見張りもしない(母艦・飛行場が見張る)
   const tAir = isAirGroup(target, ctx);
   if (tAir && !isAirborne(target)) return 0;

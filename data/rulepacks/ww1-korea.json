@@ -1478,6 +1478,17 @@
       "notes": "戦闘配置:シナリオで unready の艦(警戒配備で乗員の半分が休んでいる)は、自分で敵の艦を目で見つけるか当たってから、標準の練度で8分(電探の反応だけでは気づかない。それまでは命令も受けず哨戒を続ける。北方部隊にはパターソンの警報が届かなかった)(練度の火力の倍率で割る)は砲も魚雷も撃てない。サボ島沖の連合の艦は警戒配備 II で、キャンベラは1発も撃てずに航行不能、北方部隊は照らされてから撃ち始めるまで数分かかった。数値は仮置き TODO(要裏取り):出典候補は米海軍大学校の分析(1950)、Loxton『The Shame of Savo』",
       "minutes": 8
     },
+    "submarines": {
+      "notes": "潜水艦(docs/research/submarines.md)。深さは浮上・潜望鏡深度・深深度。潜っている間は電池を使い(低速を1として速さの比の2乗で減る)、浮上して充電する。対潜戦はユーザー判断で簡単に:対潜の艦(編制表の ship.asw)は探信儀の届く距離の内で 15 ノット以下なら1分ごとに確率で探知し、位置の分かった潜水艦に近ければ爆雷で攻める。1回の攻撃の撃沈の見込み 3% は1942年初めの米海軍の記録(ASW-51 の要約)から。探信儀の届く距離は最大約 3,200m を、見張りの幕の中のふつうの距離として 2,000m に。ほかはすべて仮置き。TODO(要裏取り):出典候補は ASW-51、田辺弥八の手記(USNI Proceedings 1963年5月)、NavWeaps の米の対潜兵器",
+      "diveMinutes": 1,
+      "deepMinutes": 2,
+      "periscopeSignature": 0.1,
+      "surfacedSignature": 0.5,
+      "battery": {"drainExponent": 2, "rechargeHours": 6, "deepBelow": 0.05},
+      "sonar": {"rangeM": 2000, "maxKnots": 15, "chancePerMin": 0.15, "deepMultiplier": 0.6, "contactMinutes": 10},
+      "revealMinutes": 10,
+      "depthCharge": {"attackRangeM": 600, "intervalMinutes": 5, "kill": 0.03, "damage": 0.25, "damageStrength": 0.15, "surfaceAfter": 3, "deepMultiplier": 0.7}
+    },
     "identification": {
       "notes": "見分け:電探の反応だけの艦(目では見えず、撃ってもこない)は、追って見分けるまで砲も魚雷も撃たない。標準の練度で4分(タサファロンガ沖で米の駆逐艦が雷撃の許可を待った2〜4分から。仮置き。TODO(要裏取り):出典候補は NHHC H-Gram 013、Morison 5巻)。味方撃ちは作らず、この待ち時間で表す",
       "minutes": 4,

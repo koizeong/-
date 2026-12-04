@@ -1,4 +1,5 @@
 import type { Hull } from "./sea/damage.js";
+import type { AswState, SubState } from "./sea/submarine.js";
 import type { Vec2 } from "./geometry.js";
 import type { ConditionalOrder } from "./orders.js";
 import type { RoutePoint } from "./pathfinding.js";
@@ -154,6 +155,10 @@ export interface Unit {
   /** 雷撃して反転を命じられている(撃ったら敵から離れる。OrderBody.torpedoTurnAway) */
   torpedoTurnAway?: boolean;
   combing?: { salvoId: string; untilSec: number; heading: number };
+  /** 潜水艦の深さ・電池・知られている陣営(sea/submarine.ts。編制表の ship.type が submarine の艦) */
+  sub?: SubState;
+  /** 対潜の艦の残りの爆雷の攻撃と、次に攻撃できる時刻(初めて攻撃するときに付く) */
+  asw?: AswState;
 }
 
 /** 航空隊の様子。母艦(艦艇の戦隊)か陸の飛行場を基地にする */
@@ -295,6 +300,8 @@ export function cloneUnit(u: Unit): Unit {
     ...(u.unready ? { unready: { ...u.unready } } : {}),
     ...(u.patrol ? { patrol: { points: u.patrol.points.map((p) => ({ ...p })), next: u.patrol.next } } : {}),
     ...(u.combing ? { combing: structuredClone(u.combing) } : {}),
+    ...(u.sub ? { sub: { ...u.sub, contact: { ...u.sub.contact } } } : {}),
+    ...(u.asw ? { asw: { ...u.asw } } : {}),
     ...(u.shells ? { shells: Object.fromEntries(Object.entries(u.shells).map(([k, v]) => [k, { ...v }])) } : {}),
   };
 }

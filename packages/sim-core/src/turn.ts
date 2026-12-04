@@ -15,6 +15,7 @@ import { applySeaOrders, ensureSquadrons, seaBreakOff, seaReactions, seaUpkeep, 
 import { maxSpeedMps, stepSquadrons } from "./sea/motion.js";
 import { applyTaskForceOrders, ensureTaskForces, stepTaskForces, type TaskForceEvent, type TaskForces } from "./sea/taskforce.js";
 import { seaGunnery } from "./sea/gunnery.js";
+import { initialSubState, refreshSubContacts, revealSubmarine, stepAsw, stepSubmarine, type AswEvent, type SubDepth } from "./sea/submarine.js";
 import { applyTorpedo, gunsLeft, stepHull, type DamageEvent } from "./sea/damage.js";
 import { sideOf as seaSideOf, squadronMembers, squadronOfShip } from "./sea/squadron.js";
 import type { SeaOrder } from "./sea/orders.js";
@@ -309,6 +310,10 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "shipLostRetiring" }
   /** 自沈した */
   | { t: number; unitId: string; type: "shipScuttled" }
+  /** 潜水艦の深さが変わった(forced:電池が尽きた・爆雷の損傷で浮上した) */
+  | { t: number; unitId: string; type: "subDepth"; from: SubDepth; to: SubDepth; forced?: "battery" | "damage" }
+  /** 潜水艦が対潜の艦(by)に探知された・爆雷の攻撃を受けた(unitId は潜水艦) */
+  | AswEvent
   /** 姿勢の効果が切れた(強襲の息切れ) */
   | { t: number; unitId: string; type: "stanceSpent"; stance: string }
   /** ターン終了時の補給で受け取った量(トン) */
@@ -1314,6 +1319,7 @@ export function resolveTurn(
   };
 
   for (const u of units) record(u, t0);
+  refreshSubContacts(units, t0);
   react(t0, detect(t0));
 
   /** 直接射撃。全員がステップ時点の状態で同時に撃ち、まとめて適用する */
@@ -1450,6 +1456,9 @@ export function resolveTurn(
     torpedoes.push(...launch.salvos);
     for (const l of launch.launched) {
       events.push({ t, unitId: l.unitId, type: "torpedoLaunched", count: l.count, at: { ...l.aim } });
+      // 潜水艦は雷跡と発射の位置から、敵に位置を知られる
+      const lu = byId.get(l.unitId)!;
+      if (lu.sub) revealSubmarine(lu, sidesOf(units).filter((x) => x !== lu.side), t, ctx);
       (navalTally[byId.get(l.unitId)!.side] ??= emptyNavalTally()).torpedoes += l.count;
     }
     for (const sp of spotTorpedoes(torpedoes, units, t, ctx)) events.push({ t, unitId: sp.unitId, type: "torpedoEvaded" });
@@ -1799,6 +1808,25 @@ export function resolveTurn(
       if (v) v.morale = Math.max(0, v.morale - loss);
     }
     breachShock.clear();
+    // 潜水艦:深さ・電池と、対潜の艦の探知・爆雷(sea/submarine.ts)
+    if (ctx.rules.naval?.submarines) {
+      for (const u of units) {
+        if (!u.sub || u.strength <= 0) continue;
+        const d = stepSubmarine(u, ctx.stepSeconds, ctx);
+        if (d) events.push({ t: tEnd, unitId: u.id, type: "subDepth", from: d.from, to: d.to, ...(d.forced ? { forced: d.forced } : {}) });
+      }
+      // 攻撃の出来事(depthChargeAttack)のすぐ後に、受けた潜水艦の出来事(depthCharged)が続く。戦果はその対潜の艦へ
+      let hunter: string | undefined;
+      for (const e of stepAsw(units, tEnd, ctx.stepSeconds, ctx, rng)) {
+        events.push(e);
+        if (e.type === "depthChargeAttack") hunter = e.unitId;
+        else if (e.type === "depthCharged" && e.result !== "miss") {
+          hitThisTurn.add(e.unitId);
+          if (hunter) stepHints.push({ a: hunter, t: e.unitId, w: 1 });
+        }
+      }
+      refreshSubContacts(units, tEnd);
+    }
     react(tEnd, detect(tEnd));
     photograph(s, tEnd);
     scout(s, tEnd);
@@ -2458,7 +2486,7 @@ export function resolveTurn(
   for (const r of ctx.scenario.reinforcements.filter((x) => boundary && x.turn === state.turn + 1)) {
     forceTotals[r.side] = (forceTotals[r.side] ?? 0) + toeHitPoints(ctx.toes.toes[r.toe]!) * (r.strength ?? 1);
     survivors.push(
-      createUnit({
+      withSub(createUnit({
         id: r.id,
         side: r.side,
         branch: r.branch ?? ctx.toes.toes[r.toe]!.branch,
@@ -2473,7 +2501,7 @@ export function resolveTurn(
         ...(r.indirectAmmo !== undefined ? { indirectAmmo: r.indirectAmmo } : {}),
         ...(r.fuel !== undefined ? { fuel: r.fuel } : {}),
         ...(r.fatigue !== undefined ? { fatigue: r.fatigue } : {}),
-      }),
+      }), ctx),
     );
     events.push({ t: tTurnEnd, unitId: r.id, type: "reinforced" });
   }
@@ -2773,4 +2801,10 @@ function decideResult(base: VictoryResult, sides: readonly string[], wiped: read
   const reason = losers.some((s) => retreated.has(s)) ? "retreat" : "annihilation";
   if (losers.length >= sides.length) return { ...base, winner: null, level: "draw", reason };
   return { ...base, winner: sides.find((s) => !losers.includes(s))!, level: "decisive", reason };
+}
+
+/** 潜水艦の増援には深さと電池の状態を付ける */
+function withSub(u: Unit, ctx: SimContext): Unit {
+  if (ctx.toes.toes[u.toe]?.ship?.type === "submarine") u.sub = initialSubState();
+  return u;
 }

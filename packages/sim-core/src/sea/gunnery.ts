@@ -3,6 +3,7 @@ import { detectionLevel, detectionRange } from "../detection.js";
 import { distance } from "../geometry.js";
 import { lookup, shellsOf } from "../gunnery.js";
 import { canEngage } from "../identify.js";
+import { submerged } from "./submarine.js";
 import { isShip, navalArc } from "../naval.js";
 import type { Rng } from "../rng.js";
 import { trainingOf } from "../training.js";
@@ -83,6 +84,8 @@ export function seaGunnery(inp: SeaGunneryInput): { shots: SeaShot[]; hits: SeaH
   type Plan = { a: Unit; weapon: string; target: Unit; d: number; bearing: number };
   const plans: Plan[] = [];
   for (const a of ships) {
+    // 潜っている潜水艦は砲を撃てない(浮上してから)
+    if (submerged(a)) continue;
     const sq = sqOf(a);
     const hold = sq?.fire === "hold";
     // 帯に入ってから:交戦の距離の帯の外の艦には、撃ってきて位置の分かった艦にだけ撃ち返す
