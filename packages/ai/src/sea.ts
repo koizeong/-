@@ -80,8 +80,10 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
   const onStation = new Set(useTaskForces ? Object.values(view.taskForces ?? {}).flatMap((tf) => (tf.side === view.side && tf.disposition ? Object.keys(tf.members) : [])) : []);
   const squadrons = view.squadrons ?? {};
   const night = view.phase === "night" || !!view.dark;
-  const enemyShips = view.contacts.filter((c) => c.branch === "naval" && c.currentLevel > 0 && !c.destroyed);
-  const recent = view.contacts.filter((c) => c.branch === "naval" && !c.destroyed && (c.currentLevel > 0 || view.time - c.lastSeenTime <= RECENT_S));
+  // 潜水艦の接触は水上の戦いの相手から外し、対潜の艦が別に追う(subHunt)
+  const enemyShips = view.contacts.filter((c) => c.branch === "naval" && c.currentLevel > 0 && !c.destroyed && c.shipType !== "submarine");
+  const recent = view.contacts.filter((c) => c.branch === "naval" && !c.destroyed && c.shipType !== "submarine" && (c.currentLevel > 0 || view.time - c.lastSeenTime <= RECENT_S));
+  const enemySubs = view.contacts.filter((c) => c.shipType === "submarine" && !c.destroyed && view.time - c.lastSeenTime <= SUB_HUNT_S);
   const carriers = Object.entries(squadrons).filter(([, sq]) => members(sq, view).some((u) => ctx.toes.toes[u.toe]?.carrier));
   const withdraw = ctx.scenario.withdrawBy.find((w) => w.side === view.side && view.turn >= w.fromTurn);
   const urgency = ctx.scenario.victory[view.side]?.urgency ?? 0;
@@ -93,6 +95,12 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
     const ms = members(sq, view);
     const lead = ms[0];
     if (!lead || (lead.unready && !lead.unready.alarmed)) continue;
+    // 潜水艦の戦隊は別の決め方(subOrders)
+    if (ms.every((u) => u.sub)) {
+      const so = subOrders(id, sq, ms, enemyShips, view, ctx);
+      if (so) out.push(so);
+      continue;
+    }
     const o: SeaOrder = { squadron: id };
     const set = <K extends keyof SeaOrder>(k: K, v: SeaOrder[K]) => {
       o[k] = v;
@@ -165,6 +173,16 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
       speed("flank");
       flag("smoke", true);
       flag("evade", false);
+    } else if (subHunt(ms, enemySubs, nearest, at, ctx)) {
+      // 対潜:近くで知られた潜水艦の位置へ、探信儀の使える速さで向かう(着けば爆雷の攻撃はエンジンが自動でする)
+      const sub = subHunt(ms, enemySubs, nearest, at, ctx)!;
+      if (!sq.toward || distance(sq.toward, sub.pos) > 300 || sq.engage) {
+        set("toward", { x: sub.pos.x, y: sub.pos.y });
+        if (sq.engage) set("engage", null);
+      }
+      speed(distance(sub.pos, at) > 4000 ? "battle" : "slow");
+      flag("smoke", false);
+      flag("evade", false);
     } else if (nearest && (!carriers.length || distance(nearest.pos, at) <= ESCORT_ENGAGE_M)) {
       // 交戦:距離の帯をエンジンに任せる
       want("line_ahead");
@@ -194,6 +212,10 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
       speed(closeMax > 0 && tgt && distance(tgt.pos, at) > closeMax ? "flank" : "battle");
       flag("smoke", false);
       flag("evade", false);
+    } else if (sq.patrol && ms.some((u) => ctx.toes.toes[u.toe]?.ship?.asw)) {
+      // 対潜の警戒の幕:哨戒の点を回る対潜の艦は、探信儀の使える微速で回る(哨戒は命令しない限り続く)
+      speed("slow");
+      flag("smoke", false);
     } else {
       flag("smoke", false);
       const hunt = recent
@@ -230,6 +252,79 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
     if (Object.keys(o).length > 1) out.push(o);
   }
   return out;
+}
+
+/** 潜水艦の接触を追う古さの上限(秒)と、対潜の艦が追いに出る距離(m) */
+const SUB_HUNT_S = 1800;
+const SUB_HUNT_M = 12000;
+/** 水上の敵がこの距離(m)の内にいれば、潜水艦を追わず水上の戦いをする */
+const SUB_HUNT_SURFACE_M = 25000;
+/** 潜水艦の AI:電池がこれを下回れば敵から離れて浮上し充電する。敵の艦がこの距離(m)の内なら浮上しない */
+const SUB_RECHARGE_BELOW = 0.3;
+const SUB_SURFACE_CLEAR_M = 25000;
+/** 潜水艦が狙う敵の艦の重み(大きな艦ほど) */
+const SUB_TARGET_WEIGHT: Record<string, number> = { carrier: 10, battleship: 8, battlecruiser: 7, light_carrier: 6, heavy_cruiser: 4, light_cruiser: 3, auxiliary: 2, destroyer: 1, escort: 0.5 };
+
+/** 対潜の艦を持つ水上の戦隊が追う潜水艦(水上の敵が近くにいなければ、いちばん近い知られた潜水艦) */
+function subHunt(ms: readonly Own[], subs: readonly Contact[], nearest: Contact | undefined, at: Vec2, ctx: SimContext): Contact | undefined {
+  if (subs.length === 0 || !ms.some((u) => ctx.toes.toes[u.toe]?.ship?.asw && (u.asw?.left ?? 1) > 0)) return undefined;
+  if (nearest && distance(nearest.pos, at) <= SUB_HUNT_SURFACE_M) return undefined;
+  return [...subs].filter((c) => distance(c.pos, at) <= SUB_HUNT_M).sort((p, q) => distance(p.pos, at) - distance(q.pos, at) || (p.contactId < q.contactId ? -1 : 1))[0];
+}
+
+/**
+ * 潜水艦の戦隊の AI(docs/research/submarines.md の4):
+ * - 位置を知られた(撃った・探知された)・魚雷を撃ち尽くした・次発装填中なら、深深度に潜って低速で敵から離れる
+ * - 電池が減り、近くに敵の艦がいなければ、浮上して敵から離れ充電する
+ * - 見えている敵の大きな艦があれば、潜望鏡深度で雷撃の距離まで詰め、撃ったら反転する(砲は撃たない)
+ * - 敵が見えなければ、潜望鏡深度で微速の待ち伏せ(電池を使い過ぎない)
+ */
+function subOrders(id: string, sq: SquadronState, ms: readonly Own[], enemyShips: readonly Contact[], view: SideView, ctx: SimContext): SeaOrder | null {
+  const o: SeaOrder = { squadron: id };
+  const at = centroid(ms);
+  const battery = Math.min(...ms.map((u) => u.sub!.battery));
+  const depthNow = ms[0]!.sub!.target;
+  const known = ms.some((u) => Object.entries(u.sub!.contact).some(([side, until]) => side !== view.side && until >= view.time));
+  const loaded = ms.some((x) => !torpedoesSpent(x, ctx) && (!x.torpedoLoad || x.torpedoLoad.readyAt <= view.time));
+  const nearest = [...enemyShips].sort((p, q) => distance(p.pos, at) - distance(q.pos, at) || (p.contactId < q.contactId ? -1 : 1))[0];
+  const reach = torpedoReach(ms, ctx);
+  const depth = (d: NonNullable<SeaOrder["depth"]>) => {
+    if (depthNow !== d) o.depth = d;
+  };
+  const speed = (v: SeaOrder["speed"]) => {
+    if (sq.speed !== v) o.speed = v;
+  };
+  const away = (from: Vec2) => {
+    const p = retreatPoint(at, from, RETIRE_STEP_M, ctx);
+    if (p && (!sq.toward || distance(sq.toward, p) > REAIM_M)) o.toward = p;
+    if (sq.engage) o.engage = null;
+  };
+  if (sq.fire !== "hold") o.fire = "hold";
+  if (known || !loaded) {
+    // 撃った・見つかった:深く潜って低速で離れる
+    depth(battery >= (ctx.rules.naval?.submarines?.battery.deepBelow ?? 0.05) ? "deep" : "periscope");
+    speed("slow");
+    if (nearest) away(nearest.pos);
+  } else if (battery < SUB_RECHARGE_BELOW && (!nearest || distance(nearest.pos, at) > SUB_SURFACE_CLEAR_M)) {
+    depth("surface");
+    speed("cruise");
+    if (nearest) away(nearest.pos);
+  } else if (nearest && reach > 0) {
+    // 雷撃:いちばん大きな(重みの大きい)敵の艦を、近いほうを先に
+    const target = [...enemyShips].sort(
+      (p, q) => (SUB_TARGET_WEIGHT[q.shipType ?? ""] ?? 1) - (SUB_TARGET_WEIGHT[p.shipType ?? ""] ?? 1) || distance(p.pos, at) - distance(q.pos, at) || (p.contactId < q.contactId ? -1 : 1),
+    )[0]!;
+    depth("periscope");
+    const band = { minM: reach * 0.1, maxM: reach * 0.3 };
+    if (!sq.engage || sq.engage.target !== target.contactId || JSON.stringify(sq.engage.band) !== JSON.stringify(band)) o.engage = { target: target.contactId, band };
+    if (sq.torpedoes !== "turnAway") o.torpedoes = "turnAway";
+    speed("battle");
+  } else {
+    // 待ち伏せ
+    depth("periscope");
+    speed("slow");
+  }
+  return Object.keys(o).length > 1 ? o : null;
 }
 
 /**

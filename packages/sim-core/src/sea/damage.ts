@@ -62,8 +62,9 @@ export function newHull(): Hull {
   return { structure: 0, floodPort: 0, floodStbd: 0, leakPort: 0, leakStbd: 0, fire: 0, gunsOut: {}, director: 0, engine: 0, bow: 0 };
 }
 
+/** 艦の損害の内訳。初めて当たったときに作る。始めから傷ついていた艦(シナリオの strength・戦役の持ち越し)は、失った戦力を構造の損害として持つ */
 export function hullOf(u: Unit): Hull {
-  return (u.hull ??= newHull());
+  return (u.hull ??= { ...newHull(), structure: Math.max(0, Math.min(1, 1 - u.strength)) });
 }
 
 export function flood(h: Hull): number {

@@ -157,6 +157,8 @@ export interface Unit {
   combing?: { salvoId: string; untilSec: number; heading: number };
   /** 潜水艦の深さ・電池・知られている陣営(sea/submarine.ts。編制表の ship.type が submarine の艦) */
   sub?: SubState;
+  /** 艦の速さの上限(m/秒。曳航中など。シナリオの maxSpeedKnots) */
+  maxSpeedMps?: number;
   /** 対潜の艦の残りの爆雷の攻撃と、次に攻撃できる時刻(初めて攻撃するときに付く) */
   asw?: AswState;
 }

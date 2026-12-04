@@ -111,6 +111,7 @@ WEAPONS = {
     "uk_21in": w("21in Mk VII 魚雷(1射線)", [(4000, 90), (9000, 50)], armored=1.0, ammo=0.00025, torpedo=True),
     "us_mk8": w("Mk8 魚雷 21in(平甲板の旧式駆逐艦・1射線)", [(4000, 60), (10000, 25)], armored=1.0, ammo=0.00025, torpedo=True),
     "nl_53cm": w("53.3cm 魚雷(オランダの駆逐艦・1射線)", [(4000, 80), (9000, 45)], armored=1.0, ammo=0.00025, torpedo=True),
+    "jp_type89_sub": w("八九式魚雷 53cm(潜水艦・1射線)", [(3000, 90), (5500, 60)], armored=1.0, ammo=0.00025, torpedo=True),
 }
 
 SUPPLY = {"ammoCapacityT": 50, "fuelCapacityT": 400, "fuelPerKmT": 0.3}
@@ -342,6 +343,22 @@ FLOATPLANES = {
 for k, fp in FLOATPLANES.items():
     TOES[k]["ship"]["floatplanes"] = {"toe": fp}
 
+# ---- 潜水艦(docs/research/submarines.md の2)----
+# 海大六型a(伊168):水上 23 ノット・水中 8.2 ノット・3 ノットで 65 浬(約22時間)・基準排水量 1,400 トン・発射管6(艦首4・艦尾2)・魚雷14本(中:Navypedia・Wikipedia)。
+# 艦首の発射管は斜進の調定で横の目標にも撃てるとみて片舷 4(仮置き)。10cm 砲1門は載せていない(水上の砲戦はしない。TODO(要裏取り))。
+# 次発装填は1回(14本 ÷ 6門。戦いの間に装填できるのは1回とみる。仮置き)
+TOES["jp-ss-kaidai6a"] = ship("海大六型a 潜水艦(伊168 ほか)", "submarine", 1400, 23.0, [b("jp_type89_sub", 6, 4, 4, 2)], aa=0, reloads=1,
+    note=f"水中の速さ・電池は Navypedia・Wikipedia の要約。艦首の発射管を横へ撃てる数・砲は {TOD}")
+TOES["jp-ss-kaidai6a"]["ship"]["submarine"] = {"submergedKnots": 8.2, "batteryHours": 22, "lowKnots": 3}
+
+# 爆雷(対潜戦は簡単に:docs/research/submarines.md の3)。depthCharges は1回の攻撃(1つの散布)の数。
+# 1942年の米の駆逐艦は艦尾の投下軌条2条と K 砲で、1回の散布に5〜9発、積むのは数十発とみて6回(仮置き)。日本の駆逐艦は少なめに4回(仮置き)。
+# TODO(要裏取り):出典候補は NavWeaps の米の対潜兵器の頁、Friedman『U.S. Destroyers』、ASW-51、日本は Jentschura ほか
+DEPTH_CHARGE_ATTACKS = {"us": 6, "jp": 4, "au": 4, "uk": 5, "nl": 3}
+for k, t in TOES.items():
+    if t.get("ship", {}).get("type") in ("destroyer", "escort"):
+        t["ship"]["asw"] = {"depthCharges": DEPTH_CHARGE_ATTACKS[k.split("-")[0]]}
+
 # 日本の艦級(空母を除く水上艦)に夜の見張りを付ける
 for k, t in TOES.items():
     if k.startswith("jp-") and "ship" in t:
@@ -364,6 +381,8 @@ TORPEDO_RUN = {
     "uk_21in": (33, 14600, 340, 0.85),
     "us_mk8": (27, 11400, 210, 0.6),
     "nl_53cm": (39, 4000, 250, 0.8),
+    # 八九式(潜水艦):45 ノットで 5,500m・炸薬 300kg(中:NavWeaps の要約)。当たって爆発する割合は仮置き
+    "jp_type89_sub": (45, 5500, 300, 0.85),
 }
 for k, (kn, rng_m, kg, rel) in TORPEDO_RUN.items():
     WEAPONS[k]["torpedoRun"] = {"speedMpm": round(kn * KN), "rangeM": rng_m, "warheadKg": kg, "reliability": rel}

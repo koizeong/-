@@ -52,6 +52,8 @@ const UnitPlacementSchema = z.object({
   patrol: z.array(z.object({ x: z.number(), y: z.number() })).min(1).optional(),
   /** 潜水艦の始めの深さ(浮上・潜望鏡深度・深深度。省略は潜望鏡深度) */
   subDepth: z.enum(["surface", "periscope", "deep"]).optional(),
+  /** 艦の速さの上限(ノット。曳航されている艦・機関の損傷を始めから負った艦など) */
+  maxSpeedKnots: z.number().min(0).optional(),
   /** 艦が戦闘配置についていない(乗員が休んでいる警戒配備)。敵を見つけてから naval.battleStations の時間は撃てない */
   unready: z.boolean().optional(),
   /** 航空隊の基地:母艦(空母の戦隊の ID)か、陸の飛行場の位置。航空隊だけ */
@@ -419,6 +421,10 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     });
     if (toe.ship?.type === "submarine") u.sub = initialSubState(p.subDepth);
     else if (p.subDepth !== undefined) errors.push(`${path}.subDepth: 潜水艦でない部隊に深さは書けません`);
+    if (p.maxSpeedKnots !== undefined) {
+      if (toe.ship) u.maxSpeedMps = (p.maxSpeedKnots * 1852) / 3600;
+      else errors.push(`${path}.maxSpeedKnots: 艦だけに書けます`);
+    }
     if (p.navalFormation !== undefined && (!toe.naval || !rules.naval || !(p.navalFormation in rules.naval.formations))) errors.push(`${path}.navalFormation: 陣形 "${p.navalFormation}" は使えません(艦艇の戦隊で、ルールパックの naval.formations にあるもの)`);
     if (!!p.air !== !!toe.air) errors.push(toe.air ? `${path}.air: 航空隊には基地(baseId か basePos)が要ります` : `${path}.air: 航空隊でない部隊に基地は書けません`);
     if (p.air && p.air.baseId === undefined && !p.air.basePos && !field) errors.push(`${path}.air: 基地(baseId・basePos・airfield)を書いてください`);

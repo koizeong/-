@@ -1690,6 +1690,34 @@
         "warheadKg": 250,
         "reliability": 0.8
       }
+    },
+    "jp_type89_sub": {
+      "name": "八九式魚雷 53cm(潜水艦・1射線)",
+      "bands": [
+        {
+          "maxRangeM": 3000,
+          "power": 90
+        },
+        {
+          "maxRangeM": 5500,
+          "power": 60
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00025,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "torpedo": true,
+      "torpedoRun": {
+        "speedMpm": 1389,
+        "rangeM": 5500,
+        "warheadKg": 300,
+        "reliability": 0.85
+      }
     }
   }
 }

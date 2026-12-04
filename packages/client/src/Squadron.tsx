@@ -1,5 +1,5 @@
 import { onRoute, routeTarget } from "./escape.js";
-import type { OwnUnitView, SeaBand, SeaOrder, SeaReaction, SeaSpeed } from "@brigade/sim-core";
+import type { OwnUnitView, SeaBand, SeaOrder, SeaReaction, SeaSpeed, SubDepth } from "@brigade/sim-core";
 import { squadronIdOf, type Game } from "./game.js";
 import { SquadronPick, taskForceName } from "./TaskForce.js";
 import { unitLabel as label } from "./names.js";
@@ -27,6 +27,13 @@ const STOP_REASON: Record<string, string> = {
   shipLost: "艦が沈んだ",
   airAttack: "航空攻撃が始まった",
 };
+
+/** 潜水艦の深さ(浮上・潜望鏡深度・深深度) */
+const SUB_DEPTH_NAMES: { id: SubDepth; name: string; title: string }[] = [
+  { id: "surface", name: "浮上", title: "浮上:速く走れ、電池を充電する。艦影が小さいが見張り・電探に見える。砲を撃てる" },
+  { id: "periscope", name: "潜望鏡", title: "潜望鏡深度:近くでだけ目で見え、電探には映らない。魚雷を撃てる。電池を使う" },
+  { id: "deep", name: "深深度", title: "深深度:目でも電探でも見えず、何も撃てない。探信儀の探知と爆雷が効きにくい。電池を使う" },
+];
 
 /** 戦隊の反応の選びかた(条件付きの命令。発動すると消え、ターンは止まらない) */
 const REACTIONS: { id: string; name: string; make: (km: number) => SeaReaction | null }[] = [
@@ -220,6 +227,28 @@ export function SquadronControls({ game, u }: { game: Game; u: OwnUnitView }) {
           )}
         </div>
       )}
+      {(() => {
+        // 潜水艦の戦隊:深さの命令と電池(docs/research/submarines.md の4)
+        const subs = ships.filter((x) => x.sub);
+        if (subs.length === 0) return null;
+        const depth = draft.depth ?? subs[0]!.sub!.target;
+        const battery = Math.min(...subs.map((x) => x.sub!.battery));
+        const now = subs[0]!.sub!.depth;
+        return (
+          <div className="row" data-testid="sea-depth">
+            深さ:
+            {SUB_DEPTH_NAMES.map((d) => (
+              <button key={d.id} className={depth === d.id ? "on" : ""} title={d.title} data-testid={`sea-depth-${d.id}`} onClick={() => set({ depth: d.id })}>
+                {d.name}
+              </button>
+            ))}
+            <span className="muted">
+              {" "}今は{SUB_DEPTH_NAMES.find((d) => d.id === now)?.name}・電池 {Math.round(battery * 100)}%
+              {subs.some((x) => x.sub!.cannotDive) ? "・損傷で潜れない" : ""}
+            </span>
+          </div>
+        );
+      })()}
       <div className="row">
         <button className={smoke ? "on" : ""} title="煙幕を張る(後ろに雲が残り、雲の向こうは目で見えない)" onClick={() => set({ smoke: !smoke })}>
           煙幕

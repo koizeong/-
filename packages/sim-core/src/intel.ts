@@ -128,6 +128,11 @@ export function updateIntel(
       e.bestLevel = Math.max(e.bestLevel, level) as DetectionLevel;
       e.lastSeenPos = { ...target.pos };
       e.lastSeenTime = t;
+      // 潜った潜水艦の位置だけが分かった(探信儀の探知・雷跡):潜水艦であることは分かる
+      if (level === 1 && target.sub && target.sub.depth !== "surface") {
+        e.branch = target.branch;
+        e.shipType = "submarine";
+      }
       if (level >= 2) {
         e.branch = target.branch;
         const ship = ctx.toes.toes[target.toe]?.ship;

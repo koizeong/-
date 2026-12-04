@@ -3,6 +3,8 @@ import type { TurnEvent } from "@brigade/sim-core";
 import { unitLabel as label } from "./names.js";
 import { taskForceName } from "./TaskForce.js";
 
+const SUB_DEPTH_TEXT: Record<string, string> = { surface: "浮上した", periscope: "潜望鏡深度についた", deep: "深深度に潜った" };
+
 /** 出来事の短い文(出来事の記録と、地図の再生の速報で使う) */
 export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
   const u = label(e.unitId);
@@ -69,6 +71,14 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} に魚雷が ${e.hits} 本命中`;
     case "shipBrokeOff":
       return `${u} が大破して戦列を離れた`;
+    case "subDepth":
+      return `${u} が${SUB_DEPTH_TEXT[e.to]}${e.forced === "battery" ? "(電池が尽きた)" : e.forced === "damage" ? "(損傷で潜っていられない)" : ""}`;
+    case "sonarContact":
+      return `${u} が探信儀で潜水艦を探知`;
+    case "depthChargeAttack":
+      return e.sunk ? `${u} の爆雷攻撃で油と破片が浮いてきた(潜水艦を撃沈)` : `${u} が爆雷で攻撃`;
+    case "depthCharged":
+      return `${u} が爆雷の攻撃を受けた${e.result === "miss" ? "(損害なし)" : e.result === "damaged" ? "(損傷)" : e.result === "forcedUp" ? "(損傷が重なり浮上を強いられる)" : "(撃沈)"}`;
     case "torpedoEvaded":
       return `${u} が雷跡を見つけて回避`;
     case "shipDetached":

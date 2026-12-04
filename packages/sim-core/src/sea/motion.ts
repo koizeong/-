@@ -10,7 +10,7 @@ import { toeIndirectMaxRange } from "../toe.js";
 import { hullSpeedMultiplier } from "./damage.js";
 import { stationPointOf, type TaskForces } from "./taskforce.js";
 import { bandMeters, echelonOffsets, reform, sideOf, spacingOf, squadronMembers, straightTrail, type SquadronState, type Squadrons } from "./squadron.js";
-import { submergedSpeedCapMps } from "./submarine.js";
+import { speedCapMps } from "./submarine.js";
 
 /**
  * 艦の動き(docs/naval-design.md の3)。小ステップの中を SUB_SEC 秒刻みで進める。
@@ -68,7 +68,7 @@ export function maxSpeedMps(u: Unit, ctx: SimContext): number {
   const toe = ctx.toes.toes[u.toe]!;
   const base = (toe.speedMpm ?? ctx.branches.branches[u.branch]?.marchSpeedMpm ?? 0) / 60;
   // 潜っている潜水艦は水中の速さまで(電池が尽きれば0)
-  const cap = submergedSpeedCapMps(u, ctx);
+  const cap = speedCapMps(u, ctx);
   if (u.hull) return Math.min(cap, base * hullSpeedMultiplier(u, ctx));
   return Math.min(cap, base * shipSpeedMultiplier(u, ctx) * floodingSpeedMultiplier(u, ctx));
 }

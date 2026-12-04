@@ -4,7 +4,7 @@ import type { IntelState } from "../intel.js";
 import { isShip } from "../naval.js";
 import type { Unit } from "../unit.js";
 import type { SeaBand, SeaOrder, SeaReaction, SeaSpeed } from "./orders.js";
-import { orderDepth } from "./submarine.js";
+import { orderDepth, speedCapMps } from "./submarine.js";
 
 /**
  * 戦隊の状態(docs/naval-design.md の2・3)。命令の中身と、先頭の艦の航跡を持つ。
@@ -118,7 +118,8 @@ export function ensureSquadrons(prev: Squadrons | undefined, units: readonly Uni
       ships: list.map((u) => u.id),
       ...(parent ? { parent } : {}),
       course: lead.facing,
-      ...(lead.patrol ? { patrol: { points: lead.patrol.points.map((p) => ({ ...p })), next: lead.patrol.next } } : {}),
+      // 哨戒の点を回る戦隊は、始めから次の点へ向かう(着くと motion.ts が次の点へ替える)
+      ...(lead.patrol ? { patrol: { points: lead.patrol.points.map((p) => ({ ...p })), next: lead.patrol.next }, toward: { ...lead.patrol.points[lead.patrol.next % lead.patrol.points.length]! } } : {}),
       speed: "cruise",
       turnMode: "succession",
       inLine: true,
@@ -431,7 +432,8 @@ export function seaUpkeep(squadrons: Squadrons, byId: ReadonlyMap<string, Unit>,
     const members = squadronMembers(sq, byId);
     // 退避群(落伍艦と護衛の駆逐艦)は、遅い艦に合わせて一緒に退くので、落伍させない
     if (members.length >= 2 && !sq.retiring) {
-      const fleetSpeed = Math.min(...members.map((u) => (ctx.toes.toes[u.toe]?.speedMpm ?? 0) / 60));
+      // 曳航中(シナリオの maxSpeedKnots)・潜っている潜水艦の上限は、損傷ではないので戦隊の速さの側に入れる
+      const fleetSpeed = Math.min(...members.map((u) => Math.min((ctx.toes.toes[u.toe]?.speedMpm ?? 0) / 60, speedCapMps(u, ctx))));
       for (const u of members) {
         if (maxSpeed(u) >= fleetSpeed * ratio) continue;
         if (retireShip(squadrons, id, u.id, byId, ctx)) out.push({ unitId: u.id, type: "shipDetached", reason: "straggle" });

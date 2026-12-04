@@ -291,6 +291,7 @@ export const SHIP_ABBR: Record<string, { abbr: string; rank: number }> = {
   destroyer: { abbr: "DD", rank: 6 },
   escort: { abbr: "DE", rank: 7 },
   auxiliary: { abbr: "AUX", rank: 8 },
+  submarine: { abbr: "SS", rank: 7 },
 };
 
 /** 艦の一群でいちばん大きな艦の艦種の略号(分からなければ undefined) */

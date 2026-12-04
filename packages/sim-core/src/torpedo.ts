@@ -3,7 +3,7 @@ import { seaPoint } from "./breakoff.js";
 import type { SimContext } from "./context.js";
 import { detectionLevel } from "./detection.js";
 import { canEngage } from "./identify.js";
-import { submerged } from "./sea/submarine.js";
+import { speedCapMps, submerged } from "./sea/submarine.js";
 
 const withPower = (m: number | undefined) => (m === undefined ? {} : { powerOutMin: m });
 import { bearing, distance, type Vec2 } from "./geometry.js";
@@ -166,6 +166,9 @@ function alongTrack(p: Vec2, from: Vec2, heading: number): { along: number; late
  * 雷跡を見て避ける(naval.torpedoes.evasion)。向かってくる斉射が見えた艦は、魚雷と同じ向きへ艦尾を向けて走り、避け終われば前の命令に戻る。
  * 避け始めた艦の ID と斉射を返す
  */
+/** 雷跡を避けるのに要る速さの上限の下限(5ノット。m/秒) */
+const COMB_MIN_MPS = (5 * 1852) / 3600;
+
 export function spotTorpedoes(salvos: readonly TorpedoSalvo[], units: readonly Unit[], t: number, ctx: SimContext): { unitId: string; salvoId: string }[] {
   const r = ctx.rules.naval?.torpedoes;
   const ev = r?.evasion;
@@ -182,7 +185,8 @@ export function spotTorpedoes(salvos: readonly TorpedoSalvo[], units: readonly U
     const w = ctx.weapons.weapons[s.weapon]!;
     const range = ev.spotRangeM * (w.torpedoRun?.wakeVisibility ?? 1) * Math.min(1, ctx.visibilityMultiplier);
     for (const e of ships) {
-      if (e.side === s.side || s.passed.includes(e.id) || e.combing || powerOut(e)) continue;
+      // 曳航中など、ほとんど動けない艦(5ノット未満が上限)は避けられない
+      if (e.side === s.side || s.passed.includes(e.id) || e.combing || powerOut(e) || speedCapMps(e, ctx) < COMB_MIN_MPS) continue;
       const { along, lateral } = alongTrack(e.pos, s.pos, s.heading);
       if (along <= 0 || along > range) continue;
       const half = Math.tan(rad((s.count * r.spreadDegPerTorpedo) / 2)) * (s.traveledM + along);

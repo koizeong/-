@@ -766,6 +766,9 @@
             "stern": 0
           }
         ],
+        "asw": {
+          "depthCharges": 4
+        },
         "nightLookout": 1.8,
         "searchlightM": 5000
       },
@@ -832,6 +835,9 @@
           }
         ],
         "torpedoReloads": 1,
+        "asw": {
+          "depthCharges": 4
+        },
         "nightLookout": 1.8,
         "searchlightM": 5000
       },
@@ -898,6 +904,9 @@
           }
         ],
         "torpedoReloads": 1,
+        "asw": {
+          "depthCharges": 4
+        },
         "nightLookout": 1.8,
         "searchlightM": 5000
       },
@@ -2262,7 +2271,10 @@
             "beam": 10,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 6
+        }
       },
       "symbol": {
         "modifiers": []
@@ -2329,7 +2341,10 @@
             "beam": 10,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 6
+        }
       },
       "symbol": {
         "modifiers": []
@@ -2393,7 +2408,10 @@
             "beam": 8,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 6
+        }
       },
       "symbol": {
         "modifiers": []
@@ -2457,7 +2475,10 @@
             "beam": 8,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 6
+        }
       },
       "symbol": {
         "modifiers": []
@@ -2521,7 +2542,10 @@
             "beam": 8,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 6
+        }
       },
       "symbol": {
         "modifiers": []
@@ -2987,7 +3011,10 @@
             "beam": 8,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 5
+        }
       },
       "symbol": {
         "modifiers": []
@@ -3050,7 +3077,10 @@
             "beam": 5,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 5
+        }
       },
       "symbol": {
         "modifiers": []
@@ -3113,7 +3143,10 @@
             "beam": 6,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 3
+        }
       },
       "symbol": {
         "modifiers": []
@@ -3340,7 +3373,10 @@
             "beam": 4,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 5
+        }
       },
       "symbol": {
         "modifiers": []
@@ -3403,7 +3439,10 @@
             "beam": 4,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 5
+        }
       },
       "symbol": {
         "modifiers": []
@@ -3466,7 +3505,10 @@
             "beam": 6,
             "stern": 0
           }
-        ]
+        ],
+        "asw": {
+          "depthCharges": 6
+        }
       },
       "symbol": {
         "modifiers": []
@@ -3822,6 +3864,59 @@
         "modifiers": []
       },
       "nation": "us"
+    },
+    "jp-ss-kaidai6a": {
+      "name": "海大六型a 潜水艦(伊168 ほか)",
+      "branch": "naval",
+      "armorRatio": 0.2,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 710,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 400,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "海大六型a 潜水艦(伊168 ほか)",
+          "count": 1,
+          "hitPoints": 80,
+          "weapons": [
+            {
+              "weapon": "jp_type89_sub",
+              "count": 6
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "submarine",
+        "displacementT": 1400,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "jp_type89_sub",
+            "guns": 6,
+            "bow": 4,
+            "beam": 4,
+            "stern": 2
+          }
+        ],
+        "torpedoReloads": 1,
+        "submarine": {
+          "submergedKnots": 8.2,
+          "batteryHours": 22,
+          "lowKnots": 3
+        },
+        "nightLookout": 1.8
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "notes": "水中の速さ・電池は Navypedia・Wikipedia の要約。艦首の発射管を横へ撃てる数・砲は TODO(要裏取り)"
     }
   }
 }

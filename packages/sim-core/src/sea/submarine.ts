@@ -104,6 +104,11 @@ export function initialSubState(depth: SubDepth = "periscope"): SubState {
   return { depth, target: depth, changeSec: 0, battery: 1, contact: {}, damage: 0 };
 }
 
+/** 艦の速さの上限(m/秒):潜っている潜水艦の水中の速さと、シナリオの上限(曳航中など)の小さいほう。なければ Infinity */
+export function speedCapMps(u: Unit, ctx: SimContext): number {
+  return Math.min(u.maxSpeedMps ?? Infinity, submergedSpeedCapMps(u, ctx));
+}
+
 /** 潜水艦の速さの上限(m/秒)。浮上していれば上限なし(Infinity) */
 export function submergedSpeedCapMps(u: Unit, ctx: SimContext): number {
   if (!submerged(u)) return Infinity;
