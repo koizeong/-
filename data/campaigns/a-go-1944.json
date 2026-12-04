@@ -747,7 +747,13 @@
           "training": "veteran",
           "base": "us-tg581-bataan"
         }
-      ]
+      ],
+      "commander": {
+        "name": "クラーク",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "us-tg582",
@@ -863,7 +869,13 @@
           "training": "veteran",
           "base": "us-tg582-cabot"
         }
-      ]
+      ],
+      "commander": {
+        "name": "モンゴメリー",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "us-tg583",
@@ -979,7 +991,13 @@
           "training": "veteran",
           "base": "us-tg583-princeton"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リーヴス",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "us-tg584",
@@ -1065,7 +1083,13 @@
           "training": "veteran",
           "base": "us-tg584-cowpens"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ハリル",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "us-tg587",
@@ -1151,7 +1175,14 @@
           "training": "veteran",
           "squadron": "駆逐艦"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リー",
+        "traits": [
+          "gunnery",
+          "methodical"
+        ]
+      }
     },
     {
       "id": "us-tg52",
@@ -1427,7 +1458,14 @@
           "training": "green",
           "base": "jp-force-a-taiho"
         }
-      ]
+      ],
+      "commander": {
+        "name": "小沢",
+        "traits": [
+          "observant",
+          "methodical"
+        ]
+      }
     },
     {
       "id": "jp-force-b",
@@ -1519,7 +1557,13 @@
           "training": "green",
           "base": "jp-force-b-ryuho"
         }
-      ]
+      ],
+      "commander": {
+        "name": "城島",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "jp-van",
@@ -1677,7 +1721,13 @@
           "training": "green",
           "base": "jp-van-zuiho"
         }
-      ]
+      ],
+      "commander": {
+        "name": "栗田",
+        "traits": [
+          "cautious"
+        ]
+      }
     }
   ],
   "airWings": [

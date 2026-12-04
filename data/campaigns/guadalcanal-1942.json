@@ -648,7 +648,14 @@
           "toe": "jp_infantry_battalion_1942_light",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "一木",
+        "traits": [
+          "aggressive",
+          "reckless"
+        ]
+      }
     },
     {
       "id": "jp-kawaguchi",
@@ -680,7 +687,13 @@
           "toe": "jp_infantry_battalion_1942_light",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "川口",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "jp-oka",
@@ -701,7 +714,13 @@
           "toe": "jp_infantry_battalion_1942_light",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "岡",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "jp-2div",
@@ -1054,7 +1073,13 @@
           "toe": "us-dd-bagley",
           "squadron": "北方部隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "クラッチリー",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "us-tf17",
@@ -1196,7 +1221,14 @@
           "toe": "us-dd-benson",
           "squadron": "戦艦"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リー",
+        "traits": [
+          "gunnery",
+          "methodical"
+        ]
+      }
     },
     {
       "id": "us-tf67b",
@@ -1245,7 +1277,13 @@
           "toe": "us-dd-mahan",
           "squadron": "駆逐艦"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ライト",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "jp-mikawa",
@@ -1301,7 +1339,14 @@
           "training": "elite",
           "squadron": "第18戦隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "三川",
+        "traits": [
+          "aggressive",
+          "observant"
+        ]
+      }
     },
     {
       "id": "jp-tanaka",
@@ -1346,7 +1391,14 @@
           "training": "elite",
           "squadron": "第2水雷戦隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "田中",
+        "traits": [
+          "tenacious",
+          "precise"
+        ]
+      }
     },
     {
       "id": "jp-kido",
@@ -1445,7 +1497,13 @@
           "training": "elite",
           "base": "jp-kido-ryujo"
         }
-      ]
+      ],
+      "commander": {
+        "name": "南雲",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "jp-kurita",
@@ -1484,7 +1542,13 @@
           "training": "veteran",
           "squadron": "第3戦隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "栗田",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "jp-kakuta",
@@ -1547,7 +1611,13 @@
           "training": "veteran",
           "base": "jp-kakuta-zuiho"
         }
-      ]
+      ],
+      "commander": {
+        "name": "角田",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "jp-abe",
@@ -1598,7 +1668,13 @@
           "training": "veteran",
           "squadron": "第10戦隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "阿部",
+        "traits": [
+          "cautious"
+        ]
+      }
     }
   ],
   "airWings": [

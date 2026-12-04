@@ -407,7 +407,13 @@
           "training": "regular",
           "strength": 0.8
         }
-      ]
+      ],
+      "commander": {
+        "name": "グラスデール",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "en-bastilles",
@@ -468,7 +474,13 @@
           "toe": "med-en-garrison",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "サフォーク伯",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "en-meung",
@@ -555,7 +567,13 @@
           "toe": "med-en-garrison",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ベドフォード公",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "en-fastolf",
@@ -594,7 +612,13 @@
           "toe": "med-en-horse",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ファストルフ",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "bur-auxerre",
@@ -684,7 +708,14 @@
           "toe": "med-fr-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "デュノワ",
+        "traits": [
+          "tenacious",
+          "observant"
+        ]
+      }
     },
     {
       "id": "fr-joan",
@@ -722,7 +753,14 @@
           "toe": "med-fr-light",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ジャンヌ・ダルク",
+        "traits": [
+          "inspiring",
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "fr-alencon",
@@ -761,7 +799,13 @@
           "toe": "med-fr-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "アランソン公",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "fr-richemont",
@@ -785,7 +829,13 @@
           "toe": "med-fr-xbow",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リッシュモン",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "fr-royal",
@@ -824,7 +874,13 @@
           "toe": "med-fr-art",
           "training": "green"
         }
-      ]
+      ],
+      "commander": {
+        "name": "王太子シャルル",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "fr-bourges",

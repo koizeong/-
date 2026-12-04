@@ -475,7 +475,14 @@
           "toe": "de_motorized_infantry_regiment_1942",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ホート",
+        "traits": [
+          "methodical",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "de-9army",
@@ -551,7 +558,14 @@
           "toe": "de_motorized_infantry_regiment_1942",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "グデーリアン",
+        "traits": [
+          "aggressive",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "de-4army",

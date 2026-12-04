@@ -1111,7 +1111,14 @@
           "toe": "su-tank-bde-1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ロトミストロフ",
+        "traits": [
+          "aggressive",
+          "reckless"
+        ]
+      }
     },
     {
       "id": "su-oslik",
@@ -1135,7 +1142,13 @@
           "toe": "su-tank-bde-1944",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "オスリコフスキー",
+        "traits": [
+          "mobile"
+        ]
+      }
     },
     {
       "id": "su-2bf",
@@ -1351,7 +1364,14 @@
           "toe": "su-tank-bde-1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "プリーエフ",
+        "traits": [
+          "mobile",
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "su-61a",

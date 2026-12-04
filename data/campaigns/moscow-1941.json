@@ -663,7 +663,13 @@
           "training": "veteran",
           "strength": 0.9
         }
-      ]
+      ],
+      "commander": {
+        "name": "シュトラウス",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "de-pzg4",
@@ -719,7 +725,14 @@
           "training": "veteran",
           "strength": 0.7
         }
-      ]
+      ],
+      "commander": {
+        "name": "ヘプナー",
+        "traits": [
+          "aggressive",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "de-4army",
@@ -763,7 +776,13 @@
           "training": "veteran",
           "strength": 0.9
         }
-      ]
+      ],
+      "commander": {
+        "name": "クルーゲ",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "de-2army",
@@ -795,7 +814,13 @@
           "training": "veteran",
           "strength": 0.9
         }
-      ]
+      ],
+      "commander": {
+        "name": "ヴァイクス",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "de-pzg2",
@@ -839,7 +864,14 @@
           "training": "veteran",
           "strength": 0.7
         }
-      ]
+      ],
+      "commander": {
+        "name": "グデーリアン",
+        "traits": [
+          "aggressive",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "su-wf-n",
@@ -1041,7 +1073,13 @@
           "training": "green",
           "strength": 0.6
         }
-      ]
+      ],
+      "commander": {
+        "name": "イェルマコフ",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "su-katukov",
@@ -1061,7 +1099,14 @@
           "toe": "su_tank_brigade_1942",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "カトゥコフ",
+        "traits": [
+          "tenacious",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "su-5a",

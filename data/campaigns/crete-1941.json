@@ -724,7 +724,13 @@
           "training": "regular",
           "squadron": "駆逐隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "グレニー",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "uk-force-c",
@@ -774,7 +780,13 @@
           "training": "regular",
           "squadron": "駆逐隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "キング",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "uk-force-a1",

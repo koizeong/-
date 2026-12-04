@@ -515,7 +515,7 @@ export function battleSeed(state: CampaignState, battle: CampaignBattle): number
  * ID は camp:戦役:段階:地域
  */
 export function battleScenarioFile(def: CampaignDef, state: CampaignState, battle: CampaignBattle, env: CampaignEnv): Record<string, unknown> {
-  if (battle.mission === "naval") return navalBattleFile(def, state, battle, env, battleSeed(state, battle));
+  if (battle.mission === "naval") return withCommanders(def, state, navalBattleFile(def, state, battle, env, battleSeed(state, battle)));
   // 生成器は編成(era)の陣営の並びで置くので、その並びで渡す
   const era = env.generator.eras[def.era];
   if (!era || !era.sides.every((s) => def.sides.some((d) => d.id === s.id))) throw new Error(`戦役の陣営が編成 "${def.era}" の陣営と合いません`);
@@ -589,11 +589,47 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
       const v = Array.isArray(packs[k]) ? (packs[k] as string[]) : [packs[k] as string];
       packs[k] = [...v, ...forcesAir.packs.filter((p) => !v.includes(p))];
     }
-    return g.file;
+    return withCommanders(def, state, g.file);
   }
   const air = battleAirRules(def, state, battle);
   if (Object.keys(air).length) (rules as { air?: Record<string, unknown> }).air = { ...((rules as { air?: Record<string, unknown> }).air ?? {}), ...air };
-  return g.file;
+  return withCommanders(def, state, g.file);
+}
+
+/**
+ * 戦闘のシナリオに、戦役の師団・旅団を上級部隊として入れ、指揮官を付ける(ユーザー判断 2026-12)。
+ * 史実の指揮官は戦役の師団の commander、ほかは戦役の ID を鍵にした架空の人(commanderScope:戦役を通して同じ人で、戦闘ごとに引き直さない)
+ */
+export function withCommanders(def: CampaignDef, state: CampaignState, file: Record<string, unknown>): Record<string, unknown> {
+  const ids = new Set<string>([
+    ...((file.units as { id: string }[] | undefined) ?? []).map((u) => u.id),
+    ...(((file.rules as { reinforcements?: { id: string }[] } | undefined)?.reinforcements ?? []).map((u) => u.id)),
+  ]);
+  let formations = file.formations as Record<string, { name: string; side: string; parent?: string; units: string[] }> | undefined;
+  if (!formations) {
+    formations = {};
+    for (const id of [...ids].sort()) {
+      const u = state.units[id];
+      const f = u ? def.formations.find((x) => x.id === u.formation) : undefined;
+      if (!f) continue;
+      (formations[f.id] ??= { name: f.name, side: f.side, units: [] }).units.push(id);
+    }
+    file.formations = formations;
+  }
+  file.commanderScope = `campaign:${def.id}`;
+  file.commanders = def.formations
+    .filter((f) => f.commander && formations![f.id])
+    .map((f) => ({
+      id: `hist:${f.id}`,
+      name: f.commander!.name,
+      ...(f.commander!.rank ? { rank: f.commander!.rank } : {}),
+      side: f.side,
+      formationId: f.id,
+      traits: f.commander!.traits,
+      fictional: false,
+      ...(f.commander!.note ? { note: f.commander!.note } : {}),
+    }));
+  return file;
 }
 
 /** 戦略地図の上で囲まれているか:戦闘の地域の隣に、自陣営が押さえていて敵のいない地域がない(負けても下がる先がない) */

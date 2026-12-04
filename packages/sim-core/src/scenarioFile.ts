@@ -129,6 +129,11 @@ export const ScenarioFileSchema = z.object({
   commanders: z.array(CommanderSchema).default([]),
   /** 指揮官を書かなかった部隊・上級部隊に、架空の指揮官を自動で付ける(左右対称の試験シナリオなどでは false) */
   autoCommanders: z.boolean().default(true),
+  /**
+   * 架空の指揮官を決める鍵(戦役の戦闘:戦役の ID)。書けば名前・特性はこの鍵と部隊・上級部隊の ID だけで決まり、
+   * 戦闘ごとに引き直さない(戦役を通して同じ人)。省略はシナリオの ID で決め、戦闘の種で引き直す
+   */
+  commanderScope: z.string().min(1).optional(),
   presets: z
     .record(
       z.string(),
@@ -261,7 +266,8 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   // 指揮官:シナリオに書いた人と、書かなかった部隊・上級部隊の架空の人
   // 架空の人は戦闘の種で付け直す(状態の commanderSeed。seededCommanders)。ここでは種なしの既定(作戦命令の画面など)
   const autoInput = {
-    scenarioId: def.id,
+    scenarioId: def.commanderScope ?? def.id,
+    ...(def.commanderScope ? { stable: true } : {}),
     sides: def.sides,
     units: [...def.units, ...def.rules.reinforcements, ...def.rules.airborne].filter((u) => toes.toes[u.toe]),
     formations: def.formations,
@@ -269,7 +275,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   };
   const commanders = [...def.commanders, ...(def.autoCommanders ? autoCommanders(autoInput, ctx) : [])];
   if (commanders.length) ctx.commanders = commanders;
-  if (def.autoCommanders) ctx.autoCommanderSource = { written: def.commanders, input: autoInput };
+  if (def.autoCommanders && !def.commanderScope) ctx.autoCommanderSource = { written: def.commanders, input: autoInput };
 
   // 陣営
   const sides = new Set(def.sides.map((s) => s.id));

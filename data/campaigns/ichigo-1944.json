@@ -704,7 +704,13 @@
           "training": "green",
           "strength": 0.6
         }
-      ]
+      ],
+      "commander": {
+        "name": "湯恩伯",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "roc-9wa-cs",
@@ -850,7 +856,14 @@
           "toe": "roc-art-1944",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "方先覚",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "roc-4wa-gl",

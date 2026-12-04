@@ -816,7 +816,13 @@
           "training": "regular",
           "strength": 0.8
         }
-      ]
+      ],
+      "commander": {
+        "name": "ホリト",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "de-11pz",
@@ -1107,7 +1113,14 @@
           "training": "veteran",
           "strength": 0.4
         }
-      ]
+      ],
+      "commander": {
+        "name": "チュイコフ",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "su-64a",
@@ -1231,7 +1244,14 @@
           "training": "regular",
           "strength": 0.9
         }
-      ]
+      ],
+      "commander": {
+        "name": "マリノフスキー",
+        "traits": [
+          "methodical",
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "su-1ga",

@@ -459,7 +459,15 @@
           "toe": "us_infantry_regiment_1944",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "トロイ・ミドルトン",
+        "traits": [
+          "methodical",
+          "tenacious"
+        ],
+        "note": "第8軍団長"
+      }
     },
     {
       "id": "us-19-5corps",
@@ -515,7 +523,15 @@
           "toe": "us_infantry_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "マイルズ・デンプシー",
+        "traits": [
+          "methodical"
+        ],
+        "rank": "中将",
+        "note": "英第2軍司令官"
+      }
     },
     {
       "id": "us-3army",
@@ -573,7 +589,15 @@
           "toe": "us_infantry_regiment_1944",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ガイ・シモンズ",
+        "traits": [
+          "methodical",
+          "observant"
+        ],
+        "note": "カナダ第2軍団長"
+      }
     },
     {
       "id": "de-84k-pz",
@@ -713,7 +737,15 @@
           "training": "veteran",
           "strength": 0.7
         }
-      ]
+      ],
+      "commander": {
+        "name": "ハインリヒ・エーベルバッハ",
+        "traits": [
+          "methodical",
+          "tenacious"
+        ],
+        "note": "西方装甲集団司令官"
+      }
     },
     {
       "id": "de-luttich",

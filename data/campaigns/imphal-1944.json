@@ -314,7 +314,13 @@
           "toe": "artillery_battalion",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "柳田",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "jp-yamamoto",
@@ -337,7 +343,13 @@
           "toe": "artillery_battalion",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "山本",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "jp-15d",
@@ -363,7 +375,13 @@
           "training": "regular",
           "strength": 0.7
         }
-      ]
+      ],
+      "commander": {
+        "name": "山内",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "jp-31d",
@@ -391,7 +409,13 @@
           "toe": "artillery_battalion",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "佐藤",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "ina-1d",

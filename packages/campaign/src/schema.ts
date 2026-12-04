@@ -122,6 +122,11 @@ export const CampaignDefSchema = z
          * 段階の終わりにいれば、戦力を保ったまま戦場を去る(負けに数えない)。作戦の AI は stage の2段階前から出口へ向かう
          */
         withdraw: z.object({ stage: z.number().int().min(1), from: z.array(id).min(1) }).optional(),
+        /**
+         * 史実の指揮官(師団長・軍団長など。確かめた人だけ。tools/scenarios/historical_commanders.py)。戦闘ではこの上級部隊の指揮官になり、
+         * 隷下に半分の強さで効く。書かなければ、戦役を通して同じ架空の人(戦闘のシナリオの commanderScope)。特性はルールパックの commanders.traits
+         */
+        commander: z.object({ name: z.string().min(1), rank: z.string().optional(), traits: z.array(z.string()).max(3).default([]), note: z.string().optional() }).optional(),
         /** units の base は、航空隊を載せる母艦(同じ艦隊の空母の戦隊の id) */
         units: z
           .array(

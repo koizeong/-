@@ -481,7 +481,14 @@
           "toe": "de_panzergrenadier_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ヘルマン・プリース",
+        "traits": [
+          "aggressive"
+        ],
+        "note": "第1SS装甲軍団長"
+      }
     },
     {
       "id": "de-1sspzk-inf",
@@ -584,7 +591,15 @@
           "toe": "de_volksgrenadier_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リュトヴィッツ",
+        "traits": [
+          "aggressive",
+          "mobile"
+        ],
+        "note": "第47装甲軍団長"
+      }
     },
     {
       "id": "de-58pzk",
@@ -625,7 +640,14 @@
           "toe": "de_volksgrenadier_regiment_1944",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ヴァルター・ルヒト",
+        "traits": [
+          "methodical"
+        ],
+        "note": "第66軍団長"
+      }
     },
     {
       "id": "de-7army",
@@ -680,7 +702,15 @@
           "toe": "us_infantry_regiment_1944",
           "training": "green"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ウォルター・E・ラウアー",
+        "traits": [
+          "tenacious"
+        ],
+        "rank": "少将",
+        "note": "第99歩兵師団長"
+      }
     },
     {
       "id": "us-2id",
@@ -693,7 +723,16 @@
           "toe": "us_infantry_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ウォルター・M・ロバートソン",
+        "traits": [
+          "tenacious",
+          "methodical"
+        ],
+        "rank": "少将",
+        "note": "第2歩兵師団長"
+      }
     },
     {
       "id": "us-106id",
@@ -711,7 +750,15 @@
           "toe": "us_infantry_regiment_1944",
           "training": "green"
         }
-      ]
+      ],
+      "commander": {
+        "name": "アラン・W・ジョーンズ",
+        "traits": [
+          "cautious"
+        ],
+        "rank": "少将",
+        "note": "第106歩兵師団長。18日には師団の掌握を失った"
+      }
     },
     {
       "id": "us-28id",
@@ -774,7 +821,16 @@
           "toe": "us_armored_task_force_m4",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ロバート・ハスブルック",
+        "traits": [
+          "methodical",
+          "tenacious"
+        ],
+        "rank": "准将",
+        "note": "第7機甲師団長"
+      }
     },
     {
       "id": "us-10ad",
@@ -788,7 +844,16 @@
           "toe": "us_armored_task_force_m4",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "W・L・ロバーツ",
+        "traits": [
+          "methodical",
+          "tenacious"
+        ],
+        "rank": "大佐",
+        "note": "第10機甲師団B戦闘団の指揮官"
+      }
     },
     {
       "id": "us-101",
@@ -802,7 +867,16 @@
           "toe": "us_airborne_regiment_1944",
           "training": "elite"
         }
-      ]
+      ],
+      "commander": {
+        "name": "アンソニー・マコーリフ",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ],
+        "rank": "准将",
+        "note": "師団長テイラーの留守に、第101空挺師団を率いた(師団長代理)"
+      }
     },
     {
       "id": "us-82",
@@ -816,7 +890,15 @@
           "toe": "us_airborne_regiment_1944",
           "training": "elite"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ジェームズ・ギャヴィン",
+        "traits": [
+          "aggressive",
+          "inspiring"
+        ],
+        "note": "第82空挺師団長"
+      }
     },
     {
       "id": "us-30id",
@@ -830,7 +912,14 @@
           "toe": "us_infantry_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リーランド・ホッブス",
+        "traits": [
+          "tenacious"
+        ],
+        "note": "第30歩兵師団長"
+      }
     },
     {
       "id": "us-1id",
@@ -844,7 +933,15 @@
           "toe": "us_infantry_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "アンドラス",
+        "traits": [
+          "methodical"
+        ],
+        "rank": "准将",
+        "note": "第1歩兵師団長"
+      }
     },
     {
       "id": "us-3corps",

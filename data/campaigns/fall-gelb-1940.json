@@ -611,7 +611,13 @@
           "toe": "de-art-abt-lefh18",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "キュヒラー",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "de-fj",
@@ -688,7 +694,13 @@
           "toe": "de-art-abt-lefh18",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ライヒェナウ",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "de-guderian",
@@ -734,7 +746,14 @@
           "toe": "de-ir-1939",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "グデーリアン",
+        "traits": [
+          "aggressive",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "de-reinhardt",
@@ -764,7 +783,13 @@
           "training": "veteran",
           "strength": 0.6
         }
-      ]
+      ],
+      "commander": {
+        "name": "ラインハルト",
+        "traits": [
+          "mobile"
+        ]
+      }
     },
     {
       "id": "de-hoth",
@@ -794,7 +819,14 @@
           "training": "veteran",
           "strength": 0.6
         }
-      ]
+      ],
+      "commander": {
+        "name": "ホート",
+        "traits": [
+          "methodical",
+          "mobile"
+        ]
+      }
     },
     {
       "id": "de-inf-a",
@@ -1114,7 +1146,13 @@
           "toe": "fr-art-grp-75",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ジロー",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "fr-1army",
@@ -1158,7 +1196,13 @@
           "toe": "fr-art-grp-75",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ブランシャール",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "fr-cav",
@@ -1214,7 +1258,13 @@
           "toe": "fr-art-grp-75",
           "training": "green"
         }
-      ]
+      ],
+      "commander": {
+        "name": "コラプ",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "fr-9army-s",
@@ -1256,7 +1306,13 @@
           "toe": "fr-art-grp-75",
           "training": "green"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ンツィジェール",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "uk-bef",
@@ -1382,7 +1438,14 @@
           "toe": "fr-h39-bn-1940",
           "training": "green"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ド・ゴール",
+        "traits": [
+          "aggressive",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "fr-somme",

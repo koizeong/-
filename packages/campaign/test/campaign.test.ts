@@ -22,6 +22,7 @@ import {
   regionBiome,
   resolveStage,
   campaignSummary,
+  campaignRulesId,
   campaignView,
   stageFlyable,
   startCampaign,
@@ -235,6 +236,33 @@ describe("戦役の土台", () => {
     const plan = planStage(def, s, { blue: [], red: [{ formation: "red-1div", to: "crossing" }] });
     const g = battleScenarioFile(def, s, plan.battles[0]!, env) as { rules: { escapeRoutes: { side: string }[] } };
     expect(g.rules.escapeRoutes.map((e) => e.side)).toEqual(["red"]);
+  });
+
+  it("期待挙動:戦闘に戦役の師団が上級部隊として入り、架空の指揮官は戦役を通して同じ人。史実の指揮官を書けばその人", () => {
+    const commandersOf = (d: typeof def, s: ReturnType<typeof startCampaign>, b: Parameters<typeof battleScenarioFile>[2]) => {
+      const f = battleScenarioFile(d, s, b, env) as { formations: Record<string, { side: string; units: string[] }> };
+      const r = buildScenario(f, env.packs);
+      if (!r.ok) throw new Error(r.errors.join("\n"));
+      return { f, commanders: r.value.ctx.commanders ?? [] };
+    };
+    const s0 = startCampaign(def, env, 1);
+    const p1 = planStage(def, s0, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] });
+    const a = commandersOf(def, s0, p1.battles[0]!);
+    expect(a.f.formations["blue-1div"]).toMatchObject({ side: "blue" });
+    expect(a.f.formations["blue-1div"]!.units).toContain("blue-1div-inf1");
+    const divA = a.commanders.find((c) => c.formationId === "blue-1div")!;
+    const regA = a.commanders.find((c) => c.unitId === "blue-1div-inf1")!;
+    expect(divA.fictional).toBe(true);
+    // 別の種・別の段階の戦闘でも同じ人
+    const s1 = startCampaign(def, env, 7);
+    const p2 = planStage(def, { ...s1, stage: 3 }, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] });
+    const b = commandersOf(def, { ...s1, stage: 3 }, p2.battles[0]!);
+    expect(b.commanders.find((c) => c.formationId === "blue-1div")).toMatchObject({ name: divA.name, traits: divA.traits });
+    expect(b.commanders.find((c) => c.unitId === "blue-1div-inf1")).toMatchObject({ name: regA.name, traits: regA.traits });
+    // 史実の指揮官
+    const hist = { ...def, formations: def.formations.map((f) => (f.id === "blue-1div" ? { ...f, commander: { name: "試験の師団長", rank: "少将", traits: [] } } : f)) };
+    const c = commandersOf(hist, s0, p1.battles[0]!);
+    expect(c.commanders.find((x) => x.formationId === "blue-1div")).toMatchObject({ name: "試験の師団長", fictional: false });
   });
 
   it("期待挙動:脱出路から撤退した部隊は、決定的に負けても追加の損害を受けない", () => {
@@ -541,6 +569,9 @@ describe("同梱の史実の戦役", () => {
     for (const [side, list] of Object.entries(orders)) expect(checkOrders(def, s, side, list)).toEqual([]);
     const plan = planStage(def, s, orders);
     for (const x of def.sides) expect(checkAirOrders(def, s, x.id, campaignAirOrders(def, s, x.id, plan, env), plan)).toEqual([]);
+    // 史実の指揮官の特性は、戦役のルールパックの特性
+    const traits = Object.keys(env.packs.rules[campaignRulesId(def, env)]?.commanders?.traits ?? {});
+    for (const fm of def.formations) for (const t of fm.commander?.traits ?? []) expect(traits, `${fm.id}`).toContain(t);
   });
 });
 

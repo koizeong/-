@@ -634,7 +634,14 @@
           "training": "veteran",
           "strength": 0.7
         }
-      ]
+      ],
+      "commander": {
+        "name": "ディートル",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "de-navy",
@@ -981,7 +988,13 @@
           "toe": "no-mtn-art-bn-1940",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "フライシャー",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "uk-24gds",
@@ -1394,7 +1407,13 @@
           "training": "regular",
           "squadron": "第2駆逐隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ウォーバートン=リー",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "uk-renown",
@@ -1482,7 +1501,13 @@
           "training": "regular",
           "squadron": "駆逐隊"
         }
-      ]
+      ],
+      "commander": {
+        "name": "フォーブス",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "uk-warspite",

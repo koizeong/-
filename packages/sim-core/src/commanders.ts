@@ -156,6 +156,11 @@ export interface AutoCommanderInput {
   formations: Readonly<Record<string, { name?: string; side: string; parent?: string | undefined; units: readonly string[] }>>;
   /** シナリオに書いてある指揮官(この人たちのいる部隊・上級部隊には付けない) */
   existing: readonly Commander[];
+  /**
+   * 顔ぶれが変わっても同じ人にする(戦役の戦闘)。同じ陣営で姓が重ならないように引き直すのをやめる
+   * (引き直すと、一緒に出る部隊しだいで名前が変わるため)
+   */
+  stable?: boolean;
 }
 
 /**
@@ -180,7 +185,7 @@ export function autoCommanders(input: AutoCommanderInput, ctx: Pick<SimContext, 
     const n = nationOf(side);
     const used = usedFamily.get(side) ?? usedFamily.set(side, new Set()).get(side)!;
     let family = n.family[pick(n.family.length)]!;
-    for (let i = 0; i < 8 && used.has(family) && used.size < n.family.length; i++) family = n.family[pick(n.family.length)]!;
+    for (let i = 0; !input.stable && i < 8 && used.has(family) && used.size < n.family.length; i++) family = n.family[pick(n.family.length)]!;
     used.add(family);
     const given = n.given[pick(n.given.length)]!;
     const name = n.style === "eastern" ? `${family}${given}` : `${given}・${family}`;

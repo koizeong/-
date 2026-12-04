@@ -656,7 +656,14 @@
           "toe": "uk-field-regt-25pdr",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ケーニグ",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "uk-10ind",

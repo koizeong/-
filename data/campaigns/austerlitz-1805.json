@@ -523,7 +523,13 @@
           "toe": "nap-fr-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ベルナドット",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "fr-2",
@@ -556,7 +562,13 @@
           "toe": "nap-fr-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "マルモン",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "fr-3",
@@ -594,7 +606,15 @@
           "toe": "nap-fr-art",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ダヴー",
+        "traits": [
+          "tenacious",
+          "methodical",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "fr-4",
@@ -637,7 +657,14 @@
           "toe": "nap-fr-art",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "スルト",
+        "traits": [
+          "aggressive",
+          "observant"
+        ]
+      }
     },
     {
       "id": "fr-5",
@@ -675,7 +702,14 @@
           "toe": "nap-fr-art",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ランヌ",
+        "traits": [
+          "aggressive",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "fr-6",
@@ -713,7 +747,14 @@
           "toe": "nap-fr-art",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ネイ",
+        "traits": [
+          "aggressive",
+          "reckless"
+        ]
+      }
     },
     {
       "id": "fr-guard",
@@ -741,7 +782,13 @@
           "toe": "nap-fr-horse-art",
           "training": "elite"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ベシエール",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "fr-cav",
@@ -784,7 +831,15 @@
           "toe": "nap-fr-horse-art",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ミュラ",
+        "traits": [
+          "aggressive",
+          "mobile",
+          "reckless"
+        ]
+      }
     },
     {
       "id": "fr-bav",
@@ -846,7 +901,13 @@
           "toe": "nap-fr-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "オージュロー",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "at-mack-ulm",
@@ -874,7 +935,13 @@
           "toe": "nap-at-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "マック",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "at-mack-aug",
@@ -958,7 +1025,13 @@
           "toe": "nap-at-lcav-bde",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "イェラチッチ",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "at-kienmayer",
@@ -991,7 +1064,13 @@
           "toe": "nap-at-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "キーンマイヤー",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "at-donauworth",
@@ -1037,7 +1116,13 @@
           "toe": "nap-at-grenz-bde",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ヨハン大公",
+        "traits": [
+          "cautious"
+        ]
+      }
     },
     {
       "id": "at-vienna",
@@ -1114,7 +1199,14 @@
           "toe": "nap-ru-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "クトゥーゾフ",
+        "traits": [
+          "cautious",
+          "observant"
+        ]
+      }
     },
     {
       "id": "ru-buxhowden",
@@ -1163,7 +1255,13 @@
           "toe": "nap-ru-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "ブクスヘーヴデン",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "ru-guard",
@@ -1192,7 +1290,13 @@
           "toe": "nap-ru-art",
           "training": "elite"
         }
-      ]
+      ],
+      "commander": {
+        "name": "コンスタンチン大公",
+        "traits": [
+          "aggressive"
+        ]
+      }
     },
     {
       "id": "at-liechtenstein",
@@ -1226,7 +1330,13 @@
           "toe": "nap-at-art",
           "training": "regular"
         }
-      ]
+      ],
+      "commander": {
+        "name": "リヒテンシュタイン公",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "at-karl",
@@ -1265,7 +1375,14 @@
           "toe": "nap-at-art",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "カール大公",
+        "traits": [
+          "methodical",
+          "observant"
+        ]
+      }
     }
   ],
   "rules": {

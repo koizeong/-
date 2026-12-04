@@ -234,5 +234,7 @@ def build():
 
 
 if __name__ == "__main__":
-    OUT.write_text(json.dumps(build(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from historical_commanders import apply as apply_commanders
+
+    OUT.write_text(json.dumps(apply_commanders(build()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"書き出し: {OUT.relative_to(ROOT)}")

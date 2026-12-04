@@ -785,7 +785,13 @@
           "training": "green",
           "strength": 0.6
         }
-      ]
+      ],
+      "commander": {
+        "name": "大田",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "jp-naha",
@@ -827,7 +833,13 @@
           "training": "regular",
           "strength": 0.8
         }
-      ]
+      ],
+      "commander": {
+        "name": "宇土",
+        "traits": [
+          "tenacious"
+        ]
+      }
     },
     {
       "id": "jp-ie",

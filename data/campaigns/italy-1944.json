@@ -626,7 +626,14 @@
           "toe": "us_infantry_regiment_1944",
           "training": "veteran"
         }
-      ]
+      ],
+      "commander": {
+        "name": "アンデルス",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ]
+      }
     },
     {
       "id": "uk-13corps",
@@ -851,7 +858,13 @@
           "training": "regular",
           "strength": 0.9
         }
-      ]
+      ],
+      "commander": {
+        "name": "マッケンゼン",
+        "traits": [
+          "methodical"
+        ]
+      }
     },
     {
       "id": "de-14army-b",
