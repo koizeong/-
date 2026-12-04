@@ -25,10 +25,11 @@ import {
   type EngineerOrder,
   type MineType,
   type Obstacle,
+  type Pontoon,
 } from "./engineering.js";
 
 /** 工兵の司令部コマンド(指揮ポイントを使わない) */
-export const ENGINEER_COMMANDS = ["layMines", "buildObstacle", "continueObstacle", "breachObstacle"] as const;
+export const ENGINEER_COMMANDS = ["layMines", "buildObstacle", "continueObstacle", "breachObstacle", "bridgeRiver"] as const;
 type EngineerCommand = Extract<HqCommand, { type: (typeof ENGINEER_COMMANDS)[number] }>;
 function isEngineerCommand(c: HqCommand): c is EngineerCommand {
   return (ENGINEER_COMMANDS as readonly string[]).includes(c.type);
@@ -168,7 +169,18 @@ export type HqCommand =
     }
   | {
       side: string;
-      /** 作りかけの自軍の障害物 obstacleId の作業を、工兵の部隊 unitId で続ける */
+      /**
+       * 架橋(工兵):from(作業する部隊の側の岸)から to(向こう岸)へ、川・大河に浮橋を架ける。どちらの端も陸で、間に水があること。
+       * 人手と時間で進み、出来上がると次のターンから道路(行軍の道・補給路)になる。ほかの橋と同じく爆破・空襲で落ちる
+       */
+      type: "bridgeRiver";
+      unitId: string;
+      from: Vec2;
+      to: Vec2;
+    }
+  | {
+      side: string;
+      /** 作りかけの自軍の障害物 obstacleId(浮橋の ID も)の作業を、工兵の部隊 unitId で続ける */
       type: "continueObstacle";
       unitId: string;
       obstacleId: string;
@@ -447,6 +459,7 @@ export function scheduleHqCommands(
   bridgeStates: BridgeStates = {},
   /** 障害物(工兵の作業の検証に使う) */
   obstacles: readonly Obstacle[] = [],
+  pontoons: readonly Pontoon[] = [],
 ): {
   bridgeWorks: BridgeWork[];
   missions: FireMission[];
@@ -499,7 +512,7 @@ export function scheduleHqCommands(
   for (const c of commands.filter((x): x is Exclude<HqCommand, { type: "airRequest" }> => x.type !== "airRequest")) {
     const reason =
       isEngineerCommand(c)
-        ? validateEngineer(c, units, obstacles, engineerOrders, ctx)
+        ? validateEngineer(c, units, obstacles, engineerOrders, ctx, pontoons)
         : c.type === "retreat"
         ? validateRetreat(c, units, retreats, currentTurn, ctx)
         : c.type === "demolishBridge" || c.type === "repairBridge"
@@ -616,10 +629,12 @@ function engineerOrder(c: EngineerCommand): EngineerOrder {
       return { side: c.side, unitId: c.unitId, kind: "continue", obstacleId: c.obstacleId };
     case "breachObstacle":
       return { side: c.side, unitId: c.unitId, kind: "breach", obstacleId: c.obstacleId, at: { ...c.at } };
+    case "bridgeRiver":
+      return { side: c.side, unitId: c.unitId, kind: "bridge", from: { ...c.from }, to: { ...c.to } };
   }
 }
 
-function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, obstacles: readonly Obstacle[], queued: readonly EngineerOrder[], ctx: SimContext): string | null {
+function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, obstacles: readonly Obstacle[], queued: readonly EngineerOrder[], ctx: SimContext, pontoons: readonly Pontoon[] = []): string | null {
   const rules = ctx.rules.engineering;
   if (!rules) return "この時代には工兵の作業がありません";
   const u = units.get(c.unitId);
@@ -638,6 +653,28 @@ function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, 
     const spec = c.type === "layMines" ? workSpec("minefield", c.mines, rules) : workSpec(c.obstacle, undefined, rules);
     if (!spec) return "この時代には作れません";
     if (spec.storesPer100mT > 0 && engineerStoresOf(u) * engineerCapacityT(u, ctx) <= 1e-9) return "工兵資材がありません";
+    return null;
+  }
+  if (c.type === "bridgeRiver") {
+    const spec = rules.bridging;
+    if (!spec) return "この時代には架橋がありません";
+    if (!inMap(c.from) || !inMap(c.to)) return "地点がマップの外です";
+    const len = Math.hypot(c.to.x - c.from.x, c.to.y - c.from.y);
+    if (len > spec.maxLengthM) return `1回に架けられるのは ${spec.maxLengthM}m までです`;
+    const wet = (p: Vec2) => !!ctx.rules.terrain[ctx.terrain.terrainAt(p)]?.water;
+    if (wet(c.from) || wet(c.to)) return "橋の両端は岸(水でない所)に選んでください";
+    const n = Math.max(2, Math.ceil(len / (ctx.terrain.cellSizeM / 4)));
+    let crosses = false;
+    for (let i = 1; i < n && !crosses; i++) crosses = wet({ x: c.from.x + ((c.to.x - c.from.x) * i) / n, y: c.from.y + ((c.to.y - c.from.y) * i) / n });
+    if (!crosses) return "間に川がありません";
+    if (Math.hypot(u.pos.x - c.from.x, u.pos.y - c.from.y) > rules.workRangeM) return `橋の手前の端から${rules.workRangeM}m以内の部隊に命じてください`;
+    return null;
+  }
+  const pt = pontoons.find((x) => x.id === c.obstacleId);
+  if (pt && c.type === "continueObstacle") {
+    if (pt.side !== c.side) return "自軍の橋ではありません";
+    if (pt.done) return "もう出来ています";
+    if (Math.hypot(u.pos.x - pt.a.x, u.pos.y - pt.a.y) > rules.workRangeM) return `橋の手前の端から${rules.workRangeM}m以内の部隊に命じてください`;
     return null;
   }
   const o = obstacles.find((x) => x.id === c.obstacleId);

@@ -72,8 +72,8 @@ import {
 import { updateMorale } from "./morale.js";
 import { planRoute, terrainSpeed, type RoutePoint } from "./pathfinding.js";
 import { moveSpeedMps } from "./route-preview.js";
-import { cloneObstacle, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle } from "./engineering.js";
-import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, type BridgeStates } from "./bridges.js";
+import { cloneObstacle, clonePontoon, engineerManpower, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
+import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, withPontoons, type BridgeStates } from "./bridges.js";
 import { captureDepots, currentSupplyRoutes, distributeSupply, type SupplyRoute } from "./resupply.js";
 import { OBSERVATION_LABELS, prepareFireMissions, registerFired, type Registrations } from "./observation.js";
 import { advanceGround, advanceWeather, airAllowed, groundSpeedMultiplier, initialGround, initialWeather, weatherVisibility, type GroundState, type WeatherState } from "./weather.js";
@@ -194,6 +194,8 @@ export interface GameState {
   obstacles?: Obstacle[];
   /** 工兵の作業(ターンをまたいで進む。霧のフィルタでは自陣営の分だけ) */
   engineerWorks?: EngineerWork[];
+  /** 工兵の架けた浮橋(作りかけも。出来上がったものは両陣営に公開、作りかけは自陣営だけ) */
+  pontoons?: Pontoon[];
   /** 地面の状態(ぬかるみ・積雪。両陣営に公開)。これから解決するターンの移動に効く */
   ground: GroundState;
   rngState: RngState;
@@ -516,8 +518,8 @@ export function emptyNavalTally(): NavalTally {
 /**
  * その時点の状態を反映した文脈:壊れた橋を道路網から外し、地面の状態を入れる。ターンの解決と、経路の見積もりで同じものを使う
  */
-export function stateContext(ctx: SimContext, state: Pick<GameState, "bridges" | "ground" | "commandersLost" | "commanderSeed">): SimContext {
-  return { ...withBridges(seededCommanders(ctx, state.commanderSeed), state.bridges), ground: state.ground ?? { mud: 0, snow: 0 }, ...(state.commandersLost?.length ? { lostCommanders: new Set(state.commandersLost.map((c) => c.id)) } : {}) };
+export function stateContext(ctx: SimContext, state: Pick<GameState, "bridges" | "ground" | "commandersLost" | "commanderSeed"> & { pontoons?: readonly Pontoon[] }): SimContext {
+  return { ...withBridges(withPontoons(seededCommanders(ctx, state.commanderSeed), state.pontoons), state.bridges), ground: state.ground ?? { mud: 0, snow: 0 }, ...(state.commandersLost?.length ? { lostCommanders: new Set(state.commandersLost.map((c) => c.id)) } : {}) };
 }
 
 /** シナリオの開始状態を作る(目標の保持はシナリオの初期値) */
@@ -811,7 +813,7 @@ export function resolveTurn(
   }, { left: state.navalLeft, pending: state.navalMissions }, state.patrolsLeft, (side, target) =>
     Object.values(state.intel[side]?.entries ?? {}).some(
       (e) => e.currentLevel > 0 && !e.confirmedDestroyed && distance(e.lastSeenPos, target) <= ctx.rules.combat.indirectImpactRadiusM,
-    ), state.bridges, state.obstacles ?? []);
+    ), state.bridges, state.obstacles ?? [], state.pontoons ?? []);
   // 工兵の作業を命じた部隊は、その場で作業する(経路と追撃をやめる。このターンに後から動けば作業は止まる)
   for (const o of scheduled.engineerOrders) {
     const u = byId.get(o.unitId);
@@ -2590,13 +2592,16 @@ export function resolveTurn(
   const br = ctx.rules.bridges;
   const bridgeList = findBridges(ctx);
   const bridgeOf = (id: string) => bridgeList.find((b) => b.id === id)!;
+  // 橋のそばに工兵の要素のある自軍の部隊がいるか(爆破が確かになり、修理が速い)
+  const engineersAt = (b: (typeof bridgeList)[number], side: string) =>
+    survivors.some((u) => u.side === side && u.strength > 0 && !u.routed && distance(u.pos, b.pos) <= br.workRangeM && engineerManpower(u, ctx) > 0);
   for (const b of bridgeList) {
     const st = bridges[b.id];
     if (!st?.repair) continue;
     const { side } = st.repair;
     // 橋のそばに自軍がいて、近くに敵がいないあいだだけ進む
     if (!nearBridge(b, survivors, side, br.workRangeM) || nearBridge(b, survivors, side, br.repairClearM, false)) continue;
-    st.repair.progressSec += boundary ? ctx.turnSeconds : 0;
+    st.repair.progressSec += boundary ? ctx.turnSeconds * (engineersAt(b, side) ? (br.engineerRepairMultiplier ?? 1) : 1) : 0;
     if (st.repair.progressSec >= br.repairHours * 3600) {
       bridges[b.id] = { destroyed: false };
       publicEvents.push({ t: tTurnEnd, type: "bridgeRepaired", bridgeId: b.id });
@@ -2617,7 +2622,7 @@ export function resolveTurn(
       hqEvents.push({ t: tTurnEnd, side: w.side, type: "bridgeDemolition", bridgeId: b.id, success: false, reason: "橋のそばに自軍の部隊がいなくなった" });
       continue;
     }
-    const success = rng.next() < br.demolitionSuccess;
+    const success = rng.next() < (engineersAt(b, w.side) ? (br.engineerDemolitionSuccess ?? br.demolitionSuccess) : br.demolitionSuccess);
     hqEvents.push({ t: tTurnEnd, side: w.side, type: "bridgeDemolition", bridgeId: b.id, success });
     if (success) {
       bridges[b.id] = { destroyed: true };
@@ -2636,8 +2641,10 @@ export function resolveTurn(
 
   // 工兵の作業:このターンに命じた作業を加え、動かなかった部隊の作業を進め、敵の障害物の近くの部隊が気づく
   const engineerWorks: EngineerWork[] = (state.engineerWorks ?? []).map((w) => ({ ...w, ...(w.at ? { at: { ...w.at } } : {}) }));
+  const pontoons: Pontoon[] = (state.pontoons ?? []).map(clonePontoon);
   if (boundary && ctx.rules.engineering) {
     for (const e of progressEngineering({
+      pontoons,
       obstacles,
       works: engineerWorks,
       orders: scheduled.engineerOrders,
@@ -2713,6 +2720,7 @@ export function resolveTurn(
       bridges,
       ...(obstacles.length ? { obstacles } : {}),
       ...(engineerWorks.length ? { engineerWorks } : {}),
+      ...(pontoons.length ? { pontoons } : {}),
       // このターンの天候が続いた分だけ、地面がぬかるむ・雪が積もる(乾く・解ける)
       ground: boundary ? advanceGround(state.ground ?? { mud: 0, snow: 0 }, state.weather.current, ctx.turnSeconds / 3600, ctx) : (state.ground ?? { mud: 0, snow: 0 }),
       phase: isNightTurn(ctx.scenario, boundary ? state.turn + 1 : state.turn) ? "night" : "day",

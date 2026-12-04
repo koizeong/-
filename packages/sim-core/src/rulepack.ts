@@ -1027,6 +1027,10 @@ const BridgeRulesSchema = z.object({
   repairClearM: z.number().positive(),
   /** 空襲1回で、着弾範囲の中の橋が落ちる確率 */
   airStrikeChance: z.number().min(0).max(1),
+  /** 橋のそば(workRangeM)に自軍の工兵の要素のある部隊がいるときの爆破の成功の確率(省略は demolitionSuccess のまま) */
+  engineerDemolitionSuccess: z.number().min(0).max(1).optional(),
+  /** 橋のそばに自軍の工兵の要素のある部隊がいるときの修理の速さの倍率(省略は1) */
+  engineerRepairMultiplier: z.number().positive().optional(),
 });
 
 /**

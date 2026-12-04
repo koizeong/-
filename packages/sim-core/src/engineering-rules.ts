@@ -48,6 +48,18 @@ export const EngineeringRulesSchema = z.object({
   /** 敵の障害物に気づく距離(m)。工兵の要素のある部隊は engineerDiscoverRangeM */
   discoverRangeM: z.number().min(0),
   engineerDiscoverRangeM: z.number().min(0),
+  /**
+   * 架橋(浮橋):川・大河を渡す。100m を架けるのにかかる人時、1本の長さの上限(m)、出来た橋の輸送能力(トン/時)、
+   * 両端から道路網へつなぐ距離(この内のいちばん近い道路の点と結ぶ)。橋の資材(架橋段列)は工兵資材から引かない(TODO)
+   */
+  bridging: z
+    .object({
+      manHoursPer100m: z.number().positive(),
+      maxLengthM: z.number().positive(),
+      capacityTPerHour: z.number().positive(),
+      connectM: z.number().min(0),
+    })
+    .optional(),
 });
 export type EngineeringRules = z.infer<typeof EngineeringRulesSchema>;
 

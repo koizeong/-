@@ -31,12 +31,27 @@ export interface Obstacle {
   knownBy: string[];
 }
 
+/**
+ * 工兵の架けた浮橋。a(作業する部隊の側の岸)から b(向こう岸)へ。出来上がる(done)と道路の区間になり、
+ * 行軍の道路・補給路に使え、ほかの橋と同じく爆破・空襲で落ちる(withPontoons)
+ */
+export interface Pontoon {
+  id: string;
+  side: string;
+  a: Vec2;
+  b: Vec2;
+  /** 進んだ人時 */
+  doneManHours: number;
+  done: boolean;
+}
+
 /** 工兵の作業(ターンをまたいで進む) */
 export interface EngineerWork {
   side: string;
   unitId: string;
-  /** build=障害物を作る、breach=通路を開ける */
-  kind: "build" | "breach";
+  /** build=障害物を作る、breach=通路を開ける、bridge=浮橋を架ける */
+  kind: "build" | "breach" | "bridge";
+  /** 障害物の ID(架橋は浮橋の ID) */
   obstacleId: string;
   /** 啓開の地点 */
   at?: Vec2;
@@ -48,12 +63,13 @@ export interface EngineerWork {
 export type EngineerOrder =
   | { side: string; unitId: string; kind: "build"; obstacle: ObstacleKind; mines?: MineType; density: Density; from: Vec2; to: Vec2 }
   | { side: string; unitId: string; kind: "continue"; obstacleId: string }
-  | { side: string; unitId: string; kind: "breach"; obstacleId: string; at: Vec2 };
+  | { side: string; unitId: string; kind: "breach"; obstacleId: string; at: Vec2 }
+  | { side: string; unitId: string; kind: "bridge"; from: Vec2; to: Vec2 };
 
 /** 作業の出来事(作業した陣営にだけ伝える。found は気づいた陣営) */
 export type EngineerEvent =
-  | { side: string; type: "engineerProgress"; unitId: string; obstacleId: string; kind: "build" | "breach"; share: number }
-  | { side: string; type: "engineerDone"; unitId: string; obstacleId: string; kind: "build" | "breach" }
+  | { side: string; type: "engineerProgress"; unitId: string; obstacleId: string; kind: EngineerWork["kind"]; share: number }
+  | { side: string; type: "engineerDone"; unitId: string; obstacleId: string; kind: EngineerWork["kind"] }
   | { side: string; type: "engineerStopped"; unitId: string; obstacleId: string; reason: string }
   | { side: string; type: "obstacleFound"; obstacleId: string };
 
@@ -187,6 +203,15 @@ export function initialObstacles(defs: readonly ScenarioObstacle[], sides: reado
   }));
 }
 
+/** 浮橋を架けるのにかかる人時 */
+export function pontoonManHours(p: Pick<Pontoon, "a" | "b">, rules: EngineeringRules): number {
+  return rules.bridging ? (distance(p.a, p.b) / 100) * rules.bridging.manHoursPer100m : Infinity;
+}
+
+export function clonePontoon(p: Pontoon): Pontoon {
+  return { ...p, a: { ...p.a }, b: { ...p.b } };
+}
+
 export function cloneObstacle(o: Obstacle): Obstacle {
   return { ...o, a: { ...o.a }, b: { ...o.b }, lanes: o.lanes.map((l) => ({ ...l })), knownBy: [...o.knownBy] };
 }
@@ -213,8 +238,11 @@ export function progressEngineering(args: {
   hours: number;
   turn: number;
   ctx: SimContext;
+  /** 浮橋(架橋の作業で書き換える) */
+  pontoons?: Pontoon[];
 }): EngineerEvent[] {
   const { obstacles, works, orders, units, moved, underFire, hours, turn, ctx } = args;
+  const pontoons = args.pontoons ?? [];
   const rules = ctx.rules.engineering;
   const events: EngineerEvent[] = [];
   if (!rules) return events;
@@ -229,6 +257,11 @@ export function progressEngineering(args: {
     events.push({ side: w.side, type: "engineerStopped", unitId: w.unitId, obstacleId: w.obstacleId, reason });
     works.splice(k, 1);
     if (w.kind === "build") dropEmpty(w.obstacleId);
+    // 手のついていない浮橋は消す(作りかけは残し、続けられないが渡れもしない)
+    if (w.kind === "bridge") {
+      const j = pontoons.findIndex((p) => p.id === w.obstacleId && !p.done && p.doneManHours <= 0);
+      if (j >= 0) pontoons.splice(j, 1);
+    }
   };
 
   // 新しい命令(同じ部隊の前の作業はやめる)
@@ -240,8 +273,12 @@ export function progressEngineering(args: {
       const id = `ob${turn}-${o.side}-${++n}`;
       obstacles.push({ id, side: o.side, kind: o.obstacle, ...(o.obstacle === "minefield" ? { mines: o.mines ?? "mixed" } : {}), density: o.density, a: { ...o.from }, b: { ...o.to }, builtM: 0, lanes: [], knownBy: [] });
       works.push({ side: o.side, unitId: o.unitId, kind: "build", obstacleId: id });
+    } else if (o.kind === "bridge") {
+      const id = `pt${turn}-${o.side}-${++n}`;
+      pontoons.push({ id, side: o.side, a: { ...o.from }, b: { ...o.to }, doneManHours: 0, done: false });
+      works.push({ side: o.side, unitId: o.unitId, kind: "bridge", obstacleId: id });
     } else if (o.kind === "continue") {
-      works.push({ side: o.side, unitId: o.unitId, kind: "build", obstacleId: o.obstacleId });
+      works.push({ side: o.side, unitId: o.unitId, kind: pontoons.some((p) => p.id === o.obstacleId) ? "bridge" : "build", obstacleId: o.obstacleId });
     } else {
       works.push({ side: o.side, unitId: o.unitId, kind: "breach", obstacleId: o.obstacleId, at: { ...o.at }, doneManHours: 0 });
     }
@@ -252,6 +289,28 @@ export function progressEngineering(args: {
   for (let k = works.length - 1; k >= 0; k--) {
     const w = works[k]!;
     const u = byId.get(w.unitId);
+    if (w.kind === "bridge") {
+      const p = pontoons.find((x) => x.id === w.obstacleId);
+      if (!p || p.done || !rules.bridging) {
+        works.splice(k, 1);
+        continue;
+      }
+      const why = !u || u.strength <= 0 ? "作業する部隊がいなくなった" : u.routed ? "作業する部隊が潰走した" : moved.has(u.id) ? "作業する部隊が動いた" : distance(u.pos, p.a) > rules.workRangeM ? "作業の地点から離れている" : null;
+      if (why) {
+        stop(k, why);
+        continue;
+      }
+      const fire = underFire.has(u!.id) ? rules.underFireMultiplier : 1;
+      p.doneManHours += engineerManpower(u!, ctx) * hours * fire;
+      const need = pontoonManHours(p, rules);
+      if (p.doneManHours >= need - 1e-6) {
+        p.done = true;
+        p.doneManHours = need;
+        events.push({ side: w.side, type: "engineerDone", unitId: u!.id, obstacleId: p.id, kind: "bridge" });
+        works.splice(k, 1);
+      } else events.push({ side: w.side, type: "engineerProgress", unitId: u!.id, obstacleId: p.id, kind: "bridge", share: p.doneManHours / need });
+      continue;
+    }
     const o = obstacleOf(w.obstacleId);
     if (!o) {
       works.splice(k, 1);

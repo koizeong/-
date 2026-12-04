@@ -1,5 +1,6 @@
 import type { SimContext } from "./context.js";
 import { distance, type Vec2 } from "./geometry.js";
+import { RoadNetwork, type RoadNetworkDef } from "./roads.js";
 
 /**
  * 橋:水の地形(ルールパックの terrain.*.water)を横切る道路の区間。地図と道路から決まるので、シナリオに書かなくてよい。
@@ -59,6 +60,62 @@ export function findBridges(ctx: Pick<SimContext, "terrain" | "roads" | "rules">
 export function initialBridges(ctx: SimContext): BridgeStates {
   const destroyed = new Set(ctx.scenario.destroyedBridges);
   return Object.fromEntries(findBridges(ctx).map((b) => [b.id, { destroyed: destroyed.has(b.id) }]));
+}
+
+const pontoonCache = new WeakMap<RoadNetworkDef, Map<string, RoadNetwork>>();
+
+/**
+ * 出来上がった浮橋(工兵の架橋)を道路網に加えた文脈。浮橋は両岸の点を結ぶ区間で、両端はそれぞれ
+ * rules.engineering.bridging.connectM 以内のいちばん近い道路の点とも結ぶ。水を横切るので findBridges の橋にもなる
+ * (爆破・空襲で落ちる)。同じ浮橋の組なら同じ道路網を返す(橋・経路の計算の使い回しのため)。
+ * 加えた区間は元の区間の後ろに付くので、元の橋の添字は変わらない
+ */
+export function withPontoons(ctx: SimContext, pontoons: readonly { id: string; a: Vec2; b: Vec2; done: boolean }[] | undefined): SimContext {
+  const spec = ctx.rules.engineering?.bridging;
+  const done = (pontoons ?? []).filter((p) => p.done);
+  if (!spec || done.length === 0) return ctx;
+  const base = ctx.roads.source;
+  const key = done.map((p) => `${p.id}:${p.a.x},${p.a.y}:${p.b.x},${p.b.y}`).sort().join("|");
+  const byBase = pontoonCache.get(base) ?? pontoonCache.set(base, new Map()).get(base)!;
+  let roads = byBase.get(key);
+  if (!roads) {
+    const def: RoadNetworkDef = { nodes: { ...base.nodes }, edges: [...base.edges] };
+    const baseIds = Object.keys(base.nodes).sort();
+    // 取りつけの道は水を渡らない(向こう岸の道路と結んで、川を勝手に越えないように)
+    const dry = (q: Vec2, r: Vec2) => {
+      const n = Math.max(1, Math.ceil(distance(q, r) / (ctx.terrain.cellSizeM / 4)));
+      for (let i = 0; i <= n; i++) {
+        if (ctx.rules.terrain[ctx.terrain.terrainAt({ x: q.x + ((r.x - q.x) * i) / n, y: q.y + ((r.y - q.y) * i) / n })]?.water) return false;
+      }
+      return true;
+    };
+    const nearest = (q: Vec2): string | null => {
+      let best: string | null = null;
+      let bestD = spec.connectM;
+      for (const id of baseIds) {
+        const n = base.nodes[id]!;
+        const d = Math.hypot(n.x - q.x, n.y - q.y);
+        if (d <= bestD && dry(q, n)) {
+          best = id;
+          bestD = d;
+        }
+      }
+      return best;
+    };
+    for (const p of [...done].sort((x, y) => (x.id < y.id ? -1 : 1))) {
+      const ends = [`${p.id}:a`, `${p.id}:b`] as const;
+      def.nodes[ends[0]] = { x: p.a.x, y: p.a.y, name: "浮橋" };
+      def.nodes[ends[1]] = { x: p.b.x, y: p.b.y, name: "浮橋" };
+      def.edges.push({ from: ends[0], to: ends[1], capacityTPerHour: spec.capacityTPerHour });
+      [p.a, p.b].forEach((q, i) => {
+        const near = nearest(q);
+        if (near && Math.hypot(base.nodes[near]!.x - q.x, base.nodes[near]!.y - q.y) > 1) def.edges.push({ from: ends[i]!, to: near, capacityTPerHour: spec.capacityTPerHour });
+      });
+    }
+    roads = new RoadNetwork(def);
+    byBase.set(key, roads);
+  }
+  return { ...ctx, roads };
 }
 
 /** 壊れた橋の区間を通れなくした文脈 */
