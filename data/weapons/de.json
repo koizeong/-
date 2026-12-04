@@ -326,6 +326,24 @@
       "suppression": 0.35,
       "antiAir": 0
     },
+    "de-flammenwerfer41": {
+      "name": "火炎放射器 41",
+      "bands": [
+        {
+          "maxRangeM": 32,
+          "power": 2.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.3
+      },
+      "indirect": false,
+      "ammoPerMin": 0.002,
+      "suppression": 1.5,
+      "antiAir": 0,
+      "entrenchmentPierce": 0.8
+    },
     "de-pzf60": {
       "name": "パンツァーファウスト 60",
       "bands": [
@@ -1445,6 +1463,27 @@
       ],
       "crew": 3,
       "hitPoints": 0.0
+    },
+    "de-flammenwerfer41": {
+      "name": "火炎放射器 41",
+      "short": "火炎放射器41",
+      "nation": "de",
+      "category": "flamethrower",
+      "years": {
+        "from": 1941,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "de-flammenwerfer41",
+          "count": 1
+        }
+      ],
+      "crew": 1,
+      "hitPoints": 0.0,
+      "specs": {
+        "射程 m": 32
+      }
     },
     "de-pzb39": {
       "name": "PzB 39 対戦車銃",

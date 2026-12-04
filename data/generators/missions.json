@@ -1822,6 +1822,13 @@
         "count": 2,
         "turn": 4
       }
+    },
+    "minefield": {
+      "name": "地雷原",
+      "description": "守る側が陣地の前に地雷原を敷いて待っていた(敵に近い陣地の部隊から3つまで、その前 600m に横 1.5km。攻める側には踏むか近づくまで見えない)",
+      "weight": 1,
+      "missions": ["attack-defense", "breakthrough"],
+      "effect": { "type": "mines", "aheadM": 600, "lengthM": 1500, "mines": "mixed", "density": "standard", "maxFields": 3 }
     }
   }
 }

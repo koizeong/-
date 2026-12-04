@@ -42,6 +42,17 @@ W["de-pzb39"] = c.at_weapon("対戦車銃 PzB 39", [30, 25], 100, 300)
 W["de-rpzb54"] = c.at_weapon("パンツァーシュレック", [210, 210], 100, 150)
 # パンツァーファウスト 30:140mm/30m(klein。TM-E 30-451 と Wikipedia が一致。信頼度 高)。60:200mm/60m(高)
 W["de-pzf30"] = c.at_weapon("パンツァーファウスト 30", [140, 140], 20, 30)
+# 火炎放射器 41:射程 25〜32m(docs/research/infantry-support.md、信頼度 中)。火力・効き目・陣地に強い割合は米独1944年のパックと同じ仮置き
+W["de-flammenwerfer41"] = {
+    "name": "火炎放射器 41",
+    "bands": [{"maxRangeM": 32, "power": 2.0}],
+    "effectiveness": {"soft": 1.0, "armored": 0.3},
+    "indirect": False,
+    "ammoPerMin": 0.002,
+    "suppression": 1.5,
+    "antiAir": 0,
+    "entrenchmentPierce": 0.8,
+}
 W["de-pzf60"] = c.at_weapon("パンツァーファウスト 60", [200, 200], 30, 60)
 # 迫撃砲(曲射):5cm leGrW 36 弾0.9kg・最大520m(中)。8cm GrW 34 弾3.5kg(kz GrW 42 と同じ弾とする記述から。中〜低)・
 # 射程 TODO(要裏取り):kz GrW 42(1,100m)の「およそ倍」とする記述から 2,200m で仮置き
@@ -115,6 +126,7 @@ item("de-mg34", "MG 34 汎用機関銃(軽機関銃として)", "lmg", Y(1936, 1
 item("de-mg34s", "MG 34 汎用機関銃(重機関銃として・三脚)", "hmg", Y(1936, 1945), [("de-hmg", 1)], crew=3, short="MG 34(重)")
 item("de-mg42", "MG 42 汎用機関銃(軽機関銃として)", "lmg", Y(1942, 1945), [("de-gpmg42", 1)], crew=2, specs={"発射速度 発/分": 1200}, short="MG 42")
 item("de-mg42s", "MG 42 汎用機関銃(重機関銃として・三脚)", "hmg", Y(1942, 1945), [("de-hmg42", 1)], crew=3, short="MG 42(重)")
+item("de-flammenwerfer41", "火炎放射器 41", "flamethrower", Y(1941, 1945), [("de-flammenwerfer41", 1)], crew=1, specs={"射程 m": 32}, short="火炎放射器41")
 item("de-pzb39", "PzB 39 対戦車銃", "at_rifle", Y(1940, 1942), [("de-pzb39", 1)], crew=1, specs={"貫通 mm/100m": 30}, short="PzB 39")
 item("de-rpzb54", "RPzB 54 パンツァーシュレック", "at_launcher", Y(1943, 1945), [("de-rpzb54", 1)], crew=2, specs={"貫通 mm": 210, "有効射程 m": 150}, short="シュレック")
 item("de-pzf30", "パンツァーファウスト 30", "at_launcher", Y(1943, 1945), [("de-pzf30", 1)], specs={"貫通 mm": 140, "射程 m": 30}, short="ファウスト30")
@@ -529,7 +541,7 @@ toe(
         el("装甲擲弾兵中隊", 6, 150, [("de-kar98k", 100), ("de-mp40", 25), ("de-stg44", 10), ("de-mg42", 18), ("de-mg42s", 4), ("de-grw34", 2), ("de-pzf30", 18), ("de-truck", 10)], "大隊", 2),
         el("重火器中隊", 2, 140, [("de-kar98k", 100), ("de-mp40", 10), ("de-grw42", 4), ("de-truck", 12)], "大隊", 2),
         el("重歩兵砲中隊(自走)", 1, 110, [("de-kar98k", 70), ("de-sig33", 6)], "連隊直轄"),
-        el("工兵中隊", 1, 150, [("de-kar98k", 110), ("de-mp40", 20), ("de-mg42", 12), ("de-pzf30", 18), ("de-truck", 10)], "連隊直轄"),
+        el("工兵中隊", 1, 150, [("de-kar98k", 110), ("de-mp40", 20), ("de-mg42", 12), ("de-pzf30", 18), ("de-truck", 10)], "連隊直轄", engineer=True),
     ],
 )
 # 第1大隊が半装軌車の装甲擲弾兵連隊(装甲師団の第1連隊。中:同上)。半装軌車の大隊は de-pzgr-bn-1944 と同じ形
@@ -569,4 +581,19 @@ T_NOTES = (
     "ドイツ軍の実数の編制表(人員・装備品で書く)。1918年・1939〜41年・1944年。根拠は docs/research/equipment-de.md。中隊の人員・装備の数の多くは "
     "TODO(要裏取り)(KStN の原文を確かめていない)。作り直しは tools/packs/build_de.py"
 )
+# ---- 工兵(docs/research/engineers.md)----
+# 1944年の歩兵師団の工兵大隊:中隊3(1つは自転車)。機関銃37・火炎放射器20・迫撃砲6(中:第352歩兵師団の例)。
+# 人員は TODO(要裏取り:K.St.N. の Pionier-Kompanie・Stab、TM-E 30-451 の図133〜135)。中隊は装甲擲弾兵連隊の工兵中隊と同じ150人、
+# 大隊本部は60人の仮置き。機関銃は中隊12・本部1、火炎放射器は中隊6・本部2、迫撃砲(8cm)は中隊2 に分けた(分け方は仮置き)
+toe(
+    "de-pi-bn-1944",
+    "工兵大隊(独1944・歩兵師団)",
+    "engineer_battalion",
+    [
+        el("大隊本部", 1, 60, [("de-kar98k", 45), ("de-mp40", 8), ("de-mg42", 1), ("de-flammenwerfer41", 2)], "大隊本部"),
+        el("工兵中隊", 3, 150, [("de-kar98k", 110), ("de-mp40", 20), ("de-mg42", 12), ("de-flammenwerfer41", 6), ("de-grw34", 2), ("de-pzf30", 6)], "中隊"),
+    ],
+    echelon="battalion",
+)
+
 P.write(W_NOTES, T_NOTES)

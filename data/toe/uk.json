@@ -140,6 +140,7 @@
               "count": 20
             }
           ],
+          "engineer": true,
           "group": "支援中隊"
         }
       ],
@@ -307,6 +308,7 @@
               "count": 20
             }
           ],
+          "engineer": true,
           "group": "大隊",
           "groupCount": 3
         }

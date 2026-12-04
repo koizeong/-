@@ -402,7 +402,7 @@
     {
       "id": "us-ccb7-eng",
       "side": "us",
-      "toe": "infantry_battalion",
+      "toe": "engineer_battalion",
       "x": 9375,
       "y": 7375,
       "facing": 110,

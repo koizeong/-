@@ -103,7 +103,7 @@ units = [
     unit("us-ccb7-38", "us", "armored_task_force", S.offset(PB, 300, 0), 90, training="veteran", name="第38機甲歩兵大隊・第31戦車大隊"),
     unit("us-ccb7-87", "us", "recon_squadron", S.offset(P["wallerode"], -700, -300), 60, training="veteran", name="第87騎兵偵察大隊"),
     # 工兵は歩兵として戦った。戦力は TODO(要裏取り)(0.6 は仮置き)
-    unit("us-ccb7-eng", "us", "infantry_battalion", S.offset(PB, 200, -900), 110, strength=0.6, name="第81・第168工兵大隊"),
+    unit("us-ccb7-eng", "us", "engineer_battalion", S.offset(PB, 200, -900), 110, strength=0.6, name="第81・第168工兵大隊"),
     unit("us-7ad-arty", "us", "artillery_group", S.offset(P["rodt"], -1500, 0), 90, name="第7機甲師団砲兵"),
     # ---- 米第9機甲師団B戦闘団(ホッジ):町の南東から南。第14戦車大隊・第27機甲歩兵大隊(TODO(要裏取り):顔ぶれ)
     unit("us-ccb9", "us", "armor_combat_command", S.offset(P["neubruck"], 900, 0), 110, training="regular", name="第9機甲師団B戦闘団"),

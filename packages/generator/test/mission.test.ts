@@ -207,6 +207,14 @@ describe("偶然の条件のカード", () => {
       if (e.type === "entrench") expect(sc.units.some((u) => u.entrenchment >= e.level)).toBe(true);
       if (e.type === "ammo") expect(sc.units.filter((u) => u.side === side).every((u) => u.ammo <= e.level + 1e-9)).toBe(true);
       if (e.type === "delay") expect(sc.ctx.scenario.reinforcements.filter((x) => x.side === side && x.turn === e.turn).length).toBe(e.count);
+      if (e.type === "mines") {
+        // 守る側の陣地の前の地雷原。攻める側には見えない(knownBy は敵の陣営で知っている者)
+        const obs = sc.start(4).obstacles ?? [];
+        expect(obs.length).toBeGreaterThan(0);
+        expect(obs.length).toBeLessThanOrEqual(e.maxFields);
+        const def = obs[0]!.side;
+        expect(obs.every((o) => o.side === def && o.kind === "minefield" && o.knownBy.length === 0)).toBe(true);
+      }
       resolveTurn(sc.start(4), [], sc.ctx);
     });
   }

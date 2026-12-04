@@ -1756,6 +1756,7 @@
               "count": 3
             }
           ],
+          "engineer": true,
           "group": "直轄"
         }
       ],
@@ -1907,6 +1908,88 @@
       ],
       "symbol": {
         "echelon": "brigade",
+        "modifiers": []
+      }
+    },
+    "us-ecb-1944": {
+      "name": "工兵戦闘大隊(米1944)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 52.98,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部付勤務中隊・衛生班",
+          "count": 1,
+          "personnel": 171,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 115
+            },
+            {
+              "item": "us-carbine",
+              "count": 29
+            },
+            {
+              "item": "us-thompson",
+              "count": 7
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 3
+            },
+            {
+              "item": "us-m2hb",
+              "count": 3
+            },
+            {
+              "item": "us-bazooka",
+              "count": 5
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵戦闘中隊",
+          "count": 3,
+          "personnel": 165,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 150
+            },
+            {
+              "item": "us-carbine",
+              "count": 12
+            },
+            {
+              "item": "us-thompson",
+              "count": 3
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 5
+            },
+            {
+              "item": "us-m2hb",
+              "count": 3
+            },
+            {
+              "item": "us-bazooka",
+              "count": 8
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
         "modifiers": []
       }
     }

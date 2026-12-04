@@ -221,7 +221,7 @@ units = [
     unit("us-ccb9", "us", "armor_combat_command", near("faymonville", 0, 0), 180, "column", training="regular", name="第9機甲師団B戦闘団"),
     # ---- 西:マルメディ・スタヴロの後方部隊(第30歩兵師団・第82空挺師団は増援) ----
     # 第291工兵戦闘大隊:マルメディ。橋を落とし、道をふさいだ。戦力は TODO(要裏取り)(0.5 は仮置き)
-    unit("us-291eng", "us", "infantry_battalion", near("malmedy", 300, 0), 90, strength=0.5, training="regular", name="第291工兵戦闘大隊"),
+    unit("us-291eng", "us", "engineer_battalion", near("malmedy", 300, 0), 90, strength=0.5, training="regular", name="第291工兵戦闘大隊"),
     # ---- 南:第106歩兵師団・第14騎兵群(ロースハイム・ギャップ〜シュネー・アイフェル〜ザンクト・フィート) ----
     # 第14騎兵群:ロースハイム・ギャップ(マンダーフェルトの辺り)。第18騎兵偵察大隊は前に、第32は後ろで予備
     unit("us-14cav-18", "us", "recon_squadron", near("manderfeld", 600, 0), 90, training="regular", name="第18騎兵偵察大隊"),
@@ -232,7 +232,7 @@ units = [
     unit("us-106-424", "us", "infantry_regiment", near("winterspelt", 1000, 1000), 90, training="green", name="第424歩兵連隊"),
     unit("us-106-arty", "us", "artillery_group", near("schonberg", -2500, 0), 90, name="第106歩兵師団砲兵"),
     # 第168工兵大隊(ザンクト・フィート)
-    unit("us-168eng", "us", "infantry_battalion", near("st_vith", 800, 0), 90, strength=0.6, training="regular", name="第168工兵戦闘大隊"),
+    unit("us-168eng", "us", "engineer_battalion", near("st_vith", 800, 0), 90, strength=0.6, training="regular", name="第168工兵戦闘大隊"),
     # ======== 独軍 ========
     # ---- 第67軍団(北):第326国民擲弾兵師団がモンシャウ・ヘーフェン、第272は北でケスタニッヒの米軍の攻めに止められていた ----
     unit("de-326-751", "de", "volksgrenadier_regiment", near("monschau", 3500, 500), 270, name="第751擲弾兵連隊"),

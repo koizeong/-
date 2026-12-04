@@ -214,8 +214,11 @@ class Pack:
         self.E[iid] = e
 
     @staticmethod
-    def el(name, count, personnel, equip, group=None, group_count=None):
+    def el(name, count, personnel, equip, group=None, group_count=None, engineer=False):
+        """engineer:工兵の要素(人員が工兵の作業の人手になる。工兵の兵科の編制表は書かなくても全要素が工兵)"""
         e = {"name": name, "count": count, "personnel": personnel, "equipment": [{"item": i, "count": n} for i, n in equip if n > 0]}
+        if engineer:
+            e["engineer"] = True
         if group:
             e["group"] = group
         if group_count:

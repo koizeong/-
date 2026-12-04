@@ -1447,7 +1447,7 @@
     {
       "id": "us-291eng",
       "side": "us",
-      "toe": "infantry_battalion",
+      "toe": "engineer_battalion",
       "x": 21625,
       "y": 29875,
       "facing": 90,
@@ -1530,7 +1530,7 @@
     {
       "id": "us-168eng",
       "side": "us",
-      "toe": "infantry_battalion",
+      "toe": "engineer_battalion",
       "x": 28875,
       "y": 14125,
       "facing": 90,

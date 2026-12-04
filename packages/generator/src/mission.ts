@@ -107,6 +107,15 @@ export const GeneratorDataSchema = z.object({
           }),
           z.object({ type: z.literal("ammo"), level: z.number().min(0).max(1) }),
           z.object({ type: z.literal("delay"), count: z.number().int().positive(), turn: z.number().int().min(2) }),
+          z.object({
+            type: z.literal("mines"),
+            /** 守る側の陣地の部隊の前(敵の方へ aheadM)に、横に lengthM の地雷原を敷く。前に出ている部隊から maxFields まで */
+            aheadM: z.number().positive(),
+            lengthM: z.number().positive(),
+            mines: z.enum(["at", "ap", "mixed"]),
+            density: z.enum(["light", "standard", "dense"]),
+            maxFields: z.number().int().positive(),
+          }),
         ]),
       }),
     )
@@ -405,7 +414,11 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
 
   // 偶然の条件のカード(兵力・配置とは別の乱数の流れ。カードの数を変えても兵力の引き方は変わらない)
   const cardRng = Rng.fromSeed((spec.seed * 31 + 5) >>> 0);
-  const eligible = Object.entries(data.cards).filter(([id, c]) => (!c.missions || c.missions.includes(spec.mission)) && (!era.cards || era.cards.includes(id)));
+  // 地雷原のカードは、工兵の決まり(ルールパックの engineering)のある時代だけ
+  const hasEngineering = !!packs.rules[rulesId]?.engineering;
+  const eligible = Object.entries(data.cards).filter(
+    ([id, c]) => (!c.missions || c.missions.includes(spec.mission)) && (!era.cards || era.cards.includes(id)) && (c.effect.type !== "mines" || hasEngineering),
+  );
   const drawn: { id: string; card: (typeof eligible)[number][1]; side: 0 | 1 }[] = [];
   for (let n = opts.cards ? 0 : intBetween(cardRng, data.cardsPerGame[0], data.cardsPerGame[1]); n > 0; n--) {
     const pool = eligible.filter(([id, c]) => !drawn.some((d) => d.id === id || (c.group && d.card.group === c.group)));
@@ -734,6 +747,24 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       fortify(e.level, e.works, e.fallbackLevel);
     } else if (e.type === "ammo") {
       for (const u of units) if (u.side === sideId(d.side)) Object.assign(u, { ammo: e.level, indirectAmmo: e.level });
+    } else if (e.type === "mines") {
+      // 守る側の陣地の部隊のうち、敵にいちばん近いものから maxFields まで、その前に横一列の地雷原(守る側は知っている)
+      const toEnemy = attacker === 0 ? -1 : 1;
+      const front = units
+        .filter((u) => u.side === sideId(defender) && typeof u.entrenchment === "number" && !isArtillery(merged.toes[String(u.toe)]))
+        .sort((a, b) => toEnemy * (along({ x: Number(b.x), y: Number(b.y) }) - along({ x: Number(a.x), y: Number(a.y) })))
+        .slice(0, e.maxFields);
+      const clampAlong = (v: number) => Math.min(L - cell, Math.max(cell, v));
+      const clampAcross = (v: number) => Math.min(P - cell, Math.max(cell, v));
+      const obstacles = (rulesExtra.obstacles as Record<string, unknown>[] | undefined) ?? [];
+      front.forEach((u, k) => {
+        const p0 = { x: Number(u.x), y: Number(u.y) };
+        const a = clampAlong(along(p0) + toEnemy * e.aheadM);
+        const from = at(a, clampAcross(across(p0) - e.lengthM / 2));
+        const to = at(a, clampAcross(across(p0) + e.lengthM / 2));
+        obstacles.push({ id: `mines-${k + 1}`, side: sideId(defender), kind: "minefield", mines: e.mines, density: e.density, from: { x: Math.round(from.x), y: Math.round(from.y) }, to: { x: Math.round(to.x), y: Math.round(to.y) } });
+      });
+      if (obstacles.length) rulesExtra.obstacles = obstacles;
     } else if (e.type === "delay") {
       // 引いた陣営の機動部隊の最後の何個かを、陣営の端の道路の入口から遅れて着かせる
       const entry = map.entries.find((x) => x.side === d.side) ?? { x: at(d.side === 0 ? 0 : L, P / 2).x, y: at(d.side === 0 ? 0 : L, P / 2).y };

@@ -227,6 +227,37 @@ for u in units:
     elif u["side"] == "su" and "rifle" in u["toe"]:
         u["entrenchment"] = 1
 
+# 第1陣地帯の前の地雷原(docs/research/engineers.md の2):ヴォロネジ方面軍の第1線は 175.1km で正面1km あたり対戦車 1,267・対人 1,251(中〜高:
+# Dupuy Institute『Mines at Kursk I』)。ルールパックの密度「標準」はこの対戦車地雷の密度に合わせてあるので、混ぜた地雷原の標準とした。
+# 置き場所は史実の地雷原の図ではなく、この概略図の第1陣地帯の部隊の前 700m に、向きと直角の長さ 1.6km(部隊の正面ほど)の線(ゲームの見立て)。
+# 独は地雷原の位置を知らない(偵察で一部は知っていたはず。TODO(要裏取り):独の事前の偵察で分かっていた範囲。出典候補 Glantz・Zetterling『Kursk 1943』)
+MINE_AHEAD_M = 700
+MINE_LENGTH_M = 1600
+
+
+def mine_line(u):
+    import math
+
+    f = math.radians(u["facing"])
+    fx, fy = math.sin(f), math.cos(f)
+    mx, my = u["x"] + fx * MINE_AHEAD_M, u["y"] + fy * MINE_AHEAD_M
+    h = MINE_LENGTH_M / 2
+    clamp = lambda v, hi: max(0, min(hi, round(v)))  # noqa: E731
+    return L(
+        [
+            ("id", f"mines-{u['id']}"),
+            ("side", "su"),
+            ("kind", "minefield"),
+            ("mines", "mixed"),
+            ("density", "standard"),
+            ("from", L([("x", clamp(mx - fy * h, S.width)), ("y", clamp(my + fx * h, S.height))])),
+            ("to", L([("x", clamp(mx + fy * h, S.width)), ("y", clamp(my - fx * h, S.height))])),
+        ]
+    )
+
+
+MINES = [mine_line(u) for u in units if u["id"] in FIRST_BELT]
+
 reinforcements = [
     # ソ連:第31戦車軍団・第5親衛戦車軍団は6日に第2陣地帯へ(TODO(要裏取り):時刻)。第10戦車軍団は8〜9日に着いたので入れない
     reinforcement("su-31tc-a", "su", "su-tank-bde-1942", EDGES["n_oboyan"], 180, D.turn(2, 6), "第31戦車軍団の旅団(1)", training="green"),
@@ -358,6 +389,7 @@ scenario = write_scenario(
     ],
     formation_spec=FORMATIONS,
     commands=COMMANDS,
+    extra_rules={"obstacles": MINES},
     outcome=(
         "de",
         "limited",

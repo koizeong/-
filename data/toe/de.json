@@ -2080,6 +2080,7 @@
               "count": 10
             }
           ],
+          "engineer": true,
           "group": "連隊直轄"
         }
       ],
@@ -2317,6 +2318,7 @@
               "count": 10
             }
           ],
+          "engineer": true,
           "group": "連隊直轄"
         }
       ],
@@ -2456,6 +2458,80 @@
       ],
       "symbol": {
         "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pi-bn-1944": {
+      "name": "工兵大隊(独1944・歩兵師団)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 105.37,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 45
+            },
+            {
+              "item": "de-mp40",
+              "count": 8
+            },
+            {
+              "item": "de-mg42",
+              "count": 1
+            },
+            {
+              "item": "de-flammenwerfer41",
+              "count": 2
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 110
+            },
+            {
+              "item": "de-mp40",
+              "count": 20
+            },
+            {
+              "item": "de-mg42",
+              "count": 12
+            },
+            {
+              "item": "de-flammenwerfer41",
+              "count": 6
+            },
+            {
+              "item": "de-grw34",
+              "count": 2
+            },
+            {
+              "item": "de-pzf30",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
         "modifiers": []
       }
     }

@@ -913,6 +913,248 @@
         "name": "第39戦車連隊(パンターの残り)"
       }
     ],
+    "obstacles": [
+      {
+        "id": "mines-su-71g-a",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 2943,
+          "y": 23594
+        },
+        "to": {
+          "x": 1557,
+          "y": 24394
+        }
+      },
+      {
+        "id": "mines-su-71g-b",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 5743,
+          "y": 24794
+        },
+        "to": {
+          "x": 4357,
+          "y": 25594
+        }
+      },
+      {
+        "id": "mines-su-67g-a",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 9112,
+          "y": 22469
+        },
+        "to": {
+          "x": 7609,
+          "y": 23016
+        }
+      },
+      {
+        "id": "mines-su-67g-b",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 12712,
+          "y": 21669
+        },
+        "to": {
+          "x": 11209,
+          "y": 22216
+        }
+      },
+      {
+        "id": "mines-su-67g-c",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 17912,
+          "y": 20469
+        },
+        "to": {
+          "x": 16409,
+          "y": 21016
+        }
+      },
+      {
+        "id": "mines-su-6g-at",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 9912,
+          "y": 26469
+        },
+        "to": {
+          "x": 8409,
+          "y": 27016
+        }
+      },
+      {
+        "id": "mines-su-52g-a",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 29800,
+          "y": 19500
+        },
+        "to": {
+          "x": 28200,
+          "y": 19500
+        }
+      },
+      {
+        "id": "mines-su-52g-b",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 34200,
+          "y": 19500
+        },
+        "to": {
+          "x": 32600,
+          "y": 19500
+        }
+      },
+      {
+        "id": "mines-su-52g-c",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 38600,
+          "y": 18300
+        },
+        "to": {
+          "x": 37000,
+          "y": 18300
+        }
+      },
+      {
+        "id": "mines-su-375-a",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 42200,
+          "y": 14300
+        },
+        "to": {
+          "x": 40600,
+          "y": 14300
+        }
+      },
+      {
+        "id": "mines-su-375-b",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 44200,
+          "y": 10700
+        },
+        "to": {
+          "x": 42600,
+          "y": 10700
+        }
+      },
+      {
+        "id": "mines-su-6g-at-c",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 35800,
+          "y": 22700
+        },
+        "to": {
+          "x": 34200,
+          "y": 22700
+        }
+      },
+      {
+        "id": "mines-su-81g-a",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 44300,
+          "y": 1800
+        },
+        "to": {
+          "x": 44300,
+          "y": 3400
+        }
+      },
+      {
+        "id": "mines-su-78g",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 51163,
+          "y": 1950
+        },
+        "to": {
+          "x": 49937,
+          "y": 2978
+        }
+      },
+      {
+        "id": "mines-su-73g",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 57912,
+          "y": 2069
+        },
+        "to": {
+          "x": 56409,
+          "y": 2616
+        }
+      },
+      {
+        "id": "mines-su-7g-at",
+        "side": "su",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "standard",
+        "from": {
+          "x": 55512,
+          "y": 6069
+        },
+        "to": {
+          "x": 54009,
+          "y": 6616
+        }
+      }
+    ],
     "airForces": [
       {
         "id": "de-viii-fk",
