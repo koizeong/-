@@ -5,16 +5,42 @@ import type { CampaignState, StageReport, UnitState } from "./campaign.js";
 import type { CampaignDef } from "./schema.js";
 
 /**
- * 潜水艦の群れ(作戦の層。ユーザー判断)。命令はなく、段階ごとに自動で動く:
+ * 潜水艦の群れ(作戦の層。ユーザー判断)。段階ごとに自動で動く。命令(SubOrder。ユーザー判断 2026-12、docs/research/submarines.md の5)で
+ * 哨戒する海域(届く海域の1つ)と狙うもの(艦隊・船団・自動)を決められ、次に変えるまで続く。命令がなければ自動:
  * 港(base)を自陣営が押さえていれば、rangeKm 以内の海域にいる敵の艦隊のうち、いちばん大きな艦隊を狙う。
  * 1隻ごとに attackPerBoat × effectiveness の確率で魚雷を当て、当たった艦は排水量に応じて戦力を失う(戦力が尽きれば沈む)。
  * 駆逐艦のいる艦隊を攻めると、1回ごとに escortLoss の確率で潜水艦を1隻失う。数値は戦役の rules.submarines(仮置き)
  */
 
+/** 潜水艦の群れへの命令:哨戒する海域(省略は届く海域すべて)と狙うもの(fleet=艦隊だけ・convoy=海を渡る増援と補給だけ・auto=両方) */
+export interface SubOrder {
+  region?: string;
+  target: "auto" | "fleet" | "convoy";
+}
+
 export interface SubState {
   side: string;
   base: string;
   boats: number;
+  order?: SubOrder;
+}
+
+/** 群れの届く海域(港から rangeKm 以内) */
+export function subReachRegions(def: CampaignDef, id: string): string[] {
+  const d = def.submarines.find((x) => x.id === id);
+  if (!d) return [];
+  return Object.keys(def.regions)
+    .filter((r) => def.regions[r]!.sea && distanceKm(def, d.base, r) <= d.rangeKm + 1e-9)
+    .sort();
+}
+
+/** 命令を確かめる(群れが陣営のもので、海域が届く海域の1つ) */
+export function checkSubOrder(def: CampaignDef, state: CampaignState, side: string, id: string, o: SubOrder): string[] {
+  const g = state.subs?.[id];
+  if (!g || g.side !== side) return [`潜水艦の群れ "${id}" は自陣営にありません`];
+  if (!["auto", "fleet", "convoy"].includes(o.target)) return [`狙うもの "${String(o.target)}" は選べません`];
+  if (o.region !== undefined && !subReachRegions(def, id).includes(o.region)) return [`海域 "${o.region}" は潜水艦の群れ "${id}" の届く海域ではありません`];
+  return [];
 }
 
 export interface SubReport {
@@ -34,7 +60,7 @@ export function startSubs(def: CampaignDef): Record<string, SubState> | undefine
 }
 
 /** 潜水艦の群れが働くか(港を自陣営が押さえ、敵がいない) */
-function active(state: CampaignState, g: SubState): boolean {
+export function subActive(state: CampaignState, g: SubState): boolean {
   return state.control[g.base] === g.side && !Object.values(state.formations).some((f) => f.region === g.base && f.side !== g.side);
 }
 
@@ -55,9 +81,9 @@ export function resolveSubmarines(
   for (const id of Object.keys(subs).sort()) {
     const g = subs[id]!;
     const d = def.submarines.find((x) => x.id === id);
-    if (!d || g.boats <= 0 || !active(state, g)) continue;
+    if (!d || g.boats <= 0 || !subActive(state, g) || g.order?.target === "convoy") continue;
     const target = Object.entries(state.formations)
-      .filter(([f, x]) => x.side !== g.side && def.regions[x.region]?.sea && distanceKm(def, g.base, x.region) <= d.rangeKm + 1e-9 && ships(f).length > 0)
+      .filter(([f, x]) => x.side !== g.side && def.regions[x.region]?.sea && distanceKm(def, g.base, x.region) <= d.rangeKm + 1e-9 && (!g.order?.region || g.order.region === x.region) && ships(f).length > 0)
       .map(([f, x]) => ({ f, region: x.region, w: ships(f).reduce((t, [, u]) => t + weight(u), 0) }))
       .sort((a, b) => b.w - a.w || (a.f < b.f ? -1 : 1))[0];
     if (!target) continue;
@@ -104,8 +130,10 @@ export function convoySubLoss(def: CampaignDef, state: CampaignState, side: stri
   let loss = 0;
   for (const [id, g] of Object.entries(state.subs ?? {})) {
     const d = def.submarines.find((x) => x.id === id);
-    if (!d || g.side === side || g.boats <= 0 || !active(state, g) || distanceKm(def, g.base, via) > d.rangeKm + 1e-9) continue;
-    loss += g.boats * d.effectiveness * r.convoyLossPerBoat;
+    if (!d || g.side === side || g.boats <= 0 || !subActive(state, g) || distanceKm(def, g.base, via) > d.rangeKm + 1e-9) continue;
+    if (g.order?.target === "fleet" || (g.order?.region && g.order.region !== via)) continue;
+    // 船団だけを狙う群れは、艦隊を追わない分だけ船団に多く当たる
+    loss += g.boats * d.effectiveness * r.convoyLossPerBoat * (g.order?.target === "convoy" ? r.convoyFocusMultiplier : 1);
   }
   return Math.min(r.convoyMax, loss);
 }

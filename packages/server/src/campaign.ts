@@ -27,6 +27,8 @@ import {
   type CampaignOrder,
   type CampaignSnapshot,
   setEchelons,
+  setSubOrders,
+  type SubOrder,
   type Echelon,
 } from "@brigade/campaign";
 import type { GameRecord } from "@brigade/protocol";
@@ -40,6 +42,7 @@ import { Match } from "./match.js";
  * - POST /api/campaign/start {campaignId, side, seed?}
  * - POST /api/campaign/view {snapshot}
  * - POST /api/campaign/orders {snapshot, orders}:この段階の命令を確定する
+ * - POST /api/campaign/subs {snapshot, subs}:自陣営の潜水艦の群れへの命令({ 群れの ID: { region?, target } | null }。次に変えるまで続く)
  * - POST /api/campaign/echelons {snapshot, echelons}:この段階の戦闘の自陣営の部隊の梯団(戦闘正面幅)を決める
  * - POST /api/campaign/battle {snapshot, battleId}:指揮する戦闘を選び、その戦術シナリオの ID を返す(WebSocket の join で遊ぶ)
  * - POST /api/campaign/advance {snapshot, record?}:段階を進める。record は指揮した戦闘の記録(サーバーが再生して結果を出す)
@@ -243,6 +246,16 @@ export async function handleCampaignRequest(req: IncomingMessage, res: ServerRes
       const e = body.echelons;
       if (!e || typeof e !== "object" || Array.isArray(e)) return fail(["梯団の形が違います"]);
       const r = setEchelons(def, env, snap, e as Record<string, Echelon | null>);
+      return r.ok ? ok(def, r.value) : fail(r.errors);
+    }
+    if (url.pathname === "/api/campaign/subs") {
+      const s = body.subs;
+      if (!s || typeof s !== "object" || Array.isArray(s)) return fail(["潜水艦の命令の形が違います"]);
+      for (const o of Object.values(s as Record<string, unknown>)) {
+        if (o === null) continue;
+        if (!o || typeof o !== "object" || typeof (o as SubOrder).target !== "string" || ((o as SubOrder).region !== undefined && typeof (o as SubOrder).region !== "string")) return fail(["潜水艦の命令の形が違います"]);
+      }
+      const r = setSubOrders(def, env, snap, s as Record<string, SubOrder | null>);
       return r.ok ? ok(def, r.value) : fail(r.errors);
     }
     if (url.pathname === "/api/campaign/air") {

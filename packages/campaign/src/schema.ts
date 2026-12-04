@@ -285,6 +285,8 @@ export const CampaignDefSchema = z
             escortLoss: z.number().min(0).max(1).default(0.1),
             convoyLossPerBoat: z.number().min(0).max(1).default(0.02),
             convoyMax: z.number().min(0).max(1).default(0.2),
+            /** 船団だけを狙う命令(SubOrder の convoy)の群れが船団から削る割合の倍率(艦隊を追わない分。仮置き) */
+            convoyFocusMultiplier: z.number().min(1).default(1.5),
           })
           .default({}),
         /** 1つの戦闘に出る部隊の上限(陣営ごと。超えた分は予備として戦わない) */

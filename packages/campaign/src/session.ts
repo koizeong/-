@@ -24,6 +24,7 @@ import {
   battleLineup,
   type Echelon } from "./campaign.js";
 import type { CampaignDef } from "./schema.js";
+import { checkSubOrder, subActive, subReachRegions, type SubOrder } from "./submarines.js";
 import { fogBattles, fogFormations, visibleRegions, type IntelReport } from "./intel.js";
 
 /**
@@ -142,6 +143,28 @@ export function setEchelons(def: CampaignDef, env: CampaignEnv, snap: CampaignSn
     if (b.sides[snap.side]!.units.every((id) => next[id] === "none")) return { ok: false, errors: [`${def.regions[b.region]?.name ?? b.region}の戦闘には、少なくとも1つの部隊を出してください`] };
   }
   return { ok: true, value: { ...snap, state: { ...snap.state, echelons: next } } };
+}
+
+/**
+ * 自陣営の潜水艦の群れへの命令(ユーザー判断 2026-12。哨戒する海域と狙うもの)。書いた群れだけを上書きし、null は自動に戻す。
+ * 命令は次に変えるまで続き、段階の解決(段階を進める)で効く。戦役が終わった後は変えられない
+ */
+export function setSubOrders(def: CampaignDef, _env: CampaignEnv, snap: CampaignSnapshot, orders: Record<string, SubOrder | null>): Result<CampaignSnapshot> {
+  if (snap.state.result) return { ok: false, errors: ["戦役は終わっています"] };
+  const subs = { ...(snap.state.subs ?? {}) };
+  for (const [id, o] of Object.entries(orders)) {
+    const g = subs[id];
+    if (!g || g.side !== snap.side) return { ok: false, errors: [`潜水艦の群れ "${id}" は自陣営にありません`] };
+    if (o === null) {
+      const { order: _drop, ...rest } = g;
+      subs[id] = rest;
+      continue;
+    }
+    const errors = checkSubOrder(def, snap.state, snap.side, id, o);
+    if (errors.length) return { ok: false, errors };
+    subs[id] = { ...g, order: { target: o.target, ...(o.region !== undefined ? { region: o.region } : {}) } };
+  }
+  return { ok: true, value: { ...snap, state: { ...snap.state, subs } } };
 }
 
 /** 指揮する戦闘を選ぶ(1段階に1つ。選び直しはできない) */
@@ -266,6 +289,8 @@ export interface CampaignView {
   /** 人間の陣営に、これから着く増援(段階・日付・着く地域の予定。via は通る海域、delayed は海域を押さえられて遅れている) */
   reinforcements: { id: string; name: string; stage: number; date: string; region: string; via?: string; delayed?: boolean }[];
   wings: WingView[];
+  /** 自陣営の潜水艦の群れ(隻数・働いているか・命令・届く海域) */
+  subs: { id: string; name: string; base: string; boats: number; active: boolean; order?: SubOrder; reach: string[] }[];
   /** 人間の陣営の航空の命令を確定する番か(航空隊があり、師団・旅団の命令を確定して、まだ航空の命令を確定していない) */
   airPending: boolean;
   /** 確定した命令での段階の割り出し(相手の動きと、起きる戦闘・無血の奪取) */
@@ -349,6 +374,18 @@ export function campaignView(def: CampaignDef, env: CampaignEnv, snap: CampaignS
           reach: Object.keys(def.regions).filter((r) => distanceKm(def, w.base, r) <= d.rangeKm + 1e-9).sort(),
         };
       }),
+    subs: Object.entries(state.subs ?? {})
+      .filter(([, g]) => g.side === snap.side)
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([id, g]) => ({
+        id,
+        name: def.submarines.find((x) => x.id === id)?.name ?? id,
+        base: g.base,
+        boats: g.boats,
+        active: subActive(state, g),
+        ...(g.order ? { order: g.order } : {}),
+        reach: subReachRegions(def, id),
+      })),
     airPending: !!snap.orders && !snap.air && hasWings(snap) && !state.result,
     reinforcements: def.formations
       .filter((f) => f.side === snap.side && !state.formations[f.id] && (((f.arriveStage ?? 1) > state.stage && (f.arriveStage ?? 1) <= def.calendar.stages) || state.delayed?.includes(f.id)))

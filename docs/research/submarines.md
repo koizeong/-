@@ -88,6 +88,14 @@
 - 狙うもの:艦隊(主力艦)・船団(海を渡る増援と補給)・自動
 - 作戦の AI は今の決め方で命令を出す。画面は戦役地図の潜水艦の群れの札に命令の欄
 
+作ったもの(2026-12):
+- 群れの状態の `order`(`SubOrder`=`region`・`target`)。命令は次に変えるまで続き、段階の解決で効く。確定の前後を問わず戦役が終わるまで変えられる(群れの命令は段階の命令と別。潜水艦は港から何日も前に出ていく、という見立て)
+- `target: "fleet"`=艦隊だけ(海を渡る増援を襲わない)、`"convoy"`=船団だけ(艦隊を雷撃しない。艦隊を追わない分、船団から削る割合が `rules.submarines.convoyFocusMultiplier` 倍=既定 1.5。仮置き)、`"auto"`=両方(前と同じ)
+- `region` を決めた群れは、その海域の艦隊と、その海域を通る増援だけを狙う
+- `setSubOrders`(`session.ts`)・サーバーの口 `POST /api/campaign/subs`・画面の `campaignView` の `subs` と戦役の右の欄の「潜水艦の群れ」(海域と狙うものの選択)。作戦の AI は命令を出さず自動のまま
+- 船団の護衛は表していない(護衛の駆逐艦のいる艦隊を攻めると潜水艦を失う、の前からの決まりだけ)
+- 試験は `packages/campaign/test/naval.test.ts` の「潜水艦の群れへの命令」
+
 ## 出典
 
 - [Japanese submarine I-168(Wikipedia)](https://en.wikipedia.org/wiki/Japanese_submarine_I-168)

@@ -2,7 +2,7 @@ import { DebriefSection } from "./Debrief.js";
 import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import { WarReturn } from "./War.js";
 import { relaxLayout, shortRegionName } from "./opmapLayout.js";
-import type { AirMission, CampaignAirOrder, CampaignSnapshot, CampaignView, StageReport, Echelon } from "@brigade/campaign";
+import type { AirMission, CampaignAirOrder, CampaignSnapshot, CampaignView, StageReport, Echelon, SubOrder } from "@brigade/campaign";
 import type { CampaignDef } from "@brigade/campaign";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Game } from "./game.js";
@@ -352,6 +352,11 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
   const setEchelon = (unitId: string, echelon: Echelon | null) =>
     call("梯団を決めています…", async () => {
       update(await post("/api/campaign/echelons", { snapshot: snap, echelons: { [unitId]: echelon } }));
+    });
+  const setSubOrder = (id: string, order: SubOrder) =>
+    call("潜水艦の命令を出しています…", async () => {
+      const plain = order.target === "auto" && !order.region;
+      update(await post("/api/campaign/subs", { snapshot: snap, subs: { [id]: plain ? null : order } }));
     });
   const play = (battleId: string) =>
     call("戦場を用意しています…", async () => {
@@ -851,6 +856,46 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
                   {chosen ? "残りを AI に任せて次の段階へ" : view.plan?.battles.some((b) => b.playable) ? "指揮せずに次の段階へ(すべて AI に任せる)" : "次の段階へ"}
                 </button>
               )}
+            </section>
+          )}
+          {!result && view.subs.length > 0 && (
+            <section className="sub-orders" data-testid="campaign-subs">
+              <h3>潜水艦の群れ</h3>
+              <p className="muted">哨戒する海域と狙うものを決めます(次に変えるまで続き、段階を進めると効きます)。「自動」は届く海域のいちばん大きな敵の艦隊と、海を渡る敵の増援の両方を狙います。「船団だけ」は艦隊を追わない分、船団に多く当たります。</p>
+              <ul className="wings">
+                {view.subs.map((g) => (
+                  <li key={g.id}>
+                    <b>{g.name}</b>
+                    <span className="muted">
+                      {" "}
+                      {regionName(g.base)}・{g.boats.toFixed(1)}隻{g.active ? "" : "・港を失い休止中"}
+                    </span>
+                    <select
+                      value={g.order?.region ?? ""}
+                      disabled={!!busy}
+                      data-testid={`campaign-sub-region-${g.id}`}
+                      onChange={(e) => setSubOrder(g.id, { target: g.order?.target ?? "auto", ...(e.target.value ? { region: e.target.value } : {}) })}
+                    >
+                      <option value="">届く海域すべて</option>
+                      {g.reach.map((r) => (
+                        <option key={r} value={r}>
+                          {regionName(r)}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      value={g.order?.target ?? "auto"}
+                      disabled={!!busy}
+                      data-testid={`campaign-sub-target-${g.id}`}
+                      onChange={(e) => setSubOrder(g.id, { target: e.target.value as SubOrder["target"], ...(g.order?.region ? { region: g.order.region } : {}) })}
+                    >
+                      <option value="auto">自動(艦隊と船団)</option>
+                      <option value="fleet">艦隊だけ</option>
+                      <option value="convoy">船団だけ(通商破壊)</option>
+                    </select>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
         </aside>

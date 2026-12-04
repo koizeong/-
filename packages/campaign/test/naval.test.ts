@@ -10,12 +10,16 @@ import {
   battleScenarioFile,
   campaignAirOrders,
   campaignOrders,
+  campaignView,
   CampaignDefSchema,
   checkAirOrders,
   checkOrders,
+  newSnapshot,
   planStage,
   resolveStage,
+  setSubOrders,
   startCampaign,
+  subReachRegions,
   suppliedRegions,
   type BattleOutcome,
   type CampaignEnv,
@@ -526,6 +530,67 @@ describe("潜水艦と特攻", () => {
     const next = resolveStage(d, s, planStage(d, s, { blue: [], red: [] }), env);
     expect(next.history.at(-1)!.convoyAttacks).toEqual([{ formation: "blue-convoy", loss: 0.1, by: "submarine" }]);
     expect(next.units["blue-convoy-1"]!.strength).toBeCloseTo(0.9, 5);
+  });
+
+  describe("潜水艦の群れへの命令(哨戒する海域と狙うもの)", () => {
+    const withConvoy = () =>
+      strait((raw) => {
+        raw.submarines = [{ id: "red-subs", side: "red", name: "第1潜水戦隊", base: "red-port", rangeKm: 60, boats: 5 }];
+        raw.rules = { ...(raw.rules ?? {}), submarines: { attackPerBoat: 1 } };
+        raw.formations.push({ id: "blue-convoy", side: "blue", name: "海を渡る増援", region: "blue-port", arriveStage: 2, via: "blue-sea", units: [{ id: "blue-convoy-1", toe: "infantry_regiment" }] });
+      });
+    const run = (d: ReturnType<typeof withConvoy>, order?: { region?: string; target: "auto" | "fleet" | "convoy" }) => {
+      const s = startCampaign(d, env, 1);
+      if (order) s.subs!["red-subs"]!.order = order;
+      return resolveStage(d, s, planStage(d, s, { blue: [], red: [] }), env).history.at(-1)!;
+    };
+
+    it("期待挙動:「船団だけ」の群れは艦隊を雷撃せず、自動より多く船団を削る。「艦隊だけ」の群れは船団を襲わない", () => {
+      const d = withConvoy();
+      const auto = run(d);
+      expect(auto.submarines?.length).toBeGreaterThan(0);
+      // 自動の群れは先に艦隊を攻めて護衛の駆逐艦に潜水艦を失うことがあり、残った隻数で船団を襲う
+      expect(auto.convoyAttacks?.[0]?.loss).toBeGreaterThan(0);
+      expect(auto.convoyAttacks![0]!.loss).toBeLessThanOrEqual(0.1 + 1e-9);
+      const convoy = run(d, { target: "convoy" });
+      expect(convoy.submarines).toBeUndefined();
+      expect(convoy.convoyAttacks?.[0]?.loss).toBeCloseTo(0.15, 5);
+      const fleet = run(d, { target: "fleet" });
+      expect(fleet.submarines?.length).toBeGreaterThan(0);
+      expect(fleet.convoyAttacks ?? []).toEqual([]);
+    });
+
+    it("期待挙動:哨戒する海域を決めた群れは、ほかの海域の艦隊と船団を狙わない", () => {
+      const d = withConvoy();
+      const other = subReachRegions(d, "red-subs").find((r) => r !== "blue-sea");
+      expect(other).toBeDefined();
+      const h = run(d, { region: other!, target: "auto" });
+      expect(h.submarines).toBeUndefined();
+      expect(h.convoyAttacks ?? []).toEqual([]);
+      const here = run(d, { region: "blue-sea", target: "auto" });
+      expect(here.submarines?.length).toBeGreaterThan(0);
+      expect(here.convoyAttacks?.[0]?.loss).toBeGreaterThan(0);
+    });
+
+    it("命令は自陣営の群れの届く海域だけ。null で自動に戻り、画面の様子に出る", () => {
+      const d = withConvoy();
+      const r = newSnapshot(d, env, "red", 1);
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
+      const snap = r.value;
+      expect(setSubOrders(d, env, snap, { "red-subs": { region: "blue-town", target: "auto" } }).ok).toBe(false);
+      expect(setSubOrders(d, env, snap, { "red-subs": { target: "sink-all" as never } }).ok).toBe(false);
+      const blue = newSnapshot(d, env, "blue", 1);
+      if (blue.ok) expect(setSubOrders(d, env, blue.value, { "red-subs": { target: "fleet" } }).ok).toBe(false);
+      const set = setSubOrders(d, env, snap, { "red-subs": { region: "blue-sea", target: "convoy" } });
+      expect(set.ok).toBe(true);
+      if (!set.ok) return;
+      const v = campaignView(d, env, set.value);
+      expect(v.subs[0]).toMatchObject({ id: "red-subs", order: { region: "blue-sea", target: "convoy" }, active: true });
+      expect(v.subs[0]!.reach).toContain("blue-sea");
+      const cleared = setSubOrders(d, env, set.value, { "red-subs": null });
+      expect(cleared.ok && cleared.value.state.subs!["red-subs"]!.order).toBeUndefined();
+    });
   });
 
   it("期待挙動:特攻の航空隊の艦隊への攻撃は海戦にならず作戦の層で解き、艦が戦力を失い、届いた編隊は帰らない。作戦の AI は特攻を艦隊へ向ける", () => {
