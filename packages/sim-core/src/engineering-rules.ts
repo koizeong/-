@@ -49,8 +49,14 @@ export const EngineeringRulesSchema = z.object({
   discoverRangeM: z.number().min(0),
   engineerDiscoverRangeM: z.number().min(0),
   /**
+   * 経路を引くとき、知っている敵の障害物を越える1回を何 m の遠回りとみなすか(種類ごと。minefield・wire・ditch)。
+   * これより短い遠回りがあれば避け、なければ越える(啓開した通路の内は0)
+   */
+  routeAvoidM: z.record(z.string(), z.number().min(0)).default({ minefield: 3000, wire: 600, ditch: 1200 }),
+  /**
    * 架橋(浮橋):川・大河を渡す。100m を架けるのにかかる人時、1本の長さの上限(m)、出来た橋の輸送能力(トン/時)、
-   * 両端から道路網へつなぐ距離(この内のいちばん近い道路の点と結ぶ)。橋の資材(架橋段列)は工兵資材から引かない(TODO)
+   * 両端から道路網へつなぐ距離(この内のいちばん近い道路の点と結ぶ)、100m あたりに使う工兵資材(トン。浮舟・踏板そのものは
+   * 架橋段列の器材として数えず、錨・索・取り付け道の資材などの使い切る分だけ。進んだ人時の割合で引く。足りなければ進まない)
    */
   bridging: z
     .object({
@@ -58,6 +64,7 @@ export const EngineeringRulesSchema = z.object({
       maxLengthM: z.number().positive(),
       capacityTPerHour: z.number().positive(),
       connectM: z.number().min(0),
+      storesPer100mT: z.number().min(0).default(0),
     })
     .optional(),
 });

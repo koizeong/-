@@ -1,4 +1,5 @@
 import type { SimContext } from "./context.js";
+import { builtEnd, crossingParam } from "./engineering.js";
 import { distance, type Vec2 } from "./geometry.js";
 import type { Mobility } from "./supply.js";
 import { groundSpeedMultiplier } from "./weather.js";
@@ -9,6 +10,60 @@ export interface RoutePoint {
   x: number;
   y: number;
   onRoad?: boolean;
+}
+
+/** 経路で避ける障害物(知っている敵の障害物の出来た分)。越えると penaltyM の遠回りとみなす。通路の内(半径 laneRadiusM)は0 */
+interface RouteHazard {
+  a: Vec2;
+  b: Vec2;
+  lanes: readonly Vec2[];
+  laneRadiusM: number;
+  penaltyM: number;
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+/** その陣営が知っている敵の障害物(ctx.obstacles)を、経路で避けるものにする */
+function routeHazards(ctx: SimContext, side: string | undefined): RouteHazard[] {
+  const rules = ctx.rules.engineering;
+  if (!side || !rules || !ctx.obstacles?.length) return [];
+  const out: RouteHazard[] = [];
+  for (const o of ctx.obstacles) {
+    if (o.side === side || o.builtM <= 0 || !o.knownBy.includes(side)) continue;
+    const penaltyM = rules.routeAvoidM[o.kind] ?? 0;
+    if (penaltyM <= 0) continue;
+    const b = builtEnd(o);
+    out.push({ a: o.a, b, lanes: o.lanes, laneRadiusM: rules.breach.laneRadiusM, penaltyM, minX: Math.min(o.a.x, b.x), maxX: Math.max(o.a.x, b.x), minY: Math.min(o.a.y, b.y), maxY: Math.max(o.a.y, b.y) });
+  }
+  return out;
+}
+
+/** p から q へ進むと越える障害物の遠回りの分(m) */
+function hazardPenalty(p: Vec2, q: Vec2, hazards: readonly RouteHazard[]): number {
+  let pen = 0;
+  for (const h of hazards) {
+    if (Math.max(p.x, q.x) < h.minX || Math.min(p.x, q.x) > h.maxX || Math.max(p.y, q.y) < h.minY || Math.min(p.y, q.y) > h.maxY) continue;
+    const t = crossingParam(p, q, h.a, h.b);
+    if (t === null) continue;
+    const at = { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t };
+    if (h.lanes.some((l) => distance(l, at) <= h.laneRadiusM)) continue;
+    pen += h.penaltyM;
+  }
+  return pen;
+}
+
+/** 経路がその陣営の知っている敵の障害物を(通路の外で)越えるか */
+export function routeCrossesKnownObstacle(from: Vec2, route: readonly Vec2[], side: string, ctx: SimContext): boolean {
+  const hazards = routeHazards(ctx, side);
+  if (hazards.length === 0) return false;
+  let prev = from;
+  for (const p of route) {
+    if (hazardPenalty(prev, p, hazards) > 0) return true;
+    prev = p;
+  }
+  return false;
 }
 
 /** 地形の移動速度倍率(0なら入れない) */
@@ -45,6 +100,7 @@ export function offRoadCost(a: Vec2, b: Vec2, ctx: SimContext, mobility: Mobilit
  * 経由点を順にたどる経路を作る(設計:目的地をタップすると経路は道路・地形から自動生成)。
  * 行軍は道路を使え、戦闘移動は原野だけを進む。入れない地形(大河・峻険な高地など)は避ける。
  * どうやっても届かない経由点があれば null。
+ * side を渡すと、その陣営の知っている敵の障害物(ctx.obstacles)を越える所に遠回りの分(ルールパックの engineering.routeAvoidM)を足して避ける。
  */
 export function planRoute(
   from: Vec2,
@@ -52,11 +108,13 @@ export function planRoute(
   mode: MoveMode,
   ctx: SimContext,
   mobility: Mobility = "foot",
+  side?: string,
 ): RoutePoint[] | null {
   const route: RoutePoint[] = [];
+  const hazards = routeHazards(ctx, side);
   let cur = from;
   for (const w of waypoints) {
-    const leg = planLeg(cur, w, mode, ctx, mobility);
+    const leg = planLeg(cur, w, mode, ctx, mobility, hazards);
     if (!leg) return null;
     route.push(...leg);
     cur = w;
@@ -128,7 +186,7 @@ const NEIGHBORS: [number, number][] = [
  * 1区間の経路。地形セルの中心と道路ノードをつないだグラフで、所要時間が最短の経路を探し(A*)、
  * 直線で行っても遅くならない区間は直線にまとめる。
  */
-function planLeg(a: Vec2, b: Vec2, mode: MoveMode, ctx: SimContext, mobility: Mobility): RoutePoint[] | null {
+function planLeg(a: Vec2, b: Vec2, mode: MoveMode, ctx: SimContext, mobility: Mobility, hazards: readonly RouteHazard[] = []): RoutePoint[] | null {
   const { terrain, roads, rules } = ctx;
   // 艦艇は道路を使わない
   const useRoads = mode === "march" && mobility !== "naval";
@@ -196,7 +254,7 @@ function planLeg(a: Vec2, b: Vec2, mode: MoveMode, ctx: SimContext, mobility: Mo
   const EPS = 1e-6;
   const relax = (from: number, to: number, cost: number, road: boolean) => {
     if (closed[to]) return;
-    const ng = g[from]! + cost;
+    const ng = g[from]! + cost + (hazards.length ? hazardPenalty(posOf(from), posOf(to), hazards) : 0);
     // 入れないセル(所要時間が無限)へはつながない
     if (!Number.isFinite(ng)) return;
     const better = ng < g[to]! - EPS || (Math.abs(ng - g[to]!) <= EPS && prevNode[to] !== -1 && tieKey(from) < tieKey(prevNode[to]!));
@@ -261,7 +319,7 @@ function planLeg(a: Vec2, b: Vec2, mode: MoveMode, ctx: SimContext, mobility: Mo
   for (let n = GOAL; n !== START; n = prevNode[n]!) {
     pts.unshift(prevRoad[n] ? { x: px[n]!, y: py[n]!, onRoad: true } : { x: px[n]!, y: py[n]! });
   }
-  return smooth(a, pts, ctx, mobility);
+  return smooth(a, pts, ctx, mobility, hazards);
 }
 
 /**
@@ -298,10 +356,11 @@ function segmentDistance(p: Vec2, a: Vec2, b: Vec2): number {
  * 直線で行っても遅くならない区間をまとめる(道路の区間はまとめない)。
  * 地形が一様なら、出発点から目的地への一直線になる。
  */
-function smooth(start: Vec2, pts: RoutePoint[], ctx: SimContext, mobility: Mobility): RoutePoint[] {
+function smooth(start: Vec2, pts: RoutePoint[], ctx: SimContext, mobility: Mobility, hazards: readonly RouteHazard[] = []): RoutePoint[] {
   const all: RoutePoint[] = [{ x: start.x, y: start.y }, ...pts];
+  const pen = (p: Vec2, q: Vec2) => (hazards.length ? hazardPenalty(p, q, hazards) : 0);
   const segCost = (i: number) =>
-    all[i + 1]!.onRoad ? distance(all[i]!, all[i + 1]!) / ctx.rules.roadSpeedMultiplier : offRoadCost(all[i]!, all[i + 1]!, ctx, mobility);
+    (all[i + 1]!.onRoad ? distance(all[i]!, all[i + 1]!) / ctx.rules.roadSpeedMultiplier : offRoadCost(all[i]!, all[i + 1]!, ctx, mobility)) + pen(all[i]!, all[i + 1]!);
   const out: RoutePoint[] = [];
   let i = 0;
   while (i < all.length - 1) {
@@ -310,7 +369,7 @@ function smooth(start: Vec2, pts: RoutePoint[], ctx: SimContext, mobility: Mobil
     for (let j = i + 1; j < all.length; j++) {
       if (all[j]!.onRoad) break;
       along += segCost(j - 1);
-      const straight = offRoadCost(all[i]!, all[j]!, ctx, mobility);
+      const straight = offRoadCost(all[i]!, all[j]!, ctx, mobility) + pen(all[i]!, all[j]!);
       if (straight <= along + 1e-6) best = j;
       // 直線が明らかに遅くなったら、それより先もまとめられないとみなして打ち切る(計算量を抑える)
       else if (straight > along * 1.05) break;

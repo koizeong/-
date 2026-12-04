@@ -70,7 +70,7 @@ import {
   escapeTarget,
 } from "./hq.js";
 import { updateMorale } from "./morale.js";
-import { planRoute, terrainSpeed, type RoutePoint } from "./pathfinding.js";
+import { planRoute, routeCrossesKnownObstacle, terrainSpeed, type RoutePoint } from "./pathfinding.js";
 import { moveSpeedMps } from "./route-preview.js";
 import { cloneObstacle, clonePontoon, engineerManpower, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
 import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, withPontoons, type BridgeStates } from "./bridges.js";
@@ -518,8 +518,16 @@ export function emptyNavalTally(): NavalTally {
 /**
  * その時点の状態を反映した文脈:壊れた橋を道路網から外し、地面の状態を入れる。ターンの解決と、経路の見積もりで同じものを使う
  */
-export function stateContext(ctx: SimContext, state: Pick<GameState, "bridges" | "ground" | "commandersLost" | "commanderSeed"> & { pontoons?: readonly Pontoon[] }): SimContext {
-  return { ...withBridges(withPontoons(seededCommanders(ctx, state.commanderSeed), state.pontoons), state.bridges), ground: state.ground ?? { mud: 0, snow: 0 }, ...(state.commandersLost?.length ? { lostCommanders: new Set(state.commandersLost.map((c) => c.id)) } : {}) };
+export function stateContext(
+  ctx: SimContext,
+  state: Pick<GameState, "bridges" | "ground" | "commandersLost" | "commanderSeed"> & { pontoons?: readonly Pontoon[]; obstacles?: readonly Obstacle[] },
+): SimContext {
+  return {
+    ...withBridges(withPontoons(seededCommanders(ctx, state.commanderSeed), state.pontoons), state.bridges),
+    ground: state.ground ?? { mud: 0, snow: 0 },
+    ...(state.commandersLost?.length ? { lostCommanders: new Set(state.commandersLost.map((c) => c.id)) } : {}),
+    ...(state.obstacles?.length ? { obstacles: state.obstacles } : {}),
+  };
 }
 
 /** シナリオの開始状態を作る(目標の保持はシナリオの初期値) */
@@ -733,8 +741,9 @@ export function resolveTurn(
   const units = state.units.map(cloneUnit).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   // 前のターンまでに引いた経路が、その後に落ちた橋を渡るなら、同じ行き先へ引き直す(届かなければ止まる)
   for (const u of units) {
-    if (u.route.length > 0 && routeCrossesClosed(u.pos, u.route, ctx)) {
-      u.route = planRoute(u.pos, [u.route.at(-1)!], u.moveMode, ctx, mobilityOf(u, ctx)) ?? [];
+    // 知った敵の障害物を越える経路も、避けられるなら引き直す
+    if (u.route.length > 0 && (routeCrossesClosed(u.pos, u.route, ctx) || routeCrossesKnownObstacle(u.pos, u.route, u.side, ctx))) {
+      u.route = planRoute(u.pos, [u.route.at(-1)!], u.moveMode, ctx, mobilityOf(u, ctx), u.side) ?? [];
     }
   }
   const byId = new Map(units.map((u) => [u.id, u]));
@@ -1984,7 +1993,7 @@ export function resolveTurn(
     if (u.patrol && u.route.length === 0 && !u.pursuing) {
       const p = u.patrol.points[u.patrol.next % u.patrol.points.length]!;
       u.patrol.next = (u.patrol.next + 1) % u.patrol.points.length;
-      u.route = planRoute(u.pos, [p], u.moveMode, ctx, mobilityOf(u, ctx)) ?? [];
+      u.route = planRoute(u.pos, [p], u.moveMode, ctx, mobilityOf(u, ctx), u.side) ?? [];
       u.facingOnArrival = null;
     }
     const done = advanceNavalFormation(u, dt);
@@ -2042,7 +2051,7 @@ export function resolveTurn(
     }
     const last = pursuitPlanned.get(u.id);
     if (!last || u.route.length === 0 || distance(last, dest) > PURSUIT_REPLAN_M) {
-      u.route = planRoute(u.pos, [dest], u.moveMode, ctx, mobilityOf(u, ctx)) ?? [];
+      u.route = planRoute(u.pos, [dest], u.moveMode, ctx, mobilityOf(u, ctx), u.side) ?? [];
       pursuitPlanned.set(u.id, dest);
     }
     if (distance(dest, face) > 1) u.facingOnArrival = bearing(dest, face);

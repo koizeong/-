@@ -98,7 +98,7 @@ export function engineerPlan(view: SideView, a: Assessment, ctx: SimContext): En
     }
     // 3. 架橋:いちばん近い取りに行く目標へ、道がない(か大回り)なら
     const goal = [...targets].sort((p, q) => distance(u.pos, p) - distance(u.pos, q))[0];
-    const crossing = goal && rules.bridging ? bridgeSite(u.pos, goal, routeCtx) : null;
+    const crossing = goal && rules.bridging && hasStores(u, rules.bridging.storesPer100mT, ctx) ? bridgeSite(u.pos, goal, routeCtx) : null;
     if (crossing && !pontoons.some((p) => p.side === view.side && distance(p.a, crossing.from) <= 1000) && !claimed.some((c) => distance(c, crossing.from) <= 1000)) {
       const route = planRoute(u.pos, [goal!], "march", routeCtx, "vehicle");
       const len = route ? pathLength(u.pos, route) : Infinity;

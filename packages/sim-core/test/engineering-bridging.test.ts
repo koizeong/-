@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createUnit,
   emptyScenario,
+  engineerCapacityT,
   findBridges,
   parseRoadNetwork,
   parseTerrainMap,
@@ -142,6 +143,22 @@ describe("架橋(浮橋)", () => {
     expect(r2.state.pontoons![0]!.doneManHours).toBeGreaterThan(before);
   });
 
+  it("浮橋は進んだ人時の割合で工兵資材を使い、資材がなければ架けられない", () => {
+    const ctx = riverCtx();
+    const spec = ctx.rules.engineering!.bridging!;
+    expect(spec.storesPer100mT).toBeGreaterThan(0);
+    const s0 = start(ctx, eng("e", 4800, 5000));
+    const r = resolveTurn(s0, [], ctx, [bridgeRiver()]);
+    const p = r.state.pontoons![0]!;
+    const need = (spec.manHoursPer100m * 350) / 100;
+    const usedT = ((spec.storesPer100mT * 350) / 100) * (p.doneManHours / need);
+    const cap = engineerCapacityT(unitOf(r.state, "e"), ctx);
+    expect(unitOf(r.state, "e").engineerStores).toBeCloseTo(1 - usedT / cap, 6);
+    // 資材のない工兵は弾く
+    const s1 = start(ctx, eng("e", 4800, 5000));
+    unitOf(s1, "e").engineerStores = 0;
+    expect(resolveTurn(s1, [], ctx, [bridgeRiver()]).rejectedHqCommands.map((x) => x.reason)).toEqual(["工兵資材がありません"]);
+  });
   it("橋の両端は岸で、間に水があり、長さは上限まで。工兵のいない部隊・遠い部隊は弾く", () => {
     const ctx = riverCtx();
     const s = start(ctx, eng("e", 4800, 5000), inf("a", 4800, 4500), eng("far", 3000, 5000));

@@ -5,8 +5,11 @@ import {
   emptyScenario,
   engineerCapacityT,
   engineerManpower,
+  planRoute,
   resolveTurn,
+  routeCrossesKnownObstacle,
   startScenario,
+  stateContext,
   viewForSide,
   type GameState,
   type HqCommand,
@@ -210,5 +213,55 @@ describe("工兵資材の補給", () => {
     distributeSupply([u], depots, ctx);
     expect(u.engineerStores).toBeGreaterThan(0);
     expect(depots[0]!.engineerT).toBeLessThan(50);
+  });
+});
+
+describe("知っている敵の障害物を経路で避ける", () => {
+  const routeOf = (ctx: SimContext, s: GameState, id: string, to = { x: 3000, y: 7000 }) => {
+    const u = unitOf(s, id);
+    return planRoute(u.pos, [to], "march", stateContext(ctx, s), "foot", u.side);
+  };
+  it("期待挙動:知っている地雷原は回り込み、1ターン動いても踏まない。知らない地雷原はまっすぐ進んで踏む", () => {
+    const known = engCtx([fieldDe("mixed", { known: true })]);
+    const s = start(known, inf("a", 3000, 5800));
+    const route = routeOf(known, s, "a")!;
+    expect(route).not.toBeNull();
+    expect(routeCrossesKnownObstacle(unitOf(s, "a").pos, route, "us", stateContext(known, s))).toBe(false);
+    // 地雷原の端(x=2000 か 4000)の外を回る
+    expect(route.some((p) => p.x <= 2000 || p.x >= 4000)).toBe(true);
+    const r = resolveTurn(s, [north("a")], known);
+    expect(r.events.some((e) => e.type === "obstacleStruck")).toBe(false);
+
+    const unknown = engCtx([fieldDe()]);
+    const r2 = resolveTurn(start(unknown, inf("a", 3000, 5800)), [north("a")], unknown);
+    expect(r2.events.some((e) => e.type === "obstacleStruck")).toBe(true);
+  });
+  it("啓開した通路があれば、遠回りせずに通路を抜ける", () => {
+    const ctx = engCtx([fieldDe("mixed", { known: true })]);
+    const s = start(ctx, inf("a", 3000, 5800));
+    s.obstacles![0]!.lanes.push({ x: 3000, y: 6000 });
+    const route = routeOf(ctx, s, "a")!;
+    expect(route.every((p) => p.x > 2000 && p.x < 4000)).toBe(true);
+    const r = resolveTurn(s, [north("a")], ctx);
+    expect(r.events.some((e) => e.type === "obstacleStruck")).toBe(false);
+  });
+  it("回り込む道が遠すぎれば(地図の端から端までの地雷原)、越える経路になる(届かない地点にはしない)", () => {
+    const wide = engCtx([fieldDe("mixed", { known: true, from: { x: -10, y: 6000 }, to: { x: 1e5, y: 6000 } })]);
+    const s = start(wide, inf("a", 3000, 5800));
+    const route = routeOf(wide, s, "a");
+    expect(route).not.toBeNull();
+    expect(routeCrossesKnownObstacle(unitOf(s, "a").pos, route!, "us", stateContext(wide, s))).toBe(true);
+  });
+  it("前のターンに引いた経路が、その後に知った地雷原を越えるなら、ターンの始めに引き直す", () => {
+    const ctx = engCtx([fieldDe()]);
+    const s = start(ctx, inf("a", 3000, 5800));
+    // 知らなかったときに引いた、地雷原をまっすぐ越える経路
+    const u = unitOf(s, "a");
+    u.route = planRoute(u.pos, [{ x: 3000, y: 7000 }], "march", stateContext(ctx, s), "foot", "us")!;
+    // その後に地雷原を知った(工兵の偵察・斥候など)
+    s.obstacles![0]!.knownBy.push("us");
+    expect(routeCrossesKnownObstacle(u.pos, u.route, "us", stateContext(ctx, s))).toBe(true);
+    const r = resolveTurn(s, [], ctx);
+    expect(r.events.some((e) => e.type === "obstacleStruck")).toBe(false);
   });
 });

@@ -1,3 +1,4 @@
+import type { Obstacle } from "./engineering.js";
 import type { AutoCommanderInput, Commander } from "./commanders.js";
 import type { BranchPack } from "./branch.js";
 import type { RulePack } from "./rulepack.js";
@@ -39,6 +40,8 @@ export interface SimContext {
   deploySeconds?: number;
   /** 地面の状態(ぬかるみ・積雪)。ターンの解決時に設定する(省略は乾いた地面) */
   ground?: GroundState;
+  /** 盤上の障害物(地雷原・鉄条網・壕)。経路を引くとき、知っている敵の障害物を避ける(ターンの解決時に設定する) */
+  obstacles?: readonly Obstacle[];
   /** 上級部隊(シナリオの formations)。上級部隊単位のまとめた命令の指揮ポイントに使う(省略はなし) */
   formations?: Readonly<Record<string, { side: string; parent?: string | undefined; units: readonly string[] }>>;
   /** 指揮官(シナリオの commanders。省略はなし) */

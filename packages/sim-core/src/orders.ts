@@ -162,7 +162,7 @@ export function applyOrders(
     // 経路を先に作り、届かない地点への命令は弾く(指揮ポイントは使わない)
     let route: RoutePoint[] | undefined;
     if (o.waypoints && o.waypoints.length > 0) {
-      const planned = planRoute(u.pos, o.waypoints, o.moveMode ?? u.moveMode, ctx, mobilityOf(u, ctx));
+      const planned = planRoute(u.pos, o.waypoints, o.moveMode ?? u.moveMode, ctx, mobilityOf(u, ctx), u.side);
       if (!planned) {
         rejected.push({ unitId: o.unitId, reason: "到達できない地点です" });
         continue;
@@ -218,7 +218,7 @@ export function applyOrderBody(u: Unit, o: OrderBody, ctx: SimContext, route?: R
   // 雷跡を避けている艦に新しい行き先を命じたら、避け終わっても前の命令には戻さない
   if (o.waypoints !== undefined) {
     // 届かない経由点(条件付き命令の発動時など)なら動かない
-    u.route = route ?? planRoute(u.pos, o.waypoints, u.moveMode, ctx, mobilityOf(u, ctx)) ?? [];
+    u.route = route ?? planRoute(u.pos, o.waypoints, u.moveMode, ctx, mobilityOf(u, ctx), u.side) ?? [];
     u.facingOnArrival = o.facingOnArrival ?? null;
   } else if (o.facingOnArrival !== undefined) {
     u.facingOnArrival = o.facingOnArrival;

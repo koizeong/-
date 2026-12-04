@@ -668,6 +668,7 @@ function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, 
     for (let i = 1; i < n && !crosses; i++) crosses = wet({ x: c.from.x + ((c.to.x - c.from.x) * i) / n, y: c.from.y + ((c.to.y - c.from.y) * i) / n });
     if (!crosses) return "間に川がありません";
     if (Math.hypot(u.pos.x - c.from.x, u.pos.y - c.from.y) > rules.workRangeM) return `橋の手前の端から${rules.workRangeM}m以内の部隊に命じてください`;
+    if (spec.storesPer100mT > 0 && engineerStoresOf(u) * engineerCapacityT(u, ctx) <= 1e-9) return "工兵資材がありません";
     return null;
   }
   const pt = pontoons.find((x) => x.id === c.obstacleId);
@@ -675,6 +676,7 @@ function validateEngineer(c: EngineerCommand, units: ReadonlyMap<string, Unit>, 
     if (pt.side !== c.side) return "自軍の橋ではありません";
     if (pt.done) return "もう出来ています";
     if (Math.hypot(u.pos.x - pt.a.x, u.pos.y - pt.a.y) > rules.workRangeM) return `橋の手前の端から${rules.workRangeM}m以内の部隊に命じてください`;
+    if ((rules.bridging?.storesPer100mT ?? 0) > 0 && engineerStoresOf(u) * engineerCapacityT(u, ctx) <= 1e-9) return "工兵資材がありません";
     return null;
   }
   const o = obstacles.find((x) => x.id === c.obstacleId);

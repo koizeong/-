@@ -132,7 +132,7 @@ export function nearestOnSegment(p: Vec2, a: Vec2, b: Vec2): { point: Vec2; dist
 }
 
 /** 線分 p→q が線分 a→b を横切るなら、p→q の上の割合(0〜1)。横切らなければ null */
-function crossingParam(p: Vec2, q: Vec2, a: Vec2, b: Vec2): number | null {
+export function crossingParam(p: Vec2, q: Vec2, a: Vec2, b: Vec2): number | null {
   const rx = q.x - p.x;
   const ry = q.y - p.y;
   const sx = b.x - a.x;
@@ -301,8 +301,22 @@ export function progressEngineering(args: {
         continue;
       }
       const fire = underFire.has(u!.id) ? rules.underFireMultiplier : 1;
-      p.doneManHours += engineerManpower(u!, ctx) * hours * fire;
       const need = pontoonManHours(p, rules);
+      let step = Math.min(engineerManpower(u!, ctx) * hours * fire, need - p.doneManHours);
+      // 使い切る資材は、進んだ人時の割合で引く(足りなければその分しか進まない)
+      const totalT = (rules.bridging.storesPer100mT * distance(p.a, p.b)) / 100;
+      if (totalT > 0 && step > 0) {
+        const cap = engineerCapacityT(u!, ctx);
+        const haveT = engineerStoresOf(u!) * cap;
+        const wantT = (totalT * step) / need;
+        if (haveT < wantT) step *= haveT / wantT;
+        if (cap > 0) u!.engineerStores = Math.max(0, engineerStoresOf(u!) - Math.min(haveT, wantT) / cap);
+        if (step <= 1e-9) {
+          stop(k, "工兵資材がない");
+          continue;
+        }
+      }
+      p.doneManHours += Math.max(0, step);
       if (p.doneManHours >= need - 1e-6) {
         p.done = true;
         p.doneManHours = need;

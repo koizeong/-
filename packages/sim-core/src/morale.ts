@@ -84,7 +84,7 @@ export function updateMorale(
       u.facingOnArrival = null;
       delete u.pursuing;
       const to = retreatPoint(u, units, intel, ctx);
-      u.route = (to && planRoute(u.pos, [to], "march", ctx, mobilityOf(u, ctx))) || [];
+      u.route = (to && planRoute(u.pos, [to], "march", ctx, mobilityOf(u, ctx), u.side)) || [];
       events.push({ unitId: u.id, type: "routed" });
       routedNow.push(u);
     } else if (u.routed && u.morale >= m.rallyAbove) {
@@ -94,7 +94,7 @@ export function updateMorale(
     } else if (u.routed && u.route.length === 0 && enemySeenWithin(u, units, intel, ctx.rules.contactRangeM, ctx)) {
       // 退却し終えても、見えている敵が迫ってきたら、さらに下がる(追撃されても止まって撃たれ続けない)
       const to = retreatPoint(u, units, intel, ctx);
-      u.route = (to && planRoute(u.pos, [to], "march", ctx, mobilityOf(u, ctx))) || [];
+      u.route = (to && planRoute(u.pos, [to], "march", ctx, mobilityOf(u, ctx), u.side)) || [];
     }
   }
   // 潰走の波及:逃げる味方を見た近くの部隊は士気を失う(次のステップの士気の結果で崩れることもある)

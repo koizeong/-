@@ -105,7 +105,7 @@ export function previewMove(
   const slowBelow = opts.slowBelow ?? 0.35;
   const u: Unit = { ...unit, pos: { ...unit.pos }, moveMode: order.moveMode ?? unit.moveMode };
   const mobility = mobilityOf(u, ctx);
-  const route = planRoute(u.pos, order.waypoints, u.moveMode, ctx, mobility);
+  const route = planRoute(u.pos, order.waypoints, u.moveMode, ctx, mobility, u.side);
   const empty: RoutePreview = {
     reachable: false,
     path: [{ ...unit.pos }],

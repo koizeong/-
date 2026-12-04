@@ -1057,7 +1057,7 @@ function EngineerCommands({ game }: { game: Game }) {
             data-testid="eng-bridge"
             onClick={() => line("bridge")}
             disabled={off}
-            title={`川・大河に浮橋を架けます。手前の岸(部隊から ${rules.workRangeM / 1000}km 以内)と向こう岸を押します(${rules.bridgingMaxM}m まで)。出来ると次のターンから行軍の道と補給路になります。爆破・空襲で落ちます。`}
+            title={`川・大河に浮橋を架けます。手前の岸(部隊から ${rules.workRangeM / 1000}km 以内)と向こう岸を押します(${rules.bridgingMaxM}m まで)。出来ると次のターンから行軍の道と補給路になります。${rules.bridgingStoresPer100mT ? `工兵資材を100mあたり${rules.bridgingStoresPer100mT}t使います。` : ""}爆破・空襲で落ちます。`}
           >
             架橋
           </button>

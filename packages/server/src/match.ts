@@ -396,7 +396,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
             minLengthM: rules.engineering.minLengthM,
             maxLengthM: rules.engineering.maxLengthM,
             laneRadiusM: rules.engineering.breach.laneRadiusM,
-            ...(rules.engineering.bridging ? { bridgingMaxM: rules.engineering.bridging.maxLengthM, bridgingManHoursPer100m: rules.engineering.bridging.manHoursPer100m } : {}),
+            ...(rules.engineering.bridging ? { bridgingMaxM: rules.engineering.bridging.maxLengthM, bridgingManHoursPer100m: rules.engineering.bridging.manHoursPer100m, bridgingStoresPer100mT: rules.engineering.bridging.storesPer100mT } : {}),
           },
         }
       : {}),
