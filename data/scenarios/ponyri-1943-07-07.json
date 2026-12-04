@@ -8,10 +8,14 @@
     "branches": "ww1-korea",
     "weapons": [
       "ww1-korea-generic",
+      "de",
+      "su",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
+      "de",
+      "su",
       "air-generic"
     ]
   },
@@ -286,7 +290,7 @@
         "turn": 3,
         "id": "su-3tc-51",
         "side": "su",
-        "toe": "armor_combat_command",
+        "toe": "su-tank-bde-1942",
         "x": 7125,
         "y": 375,
         "facing": 0
@@ -295,7 +299,7 @@
         "turn": 5,
         "id": "su-3tc-103",
         "side": "su",
-        "toe": "armor_combat_command",
+        "toe": "su-tank-bde-1942",
         "x": 10625,
         "y": 375,
         "facing": 0
@@ -304,7 +308,7 @@
         "turn": 17,
         "id": "su-6gd-a",
         "side": "su",
-        "toe": "infantry_regiment",
+        "toe": "su-rifle-regt-1942",
         "x": 7625,
         "y": 625,
         "facing": 0
@@ -313,7 +317,7 @@
         "turn": 17,
         "id": "su-6gd-b",
         "side": "su",
-        "toe": "infantry_regiment",
+        "toe": "su-rifle-regt-1942",
         "x": 9625,
         "y": 625,
         "facing": 0
@@ -322,7 +326,7 @@
         "turn": 2,
         "id": "de-9pz",
         "side": "de",
-        "toe": "panzer_regiment",
+        "toe": "de-pz-abt-1942",
         "x": 4125,
         "y": 13625,
         "facing": 180
@@ -331,7 +335,7 @@
         "turn": 33,
         "id": "de-78-508",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-ir-1942",
         "x": 13625,
         "y": 11625,
         "facing": 210
@@ -417,7 +421,7 @@
     {
       "id": "de-292-507",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-ir-1942",
       "x": 7375,
       "y": 10375,
       "facing": 180,
@@ -426,7 +430,7 @@
     {
       "id": "de-292-508",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-ir-1942",
       "x": 8875,
       "y": 10375,
       "facing": 180,
@@ -435,7 +439,7 @@
     {
       "id": "de-292-509",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-ir-1942",
       "x": 8125,
       "y": 12375,
       "facing": 180,
@@ -444,7 +448,7 @@
     {
       "id": "de-86-a",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-ir-1942",
       "x": 10625,
       "y": 10625,
       "facing": 200,
@@ -453,7 +457,7 @@
     {
       "id": "de-86-b",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-ir-1942",
       "x": 12375,
       "y": 10375,
       "facing": 200,
@@ -462,7 +466,7 @@
     {
       "id": "de-654-jg",
       "side": "de",
-      "toe": "tank_destroyer_battalion",
+      "toe": "de-ferdinand-abt-1943",
       "x": 9625,
       "y": 11625,
       "facing": 180,
@@ -471,7 +475,7 @@
     {
       "id": "de-216-stpz",
       "side": "de",
-      "toe": "tank_battalion",
+      "toe": "de-sturmpz-abt-1944",
       "x": 7625,
       "y": 11625,
       "facing": 180,
@@ -480,7 +484,7 @@
     {
       "id": "de-18pz-pz",
       "side": "de",
-      "toe": "tank_battalion",
+      "toe": "de-pz-abt-1942",
       "x": 8125,
       "y": 13125,
       "facing": 180,
@@ -489,7 +493,7 @@
     {
       "id": "de-18pz-pg",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1943",
       "x": 6375,
       "y": 13375,
       "facing": 180,
@@ -498,7 +502,7 @@
     {
       "id": "de-arty-1",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 6625,
       "y": 13875,
       "facing": 180,
@@ -507,7 +511,7 @@
     {
       "id": "de-arty-2",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 10125,
       "y": 13875,
       "facing": 180,
@@ -516,7 +520,7 @@
     {
       "id": "de-flak",
       "side": "de",
-      "toe": "aa_battalion",
+      "toe": "de-flak-abt-1944",
       "x": 8625,
       "y": 13875,
       "facing": 180,
@@ -525,7 +529,7 @@
     {
       "id": "su-307-1019",
       "side": "su",
-      "toe": "infantry_regiment",
+      "toe": "su-rifle-regt-1942",
       "x": 8125,
       "y": 7125,
       "facing": 0,
@@ -535,7 +539,7 @@
     {
       "id": "su-307-1021",
       "side": "su",
-      "toe": "infantry_regiment",
+      "toe": "su-rifle-regt-1942",
       "x": 8125,
       "y": 8625,
       "facing": 0,
@@ -545,7 +549,7 @@
     {
       "id": "su-307-1023",
       "side": "su",
-      "toe": "infantry_regiment",
+      "toe": "su-rifle-regt-1942",
       "x": 11125,
       "y": 5625,
       "facing": 0,
@@ -555,7 +559,7 @@
     {
       "id": "su-81-rd",
       "side": "su",
-      "toe": "infantry_regiment",
+      "toe": "su-rifle-regt-1942",
       "x": 10625,
       "y": 7625,
       "facing": 20,
@@ -566,7 +570,7 @@
     {
       "id": "su-81-rd-2",
       "side": "su",
-      "toe": "infantry_regiment",
+      "toe": "su-rifle-regt-1942",
       "x": 10125,
       "y": 9625,
       "facing": 20,
@@ -577,7 +581,7 @@
     {
       "id": "su-13-atb",
       "side": "su",
-      "toe": "antitank_battalion",
+      "toe": "su-atk-regt-1943",
       "x": 9125,
       "y": 7625,
       "facing": 20,
@@ -587,7 +591,7 @@
     {
       "id": "su-129-tbr",
       "side": "su",
-      "toe": "armored_task_force",
+      "toe": "su-tank-bde-1942",
       "x": 9625,
       "y": 5875,
       "facing": 20,
@@ -596,7 +600,7 @@
     {
       "id": "su-arty-1",
       "side": "su",
-      "toe": "artillery_group",
+      "toe": "su-art-regt-1943",
       "x": 6125,
       "y": 1125,
       "facing": 0,
@@ -605,7 +609,7 @@
     {
       "id": "su-arty-2",
       "side": "su",
-      "toe": "artillery_group",
+      "toe": "su-art-regt-1943",
       "x": 10125,
       "y": 1125,
       "facing": 0,
@@ -614,7 +618,7 @@
     {
       "id": "su-aa",
       "side": "su",
-      "toe": "aa_battalion",
+      "toe": "su-aa-regt-1943",
       "x": 8125,
       "y": 4125,
       "facing": 0,
@@ -650,41 +654,38 @@
     "summary": "村は何度も持ち主が変わったが、ソ連軍が駅と253.5高地を保った(独軍は村の一部と239.8高地を奪った)。"
   },
   "presets": {
-    "real": {
-      "name": "史実の編成(実数・定数)",
-      "description": "部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。定数で書いたので、多くの部隊は汎用の編成より人員・火力が多い(実際の兵力は定数より少ない部隊が多い)。根拠は docs/research/equipment-*.md。",
-      "packs": {
-        "weapons": [
-          "ww1-korea-generic",
-          "de",
-          "su",
-          "air-generic"
-        ],
-        "toe": [
-          "ww1-korea-generic",
-          "de",
-          "su",
-          "air-generic"
-        ]
-      },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
-        "de-292-507": "de-ir-1942",
-        "de-292-508": "de-ir-1942",
-        "de-292-509": "de-ir-1942",
-        "de-86-a": "de-ir-1942",
-        "de-86-b": "de-ir-1942",
-        "de-18pz-pz": "de-pz-abt-1942",
-        "su-307-1019": "su-rifle-regt-1942",
-        "su-307-1021": "su-rifle-regt-1942",
-        "su-307-1023": "su-rifle-regt-1942",
-        "su-81-rd": "su-rifle-regt-1942",
-        "su-81-rd-2": "su-rifle-regt-1942",
-        "su-129-tbr": "su-tank-bde-1942",
-        "su-3tc-51": "su-tank-bde-1942",
-        "su-3tc-103": "su-tank-bde-1942",
-        "su-6gd-a": "su-rifle-regt-1942",
-        "su-6gd-b": "su-rifle-regt-1942",
-        "de-78-508": "de-ir-1942"
+        "de-292-507": "infantry_regiment",
+        "de-292-508": "infantry_regiment",
+        "de-292-509": "infantry_regiment",
+        "de-86-a": "infantry_regiment",
+        "de-86-b": "infantry_regiment",
+        "de-654-jg": "tank_destroyer_battalion",
+        "de-216-stpz": "tank_battalion",
+        "de-18pz-pz": "tank_battalion",
+        "de-18pz-pg": "panzergrenadier_regiment",
+        "de-arty-1": "artillery_group",
+        "de-arty-2": "artillery_group",
+        "de-flak": "aa_battalion",
+        "su-307-1019": "infantry_regiment",
+        "su-307-1021": "infantry_regiment",
+        "su-307-1023": "infantry_regiment",
+        "su-81-rd": "infantry_regiment",
+        "su-81-rd-2": "infantry_regiment",
+        "su-13-atb": "antitank_battalion",
+        "su-129-tbr": "armored_task_force",
+        "su-arty-1": "artillery_group",
+        "su-arty-2": "artillery_group",
+        "su-aa": "aa_battalion",
+        "su-3tc-51": "armor_combat_command",
+        "su-3tc-103": "armor_combat_command",
+        "su-6gd-a": "infantry_regiment",
+        "su-6gd-b": "infantry_regiment",
+        "de-9pz": "panzer_regiment",
+        "de-78-508": "infantry_regiment"
       }
     }
   },

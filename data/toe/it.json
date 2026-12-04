@@ -159,6 +159,186 @@
         "echelon": "battalion",
         "modifiers": []
       }
+    },
+    "it-art-grp-75": {
+      "name": "砲兵大隊(75/27・伊)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 171.14,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 40
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 80
+            },
+            {
+              "item": "it-75-27",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "it-art-grp-100": {
+      "name": "砲兵大隊(100/17・伊)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 171.14,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 40
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 80
+            },
+            {
+              "item": "it-100-17",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "it-art-regt-1942": {
+      "name": "砲兵連隊(75/27・100/17・伊1942)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 1000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 453.31,
+        "fuelCapacityT": 25,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 50
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "大隊本部・観測",
+          "count": 2,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 40
+            }
+          ],
+          "group": "大隊(75/27)",
+          "groupCount": 2
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 6,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 80
+            },
+            {
+              "item": "it-75-27",
+              "count": 4
+            }
+          ],
+          "group": "大隊(75/27)",
+          "groupCount": 2
+        },
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 40
+            }
+          ],
+          "group": "大隊(100/17)"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 80
+            },
+            {
+              "item": "it-100-17",
+              "count": 4
+            }
+          ],
+          "group": "大隊(100/17)"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
     }
   }
 }

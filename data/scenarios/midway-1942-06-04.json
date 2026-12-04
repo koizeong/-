@@ -10,13 +10,19 @@
       "ww1-korea-generic",
       "naval-generic",
       "pacific-ships-1942",
-      "midway-1942"
+      "midway-1942",
+      "us",
+      "ww2-1944-us-de",
+      "ww2-pacific"
     ],
     "toe": [
       "ww1-korea-generic",
       "naval-generic",
       "pacific-ships-1942",
-      "midway-1942"
+      "midway-1942",
+      "us",
+      "ww2-1944-us-de",
+      "ww2-pacific"
     ]
   },
   "sides": [
@@ -1093,7 +1099,7 @@
     {
       "id": "us-6def-aa",
       "side": "us",
-      "toe": "aa_battalion",
+      "toe": "usmc-def-aa-1942",
       "x": 302500,
       "y": 102500,
       "facing": 315,
@@ -1105,7 +1111,7 @@
     {
       "id": "us-6def",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "usmc_infantry_battalion_1942",
       "x": 302500,
       "y": 102500,
       "facing": 315,
@@ -1411,5 +1417,15 @@
       "formationId": "us-tf17f",
       "note": "第17任務部隊(ヨークタウン)。全体の指揮をとり、ヨークタウンが傷ついた後はスプルーアンスに戦術の指揮を譲った"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "us-6def-aa": "aa_battalion",
+        "us-6def": "infantry_regiment"
+      }
+    }
+  }
 }

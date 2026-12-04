@@ -6,8 +6,18 @@
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",
-    "weapons": "ww1-korea-generic",
-    "toe": "ww1-korea-generic"
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "ww2-1944-us-de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "ww2-1944-us-de"
+    ]
   },
   "sides": [
     {
@@ -323,7 +333,7 @@
     {
       "id": "us-38-ir",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 9125,
       "y": 7375,
       "facing": 90,
@@ -333,7 +343,7 @@
     {
       "id": "us-9-ir",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 10125,
       "y": 8625,
       "facing": 60,
@@ -343,7 +353,7 @@
     {
       "id": "us-23-ir",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 10625,
       "y": 7375,
       "facing": 90,
@@ -353,7 +363,7 @@
     {
       "id": "us-99-393",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 11625,
       "y": 7875,
       "facing": 90,
@@ -364,7 +374,7 @@
     {
       "id": "us-99-394",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 9625,
       "y": 4375,
       "facing": 120,
@@ -375,7 +385,7 @@
     {
       "id": "us-741-tk",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-tank-bn-1944",
       "x": 8375,
       "y": 7125,
       "facing": 90,
@@ -384,7 +394,7 @@
     {
       "id": "us-644-td",
       "side": "us",
-      "toe": "tank_destroyer_battalion",
+      "toe": "us-td-bn-m10",
       "x": 8875,
       "y": 7875,
       "facing": 90,
@@ -393,7 +403,7 @@
     {
       "id": "us-2id-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-divarty-1944",
       "x": 6125,
       "y": 8625,
       "facing": 90,
@@ -402,7 +412,7 @@
     {
       "id": "us-99id-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-divarty-1944",
       "x": 6125,
       "y": 9625,
       "facing": 90,
@@ -411,7 +421,7 @@
     {
       "id": "de-12ss-pzr",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1944",
       "x": 13125,
       "y": 3375,
       "facing": 300,
@@ -420,7 +430,7 @@
     {
       "id": "de-12ss-25",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 14125,
       "y": 7125,
       "facing": 270,
@@ -429,7 +439,7 @@
     {
       "id": "de-12ss-26",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 12375,
       "y": 2375,
       "facing": 300,
@@ -438,7 +448,7 @@
     {
       "id": "de-12ss-jg",
       "side": "de",
-      "toe": "tank_destroyer_battalion",
+      "toe": "de-jgpz-abt-1944",
       "x": 14125,
       "y": 4375,
       "facing": 300,
@@ -447,7 +457,7 @@
     {
       "id": "de-277-989",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 13625,
       "y": 10125,
       "facing": 250,
@@ -456,7 +466,7 @@
     {
       "id": "de-277-990",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 13125,
       "y": 7125,
       "facing": 270,
@@ -465,7 +475,7 @@
     {
       "id": "de-277-991",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 13125,
       "y": 5875,
       "facing": 280,
@@ -474,7 +484,7 @@
     {
       "id": "de-arty",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 15875,
       "y": 7625,
       "facing": 270,
@@ -579,41 +589,33 @@
         "de-12ss-jg": "de_tank_destroyer_battalion_jgpz4",
         "de-277-989": "de_volksgrenadier_regiment_1944",
         "de-277-990": "de_volksgrenadier_regiment_1944",
-        "de-277-991": "de_volksgrenadier_regiment_1944"
+        "de-277-991": "de_volksgrenadier_regiment_1944",
+        "us-2id-arty": "artillery_group",
+        "us-99id-arty": "artillery_group",
+        "de-arty": "artillery_group"
       }
     },
-    "real": {
-      "name": "史実の編成(実数・定数)",
-      "description": "部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。定数で書いたので、多くの部隊は汎用の編成より人員・火力が多い(実際の兵力は定数より少ない部隊が多い)。根拠は docs/research/equipment-*.md。",
-      "packs": {
-        "weapons": [
-          "ww1-korea-generic",
-          "ww2-1944-us-de",
-          "us",
-          "de"
-        ],
-        "toe": [
-          "ww1-korea-generic",
-          "ww2-1944-us-de",
-          "us",
-          "de"
-        ]
-      },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
-        "us-38-ir": "us-ir-1944",
-        "us-9-ir": "us-ir-1944",
-        "us-23-ir": "us-ir-1944",
-        "us-99-393": "us-ir-1944",
-        "us-99-394": "us-ir-1944",
-        "us-741-tk": "us-tank-bn-1944",
-        "us-644-td": "us-td-bn-m10",
-        "de-12ss-pzr": "de-pz-regt-1944",
-        "de-12ss-25": "de-pzgr-regt-1944",
-        "de-12ss-26": "de-pzgr-regt-1944",
-        "de-12ss-jg": "de-jgpz-abt-1944",
-        "de-277-989": "de-vgr-1944",
-        "de-277-990": "de-vgr-1944",
-        "de-277-991": "de-vgr-1944"
+        "us-38-ir": "infantry_regiment",
+        "us-9-ir": "infantry_regiment",
+        "us-23-ir": "infantry_regiment",
+        "us-99-393": "infantry_regiment",
+        "us-99-394": "infantry_regiment",
+        "us-741-tk": "armored_task_force",
+        "us-644-td": "tank_destroyer_battalion",
+        "us-2id-arty": "artillery_group",
+        "us-99id-arty": "artillery_group",
+        "de-12ss-pzr": "panzer_regiment",
+        "de-12ss-25": "panzergrenadier_regiment",
+        "de-12ss-26": "panzergrenadier_regiment",
+        "de-12ss-jg": "tank_destroyer_battalion",
+        "de-277-989": "volksgrenadier_regiment",
+        "de-277-990": "volksgrenadier_regiment",
+        "de-277-991": "volksgrenadier_regiment",
+        "de-arty": "artillery_group"
       }
     }
   },

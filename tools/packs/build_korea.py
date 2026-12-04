@@ -91,6 +91,17 @@ toe(
     echelon="regiment",
 )
 
+# 1950年の朝鮮人民軍の砲兵大隊(76mm ZiS-3):中隊3 × 4門(中〜低:師団の砲兵連隊は 122mm の大隊1・76mm の大隊2。月尾島・仁川の第918砲兵連隊の砲は
+# 76mm 野砲・沿岸の砲とされる(TODO(要裏取り):Montross & Canzona))
+toe(
+    "kp-art-bn-1950",
+    "砲兵大隊(ZiS-3・朝鮮人民軍1950)",
+    "artillery_battalion",
+    [
+        el("大隊本部・観測", 1, 50, [("su-mosin", 40)], "大隊本部"),
+        el("砲兵中隊(76mm)", 3, 80, [("su-mosin", 60), ("su-dp", 1), ("su-zis3", 4)], "中隊"),
+    ],
+)
 W_NOTES = (
     "朝鮮戦争の北側(中国人民志願軍)の武器と装備品。朝鮮人民軍はソ連のパック(su)の装備品を使う。威力の物差しは docs/research/equipment-calibration.md、"
     "根拠は docs/research/equipment-korea.md(資料が薄く仮置きが多い)。作り直しは tools/packs/build_korea.py"

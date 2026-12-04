@@ -121,7 +121,7 @@ def japanese(fid: str, name: str, region: str, battalions: int, artillery: int =
     """日本の支隊・師団:歩兵大隊(東京急行で運べた軽装の大隊)と砲兵大隊"""
     toe = "jp_infantry_battalion_1942_light" if light else "jp_infantry_battalion_1941"
     us = [unit(f"{fid}-{i + 1}", toe, training) for i in range(battalions)]
-    us += [unit(f"{fid}-art{i + 1}", "artillery_battalion", training) for i in range(artillery)]
+    us += [unit(f"{fid}-art{i + 1}", "us-fa-bn-105", training) for i in range(artillery)]
     return formation(fid, "jp", name, region, us, arrive, **extra)
 
 

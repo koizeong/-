@@ -101,7 +101,8 @@ US_TK = "us-tank-bn-1945"
 US_ART = "us-fa-bn-155"
 JP_INF = "jp-inf-regt-1944"
 JP_TK = "jp-tank-regt-1944"
-JP_ART = "artillery_battalion"
+JP_ART = "jp-how-bn-150"  # 第5砲兵司令部の重砲(九六式十五榴の大隊で代える)
+JP_FIELD = "jp-field-art-bn-1941"
 DD_US = "us-dd-fletcher-1944"
 DD_JP = "jp-dd-kagero"
 
@@ -168,7 +169,7 @@ FORMATIONS = [
     # (戦力は初め8〜9割にしたが、AI 同士で3戦とも首里の手前で止まって引き分けだった。米の艦砲・航空の援護を入れていない分と、
     #  兵の数の差(米の第10軍の戦闘の兵は第32軍の2倍を超えたとされる)を合わせるため、第32軍の主力を7割に。米の師団の砲兵を2個大隊に)
     jp("jp-62d", "第62師団(嘉数・西原の第1防衛線)", "kakazu", 4, "veteran", 0.7),
-    jp("jp-32a-hq", "第32軍の司令部と砲兵(首里)", "shuri", 1, "regular", 0.8, [("art1", JP_ART, None), ("art2", JP_ART, None), ("art3", JP_ART, None)]),
+    jp("jp-32a-hq", "第32軍の司令部と砲兵(首里)", "shuri", 1, "regular", 0.8, [("art1", JP_ART, None), ("art2", JP_ART, None), ("art3", JP_FIELD, None)]),
     jp("jp-24d", "第24師団", "kiyan", 3, "regular", 0.7),
     jp("jp-44imb", "独立混成第44旅団", "chinen", 2, "regular", 0.7, [("tk", JP_TK, 0.6)]),
     jp("jp-naval", "海軍の沖縄方面根拠地隊(大田)", "oroku", 2, "green", 0.6),

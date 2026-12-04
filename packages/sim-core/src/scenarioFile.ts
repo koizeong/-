@@ -483,7 +483,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
 export function presetScenario(def: ScenarioFile, presetId: string): ParseResult<ScenarioFile> {
   const p = def.presets[presetId];
   if (!p) return { ok: false, errors: [`編成の選択 "${presetId}" がありません`] };
-  const ids = new Set([...def.units.map((u) => u.id), ...def.rules.reinforcements.map((r) => r.id)]);
+  const ids = new Set([...def.units.map((u) => u.id), ...def.rules.reinforcements.map((r) => r.id), ...def.rules.airborne.map((r) => r.id)]);
   const missing = Object.keys(p.units).filter((id) => !ids.has(id));
   if (missing.length > 0) return { ok: false, errors: missing.map((id) => `units.${id}: この部隊はシナリオにいません`) };
   return {
@@ -494,7 +494,11 @@ export function presetScenario(def: ScenarioFile, presetId: string): ParseResult
       presets: {},
       packs: { ...def.packs, ...(p.packs?.weapons ? { weapons: p.packs.weapons } : {}), ...(p.packs?.toe ? { toe: p.packs.toe } : {}) },
       units: def.units.map((u) => (p.units[u.id] ? { ...u, toe: p.units[u.id]! } : u)),
-      rules: { ...def.rules, reinforcements: def.rules.reinforcements.map((r) => (p.units[r.id] ? { ...r, toe: p.units[r.id]! } : r)) },
+      rules: {
+        ...def.rules,
+        reinforcements: def.rules.reinforcements.map((r) => (p.units[r.id] ? { ...r, toe: p.units[r.id]! } : r)),
+        airborne: def.rules.airborne.map((r) => (p.units[r.id] ? { ...r, toe: p.units[r.id]! } : r)),
+      },
     },
   };
 }

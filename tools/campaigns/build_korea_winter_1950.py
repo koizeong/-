@@ -90,7 +90,7 @@ LINKS = [
 
 US = "us-ir-1950"
 US_TK = "us-tank-bn-1950-e8"
-ART = "artillery_battalion"
+ART = "us-fa-bn-105"  # 軍団・師団の砲兵(105mm の大隊で代える)
 CN = "cn-inf-regt-1950"
 KP = "kp-inf-regt-1950"
 # 撤退の段階:興南からの海の撤退は12月11〜24日。12月13日の段階から、興南にいる第10軍団の部隊は戦力を保ったまま去る

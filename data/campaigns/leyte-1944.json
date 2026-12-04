@@ -510,7 +510,7 @@
         },
         {
           "id": "us-1cav-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -530,7 +530,7 @@
         },
         {
           "id": "us-24div-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -558,7 +558,7 @@
         },
         {
           "id": "us-7div-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -585,7 +585,7 @@
         },
         {
           "id": "us-96div-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "green"
         }
       ]
@@ -612,7 +612,7 @@
         },
         {
           "id": "us-32div-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -634,7 +634,7 @@
         },
         {
           "id": "us-11abn-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -660,7 +660,7 @@
         },
         {
           "id": "us-77div-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -682,7 +682,7 @@
         },
         {
           "id": "jp-16div-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]
@@ -741,7 +741,7 @@
         },
         {
           "id": "jp-1div-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]
@@ -769,7 +769,7 @@
         },
         {
           "id": "jp-26div-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },
@@ -803,7 +803,7 @@
         },
         {
           "id": "jp-68bde-art1",
-          "toe": "artillery_battalion"
+          "toe": "us-fa-bn-105"
         }
       ]
     },

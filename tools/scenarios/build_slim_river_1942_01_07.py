@@ -246,6 +246,8 @@ scenario["presets"] = L([("real", real_presets(
 ))])
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
 apply_historical_commanders(scenario)
+# 既定の編制表を国ごとの実数の編制表に(汎用は編成の選択へ。tools/scenarios/national_toes.py)
+__import__("national_toes").apply(scenario)
 # 航空司令部(docs/air-design.md)。根拠は docs/research/slim-river-1942-01.md「航空」:日本軍が制空権を完全に握り、英の航空支援はなかった
 # (退役兵の回想・London Gazette の要約)。前の仕組みの空襲(攻撃2編隊)を置き換えた。部隊・機種・機数は確かめられず仮置き(戦闘機24・軽爆撃機24)。
 # TODO(要裏取り):出典候補は Shores『Bloody Shambles』、陸軍の第3飛行集団の戦史

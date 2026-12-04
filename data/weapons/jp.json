@@ -371,6 +371,142 @@
       "ammoPerMin": 0.00060937,
       "suppression": 0.45,
       "antiAir": 0
+    },
+    "jp-type94-mtn": {
+      "name": "九四式山砲(75mm)",
+      "bands": [
+        {
+          "maxRangeM": 8300,
+          "power": 1.580515
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.00987822,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-type90-field": {
+      "name": "九〇式野砲(75mm)",
+      "bands": [
+        {
+          "maxRangeM": 13890,
+          "power": 1.621472
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.0101342,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-type91-105": {
+      "name": "九一式十糎榴弾砲",
+      "bands": [
+        {
+          "maxRangeM": 10800,
+          "power": 3.128951
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.01955594,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-type96-150": {
+      "name": "九六式十五糎榴弾砲",
+      "bands": [
+        {
+          "maxRangeM": 11900,
+          "power": 5.234676
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.03271673,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-type97-150mor": {
+      "name": "九七式中迫撃砲(150mm)",
+      "bands": [
+        {
+          "maxRangeM": 3900,
+          "power": 4.554719
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.02846699,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-type98-320": {
+      "name": "九八式臼砲(320mm)",
+      "bands": [
+        {
+          "maxRangeM": 1200,
+          "power": 11.558818
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.07224261,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-rocket-20cm": {
+      "name": "噴進砲(20cm)",
+      "bands": [
+        {
+          "maxRangeM": 2500,
+          "power": 6.872914
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.04295572,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "jp-navy-12cm": {
+      "name": "海軍 十二糎砲(陸揚げ)",
+      "bands": [
+        {
+          "maxRangeM": 15000,
+          "power": 3.797119
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.02373199,
+      "suppression": 1.5,
+      "antiAir": 0
     }
   },
   "equipment": {
@@ -790,6 +926,193 @@
         "重量 t": 18.8
       },
       "description": "九〇式野砲を元にした 75mm を積んだ。側面は 20mm と 25mm の資料があり、薄い方。実戦には出なかったとされる(中)"
+    },
+    "jp-type94-mtn": {
+      "name": "九四式山砲",
+      "short": "九四式山砲",
+      "nation": "jp",
+      "category": "howitzer",
+      "years": {
+        "from": 1935,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type94-mtn",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "specs": {
+        "口径 mm": 75,
+        "弾 kg": 6.34,
+        "最大射程 m": 8300
+      },
+      "description": "分解して駄馬で運べる。山砲兵連隊(師団に 36門)の砲"
+    },
+    "jp-type90-field": {
+      "name": "九〇式野砲",
+      "short": "九〇式野砲",
+      "nation": "jp",
+      "category": "howitzer",
+      "years": {
+        "from": 1932,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type90-field",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "specs": {
+        "口径 mm": 75,
+        "弾 kg": 6.56,
+        "最大射程 m": 13890
+      },
+      "description": "長い砲身で射程が長い。九五式野砲・三八式改と混ざった(割合は TODO(要裏取り))"
+    },
+    "jp-type91-105": {
+      "name": "九一式十糎榴弾砲",
+      "short": "九一式十榴",
+      "nation": "jp",
+      "category": "howitzer",
+      "years": {
+        "from": 1932,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type91-105",
+          "count": 1
+        }
+      ],
+      "crew": 9,
+      "hitPoints": 0.0,
+      "specs": {
+        "口径 mm": 105,
+        "弾 kg": 15.76,
+        "最大射程 m": 10800
+      }
+    },
+    "jp-type96-150": {
+      "name": "九六式十五糎榴弾砲",
+      "short": "九六式十五榴",
+      "nation": "jp",
+      "category": "heavy_artillery",
+      "years": {
+        "from": 1937,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type96-150",
+          "count": 1
+        }
+      ],
+      "crew": 11,
+      "hitPoints": 0.0,
+      "specs": {
+        "口径 mm": 149,
+        "弾 kg": 31.3,
+        "最大射程 m": 11900
+      }
+    },
+    "jp-type97-150mor": {
+      "name": "九七式中迫撃砲",
+      "short": "九七式中迫",
+      "nation": "jp",
+      "category": "mortar",
+      "years": {
+        "from": 1937,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type97-150mor",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "specs": {
+        "口径 mm": 150,
+        "弾 kg": "約26(低)",
+        "最大射程 m": "約3,900(低)"
+      }
+    },
+    "jp-type98-320": {
+      "name": "九八式臼砲(320mm)",
+      "short": "320mm 臼砲",
+      "nation": "jp",
+      "category": "heavy_artillery",
+      "years": {
+        "from": 1938,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type98-320",
+          "count": 1
+        }
+      ],
+      "crew": 10,
+      "hitPoints": 0.0,
+      "specs": {
+        "口径 mm": 320,
+        "弾 kg": "約300",
+        "最大射程 m": "約1,200"
+      },
+      "description": "弾が筒の外にかぶさるスピゴット式。硫黄島の独立臼砲第20大隊。米兵は「空飛ぶドラム缶」と呼んだ"
+    },
+    "jp-rocket-20cm": {
+      "name": "噴進砲(20cm)",
+      "short": "噴進砲",
+      "nation": "jp",
+      "category": "heavy_artillery",
+      "years": {
+        "from": 1944,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-rocket-20cm",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": "約90(低)",
+        "最大射程 m": "約2,500(低)"
+      },
+      "description": "発射台から撃つロケット弾。当たりはばらついた"
+    },
+    "jp-navy-12cm": {
+      "name": "海軍 十二糎砲(陸揚げ)",
+      "short": "海軍 12cm 砲",
+      "nation": "jp",
+      "category": "heavy_artillery",
+      "years": {
+        "from": 1922,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-navy-12cm",
+          "count": 1
+        }
+      ],
+      "crew": 10,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": "約20(低)",
+        "最大射程 m": "約15,000(低)"
+      },
+      "description": "艦の砲を陸の砲台にした。砲の種類は TODO(要裏取り)"
     },
     "jp-truck": {
       "name": "九四式六輪自動貨車",

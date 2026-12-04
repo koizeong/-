@@ -107,6 +107,14 @@ W["de-stuh43"] = c.tank_gun("15cm StuH 43 L/12(ブルムベア)", 150, [(300, 10
 W["de-stuh43"]["effectiveness"] = {"soft": 1.0, "armored": 0.5}
 W["de-stuh43"]["entrenchmentPierce"] = 0.8
 W["de-stuh43"]["bands"] = [b for b in W["de-stuh43"]["bands"] if b["maxRangeM"] <= 1500]
+# 2cm Flak 38(1門):汎用の対空機関砲の 0.6(ゲームの見立て。米の 20mm と同じ)。地上の掃射にも使った
+W["de-flak38"] = c.piece("aa_gun", 0.6, "2cm 高射機関砲 Flak 38")
+# 8.8cm Pak 43/2 L/71(フェルディナント):Pak 43 と同じ表(中)
+W["de-pak43sf"] = c.tank_gun("8.8cm Pak 43/2 L/71(フェルディナント)", 88, [(100, 202), (500, 185), (1000, 165), (1500, 148), (2000, 132)], far, "de-pak43sf", td=True)
+# 5cm KwK 39/1(Sd.Kfz. 234/2 プーマ):KwK 39 と同じ表
+W["de-kwk39-1"] = c.tank_gun("5cm KwK 39/1(Sd.Kfz. 234/2)", 50, [(100, 67), (500, 57), (1000, 44), (1500, 34)], far, "de-kwk39-1")
+# 7.5cm GebG 36(山砲):榴弾 5.75kg・最大 9,250m(中:Wikipedia)
+W["de-gebg36"] = c.howitzer("7.5cm 山砲 GebG 36", 5.75, 9250)
 W["de-sfh18"] = c.howitzer("15cm 重野戦榴弾砲 sFH 18", 44.0, 13000)
 
 # ---------------------------------------------------------------- 装備品
@@ -173,6 +181,11 @@ item("de-jgpz4", "IV号駆逐戦車(L/48)", "tank_destroyer", Y(1944, 1945), [("
 item("de-hetzer", "38(t)駆逐戦車 ヘッツァー", "tank_destroyer", Y(1944, 1945), [("de-pak39", 1), ("de-mg-vehicle", 1)], crew=4, hp=3.0, armor={"front": 120, "side": 20, "rear": 8}, short="ヘッツァー")
 # 装甲車・半装軌車:薄い装甲の車両は「装甲の要素」にしない(乗る兵と同じく小火器で削れる)
 item("de-sdkfz222", "Sd.Kfz. 222 軽装甲車", "armored_car", Y(1937, 1945), [("de-kwk30", 1), ("de-mg-vehicle", 1)], crew=3, hp=c.VEHICLE_HP["armored_car"], desc="装甲の厚さは TODO(要裏取り)。薄い装甲として装甲の要素にしない", short="Sd.Kfz.222")
+item("de-sdkfz231", "Sd.Kfz. 231 重装甲車(8輪)", "armored_car", Y(1937, 1943), [("de-kwk30", 1), ("de-mg-vehicle", 1)], crew=4, hp=c.VEHICLE_HP["armored_car"], desc="偵察大隊の装甲車中隊。装甲は前面 15mm 前後で、装甲の要素にしない", short="Sd.Kfz. 231")
+item("de-sdkfz234", "Sd.Kfz. 234/2 プーマ 重装甲車", "armored_car", Y(1944, 1945), [("de-kwk39-1", 1), ("de-mg-vehicle", 1)], crew=4, hp=c.VEHICLE_HP["armored_car"], armor={"front": 30, "side": 8, "rear": 10, "turretFront": 30, "turretSide": 10}, desc="5cm 砲の砲塔を載せた8輪の装甲車(中)", short="プーマ")
+item("de-flak38", "2cm 高射機関砲 Flak 38", "aa_gun", Y(1939, 1945), [("de-flak38", 1)], crew=6, short="2cm Flak")
+item("de-ferdinand", "フェルディナント重駆逐戦車", "tank_destroyer", Y(1943, 1944), [("de-pak43sf", 1)], crew=6, hp=HP["heavy_tank"], armor={"front": 200, "side": 80, "rear": 80}, specs={"重量 t": 65}, desc="前面 100mm に 100mm の増加装甲。クルスクの北部で第653・第654重戦車駆逐大隊が使った。車体の機関銃はなかった(中)", short="フェルディナント")
+item("de-gebg36", "7.5cm 山砲 GebG 36", "howitzer", Y(1938, 1945), [("de-gebg36", 1)], crew=6, specs={"弾 kg": 5.75, "最大射程 m": 9250}, desc="山岳師団の砲。分解して運べる", short="GebG 36")
 item("de-sdkfz251", "Sd.Kfz. 251 装甲兵員輸送車", "halftrack", Y(1939, 1945), [("de-mg-vehicle", 1)], crew=2, hp=0.5, desc="前面14.5・側面8。薄い装甲として装甲の要素にしない", short="Sd.Kfz.251")
 item("de-truck", "トラック(オペル・ブリッツなど)", "truck", Y(1937, 1945), short="トラック")
 
@@ -594,6 +607,121 @@ toe(
         el("工兵中隊", 3, 150, [("de-kar98k", 110), ("de-mp40", 20), ("de-mg42", 12), ("de-flammenwerfer41", 6), ("de-grw34", 2), ("de-pzf30", 6)], "中隊"),
     ],
     echelon="battalion",
+)
+
+# ---- 汎用の編成で仮置きしていた部隊のための編制表(docs/research/equipment-de.md の「師団の砲兵・偵察・高射砲・アフリカ」の節)----
+# 歩兵師団の砲兵連隊:leFH 18 の大隊3と sFH 18 の大隊1(中:1939〜44年の歩兵師団の表)。国民擲弾兵師団の砲兵連隊は約1,744名で、大隊の数と砲の内訳は資料で割れる
+# (TODO(要裏取り):KStN の VGD の砲兵連隊、Nafziger『German Order of Battle Infantry』)。同じ形で置いた
+_lefh = P.T["de-art-abt-lefh18"]["elements"]
+_sfh = P.T["de-art-abt-sfh18"]["elements"]
+toe(
+    "de-art-regt-1944",
+    "砲兵連隊(leFH 18 3個大隊・sFH 18 1個大隊・独)",
+    "artillery_group",
+    [el("連隊本部・観測", 1, 90, [("de-kar98k", 70)], "連隊本部")]
+    + [{**e, "count": e["count"] * 3, "group": "軽砲兵大隊(leFH 18)", "groupCount": 3} for e in _lefh]
+    + [{**e, "group": "重砲兵大隊(sFH 18)"} for e in _sfh],
+)
+# 1944年の擲弾兵大隊・国民擲弾兵大隊:連隊の大隊1つ分(本部を含まない)
+_gr = P.T["de-gr-1944"]["elements"]
+toe("de-gr-bn-1944", "擲弾兵大隊(独1944)", "infantry_battalion", [{**e, "count": e["count"] // 2, "group": "大隊", "groupCount": 1} for e in _gr if e.get("group") == "大隊"])
+_vg = P.T["de-vgr-1944"]["elements"]
+toe("de-vgr-bn-1944", "国民擲弾兵大隊(独1944)", "volksgrenadier_battalion", [{**e, "count": e["count"] // 2, "group": "大隊", "groupCount": 1} for e in _vg if e.get("group") == "大隊"])
+# 1939〜41年の歩兵大隊:連隊の大隊1つ分(ナルヴィクの駆逐艦の乗員の大隊は、ノルウェー軍の倉庫の小銃・機関銃で武装した。陸の大隊の形で置いた。TODO(要裏取り))
+_r39 = P.T["de-ir-1939"]["elements"]
+toe("de-ir-bn-1939", "歩兵大隊(独1939〜41)", "infantry_battalion", [{**e, "count": e["count"] // 3, "group": "大隊", "groupCount": 1} for e in _r39 if e.get("group") == "大隊"])
+# 1944年の装甲偵察大隊(装甲師団):装甲車中隊(プーマ 13〜16)・半装軌車の偵察中隊2〜3・重中隊(中:KStN 1162 系の要約)。
+# 両数・人員は TODO(要裏取り:Jentz『Panzertruppen 2』)。装甲車16・偵察中隊2(Sd.Kfz. 251 17 ずつ)・重中隊(8cm 迫撃砲6・2cm 高射機関砲6)の**仮置き**
+toe(
+    "de-pz-aa-1944",
+    "装甲偵察大隊(独1944)",
+    "recon_squadron",
+    [
+        el("大隊本部", 1, 50, [("de-kar98k", 30), ("de-mp40", 10), ("de-sdkfz251", 3)], "大隊本部"),
+        el("装甲車中隊(プーマ)", 1, 90, [("de-mp40", 40), ("de-sdkfz234", 16)], "中隊"),
+        el("装甲偵察中隊(半装軌車)", 2, 150, [("de-kar98k", 80), ("de-mp40", 25), ("de-stg44", 10), ("de-mg42", 18), ("de-sdkfz251", 17), ("de-pzf30", 12)], "中隊"),
+        el("重中隊", 1, 140, [("de-kar98k", 90), ("de-grw34", 6), ("de-flak38", 6), ("de-sdkfz251", 10)], "中隊"),
+    ],
+)
+# 1942年のアフリカの偵察大隊(第3・第33・第580):装甲車中隊(Sd.Kfz. 222・231)・オートバイ(自動車化)中隊・重中隊(Pak 38・7.5cm 歩兵砲)(中〜低:検索の要約)。
+# 両数・門数は TODO(要裏取り:Jentz『Tank Combat in North Africa』)。装甲車 222 8・231 6、中隊1、Pak 38 3・leIG 18 2 の**仮置き**
+toe(
+    "de-aa-1942",
+    "偵察大隊(アフリカ・独1942)",
+    "recon_squadron",
+    [
+        el("装甲車中隊", 1, 90, [("de-mp40", 30), ("de-sdkfz222", 8), ("de-sdkfz231", 6)], "中隊"),
+        el("自動車化偵察中隊", 1, 160, [("de-kar98k", 120), ("de-mp40", 15), ("de-mg34", 12), ("de-legrw36", 3)], "中隊"),
+        el("重中隊", 1, 120, [("de-kar98k", 90), ("de-pak38", 3), ("de-leig18", 2), ("de-mg34", 2)], "中隊"),
+    ],
+)
+# 1942年の戦車連隊(アフリカの第5・第8戦車連隊):戦車大隊2(中:検索の要約。Pz.Rgt. 8 は2個大隊)。大隊は 1942年の戦車大隊と同じ形
+_pz42 = P.T["de-pz-abt-1942"]["elements"]
+toe(
+    "de-pz-regt-1942",
+    "戦車連隊(III号・IV号・独1942)",
+    "panzer_regiment",
+    [el("連隊本部(戦車)", 1, 30, [("de-pz3l", 2)], "連隊本部")] + [{**e, "count": e["count"] * 2, "group": "戦車大隊", "groupCount": 2} for e in _pz42],
+)
+# 1942年のアフリカの狙撃兵連隊(第104・第115):大隊2(中:検索の要約)。中隊は 1942年の歩兵連隊の中隊をトラックで動かす形、
+# 連隊の歩兵砲中隊・対戦車中隊は 1942年の歩兵連隊と同じとした(TODO(要裏取り):第15・第21装甲師団の 1942年5月の兵力)。第90軽師団の連隊も同じ形で置く
+_ir42 = P.T["de-ir-1942"]["elements"]
+toe(
+    "de-schuetzen-regt-1942",
+    "狙撃兵連隊(自動車化・独1942)",
+    "panzergrenadier_regiment",
+    [{**e, "count": e["count"] * 2 // 3, "groupCount": 2} if e.get("group") == "大隊" else e for e in _ir42]
+    + [el("輸送段列(トラック)", 1, 60, [("de-truck", 60)], "連隊直轄")],
+)
+# 重戦車駆逐大隊(フェルディナント):中隊3 × 14両と本部3 で 45両(中:第654大隊の記録の要約)
+toe(
+    "de-ferdinand-abt-1943",
+    "重戦車駆逐大隊(フェルディナント・独1943)",
+    "tank_destroyer_battalion",
+    [
+        el("大隊本部", 1, 30, [("de-ferdinand", 3)], "大隊本部"),
+        el("重戦車駆逐中隊", 3, 90, [("de-ferdinand", 14)], "中隊"),
+    ],
+)
+# 混成高射砲大隊(重高射砲中隊 8.8cm 4門 × 3・軽高射砲中隊 2cm 12門 × 2):(中:ドイツ空軍の gemischte Flak-Abteilung の要約。人員は TODO)
+toe(
+    "de-flak-abt-1944",
+    "混成高射砲大隊(8.8cm・2cm・独)",
+    "aa_battalion",
+    [
+        el("重高射砲中隊(8.8cm)", 3, 130, [("de-kar98k", 90), ("de-flak18", 4), ("de-flak38", 2)], "重高射砲"),
+        el("軽高射砲中隊(2cm)", 2, 150, [("de-kar98k", 110), ("de-flak38", 12)], "軽高射砲"),
+    ],
+)
+# 師団の戦車駆逐大隊(牽引):Pak 40 の中隊3 × 12門(中:1943〜44年の歩兵師団の Panzerjäger-Abteilung のうち牽引の中隊。実際は突撃砲・自走の中隊と混ざる。TODO)
+toe(
+    "de-pak-abt-1944",
+    "戦車駆逐大隊(牽引 Pak 40・独1944)",
+    "antitank_battalion",
+    [
+        el("大隊本部", 1, 40, [("de-kar98k", 30)], "大隊本部"),
+        el("対戦車中隊(Pak 40)", 3, 130, [("de-kar98k", 100), ("de-mg42", 6), ("de-pak40", 12)], "中隊"),
+    ],
+)
+# 山岳砲兵大隊(GebG 36):中隊3 × 4門(中:山岳砲兵連隊の大隊)。クレタでは空輸で運べた分だけで、実数は TODO(要裏取り)
+toe(
+    "de-geb-art-abt-1941",
+    "山岳砲兵大隊(GebG 36・独1941)",
+    "artillery_battalion",
+    [
+        el("大隊本部・観測", 1, 60, [("de-kar98k", 50)], "大隊本部"),
+        el("山砲中隊(7.5cm)", 3, 120, [("de-kar98k", 90), ("de-gebg36", 4)], "中隊"),
+    ],
+)
+
+# 1942年の装甲師団の砲兵連隊(アフリカの第33・第155):leFH 18 の大隊2と sFH 18 の大隊1(中:検索の要約)。1942年5月の門数は TODO(要裏取り)
+toe(
+    "de-pz-art-regt-1942",
+    "装甲砲兵連隊(leFH 18 2個大隊・sFH 18 1個大隊・独1942)",
+    "artillery_group",
+    [el("連隊本部・観測", 1, 80, [("de-kar98k", 60)], "連隊本部")]
+    + [{**e, "count": e["count"] * 2, "group": "軽砲兵大隊(leFH 18)", "groupCount": 2} for e in _lefh]
+    + [{**e, "group": "重砲兵大隊(sFH 18)"} for e in _sfh],
 )
 
 P.write(W_NOTES, T_NOTES)

@@ -62,6 +62,8 @@ W["uk-20pdr"] = c.tank_gun("20ポンド砲(センチュリオン Mk 3)", 85, [(9
 # ストークス 3インチ迫撃砲(1918年):弾 4.84kg・最大約800yd=732m(中:Wikipedia ほか。1,200yd とする資料もある)
 W["uk-stokes"] = c.mortar("ストークス 3インチ迫撃砲", 4.84, 732)
 # 砲(間接射撃):25ポンド砲 弾11.3kg(名前の通り25ポンド。中)・最大12,253m(中〜高)
+# 75mm パック榴弾砲 M1A1(米からの供与。空輸軽砲兵連隊):米のパックと同じ値(弾 6.24kg・最大 8,790m)
+W["uk-75-pack"] = c.howitzer("75mm 榴弾砲 M1A1(パック・米国製)", 6.24, 8790)
 W["uk-25pdr"] = c.howitzer("25ポンド砲", 11.3, 12253)
 
 # ---------------------------------------------------------------- 装備品
@@ -101,6 +103,12 @@ item("uk-achilles", "17ポンド自走砲 アキリーズ", "tank_destroyer", Y(
 item("uk-carrier", "ユニバーサル・キャリア", "halftrack", Y(1939, 1953), [("uk-lmg", 1)], crew=3, hp=0.5, desc="装甲は 7〜10mm。薄い装甲として装甲の要素にしない。ブレンを積む", short="キャリア")
 item("uk-centurion3", "センチュリオン Mk 3 巡航戦車", "tank", Y(1948, 1953), [("uk-20pdr", 1), ("uk-mg-vehicle", 1)], crew=4, hp=5.0, armor={"front": 143, "side": 51, "rear": 51, "turretFront": 152, "turretSide": 89}, specs={"重量 t": 50}, desc="車体前面 76.2mm @ 58°(実質 約143、計算)・砲塔前面152(ゲームの wiki の値。中〜低)。側面・後面・砲塔側面は**仮置き**(TODO(要裏取り))。1950年に第8軽騎兵連隊が朝鮮へ持ち込んだ", short="センチュリオン")
 item("uk-stokes", "ストークス 3インチ迫撃砲", "mortar", Y(1915, 1918), [("uk-stokes", 1)], crew=5, specs={"弾 kg": 4.84, "最大射程 m": "約730(1,100 とする資料も)"}, desc="塹壕戦のための軽い迫撃砲。旅団の迫撃砲中隊に8門", short="ストークス")
+item("uk-sherman5", "シャーマン V(M4A4・英)", "tank", Y(1943, 1945), [("uk-75mm", 1), ("uk-mg-vehicle", 2)], crew=5, hp=HP["medium_tank"], armor={"front": 91, "side": 38, "rear": 38, "turretFront": 76, "turretSide": 51}, desc="米の M4A4 の英軍型。近衛機甲師団の主力。装甲は米の M4 と同じとみなした(中)", short="シャーマン V")
+item("uk-daimler-ac", "ダイムラー装甲車", "armored_car", Y(1941, 1953), [("uk-2pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=3, hp=c.VEHICLE_HP["armored_car"], desc="2ポンド砲の砲塔を持つ装甲車。装甲は 16mm 前後で、装甲の要素にしない(中)", short="ダイムラー装甲車")
+item("uk-dingo", "ダイムラー偵察車(ディンゴ)", "armored_car", Y(1939, 1953), [("uk-lmg", 1)], crew=2, hp=0.5, short="ディンゴ")
+item("uk-jeep", "ジープ(英)", "truck", Y(1942, 1953), short="ジープ")
+item("uk-vickers-k", "ヴィッカース K 機関銃(ジープ載せ)", "lmg", Y(1940, 1945), [("uk-lmg", 1)], crew=2, desc="空挺偵察中隊のジープに2挺ずつ載せた(中)", short="ヴィッカース K")
+item("uk-75-pack", "75mm パック榴弾砲 M1A1(米国製)", "howitzer", Y(1942, 1953), [("uk-75-pack", 1)], crew=6, specs={"弾 kg": "6.24(TODO)", "最大射程 m": 8790}, desc="米国から受け取り、グライダーで運んだ", short="75mm 山砲")
 item("uk-truck", "トラック(3トン)", "truck", Y(1939, 1953), short="トラック")
 
 # ---------------------------------------------------------------- 編制表
@@ -296,6 +304,157 @@ toe(
     ],
     echelon="regiment",
     modifiers=["armored"],
+)
+
+# ---- 汎用の編成で仮置きしていた部隊のための編制表(docs/research/equipment-uk.md の「空挺・近衛機甲・1942年の西方砂漠」の節)----
+# 1944年の落下傘大隊:約613名、ライフル中隊3、3インチ迫撃砲8・ヴィッカース4・PIAT 10(中:検索の要約、paradata)。中隊の人員・ブレンの数は TODO(要裏取り:WE II/1931/2)
+toe(
+    "uk-para-bn-1944",
+    "落下傘大隊(英1944)",
+    "airborne_battalion",
+    [
+        el("大隊本部・本部中隊", 1, 140, [("uk-no4", 80), ("uk-sten", 40), ("uk-vickers", 4), ("uk-mortar3in", 8), ("uk-piat", 1)], "大隊本部"),
+        el("ライフル中隊", 3, 124, [("uk-no4", 80), ("uk-sten", 30), ("uk-bren", 9), ("uk-mortar2in", 3), ("uk-piat", 3)], "中隊"),
+        el("工兵・信号など", 1, 101, [("uk-no4", 70), ("uk-sten", 25)], "直轄"),
+    ],
+    modifiers=["airborne"],
+)
+_pb = P.T["uk-para-bn-1944"]["elements"]
+toe(
+    "uk-para-bde-1944",
+    "落下傘旅団(英1944)",
+    "airborne_regiment",
+    [el("旅団本部・防衛小隊", 1, 120, [("uk-no4", 80), ("uk-sten", 30)], "旅団本部")] + [{**e, "count": e["count"] * 3, "group": "大隊", "groupCount": 3} for e in _pb],
+    echelon="brigade",
+    modifiers=["airborne"],
+)
+# 1944年の空輸(エアランディング)大隊:約806〜864名、ライフル中隊4 × 小隊4、6ポンド砲8、3インチ迫撃砲(4〜12)(中:検索の要約)。
+# 迫撃砲は8、ヴィッカースは4 とした(TODO(要裏取り):WE II/1931/3)
+toe(
+    "uk-airlanding-bn-1944",
+    "空輸大隊(英1944)",
+    "glider_infantry_regiment",
+    [
+        el("大隊本部・本部中隊", 1, 140, [("uk-no4", 100), ("uk-sten", 30)], "大隊本部"),
+        el("ライフル中隊", 4, 136, [("uk-no4", 90), ("uk-sten", 30), ("uk-bren", 12), ("uk-mortar2in", 4), ("uk-piat", 4)], "中隊"),
+        el("支援中隊(迫撃砲・機関銃・対戦車)", 1, 180, [("uk-no4", 120), ("uk-sten", 20), ("uk-mortar3in", 8), ("uk-vickers", 4), ("uk-6pdr", 8), ("uk-jeep", 16)], "支援中隊"),
+    ],
+    echelon="battalion",
+    modifiers=["glider"],
+)
+_alb = P.T["uk-airlanding-bn-1944"]["elements"]
+toe(
+    "uk-airlanding-bde-1944",
+    "空輸旅団(英1944)",
+    "glider_infantry_regiment",
+    [el("旅団本部・防衛小隊", 1, 120, [("uk-no4", 80), ("uk-sten", 30)], "旅団本部")] + [{**e, "count": e["count"] * 3, "group": "大隊", "groupCount": 3} for e in _alb],
+    echelon="brigade",
+    modifiers=["glider"],
+)
+# 第1空挺偵察中隊:約180〜275名、ジープにヴィッカース K を2挺ずつ(中:検索の要約)。ジープの数・中隊の分け方は TODO(要裏取り)。ジープ30 の**仮置き**
+toe(
+    "uk-ab-recon-sqn-1944",
+    "空挺偵察中隊(ジープ・英1944)",
+    "recon_squadron",
+    [el("偵察隊(ジープ)", 2, 90, [("uk-no4", 40), ("uk-sten", 40), ("uk-vickers-k", 30), ("uk-bren", 4), ("uk-piat", 2), ("uk-jeep", 15)], "隊")],
+    echelon="company",
+    modifiers=["airborne"],
+)
+# 第1空輸軽砲兵連隊:米の 75mm パック榴弾砲 24門(中隊3 × 8門。中)。人員は TODO(要裏取り)。米のパックの装備品を使う
+toe(
+    "uk-ab-lt-regt-1944",
+    "空輸軽砲兵連隊(75mm パック・英1944)",
+    "artillery_battalion",
+    [
+        el("連隊本部・観測", 1, 90, [("uk-no4", 70)], "連隊本部"),
+        el("砲兵中隊(75mm パック)", 3, 120, [("uk-no4", 90), ("uk-bren", 2), ("uk-75-pack", 8)], "中隊"),
+    ],
+    echelon="regiment",
+    modifiers=["airborne"],
+)
+# 近衛機甲師団の戦闘群(1944年9月):近衛の機甲連隊1と、同じ連隊の近衛歩兵大隊1を組ませた(中:Joslen、検索の要約)。
+# 機甲連隊はシャーマン V 中隊3(15両のうちファイアフライ 3〜4)と本部4(定数。9月17日の実際の両数は TODO(要裏取り))。ウェルシュ・ガーズはクロムウェルだった(中)が、同じ形で置いた
+_ib = P.T["uk-inf-bn-1944"]["elements"]
+toe(
+    "uk-guards-group-1944",
+    "近衛の戦闘群(機甲連隊+歩兵大隊・英1944)",
+    "armor_combat_command",
+    [
+        el("連隊本部(戦車)", 1, 30, [("uk-sherman5", 4)], "機甲連隊"),
+        el("戦車中隊(シャーマン V・ファイアフライ)", 3, 90, [("uk-sherman5", 12), ("uk-firefly", 4)], "機甲連隊"),
+    ]
+    + [{**e, "group": "歩兵大隊"} for e in _ib],
+)
+# 機甲車連隊(近衛騎兵連隊など、1944年):中隊4 ×(ダイムラー装甲車・偵察車)(中:検索の要約)。両数は TODO(要裏取り)。中隊に装甲車5・偵察車10 の**仮置き**
+toe(
+    "uk-ac-regt-1944",
+    "機甲車連隊(ダイムラー・英1944)",
+    "recon_squadron",
+    [
+        el("連隊本部", 1, 60, [("uk-no4", 40), ("uk-daimler-ac", 2), ("uk-dingo", 4)], "連隊本部"),
+        el("装甲車中隊", 4, 110, [("uk-no4", 60), ("uk-sten", 20), ("uk-bren", 6), ("uk-daimler-ac", 5), ("uk-dingo", 10)], "中隊"),
+    ],
+    echelon="regiment",
+)
+# 師団の砲兵(野砲連隊3 × 25ポンド砲 24門=72門。中)。人員は TODO
+_fr = P.T["uk-field-regt-25pdr"]["elements"]
+toe(
+    "uk-divarty-25pdr",
+    "師団砲兵(野砲連隊3・25ポンド砲・英)",
+    "artillery_group",
+    [el("砲兵司令部(CRA)・観測", 1, 80, [("uk-no4", 60)], "砲兵司令部")] + [{**e, "count": e["count"] * 3, "group": "野砲連隊", "groupCount": 3} for e in _fr],
+)
+# ---- 1942年の西方砂漠(ガザラ)----
+# 歩兵旅団:大隊3(英・インド・南アフリカとも)。大隊は 1941年の歩兵大隊の形で、旅団の対戦車中隊(2ポンド砲 9)を加えた(TODO(要裏取り):1942年の旅団の WE)。
+# インド・南アフリカ・自由フランスの旅団は人員・火器が違う(TODO(要裏取り))。同じ形で置いた
+_b41 = P.T["uk-inf-bn-1941"]["elements"]
+toe(
+    "uk-inf-bde-1942",
+    "歩兵旅団(英連邦1942)",
+    "infantry_regiment",
+    [el("旅団本部・通信", 1, 120, [("uk-smle", 90), ("uk-thompson", 10)], "旅団本部"), el("旅団対戦車中隊(2ポンド砲)", 1, 110, [("uk-smle", 80), ("uk-2pdr", 9)], "旅団直轄")]
+    + [{**e, "count": e["count"] * 3, "group": "大隊", "groupCount": 3} for e in _b41],
+    echelon="brigade",
+)
+# 自動車化大隊(モーター大隊、1942年):自動車化中隊3(キャリア・トラック)と対戦車中隊(6ポンド砲 16。ガザラで初めて配られた。中〜低)(TODO(要裏取り):1942年の WE)
+toe(
+    "uk-motor-bn-1942",
+    "自動車化大隊(英1942)",
+    "mechanized_infantry_battalion",
+    [
+        el("大隊本部", 1, 100, [("uk-smle", 70), ("uk-thompson", 10), ("uk-carrier", 4)], "大隊本部"),
+        el("自動車化中隊", 3, 130, [("uk-smle", 90), ("uk-thompson", 10), ("uk-bren", 13), ("uk-boys", 3), ("uk-mortar2in", 3), ("uk-carrier", 11), ("uk-truck", 10)], "中隊"),
+        el("対戦車中隊(6ポンド砲)", 1, 130, [("uk-smle", 100), ("uk-6pdr", 16)], "中隊"),
+    ],
+)
+_mb = P.T["uk-motor-bn-1942"]["elements"]
+toe(
+    "uk-motor-bde-1942",
+    "自動車化旅団(英1942)",
+    "infantry_regiment",
+    [el("旅団本部・通信", 1, 120, [("uk-smle", 90), ("uk-thompson", 10)], "旅団本部")] + [{**e, "count": e["count"] * 3, "group": "自動車化大隊", "groupCount": 3} for e in _mb],
+    echelon="brigade",
+)
+# 機甲旅団(1942年5月):機甲連隊3・自動車化大隊1・王立騎馬砲兵の連隊1(25ポンド砲 24)(中:検索の要約、Joslen)。機甲連隊は 1942年の機甲連隊の形
+_ar = P.T["uk-armd-regt-1942"]["elements"]
+toe(
+    "uk-armd-bde-1942",
+    "機甲旅団(英1942)",
+    "armor_combat_command",
+    [el("旅団本部(戦車)", 1, 40, [("uk-crusader3", 4)], "旅団本部")]
+    + [{**e, "count": e["count"] * 3, "group": "機甲連隊", "groupCount": 3} for e in _ar]
+    + [{**e, "group": "自動車化大隊"} for e in _mb]
+    + [{**e, "group": "騎馬砲兵連隊(25ポンド砲)"} for e in _fr],
+)
+# 陸軍戦車旅団(第1・第32):歩兵戦車の大隊3(マチルダ II・ヴァレンタイン)(中)。マチルダの大隊1・ヴァレンタインの大隊2 の**仮置き**(TODO(要裏取り):1942年5月の各大隊の車種)
+_mat = P.T["uk-matilda-bn-1941"]["elements"]
+_val = P.T["uk-valentine-bn-1942"]["elements"]
+toe(
+    "uk-army-tank-bde-1942",
+    "陸軍戦車旅団(マチルダ・ヴァレンタイン・英1942)",
+    "armored_task_force",
+    [{**e, "group": "戦車大隊(マチルダ II)"} for e in _mat] + [{**e, "count": e["count"] * 2, "group": "戦車大隊(ヴァレンタイン)", "groupCount": 2} for e in _val],
+    echelon="brigade",
 )
 
 W_NOTES = (

@@ -311,7 +311,7 @@
         },
         {
           "id": "jp-33d-art",
-          "toe": "artillery_battalion",
+          "toe": "jp-mtn-art-bn-1941",
           "training": "veteran"
         }
       ],
@@ -340,7 +340,7 @@
         },
         {
           "id": "jp-yamamoto-art",
-          "toe": "artillery_battalion",
+          "toe": "jp-how-bn-150",
           "training": "veteran"
         }
       ],
@@ -406,7 +406,7 @@
         },
         {
           "id": "jp-31d-art",
-          "toe": "artillery_battalion",
+          "toe": "jp-mtn-art-bn-1941",
           "training": "veteran"
         }
       ],

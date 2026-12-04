@@ -763,7 +763,7 @@
         },
         {
           "id": "jp-2div-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]
@@ -783,12 +783,12 @@
         },
         {
           "id": "jp-2div-convoy-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         },
         {
           "id": "jp-2div-convoy-art2",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]
@@ -849,12 +849,12 @@
         },
         {
           "id": "jp-38div-convoy-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         },
         {
           "id": "jp-38div-convoy-art2",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]

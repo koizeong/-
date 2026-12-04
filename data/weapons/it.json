@@ -216,6 +216,40 @@
       "suppression": 1.5,
       "antiAir": 0,
       "arcing": true
+    },
+    "it-75-27": {
+      "name": "75/27 野砲",
+      "bands": [
+        {
+          "maxRangeM": 10240,
+          "power": 1.582384
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.0098899,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "it-100-17": {
+      "name": "100/17 榴弾砲 mod.14",
+      "bands": [
+        {
+          "maxRangeM": 9280,
+          "power": 2.754992
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.0172187,
+      "suppression": 1.5,
+      "antiAir": 0
     }
   },
   "equipment": {
@@ -360,6 +394,52 @@
         "最大射程 m": "6,800(仮置き)"
       },
       "description": "もとは山砲。連隊の支援火器の中隊にあった"
+    },
+    "it-75-27": {
+      "name": "75/27 野砲",
+      "short": "75/27",
+      "nation": "it",
+      "category": "field_gun",
+      "years": {
+        "from": 1906,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "it-75-27",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": 6.35,
+        "最大射程 m": 10240
+      },
+      "description": "第一次大戦からの野砲。アリエテ師団の砲兵連隊の主力(中)"
+    },
+    "it-100-17": {
+      "name": "100/17 榴弾砲 mod.14",
+      "short": "100/17",
+      "nation": "it",
+      "category": "howitzer",
+      "years": {
+        "from": 1914,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "it-100-17",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": 13.3,
+        "最大射程 m": 9280
+      },
+      "description": "オーストリア=ハンガリーのシュコダの榴弾砲を戦利品として使った(中)"
     },
     "it-m13": {
       "name": "M13/40 中戦車",

@@ -134,7 +134,7 @@ def jp(fid: str, name: str, region: str, regiments: list[str], tanks: int = 0, a
     t = [("training", training)] if training else []
     units = [L([("id", f"{fid}-i{r}"), ("toe", "jp_infantry_regiment_1941")] + t) for r in regiments]
     units += [L([("id", f"{fid}-tk{i + 1}"), ("toe", "jp_tank_regiment_chiha")] + t) for i in range(tanks)]
-    units += [L([("id", f"{fid}-art{i + 1}"), ("toe", "artillery_battalion")] + t) for i in range(artillery)]
+    units += [L([("id", f"{fid}-art{i + 1}"), ("toe", "jp-field-art-bn-1941")] + t) for i in range(artillery)]
     f = L([("id", fid), ("side", "jp"), ("name", name), ("region", region)])
     if arrive:
         f["arriveStage"] = stage_of(arrive)

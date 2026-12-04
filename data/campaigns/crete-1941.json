@@ -336,7 +336,7 @@
         },
         {
           "id": "de-5geb-2-2",
-          "toe": "artillery_battalion",
+          "toe": "de-geb-art-abt-1941",
           "training": "veteran",
           "strength": 0.5
         }
@@ -440,13 +440,13 @@
         },
         {
           "id": "nz-10bde-gr6",
-          "toe": "infantry_battalion",
+          "toe": "uk-inf-bn-1941",
           "training": "green",
           "strength": 0.5
         },
         {
           "id": "nz-10bde-gr8",
-          "toe": "infantry_battalion",
+          "toe": "uk-inf-bn-1941",
           "training": "green",
           "strength": 0.5
         }
@@ -517,7 +517,7 @@
         },
         {
           "id": "uk-suda-art",
-          "toe": "artillery_battalion",
+          "toe": "uk-field-regt-25pdr",
           "training": "regular",
           "strength": 0.5
         }
@@ -548,13 +548,13 @@
         },
         {
           "id": "au-rethymno-gr4",
-          "toe": "infantry_battalion",
+          "toe": "uk-inf-bn-1941",
           "training": "green",
           "strength": 0.5
         },
         {
           "id": "au-rethymno-gr5",
-          "toe": "infantry_battalion",
+          "toe": "uk-inf-bn-1941",
           "training": "green",
           "strength": 0.5
         }
@@ -622,13 +622,13 @@
         },
         {
           "id": "uk-14bde-gr3",
-          "toe": "infantry_battalion",
+          "toe": "uk-inf-bn-1941",
           "training": "green",
           "strength": 0.5
         },
         {
           "id": "uk-14bde-gr7",
-          "toe": "infantry_battalion",
+          "toe": "uk-inf-bn-1941",
           "training": "green",
           "strength": 0.5
         },

@@ -6,8 +6,18 @@
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",
-    "weapons": "ww1-korea-generic",
-    "toe": "ww1-korea-generic"
+    "weapons": [
+      "ww1-korea-generic",
+      "de",
+      "uk",
+      "us"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "de",
+      "uk",
+      "us"
+    ]
   },
   "sides": [
     {
@@ -564,7 +574,7 @@
         "turn": 10,
         "id": "de-406-goebel",
         "side": "de",
-        "toe": "volksgrenadier_battalion",
+        "toe": "de-gr-bn-1944",
         "x": 14375,
         "y": 125,
         "facing": 0,
@@ -574,7 +584,7 @@
         "turn": 10,
         "id": "de-406-becker",
         "side": "de",
-        "toe": "volksgrenadier_battalion",
+        "toe": "de-gr-bn-1944",
         "x": 22875,
         "y": 8375,
         "facing": 270,
@@ -584,7 +594,7 @@
         "turn": 10,
         "id": "de-406-fuerstenberg",
         "side": "de",
-        "toe": "volksgrenadier_battalion",
+        "toe": "de-gr-bn-1944",
         "x": 22875,
         "y": 4125,
         "facing": 270,
@@ -594,7 +604,7 @@
         "turn": 11,
         "id": "de-406-greschick",
         "side": "de",
-        "toe": "volksgrenadier_battalion",
+        "toe": "de-gr-bn-1944",
         "x": 22875,
         "y": 9875,
         "facing": 270,
@@ -604,7 +614,7 @@
         "turn": 23,
         "id": "de-10ss-euling",
         "side": "de",
-        "toe": "mechanized_infantry_battalion",
+        "toe": "de-pzgr-bn-1944",
         "x": 12125,
         "y": 16875,
         "facing": 180,
@@ -614,7 +624,7 @@
         "turn": 24,
         "id": "de-10ss-reinhold",
         "side": "de",
-        "toe": "mechanized_infantry_battalion",
+        "toe": "de-pzgr-bn-1944",
         "x": 12125,
         "y": 16875,
         "facing": 180,
@@ -624,7 +634,7 @@
         "turn": 24,
         "id": "de-10ss-art",
         "side": "de",
-        "toe": "artillery_battalion",
+        "toe": "de-art-abt-lefh18",
         "x": 13625,
         "y": 16875,
         "facing": 180,
@@ -634,7 +644,7 @@
         "turn": 38,
         "id": "de-ii-fj-a",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-fjr-1944",
         "x": 14375,
         "y": 125,
         "facing": 0
@@ -643,7 +653,7 @@
         "turn": 38,
         "id": "de-ii-fj-b",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-fjr-1944",
         "x": 22875,
         "y": 8375,
         "facing": 270
@@ -652,7 +662,7 @@
         "turn": 25,
         "id": "gb-hcr",
         "side": "us",
-        "toe": "recon_squadron",
+        "toe": "uk-ac-regt-1944",
         "x": 3125,
         "y": 125,
         "facing": 0,
@@ -662,7 +672,7 @@
         "turn": 27,
         "id": "gb-grenadier",
         "side": "us",
-        "toe": "armor_combat_command",
+        "toe": "uk-guards-group-1944",
         "x": 3125,
         "y": 125,
         "facing": 0,
@@ -672,7 +682,7 @@
         "turn": 31,
         "id": "gb-irish",
         "side": "us",
-        "toe": "armor_combat_command",
+        "toe": "uk-guards-group-1944",
         "x": 3125,
         "y": 125,
         "facing": 0,
@@ -682,7 +692,7 @@
         "turn": 44,
         "id": "us-504-3-boats",
         "side": "us",
-        "toe": "assault_boat_battalion",
+        "toe": "us-pir-bn-boats-1944",
         "x": 10125,
         "y": 13125,
         "facing": 0,
@@ -693,37 +703,37 @@
       {
         "id": "us-504-pir",
         "side": "us",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1
       },
       {
         "id": "us-505-pir",
         "side": "us",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1
       },
       {
         "id": "us-508-pir",
         "side": "us",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1
       },
       {
         "id": "us-376-pfab",
         "side": "us",
-        "toe": "artillery_battalion",
+        "toe": "us-pfab-1944",
         "availableFromTurn": 1
       },
       {
         "id": "us-82-divarty",
         "side": "us",
-        "toe": "artillery_group",
+        "toe": "us-ab-divarty-1944",
         "availableFromTurn": 16
       },
       {
         "id": "us-80-aaat",
         "side": "us",
-        "toe": "antitank_battalion",
+        "toe": "us-ab-aaat-bn-1944",
         "availableFromTurn": 16
       }
     ]
@@ -732,7 +742,7 @@
     {
       "id": "de-kg-henke",
       "side": "de",
-      "toe": "infantry_battalion",
+      "toe": "de-gr-bn-1944",
       "x": 12375,
       "y": 12625,
       "facing": 180,
@@ -742,7 +752,7 @@
     {
       "id": "de-henke-flak",
       "side": "de",
-      "toe": "aa_battalion",
+      "toe": "de-flak-abt-1944",
       "x": 11875,
       "y": 12875,
       "facing": 180,
@@ -752,7 +762,7 @@
     {
       "id": "de-grave-guard",
       "side": "de",
-      "toe": "infantry_battalion",
+      "toe": "de-gr-bn-1944",
       "x": 3125,
       "y": 4375,
       "facing": 0,
@@ -763,7 +773,7 @@
     {
       "id": "de-canal-guard",
       "side": "de",
-      "toe": "infantry_battalion",
+      "toe": "de-gr-bn-1944",
       "x": 10125,
       "y": 8625,
       "facing": 270,
@@ -944,5 +954,36 @@
       "note": "第10SS装甲師団(フルンツベルク)長",
       "formationId": "de-10ss"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "de-kg-henke": "infantry_battalion",
+        "de-henke-flak": "aa_battalion",
+        "de-grave-guard": "infantry_battalion",
+        "de-canal-guard": "infantry_battalion",
+        "de-406-goebel": "volksgrenadier_battalion",
+        "de-406-becker": "volksgrenadier_battalion",
+        "de-406-fuerstenberg": "volksgrenadier_battalion",
+        "de-406-greschick": "volksgrenadier_battalion",
+        "de-10ss-euling": "mechanized_infantry_battalion",
+        "de-10ss-reinhold": "mechanized_infantry_battalion",
+        "de-10ss-art": "artillery_battalion",
+        "de-ii-fj-a": "infantry_regiment",
+        "de-ii-fj-b": "infantry_regiment",
+        "gb-hcr": "recon_squadron",
+        "gb-grenadier": "armor_combat_command",
+        "gb-irish": "armor_combat_command",
+        "us-504-3-boats": "assault_boat_battalion",
+        "us-504-pir": "airborne_regiment",
+        "us-505-pir": "airborne_regiment",
+        "us-508-pir": "airborne_regiment",
+        "us-376-pfab": "artillery_battalion",
+        "us-82-divarty": "artillery_group",
+        "us-80-aaat": "antitank_battalion"
+      }
+    }
+  }
 }

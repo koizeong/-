@@ -78,9 +78,10 @@ FJR = "de-fjr-1944"
 GEB = "de-ir-1939"
 PZ = "de-pz-abt-1940"
 BN = "uk-inf-bn-1941"
-GR = "infantry_battalion"
+GR = "uk-inf-bn-1941"  # ギリシャ軍の連隊(装備の乏しい新兵。英の大隊を戦力5割で代える。編制は TODO(要裏取り))
 MATILDA = "uk-matilda-bn-1941"
-ART = "artillery_battalion"
+ART = "uk-field-regt-25pdr"  # スーダ湾の砲兵(英。捕獲したイタリアの砲も混じる。TODO(要裏取り))
+GEB_ART = "de-geb-art-abt-1941"  # 第95山岳砲兵連隊の大隊(空輸)
 
 
 def unit(uid, toe, training=None, strength=None, **extra):
@@ -128,7 +129,7 @@ FORMATIONS = [
     formation("de-fjr1", "de", "第1降下猟兵連隊(イラクリオン)", "heraklion", [unit("de-fjr1-1", FJR, "veteran", 0.4)], DAY1, landing=True),
     # 第5山岳師団(リンゲル):5月21日からマレメの飛行場に空輸で降りた(飛行場は砲撃の下で、多くの Ju 52 が壊れた)
     formation("de-5geb-1", "de", "第5山岳師団(第100山岳猟兵連隊)", "maleme", [unit("de-5geb-1-1", GEB, "veteran", 0.8)], date(1941, 5, 21), landing=True),
-    formation("de-5geb-2", "de", "第5山岳師団(第85山岳猟兵連隊)", "maleme", [unit("de-5geb-2-1", GEB, "veteran", 0.8), unit("de-5geb-2-2", ART, "veteran", 0.5)], date(1941, 5, 22), landing=True),
+    formation("de-5geb-2", "de", "第5山岳師団(第85山岳猟兵連隊)", "maleme", [unit("de-5geb-2-1", GEB, "veteran", 0.8), unit("de-5geb-2-2", GEB_ART, "veteran", 0.5)], date(1941, 5, 22), landing=True),
     formation("de-5geb-3", "de", "第6山岳師団の第141山岳猟兵連隊", "maleme", [unit("de-5geb-3-1", GEB, "veteran", 0.8)], date(1941, 5, 24), landing=True),
     # 海の船団(第5山岳師団の一部と第5装甲師団の戦車中隊。21〜22日夜に英艦隊に追い返され、戦車は28日ごろカステリに上がった)。北の海を押さえられている間は着かない
     formation("de-convoy", "de", "海の船団(山岳猟兵の大隊と戦車)", "kastelli", [unit("de-convoy-1", GEB, "regular", 0.4), unit("de-convoy-2", PZ, "regular", 0.3)],

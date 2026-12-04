@@ -291,7 +291,7 @@ describe("編成の選択(史実の編成)", () => {
   const bas = data.scenarios.get("bastogne-1944-12")!;
 
   it("史実の編成を選ぶと、部隊が1944年の編制表になり、記録から同じ状態に戻る", () => {
-    expect(scenarioSummary(bas).presets.map((p) => p.id)).toEqual(["historical", "real"]);
+    expect(scenarioSummary(bas).presets.map((p) => p.id)).toEqual(["historical", "generic"]);
     const sc = startScenario(bas, data.packs, "us", { preset: "historical" });
     if (!sc.ok) throw new Error(sc.errors.join());
     const toeOf = (id: string) => sc.value.units.find((u) => u.id === id)!.toe;
@@ -307,16 +307,19 @@ describe("編成の選択(史実の編成)", () => {
     expect(Match.resume(again.value, rec).match.view()).toEqual(m.view());
   });
 
-  it("史実の編成(実数・定数)を選ぶと、部隊が人員・装備品の実数の編制表になり、1ターン進められる", () => {
-    const sc = startScenario(bas, data.packs, "us", { preset: "real" });
+  it("既定は人員・装備品の実数の編制表で1ターン進められ、汎用の編成(仮置き)も選べる", () => {
+    const sc = startScenario(bas, data.packs, "us");
     if (!sc.ok) throw new Error(sc.errors.join());
     const toeOf = (id: string) => sc.value.units.find((u) => u.id === id)!.toe;
     expect(toeOf("us-501-pir")).toBe("us-pir-1944");
     expect(toeOf("de-lehr-130")).toBe("de-pz-lehr-130-1944");
     expect(sc.value.ctx.toes.toes["us-pir-1944"]!.elements.every((e) => e.personnel !== undefined)).toBe(true);
-    const m = new Match(sc.value, "us", 4, undefined, { preset: "real" });
+    const m = new Match(sc.value, "us", 4);
     m.submit(1, [], []);
     expect(m.view().turn).toBe(2);
+    const gen = startScenario(bas, data.packs, "us", { preset: "generic" });
+    if (!gen.ok) throw new Error(gen.errors.join());
+    expect(gen.value.units.find((u) => u.id === "us-501-pir")!.toe).not.toBe("us-pir-1944");
   });
 
   it("史実の編成の上に、装備編成・AIのおまかせ編成も重ねられる。ない選択は断る", () => {

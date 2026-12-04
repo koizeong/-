@@ -10,12 +10,14 @@
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "ww2-pacific",
+      "us",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "ww2-pacific",
+      "us",
       "air-generic"
     ]
   },
@@ -390,7 +392,7 @@
     {
       "id": "us-5-11",
       "side": "us",
-      "toe": "artillery_battalion",
+      "toe": "usmc_pack_howitzer_battalion",
       "x": 4625,
       "y": 6125,
       "facing": 180,
@@ -410,7 +412,7 @@
     {
       "id": "us-1tank",
       "side": "us",
-      "toe": "tank_battalion",
+      "toe": "us-lt-tank-bn-1942",
       "x": 6375,
       "y": 5625,
       "facing": 180,
@@ -586,5 +588,15 @@
       "formationId": "jp-kawaguchi",
       "note": "川口支隊長"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "us-5-11": "artillery_battalion",
+        "us-1tank": "tank_battalion"
+      }
+    }
+  }
 }

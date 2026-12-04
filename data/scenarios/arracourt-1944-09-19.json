@@ -8,10 +8,16 @@
     "branches": "ww1-korea",
     "weapons": [
       "ww1-korea-generic",
+      "us",
+      "de",
+      "ww2-1944-us-de",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
+      "us",
+      "de",
+      "ww2-1944-us-de",
       "air-generic"
     ]
   },
@@ -425,7 +431,7 @@
         "turn": 40,
         "id": "de-11pz-kg",
         "side": "de",
-        "toe": "panzer_regiment",
+        "toe": "de-pz-regt-1944",
         "x": 23875,
         "y": 17875,
         "facing": 240
@@ -434,7 +440,7 @@
         "turn": 40,
         "id": "de-11pz-pgr",
         "side": "de",
-        "toe": "panzergrenadier_regiment",
+        "toe": "de-pzgr-regt-1944",
         "x": 23875,
         "y": 16375,
         "facing": 240
@@ -488,7 +494,7 @@
     {
       "id": "us-cca-lamison",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-armd-team-1944",
       "x": 15375,
       "y": 15125,
       "facing": 120,
@@ -498,7 +504,7 @@
     {
       "id": "us-cca-hunter",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-armd-team-1944",
       "x": 9125,
       "y": 11375,
       "facing": 120,
@@ -508,7 +514,7 @@
     {
       "id": "us-cca-abrams",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-armd-team-1944",
       "x": 7625,
       "y": 12375,
       "facing": 90,
@@ -518,7 +524,7 @@
     {
       "id": "us-704-td",
       "side": "us",
-      "toe": "tank_destroyer_battalion",
+      "toe": "us-td-bn-m18",
       "x": 8625,
       "y": 12875,
       "facing": 90,
@@ -528,7 +534,7 @@
     {
       "id": "us-cca-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-armd-divarty-1944",
       "x": 6625,
       "y": 11875,
       "facing": 90,
@@ -537,7 +543,7 @@
     {
       "id": "us-25-cav",
       "side": "us",
-      "toe": "recon_squadron",
+      "toe": "us-cav-recon-sqdn-1944",
       "x": 11875,
       "y": 17875,
       "facing": 90,
@@ -546,7 +552,7 @@
     {
       "id": "de-113-pz",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1944",
       "x": 15625,
       "y": 11125,
       "facing": 300,
@@ -556,7 +562,7 @@
     {
       "id": "de-113-pgr",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944-spw",
       "x": 17375,
       "y": 10375,
       "facing": 300,
@@ -566,7 +572,7 @@
     {
       "id": "de-111-pz",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1944",
       "x": 13125,
       "y": 5875,
       "facing": 330,
@@ -576,7 +582,7 @@
     {
       "id": "de-111-pgr",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944-spw",
       "x": 14625,
       "y": 5375,
       "facing": 330,
@@ -633,39 +639,27 @@
         "de-111-pz": "de_panzer_regiment_1944",
         "de-111-pgr": "de_panzergrenadier_regiment_1944",
         "de-11pz-kg": "de_panzer_regiment_1944",
-        "de-11pz-pgr": "de_panzergrenadier_regiment_1944"
+        "de-11pz-pgr": "de_panzergrenadier_regiment_1944",
+        "us-cca-arty": "artillery_group",
+        "us-25-cav": "recon_squadron"
       }
     },
-    "real": {
-      "name": "史実の編成(実数・定数)",
-      "description": "部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。定数で書いたので、多くの部隊は汎用の編成より人員・火力が多い(実際の兵力は定数より少ない部隊が多い)。根拠は docs/research/equipment-*.md。アラクールの装甲旅団はパンター大隊を持ち、ここでは戦車連隊の定数(パンター・IV号の大隊)で置いた。",
-      "packs": {
-        "weapons": [
-          "ww1-korea-generic",
-          "ww2-1944-us-de",
-          "us",
-          "de",
-          "air-generic"
-        ],
-        "toe": [
-          "ww1-korea-generic",
-          "ww2-1944-us-de",
-          "us",
-          "de",
-          "air-generic"
-        ]
-      },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
-        "us-cca-lamison": "us-armd-team-1944",
-        "us-cca-hunter": "us-armd-team-1944",
-        "us-cca-abrams": "us-armd-team-1944",
-        "us-704-td": "us-td-bn-m18",
-        "de-113-pz": "de-pz-regt-1944",
-        "de-113-pgr": "de-pzgr-regt-1944-spw",
-        "de-111-pz": "de-pz-regt-1944",
-        "de-111-pgr": "de-pzgr-regt-1944-spw",
-        "de-11pz-kg": "de-pz-regt-1944",
-        "de-11pz-pgr": "de-pzgr-regt-1944"
+        "us-cca-lamison": "armored_task_force",
+        "us-cca-hunter": "armored_task_force",
+        "us-cca-abrams": "armored_task_force",
+        "us-704-td": "tank_destroyer_battalion",
+        "us-cca-arty": "artillery_group",
+        "us-25-cav": "recon_squadron",
+        "de-113-pz": "panzer_regiment",
+        "de-113-pgr": "panzergrenadier_regiment",
+        "de-111-pz": "panzer_regiment",
+        "de-111-pgr": "panzergrenadier_regiment",
+        "de-11pz-kg": "panzer_regiment",
+        "de-11pz-pgr": "panzergrenadier_regiment"
       }
     }
   },

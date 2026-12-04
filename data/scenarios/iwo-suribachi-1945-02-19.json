@@ -10,12 +10,16 @@
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "ww2-pacific",
+      "jp",
+      "us",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "ww2-pacific",
+      "jp",
+      "us",
       "air-generic"
     ]
   },
@@ -286,7 +290,7 @@
         "turn": 7,
         "id": "us-3-13",
         "side": "us",
-        "toe": "artillery_battalion",
+        "toe": "us-fa-bn-105",
         "x": 2625,
         "y": 2375,
         "facing": 225
@@ -426,7 +430,7 @@
     {
       "id": "jp-guns",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-field-art-bn-1941",
       "x": 2125,
       "y": 1125,
       "facing": 45,
@@ -580,5 +584,15 @@
       "formationId": "us-28mar",
       "note": "第28海兵連隊長。摺鉢山を落とした"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "jp-guns": "artillery_battalion",
+        "us-3-13": "artillery_battalion"
+      }
+    }
+  }
 }

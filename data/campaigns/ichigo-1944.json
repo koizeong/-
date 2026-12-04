@@ -466,7 +466,7 @@
         },
         {
           "id": "jp-12army-art1",
-          "toe": "artillery_battalion",
+          "toe": "jp-field-art-bn-1941",
           "training": "veteran"
         }
       ]
@@ -499,7 +499,7 @@
         },
         {
           "id": "jp-11army-a-art1",
-          "toe": "artillery_battalion",
+          "toe": "jp-field-art-bn-1941",
           "training": "veteran"
         }
       ]
@@ -527,7 +527,7 @@
         },
         {
           "id": "jp-11army-b-art1",
-          "toe": "artillery_battalion",
+          "toe": "jp-field-art-bn-1941",
           "training": "veteran"
         }
       ]
@@ -550,7 +550,7 @@
         },
         {
           "id": "jp-23army-art1",
-          "toe": "artillery_battalion",
+          "toe": "jp-field-art-bn-1941",
           "training": "regular"
         }
       ]

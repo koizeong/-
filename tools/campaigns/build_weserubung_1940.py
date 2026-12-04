@@ -224,7 +224,7 @@ FORMATIONS = [
     german("de-138", "第138山岳猟兵連隊(トロンハイム)", "trondheim", 1, artillery=0, training="veteran", strength=0.6),
     # 第3山岳師団の第139山岳猟兵連隊(ディートル):ナルヴィク(駆逐艦10で約2,000人)。のちに沈んだ駆逐艦の乗員約2,600人が加わった
     german("de-dietl", "ディートル部隊(第139山岳猟兵連隊)", "narvik", 1, artillery=0, training="veteran", strength=0.7),
-    formation("de-navy", "de", "駆逐艦の乗員の大隊(ナルヴィク)", "bjornfjell", [unit("de-navy-1", "infantry_battalion", "green", 0.8)]),
+    formation("de-navy", "de", "駆逐艦の乗員の大隊(ナルヴィク)", "bjornfjell", [unit("de-navy-1", "de-ir-bn-1939", "green", 0.8)]),
     # 後から来た師団(海と空で):第196歩兵師団 4月中旬、第181歩兵師団 4月下旬(トロンハイムへ空輸も)、第214歩兵師団(南西)、
     # 第2山岳師団 5月初め(トロンハイムからナルヴィクの救援へ北上)、第40特別戦車大隊(I号・II号・NbFz。4月中旬)
     # オスロへはカテガットを通る(海に左右されない)。クリスチャンサンへはスカゲラクを通る。TODO(要裏取り):着いた日と港、連隊の数

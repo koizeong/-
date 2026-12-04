@@ -114,11 +114,15 @@
       "name": "1944年の米軍と独軍",
       "weapons": [
         "ww1-korea-generic",
-        "ww2-1944-us-de"
+        "ww2-1944-us-de",
+        "us",
+        "de"
       ],
       "toe": [
         "ww1-korea-generic",
-        "ww2-1944-us-de"
+        "ww2-1944-us-de",
+        "us",
+        "de"
       ],
       "sides": [
         {
@@ -144,13 +148,13 @@
               "weight": 1
             },
             {
-              "toe": "recon_squadron",
+              "toe": "us-cav-recon-sqdn-1944",
               "min": 0,
               "max": 1,
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "us-fa-bn-105",
               "min": 1,
               "max": 2,
               "weight": 1
@@ -187,13 +191,13 @@
               "weight": 1
             },
             {
-              "toe": "recon_squadron",
+              "toe": "de-pz-aa-1944",
               "min": 0,
               "max": 1,
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "de-art-abt-lefh18",
               "min": 1,
               "max": 2,
               "weight": 1
@@ -222,12 +226,14 @@
       "weapons": [
         "ww1-korea-generic",
         "ww2-1944-us-de",
-        "ww2-pacific"
+        "ww2-pacific",
+        "jp"
       ],
       "toe": [
         "ww1-korea-generic",
         "ww2-1944-us-de",
-        "ww2-pacific"
+        "ww2-pacific",
+        "jp"
       ],
       "sides": [
         {
@@ -247,7 +253,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-field-art-bn-1941",
               "min": 0,
               "max": 1,
               "weight": 1
@@ -300,11 +306,13 @@
       ],
       "weapons": [
         "ww1-korea-generic",
-        "ww2-1942-de-su"
+        "ww2-1942-de-su",
+        "de"
       ],
       "toe": [
         "ww1-korea-generic",
-        "ww2-1942-de-su"
+        "ww2-1942-de-su",
+        "de"
       ],
       "sides": [
         {
@@ -336,7 +344,7 @@
               "weight": 1
             },
             {
-              "toe": "recon_squadron",
+              "toe": "de-aa-1942",
               "min": 0,
               "max": 1,
               "weight": 1
@@ -441,7 +449,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "us-fa-bn-105",
               "min": 1,
               "max": 2,
               "weight": 1
@@ -466,7 +474,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "kp-art-bn-1950",
               "min": 1,
               "max": 2,
               "weight": 1
@@ -524,7 +532,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "us-fa-bn-105",
               "min": 1,
               "max": 2,
               "weight": 1
@@ -549,7 +557,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-field-art-bn-1941",
               "min": 1,
               "max": 2,
               "weight": 1
@@ -579,12 +587,16 @@
       "weapons": [
         "ww1-korea-generic",
         "ww2-1944-us-de",
-        "ww2-pacific"
+        "ww2-pacific",
+        "us",
+        "jp"
       ],
       "toe": [
         "ww1-korea-generic",
         "ww2-1944-us-de",
-        "ww2-pacific"
+        "ww2-pacific",
+        "us",
+        "jp"
       ],
       "sides": [
         {
@@ -604,7 +616,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "us-fa-bn-105",
               "min": 0,
               "max": 1,
               "weight": 1
@@ -629,7 +641,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-mtn-art-bn-1941",
               "min": 0,
               "max": 1,
               "weight": 1
@@ -688,7 +700,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "us-fa-bn-105",
               "min": 1,
               "max": 1,
               "weight": 1
@@ -713,7 +725,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-field-art-bn-1941",
               "min": 0,
               "max": 1,
               "weight": 1
@@ -855,7 +867,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "us-fa-bn-105",
               "min": 1,
               "max": 1,
               "weight": 1
@@ -880,7 +892,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-field-art-bn-1941",
               "min": 1,
               "max": 1,
               "weight": 1
@@ -1139,7 +1151,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-field-art-bn-1941",
               "min": 1,
               "max": 1,
               "weight": 1
@@ -1411,7 +1423,7 @@
               "weight": 1
             },
             {
-              "toe": "artillery_battalion",
+              "toe": "jp-mtn-art-bn-1941",
               "min": 1,
               "max": 1,
               "weight": 1

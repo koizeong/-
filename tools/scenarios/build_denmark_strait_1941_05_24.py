@@ -142,5 +142,7 @@ scenario = {
     },
 }
 apply_historical_commanders(scenario)
+# 既定の編制表を国ごとの実数の編制表に(汎用は編成の選択へ。tools/scenarios/national_toes.py)
+__import__("national_toes").apply(scenario)
 OUT.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"wrote {OUT.relative_to(ROOT)}")

@@ -1,6 +1,6 @@
 {
   "id": "su",
-  "notes": "ソ連軍の武器(1丁・1門・1両あたり)と装備品の一覧。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、射程・貫通力・装甲・年の根拠は docs/research/equipment-su.md(検索結果の要約による二次資料。仮置きの値が多い)。TODO(要裏取り):表より遠い帯は表の最後の値(su-45mm、su-f34、su-zis5、su-20k、su-85、su-d25t、su-zis3-sp、su-d5s、su-m30s)。作り直しは tools/packs/build_su.py",
+  "notes": "ソ連軍の武器(1丁・1門・1両あたり)と装備品の一覧。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、射程・貫通力・装甲・年の根拠は docs/research/equipment-su.md(検索結果の要約による二次資料。仮置きの値が多い)。TODO(要裏取り):表より遠い帯は表の最後の値(su-45mm、su-f34、su-zis5、su-20k、su-85、su-d25t、su-zis3-sp、su-d5s、su-zis3-at、su-m30s)。作り直しは tools/packs/build_su.py",
   "personnelHitPoints": 0.5,
   "weapons": {
     "su-rifle": {
@@ -506,6 +506,55 @@
       "suppression": 1.5,
       "antiAir": 0
     },
+    "su-zis3-at": {
+      "name": "76mm ZiS-3(対戦車・直接照準)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.5,
+          "penetrationMm": 61
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.333333,
+          "penetrationMm": 55
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.166667,
+          "penetrationMm": 55
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.3,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00083333,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "su-61k": {
+      "name": "37mm 高射機関砲 61-K",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.002,
+      "suppression": 0.9,
+      "antiAir": 0.5
+    },
     "su-m30": {
       "name": "122mm 榴弾砲 M-30",
       "bands": [
@@ -871,6 +920,43 @@
         "弾 kg": 21.76,
         "最大射程 m": 11800
       }
+    },
+    "su-zis3-at": {
+      "name": "76mm 師団砲 ZiS-3(対戦車砲兵)",
+      "short": "ZiS-3(対戦車)",
+      "nation": "su",
+      "category": "at_gun",
+      "years": {
+        "from": 1942,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "su-zis3-at",
+          "count": 1
+        }
+      ],
+      "crew": 7,
+      "hitPoints": 0.0,
+      "description": "対戦車砲兵連隊は ZiS-3 を対戦車砲として直接照準で使った(中)"
+    },
+    "su-61k": {
+      "name": "37mm 高射機関砲 61-K",
+      "short": "61-K",
+      "nation": "su",
+      "category": "aa_gun",
+      "years": {
+        "from": 1939,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "su-61k",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0
     },
     "su-t26": {
       "name": "T-26 軽戦車(1933年型)",

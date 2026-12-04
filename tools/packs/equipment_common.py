@@ -251,14 +251,14 @@ class Pack:
         t = GEN_T[toe_id]
         return sum(e["count"] * r["count"] * GEN_W[r["weapon"]]["ammoPerMin"] for e in t["elements"] for r in e["weapons"] if not GEN_W[r["weapon"]]["indirect"])
 
-    def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None):
+    def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None, amphibious=False):
         """汎用の編制表(base)の兵科・正面幅・燃料を写し、弾薬の積載は直接射撃の弾薬の消費の比で合わせる(撃ち続けられる時間をそろえる)"""
         g = GEN_T[base]
         sup = dict(g["supply"])
         gr = self.generic_ammo_rate(base)
         if gr > 0:
             sup["ammoCapacityT"] = round(sup["ammoCapacityT"] * self.ammo_rate(elements) / gr, 2)
-        t = {"name": name, "branch": branch or g["branch"], "armorRatio": g["armorRatio"], "frontageM": g["frontageM"], "amphibious": False, "supply": sup, "elements": elements}
+        t = {"name": name, "branch": branch or g["branch"], "armorRatio": g["armorRatio"], "frontageM": g["frontageM"], "amphibious": amphibious, "supply": sup, "elements": elements}
         sym = dict(g.get("symbol") or {})
         if echelon:
             sym["echelon"] = echelon

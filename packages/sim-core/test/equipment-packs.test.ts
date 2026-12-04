@@ -92,12 +92,63 @@ const PAIRS: [string, string, "soft300" | "armored500" | "indirect"][] = [
   ["it-ir-1940", "infantry_regiment", "soft300"],
   ["it-m13-bn-1941", "tank_battalion", "armored500"],
   ["de-art-abt-1918", "artillery_battalion", "indirect"],
+  // 汎用の編成で仮置きしていた部隊の置き換え(docs/research/equipment-*.md)
+  ["us-gir-1944", "glider_infantry_regiment", "soft300"],
+  ["us-cav-recon-sqdn-1944", "recon_squadron", "soft300"],
+  ["us-pfab-1944", "artillery_battalion", "indirect"],
+  ["us-ab-divarty-1944", "artillery_group", "indirect"],
+  ["us-divarty-1944", "artillery_group", "indirect"],
+  ["us-armd-divarty-1944", "artillery_group", "indirect"],
+  ["us-ab-aaat-bn-1944", "antitank_battalion", "armored500"],
+  ["usmc-regt-1950", "amphibious_infantry_regiment", "soft300"],
+  ["usmc-bn-1950", "amphibious_infantry_battalion", "soft300"],
+  ["usmc-art-regt-1950", "artillery_group", "indirect"],
+  ["jp-mtn-art-bn-1941", "artillery_battalion", "indirect"],
+  ["jp-field-art-bn-1941", "artillery_battalion", "indirect"],
+  ["jp-how-bn-105", "artillery_battalion", "indirect"],
+  ["jp-how-bn-150", "artillery_battalion", "indirect"],
+  ["de-art-regt-1944", "artillery_group", "indirect"],
+  ["de-pz-art-regt-1942", "artillery_group", "indirect"],
+  ["de-gr-bn-1944", "infantry_battalion", "soft300"],
+  ["de-vgr-bn-1944", "volksgrenadier_battalion", "soft300"],
+  ["de-pz-aa-1944", "recon_squadron", "soft300"],
+  ["de-aa-1942", "recon_squadron", "soft300"],
+  ["de-pz-regt-1942", "panzer_regiment", "armored500"],
+  ["de-schuetzen-regt-1942", "panzergrenadier_regiment", "soft300"],
+  ["de-ferdinand-abt-1943", "tank_destroyer_battalion", "armored500"],
+  ["de-pak-abt-1944", "antitank_battalion", "armored500"],
+  ["uk-para-bn-1944", "airborne_battalion", "soft300"],
+  ["uk-para-bde-1944", "airborne_regiment", "soft300"],
+  ["uk-airlanding-bde-1944", "glider_infantry_regiment", "soft300"],
+  ["uk-ab-lt-regt-1944", "artillery_battalion", "indirect"],
+  ["uk-guards-group-1944", "armor_combat_command", "armored500"],
+  ["uk-ac-regt-1944", "recon_squadron", "soft300"],
+  ["uk-divarty-25pdr", "artillery_group", "indirect"],
+  ["uk-inf-bde-1942", "infantry_regiment", "soft300"],
+  ["uk-motor-bde-1942", "infantry_regiment", "soft300"],
+  ["it-art-grp-75", "artillery_battalion", "indirect"],
+  ["it-art-regt-1942", "artillery_group", "indirect"],
+  ["su-art-regt-1943", "artillery_group", "indirect"],
+  ["su-atk-regt-1943", "antitank_battalion", "armored500"],
+  ["kp-art-bn-1950", "artillery_battalion", "indirect"],
+  ["rok-inf-regt-1950", "infantry_regiment", "soft300"],
+  ["tr-bde-1950", "infantry_regiment", "soft300"],
+  ["kmc-bn-1950", "amphibious_infantry_battalion", "soft300"],
+];
+/**
+ * 汎用の型より大きな部隊を写した編制表(ガザラの英の機甲旅団・陸軍戦車旅団は、汎用の戦闘団・任務部隊の型で置いていた)と、軽い山砲の大隊。
+ * 幅を広く取る:[国の編制表, 汎用, 量, 下限, 上限]
+ */
+const WIDE: [string, string, (typeof PAIRS)[number][2], number, number][] = [
+  ["uk-armd-bde-1942", "armor_combat_command", "armored500", 1.5, 6],
+  ["uk-army-tank-bde-1942", "armored_task_force", "armored500", 3, 15],
+  ["de-geb-art-abt-1941", "artillery_battalion", "indirect", 0.3, 1],
 ];
 const measure = (id: string, m: (typeof PAIRS)[number][2]) => (m === "soft300" ? fire(id, 300) : m === "armored500" ? fire(id, 500, 1) : fire(id, 5000, 0, true));
 
 describe("国ごとの装備品パック", () => {
   it("どの編制表も参照が切れていない(装備品から出した武器・兵科)", () => {
-    for (const id of Object.keys(toes).filter((k) => /^(de|us|su|uk|jp|kp|cn|fr|it)-/.test(k))) {
+    for (const id of Object.keys(toes).filter((k) => /^(de|us|usmc|su|uk|jp|kp|cn|fr|it|rok|tr|kmc)-/.test(k))) {
       const errors = checkToe(toes[id]!, weapons, branches).filter((x) => x.level === "error");
       expect(errors, id).toEqual([]);
     }
@@ -110,6 +161,12 @@ describe("国ごとの装備品パック", () => {
     const hp = toeHitPoints(toes[id]!) / toeHitPoints(toes[generic]!);
     expect(hp).toBeGreaterThan(0.4);
     expect(hp).toBeLessThan(3);
+  });
+
+  it.each(WIDE)("%s の強さは汎用の %s に比べて決まった幅(%s・%s〜%s 倍)", (id, generic, m, lo, hi) => {
+    const r = measure(id, m) / measure(generic, m);
+    expect(r).toBeGreaterThan(lo);
+    expect(r).toBeLessThan(hi);
   });
 
   it("期待挙動:パンターは IV号 H型より正面の装甲が厚く、対装甲の火力も同じかそれ以上", () => {

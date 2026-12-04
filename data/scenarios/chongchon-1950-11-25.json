@@ -11,6 +11,7 @@
       "us",
       "su",
       "korea-north",
+      "korea-south",
       "air-generic"
     ],
     "toe": [
@@ -18,6 +19,7 @@
       "us",
       "su",
       "korea-north",
+      "korea-south",
       "air-generic"
     ]
   },
@@ -789,7 +791,7 @@
     {
       "id": "un-rok7-a",
       "side": "un",
-      "toe": "infantry_regiment",
+      "toe": "rok-inf-regt-1950",
       "x": 47000,
       "y": 34200,
       "facing": 0,
@@ -802,7 +804,7 @@
     {
       "id": "un-rok7-b",
       "side": "un",
-      "toe": "infantry_regiment",
+      "toe": "rok-inf-regt-1950",
       "x": 53000,
       "y": 35400,
       "facing": 0,
@@ -815,7 +817,7 @@
     {
       "id": "un-rok8-a",
       "side": "un",
-      "toe": "infantry_regiment",
+      "toe": "rok-inf-regt-1950",
       "x": 57400,
       "y": 28600,
       "facing": 60,
@@ -828,7 +830,7 @@
     {
       "id": "un-rok8-b",
       "side": "un",
-      "toe": "infantry_regiment",
+      "toe": "rok-inf-regt-1950",
       "x": 58200,
       "y": 24200,
       "facing": 90,
@@ -841,7 +843,7 @@
     {
       "id": "un-rok6",
       "side": "un",
-      "toe": "infantry_regiment",
+      "toe": "rok-inf-regt-1950",
       "x": 47000,
       "y": 25400,
       "facing": 0,
@@ -864,7 +866,7 @@
     {
       "id": "un-turk",
       "side": "un",
-      "toe": "infantry_regiment",
+      "toe": "tr-bde-1950",
       "x": 24600,
       "y": 16600,
       "facing": 90,
@@ -1466,5 +1468,19 @@
       "formationId": "un-2id",
       "note": "第2歩兵師団長。軍隅里で師団が崩れ、戦いの終わりに解任された"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "un-rok7-a": "infantry_regiment",
+        "un-rok7-b": "infantry_regiment",
+        "un-rok8-a": "infantry_regiment",
+        "un-rok8-b": "infantry_regiment",
+        "un-rok6": "infantry_regiment",
+        "un-turk": "infantry_regiment"
+      }
+    }
+  }
 }

@@ -358,7 +358,7 @@
         },
         {
           "id": "us-2mar-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]
@@ -394,7 +394,7 @@
         },
         {
           "id": "us-4mar-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]
@@ -425,7 +425,7 @@
         },
         {
           "id": "us-27div-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]
@@ -461,7 +461,7 @@
         },
         {
           "id": "us-3mar-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]
@@ -513,7 +513,7 @@
         },
         {
           "id": "us-77div-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "green"
         }
       ]
@@ -536,7 +536,7 @@
         },
         {
           "id": "jp-43div-s-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]
@@ -559,7 +559,7 @@
         },
         {
           "id": "jp-43div-c-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]
@@ -591,7 +591,7 @@
         },
         {
           "id": "jp-tinian-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]
@@ -614,7 +614,7 @@
         },
         {
           "id": "jp-29div-w-art1",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]

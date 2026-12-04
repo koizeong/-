@@ -856,6 +856,90 @@
       "suppression": 1.5,
       "antiAir": 0
     },
+    "us-aa40": {
+      "name": "40mm 機関砲 M1(ボフォース)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.002,
+      "suppression": 0.9,
+      "antiAir": 0.5
+    },
+    "us-aa50q": {
+      "name": "12.7mm 4連装機関銃 M45",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.8
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.32
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0016,
+      "suppression": 0.9,
+      "antiAir": 0.4
+    },
+    "us-aa20": {
+      "name": "20mm 機関砲(エリコン)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.24
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0012,
+      "suppression": 0.9,
+      "antiAir": 0.3
+    },
+    "us-aa3in": {
+      "name": "3インチ高射砲 M3",
+      "bands": [
+        {
+          "maxRangeM": 1500,
+          "power": 0.6
+        },
+        {
+          "maxRangeM": 3000,
+          "power": 0.3
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.003,
+      "suppression": 0.9,
+      "antiAir": 1.0
+    },
     "us-155-gpf": {
       "name": "155mm 砲 M1918(GPF)",
       "bands": [
@@ -1854,6 +1938,132 @@
       "crew": 4,
       "hitPoints": 1.5,
       "description": "側面 9.5mm。薄い装甲として装甲の要素にしない"
+    },
+    "us-m8hmc": {
+      "name": "M8 75mm 自走榴弾砲",
+      "short": "M8 HMC",
+      "nation": "us",
+      "category": "spg",
+      "years": {
+        "from": 1942,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "us-75-pack",
+          "count": 1
+        },
+        {
+          "weapon": "us-hmg50",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 38,
+        "side": 25,
+        "rear": 25,
+        "turretFront": 38,
+        "turretSide": 25
+      },
+      "description": "M5 軽戦車の車体にオープントップの砲塔と 75mm 榴弾砲。騎兵偵察大隊の突撃砲中隊・機甲歩兵大隊の本部中隊。装甲は M5 と同じとみなした(低)"
+    },
+    "us-m1-40mm": {
+      "name": "40mm 機関砲 M1(ボフォース)",
+      "short": "40mm 機関砲",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1941,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "us-aa40",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0
+    },
+    "us-m16": {
+      "name": "M16 対空自走車(12.7mm 4連装)",
+      "short": "M16",
+      "nation": "us",
+      "category": "halftrack",
+      "years": {
+        "from": 1943,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "us-aa50q",
+          "count": 1
+        }
+      ],
+      "crew": 5,
+      "hitPoints": 0.5,
+      "description": "半装軌車に M45 マクソン銃架。地上の掃射にも使われた"
+    },
+    "us-aa50q": {
+      "name": "M45 12.7mm 4連装機関銃(牽引)",
+      "short": "4連装 12.7mm",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1943,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "us-aa50q",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 0.0
+    },
+    "us-oerlikon": {
+      "name": "20mm 機関砲(エリコン)",
+      "short": "20mm 機関砲",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1941,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "us-aa20",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 0.0
+    },
+    "us-aa3in": {
+      "name": "3インチ高射砲 M3",
+      "short": "3インチ高射砲",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1930,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "us-aa3in",
+          "count": 1
+        }
+      ],
+      "crew": 9,
+      "hitPoints": 0.0,
+      "specs": {
+        "最大射高 m": "約9,000"
+      },
+      "description": "1942年の海兵隊の防衛大隊の高射砲"
     },
     "us-m3ht": {
       "name": "M3 半装軌車",

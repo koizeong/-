@@ -468,7 +468,7 @@
         },
         {
           "id": "un-i-art",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "green",
           "strength": 0.8
         }
@@ -506,7 +506,7 @@
         },
         {
           "id": "un-ix-art",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "green",
           "strength": 0.8
         }
@@ -602,7 +602,7 @@
         },
         {
           "id": "un-1mar-n-art",
-          "toe": "artillery_battalion",
+          "toe": "us-fa-bn-105",
           "training": "veteran"
         }
       ]

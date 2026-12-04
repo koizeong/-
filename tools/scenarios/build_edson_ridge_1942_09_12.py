@@ -218,6 +218,8 @@ scenario["customization"] = L([("jp", L([("units", "all"), ("budgetMultiplier", 
 scenario["historicalOutcome"] = L([("winner", "us"), ("level", "decisive"), ("summary", "Hill 80 は取られたが、米軍は Hill 123 と飛行場を守り抜き、川口支隊は大きく損なわれて退いた。")])
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
 apply_historical_commanders(scenario)
+# 既定の編制表を国ごとの実数の編制表に(汎用は編成の選択へ。tools/scenarios/national_toes.py)
+__import__("national_toes").apply(scenario)
 # 航空司令部(docs/air-design.md)。根拠は docs/research/edson-ridge-1942-09.md「航空」:9月10日のカクタス航空隊は P-400 3機・SBD 22機・F4F 11機
 # (13日に F4F 18機が増援。この版では足していない)。ヘンダーソン飛行場は丘のすぐ北。P-400 は14日に南の尾根を機銃掃射した。
 # 日本はラバウル(約1,000km)からの陸攻と零戦(昼の空襲)。前の仕組みの空襲・制空任務を置き換えた。日本の機数は仮置き TODO(要裏取り):

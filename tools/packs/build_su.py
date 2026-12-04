@@ -60,6 +60,10 @@ W["su-zis3-sp"] = c.tank_gun("76mm ZiS-3(SU-76M)", 76, PEN76, far, "su-zis3-sp",
 W["su-d5s"] = c.tank_gun("85mm D-5S(SU-85)", 85, PEN85, far, "su-d5s", td=True)
 # 砲(間接射撃):76mm ZiS-3 榴弾6.2kg・最大13,290m(中〜高)。122mm M-30 榴弾 OF-462 21.76kg・最大11,800m(中)
 W["su-zis3"] = c.howitzer("76mm 師団砲 ZiS-3", 6.2, 13290)
+# 76mm ZiS-3 を対戦車砲として直接照準で撃つ(対戦車砲兵連隊)。貫通力は SU-76M の砲と同じ表
+W["su-zis3-at"] = c.at_gun("76mm ZiS-3(対戦車・直接照準)", 76, PEN76, far, "su-zis3-at")
+# 37mm 高射機関砲 61-K(1門):汎用の対空機関砲と同じ(ゲームの見立て)
+W["su-61k"] = c.piece("aa_gun", 1.0, "37mm 高射機関砲 61-K")
 W["su-m30"] = c.howitzer("122mm 榴弾砲 M-30", 21.76, 11800)
 # SU-76M の主砲は歩兵支援が主(docs/research/sp-guns.md)。陣地に強い割合 0.3 は仮置き
 W["su-zis3-sp"]["entrenchmentPierce"] = 0.3
@@ -91,6 +95,8 @@ item("su-45mm", "45mm 対戦車砲 53-K(1937年型)", "at_gun", Y(1937, 1945), [
 item("su-zis3", "76mm 師団砲 ZiS-3", "field_gun", Y(1942, 1953), [("su-zis3", 1)], crew=7, specs={"弾 kg": 6.2, "最大射程 m": 13290}, desc="対戦車砲としても使った", short="ZiS-3")
 item("su-m30", "122mm 榴弾砲 M-30", "howitzer", Y(1939, 1953), [("su-m30", 1)], crew=8, specs={"弾 kg": 21.76, "最大射程 m": 11800}, short="M-30")
 # 戦車・自走砲(装甲は実質の厚さ mm。根拠は weapons-1942-de-su.md と equipment-su.md)
+item("su-zis3-at", "76mm 師団砲 ZiS-3(対戦車砲兵)", "at_gun", Y(1942, 1953), [("su-zis3-at", 1)], crew=7, desc="対戦車砲兵連隊は ZiS-3 を対戦車砲として直接照準で使った(中)", short="ZiS-3(対戦車)")
+item("su-61k", "37mm 高射機関砲 61-K", "aa_gun", Y(1939, 1953), [("su-61k", 1)], crew=8, short="61-K")
 item("su-t26", "T-26 軽戦車(1933年型)", "tank", Y(1933, 1942), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=3, hp=HP["light_tank"], armor={"front": 15, "side": 15, "rear": 15, "turretFront": 15, "turretSide": 15}, specs={"弾数": 122}, desc="1941年の赤軍でいちばん多い戦車。装甲は最大13〜15mm(中〜低)。ゲームの wiki の砲塔前面30は使わない", short="T-26")
 item("su-bt7", "BT-7 快速戦車", "tank", Y(1935, 1942), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=3, hp=HP["light_tank"], armor={"front": 20, "side": 13, "rear": 13, "turretFront": 15, "turretSide": 15}, desc="装甲は**仮置き**(13〜20mm の幅の表は列の見出しが読めなかった。TODO(要裏取り:Zaloga『BT Fast Tank』))。足が速い", short="BT-7")
 item("su-t70", "T-70 軽戦車", "tank", Y(1942, 1943), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 35, "side": 15, "rear": 15, "turretFront": 50, "turretSide": 35}, desc="車体前面は見つからず 35 の仮置き(weapons-1942-de-su.md)", short="T-70")
@@ -275,6 +281,38 @@ toe(
         el("大隊本部(戦車)", 1, 10, [("su-bt7", 1)], "大隊本部"),
         el("快速戦車中隊(BT-7)", 3, 35, [("su-bt7", 10)], "中隊"),
     ],
+)
+
+# ---- 汎用の編成で仮置きしていた部隊のための編制表(docs/research/equipment-su.md の「砲兵・対戦車・高射砲の連隊」の節)----
+# 1943年の狙撃兵師団の砲兵連隊:76mm(ZiS-3)の大隊2と 122mm(M-30)の大隊1、各12門(中:Sharp『Red Legions』の要約)。人員は TODO(要裏取り)
+_z = P.T["su-art-bn-zis3"]["elements"]
+_m = P.T["su-art-bn-m30"]["elements"]
+toe(
+    "su-art-regt-1943",
+    "砲兵連隊(ZiS-3 2個大隊・M-30 1個大隊・ソ1943)",
+    "artillery_group",
+    [el("連隊本部・観測", 1, 60, [("su-mosin", 45)], "連隊本部")]
+    + [{**e, "count": e["count"] * 2, "group": "大隊(76mm)", "groupCount": 2} for e in _z]
+    + [{**e, "group": "大隊(122mm)"} for e in _m],
+)
+# 1943年の対戦車砲兵連隊(IPTAP):中隊5 × 76mm ZiS-3 4門=20門(中:1943年の定数。45mm の連隊もあった)。第13対戦車旅団は連隊3で、ここでは連隊1つで置いた(TODO(要裏取り))
+toe(
+    "su-atk-regt-1943",
+    "対戦車砲兵連隊(ZiS-3・ソ1943)",
+    "antitank_battalion",
+    [
+        el("連隊本部", 1, 40, [("su-mosin", 30)], "連隊本部"),
+        el("対戦車中隊(76mm 直接照準)", 5, 70, [("su-mosin", 50), ("su-ptrd", 2), ("su-zis3-at", 4)], "中隊"),
+    ],
+    echelon="regiment",
+)
+# 1943年の高射砲連隊(高射機関砲):37mm 61-K 16門・DShK 16 の**仮置き**(TODO(要裏取り):1943年の対空砲兵連隊の定数)
+toe(
+    "su-aa-regt-1943",
+    "高射砲連隊(37mm・ソ1943)",
+    "aa_battalion",
+    [el("高射砲中隊(37mm)", 4, 90, [("su-mosin", 60), ("su-61k", 4), ("su-maxim", 2)], "中隊")],
+    echelon="regiment",
 )
 
 W_NOTES = (

@@ -75,7 +75,8 @@ LINKS = [
 
 JP_INF = "jp-inf-regt-1944"
 JP_TK = "jp-tank-regt-1944"
-JP_ART = "artillery_battalion"
+JP_ART = "jp-mtn-art-bn-1941"  # 第31・第33師団は山砲(九四式山砲)。駄馬で運ぶ
+JP_HVY = "jp-how-bn-150"  # 山本支隊の重砲(九六式十五榴の大隊で代える。門数は TODO(要裏取り))
 INA = "jp-inf-regt-1941"
 BDE = "uk-inf-bde-1944"
 ARMD = "uk-armd-regt-1942"
@@ -103,7 +104,7 @@ FORMATIONS = [
     # 第33師団(柳田):歩兵第213・第214・第215連隊、戦車第14連隊(九七式・新砲塔チハ)、山砲兵第33連隊。ティディムの第17インド師団の後ろへ回った
     formation("jp-33d", "jp", "第33師団(弓。柳田)", "kalemyo", [("214", JP_INF), ("215", JP_INF), ("art", JP_ART)], training="veteran"),
     # 山本支隊(第33師団の歩兵第213連隊の一部と戦車第14連隊・重砲。カバウ谷からタム・パレルへ)
-    formation("jp-yamamoto", "jp", "山本支隊(戦車第14連隊・重砲)", "kalewa", [("213", JP_INF), ("tk", JP_TK), ("art", JP_ART)], training="veteran"),
+    formation("jp-yamamoto", "jp", "山本支隊(戦車第14連隊・重砲)", "kalewa", [("213", JP_INF), ("tk", JP_TK), ("art", JP_HVY)], training="veteran"),
     # 第15師団(山内):歩兵第51・第60・第67連隊。一部はまだタイから着いていなかった(戦力7割。仮置き)
     formation("jp-15d", "jp", "第15師団(祭。山内)", "thaungdut", [("51", JP_INF), ("60", JP_INF), ("67", JP_INF)], training="regular", strength=0.7),
     # 第31師団(佐藤):歩兵第58・第124・第138連隊。コヒマへ

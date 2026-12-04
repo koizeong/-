@@ -599,6 +599,350 @@
         "echelon": "regiment",
         "modifiers": []
       }
+    },
+    "jp-mtn-art-bn-1941": {
+      "name": "山砲兵大隊(九四式山砲・日本)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 110.02,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 60
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 300,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            },
+            {
+              "item": "jp-type94-mtn",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-field-art-bn-1941": {
+      "name": "野砲兵大隊(九〇式野砲・日本)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 110.02,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 60
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 220,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            },
+            {
+              "item": "jp-type90-field",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-how-bn-105": {
+      "name": "野戦重砲兵大隊(九一式十榴・日本)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 110.02,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 60
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 230,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            },
+            {
+              "item": "jp-type91-105",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-how-bn-150": {
+      "name": "野戦重砲兵大隊(九六式十五榴・日本)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 110.02,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 60
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 260,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            },
+            {
+              "item": "jp-type96-150",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-med-mortar-bn-1944": {
+      "name": "中迫撃砲大隊(150mm・日本1944)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 97.79,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 40
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "迫撃砲中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 40
+            },
+            {
+              "item": "jp-type97-150mor",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-spigot-bn-1944": {
+      "name": "独立臼砲大隊(320mm・日本1944)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 97.79,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 40
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "臼砲中隊",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 40
+            },
+            {
+              "item": "jp-type98-320",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-rocket-coy-1945": {
+      "name": "噴進砲中隊(20cm・日本1945)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 36.67,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "噴進砲中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 60
+            },
+            {
+              "item": "jp-rocket-20cm",
+              "count": 8
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      }
+    },
+    "jp-navy-battery-1945": {
+      "name": "海軍の砲台(12cm 砲・日本1945)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 61.12,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "砲台",
+          "count": 2,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 50
+            },
+            {
+              "item": "jp-navy-12cm",
+              "count": 4
+            }
+          ],
+          "group": "砲台"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
     }
   }
 }

@@ -8,10 +8,16 @@
     "branches": "ww1-korea",
     "weapons": [
       "ww1-korea-generic",
+      "us",
+      "ww2-1944-us-de",
+      "de",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
+      "us",
+      "ww2-1944-us-de",
+      "de",
       "air-generic"
     ]
   },
@@ -399,7 +405,7 @@
         "turn": 10,
         "id": "de-26vgd-78",
         "side": "de",
-        "toe": "volksgrenadier_regiment",
+        "toe": "de-vgr-1944",
         "x": 20875,
         "y": 24875,
         "facing": 200,
@@ -409,7 +415,7 @@
         "turn": 19,
         "id": "de-26vgd-39",
         "side": "de",
-        "toe": "volksgrenadier_regiment",
+        "toe": "de-vgr-1944",
         "x": 6125,
         "y": 18625,
         "facing": 135,
@@ -419,7 +425,7 @@
         "turn": 10,
         "id": "de-26vgd-kg-kunkel",
         "side": "de",
-        "toe": "recon_squadron",
+        "toe": "de-vgr-bn-1944",
         "x": 15125,
         "y": 125,
         "facing": 330,
@@ -429,7 +435,7 @@
         "turn": 28,
         "id": "de-5fj-14",
         "side": "de",
-        "toe": "volksgrenadier_regiment",
+        "toe": "de-fjr-1944",
         "x": 12125,
         "y": 125,
         "facing": 0,
@@ -439,7 +445,7 @@
         "turn": 54,
         "id": "de-15pzg-115",
         "side": "de",
-        "toe": "panzergrenadier_regiment",
+        "toe": "de-pzgr-regt-1944",
         "x": 6125,
         "y": 18625,
         "facing": 135,
@@ -451,7 +457,7 @@
         "training": "veteran",
         "id": "us-4ad-ccr",
         "side": "us",
-        "toe": "armor_combat_command",
+        "toe": "us-cc-1944",
         "x": 12125,
         "y": 125,
         "facing": 0,
@@ -520,7 +526,7 @@
     {
       "id": "us-team-desobry",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-armd-team-1944",
       "x": 18125,
       "y": 19125,
       "facing": 30,
@@ -530,7 +536,7 @@
     {
       "id": "us-team-cherry",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-armd-team-1944",
       "x": 23625,
       "y": 14375,
       "facing": 90,
@@ -540,7 +546,7 @@
     {
       "id": "us-team-ohara",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-armd-team-1944",
       "x": 17375,
       "y": 10125,
       "facing": 120,
@@ -550,7 +556,7 @@
     {
       "id": "us-501-pir",
       "side": "us",
-      "toe": "airborne_regiment",
+      "toe": "us-pir-1944",
       "x": 15875,
       "y": 12625,
       "facing": 90,
@@ -561,7 +567,7 @@
     {
       "id": "us-506-pir",
       "side": "us",
-      "toe": "airborne_regiment",
+      "toe": "us-pir-1944",
       "x": 15125,
       "y": 13375,
       "facing": 30,
@@ -572,7 +578,7 @@
     {
       "id": "us-502-pir",
       "side": "us",
-      "toe": "airborne_regiment",
+      "toe": "us-pir-1944",
       "x": 14375,
       "y": 13125,
       "facing": 330,
@@ -583,7 +589,7 @@
     {
       "id": "us-327-gir",
       "side": "us",
-      "toe": "glider_infantry_regiment",
+      "toe": "us_glider_infantry_regiment_1944",
       "x": 14375,
       "y": 12125,
       "facing": 210,
@@ -594,7 +600,7 @@
     {
       "id": "us-705-td",
       "side": "us",
-      "toe": "tank_destroyer_battalion",
+      "toe": "us-td-bn-m18",
       "x": 15375,
       "y": 12125,
       "facing": 90,
@@ -604,7 +610,7 @@
     {
       "id": "us-101-divarty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-ab-divarty-1944",
       "x": 13625,
       "y": 12625,
       "facing": 90,
@@ -615,7 +621,7 @@
     {
       "id": "de-2pz-kg-north",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1944",
       "x": 19625,
       "y": 20875,
       "facing": 210,
@@ -626,7 +632,7 @@
     {
       "id": "de-2pz-pgr",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 18625,
       "y": 21375,
       "facing": 190,
@@ -637,7 +643,7 @@
     {
       "id": "de-lehr-902",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944-spw",
       "x": 19625,
       "y": 13625,
       "facing": 270,
@@ -648,7 +654,7 @@
     {
       "id": "de-lehr-130",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-lehr-130-1944",
       "x": 20625,
       "y": 13875,
       "facing": 270,
@@ -659,7 +665,7 @@
     {
       "id": "de-26vgd-77",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 21375,
       "y": 12625,
       "facing": 290,
@@ -669,7 +675,7 @@
     {
       "id": "de-26vgd-art",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 23875,
       "y": 12625,
       "facing": 270,
@@ -809,47 +815,39 @@
         "de-26vgd-77": "de_volksgrenadier_regiment_1944",
         "de-26vgd-78": "de_volksgrenadier_regiment_1944",
         "de-26vgd-39": "de_volksgrenadier_regiment_1944",
-        "de-15pzg-115": "de_panzergrenadier_regiment_1944"
+        "de-15pzg-115": "de_panzergrenadier_regiment_1944",
+        "us-101-divarty": "artillery_group",
+        "de-26vgd-art": "artillery_group",
+        "de-26vgd-kg-kunkel": "recon_squadron",
+        "de-5fj-14": "volksgrenadier_regiment",
+        "us-4ad-ccr": "armor_combat_command"
       }
     },
-    "real": {
-      "name": "史実の編成(実数・定数)",
-      "description": "部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。定数で書いたので、多くの部隊は汎用の編成より人員・火力が多い(実際の兵力は定数より少ない部隊が多い)。根拠は docs/research/equipment-*.md。",
-      "packs": {
-        "weapons": [
-          "ww1-korea-generic",
-          "ww2-1944-us-de",
-          "us",
-          "de",
-          "air-generic"
-        ],
-        "toe": [
-          "ww1-korea-generic",
-          "ww2-1944-us-de",
-          "us",
-          "de",
-          "air-generic"
-        ]
-      },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
-        "us-team-desobry": "us-armd-team-1944",
-        "us-team-cherry": "us-armd-team-1944",
-        "us-team-ohara": "us-armd-team-1944",
-        "us-501-pir": "us-pir-1944",
-        "us-506-pir": "us-pir-1944",
-        "us-502-pir": "us-pir-1944",
-        "us-327-gir": "us_glider_infantry_regiment_1944",
-        "us-705-td": "us-td-bn-m18",
-        "de-2pz-kg-north": "de-pz-regt-1944",
-        "de-2pz-pgr": "de-pzgr-regt-1944",
-        "de-lehr-902": "de-pzgr-regt-1944-spw",
-        "de-lehr-130": "de-pz-lehr-130-1944",
-        "de-26vgd-77": "de-vgr-1944",
-        "de-26vgd-78": "de-vgr-1944",
-        "de-26vgd-39": "de-vgr-1944",
-        "de-5fj-14": "de-fjr-1944",
-        "de-15pzg-115": "de-pzgr-regt-1944",
-        "us-4ad-ccr": "us-cc-1944"
+        "us-team-desobry": "armored_task_force",
+        "us-team-cherry": "armored_task_force",
+        "us-team-ohara": "armored_task_force",
+        "us-501-pir": "airborne_regiment",
+        "us-506-pir": "airborne_regiment",
+        "us-502-pir": "airborne_regiment",
+        "us-327-gir": "glider_infantry_regiment",
+        "us-705-td": "tank_destroyer_battalion",
+        "us-101-divarty": "artillery_group",
+        "de-2pz-kg-north": "panzer_regiment",
+        "de-2pz-pgr": "panzergrenadier_regiment",
+        "de-lehr-902": "panzergrenadier_regiment",
+        "de-lehr-130": "panzer_regiment",
+        "de-26vgd-77": "volksgrenadier_regiment",
+        "de-26vgd-art": "artillery_group",
+        "de-26vgd-78": "volksgrenadier_regiment",
+        "de-26vgd-39": "volksgrenadier_regiment",
+        "de-26vgd-kg-kunkel": "recon_squadron",
+        "de-5fj-14": "volksgrenadier_regiment",
+        "de-15pzg-115": "panzergrenadier_regiment",
+        "us-4ad-ccr": "armor_combat_command"
       }
     }
   },

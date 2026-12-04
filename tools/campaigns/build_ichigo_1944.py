@@ -95,7 +95,7 @@ FORTIFIED = {"luoyang": "trench", "hengyang": "trench", "guilin": "trench"}
 
 JP = "jp-inf-regt-1941"
 JP_TK = "jp-tank-regt-1941"
-ART = "artillery_battalion"
+ART = "jp-field-art-bn-1941"  # 師団の野砲兵(九〇式・九五式野砲の大隊で代える。師団ごとの砲の内訳は TODO(要裏取り))
 ROC = "roc-ir-1944"
 ROC_ART = "roc-art-1944"
 ROC_STRENGTH = 0.6

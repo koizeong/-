@@ -1911,6 +1911,1124 @@
         "modifiers": []
       }
     },
+    "us-gir-1944": {
+      "name": "グライダー歩兵連隊(米1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 1800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 111.88,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "連隊本部・本部中隊・勤務中隊",
+          "count": 1,
+          "personnel": 300,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 170
+            },
+            {
+              "item": "us-carbine",
+              "count": 120
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 6
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "大隊本部中隊(81mm)",
+          "count": 3,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 70
+            },
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 4
+            },
+            {
+              "item": "us-mortar81",
+              "count": 4
+            },
+            {
+              "item": "us-bazooka",
+              "count": 4
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "小銃中隊",
+          "count": 9,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 115
+            },
+            {
+              "item": "us-carbine",
+              "count": 25
+            },
+            {
+              "item": "us-thompson",
+              "count": 8
+            },
+            {
+              "item": "us-bar",
+              "count": 6
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 4
+            },
+            {
+              "item": "us-mortar60",
+              "count": 2
+            },
+            {
+              "item": "us-bazooka",
+              "count": 6
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "対戦車中隊(57mm)",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 60
+            },
+            {
+              "item": "us-carbine",
+              "count": 50
+            },
+            {
+              "item": "us-57mm",
+              "count": 8
+            },
+            {
+              "item": "us-bazooka",
+              "count": 6
+            }
+          ],
+          "group": "連隊直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": [
+          "glider"
+        ]
+      }
+    },
+    "us-pir-bn-boats-1944": {
+      "name": "空挺歩兵大隊(折りたたみボートの渡河・米1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 700,
+      "amphibious": true,
+      "supply": {
+        "ammoCapacityT": 37.47,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部中隊(81mm)",
+          "count": 1,
+          "personnel": 149,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 70
+            },
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 5
+            },
+            {
+              "item": "us-mortar81",
+              "count": 4
+            },
+            {
+              "item": "us-bazooka",
+              "count": 3
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 1
+        },
+        {
+          "name": "小銃中隊",
+          "count": 3,
+          "personnel": 127,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 85
+            },
+            {
+              "item": "us-carbine",
+              "count": 25
+            },
+            {
+              "item": "us-thompson",
+              "count": 12
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 10
+            },
+            {
+              "item": "us-mortar60",
+              "count": 3
+            },
+            {
+              "item": "us-bazooka",
+              "count": 6
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 1
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "amphibious"
+        ]
+      }
+    },
+    "us-cav-recon-sqdn-1944": {
+      "name": "騎兵偵察大隊(機械化・米1944)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 40.39,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 90
+            },
+            {
+              "item": "us-m8",
+              "count": 2
+            },
+            {
+              "item": "us-jeep",
+              "count": 10
+            },
+            {
+              "item": "us-m2hb",
+              "count": 3
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "偵察小隊",
+          "count": 9,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "us-m8",
+              "count": 3
+            },
+            {
+              "item": "us-jeep",
+              "count": 6
+            },
+            {
+              "item": "us-carbine",
+              "count": 20
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 2
+            },
+            {
+              "item": "us-mortar60",
+              "count": 1
+            }
+          ],
+          "group": "偵察中隊",
+          "groupCount": 3
+        },
+        {
+          "name": "突撃砲中隊(M8 HMC)",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 70
+            },
+            {
+              "item": "us-m8hmc",
+              "count": 8
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "軽戦車中隊(M5A1)",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us-m5a1",
+              "count": 17
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "us-pfab-1944": {
+      "name": "落下傘野砲兵大隊(75mm・米1944)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 378.97,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 90
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 2
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊(75mm パック)",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 70
+            },
+            {
+              "item": "us-75-pack",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "D 中隊(対空・対戦車)",
+          "count": 1,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m2hb",
+              "count": 8
+            },
+            {
+              "item": "us-bazooka",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "us-ab-divarty-1944": {
+      "name": "空挺師団砲兵(75mm・105mm M3・米1944)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 1000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 537.86,
+        "fuelCapacityT": 25,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "師団砲兵本部・観測",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            }
+          ],
+          "group": "師団砲兵本部"
+        },
+        {
+          "name": "落下傘砲兵中隊(75mm パック)",
+          "count": 6,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 70
+            },
+            {
+              "item": "us-75-pack",
+              "count": 4
+            }
+          ],
+          "group": "落下傘野砲兵大隊",
+          "groupCount": 2
+        },
+        {
+          "name": "グライダー砲兵中隊(75mm パック)",
+          "count": 2,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 85
+            },
+            {
+              "item": "us-75-pack",
+              "count": 6
+            }
+          ],
+          "group": "グライダー野砲兵大隊(75mm)"
+        },
+        {
+          "name": "グライダー砲兵中隊(105mm M3)",
+          "count": 2,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 95
+            },
+            {
+              "item": "us-105-m3",
+              "count": 6
+            }
+          ],
+          "group": "グライダー野砲兵大隊(105mm)"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "us-divarty-1944": {
+      "name": "歩兵師団砲兵(105mm 3個大隊・155mm 1個大隊・米1944)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 1000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 1020.69,
+        "fuelCapacityT": 25,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "師団砲兵本部・観測",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            }
+          ],
+          "group": "師団砲兵本部"
+        },
+        {
+          "name": "大隊本部・観測",
+          "count": 3,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            },
+            {
+              "item": "us-m2hb",
+              "count": 2
+            }
+          ],
+          "group": "105mm 大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "砲兵中隊(105mm)",
+          "count": 9,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 80
+            },
+            {
+              "item": "us-m2hb",
+              "count": 1
+            },
+            {
+              "item": "us-105-m2a1",
+              "count": 4
+            }
+          ],
+          "group": "105mm 大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            },
+            {
+              "item": "us-m2hb",
+              "count": 2
+            }
+          ],
+          "group": "155mm 大隊"
+        },
+        {
+          "name": "砲兵中隊(155mm)",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 90
+            },
+            {
+              "item": "us-m2hb",
+              "count": 1
+            },
+            {
+              "item": "us-155-m1",
+              "count": 4
+            }
+          ],
+          "group": "155mm 大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "us-armd-divarty-1944": {
+      "name": "機甲師団砲兵(M7 3個大隊・米1944)",
+      "branch": "sp_artillery",
+      "armorRatio": 0.6,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 501.46,
+        "fuelCapacityT": 12,
+        "fuelPerKmT": 0.1
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 3,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            },
+            {
+              "item": "us-m2hb",
+              "count": 2
+            }
+          ],
+          "group": "機甲野砲兵大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "自走砲中隊(105mm)",
+          "count": 9,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 80
+            },
+            {
+              "item": "us-m2hb",
+              "count": 1
+            },
+            {
+              "item": "us-m7",
+              "count": 6
+            }
+          ],
+          "group": "機甲野砲兵大隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": [
+          "armored"
+        ]
+      }
+    },
+    "us-ab-aaat-bn-1944": {
+      "name": "空挺対空・対戦車大隊(57mm・12.7mm・米1944)",
+      "branch": "antitank",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 21.14,
+        "fuelCapacityT": 6,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 50
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "対戦車中隊(57mm)",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m1",
+              "count": 30
+            },
+            {
+              "item": "us-57mm",
+              "count": 8
+            },
+            {
+              "item": "us-bazooka",
+              "count": 4
+            }
+          ],
+          "group": "対戦車"
+        },
+        {
+          "name": "対空中隊(12.7mm)",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m1",
+              "count": 20
+            },
+            {
+              "item": "us-m2hb",
+              "count": 12
+            }
+          ],
+          "group": "対空"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "usmc-def-aa-1942": {
+      "name": "防衛大隊の対空群(3インチ高射砲・海兵隊1942)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 56.05,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "3インチ高射砲中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-m1903",
+              "count": 80
+            },
+            {
+              "item": "us-aa3in",
+              "count": 4
+            }
+          ],
+          "group": "3インチ高射砲群"
+        },
+        {
+          "name": "機関砲中隊(20mm・12.7mm)",
+          "count": 2,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-m1903",
+              "count": 90
+            },
+            {
+              "item": "us-oerlikon",
+              "count": 12
+            },
+            {
+              "item": "us-m2hb",
+              "count": 12
+            }
+          ],
+          "group": "特殊火器群"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "usmc-regt-1950": {
+      "name": "海兵連隊(水陸両用・海兵隊1950)",
+      "branch": "infantry",
+      "armorRatio": 0.1,
+      "frontageM": 2000,
+      "amphibious": true,
+      "supply": {
+        "ammoCapacityT": 188.55,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.15
+      },
+      "elements": [
+        {
+          "name": "連隊本部・本部中隊",
+          "count": 1,
+          "personnel": 250,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 120
+            },
+            {
+              "item": "us-carbine",
+              "count": 120
+            },
+            {
+              "item": "us-bazooka35",
+              "count": 6
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 60
+            },
+            {
+              "item": "us-carbine",
+              "count": 45
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "小銃中隊",
+          "count": 9,
+          "personnel": 230,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 160
+            },
+            {
+              "item": "us-carbine",
+              "count": 30
+            },
+            {
+              "item": "us-bar",
+              "count": 27
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 6
+            },
+            {
+              "item": "us-mortar60",
+              "count": 3
+            },
+            {
+              "item": "us-bazooka35",
+              "count": 3
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "武器中隊",
+          "count": 3,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 60
+            },
+            {
+              "item": "us-carbine",
+              "count": 90
+            },
+            {
+              "item": "us-m1917a1",
+              "count": 6
+            },
+            {
+              "item": "us-mortar81",
+              "count": 6
+            },
+            {
+              "item": "us-bazooka35",
+              "count": 4
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "4.2インチ迫撃砲中隊",
+          "count": 1,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 60
+            },
+            {
+              "item": "us-carbine",
+              "count": 75
+            },
+            {
+              "item": "us-mortar42",
+              "count": 12
+            }
+          ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "対戦車中隊",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m20rr",
+              "count": 4
+            },
+            {
+              "item": "us-m26",
+              "count": 5
+            }
+          ],
+          "group": "連隊直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": [
+          "amphibious"
+        ]
+      }
+    },
+    "usmc-bn-1950": {
+      "name": "海兵大隊(水陸両用・海兵隊1950)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 700,
+      "amphibious": true,
+      "supply": {
+        "ammoCapacityT": 50.22,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 60
+            },
+            {
+              "item": "us-carbine",
+              "count": 45
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 1
+        },
+        {
+          "name": "小銃中隊",
+          "count": 3,
+          "personnel": 230,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 160
+            },
+            {
+              "item": "us-carbine",
+              "count": 30
+            },
+            {
+              "item": "us-bar",
+              "count": 27
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 6
+            },
+            {
+              "item": "us-mortar60",
+              "count": 3
+            },
+            {
+              "item": "us-bazooka35",
+              "count": 3
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 1
+        },
+        {
+          "name": "武器中隊",
+          "count": 1,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 60
+            },
+            {
+              "item": "us-carbine",
+              "count": 90
+            },
+            {
+              "item": "us-m1917a1",
+              "count": 6
+            },
+            {
+              "item": "us-mortar81",
+              "count": 6
+            },
+            {
+              "item": "us-bazooka35",
+              "count": 4
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 1
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "amphibious"
+        ]
+      }
+    },
+    "usmc-art-regt-1950": {
+      "name": "海兵砲兵連隊(105mm 3個大隊・155mm 1個大隊・海兵隊1950)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 1000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 1032.91,
+        "fuelCapacityT": 25,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部・観測",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 120
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "大隊本部・観測",
+          "count": 3,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            },
+            {
+              "item": "us-m2hb",
+              "count": 2
+            }
+          ],
+          "group": "105mm 大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "砲兵中隊(105mm)",
+          "count": 9,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 80
+            },
+            {
+              "item": "us-m2hb",
+              "count": 1
+            },
+            {
+              "item": "us-105-m2a1",
+              "count": 4
+            }
+          ],
+          "group": "105mm 大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 100
+            },
+            {
+              "item": "us-m2hb",
+              "count": 2
+            }
+          ],
+          "group": "155mm 大隊"
+        },
+        {
+          "name": "砲兵中隊(155mm)",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 90
+            },
+            {
+              "item": "us-m2hb",
+              "count": 1
+            },
+            {
+              "item": "us-155-m1",
+              "count": 4
+            }
+          ],
+          "group": "155mm 大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
     "us-ecb-1944": {
       "name": "工兵戦闘大隊(米1944)",
       "branch": "engineer",

@@ -24,6 +24,8 @@ spec = importlib.util.spec_from_file_location("day1", ROOT / "tools/scenarios/bu
 day1 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(day1)
 base = day1.scenario
+# 1日版は部隊を国ごとの編制表に読み替えてあるので、汎用に戻してから組み立てる(最後にもう一度読み替える)
+importlib.import_module("national_toes").revert(base)
 day1_common = importlib.import_module("common")
 
 # 時間:昼は 08:30〜16:30 の8ターン(1時間)、夜は 16:30〜翌08:30 の16時間を1ターン。1日 = 9ターン
@@ -249,6 +251,8 @@ scenario["historicalOutcome"] = L([("winner", "us"), ("level", "limited"), ("sum
 day1_common.apply_names(scenario, {k: v for k, v in day1_common.BASTOGNE_NAMES.items() if any(u["id"] == k for u in scenario["units"] + scenario["rules"].get("reinforcements", []))})
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
 importlib.import_module("historical_commanders").apply(scenario)
+# 既定の編制表を国ごとの実数の編制表に(汎用は編成の選択へ。tools/scenarios/national_toes.py)
+__import__("national_toes").apply(scenario)
 OUT.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":

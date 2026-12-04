@@ -700,17 +700,17 @@
         },
         {
           "id": "jp-32a-hq-art1",
-          "toe": "artillery_battalion",
+          "toe": "jp-how-bn-150",
           "training": "regular"
         },
         {
           "id": "jp-32a-hq-art2",
-          "toe": "artillery_battalion",
+          "toe": "jp-how-bn-150",
           "training": "regular"
         },
         {
           "id": "jp-32a-hq-art3",
-          "toe": "artillery_battalion",
+          "toe": "jp-field-art-bn-1941",
           "training": "regular"
         }
       ]

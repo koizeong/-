@@ -195,6 +195,8 @@ scenario["formations"] = formations(
 )
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
 apply_historical_commanders(scenario)
+# 既定の編制表を国ごとの実数の編制表に(汎用は編成の選択へ。tools/scenarios/national_toes.py)
+__import__("national_toes").apply(scenario)
 # 航空司令部(docs/air-design.md)。根拠は docs/research/hannut-1940-05.md「航空」:第8航空軍団の Ju 87 約300機・Hs 123 42機・Bf 109 約130機が
 # 装甲部隊を支えた(Wikipedia『Battle of Hannut』の要約。二次資料)。第8航空軍団は第6軍の正面全体を受け持ったので、回ってくる割合は 0.1〜0.2(仮置き。0.2〜0.4 では AI 同士で仏の損耗が67%と大きすぎた)。
 # 仏の航空は資料が見つからず入れていない。基地の距離は TODO(要裏取り):出典候補は Frieser『The Blitzkrieg Legend』、Hooton『Luftwaffe at War: Blitzkrieg in the West』

@@ -82,6 +82,12 @@ W["us-105-m3"] = c.howitzer("105mm 榴弾砲 M3", 14.97, 7600)
 W["us-75-pack"] = c.howitzer("75mm 榴弾砲 M1A1(パック)", 6.24, 8790)
 W["us-155-m1"] = c.howitzer("155mm 榴弾砲 M1", 43.0, 14600)
 # 155mm 砲 M1918(GPF。フランスの砲を米で作ったもの。M12 自走砲に積んだ)。弾の重さ・射程は信頼度 中(TODO(要裏取り):TM 9-751)
+# 対空機関砲(1門・1基あたり。汎用の対空機関砲が1門):40mm ボフォース M1 は汎用のまま、12.7mm 4連装(M45 マクソン銃架)は 0.8、20mm は 0.6(ゲームの見立て)。
+# 3インチ・90mm の高射砲は空への力を大きく、地上への直接射撃は対戦車砲の扱いにしない(TODO(要裏取り):高射砲の地上射撃の扱い)
+W["us-aa40"] = c.piece("aa_gun", 1.0, "40mm 機関砲 M1(ボフォース)")
+W["us-aa50q"] = c.piece("aa_gun", 0.8, "12.7mm 4連装機関銃 M45")
+W["us-aa20"] = c.piece("aa_gun", 0.6, "20mm 機関砲(エリコン)")
+W["us-aa3in"] = c.piece("aa_gun", 1.5, "3インチ高射砲 M3", bands=[{"maxRangeM": 1500, "power": 0.6}, {"maxRangeM": 3000, "power": 0.3}], antiAir=1.0)
 W["us-155-gpf"] = c.howitzer("155mm 砲 M1918(GPF)", 43.0, 18400)
 
 # ---------------------------------------------------------------- 装備品
@@ -133,6 +139,12 @@ item("us-m18", "M18 ヘルキャット戦車駆逐車", "tank_destroyer", Y(1944
 item("us-m36", "M36 ジャクソン戦車駆逐車(90mm)", "tank_destroyer", Y(1944, 1953), [("us-90mm-m3-td", 1), ("us-hmg50", 1)], crew=5, hp=HP["tank_destroyer"], armor={"front": 66, "side": 19, "rear": 19}, desc="車体は M10A1 と同じとみなした(信頼度 低〜中)", short="M36")
 # 装甲車・半装軌車:薄い装甲の車両は装甲の要素にしない
 item("us-m8", "M8 グレイハウンド装甲車", "armored_car", Y(1943, 1953), [("us-37mm-m6", 1), ("us-mg-vehicle", 1)], crew=4, hp=HP["armored_car"], desc="側面 9.5mm。薄い装甲として装甲の要素にしない", short="M8")
+item("us-m8hmc", "M8 75mm 自走榴弾砲", "spg", Y(1942, 1945), [("us-75-pack", 1), ("us-hmg50", 1)], crew=4, hp=HP["light_tank"], armor={"front": 38, "side": 25, "rear": 25, "turretFront": 38, "turretSide": 25}, desc="M5 軽戦車の車体にオープントップの砲塔と 75mm 榴弾砲。騎兵偵察大隊の突撃砲中隊・機甲歩兵大隊の本部中隊。装甲は M5 と同じとみなした(低)", short="M8 HMC")
+item("us-m1-40mm", "40mm 機関砲 M1(ボフォース)", "aa_gun", Y(1941, 1953), [("us-aa40", 1)], crew=8, short="40mm 機関砲")
+item("us-m16", "M16 対空自走車(12.7mm 4連装)", "halftrack", Y(1943, 1953), [("us-aa50q", 1)], crew=5, hp=0.5, desc="半装軌車に M45 マクソン銃架。地上の掃射にも使われた", short="M16")
+item("us-aa50q", "M45 12.7mm 4連装機関銃(牽引)", "aa_gun", Y(1943, 1953), [("us-aa50q", 1)], crew=4, short="4連装 12.7mm")
+item("us-oerlikon", "20mm 機関砲(エリコン)", "aa_gun", Y(1941, 1953), [("us-aa20", 1)], crew=4, short="20mm 機関砲")
+item("us-aa3in", "3インチ高射砲 M3", "aa_gun", Y(1930, 1945), [("us-aa3in", 1)], crew=9, specs={"最大射高 m": "約9,000"}, desc="1942年の海兵隊の防衛大隊の高射砲", short="3インチ高射砲")
 item("us-m3ht", "M3 半装軌車", "halftrack", Y(1941, 1953), [("us-mg-vehicle", 1)], crew=2, hp=0.5, desc="薄い装甲として装甲の要素にしない", short="M3 半装軌")
 item("us-truck", "2½トン・トラック", "truck", Y(1941, 1953), short="トラック")
 item("us-jeep", "¼トン・トラック(ジープ)", "truck", Y(1941, 1953), short="ジープ")
@@ -398,6 +410,153 @@ toe(
     "機甲師団の戦闘団(戦車大隊+機甲歩兵大隊・米1944)",
     "armor_combat_command",
     [{**e, "group": "戦車大隊"} for e in _tank] + [{**e, "group": "機甲歩兵大隊"} for e in _aib],
+)
+
+# ---- 汎用の編成で仮置きしていた部隊のための編制表(docs/research/equipment-us.md の「空挺・騎兵・師団砲兵・海兵隊」の節)----
+# 1944年のグライダー歩兵連隊(T/O&E 7-51、1944年2月):大隊2個が始めの形で、12月(T/O&E 7-51T)に3個大隊へ。第327連隊はバストーニュで
+# 第401連隊第1大隊を第3大隊として持った(中:Rapport & Northwood『Rendezvous with Destiny』の要約)。ここでは3個大隊にした。
+# 大隊の中隊は小銃中隊3・本部中隊(81mm 4・対戦車 57mm は連隊)。中隊の人員と火器の数は TODO(要裏取り:T/O&E 7-55)。
+# 中隊 160名・60mm 2・軽機 4・バズーカ 6 の**仮置き**(空挺の小銃中隊より少し大きい)
+toe(
+    "us-gir-1944",
+    "グライダー歩兵連隊(米1944)",
+    "glider_infantry_regiment",
+    [
+        el("連隊本部・本部中隊・勤務中隊", 1, 300, [("us-m1", 170), ("us-carbine", 120), ("us-m1919a4", 6)], "連隊本部"),
+        el("大隊本部中隊(81mm)", 3, 150, [("us-m1", 70), ("us-carbine", 60), ("us-m1919a4", 4), ("us-mortar81", 4), ("us-bazooka", 4)], "大隊", 3),
+        el("小銃中隊", 9, 160, [("us-m1", 115), ("us-carbine", 25), ("us-thompson", 8), ("us-bar", 6), ("us-m1919a4", 4), ("us-mortar60", 2), ("us-bazooka", 6)], "大隊", 3),
+        el("対戦車中隊(57mm)", 1, 120, [("us-m1", 60), ("us-carbine", 50), ("us-57mm", 8), ("us-bazooka", 6)], "連隊直轄"),
+    ],
+)
+# 空挺歩兵の1個大隊を折りたたみボートで渡る形(ナイメーヘンのワール川の渡河。第504連隊第3大隊)。空挺歩兵連隊の大隊1つ分に、揚陸能力をつけた
+_pir = P.T["us-pir-1944"]["elements"]
+toe(
+    "us-pir-bn-boats-1944",
+    "空挺歩兵大隊(折りたたみボートの渡河・米1944)",
+    "assault_boat_battalion",
+    [{**e, "count": e["count"] // 3, "group": "大隊", "groupCount": 1} for e in _pir if e.get("group") == "大隊"],
+    amphibious=True,
+)
+# 1944年の騎兵偵察大隊(機械化。T/O&E 2-25):本部・本部中隊、偵察中隊3(M8 装甲車とジープ)、突撃砲中隊(M8 75mm 自走榴弾砲 6〜8)、軽戦車中隊(M5A1 17)(中:
+# 検索の要約と FM 2-30)。突撃砲は8両とする資料が多い(中〜低)。人員の内訳と、偵察中隊の M8 の数は TODO(要裏取り:T/O&E 2-25・2-27)
+_troop = P.T["us-cav-recon-troop"]["elements"]
+toe(
+    "us-cav-recon-sqdn-1944",
+    "騎兵偵察大隊(機械化・米1944)",
+    "recon_squadron",
+    [
+        el("大隊本部・本部中隊", 1, 120, [("us-carbine", 90), ("us-m8", 2), ("us-jeep", 10), ("us-m2hb", 3)], "大隊本部"),
+        *[{**e, "count": e["count"] * 3, "group": "偵察中隊", "groupCount": 3} for e in _troop],
+        el("突撃砲中隊(M8 HMC)", 1, 110, [("us-carbine", 70), ("us-m8hmc", 8)], "直轄"),
+        el("軽戦車中隊(M5A1)", 1, 90, [("us-m5a1", 17)], "直轄"),
+    ],
+)
+# 1944年の空挺野砲兵大隊(落下傘):75mm パック榴弾砲 4門 × 中隊3、それに対空・対戦車の D 中隊(12.7mm)(中:FM 6-、検索の要約)。人員は TODO(要裏取り:T/O&E 6-200)
+toe(
+    "us-pfab-1944",
+    "落下傘野砲兵大隊(75mm・米1944)",
+    "artillery_battalion",
+    [
+        el("大隊本部・観測", 1, 110, [("us-carbine", 90), ("us-m1919a4", 2)], "大隊本部"),
+        el("砲兵中隊(75mm パック)", 3, 90, [("us-carbine", 70), ("us-75-pack", 4)], "中隊"),
+        el("D 中隊(対空・対戦車)", 1, 80, [("us-carbine", 60), ("us-m2hb", 8), ("us-bazooka", 4)], "中隊"),
+    ],
+    modifiers=["airborne"],
+)
+# 1944年の空挺師団の師団砲兵:落下傘野砲兵大隊2(75mm 12 ずつ)・グライダー野砲兵大隊2(75mm パック 12 と 105mm M3 12)(中:第101空挺師団の第377・第463落下傘、
+# 第321・第907グライダー野砲兵大隊。第82空挺師団は第376・第456落下傘、第319・第320グライダー)。グライダーの大隊は中隊2 × 6門(中:検索の要約)。
+# 第320グライダー野砲兵大隊が 1944年9月に 105mm M3 だったかは TODO(要裏取り)。第463大隊は12月にバストーニュで第101師団に配属(中)
+toe(
+    "us-ab-divarty-1944",
+    "空挺師団砲兵(75mm・105mm M3・米1944)",
+    "artillery_group",
+    [
+        el("師団砲兵本部・観測", 1, 120, [("us-carbine", 100)], "師団砲兵本部"),
+        el("落下傘砲兵中隊(75mm パック)", 6, 90, [("us-carbine", 70), ("us-75-pack", 4)], "落下傘野砲兵大隊", 2),
+        el("グライダー砲兵中隊(75mm パック)", 2, 110, [("us-carbine", 85), ("us-75-pack", 6)], "グライダー野砲兵大隊(75mm)"),
+        el("グライダー砲兵中隊(105mm M3)", 2, 120, [("us-carbine", 95), ("us-105-m3", 6)], "グライダー野砲兵大隊(105mm)"),
+    ],
+    modifiers=["airborne"],
+)
+# 1944年の歩兵師団の師団砲兵:105mm の大隊3(4門 × 3中隊)と 155mm の大隊1(高:T/O&E 6-10)。人員は TODO(要裏取り)
+_fa105 = P.T["us-fa-bn-105"]["elements"]
+_fa155 = P.T["us-fa-bn-155"]["elements"]
+toe(
+    "us-divarty-1944",
+    "歩兵師団砲兵(105mm 3個大隊・155mm 1個大隊・米1944)",
+    "artillery_group",
+    [el("師団砲兵本部・観測", 1, 120, [("us-carbine", 100)], "師団砲兵本部")]
+    + [{**e, "count": e["count"] * 3, "group": "105mm 大隊", "groupCount": 3} for e in _fa105]
+    + [{**e, "group": "155mm 大隊"} for e in _fa155],
+)
+# 機甲師団の砲兵:機甲野砲兵大隊3(M7 18 ずつ)(高:T/O&E 17 の機甲師団)。アラクールの A 戦闘団は第66・第94機甲野砲兵大隊に軍団の 155mm 大隊が付いた(中)。
+# 第191野砲兵大隊(155mm)の代わりに機甲野砲兵大隊3で置いた(TODO(要裏取り))
+_m7 = P.T["us-afa-bn-m7"]["elements"]
+toe(
+    "us-armd-divarty-1944",
+    "機甲師団砲兵(M7 3個大隊・米1944)",
+    "sp_artillery_battalion",
+    [{**e, "count": e["count"] * 3, "group": "機甲野砲兵大隊", "groupCount": 3} for e in _m7],
+    echelon="regiment",
+    modifiers=["armored"],
+)
+# 1944年の空挺対空・対戦車大隊:対戦車中隊3(57mm 8 ずつ)・対空中隊3(12.7mm 12 ずつ)(中〜低:記憶と検索の要約。TODO(要裏取り:T/O&E 44-275))
+toe(
+    "us-ab-aaat-bn-1944",
+    "空挺対空・対戦車大隊(57mm・12.7mm・米1944)",
+    "antitank_battalion",
+    [
+        el("大隊本部", 1, 60, [("us-carbine", 50)], "大隊本部"),
+        el("対戦車中隊(57mm)", 3, 100, [("us-carbine", 60), ("us-m1", 30), ("us-57mm", 8), ("us-bazooka", 4)], "対戦車"),
+        el("対空中隊(12.7mm)", 3, 90, [("us-carbine", 60), ("us-m1", 20), ("us-m2hb", 12)], "対空"),
+    ],
+    modifiers=["airborne"],
+)
+# 1942年の海兵隊の防衛大隊の対空群(ミッドウェーの第6防衛大隊):3インチ高射砲 12・20mm・12.7mm(中〜低:検索の要約と Heinl『Marines at Midway』の要約)。
+# 機関砲の数は TODO(要裏取り:Heinl『Marines at Midway』の付録)。20mm 24・12.7mm 24 の**仮置き**
+toe(
+    "usmc-def-aa-1942",
+    "防衛大隊の対空群(3インチ高射砲・海兵隊1942)",
+    "aa_battalion",
+    [
+        el("3インチ高射砲中隊", 3, 110, [("us-m1903", 80), ("us-aa3in", 4)], "3インチ高射砲群"),
+        el("機関砲中隊(20mm・12.7mm)", 2, 120, [("us-m1903", 90), ("us-oerlikon", 12), ("us-m2hb", 12)], "特殊火器群"),
+    ],
+)
+# ---- 1950年の海兵隊(K シリーズの表、1949年。仁川)----
+# 小銃中隊:小銃小隊3(分隊は射撃班3で BAR 3)・武器小隊(60mm 3・M1919A4 6・3.5インチ 3)。約230名(中:検索の要約、Montross & Canzona『The Inchon-Seoul Operation』)。
+# 大隊の武器中隊は 81mm 6・M1917A1 6・75mm 無反動砲(連隊の対戦車中隊)。連隊は 4.2インチ迫撃砲中隊(2個小隊で12門とした。中〜低)と対戦車中隊(戦車5・75mm 無反動砲 4)を持つ(中)。
+# 人員の内訳と火器の数の多くは TODO(要裏取り:Table of Organization K-1100 系)
+toe(
+    "usmc-regt-1950",
+    "海兵連隊(水陸両用・海兵隊1950)",
+    "amphibious_infantry_regiment",
+    [
+        el("連隊本部・本部中隊", 1, 250, [("us-m1", 120), ("us-carbine", 120), ("us-bazooka35", 6)], "連隊本部"),
+        el("大隊本部・本部中隊", 3, 110, [("us-m1", 60), ("us-carbine", 45)], "大隊", 3),
+        el("小銃中隊", 9, 230, [("us-m1", 160), ("us-carbine", 30), ("us-bar", 27), ("us-m1919a4", 6), ("us-mortar60", 3), ("us-bazooka35", 3)], "大隊", 3),
+        el("武器中隊", 3, 160, [("us-m1", 60), ("us-carbine", 90), ("us-m1917a1", 6), ("us-mortar81", 6), ("us-bazooka35", 4)], "大隊", 3),
+        el("4.2インチ迫撃砲中隊", 1, 140, [("us-m1", 60), ("us-carbine", 75), ("us-mortar42", 12)], "連隊直轄"),
+        el("対戦車中隊", 1, 110, [("us-carbine", 60), ("us-m20rr", 4), ("us-m26", 5)], "連隊直轄"),
+    ],
+    amphibious=True,
+)
+_mr = P.T["usmc-regt-1950"]["elements"]
+toe(
+    "usmc-bn-1950",
+    "海兵大隊(水陸両用・海兵隊1950)",
+    "amphibious_infantry_battalion",
+    [{**e, "count": e["count"] // 3, "group": "大隊", "groupCount": 1} for e in _mr if e.get("group") == "大隊"],
+    amphibious=True,
+)
+# 1950年の海兵砲兵連隊(第11海兵連隊):105mm の大隊3と 155mm の大隊1(中)。中隊の門数(4か6か)は TODO(要裏取り)。陸軍と同じ4門で置いた
+toe(
+    "usmc-art-regt-1950",
+    "海兵砲兵連隊(105mm 3個大隊・155mm 1個大隊・海兵隊1950)",
+    "artillery_group",
+    [el("連隊本部・観測", 1, 150, [("us-carbine", 120)], "連隊本部")]
+    + [{**e, "count": e["count"] * 3, "group": "105mm 大隊", "groupCount": 3} for e in _fa105]
+    + [{**e, "group": "155mm 大隊"} for e in _fa155],
 )
 
 W_NOTES = (

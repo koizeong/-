@@ -6,8 +6,18 @@
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",
-    "weapons": "ww1-korea-generic",
-    "toe": "ww1-korea-generic"
+    "weapons": [
+      "ww1-korea-generic",
+      "de",
+      "uk",
+      "us"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "de",
+      "uk",
+      "us"
+    ]
   },
   "sides": [
     {
@@ -839,7 +849,7 @@
       {
         "id": "al-xxx-grenadier",
         "side": "al",
-        "toe": "armored_task_force",
+        "toe": "uk-guards-group-1944",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -851,7 +861,7 @@
       {
         "id": "al-xxx-coldstream",
         "side": "al",
-        "toe": "armored_task_force",
+        "toe": "uk-guards-group-1944",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -863,7 +873,7 @@
       {
         "id": "al-xxx-welsh",
         "side": "al",
-        "toe": "armored_task_force",
+        "toe": "uk-guards-group-1944",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -875,7 +885,7 @@
       {
         "id": "al-xxx-arty",
         "side": "al",
-        "toe": "artillery_group",
+        "toe": "uk-divarty-25pdr",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -886,7 +896,7 @@
       {
         "id": "al-43-129",
         "side": "al",
-        "toe": "infantry_regiment",
+        "toe": "uk-inf-bde-1944",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -898,7 +908,7 @@
       {
         "id": "al-43-214",
         "side": "al",
-        "toe": "infantry_regiment",
+        "toe": "uk-inf-bde-1944",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -910,7 +920,7 @@
       {
         "id": "al-43-130",
         "side": "al",
-        "toe": "infantry_regiment",
+        "toe": "uk-inf-bde-1944",
         "x": 8375,
         "y": 125,
         "facing": 0,
@@ -922,7 +932,7 @@
       {
         "id": "de-59-1034",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-gr-1944",
         "x": 125,
         "y": 13375,
         "facing": 90,
@@ -935,7 +945,7 @@
       {
         "id": "de-59-1035",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-gr-1944",
         "x": 125,
         "y": 13375,
         "facing": 90,
@@ -948,7 +958,7 @@
       {
         "id": "de-59-1036",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-gr-1944",
         "x": 125,
         "y": 13375,
         "facing": 90,
@@ -961,7 +971,7 @@
       {
         "id": "de-107pz",
         "side": "de",
-        "toe": "panzer_regiment",
+        "toe": "de-panther-abt-1944",
         "x": 47875,
         "y": 15875,
         "facing": 270,
@@ -974,7 +984,7 @@
       {
         "id": "de-107pzg",
         "side": "de",
-        "toe": "panzergrenadier_regiment",
+        "toe": "de-pzgr-bn-1944",
         "x": 47875,
         "y": 15875,
         "facing": 270,
@@ -987,7 +997,7 @@
       {
         "id": "de-10ss-euling",
         "side": "de",
-        "toe": "panzergrenadier_regiment",
+        "toe": "de-pzgr-bn-1944",
         "x": 47875,
         "y": 60625,
         "facing": 240,
@@ -1000,7 +1010,7 @@
       {
         "id": "de-10ss-21",
         "side": "de",
-        "toe": "panzergrenadier_regiment",
+        "toe": "de-pzgr-regt-1944",
         "x": 47875,
         "y": 60625,
         "facing": 240,
@@ -1013,7 +1023,7 @@
       {
         "id": "de-10ss-pz",
         "side": "de",
-        "toe": "tank_battalion",
+        "toe": "de-pz4-abt-1944",
         "x": 47875,
         "y": 60625,
         "facing": 240,
@@ -1026,7 +1036,7 @@
       {
         "id": "de-10ss-arty",
         "side": "de",
-        "toe": "artillery_battalion",
+        "toe": "de-art-abt-lefh18",
         "x": 47875,
         "y": 60625,
         "facing": 240,
@@ -1037,7 +1047,7 @@
       {
         "id": "de-280stug",
         "side": "de",
-        "toe": "assault_gun_battalion",
+        "toe": "de-stug-brigade-1944",
         "x": 40875,
         "y": 68875,
         "facing": 180,
@@ -1049,7 +1059,7 @@
       {
         "id": "de-9ss-harder",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-gr-1944",
         "x": 40875,
         "y": 68875,
         "facing": 180,
@@ -1062,7 +1072,7 @@
       {
         "id": "de-feldt-fj",
         "side": "de",
-        "toe": "infantry_regiment",
+        "toe": "de-fjr-1944",
         "x": 47875,
         "y": 44375,
         "facing": 270,
@@ -1077,7 +1087,7 @@
       {
         "id": "al-101-501",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1,
         "name": "第501落下傘歩兵連隊",
         "training": "elite"
@@ -1085,7 +1095,7 @@
       {
         "id": "al-101-502",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1,
         "name": "第502落下傘歩兵連隊",
         "training": "elite"
@@ -1093,7 +1103,7 @@
       {
         "id": "al-101-506",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1,
         "name": "第506落下傘歩兵連隊",
         "training": "elite"
@@ -1101,7 +1111,7 @@
       {
         "id": "al-101-327",
         "side": "al",
-        "toe": "glider_infantry_regiment",
+        "toe": "us-gir-1944",
         "availableFromTurn": 15,
         "name": "第327グライダー歩兵連隊",
         "training": "veteran"
@@ -1109,14 +1119,14 @@
       {
         "id": "al-101-arty",
         "side": "al",
-        "toe": "artillery_battalion",
+        "toe": "us-pfab-1944",
         "availableFromTurn": 15,
         "name": "第101空挺師団砲兵"
       },
       {
         "id": "al-82-504",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1,
         "name": "第504落下傘歩兵連隊",
         "training": "elite"
@@ -1124,7 +1134,7 @@
       {
         "id": "al-82-505",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1,
         "name": "第505落下傘歩兵連隊",
         "training": "elite"
@@ -1132,7 +1142,7 @@
       {
         "id": "al-82-508",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "availableFromTurn": 1,
         "name": "第508落下傘歩兵連隊",
         "training": "elite"
@@ -1140,28 +1150,28 @@
       {
         "id": "al-82-376",
         "side": "al",
-        "toe": "artillery_battalion",
+        "toe": "us-pfab-1944",
         "availableFromTurn": 1,
         "name": "第376落下傘野砲大隊"
       },
       {
         "id": "al-82-arty",
         "side": "al",
-        "toe": "artillery_group",
+        "toe": "us-ab-divarty-1944",
         "availableFromTurn": 15,
         "name": "第82空挺師団砲兵"
       },
       {
         "id": "al-82-80aaat",
         "side": "al",
-        "toe": "antitank_battalion",
+        "toe": "us-ab-aaat-bn-1944",
         "availableFromTurn": 15,
         "name": "第80空挺対空・対戦車大隊"
       },
       {
         "id": "al-1ab-1bn",
         "side": "al",
-        "toe": "airborne_battalion",
+        "toe": "uk-para-bn-1944",
         "availableFromTurn": 1,
         "name": "第1落下傘大隊",
         "training": "elite"
@@ -1169,7 +1179,7 @@
       {
         "id": "al-1ab-2bn",
         "side": "al",
-        "toe": "airborne_battalion",
+        "toe": "uk-para-bn-1944",
         "availableFromTurn": 1,
         "name": "第2落下傘大隊(フロスト)",
         "training": "elite"
@@ -1177,7 +1187,7 @@
       {
         "id": "al-1ab-3bn",
         "side": "al",
-        "toe": "airborne_battalion",
+        "toe": "uk-para-bn-1944",
         "availableFromTurn": 1,
         "name": "第3落下傘大隊",
         "training": "elite"
@@ -1185,7 +1195,7 @@
       {
         "id": "al-1ab-1alb",
         "side": "al",
-        "toe": "glider_infantry_regiment",
+        "toe": "uk-airlanding-bde-1944",
         "availableFromTurn": 1,
         "name": "第1空輸旅団",
         "training": "veteran"
@@ -1193,7 +1203,7 @@
       {
         "id": "al-1ab-recon",
         "side": "al",
-        "toe": "recon_squadron",
+        "toe": "uk-ab-recon-sqn-1944",
         "availableFromTurn": 1,
         "name": "第1空挺偵察中隊",
         "training": "elite"
@@ -1201,14 +1211,14 @@
       {
         "id": "al-1ab-arty",
         "side": "al",
-        "toe": "artillery_battalion",
+        "toe": "uk-ab-lt-regt-1944",
         "availableFromTurn": 1,
         "name": "第1空輸軽砲兵連隊"
       },
       {
         "id": "al-1ab-4pb",
         "side": "al",
-        "toe": "airborne_regiment",
+        "toe": "uk-para-bde-1944",
         "availableFromTurn": 16,
         "name": "第4落下傘旅団",
         "training": "elite"
@@ -1219,7 +1229,7 @@
     {
       "id": "de-walther-6fj",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-fjr-1944",
       "x": 6875,
       "y": 625,
       "facing": 180,
@@ -1230,7 +1240,7 @@
     {
       "id": "de-walther-hoffmann",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-fjr-1944",
       "x": 9875,
       "y": 875,
       "facing": 180,
@@ -1242,7 +1252,7 @@
     {
       "id": "de-walther-559jg",
       "side": "de",
-      "toe": "tank_destroyer_battalion",
+      "toe": "de-jgpz-abt-1944",
       "x": 8375,
       "y": 2375,
       "facing": 180,
@@ -1253,7 +1263,7 @@
     {
       "id": "de-eindhoven",
       "side": "de",
-      "toe": "infantry_battalion",
+      "toe": "de-gr-bn-1944",
       "x": 8625,
       "y": 5875,
       "facing": 180,
@@ -1265,7 +1275,7 @@
     {
       "id": "de-south-arty",
       "side": "de",
-      "toe": "artillery_battalion",
+      "toe": "de-art-abt-lefh18",
       "x": 8375,
       "y": 5375,
       "facing": 180,
@@ -1275,7 +1285,7 @@
     {
       "id": "de-406-a",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-gr-1944",
       "x": 45375,
       "y": 42875,
       "facing": 270,
@@ -1287,7 +1297,7 @@
     {
       "id": "de-406-b",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-gr-1944",
       "x": 43875,
       "y": 38375,
       "facing": 270,
@@ -1299,7 +1309,7 @@
     {
       "id": "de-feldt-arty",
       "side": "de",
-      "toe": "artillery_battalion",
+      "toe": "de-art-abt-lefh18",
       "x": 47875,
       "y": 41375,
       "facing": 270,
@@ -1309,7 +1319,7 @@
     {
       "id": "de-henke",
       "side": "de",
-      "toe": "infantry_battalion",
+      "toe": "de-gr-bn-1944",
       "x": 35875,
       "y": 50875,
       "facing": 180,
@@ -1320,7 +1330,7 @@
     {
       "id": "de-nijmegen-flak",
       "side": "de",
-      "toe": "antitank_battalion",
+      "toe": "de-flak-abt-1944",
       "x": 34375,
       "y": 51125,
       "facing": 180,
@@ -1331,7 +1341,7 @@
     {
       "id": "de-9ss-grabner",
       "side": "de",
-      "toe": "recon_squadron",
+      "toe": "de-pz-aa-1944",
       "x": 40375,
       "y": 68625,
       "facing": 180,
@@ -1342,7 +1352,7 @@
     {
       "id": "de-9ss-spindler",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 39375,
       "y": 68875,
       "facing": 225,
@@ -1354,7 +1364,7 @@
     {
       "id": "de-9ss-allworden",
       "side": "de",
-      "toe": "antitank_battalion",
+      "toe": "de-pak-abt-1944",
       "x": 36375,
       "y": 68875,
       "facing": 225,
@@ -1365,7 +1375,7 @@
     {
       "id": "de-9ss-arty",
       "side": "de",
-      "toe": "artillery_battalion",
+      "toe": "de-art-abt-lefh18",
       "x": 41875,
       "y": 68875,
       "facing": 225,
@@ -1375,7 +1385,7 @@
     {
       "id": "de-krafft",
       "side": "de",
-      "toe": "infantry_battalion",
+      "toe": "de-gr-bn-1944",
       "x": 31375,
       "y": 67625,
       "facing": 225,
@@ -1386,7 +1396,7 @@
     {
       "id": "de-tettau-a",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-gr-1944",
       "x": 22375,
       "y": 66125,
       "facing": 90,
@@ -1398,7 +1408,7 @@
     {
       "id": "de-tettau-b",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-gr-1944",
       "x": 21375,
       "y": 65625,
       "facing": 90,
@@ -1410,7 +1420,7 @@
     {
       "id": "de-arnhem-flak",
       "side": "de",
-      "toe": "antitank_battalion",
+      "toe": "de-flak-abt-1944",
       "x": 38875,
       "y": 65625,
       "facing": 180,
@@ -1421,7 +1431,7 @@
     {
       "id": "al-xxx-irish",
       "side": "al",
-      "toe": "armored_task_force",
+      "toe": "uk-guards-group-1944",
       "x": 8375,
       "y": 875,
       "facing": 0,
@@ -1432,7 +1442,7 @@
     {
       "id": "al-xxx-hcr",
       "side": "al",
-      "toe": "recon_squadron",
+      "toe": "uk-ac-regt-1944",
       "x": 6875,
       "y": 625,
       "facing": 0,
@@ -1443,7 +1453,7 @@
     {
       "id": "al-xxx-gdsarty",
       "side": "al",
-      "toe": "artillery_group",
+      "toe": "uk-divarty-25pdr",
       "x": 8375,
       "y": 375,
       "facing": 0,
@@ -1913,5 +1923,71 @@
       "unitId": "de-tettau-a",
       "note": "戦闘団テッタウ。西から空挺の降下地を攻めた"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "de-walther-6fj": "infantry_regiment",
+        "de-walther-hoffmann": "infantry_regiment",
+        "de-walther-559jg": "tank_destroyer_battalion",
+        "de-eindhoven": "infantry_battalion",
+        "de-south-arty": "artillery_battalion",
+        "de-406-a": "infantry_regiment",
+        "de-406-b": "infantry_regiment",
+        "de-feldt-arty": "artillery_battalion",
+        "de-henke": "infantry_battalion",
+        "de-nijmegen-flak": "antitank_battalion",
+        "de-9ss-grabner": "recon_squadron",
+        "de-9ss-spindler": "panzergrenadier_regiment",
+        "de-9ss-allworden": "antitank_battalion",
+        "de-9ss-arty": "artillery_battalion",
+        "de-krafft": "infantry_battalion",
+        "de-tettau-a": "infantry_regiment",
+        "de-tettau-b": "infantry_regiment",
+        "de-arnhem-flak": "antitank_battalion",
+        "al-xxx-irish": "armored_task_force",
+        "al-xxx-hcr": "recon_squadron",
+        "al-xxx-gdsarty": "artillery_group",
+        "al-xxx-grenadier": "armored_task_force",
+        "al-xxx-coldstream": "armored_task_force",
+        "al-xxx-welsh": "armored_task_force",
+        "al-xxx-arty": "artillery_group",
+        "al-43-129": "infantry_regiment",
+        "al-43-214": "infantry_regiment",
+        "al-43-130": "infantry_regiment",
+        "de-59-1034": "infantry_regiment",
+        "de-59-1035": "infantry_regiment",
+        "de-59-1036": "infantry_regiment",
+        "de-107pz": "panzer_regiment",
+        "de-107pzg": "panzergrenadier_regiment",
+        "de-10ss-euling": "panzergrenadier_regiment",
+        "de-10ss-21": "panzergrenadier_regiment",
+        "de-10ss-pz": "tank_battalion",
+        "de-10ss-arty": "artillery_battalion",
+        "de-280stug": "assault_gun_battalion",
+        "de-9ss-harder": "infantry_regiment",
+        "de-feldt-fj": "infantry_regiment",
+        "al-101-501": "airborne_regiment",
+        "al-101-502": "airborne_regiment",
+        "al-101-506": "airborne_regiment",
+        "al-101-327": "glider_infantry_regiment",
+        "al-101-arty": "artillery_battalion",
+        "al-82-504": "airborne_regiment",
+        "al-82-505": "airborne_regiment",
+        "al-82-508": "airborne_regiment",
+        "al-82-376": "artillery_battalion",
+        "al-82-arty": "artillery_group",
+        "al-82-80aaat": "antitank_battalion",
+        "al-1ab-1bn": "airborne_battalion",
+        "al-1ab-2bn": "airborne_battalion",
+        "al-1ab-3bn": "airborne_battalion",
+        "al-1ab-1alb": "glider_infantry_regiment",
+        "al-1ab-recon": "recon_squadron",
+        "al-1ab-arty": "artillery_battalion",
+        "al-1ab-4pb": "airborne_regiment"
+      }
+    }
+  }
 }

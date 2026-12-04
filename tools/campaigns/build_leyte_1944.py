@@ -122,7 +122,7 @@ def division(fid, side, name, region, regiments, artillery=1, tanks=0, arrive=No
     inf = toe or ("us-ir-1944" if side == "us" else "jp-inf-regt-1944")
     us = [unit(f"{fid}-{r}", inf, training) for r in regiments]
     us += [unit(f"{fid}-tk{i + 1}", "us-tank-bn-1944", training) for i in range(tanks)]
-    us += [unit(f"{fid}-art{i + 1}", "artillery_battalion", training) for i in range(artillery)]
+    us += [unit(f"{fid}-art{i + 1}", "us-fa-bn-105", training) for i in range(artillery)]
     return formation(fid, side, name, region, us, arrive, **extra)
 
 

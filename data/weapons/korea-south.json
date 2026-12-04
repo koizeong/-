@@ -1,0 +1,7 @@
+{
+  "id": "korea-south",
+  "notes": "朝鮮戦争の国連軍(韓国・トルコ)の武器と装備品。どれも米のパック(us)のものを使うので、ここには書かない。作り直しは tools/packs/build_korea_south.py",
+  "personnelHitPoints": 0.5,
+  "weapons": {},
+  "equipment": {}
+}

@@ -221,6 +221,8 @@ scenario["formations"] = formations(
 )
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)
 apply_historical_commanders(scenario)
+# 既定の編制表を国ごとの実数の編制表に(汎用は編成の選択へ。tools/scenarios/national_toes.py)
+__import__("national_toes").apply(scenario)
 # 航空司令部(盤の外の別の指揮系統。docs/air-design.md・AIR8)。根拠は docs/research/arras-1940-05.md「航空司令部」
 #  - 独空軍の機が上空に現れ、ボーランの縦隊は妨げられずに激しく爆撃された。数機のシュトゥーカが機銃掃射と爆撃をした(検索の要約)
 #  - 機数・部隊・基地は確かめられていない(TODO(要裏取り))。12機は「少数のシュトゥーカ」を表すゲームの値(仮置き)、回ってくる割合 0.5〜1.0 は戦闘ごとの運

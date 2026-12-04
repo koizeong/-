@@ -10,12 +10,16 @@
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "ww2-pacific",
+      "jp",
+      "us",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "ww2-pacific",
+      "jp",
+      "us",
       "air-generic"
     ]
   },
@@ -635,7 +639,7 @@
       {
         "id": "us-3-13",
         "side": "us",
-        "toe": "artillery_battalion",
+        "toe": "us-fa-bn-105",
         "x": 2550,
         "y": 2550,
         "facing": 225,
@@ -786,7 +790,7 @@
       {
         "id": "us-3-14",
         "side": "us",
-        "toe": "artillery_battalion",
+        "toe": "us-fa-bn-105",
         "x": 3650,
         "y": 3250,
         "facing": 330,
@@ -868,7 +872,7 @@
       {
         "id": "us-corps-arty",
         "side": "us",
-        "toe": "artillery_battalion",
+        "toe": "us-fa-bn-155",
         "x": 3050,
         "y": 2850,
         "facing": 330,
@@ -1055,7 +1059,7 @@
     {
       "id": "jp-suri-guns",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-field-art-bn-1941",
       "x": 1650,
       "y": 1450,
       "facing": 45,
@@ -1104,7 +1108,7 @@
     {
       "id": "jp-2mb-arty",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-field-art-bn-1941",
       "x": 6150,
       "y": 5850,
       "facing": 200,
@@ -1127,7 +1131,7 @@
     {
       "id": "jp-2mb-mortar",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-med-mortar-bn-1944",
       "x": 7050,
       "y": 5450,
       "facing": 200,
@@ -1199,7 +1203,7 @@
     {
       "id": "jp-109-arty",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-how-bn-150",
       "x": 5050,
       "y": 5950,
       "facing": 180,
@@ -1211,7 +1215,7 @@
     {
       "id": "jp-109-mortar",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-spigot-bn-1944",
       "x": 5850,
       "y": 5950,
       "facing": 200,
@@ -1261,7 +1265,7 @@
     {
       "id": "jp-109-rocket",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-rocket-coy-1945",
       "x": 5150,
       "y": 6650,
       "facing": 180,
@@ -1274,7 +1278,7 @@
     {
       "id": "jp-navy-guns",
       "side": "jp",
-      "toe": "artillery_battalion",
+      "toe": "jp-navy-battery-1945",
       "x": 6950,
       "y": 6250,
       "facing": 200,
@@ -1730,5 +1734,23 @@
       "formationId": "us-28mar",
       "note": "第28海兵連隊長。摺鉢山を落とした"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "jp-suri-guns": "artillery_battalion",
+        "jp-2mb-arty": "artillery_battalion",
+        "jp-2mb-mortar": "artillery_battalion",
+        "jp-109-arty": "artillery_battalion",
+        "jp-109-mortar": "artillery_battalion",
+        "jp-109-rocket": "artillery_battalion",
+        "jp-navy-guns": "artillery_battalion",
+        "us-3-13": "artillery_battalion",
+        "us-3-14": "artillery_battalion",
+        "us-corps-arty": "artillery_battalion"
+      }
+    }
+  }
 }

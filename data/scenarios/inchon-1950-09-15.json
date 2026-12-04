@@ -8,10 +8,18 @@
     "branches": "ww1-korea",
     "weapons": [
       "ww1-korea-generic",
+      "us",
+      "su",
+      "korea-north",
+      "korea-south",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
+      "us",
+      "su",
+      "korea-north",
+      "korea-south",
       "air-generic"
     ]
   },
@@ -394,7 +402,7 @@
         "turn": 11,
         "id": "us-5mar",
         "side": "us",
-        "toe": "amphibious_infantry_regiment",
+        "toe": "usmc-regt-1950",
         "x": 3125,
         "y": 7125,
         "facing": 90,
@@ -404,7 +412,7 @@
         "turn": 11,
         "id": "us-kmc",
         "side": "us",
-        "toe": "amphibious_infantry_battalion",
+        "toe": "kmc-bn-1950",
         "x": 3125,
         "y": 7875,
         "facing": 90
@@ -413,7 +421,7 @@
         "turn": 11,
         "id": "us-1mar",
         "side": "us",
-        "toe": "amphibious_infantry_regiment",
+        "toe": "usmc-regt-1950",
         "x": 4875,
         "y": 2625,
         "facing": 60,
@@ -423,7 +431,7 @@
         "turn": 17,
         "id": "us-1tank",
         "side": "us",
-        "toe": "tank_battalion",
+        "toe": "us-tank-bn-1950-m26",
         "x": 5125,
         "y": 6875,
         "facing": 90,
@@ -433,7 +441,7 @@
         "turn": 17,
         "id": "us-11mar",
         "side": "us",
-        "toe": "artillery_group",
+        "toe": "usmc-art-regt-1950",
         "x": 4875,
         "y": 6125,
         "facing": 90,
@@ -443,7 +451,7 @@
         "turn": 16,
         "id": "nk-18div",
         "side": "nk",
-        "toe": "infantry_regiment",
+        "toe": "kp-inf-regt-1950",
         "x": 31875,
         "y": 10375,
         "facing": 270
@@ -452,7 +460,7 @@
         "turn": 30,
         "id": "nk-t34",
         "side": "nk",
-        "toe": "tank_battalion",
+        "toe": "kp-tank-regt-1950",
         "x": 16375,
         "y": 9125,
         "facing": 270,
@@ -462,7 +470,7 @@
         "turn": 30,
         "id": "nk-t34-inf",
         "side": "nk",
-        "toe": "infantry_battalion",
+        "toe": "kp-inf-bn-1950",
         "x": 16375,
         "y": 8125,
         "facing": 270,
@@ -472,7 +480,7 @@
         "turn": 30,
         "id": "nk-78ind",
         "side": "nk",
-        "toe": "infantry_regiment",
+        "toe": "kp-inf-regt-1950",
         "x": 17375,
         "y": 17875,
         "facing": 180,
@@ -515,7 +523,7 @@
     {
       "id": "us-3-5",
       "side": "us",
-      "toe": "amphibious_infantry_battalion",
+      "toe": "usmc-bn-1950",
       "x": 1875,
       "y": 5625,
       "facing": 90,
@@ -525,7 +533,7 @@
     {
       "id": "nk-wolmi",
       "side": "nk",
-      "toe": "infantry_battalion",
+      "toe": "kp-inf-bn-1950",
       "x": 3375,
       "y": 5625,
       "facing": 270,
@@ -536,7 +544,7 @@
     {
       "id": "nk-918-wolmi",
       "side": "nk",
-      "toe": "artillery_battalion",
+      "toe": "kp-art-bn-1950",
       "x": 3625,
       "y": 5625,
       "facing": 270,
@@ -547,7 +555,7 @@
     {
       "id": "nk-226-red",
       "side": "nk",
-      "toe": "infantry_battalion",
+      "toe": "kp-inf-bn-1950",
       "x": 5375,
       "y": 7375,
       "facing": 270,
@@ -557,7 +565,7 @@
     {
       "id": "nk-226-blue",
       "side": "nk",
-      "toe": "infantry_battalion",
+      "toe": "kp-inf-bn-1950",
       "x": 6875,
       "y": 3625,
       "facing": 225,
@@ -567,7 +575,7 @@
     {
       "id": "nk-obs",
       "side": "nk",
-      "toe": "infantry_battalion",
+      "toe": "kp-inf-bn-1950",
       "x": 5125,
       "y": 6125,
       "facing": 270,
@@ -578,7 +586,7 @@
     {
       "id": "nk-918-city",
       "side": "nk",
-      "toe": "artillery_battalion",
+      "toe": "kp-art-bn-1950",
       "x": 7125,
       "y": 5375,
       "facing": 270,
@@ -589,7 +597,7 @@
     {
       "id": "nk-kimpo",
       "side": "nk",
-      "toe": "infantry_battalion",
+      "toe": "kp-inf-bn-1950",
       "x": 20125,
       "y": 15125,
       "facing": 225,
@@ -620,36 +628,27 @@
     "summary": "17日の日没ごろまでに仁川市街・天文台の丘を取り、金浦飛行場まで進んだ。"
   },
   "presets": {
-    "real": {
-      "name": "史実の編成(実数・定数)",
-      "description": "部隊の編制表を、人員と装備品の実数で書いた国ごとの編制表(1丁・1両ずつの武器と装甲)に替える。図鑑(装備と編制)で線図を見られる。定数で書いたので、多くの部隊は汎用の編成より人員・火力が多い(実際の兵力は定数より少ない部隊が多い)。根拠は docs/research/equipment-*.md。",
-      "packs": {
-        "weapons": [
-          "ww1-korea-generic",
-          "us",
-          "su",
-          "korea-north",
-          "air-generic"
-        ],
-        "toe": [
-          "ww1-korea-generic",
-          "us",
-          "su",
-          "korea-north",
-          "air-generic"
-        ]
-      },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
-        "nk-wolmi": "kp-inf-bn-1950",
-        "nk-226-red": "kp-inf-bn-1950",
-        "nk-226-blue": "kp-inf-bn-1950",
-        "nk-obs": "kp-inf-bn-1950",
-        "nk-kimpo": "kp-inf-bn-1950",
-        "us-1tank": "us-tank-bn-1950-m26",
-        "nk-18div": "kp-inf-regt-1950",
-        "nk-t34": "kp-tank-regt-1950",
-        "nk-t34-inf": "kp-inf-bn-1950",
-        "nk-78ind": "kp-inf-regt-1950"
+        "us-3-5": "amphibious_infantry_battalion",
+        "nk-wolmi": "infantry_battalion",
+        "nk-918-wolmi": "artillery_battalion",
+        "nk-226-red": "infantry_battalion",
+        "nk-226-blue": "infantry_battalion",
+        "nk-obs": "infantry_battalion",
+        "nk-918-city": "artillery_battalion",
+        "nk-kimpo": "infantry_battalion",
+        "us-5mar": "amphibious_infantry_regiment",
+        "us-kmc": "amphibious_infantry_battalion",
+        "us-1mar": "amphibious_infantry_regiment",
+        "us-1tank": "tank_battalion",
+        "us-11mar": "artillery_group",
+        "nk-18div": "infantry_regiment",
+        "nk-t34": "tank_battalion",
+        "nk-t34-inf": "infantry_battalion",
+        "nk-78ind": "infantry_regiment"
       }
     }
   },

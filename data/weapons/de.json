@@ -1,6 +1,6 @@
 {
   "id": "de",
-  "notes": "ドイツ軍の武器(1丁・1門・1両あたり)と装備品の一覧。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、射程・貫通力・装甲・年の根拠は docs/research/equipment-de.md(検索結果の要約による二次資料)。TODO(要裏取り):表より遠い帯は表の最後の値(de-kwk30、de-kwk36、de-kwk38、de-kwk39、de-kwk40l43、de-stuk40l43、de-stuk40l48、de-pak39、de-pak40sf、de-stuh42、de-stuh43)。作り直しは tools/packs/build_de.py",
+  "notes": "ドイツ軍の武器(1丁・1門・1両あたり)と装備品の一覧。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、射程・貫通力・装甲・年の根拠は docs/research/equipment-de.md(検索結果の要約による二次資料)。TODO(要裏取り):表より遠い帯は表の最後の値(de-kwk30、de-kwk36、de-kwk38、de-kwk39、de-kwk40l43、de-stuk40l43、de-stuk40l48、de-pak39、de-pak40sf、de-stuh42、de-stuh43、de-pak43sf、de-kwk39-1)。作り直しは tools/packs/build_de.py",
   "personnelHitPoints": 0.5,
   "weapons": {
     "de-rifle": {
@@ -1200,6 +1200,120 @@
       "ammoPerMin": 0.0009375,
       "suppression": 0.45,
       "entrenchmentPierce": 0.8,
+      "antiAir": 0
+    },
+    "de-flak38": {
+      "name": "2cm 高射機関砲 Flak 38",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.24
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0012,
+      "suppression": 0.9,
+      "antiAir": 0.3
+    },
+    "de-pak43sf": {
+      "name": "8.8cm Pak 43/2 L/71(フェルディナント)",
+      "bands": [
+        {
+          "maxRangeM": 100,
+          "power": 0.88,
+          "penetrationMm": 202
+        },
+        {
+          "maxRangeM": 500,
+          "power": 0.88,
+          "penetrationMm": 185
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.72,
+          "penetrationMm": 165
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.72,
+          "penetrationMm": 148
+        },
+        {
+          "maxRangeM": 2500,
+          "power": 0.36,
+          "penetrationMm": 132
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.4,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0015,
+      "suppression": 0.35,
+      "antiAir": 0
+    },
+    "de-kwk39-1": {
+      "name": "5cm KwK 39/1(Sd.Kfz. 234/2)",
+      "bands": [
+        {
+          "maxRangeM": 100,
+          "power": 0.35,
+          "penetrationMm": 67
+        },
+        {
+          "maxRangeM": 500,
+          "power": 0.35,
+          "penetrationMm": 57
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.2625,
+          "penetrationMm": 44
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.2625,
+          "penetrationMm": 34
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.1225,
+          "penetrationMm": 34
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00065625,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "de-gebg36": {
+      "name": "7.5cm 山砲 GebG 36",
+      "bands": [
+        {
+          "maxRangeM": 9250,
+          "power": 1.468867
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.00918042,
+      "suppression": 1.5,
       "antiAir": 0
     },
     "de-sfh18": {
@@ -2447,6 +2561,129 @@
       "crew": 3,
       "hitPoints": 1.5,
       "description": "装甲の厚さは TODO(要裏取り)。薄い装甲として装甲の要素にしない"
+    },
+    "de-sdkfz231": {
+      "name": "Sd.Kfz. 231 重装甲車(8輪)",
+      "short": "Sd.Kfz. 231",
+      "nation": "de",
+      "category": "armored_car",
+      "years": {
+        "from": 1937,
+        "to": 1943
+      },
+      "weapons": [
+        {
+          "weapon": "de-kwk30",
+          "count": 1
+        },
+        {
+          "weapon": "de-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 1.5,
+      "description": "偵察大隊の装甲車中隊。装甲は前面 15mm 前後で、装甲の要素にしない"
+    },
+    "de-sdkfz234": {
+      "name": "Sd.Kfz. 234/2 プーマ 重装甲車",
+      "short": "プーマ",
+      "nation": "de",
+      "category": "armored_car",
+      "years": {
+        "from": 1944,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "de-kwk39-1",
+          "count": 1
+        },
+        {
+          "weapon": "de-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 30,
+        "side": 8,
+        "rear": 10,
+        "turretFront": 30,
+        "turretSide": 10
+      },
+      "description": "5cm 砲の砲塔を載せた8輪の装甲車(中)"
+    },
+    "de-flak38": {
+      "name": "2cm 高射機関砲 Flak 38",
+      "short": "2cm Flak",
+      "nation": "de",
+      "category": "aa_gun",
+      "years": {
+        "from": 1939,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "de-flak38",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0
+    },
+    "de-ferdinand": {
+      "name": "フェルディナント重駆逐戦車",
+      "short": "フェルディナント",
+      "nation": "de",
+      "category": "tank_destroyer",
+      "years": {
+        "from": 1943,
+        "to": 1944
+      },
+      "weapons": [
+        {
+          "weapon": "de-pak43sf",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 6.0,
+      "armored": true,
+      "armorMm": {
+        "front": 200,
+        "side": 80,
+        "rear": 80
+      },
+      "specs": {
+        "重量 t": 65
+      },
+      "description": "前面 100mm に 100mm の増加装甲。クルスクの北部で第653・第654重戦車駆逐大隊が使った。車体の機関銃はなかった(中)"
+    },
+    "de-gebg36": {
+      "name": "7.5cm 山砲 GebG 36",
+      "short": "GebG 36",
+      "nation": "de",
+      "category": "howitzer",
+      "years": {
+        "from": 1938,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "de-gebg36",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": 5.75,
+        "最大射程 m": 9250
+      },
+      "description": "山岳師団の砲。分解して運べる"
     },
     "de-sdkfz251": {
       "name": "Sd.Kfz. 251 装甲兵員輸送車",

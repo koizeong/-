@@ -6,8 +6,16 @@
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",
-    "weapons": "ww1-korea-generic",
-    "toe": "ww1-korea-generic"
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ]
   },
   "sides": [
     {
@@ -1108,7 +1116,7 @@
       {
         "id": "us-1-26",
         "side": "us",
-        "toe": "infantry_regiment",
+        "toe": "us-ir-1944",
         "x": 26125,
         "y": 49875,
         "facing": 180,
@@ -1120,7 +1128,7 @@
       {
         "id": "us-1-18",
         "side": "us",
-        "toe": "infantry_regiment",
+        "toe": "us-ir-1944",
         "x": 26125,
         "y": 49875,
         "facing": 180,
@@ -1132,7 +1140,7 @@
       {
         "id": "us-1-16",
         "side": "us",
-        "toe": "infantry_regiment",
+        "toe": "us-ir-1944",
         "x": 26125,
         "y": 49875,
         "facing": 180,
@@ -1144,7 +1152,7 @@
       {
         "id": "us-7-ccb",
         "side": "us",
-        "toe": "armored_task_force",
+        "toe": "us-cc-1944",
         "x": 125,
         "y": 14375,
         "facing": 90,
@@ -1156,7 +1164,7 @@
       {
         "id": "us-7-arty",
         "side": "us",
-        "toe": "artillery_group",
+        "toe": "us-armd-divarty-1944",
         "x": 125,
         "y": 14375,
         "facing": 90,
@@ -1167,7 +1175,7 @@
       {
         "id": "us-7-ccr",
         "side": "us",
-        "toe": "armored_task_force",
+        "toe": "us-cc-1944",
         "x": 125,
         "y": 14375,
         "facing": 90,
@@ -1179,7 +1187,7 @@
       {
         "id": "us-7-cca",
         "side": "us",
-        "toe": "armored_task_force",
+        "toe": "us-cc-1944",
         "x": 125,
         "y": 14375,
         "facing": 90,
@@ -1191,7 +1199,7 @@
       {
         "id": "us-30-120",
         "side": "us",
-        "toe": "infantry_regiment",
+        "toe": "us-ir-1944",
         "x": 26125,
         "y": 49875,
         "facing": 180,
@@ -1203,7 +1211,7 @@
       {
         "id": "us-30-117",
         "side": "us",
-        "toe": "infantry_regiment",
+        "toe": "us-ir-1944",
         "x": 125,
         "y": 34375,
         "facing": 120,
@@ -1215,7 +1223,7 @@
       {
         "id": "us-30-119",
         "side": "us",
-        "toe": "infantry_regiment",
+        "toe": "us-ir-1944",
         "x": 125,
         "y": 34375,
         "facing": 120,
@@ -1227,7 +1235,7 @@
       {
         "id": "us-30-arty",
         "side": "us",
-        "toe": "artillery_group",
+        "toe": "us-divarty-1944",
         "x": 125,
         "y": 34375,
         "facing": 120,
@@ -1238,7 +1246,7 @@
       {
         "id": "us-3-ccb",
         "side": "us",
-        "toe": "armored_task_force",
+        "toe": "us-cc-1944",
         "x": 125,
         "y": 34375,
         "facing": 150,
@@ -1250,7 +1258,7 @@
       {
         "id": "us-82-504",
         "side": "us",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "x": 125,
         "y": 25625,
         "facing": 90,
@@ -1262,7 +1270,7 @@
       {
         "id": "us-82-505",
         "side": "us",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "x": 125,
         "y": 25625,
         "facing": 90,
@@ -1274,7 +1282,7 @@
       {
         "id": "us-82-508",
         "side": "us",
-        "toe": "airborne_regiment",
+        "toe": "us-pir-1944",
         "x": 125,
         "y": 14375,
         "facing": 90,
@@ -1286,7 +1294,7 @@
       {
         "id": "us-82-325",
         "side": "us",
-        "toe": "glider_infantry_regiment",
+        "toe": "us-gir-1944",
         "x": 125,
         "y": 25625,
         "facing": 90,
@@ -1301,7 +1309,7 @@
     {
       "id": "us-38cav",
       "side": "us",
-      "toe": "recon_squadron",
+      "toe": "us-cav-recon-sqdn-1944",
       "x": 36875,
       "y": 42875,
       "facing": 90,
@@ -1313,7 +1321,7 @@
     {
       "id": "us-99-395",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 40125,
       "y": 39375,
       "facing": 90,
@@ -1325,7 +1333,7 @@
     {
       "id": "us-99-393",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 43875,
       "y": 31625,
       "facing": 90,
@@ -1337,7 +1345,7 @@
     {
       "id": "us-2-9",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 42125,
       "y": 39125,
       "facing": 60,
@@ -1348,7 +1356,7 @@
     {
       "id": "us-2-38",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 41375,
       "y": 38125,
       "facing": 60,
@@ -1359,7 +1367,7 @@
     {
       "id": "us-2-23",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 38625,
       "y": 32625,
       "facing": 90,
@@ -1371,7 +1379,7 @@
     {
       "id": "us-741-tk",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-tank-bn-1944",
       "x": 37875,
       "y": 30875,
       "facing": 90,
@@ -1383,7 +1391,7 @@
     {
       "id": "us-644-td",
       "side": "us",
-      "toe": "tank_destroyer_battalion",
+      "toe": "us-td-bn-m10",
       "x": 39625,
       "y": 31875,
       "facing": 90,
@@ -1394,7 +1402,7 @@
     {
       "id": "us-2id-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-divarty-1944",
       "x": 35125,
       "y": 35125,
       "facing": 90,
@@ -1404,7 +1412,7 @@
     {
       "id": "us-99id-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-divarty-1944",
       "x": 36625,
       "y": 33125,
       "facing": 90,
@@ -1414,7 +1422,7 @@
     {
       "id": "us-99-394",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 42375,
       "y": 26625,
       "facing": 90,
@@ -1426,7 +1434,7 @@
     {
       "id": "us-v-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-divarty-1944",
       "x": 31375,
       "y": 31375,
       "facing": 90,
@@ -1436,7 +1444,7 @@
     {
       "id": "us-ccb9",
       "side": "us",
-      "toe": "armor_combat_command",
+      "toe": "us-cc-1944",
       "x": 28875,
       "y": 27875,
       "facing": 180,
@@ -1447,7 +1455,7 @@
     {
       "id": "us-291eng",
       "side": "us",
-      "toe": "engineer_battalion",
+      "toe": "us-ecb-1944",
       "x": 21625,
       "y": 29875,
       "facing": 90,
@@ -1460,7 +1468,7 @@
     {
       "id": "us-14cav-18",
       "side": "us",
-      "toe": "recon_squadron",
+      "toe": "us-cav-recon-sqdn-1944",
       "x": 43625,
       "y": 19875,
       "facing": 90,
@@ -1472,7 +1480,7 @@
     {
       "id": "us-14cav-32",
       "side": "us",
-      "toe": "recon_squadron",
+      "toe": "us-cav-recon-sqdn-1944",
       "x": 28625,
       "y": 20875,
       "facing": 90,
@@ -1484,7 +1492,7 @@
     {
       "id": "us-106-422",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 44875,
       "y": 16875,
       "facing": 90,
@@ -1496,7 +1504,7 @@
     {
       "id": "us-106-423",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 44375,
       "y": 11875,
       "facing": 90,
@@ -1508,7 +1516,7 @@
     {
       "id": "us-106-424",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 34875,
       "y": 7875,
       "facing": 90,
@@ -1520,7 +1528,7 @@
     {
       "id": "us-106-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-divarty-1944",
       "x": 33625,
       "y": 14625,
       "facing": 90,
@@ -1530,7 +1538,7 @@
     {
       "id": "us-168eng",
       "side": "us",
-      "toe": "engineer_battalion",
+      "toe": "us-ecb-1944",
       "x": 28875,
       "y": 14125,
       "facing": 90,
@@ -1543,7 +1551,7 @@
     {
       "id": "de-326-751",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 39875,
       "y": 44875,
       "facing": 270,
@@ -1553,7 +1561,7 @@
     {
       "id": "de-326-752",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 40125,
       "y": 42125,
       "facing": 270,
@@ -1563,7 +1571,7 @@
     {
       "id": "de-326-753",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 40875,
       "y": 38875,
       "facing": 270,
@@ -1573,7 +1581,7 @@
     {
       "id": "de-272-980",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 38875,
       "y": 48875,
       "facing": 200,
@@ -1583,7 +1591,7 @@
     {
       "id": "de-67-arty",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 44375,
       "y": 46375,
       "facing": 270,
@@ -1593,7 +1601,7 @@
     {
       "id": "de-277-989",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 47125,
       "y": 33625,
       "facing": 250,
@@ -1603,7 +1611,7 @@
     {
       "id": "de-277-990",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 46875,
       "y": 30625,
       "facing": 270,
@@ -1613,7 +1621,7 @@
     {
       "id": "de-277-991",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 47375,
       "y": 29375,
       "facing": 280,
@@ -1623,7 +1631,7 @@
     {
       "id": "de-12vg-27",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 46125,
       "y": 26875,
       "facing": 270,
@@ -1633,7 +1641,7 @@
     {
       "id": "de-12vg-48",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 46625,
       "y": 24875,
       "facing": 270,
@@ -1643,7 +1651,7 @@
     {
       "id": "de-12vg-89",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 48875,
       "y": 26625,
       "facing": 270,
@@ -1653,7 +1661,7 @@
     {
       "id": "de-3fj-5",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-fjr-1944",
       "x": 45375,
       "y": 23125,
       "facing": 270,
@@ -1664,7 +1672,7 @@
     {
       "id": "de-3fj-9",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-fjr-1944",
       "x": 45875,
       "y": 24625,
       "facing": 270,
@@ -1675,7 +1683,7 @@
     {
       "id": "de-3fj-8",
       "side": "de",
-      "toe": "infantry_regiment",
+      "toe": "de-fjr-1944",
       "x": 47125,
       "y": 19875,
       "facing": 270,
@@ -1686,7 +1694,7 @@
     {
       "id": "de-1ss-arty",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 52375,
       "y": 25125,
       "facing": 270,
@@ -1696,7 +1704,7 @@
     {
       "id": "de-1ss-peiper",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1944",
       "x": 51875,
       "y": 24625,
       "facing": 270,
@@ -1707,7 +1715,7 @@
     {
       "id": "de-1ss-hansen",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 52875,
       "y": 22625,
       "facing": 270,
@@ -1718,7 +1726,7 @@
     {
       "id": "de-1ss-sandig",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 56625,
       "y": 20625,
       "facing": 270,
@@ -1729,7 +1737,7 @@
     {
       "id": "de-1ss-knittel",
       "side": "de",
-      "toe": "recon_squadron",
+      "toe": "de-pz-aa-1944",
       "x": 55625,
       "y": 22125,
       "facing": 270,
@@ -1740,7 +1748,7 @@
     {
       "id": "de-12ss-pzr",
       "side": "de",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1944",
       "x": 53375,
       "y": 31375,
       "facing": 270,
@@ -1751,7 +1759,7 @@
     {
       "id": "de-12ss-25",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 53875,
       "y": 33375,
       "facing": 270,
@@ -1762,7 +1770,7 @@
     {
       "id": "de-12ss-26",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 54375,
       "y": 29875,
       "facing": 270,
@@ -1773,7 +1781,7 @@
     {
       "id": "de-12ss-jg",
       "side": "de",
-      "toe": "tank_destroyer_battalion",
+      "toe": "de-jgpz-abt-1944",
       "x": 54875,
       "y": 34875,
       "facing": 270,
@@ -1784,7 +1792,7 @@
     {
       "id": "de-18-294",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 43125,
       "y": 19625,
       "facing": 250,
@@ -1794,7 +1802,7 @@
     {
       "id": "de-18-295",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 48625,
       "y": 16375,
       "facing": 250,
@@ -1804,7 +1812,7 @@
     {
       "id": "de-18-293",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 43375,
       "y": 7875,
       "facing": 290,
@@ -1814,7 +1822,7 @@
     {
       "id": "de-62-164",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 37375,
       "y": 5875,
       "facing": 300,
@@ -1824,7 +1832,7 @@
     {
       "id": "de-62-183",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 37875,
       "y": 3375,
       "facing": 300,
@@ -1834,7 +1842,7 @@
     {
       "id": "de-62-190",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 35875,
       "y": 1875,
       "facing": 320,
@@ -1844,7 +1852,7 @@
     {
       "id": "de-66-arty",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 51125,
       "y": 7375,
       "facing": 270,
@@ -2295,7 +2303,101 @@
         "us-82-504": "us_airborne_regiment_1944",
         "us-82-505": "us_airborne_regiment_1944",
         "us-82-508": "us_airborne_regiment_1944",
-        "us-82-325": "us_glider_infantry_regiment_1944"
+        "us-82-325": "us_glider_infantry_regiment_1944",
+        "us-38cav": "recon_squadron",
+        "us-644-td": "tank_destroyer_battalion",
+        "us-2id-arty": "artillery_group",
+        "us-99id-arty": "artillery_group",
+        "us-v-arty": "artillery_group",
+        "us-ccb9": "armor_combat_command",
+        "us-291eng": "engineer_battalion",
+        "us-14cav-18": "recon_squadron",
+        "us-14cav-32": "recon_squadron",
+        "us-106-arty": "artillery_group",
+        "us-168eng": "engineer_battalion",
+        "de-67-arty": "artillery_group",
+        "de-3fj-5": "infantry_regiment",
+        "de-3fj-9": "infantry_regiment",
+        "de-3fj-8": "infantry_regiment",
+        "de-1ss-arty": "artillery_group",
+        "de-1ss-knittel": "recon_squadron",
+        "de-12ss-jg": "tank_destroyer_battalion",
+        "de-66-arty": "artillery_group",
+        "us-7-arty": "artillery_group",
+        "us-30-arty": "artillery_group"
+      }
+    },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "us-38cav": "recon_squadron",
+        "us-99-395": "infantry_regiment",
+        "us-99-393": "infantry_regiment",
+        "us-2-9": "infantry_regiment",
+        "us-2-38": "infantry_regiment",
+        "us-2-23": "infantry_regiment",
+        "us-741-tk": "armored_task_force",
+        "us-644-td": "tank_destroyer_battalion",
+        "us-2id-arty": "artillery_group",
+        "us-99id-arty": "artillery_group",
+        "us-99-394": "infantry_regiment",
+        "us-v-arty": "artillery_group",
+        "us-ccb9": "armor_combat_command",
+        "us-291eng": "engineer_battalion",
+        "us-14cav-18": "recon_squadron",
+        "us-14cav-32": "recon_squadron",
+        "us-106-422": "infantry_regiment",
+        "us-106-423": "infantry_regiment",
+        "us-106-424": "infantry_regiment",
+        "us-106-arty": "artillery_group",
+        "us-168eng": "engineer_battalion",
+        "de-326-751": "volksgrenadier_regiment",
+        "de-326-752": "volksgrenadier_regiment",
+        "de-326-753": "volksgrenadier_regiment",
+        "de-272-980": "volksgrenadier_regiment",
+        "de-67-arty": "artillery_group",
+        "de-277-989": "volksgrenadier_regiment",
+        "de-277-990": "volksgrenadier_regiment",
+        "de-277-991": "volksgrenadier_regiment",
+        "de-12vg-27": "volksgrenadier_regiment",
+        "de-12vg-48": "volksgrenadier_regiment",
+        "de-12vg-89": "volksgrenadier_regiment",
+        "de-3fj-5": "infantry_regiment",
+        "de-3fj-9": "infantry_regiment",
+        "de-3fj-8": "infantry_regiment",
+        "de-1ss-arty": "artillery_group",
+        "de-1ss-peiper": "panzer_regiment",
+        "de-1ss-hansen": "panzergrenadier_regiment",
+        "de-1ss-sandig": "panzergrenadier_regiment",
+        "de-1ss-knittel": "recon_squadron",
+        "de-12ss-pzr": "panzer_regiment",
+        "de-12ss-25": "panzergrenadier_regiment",
+        "de-12ss-26": "panzergrenadier_regiment",
+        "de-12ss-jg": "tank_destroyer_battalion",
+        "de-18-294": "volksgrenadier_regiment",
+        "de-18-295": "volksgrenadier_regiment",
+        "de-18-293": "volksgrenadier_regiment",
+        "de-62-164": "volksgrenadier_regiment",
+        "de-62-183": "volksgrenadier_regiment",
+        "de-62-190": "volksgrenadier_regiment",
+        "de-66-arty": "artillery_group",
+        "us-1-26": "infantry_regiment",
+        "us-1-18": "infantry_regiment",
+        "us-1-16": "infantry_regiment",
+        "us-7-ccb": "armored_task_force",
+        "us-7-arty": "artillery_group",
+        "us-7-ccr": "armored_task_force",
+        "us-7-cca": "armored_task_force",
+        "us-30-120": "infantry_regiment",
+        "us-30-117": "infantry_regiment",
+        "us-30-119": "infantry_regiment",
+        "us-30-arty": "artillery_group",
+        "us-3-ccb": "armored_task_force",
+        "us-82-504": "airborne_regiment",
+        "us-82-505": "airborne_regiment",
+        "us-82-508": "airborne_regiment",
+        "us-82-325": "glider_infantry_regiment"
       }
     }
   },

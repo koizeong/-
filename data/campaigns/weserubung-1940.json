@@ -651,7 +651,7 @@
       "units": [
         {
           "id": "de-navy-1",
-          "toe": "infantry_battalion",
+          "toe": "de-ir-bn-1939",
           "training": "green",
           "strength": 0.8
         }

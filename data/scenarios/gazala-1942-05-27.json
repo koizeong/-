@@ -6,8 +6,18 @@
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",
-    "weapons": "ww1-korea-generic",
-    "toe": "ww1-korea-generic"
+    "weapons": [
+      "ww1-korea-generic",
+      "de",
+      "it",
+      "uk"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "de",
+      "it",
+      "uk"
+    ]
   },
   "sides": [
     {
@@ -611,7 +621,7 @@
       {
         "id": "br-10ib",
         "side": "br",
-        "toe": "infantry_regiment",
+        "toe": "uk-inf-bde-1942",
         "x": 67750,
         "y": 60750,
         "facing": 240,
@@ -623,7 +633,7 @@
       {
         "id": "br-2sa-6",
         "side": "br",
-        "toe": "infantry_regiment",
+        "toe": "uk-inf-bde-1942",
         "x": 67750,
         "y": 39750,
         "facing": 270,
@@ -638,7 +648,7 @@
     {
       "id": "ax-15pz-pz8",
       "side": "ax",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1942",
       "x": 35250,
       "y": 5750,
       "facing": 30,
@@ -649,7 +659,7 @@
     {
       "id": "ax-15pz-sr115",
       "side": "ax",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-schuetzen-regt-1942",
       "x": 34250,
       "y": 3750,
       "facing": 30,
@@ -660,7 +670,7 @@
     {
       "id": "ax-15pz-arty",
       "side": "ax",
-      "toe": "artillery_battalion",
+      "toe": "de-pz-art-regt-1942",
       "x": 33250,
       "y": 2750,
       "facing": 30,
@@ -670,7 +680,7 @@
     {
       "id": "ax-15pz-recon",
       "side": "ax",
-      "toe": "recon_squadron",
+      "toe": "de-aa-1942",
       "x": 37750,
       "y": 7250,
       "facing": 30,
@@ -681,7 +691,7 @@
     {
       "id": "ax-21pz-pz5",
       "side": "ax",
-      "toe": "panzer_regiment",
+      "toe": "de-pz-regt-1942",
       "x": 31750,
       "y": 5250,
       "facing": 20,
@@ -692,7 +702,7 @@
     {
       "id": "ax-21pz-sr104",
       "side": "ax",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-schuetzen-regt-1942",
       "x": 30750,
       "y": 3250,
       "facing": 20,
@@ -703,7 +713,7 @@
     {
       "id": "ax-21pz-arty",
       "side": "ax",
-      "toe": "artillery_battalion",
+      "toe": "de-pz-art-regt-1942",
       "x": 29750,
       "y": 2250,
       "facing": 20,
@@ -713,7 +723,7 @@
     {
       "id": "ax-21pz-recon",
       "side": "ax",
-      "toe": "recon_squadron",
+      "toe": "de-aa-1942",
       "x": 33250,
       "y": 8250,
       "facing": 20,
@@ -724,7 +734,7 @@
     {
       "id": "ax-ariete-132a",
       "side": "ax",
-      "toe": "tank_battalion",
+      "toe": "it-m13-bn-1941",
       "x": 26750,
       "y": 8250,
       "facing": 330,
@@ -735,7 +745,7 @@
     {
       "id": "ax-ariete-132b",
       "side": "ax",
-      "toe": "tank_battalion",
+      "toe": "it-m13-bn-1941",
       "x": 28250,
       "y": 5750,
       "facing": 330,
@@ -746,7 +756,7 @@
     {
       "id": "ax-ariete-8b",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 27750,
       "y": 4250,
       "facing": 330,
@@ -757,7 +767,7 @@
     {
       "id": "ax-ariete-arty",
       "side": "ax",
-      "toe": "artillery_battalion",
+      "toe": "it-art-regt-1942",
       "x": 28750,
       "y": 2750,
       "facing": 330,
@@ -767,7 +777,7 @@
     {
       "id": "ax-trieste-65",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 14250,
       "y": 37750,
       "facing": 90,
@@ -778,7 +788,7 @@
     {
       "id": "ax-trieste-66",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 14250,
       "y": 34750,
       "facing": 90,
@@ -789,7 +799,7 @@
     {
       "id": "ax-trieste-tk",
       "side": "ax",
-      "toe": "tank_battalion",
+      "toe": "it-m13-bn-1941",
       "x": 12750,
       "y": 36250,
       "facing": 90,
@@ -800,7 +810,7 @@
     {
       "id": "ax-trieste-arty",
       "side": "ax",
-      "toe": "artillery_battalion",
+      "toe": "it-art-regt-1942",
       "x": 11750,
       "y": 36750,
       "facing": 90,
@@ -810,7 +820,7 @@
     {
       "id": "ax-90-155",
       "side": "ax",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-schuetzen-regt-1942",
       "x": 40250,
       "y": 8250,
       "facing": 30,
@@ -822,7 +832,7 @@
     {
       "id": "ax-90-200",
       "side": "ax",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-schuetzen-regt-1942",
       "x": 42750,
       "y": 7750,
       "facing": 30,
@@ -834,7 +844,7 @@
     {
       "id": "ax-90-361",
       "side": "ax",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-schuetzen-regt-1942",
       "x": 37750,
       "y": 7250,
       "facing": 30,
@@ -846,7 +856,7 @@
     {
       "id": "ax-90-580",
       "side": "ax",
-      "toe": "recon_squadron",
+      "toe": "de-aa-1942",
       "x": 45750,
       "y": 10250,
       "facing": 30,
@@ -857,7 +867,7 @@
     {
       "id": "ax-90-arty",
       "side": "ax",
-      "toe": "artillery_battalion",
+      "toe": "de-pz-art-regt-1942",
       "x": 39750,
       "y": 5750,
       "facing": 30,
@@ -867,7 +877,7 @@
     {
       "id": "ax-sabratha-85",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 4250,
       "y": 64750,
       "facing": 90,
@@ -879,7 +889,7 @@
     {
       "id": "ax-sabratha-86",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 3750,
       "y": 60750,
       "facing": 90,
@@ -891,7 +901,7 @@
     {
       "id": "ax-trento-61",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 7250,
       "y": 56750,
       "facing": 90,
@@ -903,7 +913,7 @@
     {
       "id": "ax-trento-62",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 7250,
       "y": 52750,
       "facing": 90,
@@ -915,7 +925,7 @@
     {
       "id": "ax-15rb",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "de-schuetzen-regt-1942",
       "x": 9750,
       "y": 49750,
       "facing": 90,
@@ -926,7 +936,7 @@
     {
       "id": "ax-brescia-19",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 10750,
       "y": 43750,
       "facing": 90,
@@ -938,7 +948,7 @@
     {
       "id": "ax-brescia-20",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 11250,
       "y": 40750,
       "facing": 90,
@@ -950,7 +960,7 @@
     {
       "id": "ax-pavia-27",
       "side": "ax",
-      "toe": "infantry_regiment",
+      "toe": "it-ir-1940",
       "x": 11250,
       "y": 30750,
       "facing": 80,
@@ -962,7 +972,7 @@
     {
       "id": "ax-x-arty",
       "side": "ax",
-      "toe": "artillery_group",
+      "toe": "it-art-regt-1942",
       "x": 5750,
       "y": 49250,
       "facing": 90,
@@ -972,7 +982,7 @@
     {
       "id": "ax-cruwell-arty",
       "side": "ax",
-      "toe": "artillery_group",
+      "toe": "it-art-regt-1942",
       "x": 250,
       "y": 63250,
       "facing": 90,
@@ -982,7 +992,7 @@
     {
       "id": "br-1sa-3",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 9250,
       "y": 64250,
       "facing": 270,
@@ -994,7 +1004,7 @@
     {
       "id": "br-1sa-2",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 9750,
       "y": 60750,
       "facing": 270,
@@ -1006,7 +1016,7 @@
     {
       "id": "br-1sa-1",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 12250,
       "y": 54250,
       "facing": 270,
@@ -1018,7 +1028,7 @@
     {
       "id": "br-50-69",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 14750,
       "y": 49250,
       "facing": 270,
@@ -1030,7 +1040,7 @@
     {
       "id": "br-50-151",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 15750,
       "y": 44750,
       "facing": 270,
@@ -1042,7 +1052,7 @@
     {
       "id": "br-1sa-arty",
       "side": "br",
-      "toe": "artillery_group",
+      "toe": "uk-divarty-25pdr",
       "x": 14250,
       "y": 62250,
       "facing": 270,
@@ -1052,7 +1062,7 @@
     {
       "id": "br-50-arty",
       "side": "br",
-      "toe": "artillery_group",
+      "toe": "uk-divarty-25pdr",
       "x": 19750,
       "y": 49250,
       "facing": 270,
@@ -1062,7 +1072,7 @@
     {
       "id": "br-50-150",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 17750,
       "y": 36750,
       "facing": 270,
@@ -1074,7 +1084,7 @@
     {
       "id": "br-1atb",
       "side": "br",
-      "toe": "armored_task_force",
+      "toe": "uk-army-tank-bde-1942",
       "x": 21750,
       "y": 44750,
       "facing": 270,
@@ -1086,7 +1096,7 @@
     {
       "id": "br-32atb",
       "side": "br",
-      "toe": "armored_task_force",
+      "toe": "uk-army-tank-bde-1942",
       "x": 46250,
       "y": 59750,
       "facing": 240,
@@ -1098,7 +1108,7 @@
     {
       "id": "br-xiii-arty",
       "side": "br",
-      "toe": "artillery_group",
+      "toe": "uk-divarty-25pdr",
       "x": 35250,
       "y": 46250,
       "facing": 240,
@@ -1108,7 +1118,7 @@
     {
       "id": "br-1ad-2ab",
       "side": "br",
-      "toe": "armor_combat_command",
+      "toe": "uk-armd-bde-1942",
       "x": 42750,
       "y": 54750,
       "facing": 200,
@@ -1120,7 +1130,7 @@
     {
       "id": "br-1ad-22ab",
       "side": "br",
-      "toe": "armor_combat_command",
+      "toe": "uk-armd-bde-1942",
       "x": 34250,
       "y": 40750,
       "facing": 200,
@@ -1132,7 +1142,7 @@
     {
       "id": "br-1ad-201",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-motor-bde-1942",
       "x": 39750,
       "y": 52750,
       "facing": 210,
@@ -1144,7 +1154,7 @@
     {
       "id": "br-1ad-arty",
       "side": "br",
-      "toe": "artillery_group",
+      "toe": "uk-divarty-25pdr",
       "x": 43750,
       "y": 51750,
       "facing": 210,
@@ -1154,7 +1164,7 @@
     {
       "id": "br-7ad-4ab",
       "side": "br",
-      "toe": "armor_combat_command",
+      "toe": "uk-armd-bde-1942",
       "x": 52750,
       "y": 20750,
       "facing": 210,
@@ -1166,7 +1176,7 @@
     {
       "id": "br-7ad-7mb",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-motor-bde-1942",
       "x": 37750,
       "y": 13250,
       "facing": 210,
@@ -1178,7 +1188,7 @@
     {
       "id": "br-3imb",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-motor-bde-1942",
       "x": 29750,
       "y": 7750,
       "facing": 210,
@@ -1190,7 +1200,7 @@
     {
       "id": "br-1ff",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 22750,
       "y": 10250,
       "facing": 180,
@@ -1202,7 +1212,7 @@
     {
       "id": "br-29ib",
       "side": "br",
-      "toe": "infantry_regiment",
+      "toe": "uk-inf-bde-1942",
       "x": 56750,
       "y": 17750,
       "facing": 240,
@@ -1214,7 +1224,7 @@
     {
       "id": "br-adem",
       "side": "br",
-      "toe": "infantry_battalion",
+      "toe": "uk-inf-bn-1941",
       "x": 64250,
       "y": 39750,
       "facing": 240,
@@ -1226,7 +1236,7 @@
     {
       "id": "br-7ad-arty",
       "side": "br",
-      "toe": "artillery_group",
+      "toe": "uk-divarty-25pdr",
       "x": 57750,
       "y": 22750,
       "facing": 210,
@@ -1617,5 +1627,68 @@
       "formationId": "br-50-north",
       "note": "第50師団長"
     }
-  ]
+  ],
+  "presets": {
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "ax-15pz-pz8": "panzer_regiment",
+        "ax-15pz-sr115": "panzergrenadier_regiment",
+        "ax-15pz-arty": "artillery_battalion",
+        "ax-15pz-recon": "recon_squadron",
+        "ax-21pz-pz5": "panzer_regiment",
+        "ax-21pz-sr104": "panzergrenadier_regiment",
+        "ax-21pz-arty": "artillery_battalion",
+        "ax-21pz-recon": "recon_squadron",
+        "ax-ariete-132a": "tank_battalion",
+        "ax-ariete-132b": "tank_battalion",
+        "ax-ariete-8b": "infantry_regiment",
+        "ax-ariete-arty": "artillery_battalion",
+        "ax-trieste-65": "infantry_regiment",
+        "ax-trieste-66": "infantry_regiment",
+        "ax-trieste-tk": "tank_battalion",
+        "ax-trieste-arty": "artillery_battalion",
+        "ax-90-155": "panzergrenadier_regiment",
+        "ax-90-200": "panzergrenadier_regiment",
+        "ax-90-361": "panzergrenadier_regiment",
+        "ax-90-580": "recon_squadron",
+        "ax-90-arty": "artillery_battalion",
+        "ax-sabratha-85": "infantry_regiment",
+        "ax-sabratha-86": "infantry_regiment",
+        "ax-trento-61": "infantry_regiment",
+        "ax-trento-62": "infantry_regiment",
+        "ax-15rb": "infantry_regiment",
+        "ax-brescia-19": "infantry_regiment",
+        "ax-brescia-20": "infantry_regiment",
+        "ax-pavia-27": "infantry_regiment",
+        "ax-x-arty": "artillery_group",
+        "ax-cruwell-arty": "artillery_group",
+        "br-1sa-3": "infantry_regiment",
+        "br-1sa-2": "infantry_regiment",
+        "br-1sa-1": "infantry_regiment",
+        "br-50-69": "infantry_regiment",
+        "br-50-151": "infantry_regiment",
+        "br-1sa-arty": "artillery_group",
+        "br-50-arty": "artillery_group",
+        "br-50-150": "infantry_regiment",
+        "br-1atb": "armored_task_force",
+        "br-32atb": "armored_task_force",
+        "br-xiii-arty": "artillery_group",
+        "br-1ad-2ab": "armor_combat_command",
+        "br-1ad-22ab": "armor_combat_command",
+        "br-1ad-201": "infantry_regiment",
+        "br-1ad-arty": "artillery_group",
+        "br-7ad-4ab": "armor_combat_command",
+        "br-7ad-7mb": "infantry_regiment",
+        "br-3imb": "infantry_regiment",
+        "br-1ff": "infantry_regiment",
+        "br-29ib": "infantry_regiment",
+        "br-adem": "infantry_battalion",
+        "br-7ad-arty": "artillery_group",
+        "br-10ib": "infantry_regiment",
+        "br-2sa-6": "infantry_regiment"
+      }
+    }
+  }
 }

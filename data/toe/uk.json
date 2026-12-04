@@ -1115,6 +1115,1387 @@
           "armored"
         ]
       }
+    },
+    "uk-para-bn-1944": {
+      "name": "落下傘大隊(英1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 29.55,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 80
+            },
+            {
+              "item": "uk-sten",
+              "count": 40
+            },
+            {
+              "item": "uk-vickers",
+              "count": 4
+            },
+            {
+              "item": "uk-mortar3in",
+              "count": 8
+            },
+            {
+              "item": "uk-piat",
+              "count": 1
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "ライフル中隊",
+          "count": 3,
+          "personnel": 124,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 80
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            },
+            {
+              "item": "uk-bren",
+              "count": 9
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            },
+            {
+              "item": "uk-piat",
+              "count": 3
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "工兵・信号など",
+          "count": 1,
+          "personnel": 101,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 70
+            },
+            {
+              "item": "uk-sten",
+              "count": 25
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "uk-para-bde-1944": {
+      "name": "落下傘旅団(英1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 1800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 100.5,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "旅団本部・防衛小隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 80
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            }
+          ],
+          "group": "旅団本部"
+        },
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 3,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 80
+            },
+            {
+              "item": "uk-sten",
+              "count": 40
+            },
+            {
+              "item": "uk-vickers",
+              "count": 4
+            },
+            {
+              "item": "uk-mortar3in",
+              "count": 8
+            },
+            {
+              "item": "uk-piat",
+              "count": 1
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "ライフル中隊",
+          "count": 9,
+          "personnel": 124,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 80
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            },
+            {
+              "item": "uk-bren",
+              "count": 9
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            },
+            {
+              "item": "uk-piat",
+              "count": 3
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "工兵・信号など",
+          "count": 3,
+          "personnel": 101,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 70
+            },
+            {
+              "item": "uk-sten",
+              "count": 25
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "uk-airlanding-bn-1944": {
+      "name": "空輸大隊(英1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 1800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 46.48,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 100
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "ライフル中隊",
+          "count": 4,
+          "personnel": 136,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 90
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            },
+            {
+              "item": "uk-bren",
+              "count": 12
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 4
+            },
+            {
+              "item": "uk-piat",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "支援中隊(迫撃砲・機関銃・対戦車)",
+          "count": 1,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 120
+            },
+            {
+              "item": "uk-sten",
+              "count": 20
+            },
+            {
+              "item": "uk-mortar3in",
+              "count": 8
+            },
+            {
+              "item": "uk-vickers",
+              "count": 4
+            },
+            {
+              "item": "uk-6pdr",
+              "count": 8
+            },
+            {
+              "item": "uk-jeep",
+              "count": 16
+            }
+          ],
+          "group": "支援中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "glider"
+        ]
+      }
+    },
+    "uk-airlanding-bde-1944": {
+      "name": "空輸旅団(英1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 1800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 141.84,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "旅団本部・防衛小隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 80
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            }
+          ],
+          "group": "旅団本部"
+        },
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 3,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 100
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "ライフル中隊",
+          "count": 12,
+          "personnel": 136,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 90
+            },
+            {
+              "item": "uk-sten",
+              "count": 30
+            },
+            {
+              "item": "uk-bren",
+              "count": 12
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 4
+            },
+            {
+              "item": "uk-piat",
+              "count": 4
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "支援中隊(迫撃砲・機関銃・対戦車)",
+          "count": 3,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 120
+            },
+            {
+              "item": "uk-sten",
+              "count": 20
+            },
+            {
+              "item": "uk-mortar3in",
+              "count": 8
+            },
+            {
+              "item": "uk-vickers",
+              "count": 4
+            },
+            {
+              "item": "uk-6pdr",
+              "count": 8
+            },
+            {
+              "item": "uk-jeep",
+              "count": 16
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": [
+          "glider"
+        ]
+      }
+    },
+    "uk-ab-recon-sqn-1944": {
+      "name": "空挺偵察中隊(ジープ・英1944)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 12.48,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "偵察隊(ジープ)",
+          "count": 2,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 40
+            },
+            {
+              "item": "uk-sten",
+              "count": 40
+            },
+            {
+              "item": "uk-vickers-k",
+              "count": 30
+            },
+            {
+              "item": "uk-bren",
+              "count": 4
+            },
+            {
+              "item": "uk-piat",
+              "count": 2
+            },
+            {
+              "item": "uk-jeep",
+              "count": 15
+            }
+          ],
+          "group": "隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "uk-ab-lt-regt-1944": {
+      "name": "空輸軽砲兵連隊(75mm パック・英1944)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 229.81,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "連隊本部・観測",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 70
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "砲兵中隊(75mm パック)",
+          "count": 3,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 90
+            },
+            {
+              "item": "uk-bren",
+              "count": 2
+            },
+            {
+              "item": "uk-75-pack",
+              "count": 8
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "uk-guards-group-1944": {
+      "name": "近衛の戦闘群(機甲連隊+歩兵大隊・英1944)",
+      "branch": "armor",
+      "armorRatio": 0.6,
+      "frontageM": 1200,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 64.93,
+        "fuelCapacityT": 30,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-sherman5",
+              "count": 4
+            }
+          ],
+          "group": "機甲連隊"
+        },
+        {
+          "name": "戦車中隊(シャーマン V・ファイアフライ)",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "uk-sherman5",
+              "count": 12
+            },
+            {
+              "item": "uk-firefly",
+              "count": 4
+            }
+          ],
+          "group": "機甲連隊"
+        },
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 90
+            },
+            {
+              "item": "uk-sten",
+              "count": 15
+            },
+            {
+              "item": "uk-bren",
+              "count": 2
+            }
+          ],
+          "group": "歩兵大隊"
+        },
+        {
+          "name": "ライフル中隊",
+          "count": 4,
+          "personnel": 125,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 95
+            },
+            {
+              "item": "uk-sten",
+              "count": 15
+            },
+            {
+              "item": "uk-bren",
+              "count": 9
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            },
+            {
+              "item": "uk-piat",
+              "count": 3
+            }
+          ],
+          "group": "歩兵大隊"
+        },
+        {
+          "name": "迫撃砲小隊",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 30
+            },
+            {
+              "item": "uk-mortar3in",
+              "count": 6
+            },
+            {
+              "item": "uk-carrier",
+              "count": 7
+            }
+          ],
+          "group": "歩兵大隊"
+        },
+        {
+          "name": "キャリア小隊",
+          "count": 1,
+          "personnel": 64,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 40
+            },
+            {
+              "item": "uk-sten",
+              "count": 13
+            },
+            {
+              "item": "uk-bren",
+              "count": 13
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 4
+            },
+            {
+              "item": "uk-carrier",
+              "count": 13
+            }
+          ],
+          "group": "歩兵大隊"
+        },
+        {
+          "name": "対戦車小隊(6ポンド砲)",
+          "count": 1,
+          "personnel": 55,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 45
+            },
+            {
+              "item": "uk-6pdr",
+              "count": 6
+            },
+            {
+              "item": "uk-carrier",
+              "count": 6
+            }
+          ],
+          "group": "歩兵大隊"
+        },
+        {
+          "name": "工兵小隊",
+          "count": 1,
+          "personnel": 22,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 20
+            }
+          ],
+          "engineer": true,
+          "group": "歩兵大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": []
+      }
+    },
+    "uk-ac-regt-1944": {
+      "name": "機甲車連隊(ダイムラー・英1944)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 34.97,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 40
+            },
+            {
+              "item": "uk-daimler-ac",
+              "count": 2
+            },
+            {
+              "item": "uk-dingo",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "装甲車中隊",
+          "count": 4,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 60
+            },
+            {
+              "item": "uk-sten",
+              "count": 20
+            },
+            {
+              "item": "uk-bren",
+              "count": 6
+            },
+            {
+              "item": "uk-daimler-ac",
+              "count": 5
+            },
+            {
+              "item": "uk-dingo",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "uk-divarty-25pdr": {
+      "name": "師団砲兵(野砲連隊3・25ポンド砲・英)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 1000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 953.45,
+        "fuelCapacityT": 25,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "砲兵司令部(CRA)・観測",
+          "count": 1,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 60
+            }
+          ],
+          "group": "砲兵司令部"
+        },
+        {
+          "name": "連隊本部・観測",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 70
+            },
+            {
+              "item": "uk-bren",
+              "count": 2
+            }
+          ],
+          "group": "野砲連隊",
+          "groupCount": 3
+        },
+        {
+          "name": "砲兵中隊(25ポンド砲)",
+          "count": 9,
+          "personnel": 190,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 150
+            },
+            {
+              "item": "uk-bren",
+              "count": 4
+            },
+            {
+              "item": "uk-25pdr",
+              "count": 8
+            }
+          ],
+          "group": "野砲連隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "uk-inf-bde-1942": {
+      "name": "歩兵旅団(英連邦1942)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 2000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 104.96,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "旅団本部・通信",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 90
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            }
+          ],
+          "group": "旅団本部"
+        },
+        {
+          "name": "旅団対戦車中隊(2ポンド砲)",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 80
+            },
+            {
+              "item": "uk-2pdr",
+              "count": 9
+            }
+          ],
+          "group": "旅団直轄"
+        },
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 3,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 130
+            },
+            {
+              "item": "uk-thompson",
+              "count": 6
+            },
+            {
+              "item": "uk-bren",
+              "count": 4
+            },
+            {
+              "item": "uk-mortar3in-early",
+              "count": 2
+            },
+            {
+              "item": "uk-carrier",
+              "count": 10
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "ライフル中隊",
+          "count": 12,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 100
+            },
+            {
+              "item": "uk-thompson",
+              "count": 6
+            },
+            {
+              "item": "uk-bren",
+              "count": 9
+            },
+            {
+              "item": "uk-boys",
+              "count": 3
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": []
+      }
+    },
+    "uk-motor-bn-1942": {
+      "name": "自動車化大隊(英1942)",
+      "branch": "infantry",
+      "armorRatio": 0.2,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 36.57,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 70
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            },
+            {
+              "item": "uk-carrier",
+              "count": 4
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "自動車化中隊",
+          "count": 3,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 90
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            },
+            {
+              "item": "uk-bren",
+              "count": 13
+            },
+            {
+              "item": "uk-boys",
+              "count": 3
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            },
+            {
+              "item": "uk-carrier",
+              "count": 11
+            },
+            {
+              "item": "uk-truck",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "対戦車中隊(6ポンド砲)",
+          "count": 1,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 100
+            },
+            {
+              "item": "uk-6pdr",
+              "count": 16
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "mechanized"
+        ]
+      }
+    },
+    "uk-motor-bde-1942": {
+      "name": "自動車化旅団(英1942)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 2000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 119.26,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "旅団本部・通信",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 90
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            }
+          ],
+          "group": "旅団本部"
+        },
+        {
+          "name": "大隊本部",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 70
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            },
+            {
+              "item": "uk-carrier",
+              "count": 4
+            }
+          ],
+          "group": "自動車化大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "自動車化中隊",
+          "count": 9,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 90
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            },
+            {
+              "item": "uk-bren",
+              "count": 13
+            },
+            {
+              "item": "uk-boys",
+              "count": 3
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            },
+            {
+              "item": "uk-carrier",
+              "count": 11
+            },
+            {
+              "item": "uk-truck",
+              "count": 10
+            }
+          ],
+          "group": "自動車化大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "対戦車中隊(6ポンド砲)",
+          "count": 3,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 100
+            },
+            {
+              "item": "uk-6pdr",
+              "count": 16
+            }
+          ],
+          "group": "自動車化大隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": []
+      }
+    },
+    "uk-armd-bde-1942": {
+      "name": "機甲旅団(英1942)",
+      "branch": "armor",
+      "armorRatio": 0.6,
+      "frontageM": 1200,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 135.81,
+        "fuelCapacityT": 30,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "旅団本部(戦車)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "uk-crusader3",
+              "count": 4
+            }
+          ],
+          "group": "旅団本部"
+        },
+        {
+          "name": "連隊本部(戦車)",
+          "count": 3,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-crusader3",
+              "count": 4
+            }
+          ],
+          "group": "機甲連隊",
+          "groupCount": 3
+        },
+        {
+          "name": "戦車中隊(グラント)",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "uk-grant",
+              "count": 12
+            }
+          ],
+          "group": "機甲連隊",
+          "groupCount": 3
+        },
+        {
+          "name": "戦車中隊(クルセーダー)",
+          "count": 6,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "uk-crusader3",
+              "count": 16
+            }
+          ],
+          "group": "機甲連隊",
+          "groupCount": 3
+        },
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 70
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            },
+            {
+              "item": "uk-carrier",
+              "count": 4
+            }
+          ],
+          "group": "自動車化大隊"
+        },
+        {
+          "name": "自動車化中隊",
+          "count": 3,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 90
+            },
+            {
+              "item": "uk-thompson",
+              "count": 10
+            },
+            {
+              "item": "uk-bren",
+              "count": 13
+            },
+            {
+              "item": "uk-boys",
+              "count": 3
+            },
+            {
+              "item": "uk-mortar2in",
+              "count": 3
+            },
+            {
+              "item": "uk-carrier",
+              "count": 11
+            },
+            {
+              "item": "uk-truck",
+              "count": 10
+            }
+          ],
+          "group": "自動車化大隊"
+        },
+        {
+          "name": "対戦車中隊(6ポンド砲)",
+          "count": 1,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 100
+            },
+            {
+              "item": "uk-6pdr",
+              "count": 16
+            }
+          ],
+          "group": "自動車化大隊"
+        },
+        {
+          "name": "連隊本部・観測",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 70
+            },
+            {
+              "item": "uk-bren",
+              "count": 2
+            }
+          ],
+          "group": "騎馬砲兵連隊(25ポンド砲)"
+        },
+        {
+          "name": "砲兵中隊(25ポンド砲)",
+          "count": 3,
+          "personnel": 190,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 150
+            },
+            {
+              "item": "uk-bren",
+              "count": 4
+            },
+            {
+              "item": "uk-25pdr",
+              "count": 8
+            }
+          ],
+          "group": "騎馬砲兵連隊(25ポンド砲)"
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": []
+      }
+    },
+    "uk-army-tank-bde-1942": {
+      "name": "陸軍戦車旅団(マチルダ・ヴァレンタイン・英1942)",
+      "branch": "armor",
+      "armorRatio": 0.5,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 138.21,
+        "fuelCapacityT": 12,
+        "fuelPerKmT": 0.12
+      },
+      "elements": [
+        {
+          "name": "大隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-matilda2",
+              "count": 4
+            }
+          ],
+          "group": "戦車大隊(マチルダ II)"
+        },
+        {
+          "name": "戦車中隊(マチルダ II)",
+          "count": 3,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "uk-matilda2",
+              "count": 16
+            }
+          ],
+          "group": "戦車大隊(マチルダ II)"
+        },
+        {
+          "name": "大隊本部(戦車)",
+          "count": 2,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-valentine",
+              "count": 4
+            }
+          ],
+          "group": "戦車大隊(ヴァレンタイン)",
+          "groupCount": 2
+        },
+        {
+          "name": "戦車中隊(ヴァレンタイン)",
+          "count": 6,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "uk-valentine",
+              "count": 16
+            }
+          ],
+          "group": "戦車大隊(ヴァレンタイン)",
+          "groupCount": 2
+        }
+      ],
+      "symbol": {
+        "echelon": "brigade",
+        "modifiers": []
+      }
     }
   }
 }

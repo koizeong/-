@@ -6,8 +6,16 @@
   "packs": {
     "rules": "ww1-korea",
     "branches": "ww1-korea",
-    "weapons": "ww1-korea-generic",
-    "toe": "ww1-korea-generic"
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ]
   },
   "sides": [
     {
@@ -363,7 +371,7 @@
       {
         "id": "de-fbb-pz",
         "side": "de",
-        "toe": "panzer_regiment",
+        "toe": "de-pz-regt-1944",
         "x": 10875,
         "y": 15875,
         "facing": 200,
@@ -378,7 +386,7 @@
     {
       "id": "us-ccb7-38",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-cc-1944",
       "x": 9375,
       "y": 8375,
       "facing": 90,
@@ -390,7 +398,7 @@
     {
       "id": "us-ccb7-87",
       "side": "us",
-      "toe": "recon_squadron",
+      "toe": "us-cav-recon-sqdn-1944",
       "x": 8625,
       "y": 10125,
       "facing": 60,
@@ -402,7 +410,7 @@
     {
       "id": "us-ccb7-eng",
       "side": "us",
-      "toe": "engineer_battalion",
+      "toe": "us-ecb-1944",
       "x": 9375,
       "y": 7375,
       "facing": 110,
@@ -414,7 +422,7 @@
     {
       "id": "us-7ad-arty",
       "side": "us",
-      "toe": "artillery_group",
+      "toe": "us-armd-divarty-1944",
       "x": 2875,
       "y": 9375,
       "facing": 90,
@@ -424,7 +432,7 @@
     {
       "id": "us-ccb9",
       "side": "us",
-      "toe": "armor_combat_command",
+      "toe": "us-cc-1944",
       "x": 8625,
       "y": 5625,
       "facing": 110,
@@ -436,7 +444,7 @@
     {
       "id": "us-424",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 8875,
       "y": 2875,
       "facing": 110,
@@ -449,7 +457,7 @@
     {
       "id": "us-112",
       "side": "us",
-      "toe": "infantry_regiment",
+      "toe": "us-ir-1944",
       "x": 6125,
       "y": 3375,
       "facing": 150,
@@ -462,7 +470,7 @@
     {
       "id": "us-cca7",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-cc-1944",
       "x": 1875,
       "y": 11625,
       "facing": 30,
@@ -474,7 +482,7 @@
     {
       "id": "us-ccr7",
       "side": "us",
-      "toe": "armored_task_force",
+      "toe": "us-cc-1944",
       "x": 6875,
       "y": 11125,
       "facing": 30,
@@ -487,7 +495,7 @@
     {
       "id": "us-14cav",
       "side": "us",
-      "toe": "recon_squadron",
+      "toe": "us-cav-recon-sqdn-1944",
       "x": 2875,
       "y": 12875,
       "facing": 0,
@@ -500,7 +508,7 @@
     {
       "id": "de-18-293",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 10875,
       "y": 11875,
       "facing": 230,
@@ -511,7 +519,7 @@
     {
       "id": "de-18-294",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 12375,
       "y": 8125,
       "facing": 270,
@@ -522,7 +530,7 @@
     {
       "id": "de-18-295",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 15875,
       "y": 9125,
       "facing": 270,
@@ -533,7 +541,7 @@
     {
       "id": "de-18-arty",
       "side": "de",
-      "toe": "artillery_group",
+      "toe": "de-art-regt-1944",
       "x": 15875,
       "y": 7625,
       "facing": 270,
@@ -543,7 +551,7 @@
     {
       "id": "de-62-164",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 12625,
       "y": 5875,
       "facing": 270,
@@ -554,7 +562,7 @@
     {
       "id": "de-62-183",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 13625,
       "y": 3875,
       "facing": 300,
@@ -565,7 +573,7 @@
     {
       "id": "de-62-190",
       "side": "de",
-      "toe": "volksgrenadier_regiment",
+      "toe": "de-vgr-1944",
       "x": 11625,
       "y": 3375,
       "facing": 290,
@@ -576,7 +584,7 @@
     {
       "id": "de-fbb-pg",
       "side": "de",
-      "toe": "panzergrenadier_regiment",
+      "toe": "de-pzgr-regt-1944",
       "x": 9875,
       "y": 13375,
       "facing": 200,
@@ -806,7 +814,38 @@
         "de-62-183": "de_volksgrenadier_regiment_1944",
         "de-62-190": "de_volksgrenadier_regiment_1944",
         "de-fbb-pg": "de_panzergrenadier_regiment_1944",
-        "de-fbb-pz": "de_panzer_regiment_1944"
+        "de-fbb-pz": "de_panzer_regiment_1944",
+        "us-ccb7-87": "recon_squadron",
+        "us-ccb7-eng": "engineer_battalion",
+        "us-7ad-arty": "artillery_group",
+        "us-ccb9": "armor_combat_command",
+        "us-14cav": "recon_squadron",
+        "de-18-arty": "artillery_group"
+      }
+    },
+    "generic": {
+      "name": "汎用の編成(仮置き)",
+      "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
+      "units": {
+        "us-ccb7-38": "armored_task_force",
+        "us-ccb7-87": "recon_squadron",
+        "us-ccb7-eng": "engineer_battalion",
+        "us-7ad-arty": "artillery_group",
+        "us-ccb9": "armor_combat_command",
+        "us-424": "infantry_regiment",
+        "us-112": "infantry_regiment",
+        "us-cca7": "armored_task_force",
+        "us-ccr7": "armored_task_force",
+        "us-14cav": "recon_squadron",
+        "de-18-293": "volksgrenadier_regiment",
+        "de-18-294": "volksgrenadier_regiment",
+        "de-18-295": "volksgrenadier_regiment",
+        "de-18-arty": "artillery_group",
+        "de-62-164": "volksgrenadier_regiment",
+        "de-62-183": "volksgrenadier_regiment",
+        "de-62-190": "volksgrenadier_regiment",
+        "de-fbb-pg": "panzergrenadier_regiment",
+        "de-fbb-pz": "panzer_regiment"
       }
     }
   },
