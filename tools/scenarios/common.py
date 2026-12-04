@@ -404,6 +404,8 @@ BASTOGNE_FORMATIONS = [
     ("us-101abn", "第101空挺師団", "us", None, ["us-501-pir", "us-502-pir", "us-506-pir", "us-327-gir", "us-705-td"]),
     ("us-10ad-ccb", "第10機甲師団B戦闘団", "us", None, ["us-team-desobry", "us-team-cherry", "us-team-ohara"]),
     ("us-4ad", "第4機甲師団", "us", None, ["us-4ad-ccr"]),
+    # 第158工兵戦闘大隊は第8軍団の第1128工兵戦闘群(同群の記録。bigonville.info の要約)
+    ("us-1128ecg", "第1128工兵戦闘群", "us", None, ["us-158-ecb"]),
     ("de-xlvii", "第47装甲軍団", "de", None, []),
     ("de-2pz", "第2装甲師団", "de", "de-xlvii", ["de-2pz-kg-north", "de-2pz-pgr"]),
     ("de-lehr", "装甲教導師団", "de", "de-xlvii", ["de-lehr-902", "de-lehr-130"]),
@@ -446,6 +448,7 @@ BASTOGNE_NAMES = {
     "us-327-gir": "第327グライダー歩兵連隊",
     "us-705-td": "第705駆逐戦車大隊",
     "us-101-divarty": "第101空挺師団砲兵",
+    "us-158-ecb": "第158工兵戦闘大隊",
     "us-4ad-ccr": "第4機甲師団R戦闘団",
     "de-2pz-kg-north": "第2装甲師団 戦闘団",
     "de-2pz-pgr": "第2装甲師団 擲弾兵連隊",

@@ -150,6 +150,11 @@ UNITS = [
     ("us-327-gir", "us", "glider_infantry_regiment", snap((B[0] - 750, B[1] - 500)), 210, "column", "provisional", "19日朝の位置は未確認、バストーニュ市内南西に暫定配置"),
     ("us-705-td", "us", "tank_destroyer_battalion", snap((B[0] + 250, B[1] - 500)), 90, "column", "provisional", "到着時期は資料で食い違い(18日/19日夜)。暫定で開始時から市内に配置"),
     ("us-101-divarty", "us", "artillery_group", snap((B[0] - 1500, B[1])), 90, "deployed", "provisional", "師団砲兵の位置は未確認。バストーニュ西に暫定配置"),
+    # 第158工兵戦闘大隊(Tabets 中佐):第8軍団の司令部を守るため、フォワから南東のネフまでの防御線を18日夜明けまでに占めるよう命じられ、
+    # 敵の歩兵と戦車に打たれた(第1128工兵戦闘群の記録 bigonville.info、Sons of Liberty Museum『Ardennes』第14章の要約)。
+    # 線の真ん中のビゾリに置く。19日朝の戦力・正確な位置・第101空挺師団に代わられた時刻は TODO(要裏取り:Cole『The Ardennes』第19章、第1128工兵戦闘群の記録)
+    # 第35工兵戦闘大隊は17日に第8軍団の予備として残った(同第19章の要約)が、19日の位置が確かめられないので入れない
+    ("us-158-ecb", "us", "engineer_battalion", at("bizory"), 60, "deployed", "provisional", "フォワ〜ネフの防御線(第1128工兵戦闘群の記録)。線の真ん中のビゾリに暫定配置"),
     # ドイツ軍
     ("de-2pz-kg-north", "de", "panzer_regiment", at("noville", 1500, 1750), 210, "deployed", "provisional", "第2装甲師団が19日朝ノヴィルを攻撃(10時30分ごろ戦車戦)。攻撃方向と位置は未確認、北東に暫定配置"),
     ("de-2pz-pgr", "de", "panzergrenadier_regiment", at("noville", 500, 2250), 190, "column", "provisional", "第2装甲師団の擲弾兵。位置は未確認、北に暫定配置"),

@@ -619,6 +619,16 @@
       "name": "第101空挺師団砲兵"
     },
     {
+      "id": "us-158-ecb",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 18125,
+      "y": 14375,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "第158工兵戦闘大隊"
+    },
+    {
       "id": "de-2pz-kg-north",
       "side": "de",
       "toe": "de-pz-regt-1944",
@@ -734,6 +744,13 @@
         "us-4ad-ccr"
       ]
     },
+    "us-1128ecg": {
+      "name": "第1128工兵戦闘群",
+      "side": "us",
+      "units": [
+        "us-158-ecb"
+      ]
+    },
     "de-xlvii": {
       "name": "第47装甲軍団",
       "side": "de",
@@ -817,6 +834,7 @@
         "de-26vgd-39": "de_volksgrenadier_regiment_1944",
         "de-15pzg-115": "de_panzergrenadier_regiment_1944",
         "us-101-divarty": "artillery_group",
+        "us-158-ecb": "engineer_battalion",
         "de-26vgd-art": "artillery_group",
         "de-26vgd-kg-kunkel": "recon_squadron",
         "de-5fj-14": "volksgrenadier_regiment",
@@ -836,6 +854,7 @@
         "us-327-gir": "glider_infantry_regiment",
         "us-705-td": "tank_destroyer_battalion",
         "us-101-divarty": "artillery_group",
+        "us-158-ecb": "engineer_battalion",
         "de-2pz-kg-north": "panzer_regiment",
         "de-2pz-pgr": "panzergrenadier_regiment",
         "de-lehr-902": "panzergrenadier_regiment",
