@@ -92,12 +92,13 @@ function buildUntilDone(ctx: SimContext, s: GameState, maxTurns = 30): { s: Game
 
 describe("架橋(浮橋)", () => {
   it("工兵が浮橋を架け始めると、出来上がるまでは大河を渡れない。指揮ポイントは使わない", () => {
-    const ctx = riverCtx();
+    // 指揮ポイントが0でも頼める
+    const base = riverCtx();
+    const ctx: SimContext = { ...base, scenario: { ...base.scenario, commandPoints: { us: 0, de: 0 } } };
     const s0 = start(ctx, eng("e", 4800, 5000));
     expect(crossing(s0, ctx)).toBeNull();
     const r = resolveTurn(s0, [], ctx, [bridgeRiver()]);
     expect(r.rejectedHqCommands).toEqual([]);
-    expect(r.state.commandPoints).toEqual(s0.commandPoints);
     const p = r.state.pontoons![0]!;
     expect(p.done).toBe(false);
     // 600人 × 0.5時間
