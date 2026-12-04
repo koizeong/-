@@ -386,7 +386,20 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
       repairHours: rules.bridges.repairHours,
       repairClearM: rules.bridges.repairClearM,
       demolitionSuccess: rules.bridges.demolitionSuccess,
+      ...(rules.bridges.engineerDemolitionSuccess !== undefined ? { engineerDemolitionSuccess: rules.bridges.engineerDemolitionSuccess } : {}),
+      ...(rules.bridges.engineerRepairMultiplier !== undefined ? { engineerRepairMultiplier: rules.bridges.engineerRepairMultiplier } : {}),
     },
+    ...(rules.engineering
+      ? {
+          engineering: {
+            workRangeM: rules.engineering.workRangeM,
+            minLengthM: rules.engineering.minLengthM,
+            maxLengthM: rules.engineering.maxLengthM,
+            laneRadiusM: rules.engineering.breach.laneRadiusM,
+            ...(rules.engineering.bridging ? { bridgingMaxM: rules.engineering.bridging.maxLengthM, bridgingManHoursPer100m: rules.engineering.bridging.manHoursPer100m } : {}),
+          },
+        }
+      : {}),
     airborne: ctx.scenario.airborne
       .filter((a) => a.side === side)
       .map((a) => ({

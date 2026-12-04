@@ -1118,6 +1118,52 @@
         "echelon": "battalion",
         "modifiers": []
       }
+    },
+    "engineer_battalion": {
+      "name": "工兵大隊(汎用)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 15,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "hitPoints": 80,
+          "personnel": 180,
+          "weapons": [
+            {
+              "weapon": "small_arms",
+              "count": 3
+            },
+            {
+              "weapon": "machine_gun",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "本部・器材中隊",
+          "count": 1,
+          "hitPoints": 50,
+          "personnel": 120,
+          "weapons": [
+            {
+              "weapon": "small_arms",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "_notes": "史実ではない汎用の工兵大隊(工兵の試験シナリオ用)。人員は仮置き"
     }
   }
 }

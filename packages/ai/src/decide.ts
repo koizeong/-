@@ -39,6 +39,7 @@ import { ESCAPE_PRIORITY, escapePlan, navalEscapePlan } from "./escape.js";
 import { isAirUnit, isNavalUnit, navalAirOrders } from "./naval.js";
 import { squadronOrders } from "./sea.js";
 import { airOpsCommands } from "./airops.js";
+import { engineerPlan } from "./engineers.js";
 
 /** AIの性格。難易度は判断の精度と慎重さで調整する(企画書12章) */
 export interface AiConfig {
@@ -258,8 +259,11 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
   const cautious: AiConfig = { ...config, caution: config.caution + (1 - config.caution) * a.preserveDrive };
   // 防勢の陣営で勝機がなければ、陣地に入った部隊はその場で守る(命令を出さない)
   const held = config.holdFast === false ? new Set<string>() : holdFastUnits(view, a, ctx);
+  // 工兵の作業(工兵の兵科の部隊。作業中・作業を命じた・作業の場所へ寄る部隊は、ほかの判断に回さない)
+  const eng = view.phase === "night" ? { hq: [], orders: [], busy: new Set<string>((view.engineerWorks ?? []).map((w) => w.unitId)) } : engineerPlan(view, a, ctx);
+  for (const o of eng.orders) planned.push({ order: o, priority: 1 });
   const pool = units
-    .filter((u) => !isArtillery(u, ctx) && !convoy.has(u.id) && !held.has(u.id))
+    .filter((u) => !isArtillery(u, ctx) && !convoy.has(u.id) && !held.has(u.id) && !eng.busy.has(u.id))
     .map((u) => ({
       u,
       options: candidates(u, a, view, ctx, cautious, plan, front).map((action) => ({ action, jitter: 1 + config.noise * (2 * rng.next() - 1) })),
@@ -321,7 +325,8 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
   // 総攻撃の準備砲撃は砲撃の並びの先頭にあるので、最初に残る
   const night = isNightTurn(ctx.scenario, view.turn + 1);
   // 航空司令部への要請・前線の印(指揮ポイントは使わない別枠なので、指揮ポイントで削る並びには入れない)
-  const airOps = airOpsCommands(view, a, ctx, plan);
+  // 工兵の作業も指揮ポイントを使わないので、同じ別枠に入れる
+  const airOps = [...airOpsCommands(view, a, ctx, plan), ...eng.hq];
   const hq = interleave([
     // 弾着観測のある時代は、砲撃は要請したターンのうちに着弾する(このターンが夜でなければ撃てる)
     (ctx.rules.combat.observation && ctx.rules.combat.observedFireDelayMinutes !== undefined ? isNightTurn(ctx.scenario, view.turn) : night) ? [] : fireMissions(view, a, ctx, plan),

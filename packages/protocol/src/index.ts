@@ -202,7 +202,9 @@ export interface ScenarioInfo {
   squalls?: { x: number; y: number; radiusM: number }[];
   /** 煙幕の雲の半径(m。naval.smoke) */
   smokeRadiusM?: number;
-  bridgeRules: { workRangeM: number; repairHours: number; repairClearM: number; demolitionSuccess: number };
+  bridgeRules: { workRangeM: number; repairHours: number; repairClearM: number; demolitionSuccess: number; engineerDemolitionSuccess?: number; engineerRepairMultiplier?: number };
+  /** 工兵の作業の決まり(表示と照準用。ルールパックに engineering がある時代だけ) */
+  engineering?: { workRangeM: number; minLengthM: number; maxLengthM: number; laneRadiusM: number; bridgingMaxM?: number; bridgingManHoursPer100m?: number };
   /** この士気未満は動揺(表示用) */
   shakenBelow: number;
   /** 死守の重みの効き方(表示用) */

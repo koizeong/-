@@ -918,6 +918,7 @@ export function HqPanel({ game }: { game: Game }) {
           近接航空支援{s.selected ? `:${label(s.selected)}` : "(部隊を選んでください)"}{esc ? `(護衛${esc})` : ""}
         </button>
       )}
+      <EngineerCommands game={game} />
       {info.bridges.length > 0 && (
         <div className="row">
           <button
@@ -961,6 +962,16 @@ export function HqPanel({ game }: { game: Game }) {
                                 ? `橋の修理 ${bridgeName(c.bridgeId, info)}`
                                 : c.type === "retreat"
                                   ? `撤退 ${label(c.unitId)}(このターンの終わり)`
+                                  : c.type === "layMines"
+                                    ? `地雷原を敷く ${label(c.unitId)}(${MINE_LABEL[c.mines]})`
+                                  : c.type === "buildObstacle"
+                                    ? `${c.obstacle === "wire" ? "鉄条網" : "対戦車壕"}を作る ${label(c.unitId)}`
+                                  : c.type === "continueObstacle"
+                                    ? `作業を続ける ${label(c.unitId)}`
+                                  : c.type === "breachObstacle"
+                                    ? `啓開 ${label(c.unitId)}`
+                                  : c.type === "bridgeRiver"
+                                    ? `架橋 ${label(c.unitId)}`
                                   : c.type === "airRequest"
                                         ? `航空の要請(${AIR_REQUEST_KIND[c.kind]})${c.turn !== undefined ? `・${c.turn}ターン目` : ""}`
                                         : `近接航空支援 ${label(c.unitId)}(このターン)`}
@@ -974,8 +985,103 @@ export function HqPanel({ game }: { game: Game }) {
 }
 
 
+const MINE_LABEL: Record<string, string> = { at: "対戦車", ap: "対人", mixed: "混合" };
+
+/**
+ * 工兵の司令部コマンド(選んだ部隊に工兵の要素があるときだけ)。指揮ポイントは使わない。作業の間は動けず、動かすと止まる
+ */
+function EngineerCommands({ game }: { game: Game }) {
+  const { s } = game;
+  const info = s.info!;
+  const view = s.view!;
+  const [mines, setMines] = useState<"at" | "ap" | "mixed">("mixed");
+  const [density, setDensity] = useState<"light" | "standard" | "dense">("standard");
+  const rules = info.engineering;
+  const u = view.own.find((x) => x.id === s.selected);
+  const eng = u ? view.engineers?.[u.id] : undefined;
+  if (!rules || !u || !eng || u.routed) return null;
+  const storesT = (u.engineerStores ?? 1) * eng.capacityT;
+  const working = (view.engineerWorks ?? []).find((w) => w.unitId === u.id);
+  const queued = s.hq.some((c) => "unitId" in c && c.unitId === u.id && ["layMines", "buildObstacle", "continueObstacle", "breachObstacle", "bridgeRiver"].includes(c.type));
+  const near = (p: { x: number; y: number }, a: { x: number; y: number }, b: { x: number; y: number }) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const l2 = dx * dx + dy * dy;
+    const k = l2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0;
+    return Math.hypot(p.x - (a.x + dx * k), p.y - (a.y + dy * k)) <= rules.workRangeM;
+  };
+  const unfinished = [
+    ...(view.obstacles ?? [])
+      .filter((o) => o.side === info.mySide && o.builtM < Math.hypot(o.b.x - o.a.x, o.b.y - o.a.y) - 1 && near(u.pos, o.a, o.b))
+      .map((o) => ({ id: o.id, name: o.kind === "minefield" ? "地雷原" : o.kind === "wire" ? "鉄条網" : "対戦車壕" })),
+    ...(view.pontoons ?? []).filter((p) => p.side === info.mySide && !p.done && Math.hypot(u.pos.x - p.a.x, u.pos.y - p.a.y) <= rules.workRangeM).map((p) => ({ id: p.id, name: "浮橋" })),
+  ].filter((x) => x.id !== working?.obstacleId);
+  const knownEnemy = (view.obstacles ?? []).some((o) => o.side !== info.mySide && o.builtM > 0);
+  const line = (work: "mines" | "wire" | "ditch" | "bridge") => game.setTargeting({ kind: "engineerLine", unitId: u.id, work, ...(work === "mines" ? { mines, density } : {}) });
+  const off = queued;
+  return (
+    <div className="engineer" data-testid="engineer-commands">
+      <p className="muted">
+        工兵:{label(u.id)}・人手 {eng.manpower}人・工兵資材 {storesT.toFixed(1)}t / {eng.capacityT.toFixed(1)}t
+        {working ? `・${working.kind === "breach" ? "啓開" : working.kind === "bridge" ? "架橋" : "作業"}中(動かすと止まります)` : ""}
+      </p>
+      <div className="row">
+        <select value={mines} onChange={(e) => setMines(e.target.value as typeof mines)} title="地雷の種類。対戦車地雷は車両を、対人地雷は徒歩の部隊を削ります">
+          <option value="mixed">混合</option>
+          <option value="at">対戦車</option>
+          <option value="ap">対人</option>
+        </select>
+        <select value={density} onChange={(e) => setDensity(e.target.value as typeof density)} title="密度。濃いほど踏んだときの損害が大きく、時間と資材がかかります">
+          <option value="light">薄い</option>
+          <option value="standard">標準</option>
+          <option value="dense">濃い</option>
+        </select>
+        <button
+          data-testid="eng-mines"
+          onClick={() => line("mines")}
+          disabled={off || storesT <= 0}
+          title={`地図で線の始めと終わりを押します(${rules.minLengthM}〜${rules.maxLengthM}m、部隊から ${rules.workRangeM / 1000}km 以内)。人手と時間で少しずつ出来、出来た分だけ効きます。工兵資材を使います。指揮ポイントは使いません。`}
+        >
+          地雷原を敷く
+        </button>
+      </div>
+      <div className="row">
+        <button onClick={() => line("wire")} disabled={off || storesT <= 0} title="鉄条網:徒歩の部隊を止めます(損害はなし)。工兵資材を使います。">
+          鉄条網
+        </button>
+        <button onClick={() => line("ditch")} disabled={off} title="対戦車壕:車両を長く止めます。資材は使いませんが、時間がかかります。">
+          対戦車壕
+        </button>
+        {rules.bridgingMaxM !== undefined && (
+          <button
+            data-testid="eng-bridge"
+            onClick={() => line("bridge")}
+            disabled={off}
+            title={`川・大河に浮橋を架けます。手前の岸(部隊から ${rules.workRangeM / 1000}km 以内)と向こう岸を押します(${rules.bridgingMaxM}m まで)。出来ると次のターンから行軍の道と補給路になります。爆破・空襲で落ちます。`}
+          >
+            架橋
+          </button>
+        )}
+        <button
+          onClick={() => game.setTargeting({ kind: "breachObstacle", unitId: u.id })}
+          disabled={off || !knownEnemy}
+          title="知っている敵の地雷原・障害物の上を押して、通路を1本開けます。通路の中は損害なく通れます。"
+        >
+          啓開
+        </button>
+      </div>
+      {unfinished.map((x) => (
+        <button key={x.id} disabled={off} onClick={() => game.addHq({ side: info.mySide, type: "continueObstacle", unitId: u.id, obstacleId: x.id })}>
+          作りかけの{x.name}を続ける
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** 橋の名前:両端の道路ノードの名前(なければ1.5km以内のいちばん近い目標の名前、それもなければID)を「〜」でつなぐ */
 function bridgeName(id: string, info: ScenarioInfo): string {
+  if (/:a~.*:b$/.test(id)) return "浮橋";
   const [a, b] = id.split("~");
   const n = (x: string | undefined) => {
     const node = x ? info.roads.nodes[x] : undefined;
@@ -1049,6 +1155,9 @@ export function EventLog({ game }: { game: Game }) {
     else if (e.type === "airDrop") lines.push(`空輸を実施(${e.receiver === info.mySide ? "受け取り" : e.receiver ? "敵が回収" : "誰も受け取らず"})`);
     else if (e.type === "bridgeDemolition") lines.push(`${bridgeName(e.bridgeId, info)} の爆破:${e.success ? "成功" : e.reason ? `できなかった(${e.reason})` : "失敗"}`);
     else if (e.type === "bridgeRepairStarted") lines.push(`${bridgeName(e.bridgeId, info)} の修理を始めた`);
+    else if (e.type === "engineerDone") lines.push(`${label(e.unitId)} の${e.kind === "breach" ? "啓開(通路が開いた)" : e.kind === "bridge" ? "架橋(次のターンから渡れる)" : "障害物の作業"}が終わった`);
+    else if (e.type === "engineerStopped") lines.push(`${label(e.unitId)} の工兵の作業が止まった(${e.reason})`);
+    else if (e.type === "obstacleFound") lines.push("敵の障害物(地雷原など)を見つけた(地図に出ています)");
     else if (e.type === "batteryLocated") lines.push("敵の砲兵が砲撃を始め、その位置を標定した(地図の砲兵の印。砲撃の目標にできる)");
   }
   // 落伍・戦列離脱・退避群の去り際は、1隻ずつではなくまとめて1行に(大きな撃ち合いで記録が埋まらないように)

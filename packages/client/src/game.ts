@@ -62,6 +62,10 @@ export type Targeting =
   | { kind: "airDrop" }
   | { kind: "demolishBridge" }
   | { kind: "repairBridge" }
+  /** 工兵:線(地雷原・鉄条網・対戦車壕)か浮橋の両端を、地図で2回押して決める。from は1回目に押した所 */
+  | { kind: "engineerLine"; unitId: string; work: "mines" | "wire" | "ditch" | "bridge"; mines?: "at" | "ap" | "mixed"; density?: "light" | "standard" | "dense"; from?: { x: number; y: number } }
+  /** 工兵:知っている敵の障害物の上を押して、通路を開ける地点を決める */
+  | { kind: "breachObstacle"; unitId: string }
   | { kind: "airRequest"; force: string; request: "support" | "onCall" | "recon" | "airlift"; turn?: number; unitId?: string }
   | null;
 

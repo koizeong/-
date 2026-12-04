@@ -1,4 +1,4 @@
-import { previewFireObservation, type ContactView, type FireObservation, type OwnUnitView, type Vec2 } from "@brigade/sim-core";
+import { builtEnd, nearestOnSegment, obstacleLength, previewFireObservation, type ContactView, type FireObservation, type OwnUnitView, type Vec2 } from "@brigade/sim-core";
 import { AIR_MISSION_NAME } from "./AirOps.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { controls, groundReplayMs, intendedMode, isAir, isShip, mapPickOf, squadronIdOf, type Game } from "./game.js";
@@ -44,6 +44,14 @@ export const TERRAIN_COLORS: Record<string, string> = {
   impassable_high: "#8a7a6a",
 };
 export const SIDE_COLORS: Record<number, string> = { 0: "#2f6db5", 1: "#c0392b" };
+
+/** 出来上がった浮橋を、橋の印として(ID は道路の区間と同じ「浮橋の ID:a~浮橋の ID:b」、位置は真ん中) */
+export function pontoonBridges(pontoons: readonly { id: string; a: Vec2; b: Vec2; done: boolean }[] | undefined): { id: string; x: number; y: number }[] {
+  return (pontoons ?? []).filter((p) => p.done).map((p) => ({ id: `${p.id}:a~${p.id}:b`, x: (p.a.x + p.b.x) / 2, y: (p.a.y + p.b.y) / 2 }));
+}
+
+const OBSTACLE_NAME: Record<string, string> = { minefield: "地雷原", wire: "鉄条網", ditch: "対戦車壕" };
+const MINE_NAME: Record<string, string> = { at: "対戦車", ap: "対人", mixed: "混合" };
 /**
  * 指揮区分ごとの色(ユーザー判断:何人かで受け持つとき、担当の部隊を陣営の色と同じ系統の違う色で塗り分ける)。
  * 先頭は陣営の色。経路の下書きの橙(#e67e22)・選択の黄とぶつからない色にした
@@ -582,7 +590,27 @@ export function MapView({ game }: { game: Game }) {
 
     // 橋:無事は茶の欄干、壊れた橋は赤い×、自陣営が修理中なら進み具合。爆破・修理の要請中は橙の丸
     const pendingBridge = new Map(s.hq.filter((c) => c.type === "demolishBridge" || c.type === "repairBridge").map((c) => [(c as { bridgeId: string }).bridgeId, c.type]));
-    for (const b of info.bridges) {
+    // 浮橋:出来上がったものは道路の太さの茶の板、作りかけ(自陣営だけ見える)は点線と進み具合
+    for (const p of view.pontoons ?? []) {
+      const a = S(p.a);
+      const b = S(p.b);
+      g.strokeStyle = p.done ? "#6d4c2f" : "#a1887f";
+      g.lineWidth = Math.max(3, 60 * cam.scale);
+      if (!p.done) g.setLineDash([6, 4]);
+      g.beginPath();
+      g.moveTo(a.x, a.y);
+      g.lineTo(b.x, b.y);
+      g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = "#4e342e";
+      g.font = "11px sans-serif";
+      const work = (view.engineerWorks ?? []).find((w) => w.obstacleId === p.id);
+      const need = info.engineering?.bridgingManHoursPer100m ? (Math.hypot(p.b.x - p.a.x, p.b.y - p.a.y) / 100) * info.engineering.bridgingManHoursPer100m : 0;
+      const pct = need > 0 ? ` ${Math.min(99, Math.floor((p.doneManHours / need) * 100))}%` : "";
+      const label = p.done ? "浮橋" : `浮橋(架橋中${pct}${work ? "" : "・止まっている"})`;
+      g.fillText(label, (a.x + b.x) / 2 + 6, (a.y + b.y) / 2 - 6);
+    }
+    for (const b of [...info.bridges, ...pontoonBridges(view.pontoons)]) {
       const p = S(b);
       const st = view.bridges[b.id];
       const r = Math.max(5, 90 * cam.scale);
@@ -615,6 +643,151 @@ export function MapView({ game }: { game: Game }) {
         g.fillStyle = "#e67e22";
         g.font = "11px sans-serif";
         g.fillText(pend === "demolishBridge" ? "爆破(要請中)" : "修理(要請中)", p.x + r + 8, p.y - r - 2);
+      }
+    }
+
+    // 障害物:自陣営のもの(陣営の色)と、知っている敵のもの(敵の色)。出来た所は実線、まだの所は薄い点線。
+    // 地雷原は線に沿った小さな×、鉄条網はぎざぎざ、対戦車壕は太い線。啓開した通路は緑の切れ目
+    for (const o of view.obstacles ?? []) {
+      const mine = o.side === info.mySide;
+      const color = mine ? myColor : enemyColor;
+      const a = S(o.a);
+      const end = S(builtEnd(o));
+      const b = S(o.b);
+      const len = obstacleLength(o);
+      if (mine && o.builtM < len - 1) {
+        g.strokeStyle = color;
+        g.globalAlpha = 0.4;
+        g.lineWidth = 1;
+        g.setLineDash([4, 4]);
+        g.beginPath();
+        g.moveTo(end.x, end.y);
+        g.lineTo(b.x, b.y);
+        g.stroke();
+        g.setLineDash([]);
+        g.globalAlpha = 1;
+      }
+      if (o.builtM <= 0) continue;
+      g.strokeStyle = color;
+      g.lineWidth = o.kind === "ditch" ? Math.max(3, 40 * cam.scale) : 1.5;
+      g.beginPath();
+      g.moveTo(a.x, a.y);
+      g.lineTo(end.x, end.y);
+      g.stroke();
+      const dx = end.x - a.x;
+      const dy = end.y - a.y;
+      const L = Math.hypot(dx, dy);
+      if (L > 1 && o.kind !== "ditch") {
+        const ux = dx / L;
+        const uy = dy / L;
+        const step = 10;
+        g.lineWidth = 1.2;
+        g.beginPath();
+        for (let t = step / 2; t < L; t += step) {
+          const x = a.x + ux * t;
+          const y = a.y + uy * t;
+          if (o.kind === "minefield") {
+            g.moveTo(x - 2.5, y - 2.5);
+            g.lineTo(x + 2.5, y + 2.5);
+            g.moveTo(x + 2.5, y - 2.5);
+            g.lineTo(x - 2.5, y + 2.5);
+          } else {
+            g.moveTo(x - uy * 4, y + ux * 4);
+            g.lineTo(x + uy * 4, y - ux * 4);
+          }
+        }
+        g.stroke();
+      }
+      for (const l of o.lanes) {
+        const q = S(l);
+        g.fillStyle = "#2e7d32";
+        g.beginPath();
+        g.arc(q.x, q.y, Math.max(4, (info.engineering?.laneRadiusM ?? 60) * cam.scale), 0, Math.PI * 2);
+        g.fill();
+      }
+      g.fillStyle = color;
+      g.font = "11px sans-serif";
+      const name = `${o.kind === "minefield" && o.mines ? MINE_NAME[o.mines] : ""}${OBSTACLE_NAME[o.kind] ?? o.kind}`;
+      g.fillText(mine && o.builtM < len - 1 ? `${name} ${Math.round((o.builtM / len) * 100)}%` : name, (a.x + end.x) / 2 + 6, (a.y + end.y) / 2 + 14);
+    }
+    // 工兵の作業:作業中の部隊から作業の地点へ細い線
+    for (const w of view.engineerWorks ?? []) {
+      const u = view.own.find((x) => x.id === w.unitId);
+      const o = (view.obstacles ?? []).find((x) => x.id === w.obstacleId);
+      const p = (view.pontoons ?? []).find((x) => x.id === w.obstacleId);
+      const at = w.at ?? (o ? nearestOnSegment(u?.pos ?? o.a, o.a, o.b).point : p?.a);
+      if (!u || !at) continue;
+      const q = S(u.pos);
+      const r = S(at);
+      g.strokeStyle = "#795548";
+      g.lineWidth = 1;
+      g.setLineDash([2, 3]);
+      g.beginPath();
+      g.moveTo(q.x, q.y);
+      g.lineTo(r.x, r.y);
+      g.stroke();
+      g.setLineDash([]);
+      // 浮橋は橋の側に進み具合を書くので、ここには書かない
+      if (w.kind === "bridge") continue;
+      g.fillStyle = "#795548";
+      g.font = "11px sans-serif";
+      g.fillText(w.kind === "breach" ? "啓開中" : "作業中", r.x + 5, r.y - 5);
+    }
+    // 頼んだ工兵の作業(このターン):橙の点線
+    for (const c of s.hq) {
+      if (c.type !== "layMines" && c.type !== "buildObstacle" && c.type !== "bridgeRiver" && c.type !== "breachObstacle") continue;
+      g.strokeStyle = "#e67e22";
+      g.lineWidth = 2;
+      g.setLineDash([5, 3]);
+      g.beginPath();
+      if (c.type === "breachObstacle") {
+        const q = S(c.at);
+        g.arc(q.x, q.y, 8, 0, Math.PI * 2);
+      } else {
+        const a = S(c.from);
+        const b = S(c.to);
+        g.moveTo(a.x, a.y);
+        g.lineTo(b.x, b.y);
+      }
+      g.stroke();
+      g.setLineDash([]);
+    }
+    // 工兵の線を引いている間:作業する部隊の届く範囲と、1回目に押した点
+    if (s.targeting?.kind === "engineerLine" || s.targeting?.kind === "breachObstacle") {
+      const t = s.targeting;
+      const src = view.own.find((x) => x.id === t.unitId);
+      if (src && info.engineering) {
+        const p = S(src.pos);
+        g.strokeStyle = "#795548";
+        g.setLineDash([6, 4]);
+        g.beginPath();
+        g.arc(p.x, p.y, info.engineering.workRangeM * cam.scale, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+      }
+      if (t.kind === "engineerLine" && t.from) {
+        const q = S(t.from);
+        g.fillStyle = "#e67e22";
+        g.beginPath();
+        g.arc(q.x, q.y, 5, 0, Math.PI * 2);
+        g.fill();
+        // 引いている線と長さ(長すぎ・短すぎは赤。障害物は上限で切る)
+        if (fireHover && info.engineering) {
+          const { end, len, ok } = engineerLineEnd(t, fireHover, info.engineering);
+          const r = S(end);
+          g.strokeStyle = ok ? "#e67e22" : "#c0392b";
+          g.lineWidth = 2;
+          g.setLineDash([8, 4]);
+          g.beginPath();
+          g.moveTo(q.x, q.y);
+          g.lineTo(r.x, r.y);
+          g.stroke();
+          g.setLineDash([]);
+          g.lineWidth = 1;
+          g.font = "12px sans-serif";
+          g.fillStyle = ok ? "#6d4c41" : "#c0392b";
+          g.fillText(`${Math.round(len)}m`, r.x + 8, r.y - 6);
+        }
       }
     }
 
@@ -1854,9 +2027,25 @@ export function MapView({ game }: { game: Game }) {
       else if (t.kind === "patrol") game.addHq({ side: info.mySide, type: "patrol", unitId: t.unitId, target: world });
       else if (t.kind === "airRequest")
         game.addHq({ side: info.mySide, type: "airRequest", force: t.force, kind: t.request, target: world, ...(t.turn !== undefined ? { turn: t.turn } : {}), ...(t.unitId ? { unitId: t.unitId } : {}) });
-      else if (t.kind === "demolishBridge" || t.kind === "repairBridge") {
-        // 押した所にいちばん近い橋(画面で 30px 以内)
-        const near = info.bridges
+      else if (t.kind === "engineerLine") {
+        const fit = t.from && info.engineering ? engineerLineEnd(t, world, info.engineering) : null;
+        if (!t.from) game.setTargeting({ ...t, from: world });
+        else if (fit && !fit.ok) game.setTargeting(t);
+        else if (t.work === "mines") game.addHq({ side: info.mySide, type: "layMines", unitId: t.unitId, from: t.from, to: fit?.end ?? world, mines: t.mines ?? "mixed", ...(t.density && t.density !== "standard" ? { density: t.density } : {}) });
+        else if (t.work === "bridge") game.addHq({ side: info.mySide, type: "bridgeRiver", unitId: t.unitId, from: t.from, to: world });
+        else game.addHq({ side: info.mySide, type: "buildObstacle", unitId: t.unitId, from: t.from, to: fit?.end ?? world, obstacle: t.work });
+      } else if (t.kind === "breachObstacle") {
+        // 押した所にいちばん近い、知っている敵の障害物(画面で 30px 以内)の上の点
+        const near = (view.obstacles ?? [])
+          .filter((o) => o.side !== info.mySide && o.builtM > 0)
+          .map((o) => ({ o, hit: nearestOnSegment(world, o.a, builtEnd(o)) }))
+          .filter((x) => x.hit.dist * cam.scale <= 30)
+          .sort((p, q) => p.hit.dist - q.hit.dist)[0];
+        if (near) game.addHq({ side: info.mySide, type: "breachObstacle", unitId: t.unitId, obstacleId: near.o.id, at: near.hit.point });
+        else game.setTargeting(t);
+      } else if (t.kind === "demolishBridge" || t.kind === "repairBridge") {
+        // 押した所にいちばん近い橋(画面で 30px 以内。出来上がった浮橋も)
+        const near = [...info.bridges, ...pontoonBridges(view.pontoons)]
           .map((b) => ({ b, d: Math.hypot(b.x - world.x, b.y - world.y) * cam.scale }))
           .filter((x) => x.d <= 30)
           .sort((p, q) => p.d - q.d)[0];
@@ -1939,7 +2128,7 @@ export function MapView({ game }: { game: Game }) {
 
   const onPointerMove = (e: React.PointerEvent) => {
     const p = local(e);
-    if (s.targeting?.kind === "fireMission" && info.fireObservation) setFireHover(toWorld(cam, p.x, p.y, size.w, size.h));
+    if ((s.targeting?.kind === "fireMission" && info.fireObservation) || (s.targeting?.kind === "engineerLine" && s.targeting.from)) setFireHover(toWorld(cam, p.x, p.y, size.w, size.h));
     else if (fireHover) setFireHover(null);
     if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, p);
     if (pinch.current && pointers.current.size === 2) {
@@ -2019,7 +2208,17 @@ export function MapView({ game }: { game: Game }) {
       </svg>
       {s.targeting && (
         <div className="hint">
-          {s.targeting.kind === "demolishBridge" || s.targeting.kind === "repairBridge" ? "橋の印を押して指定" : "地図を押して地点を指定"}(Esc で取り消し)
+          {s.targeting.kind === "demolishBridge" || s.targeting.kind === "repairBridge"
+            ? "橋の印を押して指定"
+            : s.targeting.kind === "engineerLine"
+              ? s.targeting.from
+                ? "終わりの点を押して指定"
+                : s.targeting.work === "bridge"
+                  ? "手前の岸を押し、次に向こう岸を押して指定"
+                  : "線の始めの点を押し、次に終わりの点を押して指定"
+              : s.targeting.kind === "breachObstacle"
+                ? "知っている敵の障害物の上を押して、通路を開ける所を指定"
+                : "地図を押して地点を指定"}(Esc で取り消し)
           {s.targeting.kind === "fireMission" && info.fireObservation && fireHover && (
             <span data-testid="fire-preview"> ― {OBS_PREVIEW[previewFireObservation(view, fireHover, info.fireObservation)]}</span>
           )}
@@ -2078,4 +2277,21 @@ export function MapView({ game }: { game: Game }) {
       </details>
     </div>
   );
+}
+
+/**
+ * 工兵の線の終わりの点。障害物は上限の長さで切り、浮橋は切らずに長さの範囲外なら ok=false(押しても送らない)
+ */
+export function engineerLineEnd(
+  t: { work: "mines" | "wire" | "ditch" | "bridge"; from?: Vec2 },
+  to: Vec2,
+  rules: { minLengthM: number; maxLengthM: number; bridgingMaxM?: number },
+): { end: Vec2; len: number; ok: boolean } {
+  const from = t.from ?? to;
+  const d = Math.hypot(to.x - from.x, to.y - from.y);
+  if (t.work === "bridge") return { end: to, len: d, ok: d > 0 && d <= (rules.bridgingMaxM ?? Infinity) };
+  const k = d > rules.maxLengthM ? rules.maxLengthM / d : 1;
+  const end = { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k };
+  const len = d * k;
+  return { end, len, ok: len >= rules.minLengthM };
 }

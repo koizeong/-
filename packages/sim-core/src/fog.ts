@@ -4,7 +4,7 @@ import type { TaskForces } from "./sea/taskforce.js";
 import type { AirForceState, AirOpsState } from "./airops/plan.js";
 import { contactView, type ContactView } from "./intel.js";
 import type { DetectionLevel } from "./detection.js";
-import { cloneObstacle, clonePontoon, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
+import { cloneObstacle, clonePontoon, engineerCapacityT, engineerManpower, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
 import type { GameState, HqEvent, PublicEvent, StrikeReport, TrackPoint, TurnEvent, TurnResult } from "./turn.js";
 import type { Factor } from "./combat.js";
 import type { Aspect } from "./facing.js";
@@ -69,6 +69,8 @@ export interface SideView {
   patrolsLeft?: number;
   /** 自軍の部隊ごとの斥候の進出距離(m。viewForSide に ctx を渡したときだけ) */
   patrolRanges?: Record<string, number>;
+  /** 自陣営の工兵の作業の人手(工兵の要素のある部隊だけ。人)と工兵資材の携行の上限(トン) */
+  engineers?: Record<string, { manpower: number; capacityT: number }>;
   /** 出ていて、まだ報告の届かない自陣営の斥候 */
   patrolsOut?: { unitId: string; target: Vec2; reachM: number; reportAt: number }[];
   /** 自陣営が引いた秘密の副目標の ID(シナリオの secretPool から)。相手の分は見せない */
@@ -178,6 +180,13 @@ export function viewForSide(state: GameState, side: string, ctx?: SimContext): S
         .map(([id, r]) => [id, { ...r, edges: [...r.edges] }]),
     ),
     ...(state.patrolsLeft[side] !== undefined ? { patrolsLeft: state.patrolsLeft[side] } : {}),
+    ...(ctx && ctx.rules.engineering && state.units.some((u) => u.side === side && u.strength > 0 && engineerManpower(u, ctx) > 0)
+      ? {
+          engineers: Object.fromEntries(
+            state.units.filter((u) => u.side === side && u.strength > 0 && engineerManpower(u, ctx) > 0).map((u) => [u.id, { manpower: Math.round(engineerManpower(u, ctx)), capacityT: engineerCapacityT(u, ctx) }]),
+          ),
+        }
+      : {}),
     ...(ctx ? { patrolRanges: Object.fromEntries(state.units.filter((u) => u.side === side && u.strength > 0).map((u) => [u.id, patrolRangeOf(u, ctx)])) } : {}),
     ...(state.patrols?.some((p) => p.side === side)
       ? { patrolsOut: state.patrols.filter((p) => p.side === side).map((p) => ({ unitId: p.unitId, target: { ...p.target }, reachM: p.reachM, reportAt: p.reportAt })) }

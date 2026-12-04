@@ -249,6 +249,8 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
     if (e.hitPoints === undefined) error("hitPoints か、人員(personnel)・装備品(equipment)を書いてください");
     return e;
   }
+  // 耐久を書き、装備品を書かない要素の人員は数えるだけ(工兵の作業の人手など)。装備品の一覧は要らない
+  if (!e.equipment && e.hitPoints !== undefined) return e;
   if (!catalog) {
     error("人員・装備品で書いた要素には、装備品の一覧(武器パックの equipment)が要ります");
     return e;
