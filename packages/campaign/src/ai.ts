@@ -13,12 +13,17 @@ const HOLD_SHARE = 0.7;
 const KEY_POINTS = 5;
 /** いくつかの地域から合わせて攻めるときの点の割引(1つの地域から勝てる攻めを先に選ぶ) */
 const COMBINED_SCORE = 0.9;
+/** 敵の築いた築城の地域(地域の fortified)を攻めるときに、要る戦力比に掛ける倍率。守る側は陣地4(塹壕線)・5(坑道陣地)から戦う(仮置き) */
+const FORTIFIED_RATIO: Record<"trench" | "cave", number> = { trench: 2, cave: 3 };
+/** 前の段階に攻めて勝てなかった地域へ、もう一度攻めるときに要る戦力比に掛ける倍率(負けた攻めを同じ戦力で繰り返さない。仮置き) */
+const REPULSED_RATIO = 1.5;
 
 /**
  * 作戦の層の AI:師団・旅団ごとに、地域を守るか、隣の地域へ攻めるか、前線へ寄せるかを決める。
  * 隣に敵がいる地域には、敵の7割ほどの戦力を残して守り、残りで勝てそうな隣の地域を攻める。1つの地域では足りなくても、
  * 同じ敵の地域に隣り合ういくつかの地域の手の空いた戦力を合わせて勝てそうなら、一斉に攻める(包囲・陣地の線への攻め)。攻めに出る戦力比は、
  * 始めは1.3倍、戦役の終わりに近づくほど下げ(期限が迫れば危険を冒す)、勝利点で負けていればさらに下げる。
+ * 敵の築いた築城の地域(塹壕線2倍・坑道陣地3倍)と、前の段階に攻めて勝てなかった地域(1.5倍)は、要る戦力比を上げる。
  * 価値の高い地域(勝利条件の地域)を先に狙う。前線にいない師団・旅団は、いちばん近い前線の地域へ寄せる。
  * 今は相手の師団・旅団の居場所が見えている前提(作戦の層の霧はまだない)
  */
@@ -48,6 +53,15 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
   const behind = enemySides.some((e) => points(e) > points(side));
   const needRatio = (ATTACK_RATIO + (ATTACK_RATIO_LATE - ATTACK_RATIO) * progress) * (behind ? BEHIND_FACTOR : 1);
   const front = new Set(Object.keys(def.regions).filter((r) => state.control[r] === side && moves(def, r).some(hostile)));
+  // 攻める先ごとに要る戦力比:敵の築城の地域は守りが固く、前の段階に攻めて勝てなかった地域は同じ戦力では勝てない
+  const lastBattles = state.history[state.history.length - 1]?.battles ?? [];
+  const repulsed = new Set(lastBattles.filter((b) => b.attacker === side && b.winner !== side).map((b) => b.region));
+  const needFor = (r: string) => {
+    const fort = def.regions[r]?.fortified;
+    const holder = state.control[r];
+    const enemyWorks = fort && holder && holder !== side && (!fort.side || fort.side === holder) ? FORTIFIED_RATIO[fort.works] : 1;
+    return needRatio * enemyWorks * (repulsed.has(r) ? REPULSED_RATIO : 1);
+  };
 
   const orders: CampaignOrder[] = [];
   // 傷ついた艦隊(艦の戦力の平均が navalRetireBelow 未満)は、港にいなければいちばん近い港の海域へ下がる(港では修理を受ける)
@@ -107,6 +121,7 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
     let best: { r: string; parts: { region: string; free: string[] }[]; score: number } | null = null;
     for (const r of targetsOf) {
       const enemy = Math.max(1, enemyPower(r));
+      const need = needFor(r);
       const contrib = regions
         .filter((region) => !used.has(region) && moves(def, region).includes(r))
         .map((region) => ({ region, free: splits.get(region)!(r) }))
@@ -114,19 +129,19 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
         .sort((a, b) => freePower(b.free) - freePower(a.free) || (a.region < b.region ? -1 : 1));
       for (const c of contrib) {
         const ratio = freePower(c.free) / enemy;
-        if (ratio < needRatio) continue;
+        if (ratio < need) continue;
         const score = value(r) * Math.min(3, ratio) * jitter.get(`${c.region}>${r}`)!;
         if (!best || score > best.score) best = { r, parts: [c], score };
       }
-      if (contrib.length < 2 || freePower(contrib[0]!.free) / enemy >= needRatio) continue;
+      if (contrib.length < 2 || freePower(contrib[0]!.free) / enemy >= need) continue;
       const parts: typeof contrib = [];
       let sum = 0;
       for (const c of contrib) {
         parts.push(c);
         sum += freePower(c.free);
-        if (sum / enemy >= needRatio) break;
+        if (sum / enemy >= need) break;
       }
-      if (parts.length < 2 || sum / enemy < needRatio) continue;
+      if (parts.length < 2 || sum / enemy < need) continue;
       // 合わせた攻めは、ばらばらの方向から来て足並みがそろいにくいので、点を少し割り引く
       const score = value(r) * Math.min(3, sum / enemy) * COMBINED_SCORE * jitter.get(`${parts[0]!.region}>${r}`)!;
       if (!best || score > best.score) best = { r, parts, score };
