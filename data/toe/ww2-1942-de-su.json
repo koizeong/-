@@ -58,7 +58,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de_motorized_infantry_regiment_1942": {
       "name": "狙撃兵連隊(装甲師団・独1942)",
@@ -111,7 +112,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "de_panzer_regiment_1942": {
       "name": "戦車連隊(III号・IV号・独1942)",
@@ -212,7 +214,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "de_stug_battalion_1942": {
       "name": "突撃砲大隊(III号突撃砲 F・独1942)",
@@ -314,7 +317,8 @@
               "weapon": "su_ptrd",
               "count": 1
             }
-          ]
+          ],
+          "recon": "horse"
         },
         {
           "name": "重火器中隊",
@@ -342,7 +346,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "su_tank_brigade_1942": {
       "name": "戦車旅団(T-34・T-70・ソ1942)",
@@ -424,7 +429,8 @@
       "symbol": {
         "echelon": "brigade",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "su_kv_battalion_1942": {
       "name": "重戦車大隊(KV-1・ソ1942)",

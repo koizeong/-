@@ -208,6 +208,20 @@ toes = {
     "su_artillery_battalion_1942": swap("artillery_battalion", {"howitzer": "su_76mm_zis3"}, "砲兵大隊(ZiS-3・ソ1942)"),
 }
 
+# 段列(docs/research/organic-recon-trains.md)。国ごとの実数の編制表と同じ割り当て:
+# 独の歩兵連隊=馬(TM-E 30-451、Wikipedia『Horses in World War II』)、自動車化歩兵・戦車連隊=自動車。
+# ソ連の狙撃兵連隊=馬(04/550 の輓馬と荷車)、1942年7月の 04/300 の乗馬偵察小隊(balagan.info の要約)を本部の要素に。
+# 戦車旅団=自動車。砲兵・対戦車・突撃砲・KV の大隊は書かない(前のまま。TODO(要裏取り):牽引の馬か自動車か)
+for _tid, _tr in {
+    "de_infantry_regiment_1942": "horse",
+    "de_motorized_infantry_regiment_1942": "motor",
+    "de_panzer_regiment_1942": "motor",
+    "su_rifle_regiment_1942": "horse",
+    "su_tank_brigade_1942": "motor",
+}.items():
+    toes[_tid]["trains"] = _tr
+toes["su_rifle_regiment_1942"]["elements"][0]["recon"] = "horse"
+
 W_NOTES = (
     "1942年の独ソ(東部戦線)の武器。汎用の武器パック ww1-korea-generic の後ろに重ねて使う。射程・貫通力(垂直から30°の板が基本)の根拠と信頼度は "
     "docs/research/weapons-1942-de-su.md(検索結果の要約による二次資料)。独ソで貫通の判定基準が違い(ソ連は75%貫通)、出典で1〜2割ずれる。"
