@@ -1,6 +1,7 @@
 import type { ScenarioDetail, ScenarioSummary, Tutorial } from "@brigade/protocol";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
+import { setBgmScene } from "./bgm.js";
 import { Generate } from "./Generate.js";
 import { CampaignSection } from "./Campaign.js";
 import { WarSection } from "./War.js";
@@ -21,6 +22,7 @@ import { tierText } from "./victory.js";
  */
 export function Menu({ game }: { game: Game }) {
   const [screen, setScreen] = useState<MenuScreen>(game.s.menuScreen);
+  useEffect(() => setBgmScene(screen === "campaign" ? "campaign" : screen === "war" ? "war" : "title"), [screen]);
   const [scenarios, setScenarios] = useState<ScenarioSummary[] | null>(null);
   const [tutorials, setTutorials] = useState<Tutorial[]>([]);
   const [error, setError] = useState<string | null>(null);

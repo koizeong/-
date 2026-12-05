@@ -9,8 +9,8 @@ import { h01, type DrawCtx } from "./flavor.js";
  */
 
 /** 弾の飛ぶ時間(ゲーム内の秒)。本当の飛ぶ時間より長くして、目で追えるようにする */
-const FLIGHT_PER_M = 0.004;
-const FLIGHT_MIN = 25;
+export const FLIGHT_PER_M = 0.004;
+export const FLIGHT_MIN = 25;
 /** 着弾の水柱・炸裂の残る時間(ゲーム内の秒) */
 const SPLASH_SEC = 90;
 /** 魚雷の速さ(m/秒。表示用) */

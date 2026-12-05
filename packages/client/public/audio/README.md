@@ -1,0 +1,33 @@
+# 音の素材の置き場
+
+## BGM(`bgm/`)
+曲のファイル(.ogg か .mp3)をここに置き、`bgm/manifest.json` に場面ごとに書きます。
+
+```json
+{
+  "tracks": [
+    { "file": "title.ogg", "title": "表紙", "scenes": ["title"] },
+    { "file": "briefing.ogg", "scenes": ["briefing"] },
+    { "file": "battle1.ogg", "scenes": ["battle"] },
+    { "file": "battle2.ogg", "scenes": ["battle"] },
+    { "file": "naval.ogg", "scenes": ["naval"] },
+    { "file": "campaign.ogg", "scenes": ["campaign", "war"] },
+    { "file": "victory.ogg", "scenes": ["victory"], "once": true },
+    { "file": "defeat.ogg", "scenes": ["defeat"], "once": true }
+  ]
+}
+```
+
+- 場面:`title`(表紙とメニュー)・`briefing`(作戦命令)・`battle`(陸の戦闘)・`naval`(海戦)・`campaign`(戦役地図)・`war`(戦争地図)・`victory`・`defeat`(結果)
+- 1つの場面に曲が2つ以上あれば順に回します。曲のない場面は `title` の曲(勝敗は鳴らさない)
+- `once: true` の曲は繰り返しません。場面が変わると2秒かけて入れ替えます
+- 音量は設定の画面の「BGM」(`packages/client/src/audio.ts`)
+
+## 効果音(`sfx/`)
+置かなければブラウザの中で合成した音が鳴ります。録った音に替えるときは、ファイルを置いて `sfx/manifest.json` に書きます。
+
+```json
+{ "files": { "artillery": "artillery.ogg", "naval": "naval-gun.ogg" } }
+```
+
+種類:rifle・mg・cannon・artillery・explosion・bigExplosion・naval・splash・shellHit・torpedo・plane・flak・volley・musket・click・order・turnEnd・alert・victory・defeat(`audio.ts` の `SFX_KINDS`)

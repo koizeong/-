@@ -10,10 +10,19 @@ import { Menu } from "./Menu.js";
 import { Lobby } from "./Online.js";
 import { TutorialCoach } from "./Tutorial.js";
 import { OperationPhoto } from "./Art.js";
+import { useReplaySound } from "./replaySound.js";
+import { setBgmScene } from "./bgm.js";
 
 export function App() {
   const game = useGame();
   const { s } = game;
+  useReplaySound(game);
+  // BGM の場面:メニューの場面は Menu が決める。戦闘は陸・海と、結果
+  const result = s.phase === "over" ? s.last?.result : undefined;
+  const battleScene = s.phase === "menu" || !s.info ? null : result ? (result.winner && result.winner === s.info.mySide && result.level !== "draw" ? "victory" : result.winner ? "defeat" : "title") : s.info.fleet ? "naval" : "battle";
+  useEffect(() => {
+    if (battleScene) setBgmScene(battleScene);
+  }, [battleScene]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

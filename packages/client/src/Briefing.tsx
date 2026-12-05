@@ -3,6 +3,7 @@ import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import type { DevelopmentInfo, ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
 import { AttachPanel, type AttachmentDraft } from "./Attach.js";
 import { useEffect, useState } from "react";
+import { setBgmScene } from "./bgm.js";
 import { OrgModal } from "./Catalog.js";
 import { CustomStartPanel } from "./CustomStart.js";
 import type { Game } from "./game.js";
@@ -35,6 +36,11 @@ export function Briefing({
   seed: string;
   onBack: () => void;
 }) {
+  // 作戦命令の BGM。閉じたらメニューの曲へ戻す
+  useEffect(() => {
+    setBgmScene("briefing");
+    return () => setBgmScene("title");
+  }, []);
   const [detail, setDetail] = useState<ScenarioDetail | null>(null);
   const art = useArt();
   const [hover, setHover] = useState<string | null>(null);

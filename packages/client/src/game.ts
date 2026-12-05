@@ -3,6 +3,7 @@ import type { ClientMessage, GameRecord, ModifiersByUnit, MovePreview, OnlineRec
 import { bearing, estimateEnemyLoss, lineUpOrders, type HqCommand, type SeaOrder, type SideReplay, type SideView, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Connection } from "./net.js";
+import { playSfx } from "./audio.js";
 import { setUnitNames } from "./names.js";
 import { putRoom, putSave } from "./saves.js";
 
@@ -667,6 +668,7 @@ export function useGame() {
       const p = latest.current;
       if (p.phase !== "planning" || !p.view) return;
       const seaOrders = Object.values(p.seaOrders).filter((o) => Object.keys(o).some((k) => k !== "squadron" && (o as Record<string, unknown>)[k] !== undefined));
+      playSfx("turnEnd");
       conn.current?.send({ type: "submitTurn", turn: p.view.turn, orders: Object.values(p.orders).filter((o) => hasContent(o) && controls(p, o.unitId)), hqCommands: p.hq, ...(seaOrders.length ? { seaOrders } : {}) });
       setS((q) => ({ ...q, phase: "waiting", error: null, selected: null, group: [], groupFormation: null, targeting: null }));
     },
