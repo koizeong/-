@@ -18,15 +18,19 @@ const COMBINED_SCORE = 0.9;
  * 期限が迫るほど薄れ、最後の段階では1(築城を攻め落とすのが目的の戦役で、攻める側がいつまでも待たないように)。仮置き
  */
 const FORTIFIED_RATIO: Record<"trench" | "cave", number> = { trench: 1.5, cave: 2 };
-/** 前の段階に攻めて勝てなかった地域へ、もう一度攻めるときに要る戦力比に掛ける倍率(負けた攻めを同じ戦力で繰り返さない。仮置き) */
+/**
+ * 攻めて勝てなかった地域へ、もう一度攻めるときに要る戦力比に掛ける倍率。直近 REPULSED_MEMORY 段階に勝てなかった回数だけ重ねる
+ * (負けた攻めを同じ戦力で繰り返さない。続けて負ければ、もっと多く集めるまで待つ。仮置き)
+ */
 const REPULSED_RATIO = 1.5;
+const REPULSED_MEMORY = 3;
 
 /**
  * 作戦の層の AI:師団・旅団ごとに、地域を守るか、隣の地域へ攻めるか、前線へ寄せるかを決める。
  * 隣に敵がいる地域には、敵の7割ほどの戦力を残して守り、残りで勝てそうな隣の地域を攻める。1つの地域では足りなくても、
  * 同じ敵の地域に隣り合ういくつかの地域の手の空いた戦力を合わせて勝てそうなら、一斉に攻める(包囲・陣地の線への攻め)。攻めに出る戦力比は、
  * 始めは1.3倍、戦役の終わりに近づくほど下げ(期限が迫れば危険を冒す)、勝利点で負けていればさらに下げる。
- * 敵の築いた築城の地域(塹壕線1.5倍・坑道陣地2倍。期限が迫るほど薄れる)と、前の段階に攻めて勝てなかった地域(1.5倍)は、要る戦力比を上げる。
+ * 敵の築いた築城の地域(塹壕線1.5倍・坑道陣地2倍。期限が迫るほど薄れる)と、直近3段階に攻めて勝てなかった地域(1回ごとに1.5倍)は、要る戦力比を上げる。
  * 価値の高い地域(勝利条件の地域)を先に狙う。前線にいない師団・旅団は、いちばん近い前線の地域へ寄せる。
  * 今は相手の師団・旅団の居場所が見えている前提(作戦の層の霧はまだない)
  */
@@ -57,13 +61,14 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
   const needRatio = (ATTACK_RATIO + (ATTACK_RATIO_LATE - ATTACK_RATIO) * progress) * (behind ? BEHIND_FACTOR : 1);
   const front = new Set(Object.keys(def.regions).filter((r) => state.control[r] === side && moves(def, r).some(hostile)));
   // 攻める先ごとに要る戦力比:敵の築城の地域は守りが固く、前の段階に攻めて勝てなかった地域は同じ戦力では勝てない
-  const lastBattles = state.history[state.history.length - 1]?.battles ?? [];
-  const repulsed = new Set(lastBattles.filter((b) => b.attacker === side && b.winner !== side).map((b) => b.region));
+  const repulsed = new Map<string, number>();
+  for (const report of state.history.slice(-REPULSED_MEMORY))
+    for (const b of report.battles ?? []) if (b.attacker === side && b.winner !== side) repulsed.set(b.region, (repulsed.get(b.region) ?? 0) + 1);
   const needFor = (r: string) => {
     const fort = def.regions[r]?.fortified;
     const holder = state.control[r];
     const enemyWorks = fort && holder && holder !== side && (!fort.side || fort.side === holder) ? FORTIFIED_RATIO[fort.works] ** (1 - progress) : 1;
-    return needRatio * enemyWorks * (repulsed.has(r) ? REPULSED_RATIO : 1);
+    return needRatio * enemyWorks * REPULSED_RATIO ** (repulsed.get(r) ?? 0);
   };
 
   const orders: CampaignOrder[] = [];
