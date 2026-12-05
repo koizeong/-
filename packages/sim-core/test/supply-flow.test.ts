@@ -58,3 +58,14 @@ describe("集積所に入ってくる量", () => {
     expect(cut.ammoT).toBe(0);
   });
 });
+
+describe("集積所の在庫の丸めの誤差", () => {
+  it("弾薬の在庫がわずかに負(丸めの誤差)でも、満タンの部隊の弾薬・砲弾は NaN にならない", () => {
+    // 戦役の沖縄で、燃料の残る集積所の弾薬が -1e-12 ほどになり、満タンの戦車大隊の弾薬が NaN になって戦場が作れなかった
+    const u = art({ fuel: 0.5 });
+    distributeSupply([u], [depot({ ammoT: -1e-12, fuelT: 100 })], hoursCtx(1));
+    expect(u.ammo).toBe(1);
+    expect(u.indirectAmmo).toBe(1);
+    expect(u.fuel).toBeGreaterThan(0.5);
+  });
+});

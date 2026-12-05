@@ -148,12 +148,13 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
       let ammoT = Math.min((1 - u.ammo) * cap.ammoCapacityT, share(rs?.ammoHoursToFull) * cap.ammoCapacityT);
       let shellT = Math.min((1 - u.indirectAmmo) * shellCap, share(rs?.indirectHoursToFull) * shellCap);
       // 弾薬と砲弾は同じ集積所の弾薬の在庫から出す(足りなければ割合で分ける)
-      if (ammoT + shellT > depot.ammoT) {
-        const k = depot.ammoT / (ammoT + shellT);
+      // 在庫は丸めの誤差でわずかに負になりうるので0で止める(要らない部隊に 0×(−∞) の NaN を作らない)
+      if (ammoT + shellT > 0 && ammoT + shellT > depot.ammoT) {
+        const k = Math.max(0, depot.ammoT) / (ammoT + shellT);
         ammoT *= k;
         shellT *= k;
       }
-      let fuelT = Math.min((1 - u.fuel) * cap.fuelCapacityT, share(rs?.fuelHoursToFull) * cap.fuelCapacityT, depot.fuelT);
+      let fuelT = Math.min((1 - u.fuel) * cap.fuelCapacityT, share(rs?.fuelHoursToFull) * cap.fuelCapacityT, Math.max(0, depot.fuelT));
       // 工兵資材(地雷・鉄条網):弾薬と同じ段列の速さで、集積所の工兵資材から
       const engCap = engineerCapacityT(u, ctx);
       let engT = engCap > 0 ? Math.min((1 - (u.engineerStores ?? 1)) * engCap, share(rs?.ammoHoursToFull) * engCap, depot.engineerT ?? 0) : 0;
