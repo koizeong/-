@@ -13,8 +13,11 @@ const HOLD_SHARE = 0.7;
 const KEY_POINTS = 5;
 /** いくつかの地域から合わせて攻めるときの点の割引(1つの地域から勝てる攻めを先に選ぶ) */
 const COMBINED_SCORE = 0.9;
-/** 敵の築いた築城の地域(地域の fortified)を攻めるときに、要る戦力比に掛ける倍率。守る側は陣地4(塹壕線)・5(坑道陣地)から戦う(仮置き) */
-const FORTIFIED_RATIO: Record<"trench" | "cave", number> = { trench: 2, cave: 3 };
+/**
+ * 敵の築いた築城の地域(地域の fortified)を攻めるときに、要る戦力比に掛ける倍率。守る側は陣地4(塹壕線)・5(坑道陣地)から戦う。
+ * 期限が迫るほど薄れ、最後の段階では1(築城を攻め落とすのが目的の戦役で、攻める側がいつまでも待たないように)。仮置き
+ */
+const FORTIFIED_RATIO: Record<"trench" | "cave", number> = { trench: 1.5, cave: 2 };
 /** 前の段階に攻めて勝てなかった地域へ、もう一度攻めるときに要る戦力比に掛ける倍率(負けた攻めを同じ戦力で繰り返さない。仮置き) */
 const REPULSED_RATIO = 1.5;
 
@@ -23,7 +26,7 @@ const REPULSED_RATIO = 1.5;
  * 隣に敵がいる地域には、敵の7割ほどの戦力を残して守り、残りで勝てそうな隣の地域を攻める。1つの地域では足りなくても、
  * 同じ敵の地域に隣り合ういくつかの地域の手の空いた戦力を合わせて勝てそうなら、一斉に攻める(包囲・陣地の線への攻め)。攻めに出る戦力比は、
  * 始めは1.3倍、戦役の終わりに近づくほど下げ(期限が迫れば危険を冒す)、勝利点で負けていればさらに下げる。
- * 敵の築いた築城の地域(塹壕線2倍・坑道陣地3倍)と、前の段階に攻めて勝てなかった地域(1.5倍)は、要る戦力比を上げる。
+ * 敵の築いた築城の地域(塹壕線1.5倍・坑道陣地2倍。期限が迫るほど薄れる)と、前の段階に攻めて勝てなかった地域(1.5倍)は、要る戦力比を上げる。
  * 価値の高い地域(勝利条件の地域)を先に狙う。前線にいない師団・旅団は、いちばん近い前線の地域へ寄せる。
  * 今は相手の師団・旅団の居場所が見えている前提(作戦の層の霧はまだない)
  */
@@ -59,7 +62,7 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
   const needFor = (r: string) => {
     const fort = def.regions[r]?.fortified;
     const holder = state.control[r];
-    const enemyWorks = fort && holder && holder !== side && (!fort.side || fort.side === holder) ? FORTIFIED_RATIO[fort.works] : 1;
+    const enemyWorks = fort && holder && holder !== side && (!fort.side || fort.side === holder) ? FORTIFIED_RATIO[fort.works] ** (1 - progress) : 1;
     return needRatio * enemyWorks * (repulsed.has(r) ? REPULSED_RATIO : 1);
   };
 
