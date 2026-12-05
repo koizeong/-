@@ -67,26 +67,62 @@ function mounted(u: Unit, ctx: SimContext): boolean {
   return isScoutUnit(u, ctx) && mobilityOf(u, ctx) === "vehicle";
 }
 
+/** 斥候の足(進出距離・1km の時間・無線・見つける力の倍率) */
+interface PatrolLeg {
+  rangeM: number;
+  minutesPerKm: number;
+  radio: boolean;
+  detectMultiplier: number;
+}
+
+/** 兵科で決まる足(偵察の兵科・車両の偵察部隊・徒歩の戦う部隊) */
+function branchLeg(u: Unit, ctx: SimContext): PatrolLeg {
+  const pr = ctx.rules.patrol;
+  const scout = isScoutUnit(u, ctx);
+  const rangeM = !pr.rangeM ? pr.maxRangeM : mounted(u, ctx) ? pr.rangeM.vehicle : scout ? pr.rangeM.recon : pr.rangeM.foot;
+  const minutesPerKm = mounted(u, ctx) ? (pr.vehicleMinutesPerKm ?? pr.minutesPerKm) : pr.minutesPerKm;
+  return { rangeM, minutesPerKm, radio: scout || !pr.roundTrip, detectMultiplier: scout ? pr.reconBonus : 1 };
+}
+
+/** 部隊の中の偵察の要素(編制表の要素の recon)で決まる足。いちばん遠くまで出せるもの */
+export function organicReconLeg(u: Unit, ctx: SimContext): PatrolLeg | null {
+  const table = ctx.rules.patrol.organicRecon;
+  if (!table || !ctx.rules.patrol.rangeM) return null;
+  let best: PatrolLeg | null = null;
+  for (const e of ctx.toes.toes[u.toe]?.elements ?? []) {
+    const r = e.recon ? table[e.recon] : undefined;
+    if (!r || (best && best.rangeM >= r.rangeM)) continue;
+    best = { rangeM: r.rangeM, minutesPerKm: r.minutesPerKm, radio: r.radio ?? false, detectMultiplier: r.detectMultiplier ?? 1 };
+  }
+  return best;
+}
+
+/** この部隊から出す斥候の足:兵科の足と、部隊の中の偵察の要素の足の、遠くまで出せるほう */
+function patrolLeg(u: Unit, ctx: SimContext): PatrolLeg {
+  const b = branchLeg(u, ctx);
+  const o = organicReconLeg(u, ctx);
+  if (!o || o.rangeM <= b.rangeM) return b;
+  return { rangeM: o.rangeM, minutesPerKm: o.minutesPerKm, radio: o.radio || b.radio, detectMultiplier: Math.max(o.detectMultiplier, b.detectMultiplier) };
+}
+
 /** この部隊から出す斥候の進出距離(m) */
 export function patrolRangeOf(u: Unit, ctx: SimContext): number {
-  const pr = ctx.rules.patrol;
-  if (!pr.rangeM) return pr.maxRangeM;
-  if (mounted(u, ctx)) return pr.rangeM.vehicle;
-  return isScoutUnit(u, ctx) ? pr.rangeM.recon : pr.rangeM.foot;
+  return patrolLeg(u, ctx).rangeM;
 }
 
 /** 斥候を出す:探る時刻と報告が届く時刻を決める */
 export function planPatrol(p: { side: string; unitId: string; target: Vec2 }, src: Unit, now: number, dark: boolean, ctx: SimContext): PendingPatrol {
   const pr = ctx.rules.patrol;
-  const reachM = Math.max(1, Math.min(distance(src.pos, p.target), patrolRangeOf(src, ctx)));
-  const perKm = (mounted(src, ctx) ? (pr.vehicleMinutesPerKm ?? pr.minutesPerKm) : pr.minutesPerKm) * (dark ? (pr.nightTimeMultiplier ?? 1) : 1);
+  const leg = patrolLeg(src, ctx);
+  const reachM = Math.max(1, Math.min(distance(src.pos, p.target), leg.rangeM));
+  const perKm = leg.minutesPerKm * (dark ? (pr.nightTimeMultiplier ?? 1) : 1);
   const legSec = (reachM / 1000) * perKm * 60;
   // 前の決まり:扇形の半分の距離の分だけ遅れて、そのときに結果が出る(進出距離をルールパックに書いていないとき)
   if (!pr.rangeM) {
     const half = ((pr.maxRangeM / 2 / 1000) * pr.minutesPerKm * 60);
     return { side: p.side, unitId: p.unitId, from: { ...src.pos }, target: { ...p.target }, bearing: bearing(src.pos, p.target), reachM: pr.maxRangeM, observeAt: now + half, reportAt: now + half };
   }
-  const radio = isScoutUnit(src, ctx) || !pr.roundTrip;
+  const radio = leg.radio;
   const observeAt = now + legSec + (pr.lookMinutes ?? 0) * 60;
   return { side: p.side, unitId: p.unitId, from: { ...src.pos }, target: { ...p.target }, bearing: bearing(src.pos, p.target), reachM, observeAt, reportAt: radio ? observeAt : observeAt + legSec };
 }
@@ -104,7 +140,7 @@ export function patrolFailChance(pp: PendingPatrol, dark: boolean, ctx: SimConte
 /** 探る:扇形の中の敵を見つけ、見つかれば出した部隊が損害を受けて位置を知られる */
 export function observePatrol(pp: PendingPatrol, src: Unit | undefined, units: readonly Unit[], t: number, dark: boolean, visibility: number, intel: IntelState, ctx: SimContext, rng: Rng): PatrolResult {
   const pr = ctx.rules.patrol;
-  const scoutish = src && isScoutUnit(src, ctx) ? pr.reconBonus : 1;
+  const scoutish = src ? patrolLeg(src, ctx).detectMultiplier : 1;
   const inFan = (e: Unit, depth: number) =>
     e.side !== pp.side && e.strength > 0 && !ctx.toes.toes[e.toe]?.air && distance(pp.from, e.pos) <= depth && angleBetween(bearing(pp.from, e.pos), pp.bearing) <= pr.halfAngleDeg;
   let depthM = pp.reachM;

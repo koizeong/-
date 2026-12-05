@@ -584,4 +584,14 @@ toe(
     echelon="battalion",
 )
 
+# 段列と偵察(docs/research/organic-recon-trains.md):連隊の勤務中隊はトラック(自動車)。連隊本部中隊の情報偵察(I&R)小隊は
+# ジープの偵察班(1942年4月の表=Tactical Notebook『Headquarters and Service Companies of the Infantry Regiment』。
+# 1944・1950年の割り当ては TODO(要裏取り):T/O&E 7-12(1944年2月26日・6月30日の改正))
+for _t in ["us-ir-1942", "us-ir-1944", "us-ir-1950"]:
+    P.support(_t, trains="motor", recon="motor")
+for _t in ["us-armd-inf-bn-1944", "us-inf-bn-1950", "us-regt-troops-1950"]:
+    P.support(_t, trains="motor")
+# 1918年の米派遣軍の連隊の段列は馬(TODO(要裏取り):AEF の歩兵連隊の補給中隊の馬車。出典候補 Order of Battle of the US Land Forces in the World War)
+P.support("us-ir-1918", trains="horse")
+
 P.write(W_NOTES, T_NOTES)

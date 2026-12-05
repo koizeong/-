@@ -130,7 +130,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "porter"
     },
     "jp-inf-bn-1941": {
       "name": "歩兵大隊(日本1941〜42)",
@@ -216,7 +217,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "porter"
     },
     "jp-inf-regt-1944": {
       "name": "歩兵連隊(日本1944)",
@@ -350,7 +352,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "porter"
     },
     "jp-tank-regt-1941": {
       "name": "戦車連隊(九七式中戦車・日本1941)",

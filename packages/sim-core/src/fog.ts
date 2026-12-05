@@ -72,6 +72,8 @@ export interface SideView {
   /** 自陣営の工兵の作業の人手(工兵の要素のある部隊だけ。人)と工兵資材の携行の上限(トン) */
   /** organic:常設の工兵小隊だけの部隊のときの、できる作業と1回の線の長さの上限 */
   engineers?: Record<string, { manpower: number; capacityT: number; organic?: { tasks: EngineerTask[]; maxLengthM: number } }>;
+  /** 自軍の部隊の段列の足と、中の偵察の要素の足(編制表の trains・要素の recon。どちらかを持つ部隊だけ。docs/research/organic-recon-trains.md) */
+  support?: Record<string, { trains?: "motor" | "horse" | "porter"; recon?: "horse" | "bicycle" | "motor" }>;
   /** 出ていて、まだ報告の届かない自陣営の斥候 */
   patrolsOut?: { unitId: string; target: Vec2; reachM: number; reportAt: number }[];
   /** 自陣営が引いた秘密の副目標の ID(シナリオの secretPool から)。相手の分は見せない */
@@ -195,6 +197,7 @@ export function viewForSide(state: GameState, side: string, ctx?: SimContext): S
           ),
         }
       : {}),
+    ...(ctx ? supportOf(state.units.filter((u) => u.side === side && u.strength > 0), ctx) : {}),
     ...(ctx ? { patrolRanges: Object.fromEntries(state.units.filter((u) => u.side === side && u.strength > 0).map((u) => [u.id, patrolRangeOf(u, ctx)])) } : {}),
     ...(state.patrols?.some((p) => p.side === side)
       ? { patrolsOut: state.patrols.filter((p) => p.side === side).map((p) => ({ unitId: p.unitId, target: { ...p.target }, reachM: p.reachM, reportAt: p.reportAt })) }
@@ -484,4 +487,16 @@ function ownAirForceView(f: AirForceState): AirForceState {
     ...(photos ? { photos: photos.map((p) => ({ ...p, units: [] })) } : {}),
     ...(rest.flights ? { flights: rest.flights.map(({ hit, photo, dealt, kills, ...x }) => x) } : {}),
   };
+}
+
+/** 自軍の部隊の段列と偵察の要素(どちらかを持つ部隊だけ。なければ省く) */
+function supportOf(units: readonly Unit[], ctx: SimContext): { support?: NonNullable<SideView["support"]> } {
+  const out: NonNullable<SideView["support"]> = {};
+  for (const u of units) {
+    const toe = ctx.toes.toes[u.toe];
+    if (!toe) continue;
+    const recon = toe.elements.find((e) => e.recon)?.recon;
+    if (toe.trains || recon) out[u.id] = { ...(toe.trains ? { trains: toe.trains } : {}), ...(recon ? { recon } : {}) };
+  }
+  return Object.keys(out).length ? { support: out } : {};
 }

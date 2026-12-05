@@ -53,6 +53,18 @@ export function captureDepots(depots: Depot[], units: readonly Unit[], ctx: SimC
   return captures;
 }
 
+/**
+ * 段列の種類(編制表の trains)による補給の倍率。rate:携行備蓄が戻る速さ(地面のぬかるみ・積雪の割合で落ちる)、
+ * distanceScale:補給路の長さの物差しの倍率。trains のない編制表・ルールパックに supply.trains のないときは 1
+ */
+export function trainsFactors(kind: "motor" | "horse" | "porter" | undefined, ctx: Pick<SimContext, "rules" | "ground">): { rate: number; distanceScale: number } {
+  const t = kind ? ctx.rules.supply.trains?.[kind] : undefined;
+  if (!t) return { rate: 1, distanceScale: 1 };
+  const g = ctx.ground ?? { mud: 0, snow: 0 };
+  const ground = (1 - g.mud * (1 - (t.mudMultiplier ?? 1))) * (1 - g.snow * (1 - (t.snowMultiplier ?? 1)));
+  return { rate: t.rateMultiplier * ground, distanceScale: t.distanceScaleMultiplier };
+}
+
 /** 部隊への補給路(届けた集積所から、部隊の最寄りの道路ノードまで) */
 export interface SupplyRoute {
   depotId: string;
@@ -130,7 +142,9 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
       const shellCap = toeShellCapacityT(toe, ctx.weapons, rules.shells);
       // 段列の速さ:1ターンに戻るのは 時間 ÷ 満タンまでの時間 の割合まで(ルールパックの supply.resupply。省略は満タンまで)
       const rs = rules.resupply;
-      const share = (full: number | undefined) => (full === undefined ? 1 : Math.min(1, hours / full));
+      // 段列の種類(編制表の trains):戻る速さ・地面の影響・補給路の長さによる落ち方
+      const tr = trainsFactors(toe.trains, ctx);
+      const share = (full: number | undefined) => (full === undefined ? 1 : Math.min(1, (hours * tr.rate) / full));
       let ammoT = Math.min((1 - u.ammo) * cap.ammoCapacityT, share(rs?.ammoHoursToFull) * cap.ammoCapacityT);
       let shellT = Math.min((1 - u.indirectAmmo) * shellCap, share(rs?.indirectHoursToFull) * shellCap);
       // 弾薬と砲弾は同じ集積所の弾薬の在庫から出す(足りなければ割合で分ける)
@@ -144,7 +158,7 @@ export function distributeSupply(units: Unit[], depots: Depot[], ctx: SimContext
       const engCap = engineerCapacityT(u, ctx);
       let engT = engCap > 0 ? Math.min((1 - (u.engineerStores ?? 1)) * engCap, share(rs?.ammoHoursToFull) * engCap, depot.engineerT ?? 0) : 0;
 
-      const decay = 1 / (1 + path.lengthM / rules.distanceScaleM);
+      const decay = 1 / (1 + path.lengthM / (rules.distanceScaleM * tr.distanceScale));
       const bottleneck = Math.min(Infinity, ...path.edges.map(capLeft));
       // 道路の輸送能力は使い切ると負になりうるので、0 で止める(要らない部隊に 0÷0 の NaN を作らない)
       const maxT = Math.max(0, bottleneck * decay);

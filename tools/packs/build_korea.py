@@ -110,4 +110,7 @@ T_NOTES = (
     "朝鮮戦争の北側の実数の編制表(朝鮮人民軍 kp-・中国人民志願軍 cn-)。根拠は docs/research/equipment-korea.md。多くは TODO(要裏取り)。"
     "作り直しは tools/packs/build_korea.py"
 )
+# 段列(docs/research/organic-recon-trains.md):志願軍は自動車が少なく、人と駄獣で運んだ(TODO(要裏取り):Shrader『Communist Logistics in the Korean War』)
+P.support("cn-inf-regt-1950", trains="porter")
+
 P.write(W_NOTES, T_NOTES, "korea-north")

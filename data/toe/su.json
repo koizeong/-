@@ -28,7 +28,8 @@
               "count": 20
             }
           ],
-          "group": "連隊本部"
+          "group": "連隊本部",
+          "recon": "horse"
         },
         {
           "name": "狙撃兵中隊",
@@ -182,7 +183,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "su-rifle-regt-1944": {
       "name": "狙撃兵連隊(ソ1944〜45)",
@@ -368,7 +370,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "su-tank-bde-1942": {
       "name": "戦車旅団(T-34・T-70・ソ1942)",
@@ -988,7 +991,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "su-lt-tank-bn-1941": {
       "name": "軽戦車大隊(T-26・ソ1941)",

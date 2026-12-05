@@ -257,4 +257,9 @@ T_NOTES = (
     "日本陸軍の実数の編制表(人員・装備品で書く)。1941〜42年・1944年。根拠は docs/research/equipment-jp.md。甲・乙の違い、1944年の定数、本部の人員などは "
     "TODO(要裏取り)。作り直しは tools/packs/build_jp.py"
 )
+# 段列(docs/research/organic-recon-trains.md):日本の装備は駄馬か人で運べるように作られ、道のない所では駄馬を使う
+# (TM-E 30-480『Handbook on Japanese Military Forces』)。連隊の行李の内訳(輓馬と駄馬の数)は TODO(要裏取り:戦史叢書、rikukaigun.org の丙編制の表)
+for _t in ["jp-inf-regt-1941", "jp-inf-bn-1941", "jp-inf-regt-1944"]:
+    P.support(_t, trains="porter")
+
 P.write(W_NOTES, T_NOTES)

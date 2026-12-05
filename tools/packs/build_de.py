@@ -724,4 +724,12 @@ toe(
     + [{**e, "group": "重砲兵大隊(sFH 18)"} for e in _sfh],
 )
 
+# 段列(docs/research/organic-recon-trains.md):歩兵師団の連隊の段列は馬で引く(TM-E 30-451『Handbook on German Military Forces』、
+# Wikipedia『Horses in World War II』)。装甲擲弾兵・自動車化の連隊はトラック。
+# 連隊本部の乗馬小隊・自転車小隊は1944年の KStN を確かめられないので書いていない(TODO(要裏取り):Tessin『Verbände und Truppen』第15巻の KStN)
+for _t in ["de-ir-1918", "de-ir-1939", "de-ir-1942", "de-gr-1944", "de-vgr-1944", "de-gr-bn-1944", "de-vgr-bn-1944", "de-ir-bn-1939"]:
+    P.support(_t, trains="horse")
+for _t in ["de-pzgr-bn-1944", "de-pzgr-regt-1943", "de-pzgr-regt-1944", "de-pzgr-regt-1944-spw", "de-schuetzen-regt-1942"]:
+    P.support(_t, trains="motor")
+
 P.write(W_NOTES, T_NOTES)

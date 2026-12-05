@@ -147,7 +147,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "uk-inf-bde-1944": {
       "name": "歩兵旅団(英1944)",
@@ -316,7 +317,8 @@
       "symbol": {
         "echelon": "brigade",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "uk-inf-bn-1941": {
       "name": "歩兵大隊(英1941)",
@@ -390,7 +392,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "uk-inf-bn-1918": {
       "name": "歩兵大隊(英1918)",
@@ -436,7 +439,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "uk-mg-bn-1918": {
       "name": "機関銃大隊(ヴィッカース・英1918)",
@@ -482,7 +486,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "uk-inf-bde-1918": {
       "name": "歩兵旅団(英1918)",
@@ -558,7 +563,8 @@
       "symbol": {
         "echelon": "brigade",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "uk-armd-regt-1950": {
       "name": "機甲連隊(センチュリオン・英1950)",
@@ -2049,7 +2055,8 @@
       "symbol": {
         "echelon": "brigade",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "uk-motor-bn-1942": {
       "name": "自動車化大隊(英1942)",
@@ -2141,7 +2148,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "uk-motor-bde-1942": {
       "name": "自動車化旅団(英1942)",
@@ -2250,7 +2258,8 @@
       "symbol": {
         "echelon": "brigade",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "uk-armd-bde-1942": {
       "name": "機甲旅団(英1942)",

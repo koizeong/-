@@ -324,4 +324,11 @@ T_NOTES = (
     "ソ連軍の実数の編制表(人員・装備品で書く)。1942〜43年・1944〜45年。根拠は docs/research/equipment-su.md。中隊・大隊の装備の数の多くは "
     "TODO(要裏取り)(shtat の原文を確かめていない)。作り直しは tools/packs/build_su.py"
 )
+# 段列と偵察(docs/research/organic-recon-trains.md):狙撃兵連隊の段列は馬車(1942年12月の中隊の表 04/550 の輓馬と荷車。
+# 1941年の 04/201 も馬の積載)。1942年7月の師団の表 04/300 の連隊には乗馬偵察小隊(balagan.info の Crossfire 用の編制の要約)。
+# 1941年・1944年の連隊の乗馬偵察小隊は TODO(要裏取り)
+for _t in ["su-rifle-regt-1941", "su-rifle-regt-1944"]:
+    P.support(_t, trains="horse")
+P.support("su-rifle-regt-1942", trains="horse", recon="horse")
+
 P.write(W_NOTES, T_NOTES)

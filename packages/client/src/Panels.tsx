@@ -19,6 +19,9 @@ import { unitLabel } from "./names.js";
 import { describe } from "./eventText.js";
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
+/** 段列の足・中の偵察の要素(docs/research/organic-recon-trains.md) */
+const TRAINS_NAME: Record<"motor" | "horse" | "porter", string> = { motor: "自動車", horse: "馬", porter: "駄馬・人力" };
+const RECON_NAME: Record<"horse" | "bicycle" | "motor", string> = { horse: "乗馬偵察小隊", bicycle: "自転車偵察小隊", motor: "車両の偵察小隊" };
 const FORMATION: Record<string, string> = { column: "縦隊", deploying: "展開中", deployed: "展開済み" };
 const label = unitLabel;
 
@@ -556,6 +559,8 @@ export function UnitPanel({ game }: { game: Game }) {
           {u.fuel < 1 || info.branchNames[u.branch] !== "歩兵" ? <Bar name="燃料" value={u.fuel} /> : null}
           <p className="muted">
             {FORMATION[u.formation]}・陣地 {u.entrenchment}・{u.supplied ? "補給あり" : "補給切れ"}
+            {s.view!.support?.[u.id]?.trains ? `・段列:${TRAINS_NAME[s.view!.support[u.id]!.trains!]}` : ""}
+            {s.view!.support?.[u.id]?.recon ? `・${RECON_NAME[s.view!.support[u.id]!.recon!]}` : ""}
             {u.routed ? "・潰走中" : ""}
             {(order.pursue !== undefined ? order.pursue : (u.pursuing ?? null)) !== null ? "・追撃中" : ""}
           </p>

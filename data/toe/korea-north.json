@@ -97,7 +97,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "porter"
     },
     "kp-inf-regt-1950": {
       "name": "歩兵連隊(朝鮮人民軍1950)",

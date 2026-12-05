@@ -128,7 +128,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-gr-1944": {
       "name": "擲弾兵連隊(独1944・44年型歩兵師団)",
@@ -260,7 +261,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-vgr-1944": {
       "name": "国民擲弾兵連隊(独1944)",
@@ -380,7 +382,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-ir-1918": {
       "name": "歩兵連隊(独1918)",
@@ -448,7 +451,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-panther-abt-1944": {
       "name": "戦車大隊(パンター・独1944)",
@@ -922,7 +926,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "de-art-abt-lefh18": {
       "name": "砲兵大隊(leFH 18・独)",
@@ -1402,7 +1407,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-pz-abt-1942": {
       "name": "戦車大隊(III号・IV号 F2・独1942)",
@@ -1826,7 +1832,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "de-pz-regt-1944": {
       "name": "戦車連隊(パンター・IV号・独1944)",
@@ -2089,7 +2096,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "de-pzgr-regt-1944-spw": {
       "name": "装甲擲弾兵連隊(第1大隊が半装軌車・独1944)",
@@ -2327,7 +2335,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "de-fjr-1944": {
       "name": "降下猟兵連隊(独1944)",
@@ -2705,7 +2714,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-vgr-bn-1944": {
       "name": "国民擲弾兵大隊(独1944)",
@@ -2769,7 +2779,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-ir-bn-1939": {
       "name": "歩兵大隊(独1939〜41)",
@@ -2841,7 +2852,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "de-pz-aa-1944": {
       "name": "装甲偵察大隊(独1944)",
@@ -3260,7 +3272,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "de-ferdinand-abt-1943": {
       "name": "重戦車駆逐大隊(フェルディナント・独1943)",

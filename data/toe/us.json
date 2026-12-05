@@ -32,7 +32,8 @@
               "count": 5
             }
           ],
-          "group": "連隊本部"
+          "group": "連隊本部",
+          "recon": "motor"
         },
         {
           "name": "大隊本部中隊(対戦車小隊を含む)",
@@ -173,7 +174,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "us-ir-1918": {
       "name": "歩兵連隊(米1918)",
@@ -240,7 +242,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "horse"
     },
     "us-tank-bn-1944": {
       "name": "戦車大隊(M4・米1944)",
@@ -739,7 +742,8 @@
         "modifiers": [
           "mechanized"
         ]
-      }
+      },
+      "trains": "motor"
     },
     "us-fa-bn-105": {
       "name": "野砲兵大隊(105mm・米)",
@@ -1033,7 +1037,8 @@
               "count": 40
             }
           ],
-          "group": "連隊本部"
+          "group": "連隊本部",
+          "recon": "motor"
         },
         {
           "name": "大隊本部中隊(対戦車小隊を含む)",
@@ -1142,7 +1147,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "us-tank-bn-1942-lee": {
       "name": "中戦車大隊(M3 リー・米1942)",
@@ -1258,7 +1264,8 @@
               "count": 6
             }
           ],
-          "group": "連隊本部"
+          "group": "連隊本部",
+          "recon": "motor"
         },
         {
           "name": "大隊本部中隊",
@@ -1383,7 +1390,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "us-inf-bn-1950": {
       "name": "歩兵大隊(米1950)",
@@ -1488,7 +1496,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "us-regt-troops-1950": {
       "name": "歩兵連隊の直轄部隊(重迫撃砲・戦車・米1950)",
@@ -1520,7 +1529,8 @@
               "count": 6
             }
           ],
-          "group": "連隊本部"
+          "group": "連隊本部",
+          "recon": "motor"
         },
         {
           "name": "重迫撃砲中隊(4.2インチ)",
@@ -1558,7 +1568,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "trains": "motor"
     },
     "us-pir-1944": {
       "name": "空挺歩兵連隊(米1944)",

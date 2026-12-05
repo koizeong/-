@@ -269,6 +269,18 @@ class Pack:
             t["attachable"] = attachable
         self.T[tid] = t
 
+    def support(self, tid, trains=None, recon=None):
+        """
+        連隊・大隊の段列と、中の偵察の要素(docs/research/organic-recon-trains.md)。駒にはしない。
+        trains:段列の足(motor・horse・porter)、recon:本部の要素(最初の要素)に入っている偵察小隊の足(horse・bicycle・motor)。
+        確かめた分だけ書く(根拠は各 build スクリプトのコメント)
+        """
+        t = self.T[tid]
+        if trains:
+            t["trains"] = trains
+        if recon:
+            t["elements"][0]["recon"] = recon
+
     def write(self, w_notes: str, t_notes: str, pack_id: str | None = None):
         for w in self.W.values():
             w.setdefault("suppression", 1)

@@ -287,6 +287,23 @@ export const SupplyRulesSchema = z.object({
    * 段列(弾薬・燃料の車列)が部隊へ運べる速さ(ユーザー判断 2026-12)。空の携行備蓄が満タンに戻るまでの時間(時間)で書き、
    * 1ターンに戻るのは 時間 ÷ この時間 の割合まで(夜の長いターンはまとめて戻る)。省略すると前の決まり(道路と在庫の許す限り満タン)
    */
+  /**
+   * 段列の種類ごとの倍率(編制表の trains。docs/research/organic-recon-trains.md)。rateMultiplier:携行備蓄が戻る速さ、
+   * distanceScaleMultiplier:補給路の長さによる落ち方の物差し(distanceScaleM)の倍率(小さいほど遠いと届かない)、
+   * mudMultiplier・snowMultiplier:地面のぬかるみ・積雪が1のときの速さの倍率(0〜1。地面の状態の割合で効く)。
+   * 編制表に trains のない部隊は倍率1
+   */
+  trains: z
+    .record(
+      z.enum(["motor", "horse", "porter"]),
+      z.object({
+        rateMultiplier: z.number().positive(),
+        distanceScaleMultiplier: z.number().positive(),
+        mudMultiplier: z.number().min(0).max(1).optional(),
+        snowMultiplier: z.number().min(0).max(1).optional(),
+      }),
+    )
+    .optional(),
   resupply: z
     .object({
       ammoHoursToFull: z.number().positive(),
@@ -763,6 +780,17 @@ export const PatrolRulesSchema = z.object({
    * 省略は前の決まり(どの部隊からも maxRangeM、扇形の半分の距離の分だけ遅れる)
    */
   rangeM: z.object({ foot: z.number().positive(), recon: z.number().positive(), vehicle: z.number().positive() }).optional(),
+  /**
+   * 連隊・大隊の中の偵察の要素(編制表の要素の recon=乗馬・自転車・車両)を持つ部隊の斥候の足(docs/research/organic-recon-trains.md)。
+   * rangeM:進出距離、minutesPerKm:1km の時間(分)、radio:無線で報告する(往復しない)、detectMultiplier:見つける確率の倍率。
+   * 偵察の兵科の部隊は、兵科の足とこの足のよいほう
+   */
+  organicRecon: z
+    .record(
+      z.enum(["horse", "bicycle", "motor"]),
+      z.object({ rangeM: z.number().positive(), minutesPerKm: z.number().min(0), radio: z.boolean().optional(), detectMultiplier: z.number().min(1).optional() }),
+    )
+    .optional(),
   /** 車両の偵察部隊の 1km あたりの時間(分。省略は minutesPerKm) */
   vehicleMinutesPerKm: z.number().min(0).optional(),
   /** 夜・暗い時間の、進む時間の倍率 */

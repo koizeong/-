@@ -30,6 +30,11 @@ export const ToeElementSchema = z.object({
    */
   engineer: z.boolean().optional(),
   /**
+   * 連隊・大隊の中の偵察の要素(乗馬小隊・自転車小隊・車両の偵察小隊。docs/research/organic-recon-trains.md)。
+   * その部隊から出す斥候が、ルールパックの patrol.organicRecon の足(進出距離・速さ・無線・見つける力)で出る。戦う力は変えない
+   */
+  recon: z.enum(["horse", "bicycle", "motor"]).optional(),
+  /**
    * 戦いの前に別の部隊から配属された中隊(歩兵直協の戦車・突撃砲など)。from は元の部隊の ID、branch は元の部隊の兵科(地図の印に使う)。
    * 戦闘の計算はほかの要素と同じ(部隊の一部として撃ち、撃たれる)。表示と、配属の内訳を出すのに使う
    */
@@ -72,6 +77,12 @@ export const ToeSchema = z.object({
    * 省略は兵科の決まりのまま(例:米の戦車駆逐大隊は、駆逐戦車でも歩兵へ配属できる=史実の分散)
    */
   attachable: z.boolean().optional(),
+  /**
+   * 連隊・大隊の段列(輜重)の足(docs/research/organic-recon-trains.md):自動車・馬・駄馬と人力。補給路から携行備蓄が戻る速さ・
+   * 補給路の長さによる落ち方・ぬかるみと積雪の影響が、ルールパックの supply.trains の値で変わる。段列は駒にせず、耐久(戦う力)にも数えない。
+   * 省略は前の決まり(どれも倍率1)
+   */
+  trains: z.enum(["motor", "horse", "porter"]).optional(),
   /** 携行備蓄の上限と燃料消費。装備編成の「補給量スロット」ができるまでは編制表に直接書く */
   supply: z
     .object({

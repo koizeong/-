@@ -466,4 +466,11 @@ T_NOTES = (
     "英連邦軍の実数の編制表(人員・装備品で書く)。1941年・1944年。根拠は docs/research/equipment-uk.md。小銃の数・両数の内訳などの多くは "
     "TODO(要裏取り)(War Establishment の原文を確かめていない)。作り直しは tools/packs/build_uk.py"
 )
+# 段列(docs/research/organic-recon-trains.md):1941年以後の英の歩兵大隊は自動車化した輸送小隊を持つ(TODO(要裏取り):WE の歩兵大隊の表)。
+# 1918年の大隊の第1線輸送は馬車。空挺の大隊は輸送が少ないので書かない
+for _t in ["uk-inf-bn-1941", "uk-inf-bn-1944", "uk-inf-bde-1944", "uk-inf-bde-1942", "uk-motor-bn-1942", "uk-motor-bde-1942"]:
+    P.support(_t, trains="motor")
+for _t in ["uk-inf-bn-1918", "uk-mg-bn-1918", "uk-inf-bde-1918"]:
+    P.support(_t, trains="horse")
+
 P.write(W_NOTES, T_NOTES)
