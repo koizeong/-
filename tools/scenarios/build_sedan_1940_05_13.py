@@ -134,24 +134,32 @@ D = Days("1940-05-13", 7, 5, 21, 3)
 
 units = [
     # ======== 独 第1装甲師団(セダン・グレール):TODO(要裏取り)連隊ごとの位置・戦力 ========
-    unit("de-1pz-pz1", "de", "de-pz-abt-1940", at(49.735, 4.955), 180, "column", training="regular", name="第1戦車連隊"),
-    unit("de-1pz-pz2", "de", "de-pz-abt-1940", at(49.745, 4.975), 180, "column", training="regular", name="第2戦車連隊"),
+    # 戦車連隊は2個大隊(de-pz-regt-1940。前は大隊1つで表していて戦車が半分だった。docs/research/oob-audit-2026-12.md の B)
+    unit("de-1pz-pz1", "de", "de-pz-regt-1940", at(49.735, 4.955), 180, "column", training="regular", name="第1戦車連隊"),
+    unit("de-1pz-pz2", "de", "de-pz-regt-1940", at(49.745, 4.975), 180, "column", training="regular", name="第2戦車連隊"),
     unit("de-1pz-sr1", "de", "de-sr-1940", at(49.715, 4.940), 180, training="veteran", name="第1狙撃兵連隊"),
     unit("de-1pz-k1", "de", "de-krad-bn-1940", at(49.725, 4.965), 180, training="regular", name="第1オートバイ狙撃兵大隊"),
     unit("de-gd", "de", "de-ir-gd-1940", at(49.720, 4.920), 180, training="veteran", name="グロースドイッチュラント歩兵連隊"),
     unit("de-1pz-arty", "de", "de-art-abt-lefh18", at(49.735, 4.935), 180, name="第1装甲師団砲兵"),
+    # 師団直轄の捜索大隊・戦車駆逐大隊(1940年の装甲師団。B の確かさ高)。大隊の番号と位置は TODO(要裏取り:Frieser『The Blitzkrieg Legend』)。師団の後ろに暫定配置
+    unit("de-1pz-aa", "de", "de-aa-1940", at(49.747, 4.935), 180, "column", training="regular", name="第1装甲師団 捜索大隊"),
+    unit("de-1pz-pzjg", "de", "de-pzjg-abt-1940", at(49.741, 4.945), 180, "column", training="regular", name="第1装甲師団 戦車駆逐大隊"),
     # ======== 独 第2装甲師団(ドンシェリ。13日は遅れた) ========
-    unit("de-2pz-pz3", "de", "de-pz-abt-1940", at(49.755, 4.870), 180, "column", training="regular", name="第3戦車連隊"),
-    unit("de-2pz-pz4", "de", "de-pz-abt-1940", at(49.770, 4.890), 180, "column", training="regular", name="第4戦車連隊"),
+    unit("de-2pz-pz3", "de", "de-pz-regt-1940", at(49.755, 4.870), 180, "column", training="regular", name="第3戦車連隊"),
+    unit("de-2pz-pz4", "de", "de-pz-regt-1940", at(49.770, 4.890), 180, "column", training="regular", name="第4戦車連隊"),
     unit("de-2pz-sr2", "de", "de-sr-1940", at(49.718, 4.880), 180, training="regular", name="第2狙撃兵連隊"),
     unit("de-2pz-k2", "de", "de-krad-bn-1940", at(49.740, 4.850), 180, training="regular", name="第2オートバイ狙撃兵大隊"),
     unit("de-2pz-arty", "de", "de-art-abt-lefh18", at(49.745, 4.895), 180, name="第2装甲師団砲兵"),
+    unit("de-2pz-aa", "de", "de-aa-1940", at(49.757, 4.895), 180, "column", training="regular", name="第2装甲師団 捜索大隊"),
+    unit("de-2pz-pzjg", "de", "de-pzjg-abt-1940", at(49.751, 4.905), 180, "column", training="regular", name="第2装甲師団 戦車駆逐大隊"),
     # ======== 独 第10装甲師団(バゼイユ・ワドランクール) ========
-    unit("de-10pz-pz7", "de", "de-pz-abt-1940", at(49.705, 5.010), 200, "column", training="regular", name="第7戦車連隊"),
-    unit("de-10pz-pz8", "de", "de-pz-abt-1940", at(49.720, 5.030), 200, "column", training="regular", name="第8戦車連隊"),
+    unit("de-10pz-pz7", "de", "de-pz-regt-1940", at(49.705, 5.010), 200, "column", training="regular", name="第7戦車連隊"),
+    unit("de-10pz-pz8", "de", "de-pz-regt-1940", at(49.720, 5.030), 200, "column", training="regular", name="第8戦車連隊"),
     unit("de-10pz-sr69", "de", "de-sr-1940", at(49.690, 4.965), 200, training="regular", name="第69狙撃兵連隊"),
     unit("de-10pz-sr86", "de", "de-sr-1940", at(49.682, 4.985), 200, training="regular", name="第86狙撃兵連隊"),
     unit("de-10pz-arty", "de", "de-art-abt-lefh18", at(49.705, 4.985), 200, name="第10装甲師団砲兵"),
+    unit("de-10pz-aa", "de", "de-aa-1940", at(49.717, 4.985), 200, "column", training="regular", name="第10装甲師団 捜索大隊"),
+    unit("de-10pz-pzjg", "de", "de-pzjg-abt-1940", at(49.711, 4.995), 200, "column", training="regular", name="第10装甲師団 戦車駆逐大隊"),
     # ======== 独 第19軍団の砲兵・高射砲 ========
     unit("de-19-arty", "de", "de-art-abt-sfh18", at(49.740, 4.920), 180, name="第19軍団砲兵"),
     unit("de-19-flak", "de", "de-flak88-bty-1940", at(49.725, 4.900), 180, name="高射砲(8.8cm。対地にも使った)"),
@@ -265,9 +273,9 @@ COMMANDS = [
 FORMATIONS = [
     ("de-a", "A軍集団", "de", None, []),
     ("de-19k", "第19軍団", "de", "de-a", ["de-19-arty", "de-19-flak"]),
-    ("de-1pzd", "第1装甲師団", "de", "de-19k", ["de-1pz-pz1", "de-1pz-pz2", "de-1pz-sr1", "de-1pz-k1", "de-gd", "de-1pz-arty"]),
-    ("de-2pzd", "第2装甲師団", "de", "de-19k", ["de-2pz-pz3", "de-2pz-pz4", "de-2pz-sr2", "de-2pz-k2", "de-2pz-arty"]),
-    ("de-10pzd", "第10装甲師団", "de", "de-19k", ["de-10pz-pz7", "de-10pz-pz8", "de-10pz-sr69", "de-10pz-sr86", "de-10pz-arty"]),
+    ("de-1pzd", "第1装甲師団", "de", "de-19k", ["de-1pz-pz1", "de-1pz-pz2", "de-1pz-sr1", "de-1pz-k1", "de-gd", "de-1pz-arty", "de-1pz-aa", "de-1pz-pzjg"]),
+    ("de-2pzd", "第2装甲師団", "de", "de-19k", ["de-2pz-pz3", "de-2pz-pz4", "de-2pz-sr2", "de-2pz-k2", "de-2pz-arty", "de-2pz-aa", "de-2pz-pzjg"]),
+    ("de-10pzd", "第10装甲師団", "de", "de-19k", ["de-10pz-pz7", "de-10pz-pz8", "de-10pz-sr69", "de-10pz-sr86", "de-10pz-arty", "de-10pz-aa", "de-10pz-pzjg"]),
     ("de-xivk", "第14自動車化軍団", "de", "de-a", ["de-29mot-15", "de-29mot-71", "de-29mot-arty", "de-xiv-a", "de-xiv-b", "de-xiv-arty"]),
     ("fr-2a", "第2軍", "fr", None, []),
     ("fr-10k", "第10軍団", "fr", "fr-2a", []),

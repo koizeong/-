@@ -1036,7 +1036,7 @@
     {
       "id": "de-1pz-pz1",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 33800,
       "y": 40600,
       "facing": 180,
@@ -1047,7 +1047,7 @@
     {
       "id": "de-1pz-pz2",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 35400,
       "y": 41800,
       "facing": 180,
@@ -1099,9 +1099,31 @@
       "name": "第1装甲師団砲兵"
     },
     {
+      "id": "de-1pz-aa",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 32600,
+      "y": 42200,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-1pz-pzjg",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 33400,
+      "y": 41400,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1装甲師団 戦車駆逐大隊"
+    },
+    {
       "id": "de-2pz-pz3",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 27800,
       "y": 43000,
       "facing": 180,
@@ -1112,7 +1134,7 @@
     {
       "id": "de-2pz-pz4",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 29400,
       "y": 44600,
       "facing": 180,
@@ -1153,9 +1175,31 @@
       "name": "第2装甲師団砲兵"
     },
     {
+      "id": "de-2pz-aa",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 29800,
+      "y": 43000,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第2装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-2pz-pzjg",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 30200,
+      "y": 42600,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第2装甲師団 戦車駆逐大隊"
+    },
+    {
       "id": "de-10pz-pz7",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 37800,
       "y": 37400,
       "facing": 200,
@@ -1166,7 +1210,7 @@
     {
       "id": "de-10pz-pz8",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 39400,
       "y": 39000,
       "facing": 200,
@@ -1205,6 +1249,28 @@
       "facing": 200,
       "formation": "deployed",
       "name": "第10装甲師団砲兵"
+    },
+    {
+      "id": "de-10pz-aa",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 36200,
+      "y": 38600,
+      "facing": 200,
+      "formation": "column",
+      "training": "regular",
+      "name": "第10装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-10pz-pzjg",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 37000,
+      "y": 38200,
+      "facing": 200,
+      "formation": "column",
+      "training": "regular",
+      "name": "第10装甲師団 戦車駆逐大隊"
     },
     {
       "id": "de-19-arty",
@@ -1447,7 +1513,9 @@
         "de-1pz-sr1",
         "de-1pz-k1",
         "de-gd",
-        "de-1pz-arty"
+        "de-1pz-arty",
+        "de-1pz-aa",
+        "de-1pz-pzjg"
       ]
     },
     "de-2pzd": {
@@ -1459,7 +1527,9 @@
         "de-2pz-pz4",
         "de-2pz-sr2",
         "de-2pz-k2",
-        "de-2pz-arty"
+        "de-2pz-arty",
+        "de-2pz-aa",
+        "de-2pz-pzjg"
       ]
     },
     "de-10pzd": {
@@ -1471,7 +1541,9 @@
         "de-10pz-pz8",
         "de-10pz-sr69",
         "de-10pz-sr86",
-        "de-10pz-arty"
+        "de-10pz-arty",
+        "de-10pz-aa",
+        "de-10pz-pzjg"
       ]
     },
     "de-xivk": {

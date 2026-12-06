@@ -486,6 +486,51 @@
       "name": "第158工兵戦闘大隊"
     },
     {
+      "id": "us-326-aeb",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 14625,
+      "y": 11625,
+      "facing": 210,
+      "formation": "deployed"
+    },
+    {
+      "id": "us-81-aaat",
+      "side": "us",
+      "toe": "us-ab-aaat-bn-1944",
+      "x": 15375,
+      "y": 12875,
+      "facing": 60,
+      "formation": "deployed"
+    },
+    {
+      "id": "us-420-afab",
+      "side": "us",
+      "toe": "us-afa-bn-m7",
+      "x": 10875,
+      "y": 12375,
+      "facing": 120,
+      "formation": "deployed"
+    },
+    {
+      "id": "us-755-fab",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 12625,
+      "y": 12125,
+      "facing": 90,
+      "formation": "deployed"
+    },
+    {
+      "id": "us-969-fab",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 12625,
+      "y": 11125,
+      "facing": 90,
+      "formation": "deployed"
+    },
+    {
       "id": "de-2pz-kg-north",
       "side": "de",
       "toe": "de-pz-regt-1944",
@@ -583,7 +628,9 @@
         "us-506-pir",
         "us-327-gir",
         "us-705-td",
-        "us-101-divarty"
+        "us-101-divarty",
+        "us-326-aeb",
+        "us-81-aaat"
       ]
     },
     "us-10ad-ccb": {
@@ -592,7 +639,16 @@
       "units": [
         "us-team-desobry",
         "us-team-cherry",
-        "us-team-ohara"
+        "us-team-ohara",
+        "us-420-afab"
+      ]
+    },
+    "us-viii-arty": {
+      "name": "第8軍団砲兵",
+      "side": "us",
+      "units": [
+        "us-755-fab",
+        "us-969-fab"
       ]
     },
     "us-1128ecg": {
@@ -665,6 +721,11 @@
         "de-26vgd-77": "de_volksgrenadier_regiment_1944",
         "us-101-divarty": "artillery_group",
         "us-158-ecb": "engineer_battalion",
+        "us-326-aeb": "engineer_battalion",
+        "us-81-aaat": "antitank_battalion",
+        "us-420-afab": "artillery_battalion",
+        "us-755-fab": "artillery_battalion",
+        "us-969-fab": "artillery_battalion",
         "de-26vgd-art": "artillery_group"
       }
     },
@@ -682,6 +743,11 @@
         "us-705-td": "tank_destroyer_battalion",
         "us-101-divarty": "artillery_group",
         "us-158-ecb": "engineer_battalion",
+        "us-326-aeb": "engineer_battalion",
+        "us-81-aaat": "antitank_battalion",
+        "us-420-afab": "artillery_battalion",
+        "us-755-fab": "artillery_battalion",
+        "us-969-fab": "artillery_battalion",
         "de-2pz-kg-north": "panzer_regiment",
         "de-2pz-pgr": "panzergrenadier_regiment",
         "de-lehr-902": "panzergrenadier_regiment",

@@ -154,12 +154,17 @@ units = [
     unit("br-11ad-8rb", "br", "uk-inf-bn-1944", at(49.222, -0.258), 180, training="regular", name="第8ライフル旅団大隊(自動車化)"),
     unit("br-11ad-159", "br", "uk-inf-bde-1944", at(49.228, -0.265), 180, training="regular", strength=0.75, name="第159歩兵旅団"),
     unit("br-11ad-arty", "br", "uk-field-regt-sexton", at(49.235, -0.262), 180, name="第11機甲師団砲兵"),
+    # 師団直轄の機甲捜索連隊(クロムウェル)と対戦車連隊(docs/research/oob-audit-2026-12.md の B。確かさ高)。位置は未確認で、師団の後ろに暫定配置(TODO(要裏取り))
+    unit("br-11ad-2ny", "br", "uk-armd-regt-1944", at(49.230, -0.248), 180, training="regular", name="第2ノーサンプトンシャー・ヨーマンリー(機甲捜索)"),
+    unit("br-11ad-at", "br", "uk-atk-regt-1944", at(49.238, -0.255), 180, training="regular", name="第11機甲師団 対戦車連隊"),
     # ======== 英 近衛機甲師団(第11機甲師団の後ろ。ベヌーヴィルの橋を渡る) ========
     unit("br-gds-gren", "br", "uk-armd-regt-sherman-1944", at(49.245, -0.262), 180, "column", training="green", name="第2(機甲)擲弾兵近衛大隊"),
     unit("br-gds-cold", "br", "uk-armd-regt-sherman-1944", at(49.250, -0.270), 180, "column", training="green", name="第1(機甲)コールドストリーム近衛大隊"),
     unit("br-gds-irish", "br", "uk-armd-regt-sherman-1944", at(49.252, -0.280), 180, "column", training="green", name="第2(機甲)アイリッシュ近衛大隊"),
     unit("br-gds-32", "br", "uk-inf-bde-1944", at(49.258, -0.290), 180, "column", training="regular", strength=0.75, name="第32近衛旅団"),
     unit("br-gds-arty", "br", "uk-field-regt-25pdr", at(49.255, -0.300), 180, name="近衛機甲師団砲兵"),
+    unit("br-gds-2wg", "br", "uk-armd-regt-1944", at(49.262, -0.285), 180, "column", training="green", name="第2(機甲捜索)ウェルシュ近衛大隊"),
+    unit("br-gds-at", "br", "uk-atk-regt-1944", at(49.262, -0.298), 180, "column", training="regular", name="近衛機甲師団 対戦車連隊"),
     # ======== 英 第3歩兵師団(東の側面、トロアルンへ)と第51ハイランド師団 ========
     unit("br-3id-8", "br", "uk-inf-bde-1944", at(49.205, -0.230), 150, training="veteran", strength=0.75, name="第8歩兵旅団"),
     unit("br-3id-9", "br", "uk-inf-bde-1944", at(49.215, -0.215), 150, training="veteran", strength=0.75, name="第9歩兵旅団"),
@@ -220,6 +225,8 @@ reinforcements = [
     reinforcement("br-7ad-1rtr", "br", "uk-armd-regt-1944", EDGES["n_ouistreham"], 180, D.turn(1, 16), "第1王立戦車連隊", training="veteran"),
     reinforcement("br-7ad-131", "br", "uk-inf-bde-1944", EDGES["n_ouistreham"], 180, D.turn(2, 6), "第131歩兵旅団", training="veteran"),
     reinforcement("br-7ad-arty", "br", "uk-field-regt-25pdr", EDGES["n_ouistreham"], 180, D.turn(2, 7), "第7機甲師団砲兵"),
+    reinforcement("br-7ad-8h", "br", "uk-armd-regt-1944", EDGES["n_ouistreham"], 180, D.turn(1, 17), "第8軽騎兵連隊(機甲捜索)", training="veteran"),
+    reinforcement("br-7ad-at", "br", "uk-atk-regt-1944", EDGES["n_ouistreham"], 180, D.turn(2, 7), "第7機甲師団 対戦車連隊", training="veteran"),
     # 独 第12SS装甲師団の戦闘団(ヴァルトミュラー)・第2SS装甲軍団の戦車:18日の夜から東・南から(TODO(要裏取り))
     # (最初は19日の朝から・戦力0.5〜0.6にしたが、AI 同士で英加に寄りすぎたので早く・強くした。仮置き)
     reinforcement("de-12ss-kg", "de", "de-pzgr-regt-1944", EDGES["e_lisieux"], 270, D.turn(1, 17), "第12SS装甲師団の戦闘団", training="veteran", strength=0.8),
@@ -274,9 +281,9 @@ COMMANDS = [
 FORMATIONS = [
     ("br-2a", "英第2軍", "br", None, []),
     ("br-viii", "第8軍団", "br", "br-2a", ["br-viii-arty"]),
-    ("br-11ad", "第11機甲師団", "br", "br-viii", ["br-11ad-3rtr", "br-11ad-2ff", "br-11ad-23h", "br-11ad-8rb", "br-11ad-159", "br-11ad-arty"]),
-    ("br-gds", "近衛機甲師団", "br", "br-viii", ["br-gds-gren", "br-gds-cold", "br-gds-irish", "br-gds-32", "br-gds-arty"]),
-    ("br-7ad", "第7機甲師団", "br", "br-viii", ["br-7ad-5rtr", "br-7ad-4cly", "br-7ad-1rtr", "br-7ad-131", "br-7ad-arty"]),
+    ("br-11ad", "第11機甲師団", "br", "br-viii", ["br-11ad-3rtr", "br-11ad-2ff", "br-11ad-23h", "br-11ad-8rb", "br-11ad-159", "br-11ad-arty", "br-11ad-2ny", "br-11ad-at"]),
+    ("br-gds", "近衛機甲師団", "br", "br-viii", ["br-gds-gren", "br-gds-cold", "br-gds-irish", "br-gds-32", "br-gds-arty", "br-gds-2wg", "br-gds-at"]),
+    ("br-7ad", "第7機甲師団", "br", "br-viii", ["br-7ad-5rtr", "br-7ad-4cly", "br-7ad-1rtr", "br-7ad-131", "br-7ad-arty", "br-7ad-8h", "br-7ad-at"]),
     ("br-3id", "第1軍団(第3歩兵師団・第51ハイランド師団)", "br", "br-2a", ["br-3id-8", "br-3id-9", "br-3id-185", "br-51-153", "br-3id-arty"]),
     ("br-cdn", "カナダ第2軍団", "br", "br-2a", ["br-3cdn-8", "br-3cdn-9", "br-2cdn-4", "br-2cdn-5", "br-2cdn-6", "br-2cab", "br-cdn-arty"]),
     ("de-pgw", "西方装甲集団", "de", None, []),

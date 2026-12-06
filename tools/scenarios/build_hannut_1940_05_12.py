@@ -65,13 +65,18 @@ units = [
     unit("fr-3dlm-h39-c", "fr", "fr-h39-bn-1940", S.offset(P["orp"], 1000, 0), 90),
     unit("fr-3dlm-rdp", "fr", "fr-ir-1940", H, 90, entrenchment=1, strength=0.5),
     unit("fr-3dlm-art", "fr", "fr-art-grp-75", S.offset(P["orp"], -1000, 0), 90),
-    # 独第4装甲師団(343両とする資料)。1940年の戦車大隊(III号・II号・IV号)を4、狙撃兵連隊を歩兵連隊で代えて1、砲兵(配分は**仮置き**)。
+    # 独第4装甲師団(343両とする資料)。1940年の戦車大隊(III号・II号・IV号)を4、狙撃兵連隊2、捜索大隊・戦車駆逐大隊、砲兵(配分は**仮置き**)。
     # 実際は I号・II号が多かった(TODO(要裏取り):Jentz『Panzertruppen 1』)
     unit("de-4pz-35-1", "de", "de-pz-abt-1940", S.offset(H, 5000, 1500), 270, "column", training="veteran"),
     unit("de-4pz-35-2", "de", "de-pz-abt-1940", S.offset(H, 5500, 0), 270, "column", training="veteran"),
     unit("de-4pz-36-1", "de", "de-pz-abt-1940", S.offset(H, 5000, -1500), 270, "column", training="veteran"),
     unit("de-4pz-36-2", "de", "de-pz-abt-1940", S.offset(H, 6000, -2500), 270, "column", training="veteran"),
     unit("de-4pz-sr", "de", "de-sr-1940", S.offset(H, 6500, 1000), 270, "column", training="veteran"),
+    # 第4装甲師団の狙撃兵旅団は第12・第33狙撃兵連隊の2つ、師団直轄の捜索大隊・戦車駆逐大隊(docs/research/oob-audit-2026-12.md の B。
+    # 位置は未確認で、第12の後ろに暫定配置。TODO(要裏取り))
+    unit("de-4pz-sr33", "de", "de-sr-1940", S.offset(H, 7500, -1500), 270, "column", training="veteran"),
+    unit("de-4pz-aa", "de", "de-aa-1940", S.offset(H, 6000, 3000), 270, "column", training="veteran"),
+    unit("de-4pz-pzjg", "de", "de-pzjg-abt-1940", S.offset(H, 7500, 500), 270, "column", training="veteran"),
     unit("de-4pz-art", "de", "de-art-abt-lefh18", S.offset(H, 7000, 0), 270),
 ]
 
@@ -81,6 +86,9 @@ reinforcements = [
     L([("turn", 5), ("id", "de-3pz-5-1"), ("side", "de"), ("toe", "de-pz-abt-1940"), ("x", E["x"]), ("y", E["y"] + 2000), ("facing", 270), ("training", "veteran")]),
     L([("turn", 5), ("id", "de-3pz-5-2"), ("side", "de"), ("toe", "de-pz-abt-1940"), ("x", E["x"]), ("y", E["y"] - 2000), ("facing", 270), ("training", "veteran")]),
     L([("turn", 5), ("id", "de-3pz-sr"), ("side", "de"), ("toe", "de-sr-1940"), ("x", E["x"]), ("y", E["y"]), ("facing", 270), ("training", "veteran")]),
+    # 第3装甲師団の戦車は第5・第6戦車連隊の4個大隊(B)。第6戦車連隊の2個大隊を同じ時刻に足した(時刻は TODO(要裏取り))
+    L([("turn", 5), ("id", "de-3pz-6-1"), ("side", "de"), ("toe", "de-pz-abt-1940"), ("x", E["x"]), ("y", E["y"] + 4000), ("facing", 270), ("training", "veteran")]),
+    L([("turn", 5), ("id", "de-3pz-6-2"), ("side", "de"), ("toe", "de-pz-abt-1940"), ("x", E["x"]), ("y", E["y"] - 4000), ("facing", 270), ("training", "veteran")]),
 ]
 
 objectives = [
@@ -176,10 +184,15 @@ apply_names(scenario, {
     "de-4pz-35-2": "第35戦車連隊 II",
     "de-4pz-36-1": "第36戦車連隊 I",
     "de-4pz-36-2": "第36戦車連隊 II",
-    "de-4pz-sr": "第4装甲師団 狙撃兵",
+    "de-4pz-sr": "第12狙撃兵連隊",
+    "de-4pz-sr33": "第33狙撃兵連隊",
+    "de-4pz-aa": "第4装甲師団 捜索大隊",
+    "de-4pz-pzjg": "第4装甲師団 戦車駆逐大隊",
     "de-4pz-art": "第4装甲師団 砲兵",
     "de-3pz-5-1": "第3装甲師団 戦車大隊 I",
     "de-3pz-5-2": "第3装甲師団 戦車大隊 II",
+    "de-3pz-6-1": "第3装甲師団 戦車大隊 III",
+    "de-3pz-6-2": "第3装甲師団 戦車大隊 IV",
     "de-3pz-sr": "第3装甲師団 狙撃兵",
 })
 # 上級部隊(まとめた命令・作戦命令の戦闘序列の木。所属は上のコメントと調査メモによる)
@@ -189,8 +202,8 @@ scenario["formations"] = formations(
         ("fr-cc", "騎兵軍団(プリウー)", "fr", None, []),
         ("fr-3dlm", "第3軽機械化師団", "fr", "fr-cc", ["fr-3dlm-s35-a", "fr-3dlm-s35-b", "fr-3dlm-h39-a", "fr-3dlm-h39-b", "fr-3dlm-h39-c", "fr-3dlm-rdp", "fr-3dlm-art"]),
         ("de-xvi", "第16自動車化軍団(ヘプナー)", "de", None, []),
-        ("de-4pz", "第4装甲師団", "de", "de-xvi", ["de-4pz-35-1", "de-4pz-35-2", "de-4pz-36-1", "de-4pz-36-2", "de-4pz-sr", "de-4pz-art"]),
-        ("de-3pz", "第3装甲師団", "de", "de-xvi", ["de-3pz-5-1", "de-3pz-5-2", "de-3pz-sr"]),
+        ("de-4pz", "第4装甲師団", "de", "de-xvi", ["de-4pz-35-1", "de-4pz-35-2", "de-4pz-36-1", "de-4pz-36-2", "de-4pz-sr", "de-4pz-sr33", "de-4pz-aa", "de-4pz-pzjg", "de-4pz-art"]),
+        ("de-3pz", "第3装甲師団", "de", "de-xvi", ["de-3pz-5-1", "de-3pz-5-2", "de-3pz-6-1", "de-3pz-6-2", "de-3pz-sr"]),
     ],
 )
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)

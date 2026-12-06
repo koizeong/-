@@ -124,6 +124,11 @@ units = [
     unit("ax-21pz-sr104", "ax", "panzergrenadier_regiment", near("rugbet", 2500, -3500), 20, "column", training="veteran", name="第104狙撃兵連隊"),
     unit("ax-21pz-arty", "ax", "artillery_battalion", near("rugbet", 1500, -4500), 20, "column", name="第155砲兵連隊"),
     unit("ax-21pz-recon", "ax", "recon_squadron", near("rugbet", 5000, 1500), 20, "column", training="veteran", name="第3偵察大隊"),
+    # 師団直轄の戦車駆逐大隊(第15装甲師団=第33、第21装甲師団=第39)と、アフリカ軍団の第135高射砲大隊(8.8cm)。
+    # ガザラの 8.8cm と 5cm Pak の待ち伏せ(docs/research/oob-audit-2026-12.md の B。確かさ高)。位置は未確認で、戦車連隊の後ろに暫定配置(TODO(要裏取り))
+    unit("ax-15pz-pzjg33", "ax", "antitank_battalion", near("rugbet", 6500, -2000), 30, "column", training="veteran", name="第33戦車駆逐大隊"),
+    unit("ax-21pz-pzjg39", "ax", "antitank_battalion", near("rugbet", 3000, -2500), 20, "column", training="veteran", name="第39戦車駆逐大隊"),
+    unit("ax-dak-flak135", "ax", "aa_battalion", near("rugbet", 4500, -3000), 25, "column", training="veteran", name="第135高射砲大隊"),
     # ---- イタリア第20自動車化軍団:アリエテ装甲師団はビル・アケイムの南東、トリエステ自動車化師団は地雷原で道に迷った(シディ・ムフタの西) ----
     unit("ax-ariete-132a", "ax", "tank_battalion", near("rugbet", -1500, 1500), 330, training="regular", name="第132戦車連隊(第8・第9大隊)"),
     unit("ax-ariete-132b", "ax", "tank_battalion", near("rugbet", 0, -1000), 330, training="regular", name="第132戦車連隊(第10大隊)"),
@@ -249,9 +254,9 @@ COMMANDS = [
 
 FORMATIONS = [
     ("ax-pzarmee", "アフリカ装甲軍", "ax", None, []),
-    ("ax-dak", "ドイツアフリカ軍団", "ax", "ax-pzarmee", []),
-    ("ax-15pz", "第15装甲師団", "ax", "ax-dak", ["ax-15pz-pz8", "ax-15pz-sr115", "ax-15pz-arty", "ax-15pz-recon"]),
-    ("ax-21pz", "第21装甲師団", "ax", "ax-dak", ["ax-21pz-pz5", "ax-21pz-sr104", "ax-21pz-arty", "ax-21pz-recon"]),
+    ("ax-dak", "ドイツアフリカ軍団", "ax", "ax-pzarmee", ["ax-dak-flak135"]),
+    ("ax-15pz", "第15装甲師団", "ax", "ax-dak", ["ax-15pz-pz8", "ax-15pz-sr115", "ax-15pz-arty", "ax-15pz-recon", "ax-15pz-pzjg33"]),
+    ("ax-21pz", "第21装甲師団", "ax", "ax-dak", ["ax-21pz-pz5", "ax-21pz-sr104", "ax-21pz-arty", "ax-21pz-recon", "ax-21pz-pzjg39"]),
     ("ax-xx", "イタリア第20自動車化軍団", "ax", "ax-pzarmee", []),
     ("ax-ariete", "アリエテ装甲師団", "ax", "ax-xx", ["ax-ariete-132a", "ax-ariete-132b", "ax-ariete-8b", "ax-ariete-arty"]),
     ("ax-trieste", "トリエステ自動車化師団", "ax", "ax-xx", ["ax-trieste-65", "ax-trieste-66", "ax-trieste-tk", "ax-trieste-arty"]),

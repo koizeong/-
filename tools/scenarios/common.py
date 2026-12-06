@@ -401,8 +401,10 @@ def formations(scenario, spec):
 
 # バストーニュ(19日・8日間)の上級部隊。第705駆逐戦車大隊は第101空挺師団に配属(Cole『The Ardennes』第19章)
 BASTOGNE_FORMATIONS = [
-    ("us-101abn", "第101空挺師団", "us", None, ["us-501-pir", "us-502-pir", "us-506-pir", "us-327-gir", "us-705-td", "us-101-divarty"]),
-    ("us-10ad-ccb", "第10機甲師団B戦闘団", "us", None, ["us-team-desobry", "us-team-cherry", "us-team-ohara"]),
+    ("us-101abn", "第101空挺師団", "us", None, ["us-501-pir", "us-502-pir", "us-506-pir", "us-327-gir", "us-705-td", "us-101-divarty", "us-326-aeb", "us-81-aaat"]),
+    ("us-10ad-ccb", "第10機甲師団B戦闘団", "us", None, ["us-team-desobry", "us-team-cherry", "us-team-ohara", "us-420-afab"]),
+    # 包囲の中に残った第8軍団の砲兵(どの野砲兵群の下かは TODO(要裏取り))
+    ("us-viii-arty", "第8軍団砲兵", "us", None, ["us-755-fab", "us-969-fab"]),
     ("us-4ad", "第4機甲師団", "us", None, ["us-4ad-ccr"]),
     # 第158工兵戦闘大隊は第8軍団の第1128工兵戦闘群(同群の記録。bigonville.info の要約)
     ("us-1128ecg", "第1128工兵戦闘群", "us", None, ["us-158-ecb"]),

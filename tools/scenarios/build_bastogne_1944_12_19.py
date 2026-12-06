@@ -155,6 +155,15 @@ UNITS = [
     # 線の真ん中のビゾリに置く。19日朝の戦力・正確な位置・第101空挺師団に代わられた時刻は TODO(要裏取り:Cole『The Ardennes』第19章、第1128工兵戦闘群の記録)
     # 第35工兵戦闘大隊は17日に第8軍団の予備として残った(同第19章の要約)が、19日の位置が確かめられないので入れない
     ("us-158-ecb", "us", "engineer_battalion", at("bizory"), 60, "deployed", "provisional", "フォワ〜ネフの防御線(第1128工兵戦闘群の記録)。線の真ん中のビゾリに暫定配置"),
+    # 師団直轄・軍団の部隊(docs/research/oob-audit-2026-12.md の B。確かさ高):第326空挺工兵大隊・第81空挺対空・対戦車大隊(57mm)は第101空挺師団の師団直轄、
+    # 第420機甲野砲兵大隊(M7)は第10機甲師団B戦闘団、第755・第969野砲兵大隊(155mm)は包囲の中に残った第8軍団の砲兵。
+    # 位置は未確認で、第420はスノンシャン(ブラウン中佐の周りの守り)、ほかはバストーニュの西〜南西に暫定配置(TODO(要裏取り):Cole『The Ardennes』第19章、Marshall『Bastogne』)
+    # 空挺工兵大隊は工兵戦闘大隊(約650人)より小さい(約400人)が、同じ編制表で置く(TODO)
+    ("us-326-aeb", "us", "engineer_battalion", snap((B[0] - 500, B[1] - 1000)), 210, "deployed", "provisional", "第326空挺工兵大隊。位置は未確認、市内南西に暫定配置"),
+    ("us-81-aaat", "us", "antitank_battalion", snap((B[0] + 250, B[1] + 250)), 60, "deployed", "provisional", "第81空挺対空・対戦車大隊。中隊は各連隊に分けて付いた。市内に暫定配置"),
+    ("us-420-afab", "us", "artillery_battalion", at("senonchamps", 250, 250), 120, "deployed", "provisional", "第420機甲野砲兵大隊(第10機甲師団B戦闘団)。スノンシャンに暫定配置"),
+    ("us-755-fab", "us", "artillery_battalion", snap((B[0] - 2500, B[1] - 500)), 90, "deployed", "provisional", "第755野砲兵大隊(155mm・第8軍団)。西に暫定配置"),
+    ("us-969-fab", "us", "artillery_battalion", snap((B[0] - 2500, B[1] - 1500)), 90, "deployed", "provisional", "第969野砲兵大隊(155mm・第8軍団)。南西に暫定配置"),
     # ドイツ軍
     ("de-2pz-kg-north", "de", "panzer_regiment", at("noville", 1500, 1750), 210, "deployed", "provisional", "第2装甲師団が19日朝ノヴィルを攻撃(10時30分ごろ戦車戦)。攻撃方向と位置は未確認、北東に暫定配置"),
     ("de-2pz-pgr", "de", "panzergrenadier_regiment", at("noville", 500, 2250), 190, "column", "provisional", "第2装甲師団の擲弾兵。位置は未確認、北に暫定配置"),

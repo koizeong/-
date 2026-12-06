@@ -93,11 +93,16 @@ units = [
     unit("uk-4rtr", "uk", "uk-4rtr-1940", S.offset(P["dainville"], 500, 500), 180),
     unit("uk-6dli", "uk", "uk-inf-bn-1941", S.offset(P["dainville"], 1500, 1000), 180),
     # 独第7装甲師団の第6・第7狙撃兵連隊はワイイの付近で行軍中(ロンメルはワイイで英の右縦隊に出くわした)。
-    # 自動車化の狙撃兵連隊を1939〜41年の歩兵連隊の実数で代えた(TODO(要裏取り):1940年の狙撃兵連隊の KStN)
+    # 自動車化の2個大隊の狙撃兵連隊(de-sr-1940。人員の多くは TODO(要裏取り):1940年の狙撃兵連隊の KStN)
     unit("de-7pz-sr7", "de", "de-sr-1940", S.offset(W, -1500, -500), 20, "column"),
     unit("de-7pz-sr6", "de", "de-sr-1940", S.offset(W, 2000, -1000), 340, "column"),
     unit("de-7pz-art", "de", "de-art-abt-lefh18", S.offset(W, 0, -3000), 0),
     unit("de-7pz-flak", "de", "de-flak88-bty-1940", S.offset(W, 0, -800), 0),
+    # 師団直轄(docs/research/oob-audit-2026-12.md の B。確かさ高):第42戦車駆逐大隊(3.7cm Pak)・第37捜索大隊・第7オートバイ狙撃兵大隊。
+    # 英の戦車を止めたのは高射砲だけでなく対戦車砲と砲兵だった。位置は未確認で、ワイイの南と行軍路に暫定配置(TODO(要裏取り):Frieser『The Blitzkrieg Legend』)
+    unit("de-7pz-pzjg42", "de", "de-pzjg-abt-1940", S.offset(W, 800, -1500), 0),
+    unit("de-7pz-aa37", "de", "de-aa-1940", S.offset(W, 3000, -2500), 0, "column"),
+    unit("de-7pz-k7", "de", "de-krad-bn-1940", S.offset(W, -2500, -2500), 0, "column"),
     # SSトーテンコップ師団の一部はワルリュ・ベルヌヴィルの方。英の戦車に押されて崩れた(Wikipedia)→ 未熟
     unit("de-sstk", "de", "de-ir-1939", S.offset(P["berneville"], -1000, -1500), 20, "column", training="green"),
 ]
@@ -206,6 +211,9 @@ apply_names(scenario, {
     "de-7pz-sr6": "第6狙撃兵連隊",
     "de-7pz-art": "第78砲兵連隊",
     "de-7pz-flak": "8.8cm 高射砲中隊",
+    "de-7pz-pzjg42": "第42戦車駆逐大隊",
+    "de-7pz-aa37": "第37捜索大隊",
+    "de-7pz-k7": "第7オートバイ狙撃兵大隊",
     "de-sstk": "SSトーテンコップの連隊",
     "de-25-pz": "第25戦車連隊",
 })
@@ -216,7 +224,7 @@ scenario["formations"] = formations(
         # 右縦隊・左縦隊(上のコメント。Wikipedia・warfarehistorynetwork)。第7装甲師団の高射砲の砲列は空軍の部隊の配属
         ("uk-right", "右縦隊", "uk", None, ["uk-7rtr", "uk-8dli", "uk-260-at"]),
         ("uk-left", "左縦隊", "uk", None, ["uk-4rtr", "uk-6dli"]),
-        ("de-7pz", "第7装甲師団", "de", None, ["de-7pz-sr7", "de-7pz-sr6", "de-7pz-art", "de-7pz-flak", "de-25-pz"]),
+        ("de-7pz", "第7装甲師団", "de", None, ["de-7pz-sr7", "de-7pz-sr6", "de-7pz-art", "de-7pz-flak", "de-25-pz", "de-7pz-pzjg42", "de-7pz-aa37", "de-7pz-k7"]),
         # SS トーテンコップ師団は第7装甲師団の西隣の別の師団(上の部隊の名前)
         ("de-sstk-div", "SSトーテンコップ師団", "de", None, ["de-sstk"]),
     ],

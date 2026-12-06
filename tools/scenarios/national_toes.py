@@ -70,11 +70,14 @@ GAZALA = {
 
 # シナリオ ID → (時代ごとの読み替え, 部隊ごとの書き換え)
 SCENARIOS = {
-    "bastogne-1944-12-19": (E1944, {"us-101-divarty": "us-ab-divarty-1944"}),
+    "bastogne-1944-12-19": (E1944, {"us-101-divarty": "us-ab-divarty-1944", "us-420-afab": "us-afa-bn-m7", "us-755-fab": "us-fa-bn-155", "us-969-fab": "us-fa-bn-155"}),
     "bastogne-1944-12": (
         E1944,
         {
             "us-101-divarty": "us-ab-divarty-1944",
+            "us-420-afab": "us-afa-bn-m7",
+            "us-755-fab": "us-fa-bn-155",
+            "us-969-fab": "us-fa-bn-155",
             # クンケル戦闘団:第26国民擲弾兵師団の偵察(フュージリア)大隊が基幹。偵察大隊の装備は分からず、国民擲弾兵大隊で置く(TODO(要裏取り))
             "de-26vgd-kg-kunkel": "de-vgr-bn-1944",
         },
@@ -174,6 +177,10 @@ SCENARIOS = {
             "ax-90-200": "de-schuetzen-regt-1942",
             "ax-90-361": "de-schuetzen-regt-1942",
             "ax-15rb": "de-schuetzen-regt-1942",
+            "ax-15pz-pzjg33": "de-pzjg-abt-1942",
+            "ax-21pz-pzjg39": "de-pzjg-abt-1942",
+            # 第135高射砲大隊:8.8cm と 2cm の混成大隊を 1944年の混成高射砲大隊の形で置く(1942年の門数は TODO(要裏取り))
+            "ax-dak-flak135": "de-flak-abt-1944",
             "br-7ad-7mb": "uk-motor-bde-1942",
             "br-3imb": "uk-motor-bde-1942",
             "br-1ad-201": "uk-motor-bde-1942",

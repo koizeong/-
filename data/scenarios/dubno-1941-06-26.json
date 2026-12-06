@@ -832,7 +832,7 @@
       {
         "id": "de-14pz",
         "side": "de",
-        "toe": "de-pz-abt-1940",
+        "toe": "de-pz-regt-1940",
         "x": 17800,
         "y": 59800,
         "facing": 150,
@@ -970,7 +970,7 @@
     {
       "id": "de-11pz-pz15",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 53400,
       "y": 37800,
       "facing": 90,
@@ -1022,9 +1022,31 @@
       "name": "第11装甲師団砲兵"
     },
     {
+      "id": "de-11pz-aa",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 49000,
+      "y": 39800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第11装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-11pz-pzjg",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 48600,
+      "y": 41800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第11装甲師団 戦車駆逐大隊"
+    },
+    {
       "id": "de-16pz-pz2",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 26600,
       "y": 26600,
       "facing": 135,
@@ -1065,9 +1087,31 @@
       "name": "第16装甲師団砲兵"
     },
     {
+      "id": "de-16pz-aa",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 22200,
+      "y": 30200,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第16装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-16pz-pzjg",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 21800,
+      "y": 31800,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第16装甲師団 戦車駆逐大隊"
+    },
+    {
       "id": "de-13pz-pz4",
       "side": "de",
-      "toe": "de-pz-abt-1940",
+      "toe": "de-pz-regt-1940",
       "x": 45000,
       "y": 54200,
       "facing": 60,
@@ -1106,6 +1150,28 @@
       "facing": 60,
       "formation": "deployed",
       "name": "第13装甲師団砲兵"
+    },
+    {
+      "id": "de-13pz-aa",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 40600,
+      "y": 52200,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第13装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-13pz-pzjg",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 40200,
+      "y": 54200,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第13装甲師団 戦車駆逐大隊"
     },
     {
       "id": "de-44id",
@@ -1368,7 +1434,9 @@
         "de-11pz-sr110",
         "de-11pz-sr111",
         "de-11pz-k61",
-        "de-11pz-arty"
+        "de-11pz-arty",
+        "de-11pz-aa",
+        "de-11pz-pzjg"
       ]
     },
     "de-16pzd": {
@@ -1379,7 +1447,9 @@
         "de-16pz-pz2",
         "de-16pz-sr64",
         "de-16pz-sr79",
-        "de-16pz-arty"
+        "de-16pz-arty",
+        "de-16pz-aa",
+        "de-16pz-pzjg"
       ]
     },
     "de-16mot": {
@@ -1400,6 +1470,8 @@
         "de-13pz-sr66",
         "de-13pz-sr93",
         "de-13pz-arty",
+        "de-13pz-aa",
+        "de-13pz-pzjg",
         "de-14pz",
         "de-iii-arty"
       ]

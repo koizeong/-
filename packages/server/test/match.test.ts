@@ -115,7 +115,7 @@ describe("戦闘(人間 対 AI)", () => {
   it("戦闘の情報には、自陣営の砲兵の射程が入る", () => {
     const info = new Match(bastogne, "us", 1).info();
     expect(info.mySide).toBe("us");
-    expect(Object.keys(info.artilleryRanges)).toEqual(["us-101-divarty"]);
+    expect(Object.keys(info.artilleryRanges).sort()).toEqual(["us-101-divarty", "us-420-afab", "us-755-fab", "us-969-fab"]);
     expect(info.map.rows.length).toBe(100);
   });
 });

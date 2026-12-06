@@ -1068,6 +1068,75 @@
         "modifiers": []
       }
     },
+    "de-pz-regt-1940": {
+      "name": "戦車連隊(2個大隊・独1940〜41)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 24.85,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "大隊本部(戦車)",
+          "count": 2,
+          "personnel": 25,
+          "equipment": [
+            {
+              "item": "de-pz3f",
+              "count": 2
+            },
+            {
+              "item": "de-pz2c",
+              "count": 3
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 2
+        },
+        {
+          "name": "軽戦車中隊(III号・II号)",
+          "count": 4,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "de-pz3f",
+              "count": 10
+            },
+            {
+              "item": "de-pz2c",
+              "count": 7
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 2
+        },
+        {
+          "name": "中戦車中隊(IV号・II号)",
+          "count": 2,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "de-pz4d",
+              "count": 8
+            },
+            {
+              "item": "de-pz2c",
+              "count": 5
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 2
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
     "de-stug-brigade-1944": {
       "name": "突撃砲旅団(III号突撃砲 G・独1944)",
       "branch": "assault_gun",
@@ -3907,6 +3976,228 @@
             },
             {
               "item": "de-pak38",
+              "count": 3
+            },
+            {
+              "item": "de-leig18",
+              "count": 2
+            },
+            {
+              "item": "de-mg34",
+              "count": 2
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-pzjg-abt-1940": {
+      "name": "戦車駆逐大隊(Pak 36・独1940〜41)",
+      "branch": "antitank",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 12.4,
+        "fuelCapacityT": 6,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 40
+            },
+            {
+              "item": "de-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "対戦車中隊(3.7cm)",
+          "count": 3,
+          "personnel": 170,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 120
+            },
+            {
+              "item": "de-mg34",
+              "count": 4
+            },
+            {
+              "item": "de-pak36",
+              "count": 12
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-pzjg-abt-1942": {
+      "name": "戦車駆逐大隊(Pak 38・7.62cm・独1942)",
+      "branch": "antitank",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 13.62,
+        "fuelCapacityT": 6,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 40
+            },
+            {
+              "item": "de-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "対戦車中隊",
+          "count": 3,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 110
+            },
+            {
+              "item": "de-mg34",
+              "count": 4
+            },
+            {
+              "item": "de-pak38",
+              "count": 6
+            },
+            {
+              "item": "de-pak40",
+              "count": 3
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-aa-1940": {
+      "name": "捜索大隊(装甲師団・独1940〜41)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 26.94,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 35
+            },
+            {
+              "item": "de-mp40",
+              "count": 10
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "装甲車中隊",
+          "count": 2,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "de-mp40",
+              "count": 30
+            },
+            {
+              "item": "de-sdkfz222",
+              "count": 12
+            },
+            {
+              "item": "de-sdkfz231",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "オートバイ狙撃兵中隊",
+          "count": 1,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 145
+            },
+            {
+              "item": "de-mp40",
+              "count": 13
+            },
+            {
+              "item": "de-mg34",
+              "count": 12
+            },
+            {
+              "item": "de-legrw36",
+              "count": 3
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "重中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 90
+            },
+            {
+              "item": "de-pak36",
               "count": 3
             },
             {

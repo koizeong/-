@@ -732,6 +732,39 @@
       "name": "第3偵察大隊"
     },
     {
+      "id": "ax-15pz-pzjg33",
+      "side": "ax",
+      "toe": "de-pzjg-abt-1942",
+      "x": 34750,
+      "y": 4750,
+      "facing": 30,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第33戦車駆逐大隊"
+    },
+    {
+      "id": "ax-21pz-pzjg39",
+      "side": "ax",
+      "toe": "de-pzjg-abt-1942",
+      "x": 31250,
+      "y": 4250,
+      "facing": 20,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第39戦車駆逐大隊"
+    },
+    {
+      "id": "ax-dak-flak135",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 32750,
+      "y": 3750,
+      "facing": 25,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第135高射砲大隊"
+    },
+    {
       "id": "ax-ariete-132a",
       "side": "ax",
       "toe": "it-m13-bn-1941",
@@ -1291,7 +1324,9 @@
       "name": "ドイツアフリカ軍団",
       "side": "ax",
       "parent": "ax-pzarmee",
-      "units": []
+      "units": [
+        "ax-dak-flak135"
+      ]
     },
     "ax-15pz": {
       "name": "第15装甲師団",
@@ -1301,7 +1336,8 @@
         "ax-15pz-pz8",
         "ax-15pz-sr115",
         "ax-15pz-arty",
-        "ax-15pz-recon"
+        "ax-15pz-recon",
+        "ax-15pz-pzjg33"
       ]
     },
     "ax-21pz": {
@@ -1312,7 +1348,8 @@
         "ax-21pz-pz5",
         "ax-21pz-sr104",
         "ax-21pz-arty",
-        "ax-21pz-recon"
+        "ax-21pz-recon",
+        "ax-21pz-pzjg39"
       ]
     },
     "ax-xx": {
@@ -1641,6 +1678,9 @@
         "ax-21pz-sr104": "panzergrenadier_regiment",
         "ax-21pz-arty": "artillery_battalion",
         "ax-21pz-recon": "recon_squadron",
+        "ax-15pz-pzjg33": "antitank_battalion",
+        "ax-21pz-pzjg39": "antitank_battalion",
+        "ax-dak-flak135": "aa_battalion",
         "ax-ariete-132a": "tank_battalion",
         "ax-ariete-132b": "tank_battalion",
         "ax-ariete-8b": "infantry_regiment",

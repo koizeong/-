@@ -88,13 +88,13 @@
       "..................................FFFF.............................HHHHH",
       "........HHH.......................FFF..............................HHHHH",
       "......HHHHHHH.................H...FFF..............................HHHHH",
-      "......HHHHHHH...............HHHHH..F.................T.............HHHHH",
+      "......HHHHHHH...............HHHHH....................T.............HHHHH",
       "......HHHHHHH..............HHHHHHH.................................HHHHH",
       "......HHHHHHHH............HHHHHHHH...................................HHH",
       "......HHHHHHHHHHHH.....HHHHHHHHHHH......................................",
-      "......HHHHHHHHHHHHHH.HHHHHHHHHHHHHH..................FFFF...............",
-      "......HHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................FFFFF...............",
-      "......HHHHHHHHHHHHHH..HHHHHHHHH....................FFFFFF...............",
+      "......HHHHHHHHHHHHHH....HHHHHHHHHHH..................FFFF...............",
+      "......HHHHHHHHHHHHHHH...HHHHHHHHHHH.................FFFFF...............",
+      "......HHHHHHHHHHHHHH....HHHHHHH....................FFFFFF...............",
       ".......HHHHHHHHHHHH.....HHHHHHH..................FFFFFFFF...............",
       "........HHHHHHHHH..........HHHH..................FFFFFFF................",
       ".........HHHHHH..................................FFFFF..................",
@@ -518,6 +518,36 @@
       "name": "8.8cm 高射砲中隊"
     },
     {
+      "id": "de-7pz-pzjg42",
+      "side": "de",
+      "toe": "de-pzjg-abt-1940",
+      "x": 8875,
+      "y": 3625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第42戦車駆逐大隊"
+    },
+    {
+      "id": "de-7pz-aa37",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 11125,
+      "y": 2625,
+      "facing": 0,
+      "formation": "column",
+      "name": "第37捜索大隊"
+    },
+    {
+      "id": "de-7pz-k7",
+      "side": "de",
+      "toe": "de-krad-bn-1940",
+      "x": 5625,
+      "y": 2625,
+      "facing": 0,
+      "formation": "column",
+      "name": "第7オートバイ狙撃兵大隊"
+    },
+    {
       "id": "de-sstk",
       "side": "de",
       "toe": "de-ir-1939",
@@ -583,7 +613,10 @@
         "de-7pz-sr6",
         "de-7pz-art",
         "de-7pz-flak",
-        "de-25-pz"
+        "de-25-pz",
+        "de-7pz-pzjg42",
+        "de-7pz-aa37",
+        "de-7pz-k7"
       ]
     },
     "de-sstk-div": {

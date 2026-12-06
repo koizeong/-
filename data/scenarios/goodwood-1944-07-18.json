@@ -807,6 +807,30 @@
         "name": "第7機甲師団砲兵"
       },
       {
+        "id": "br-7ad-8h",
+        "side": "br",
+        "toe": "uk-armd-regt-1944",
+        "x": 30200,
+        "y": 39400,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 13,
+        "name": "第8軽騎兵連隊(機甲捜索)"
+      },
+      {
+        "id": "br-7ad-at",
+        "side": "br",
+        "toe": "uk-atk-regt-1944",
+        "x": 30200,
+        "y": 39400,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 20,
+        "name": "第7機甲師団 対戦車連隊"
+      },
+      {
         "id": "de-12ss-kg",
         "side": "de",
         "toe": "de-pzgr-regt-1944",
@@ -976,6 +1000,28 @@
       "name": "第11機甲師団砲兵"
     },
     {
+      "id": "br-11ad-2ny",
+      "side": "br",
+      "toe": "uk-armd-regt-1944",
+      "x": 33800,
+      "y": 33800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第2ノーサンプトンシャー・ヨーマンリー(機甲捜索)"
+    },
+    {
+      "id": "br-11ad-at",
+      "side": "br",
+      "toe": "uk-atk-regt-1944",
+      "x": 33400,
+      "y": 34600,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第11機甲師団 対戦車連隊"
+    },
+    {
       "id": "br-gds-gren",
       "side": "br",
       "toe": "uk-armd-regt-sherman-1944",
@@ -1029,6 +1075,28 @@
       "facing": 180,
       "formation": "deployed",
       "name": "近衛機甲師団砲兵"
+    },
+    {
+      "id": "br-gds-2wg",
+      "side": "br",
+      "toe": "uk-armd-regt-1944",
+      "x": 31000,
+      "y": 37400,
+      "facing": 180,
+      "formation": "column",
+      "training": "green",
+      "name": "第2(機甲捜索)ウェルシュ近衛大隊"
+    },
+    {
+      "id": "br-gds-at",
+      "side": "br",
+      "toe": "uk-atk-regt-1944",
+      "x": 30200,
+      "y": 37400,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "近衛機甲師団 対戦車連隊"
     },
     {
       "id": "br-3id-8",
@@ -1505,7 +1573,9 @@
         "br-11ad-23h",
         "br-11ad-8rb",
         "br-11ad-159",
-        "br-11ad-arty"
+        "br-11ad-arty",
+        "br-11ad-2ny",
+        "br-11ad-at"
       ]
     },
     "br-gds": {
@@ -1517,7 +1587,9 @@
         "br-gds-cold",
         "br-gds-irish",
         "br-gds-32",
-        "br-gds-arty"
+        "br-gds-arty",
+        "br-gds-2wg",
+        "br-gds-at"
       ]
     },
     "br-7ad": {
@@ -1529,7 +1601,9 @@
         "br-7ad-4cly",
         "br-7ad-1rtr",
         "br-7ad-131",
-        "br-7ad-arty"
+        "br-7ad-arty",
+        "br-7ad-8h",
+        "br-7ad-at"
       ]
     },
     "br-3id": {

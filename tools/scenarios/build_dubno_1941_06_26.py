@@ -113,21 +113,29 @@ D = Days("1941-06-26", 5, 5, 21, 3)
 
 units = [
     # ======== 独 第11装甲師団(25日にドゥブノ。先鋒はオストロフへ) ========
-    unit("de-11pz-pz15", "de", "de-pz-abt-1940", at(50.390, 25.800), 90, training="veteran", name="第15戦車連隊"),
+    # 戦車連隊は2個大隊(de-pz-regt-1940。前は大隊1つ。docs/research/oob-audit-2026-12.md の B)。
+    # 師団直轄の捜索大隊・戦車駆逐大隊も入れた(番号と位置は TODO(要裏取り):Glantz『Barbarossa』、師団の戦闘序列)。師団の後ろに暫定配置
+    unit("de-11pz-pz15", "de", "de-pz-regt-1940", at(50.390, 25.800), 90, training="veteran", name="第15戦車連隊"),
     unit("de-11pz-sr110", "de", "de-sr-1940", at(50.405, 25.745), 90, training="veteran", name="第110狙撃兵連隊"),
     unit("de-11pz-sr111", "de", "de-sr-1940", at(50.380, 25.700), 180, training="veteran", name="第111狙撃兵連隊"),
     unit("de-11pz-k61", "de", "de-krad-bn-1940", at(50.370, 25.860), 90, training="veteran", name="第61オートバイ狙撃兵大隊"),
     unit("de-11pz-arty", "de", "de-art-abt-lefh18", at(50.420, 25.720), 90, name="第11装甲師団砲兵"),
+    unit("de-11pz-aa", "de", "de-aa-1940", at(50.410, 25.740), 90, training="regular", name="第11装甲師団 捜索大隊"),
+    unit("de-11pz-pzjg", "de", "de-pzjg-abt-1940", at(50.428, 25.732), 90, training="regular", name="第11装甲師団 戦車駆逐大隊"),
     # ======== 独 第16装甲師団(ベレステチコからコジン・ヴェルバへ) ========
-    unit("de-16pz-pz2", "de", "de-pz-abt-1940", at(50.290, 25.420), 135, training="veteran", name="第2戦車連隊"),
+    unit("de-16pz-pz2", "de", "de-pz-regt-1940", at(50.290, 25.420), 135, training="veteran", name="第2戦車連隊"),
     unit("de-16pz-sr64", "de", "de-sr-1940", at(50.310, 25.380), 135, training="veteran", name="第64狙撃兵連隊"),
     unit("de-16pz-sr79", "de", "de-sr-1940", at(50.340, 25.300), 180, training="veteran", name="第79狙撃兵連隊"),
     unit("de-16pz-arty", "de", "de-art-abt-lefh18", at(50.330, 25.340), 135, name="第16装甲師団砲兵"),
+    unit("de-16pz-aa", "de", "de-aa-1940", at(50.320, 25.360), 135, training="regular", name="第16装甲師団 捜索大隊"),
+    unit("de-16pz-pzjg", "de", "de-pzjg-abt-1940", at(50.338, 25.352), 135, training="regular", name="第16装甲師団 戦車駆逐大隊"),
     # ======== 独 第13装甲師団(ムリニウからロウノへ) ========
-    unit("de-13pz-pz4", "de", "de-pz-abt-1940", at(50.540, 25.680), 60, training="regular", name="第4戦車連隊"),
+    unit("de-13pz-pz4", "de", "de-pz-regt-1940", at(50.540, 25.680), 60, training="regular", name="第4戦車連隊"),
     unit("de-13pz-sr66", "de", "de-sr-1940", at(50.520, 25.640), 60, training="regular", name="第66狙撃兵連隊"),
     unit("de-13pz-sr93", "de", "de-sr-1940", at(50.555, 25.620), 60, training="regular", name="第93狙撃兵連隊"),
     unit("de-13pz-arty", "de", "de-art-abt-lefh18", at(50.530, 25.600), 60, name="第13装甲師団砲兵"),
+    unit("de-13pz-aa", "de", "de-aa-1940", at(50.520, 25.620), 60, training="regular", name="第13装甲師団 捜索大隊"),
+    unit("de-13pz-pzjg", "de", "de-pzjg-abt-1940", at(50.538, 25.612), 60, training="regular", name="第13装甲師団 戦車駆逐大隊"),
     # ======== 独 後続の歩兵(第44・第111・第75歩兵師団の連隊。TODO(要裏取り):26日の位置) ========
     unit("de-44id", "de", "de-ir-1939", at(50.470, 25.520), 90, training="regular", name="第44歩兵師団の連隊"),
     unit("de-111id", "de", "de-ir-1939", at(50.370, 25.170), 90, training="regular", name="第111歩兵師団の連隊"),
@@ -174,7 +182,7 @@ reinforcements = [
     reinforcement("su-8mc-res", "su", "su-bt-tank-bn-1941", EDGES["s_brody"], 0, D.turn(2, 8), "第8機械化軍団の予備の戦車", training="green", strength=0.6),
     # 独 後続:第16自動車化歩兵師団・第14装甲師団の一部、第57・第299歩兵師団の連隊(TODO(要裏取り))
     reinforcement("de-16mot", "de", "de-ir-1939", EDGES["w_sokal"], 90, D.turn(1, 10), "第16自動車化歩兵師団の連隊", training="regular"),
-    reinforcement("de-14pz", "de", "de-pz-abt-1940", EDGES["nw_lutsk"], 150, D.turn(2, 6), "第14装甲師団の第36戦車連隊", training="regular"),
+    reinforcement("de-14pz", "de", "de-pz-regt-1940", EDGES["nw_lutsk"], 150, D.turn(2, 6), "第14装甲師団の第36戦車連隊", training="regular"),
     reinforcement("de-299id", "de", "de-ir-1939", EDGES["nw_lutsk"], 150, D.turn(2, 8), "第299歩兵師団の連隊", training="regular"),
     reinforcement("de-57id", "de", "de-ir-1939", EDGES["w_sokal"], 90, D.turn(2, 8), "第57歩兵師団の連隊", training="regular"),
     reinforcement("de-670pzj", "de", "de-stug-abt-1941", EDGES["w_sokal"], 90, D.turn(2, 10), "第670戦車駆逐大隊ほか", training="regular", strength=0.6),
@@ -227,10 +235,10 @@ COMMANDS = [
 FORMATIONS = [
     ("de-pg1", "第1装甲集団", "de", None, []),
     ("de-48k", "第48自動車化軍団", "de", "de-pg1", []),
-    ("de-11pzd", "第11装甲師団", "de", "de-48k", ["de-11pz-pz15", "de-11pz-sr110", "de-11pz-sr111", "de-11pz-k61", "de-11pz-arty"]),
-    ("de-16pzd", "第16装甲師団", "de", "de-48k", ["de-16pz-pz2", "de-16pz-sr64", "de-16pz-sr79", "de-16pz-arty"]),
+    ("de-11pzd", "第11装甲師団", "de", "de-48k", ["de-11pz-pz15", "de-11pz-sr110", "de-11pz-sr111", "de-11pz-k61", "de-11pz-arty", "de-11pz-aa", "de-11pz-pzjg"]),
+    ("de-16pzd", "第16装甲師団", "de", "de-48k", ["de-16pz-pz2", "de-16pz-sr64", "de-16pz-sr79", "de-16pz-arty", "de-16pz-aa", "de-16pz-pzjg"]),
     ("de-16mot", "第16自動車化歩兵師団", "de", "de-48k", ["de-16mot", "de-670pzj"]),
-    ("de-iiik", "第3自動車化軍団", "de", "de-pg1", ["de-13pz-pz4", "de-13pz-sr66", "de-13pz-sr93", "de-13pz-arty", "de-14pz", "de-iii-arty"]),
+    ("de-iiik", "第3自動車化軍団", "de", "de-pg1", ["de-13pz-pz4", "de-13pz-sr66", "de-13pz-sr93", "de-13pz-arty", "de-13pz-aa", "de-13pz-pzjg", "de-14pz", "de-iii-arty"]),
     ("de-inf", "後続の歩兵師団", "de", "de-pg1", ["de-44id", "de-111id", "de-75id", "de-inf-arty", "de-299id", "de-57id"]),
     ("su-swf", "南西方面軍", "su", None, []),
     ("su-8mc", "第8機械化軍団", "su", "su-swf", ["su-12td-bt", "su-12td-kv", "su-12td-mr", "su-34td-bt", "su-34td-kv", "su-34td-mr", "su-7md", "su-7md-b", "su-8mc-arty", "su-8mc-res"]),
