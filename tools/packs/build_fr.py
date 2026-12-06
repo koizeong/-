@@ -33,6 +33,8 @@ W["fr-25mm"] = c.at_gun("25mm 対戦車砲 SA 34", 37, [(500, 40), (1000, 30)], 
 # 47mm 戦車砲 SA 35:400m で 50mm(フランスの試験。中〜低)。SA 34 は 35/400m。37mm SA 38 は表がなく 30/500m の**仮置き**
 W["fr-47-sa35"] = c.tank_gun("47mm SA 35(S35・B1 bis)", 47, [(400, 50), (1000, 40)], far, "fr-47-sa35")
 W["fr-37-sa38"] = c.tank_gun("37mm SA 38(H39)", 37, [(500, 30)], far, "fr-37-sa38")
+# 37mm SA 18(L/21。FCM 36・R35・H35):500m で 12mm(littlewars.se の砲の表の要約。23mm とする資料もある。中〜低)
+W["fr-37-sa18"] = c.tank_gun("37mm SA 18 短砲身(FCM 36・H35)", 37, [(500, 12)], far, "fr-37-sa18")
 # シュナイダー CA1 の短砲身 75mm(ブロックハウス砲):榴弾を近くに撃つ。弾は Mle 1897 と同じ 5.3kg・射程 600m とした**仮置き**(TODO(要裏取り))
 W["fr-75-short"] = c.mortar("75mm 短砲身(シュナイダー CA1)", 5.3, 600)
 # 75mm 野砲 Mle 1897:榴弾 5.3〜5.4kg・有効 8,500m(中:Wikipedia)
@@ -55,6 +57,10 @@ item("fr-ca1", "シュナイダー CA1 戦車", "tank", Y(1917, 1918), [("fr-75-
 item("fr-s35", "ソミュア S35 騎兵戦車", "tank", Y(1936, 1940), [("fr-47-sa35", 1), ("fr-mg-vehicle", 1)], crew=3, hp=HP["medium_tank"], armor={"front": 47, "side": 40, "rear": 40, "turretFront": 42, "turretSide": 40}, specs={"重量 t": 19.5}, desc="前面47・砲塔前面42・側面40(中:Wikipedia)。後面は**仮置き**。1人用の砲塔で、車長が砲も扱った", short="S35")
 item("fr-b1bis", "ルノー B1 bis 重戦車", "tank", Y(1937, 1940), [("fr-47-sa35", 1), ("fr-mg-vehicle", 2)], crew=4, hp=HP["heavy_tank"], armor={"front": 60, "side": 60, "rear": 60, "turretFront": 60, "turretSide": 60}, specs={"重量 t": 31}, desc="装甲60mm(中)。車体の 75mm 榴弾砲は表がないので入れていない(TODO)", short="B1 bis")
 item("fr-h39", "オチキス H39 軽戦車", "tank", Y(1939, 1940), [("fr-37-sa38", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 40, "side": 40, "rear": 40, "turretFront": 40, "turretSide": 40}, desc="装甲40mm(砲塔45 とする資料もある。中〜低)。37mm SA 38 の貫通力は**仮置き**", short="H39")
+# FCM 36:装甲は 30mm の上に 10mm の板を溶接して 40mm、砲塔 40mm(littlewars.se・Wikipedia の要約。中)。乗員2
+item("fr-fcm36", "FCM 36 軽戦車", "tank", Y(1938, 1940), [("fr-37-sa18", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 40, "side": 40, "rear": 40, "turretFront": 40, "turretSide": 40}, specs={"重量 t": 12.4}, desc="溶接の傾斜装甲。歩兵直協の軽戦車で、37mm 短砲身は独の III号を抜けなかった(中)", short="FCM 36")
+# H35:H39 の前の型。37mm 短砲身・装甲 34mm(砲塔 40)は**仮置き**(TODO(要裏取り):Zaloga『French Tanks of World War II』)
+item("fr-h35", "オチキス H35 軽戦車", "tank", Y(1936, 1940), [("fr-37-sa18", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 34, "side": 34, "rear": 34, "turretFront": 40, "turretSide": 40}, short="H35")
 
 el = P.el
 toe = P.toe
@@ -118,6 +124,26 @@ toe(
     [
         el("大隊本部(戦車)", 1, 15, [("fr-h39", 3)], "大隊本部"),
         el("軽戦車中隊(H39)", 3, 40, [("fr-h39", 13)], "中隊"),
+    ],
+)
+# FCM 36 の戦車大隊(セダンの第4・第7戦車大隊=FCM 36 の大隊はこの2つだけ。littlewars.se)。本部3・中隊3 × 13 の45両の**仮置き**(TODO(要裏取り))
+toe(
+    "fr-fcm36-bn-1940",
+    "軽戦車大隊(FCM 36・仏1940)",
+    "tank_battalion",
+    [
+        el("大隊本部(戦車)", 1, 15, [("fr-fcm36", 3)], "大隊本部"),
+        el("軽戦車中隊(FCM 36)", 3, 40, [("fr-fcm36", 14)], "中隊"),
+    ],
+)
+# 軽騎兵師団(DLC)の戦車:H35 の騎兵戦車の中隊2つの**仮置き**(前は S35 で代えていた。中:audit。TODO(要裏取り):両数と装甲車の中隊)
+toe(
+    "fr-h35-sqn-grp-1940",
+    "騎兵戦車大隊(H35・仏1940・軽騎兵師団)",
+    "tank_battalion",
+    [
+        el("本部(戦車)", 1, 15, [("fr-h35", 2)], "本部"),
+        el("戦車中隊(H35)", 2, 55, [("fr-h35", 11)], "中隊"),
     ],
 )
 # 75mm 野砲の砲兵大隊(groupe):中隊3 × 4門(**仮置き**。TODO(要裏取り))

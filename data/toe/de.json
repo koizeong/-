@@ -131,6 +131,470 @@
       },
       "trains": "horse"
     },
+    "de-sr-1940": {
+      "name": "狙撃兵連隊(自動車化・2個大隊・独1940〜41)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 2000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 128.23,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "連隊本部・本部中隊(自動車化)",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 90
+            },
+            {
+              "item": "de-mp40",
+              "count": 15
+            },
+            {
+              "item": "de-mg34",
+              "count": 4
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "狙撃兵中隊(自動車化)",
+          "count": 6,
+          "personnel": 216,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 180
+            },
+            {
+              "item": "de-mp40",
+              "count": 13
+            },
+            {
+              "item": "de-mg34",
+              "count": 12
+            },
+            {
+              "item": "de-legrw36",
+              "count": 3
+            },
+            {
+              "item": "de-pzb39",
+              "count": 3
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 2
+        },
+        {
+          "name": "機関銃中隊(自動車化)",
+          "count": 2,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 160
+            },
+            {
+              "item": "de-mp40",
+              "count": 8
+            },
+            {
+              "item": "de-mg34s",
+              "count": 12
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 2
+        },
+        {
+          "name": "重中隊(歩兵砲・対戦車・迫撃砲)",
+          "count": 2,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 120
+            },
+            {
+              "item": "de-leig18",
+              "count": 2
+            },
+            {
+              "item": "de-pak36",
+              "count": 3
+            },
+            {
+              "item": "de-grw34",
+              "count": 6
+            },
+            {
+              "item": "de-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 2
+        },
+        {
+          "name": "歩兵砲中隊(自動車化)",
+          "count": 1,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 130
+            },
+            {
+              "item": "de-leig18",
+              "count": 6
+            },
+            {
+              "item": "de-sig33",
+              "count": 2
+            },
+            {
+              "item": "de-truck",
+              "count": 20
+            }
+          ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "対戦車中隊(自動車化)",
+          "count": 1,
+          "personnel": 170,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 120
+            },
+            {
+              "item": "de-mg34",
+              "count": 4
+            },
+            {
+              "item": "de-pak36",
+              "count": 12
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "連隊直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-ir-gd-1940": {
+      "name": "グロースドイッチュラント歩兵連隊(自動車化・4個大隊・独1940)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 2000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 169.69,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "連隊本部・通信小隊",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 70
+            },
+            {
+              "item": "de-mp40",
+              "count": 15
+            },
+            {
+              "item": "de-truck",
+              "count": 10
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "小銃中隊",
+          "count": 9,
+          "personnel": 216,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 180
+            },
+            {
+              "item": "de-mp40",
+              "count": 13
+            },
+            {
+              "item": "de-mg34",
+              "count": 12
+            },
+            {
+              "item": "de-legrw36",
+              "count": 3
+            },
+            {
+              "item": "de-pzb39",
+              "count": 3
+            },
+            {
+              "item": "de-truck",
+              "count": 12
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "機関銃中隊",
+          "count": 3,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 160
+            },
+            {
+              "item": "de-mp40",
+              "count": 8
+            },
+            {
+              "item": "de-mg34s",
+              "count": 12
+            },
+            {
+              "item": "de-grw34",
+              "count": 6
+            },
+            {
+              "item": "de-truck",
+              "count": 12
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "歩兵砲中隊",
+          "count": 1,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 130
+            },
+            {
+              "item": "de-leig18",
+              "count": 6
+            },
+            {
+              "item": "de-sig33",
+              "count": 2
+            },
+            {
+              "item": "de-truck",
+              "count": 20
+            }
+          ],
+          "group": "第IV(重)大隊"
+        },
+        {
+          "name": "対戦車中隊",
+          "count": 1,
+          "personnel": 170,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 120
+            },
+            {
+              "item": "de-mg34",
+              "count": 4
+            },
+            {
+              "item": "de-pak36",
+              "count": 12
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "第IV(重)大隊"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 1,
+          "personnel": 170,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 140
+            },
+            {
+              "item": "de-mp40",
+              "count": 10
+            },
+            {
+              "item": "de-mg34",
+              "count": 9
+            },
+            {
+              "item": "de-flammenwerfer41",
+              "count": 6
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "engineer": true,
+          "group": "第IV(重)大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-krad-bn-1940": {
+      "name": "オートバイ狙撃兵大隊(独1940〜41)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 44.86,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 45
+            },
+            {
+              "item": "de-mp40",
+              "count": 10
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "オートバイ狙撃兵中隊",
+          "count": 3,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 165
+            },
+            {
+              "item": "de-mp40",
+              "count": 13
+            },
+            {
+              "item": "de-mg34",
+              "count": 12
+            },
+            {
+              "item": "de-legrw36",
+              "count": 3
+            },
+            {
+              "item": "de-pzb39",
+              "count": 3
+            }
+          ],
+          "group": "大隊"
+        },
+        {
+          "name": "機関銃中隊",
+          "count": 1,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 140
+            },
+            {
+              "item": "de-mp40",
+              "count": 8
+            },
+            {
+              "item": "de-mg34s",
+              "count": 8
+            },
+            {
+              "item": "de-grw34",
+              "count": 6
+            }
+          ],
+          "group": "大隊"
+        },
+        {
+          "name": "重中隊(歩兵砲・対戦車・工兵)",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 110
+            },
+            {
+              "item": "de-leig18",
+              "count": 2
+            },
+            {
+              "item": "de-pak36",
+              "count": 3
+            },
+            {
+              "item": "de-truck",
+              "count": 15
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
     "de-gr-1944": {
       "name": "擲弾兵連隊(独1944・44年型歩兵師団)",
       "branch": "infantry",
@@ -1026,6 +1490,65 @@
       ],
       "symbol": {
         "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-werfer-regt-1943": {
+      "name": "ロケット砲連隊(ネーベルヴェルファー・独1943)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 697.98,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "連隊本部・大隊本部・観測",
+          "count": 1,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 170
+            },
+            {
+              "item": "de-truck",
+              "count": 20
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "ロケット砲中隊(15cm)",
+          "count": 9,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 90
+            },
+            {
+              "item": "de-mg34",
+              "count": 2
+            },
+            {
+              "item": "de-nbw41",
+              "count": 6
+            },
+            {
+              "item": "de-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
         "modifiers": []
       }
     },

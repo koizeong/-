@@ -1,6 +1,6 @@
 {
   "id": "fr",
-  "notes": "フランス軍の武器(1丁・1門・1両あたり)と装備品の一覧(1918年・1940年)。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、根拠は docs/research/equipment-fr.md(仮置きが多い)。TODO(要裏取り):表より遠い帯は表の最後の値(fr-25mm、fr-47-sa35、fr-37-sa38)。作り直しは tools/packs/build_fr.py",
+  "notes": "フランス軍の武器(1丁・1門・1両あたり)と装備品の一覧(1918年・1940年)。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、根拠は docs/research/equipment-fr.md(仮置きが多い)。TODO(要裏取り):表より遠い帯は表の最後の値(fr-25mm、fr-47-sa35、fr-37-sa38、fr-37-sa18)。作り直しは tools/packs/build_fr.py",
   "personnelHitPoints": 0.5,
   "weapons": {
     "fr-rifle": {
@@ -246,6 +246,34 @@
           "maxRangeM": 2000,
           "power": 0.0875,
           "penetrationMm": 30
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00046875,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "fr-37-sa18": {
+      "name": "37mm SA 18 短砲身(FCM 36・H35)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.25,
+          "penetrationMm": 12
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.1875,
+          "penetrationMm": 12
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.0875,
+          "penetrationMm": 12
         }
       ],
       "effectiveness": {
@@ -603,6 +631,70 @@
         "turretSide": 40
       },
       "description": "装甲40mm(砲塔45 とする資料もある。中〜低)。37mm SA 38 の貫通力は**仮置き**"
+    },
+    "fr-fcm36": {
+      "name": "FCM 36 軽戦車",
+      "short": "FCM 36",
+      "nation": "fr",
+      "category": "tank",
+      "years": {
+        "from": 1938,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "fr-37-sa18",
+          "count": 1
+        },
+        {
+          "weapon": "fr-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 40,
+        "side": 40,
+        "rear": 40,
+        "turretFront": 40,
+        "turretSide": 40
+      },
+      "specs": {
+        "重量 t": 12.4
+      },
+      "description": "溶接の傾斜装甲。歩兵直協の軽戦車で、37mm 短砲身は独の III号を抜けなかった(中)"
+    },
+    "fr-h35": {
+      "name": "オチキス H35 軽戦車",
+      "short": "H35",
+      "nation": "fr",
+      "category": "tank",
+      "years": {
+        "from": 1936,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "fr-37-sa18",
+          "count": 1
+        },
+        {
+          "weapon": "fr-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 34,
+        "side": 34,
+        "rear": 34,
+        "turretFront": 40,
+        "turretSide": 40
+      }
     }
   }
 }

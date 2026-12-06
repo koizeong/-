@@ -1333,6 +1333,23 @@
       "suppression": 1.5,
       "antiAir": 0
     },
+    "de-nbw41": {
+      "name": "15cm ネーベルヴェルファー 41(6連装ロケット)",
+      "bands": [
+        {
+          "maxRangeM": 6900,
+          "power": 5.569815
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.03481134,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
     "de-f34-beute": {
       "name": "76mm F-34(鹵獲した T-34)",
       "bands": [
@@ -1997,6 +2014,30 @@
         "弾 kg": 44,
         "最大射程 m": "13,000〜15,000"
       }
+    },
+    "de-nbw41": {
+      "name": "15cm ネーベルヴェルファー 41",
+      "short": "NbW 41",
+      "nation": "de",
+      "category": "heavy_artillery",
+      "years": {
+        "from": 1941,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "de-nbw41",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": "約34(低)",
+        "最大射程 m": "約6,900(低)",
+        "発射管": 6
+      },
+      "description": "6連装のロケット発射機。一斉に撃つと位置がすぐ知られた"
     },
     "de-pz2c": {
       "name": "II号戦車 C型",

@@ -9,7 +9,7 @@
       "frontageM": 2000,
       "amphibious": false,
       "supply": {
-        "ammoCapacityT": 181.5,
+        "ammoCapacityT": 184.19,
         "fuelCapacityT": 0,
         "fuelPerKmT": 0
       },
@@ -168,6 +168,29 @@
               "count": 9
             }
           ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "勤務中隊",
+          "count": 1,
+          "personnel": 115,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m1",
+              "count": 40
+            }
+          ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "衛生隊",
+          "count": 1,
+          "personnel": 135,
+          "equipment": [],
           "group": "連隊直轄"
         }
       ],

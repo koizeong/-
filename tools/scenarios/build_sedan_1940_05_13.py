@@ -136,21 +136,21 @@ units = [
     # ======== 独 第1装甲師団(セダン・グレール):TODO(要裏取り)連隊ごとの位置・戦力 ========
     unit("de-1pz-pz1", "de", "de-pz-abt-1940", at(49.735, 4.955), 180, "column", training="regular", name="第1戦車連隊"),
     unit("de-1pz-pz2", "de", "de-pz-abt-1940", at(49.745, 4.975), 180, "column", training="regular", name="第2戦車連隊"),
-    unit("de-1pz-sr1", "de", "de-ir-1939", at(49.715, 4.940), 180, training="veteran", name="第1狙撃兵連隊"),
-    unit("de-1pz-k1", "de", "de-recon-coy", at(49.725, 4.965), 180, training="regular", name="第1オートバイ狙撃兵大隊"),
-    unit("de-gd", "de", "de-ir-1939", at(49.720, 4.920), 180, training="veteran", name="グロースドイッチュラント歩兵連隊"),
+    unit("de-1pz-sr1", "de", "de-sr-1940", at(49.715, 4.940), 180, training="veteran", name="第1狙撃兵連隊"),
+    unit("de-1pz-k1", "de", "de-krad-bn-1940", at(49.725, 4.965), 180, training="regular", name="第1オートバイ狙撃兵大隊"),
+    unit("de-gd", "de", "de-ir-gd-1940", at(49.720, 4.920), 180, training="veteran", name="グロースドイッチュラント歩兵連隊"),
     unit("de-1pz-arty", "de", "de-art-abt-lefh18", at(49.735, 4.935), 180, name="第1装甲師団砲兵"),
     # ======== 独 第2装甲師団(ドンシェリ。13日は遅れた) ========
     unit("de-2pz-pz3", "de", "de-pz-abt-1940", at(49.755, 4.870), 180, "column", training="regular", name="第3戦車連隊"),
     unit("de-2pz-pz4", "de", "de-pz-abt-1940", at(49.770, 4.890), 180, "column", training="regular", name="第4戦車連隊"),
-    unit("de-2pz-sr2", "de", "de-ir-1939", at(49.718, 4.880), 180, training="regular", name="第2狙撃兵連隊"),
-    unit("de-2pz-k2", "de", "de-recon-coy", at(49.740, 4.850), 180, training="regular", name="第2オートバイ狙撃兵大隊"),
+    unit("de-2pz-sr2", "de", "de-sr-1940", at(49.718, 4.880), 180, training="regular", name="第2狙撃兵連隊"),
+    unit("de-2pz-k2", "de", "de-krad-bn-1940", at(49.740, 4.850), 180, training="regular", name="第2オートバイ狙撃兵大隊"),
     unit("de-2pz-arty", "de", "de-art-abt-lefh18", at(49.745, 4.895), 180, name="第2装甲師団砲兵"),
     # ======== 独 第10装甲師団(バゼイユ・ワドランクール) ========
     unit("de-10pz-pz7", "de", "de-pz-abt-1940", at(49.705, 5.010), 200, "column", training="regular", name="第7戦車連隊"),
     unit("de-10pz-pz8", "de", "de-pz-abt-1940", at(49.720, 5.030), 200, "column", training="regular", name="第8戦車連隊"),
-    unit("de-10pz-sr69", "de", "de-ir-1939", at(49.690, 4.965), 200, training="regular", name="第69狙撃兵連隊"),
-    unit("de-10pz-sr86", "de", "de-ir-1939", at(49.682, 4.985), 200, training="regular", name="第86狙撃兵連隊"),
+    unit("de-10pz-sr69", "de", "de-sr-1940", at(49.690, 4.965), 200, training="regular", name="第69狙撃兵連隊"),
+    unit("de-10pz-sr86", "de", "de-sr-1940", at(49.682, 4.985), 200, training="regular", name="第86狙撃兵連隊"),
     unit("de-10pz-arty", "de", "de-art-abt-lefh18", at(49.705, 4.985), 200, name="第10装甲師団砲兵"),
     # ======== 独 第19軍団の砲兵・高射砲 ========
     unit("de-19-arty", "de", "de-art-abt-sfh18", at(49.740, 4.920), 180, name="第19軍団砲兵"),
@@ -173,8 +173,9 @@ FR = [
     unit("fr-213", "fr", "fr-ir-1940", at(49.590, 4.840), 20, training="regular", name="第213歩兵連隊"),
     unit("fr-205", "fr", "fr-ir-1940", at(49.585, 4.950), 0, training="regular", name="第205歩兵連隊"),
     # 第4戦車大隊(R35)・第7戦車大隊(FCM 36)は軽戦車。H39 の大隊で代えた(仮置き)
-    unit("fr-7bcc", "fr", "fr-h39-bn-1940", at(49.592, 4.860), 20, training="green", name="第7戦車大隊(FCM 36)"),
-    unit("fr-4bcc", "fr", "fr-h39-bn-1940", at(49.578, 4.965), 0, training="green", name="第4戦車大隊(R35)"),
+    # 第4・第7戦車大隊はどちらも FCM 36 の大隊(littlewars.se。前は第4を R35 としていた。第503戦車大隊群にまとめたとする資料もある)
+    unit("fr-7bcc", "fr", "fr-fcm36-bn-1940", at(49.592, 4.860), 20, training="green", name="第7戦車大隊(FCM 36)"),
+    unit("fr-4bcc", "fr", "fr-fcm36-bn-1940", at(49.578, 4.965), 0, training="green", name="第4戦車大隊(FCM 36)"),
 ]
 for u in FR:
     # マース川の南岸の陣地(トーチカの線)と第2の線(TODO(要裏取り)。数は仮置き)
@@ -198,7 +199,7 @@ reinforcements = [
     reinforcement("fr-3dim-91", "fr", "fr-ir-1940", EDGES["s_stenay"], 330, D.turn(3, 6), "第91歩兵連隊", training="regular"),
     reinforcement("fr-3dim-arty", "fr", "fr-art-grp-75", EDGES["s_vouziers"], 30, D.turn(3, 6), "第3自動車化歩兵師団砲兵"),
     # 仏 第5軽騎兵師団・第3スパヒ旅団の残り(西。TODO(要裏取り))
-    reinforcement("fr-5dlc", "fr", "fr-s35-sqn-grp-1940", EDGES["w_rethel"], 90, D.turn(2, 10), "第5軽騎兵師団の機械化騎兵", training="regular", strength=0.6),
+    reinforcement("fr-5dlc", "fr", "fr-h35-sqn-grp-1940", EDGES["w_rethel"], 90, D.turn(2, 10), "第5軽騎兵師団の機械化騎兵", training="regular", strength=0.6),
     reinforcement("fr-spahi", "fr", "fr-ir-1940", EDGES["w_rethel"], 90, D.turn(2, 12), "第3スパヒ旅団", training="regular", strength=0.6),
     # 独 第14自動車化軍団:第29自動車化歩兵師団ほか(14・15日にブイヨンから。TODO(要裏取り):師団と時刻)
     reinforcement("de-29mot-15", "de", "de-ir-1939", EDGES["n_bouillon"], 180, D.turn(2, 10), "第29自動車化歩兵師団の第15連隊", training="regular"),

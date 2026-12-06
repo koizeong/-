@@ -71,7 +71,7 @@ units = [
     unit("de-4pz-35-2", "de", "de-pz-abt-1940", S.offset(H, 5500, 0), 270, "column", training="veteran"),
     unit("de-4pz-36-1", "de", "de-pz-abt-1940", S.offset(H, 5000, -1500), 270, "column", training="veteran"),
     unit("de-4pz-36-2", "de", "de-pz-abt-1940", S.offset(H, 6000, -2500), 270, "column", training="veteran"),
-    unit("de-4pz-sr", "de", "de-ir-1939", S.offset(H, 6500, 1000), 270, "column", training="veteran"),
+    unit("de-4pz-sr", "de", "de-sr-1940", S.offset(H, 6500, 1000), 270, "column", training="veteran"),
     unit("de-4pz-art", "de", "de-art-abt-lefh18", S.offset(H, 7000, 0), 270),
 ]
 
@@ -80,7 +80,7 @@ E = S.nodes["e_edge"]
 reinforcements = [
     L([("turn", 5), ("id", "de-3pz-5-1"), ("side", "de"), ("toe", "de-pz-abt-1940"), ("x", E["x"]), ("y", E["y"] + 2000), ("facing", 270), ("training", "veteran")]),
     L([("turn", 5), ("id", "de-3pz-5-2"), ("side", "de"), ("toe", "de-pz-abt-1940"), ("x", E["x"]), ("y", E["y"] - 2000), ("facing", 270), ("training", "veteran")]),
-    L([("turn", 5), ("id", "de-3pz-sr"), ("side", "de"), ("toe", "de-ir-1939"), ("x", E["x"]), ("y", E["y"]), ("facing", 270), ("training", "veteran")]),
+    L([("turn", 5), ("id", "de-3pz-sr"), ("side", "de"), ("toe", "de-sr-1940"), ("x", E["x"]), ("y", E["y"]), ("facing", 270), ("training", "veteran")]),
 ]
 
 objectives = [

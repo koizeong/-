@@ -254,7 +254,7 @@
         "turn": 5,
         "id": "de-3pz-sr",
         "side": "de",
-        "toe": "de-ir-1939",
+        "toe": "de-sr-1940",
         "x": 17875,
         "y": 5625,
         "facing": 270,
@@ -427,7 +427,7 @@
     {
       "id": "de-4pz-sr",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 17875,
       "y": 6625,
       "facing": 270,

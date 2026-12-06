@@ -270,7 +270,7 @@ reinforcements = [
     reinforcement("su-5gtc-c", "su", "su-tank-bde-1942", EDGES["n_psel"], 180, D.turn(2, 10), "第5親衛戦車軍団の旅団(3)", training="regular"),
     reinforcement("su-15g", "su", "su-rifle-regt-1942", EDGES["e_korocha"], 270, D.turn(2, 10), "第15親衛狙撃兵師団", training="regular"),
     # 独:ケンプフの第3装甲軍団の後続・第2SS の残り(TODO(要裏取り))
-    reinforcement("de-ss-nebelwerfer", "de", "de-art-abt-sfh18", EDGES["s_belgorod"], 0, D.turn(2, 6), "第55ロケット砲連隊"),
+    reinforcement("de-ss-nebelwerfer", "de", "de-werfer-regt-1943", EDGES["s_belgorod"], 0, D.turn(2, 6), "第55ロケット砲連隊"),
     reinforcement("de-48-pz39", "de", "de-pz-regt-39-1943-07", EDGES["s_tomarovka"], 0, D.turn(2, 6), "第39戦車連隊(パンターの残り)", training="green", strength=0.15),
 ]
 

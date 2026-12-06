@@ -666,6 +666,64 @@
         "modifiers": []
       }
     },
+    "uk-armd-regt-sherman-1944": {
+      "name": "機甲連隊(シャーマン・英1944)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 30.39,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-sherman5",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "偵察小隊(スチュアート)",
+          "count": 1,
+          "personnel": 44,
+          "equipment": [
+            {
+              "item": "uk-stuart",
+              "count": 11
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "戦車中隊(シャーマン V・ファイアフライ)",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "uk-sherman5",
+              "count": 15
+            },
+            {
+              "item": "uk-firefly",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
     "uk-churchill-regt-1944": {
       "name": "戦車連隊(チャーチル・英1944)",
       "branch": "armor",

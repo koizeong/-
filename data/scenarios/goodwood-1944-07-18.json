@@ -912,7 +912,7 @@
     {
       "id": "br-11ad-3rtr",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 33400,
       "y": 32200,
       "facing": 180,
@@ -923,7 +923,7 @@
     {
       "id": "br-11ad-2ff",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 32600,
       "y": 32600,
       "facing": 180,
@@ -934,7 +934,7 @@
     {
       "id": "br-11ad-23h",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 33800,
       "y": 33400,
       "facing": 180,
@@ -978,7 +978,7 @@
     {
       "id": "br-gds-gren",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 32600,
       "y": 35400,
       "facing": 180,
@@ -989,7 +989,7 @@
     {
       "id": "br-gds-cold",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 32200,
       "y": 36200,
       "facing": 180,
@@ -1000,7 +1000,7 @@
     {
       "id": "br-gds-irish",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 31400,
       "y": 36200,
       "facing": 180,
@@ -1161,7 +1161,7 @@
     {
       "id": "br-2cab",
       "side": "br",
-      "toe": "uk-armd-regt-1944",
+      "toe": "uk-armd-regt-sherman-1944",
       "x": 24200,
       "y": 30600,
       "facing": 160,

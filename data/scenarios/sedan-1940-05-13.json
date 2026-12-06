@@ -862,7 +862,7 @@
       {
         "id": "fr-5dlc",
         "side": "fr",
-        "toe": "fr-s35-sqn-grp-1940",
+        "toe": "fr-h35-sqn-grp-1940",
         "x": 200,
         "y": 27000,
         "facing": 90,
@@ -1058,7 +1058,7 @@
     {
       "id": "de-1pz-sr1",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 33000,
       "y": 38600,
       "facing": 180,
@@ -1069,7 +1069,7 @@
     {
       "id": "de-1pz-k1",
       "side": "de",
-      "toe": "de-recon-coy",
+      "toe": "de-krad-bn-1940",
       "x": 34600,
       "y": 39800,
       "facing": 180,
@@ -1080,7 +1080,7 @@
     {
       "id": "de-gd",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-ir-gd-1940",
       "x": 31400,
       "y": 39000,
       "facing": 180,
@@ -1123,7 +1123,7 @@
     {
       "id": "de-2pz-sr2",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 28600,
       "y": 39000,
       "facing": 180,
@@ -1134,7 +1134,7 @@
     {
       "id": "de-2pz-k2",
       "side": "de",
-      "toe": "de-recon-coy",
+      "toe": "de-krad-bn-1940",
       "x": 26200,
       "y": 41400,
       "facing": 180,
@@ -1177,7 +1177,7 @@
     {
       "id": "de-10pz-sr69",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 34600,
       "y": 35800,
       "facing": 200,
@@ -1188,7 +1188,7 @@
     {
       "id": "de-10pz-sr86",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 36200,
       "y": 35000,
       "facing": 200,
@@ -1365,7 +1365,7 @@
     {
       "id": "fr-7bcc",
       "side": "fr",
-      "toe": "fr-h39-bn-1940",
+      "toe": "fr-fcm36-bn-1940",
       "x": 27000,
       "y": 25000,
       "facing": 20,
@@ -1376,13 +1376,13 @@
     {
       "id": "fr-4bcc",
       "side": "fr",
-      "toe": "fr-h39-bn-1940",
+      "toe": "fr-fcm36-bn-1940",
       "x": 34600,
       "y": 23400,
       "facing": 0,
       "formation": "deployed",
       "training": "green",
-      "name": "第4戦車大隊(R35)"
+      "name": "第4戦車大隊(FCM 36)"
     }
   ],
   "depots": [

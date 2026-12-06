@@ -981,7 +981,7 @@
     {
       "id": "de-11pz-sr110",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 49400,
       "y": 39400,
       "facing": 90,
@@ -992,7 +992,7 @@
     {
       "id": "de-11pz-sr111",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 46200,
       "y": 36600,
       "facing": 180,
@@ -1003,7 +1003,7 @@
     {
       "id": "de-11pz-k61",
       "side": "de",
-      "toe": "de-recon-coy",
+      "toe": "de-krad-bn-1940",
       "x": 57800,
       "y": 35400,
       "facing": 90,
@@ -1035,7 +1035,7 @@
     {
       "id": "de-16pz-sr64",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 23800,
       "y": 29000,
       "facing": 135,
@@ -1046,7 +1046,7 @@
     {
       "id": "de-16pz-sr79",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 17800,
       "y": 32200,
       "facing": 180,
@@ -1078,7 +1078,7 @@
     {
       "id": "de-13pz-sr66",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 42200,
       "y": 52200,
       "facing": 60,
@@ -1089,7 +1089,7 @@
     {
       "id": "de-13pz-sr93",
       "side": "de",
-      "toe": "de-ir-1939",
+      "toe": "de-sr-1940",
       "x": 40600,
       "y": 55800,
       "facing": 60,

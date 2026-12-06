@@ -147,16 +147,17 @@ D = Days("1944-07-18", 5, 5, 21, 3)
 # 英・カナダの歩兵旅団は6週間の戦いで消耗していた(戦力0.75。仮置き。満員では AI 同士で英加の決定的が続き、耐久の合計が独の2倍だった)
 units = [
     # ======== 英 第11機甲師団(先頭。橋頭堡のエスコヴィルの辺り) ========
-    unit("br-11ad-3rtr", "br", "uk-armd-regt-1944", at(49.215, -0.255), 180, training="regular", name="第3王立戦車連隊"),
-    unit("br-11ad-2ff", "br", "uk-armd-regt-1944", at(49.218, -0.265), 180, training="regular", name="ファイフ・アンド・フォーファー・ヨーマンリー"),
-    unit("br-11ad-23h", "br", "uk-armd-regt-1944", at(49.225, -0.250), 180, training="regular", name="第23軽騎兵連隊"),
+    # 第11機甲師団・近衛機甲師団・カナダ第2機甲旅団はシャーマン(V とファイアフライ)。クロムウェルは第7機甲師団だけ
+    unit("br-11ad-3rtr", "br", "uk-armd-regt-sherman-1944", at(49.215, -0.255), 180, training="regular", name="第3王立戦車連隊"),
+    unit("br-11ad-2ff", "br", "uk-armd-regt-sherman-1944", at(49.218, -0.265), 180, training="regular", name="ファイフ・アンド・フォーファー・ヨーマンリー"),
+    unit("br-11ad-23h", "br", "uk-armd-regt-sherman-1944", at(49.225, -0.250), 180, training="regular", name="第23軽騎兵連隊"),
     unit("br-11ad-8rb", "br", "uk-inf-bn-1944", at(49.222, -0.258), 180, training="regular", name="第8ライフル旅団大隊(自動車化)"),
     unit("br-11ad-159", "br", "uk-inf-bde-1944", at(49.228, -0.265), 180, training="regular", strength=0.75, name="第159歩兵旅団"),
     unit("br-11ad-arty", "br", "uk-field-regt-sexton", at(49.235, -0.262), 180, name="第11機甲師団砲兵"),
     # ======== 英 近衛機甲師団(第11機甲師団の後ろ。ベヌーヴィルの橋を渡る) ========
-    unit("br-gds-gren", "br", "uk-armd-regt-1944", at(49.245, -0.262), 180, "column", training="green", name="第2(機甲)擲弾兵近衛大隊"),
-    unit("br-gds-cold", "br", "uk-armd-regt-1944", at(49.250, -0.270), 180, "column", training="green", name="第1(機甲)コールドストリーム近衛大隊"),
-    unit("br-gds-irish", "br", "uk-armd-regt-1944", at(49.252, -0.280), 180, "column", training="green", name="第2(機甲)アイリッシュ近衛大隊"),
+    unit("br-gds-gren", "br", "uk-armd-regt-sherman-1944", at(49.245, -0.262), 180, "column", training="green", name="第2(機甲)擲弾兵近衛大隊"),
+    unit("br-gds-cold", "br", "uk-armd-regt-sherman-1944", at(49.250, -0.270), 180, "column", training="green", name="第1(機甲)コールドストリーム近衛大隊"),
+    unit("br-gds-irish", "br", "uk-armd-regt-sherman-1944", at(49.252, -0.280), 180, "column", training="green", name="第2(機甲)アイリッシュ近衛大隊"),
     unit("br-gds-32", "br", "uk-inf-bde-1944", at(49.258, -0.290), 180, "column", training="regular", strength=0.75, name="第32近衛旅団"),
     unit("br-gds-arty", "br", "uk-field-regt-25pdr", at(49.255, -0.300), 180, name="近衛機甲師団砲兵"),
     # ======== 英 第3歩兵師団(東の側面、トロアルンへ)と第51ハイランド師団 ========
@@ -172,7 +173,7 @@ units = [
     unit("br-2cdn-4", "br", "uk-inf-bde-1944", at(49.192, -0.385), 160, training="green", strength=0.75, name="カナダ第2歩兵師団 第4旅団"),
     unit("br-2cdn-5", "br", "uk-inf-bde-1944", at(49.190, -0.370), 160, training="green", strength=0.75, name="カナダ第2歩兵師団 第5旅団"),
     unit("br-2cdn-6", "br", "uk-inf-bde-1944", at(49.195, -0.395), 160, training="green", strength=0.75, name="カナダ第2歩兵師団 第6旅団"),
-    unit("br-2cab", "br", "uk-armd-regt-1944", at(49.200, -0.380), 160, training="regular", name="カナダ第2機甲旅団(連隊)"),
+    unit("br-2cab", "br", "uk-armd-regt-sherman-1944", at(49.200, -0.380), 160, training="regular", name="カナダ第2機甲旅団(連隊)"),
     unit("br-cdn-arty", "br", "uk-field-regt-25pdr", at(49.205, -0.400), 160, name="カナダ第2軍団砲兵"),
 ]
 

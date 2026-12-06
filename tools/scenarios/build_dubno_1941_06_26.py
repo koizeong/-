@@ -114,19 +114,19 @@ D = Days("1941-06-26", 5, 5, 21, 3)
 units = [
     # ======== 独 第11装甲師団(25日にドゥブノ。先鋒はオストロフへ) ========
     unit("de-11pz-pz15", "de", "de-pz-abt-1940", at(50.390, 25.800), 90, training="veteran", name="第15戦車連隊"),
-    unit("de-11pz-sr110", "de", "de-ir-1939", at(50.405, 25.745), 90, training="veteran", name="第110狙撃兵連隊"),
-    unit("de-11pz-sr111", "de", "de-ir-1939", at(50.380, 25.700), 180, training="veteran", name="第111狙撃兵連隊"),
-    unit("de-11pz-k61", "de", "de-recon-coy", at(50.370, 25.860), 90, training="veteran", name="第61オートバイ狙撃兵大隊"),
+    unit("de-11pz-sr110", "de", "de-sr-1940", at(50.405, 25.745), 90, training="veteran", name="第110狙撃兵連隊"),
+    unit("de-11pz-sr111", "de", "de-sr-1940", at(50.380, 25.700), 180, training="veteran", name="第111狙撃兵連隊"),
+    unit("de-11pz-k61", "de", "de-krad-bn-1940", at(50.370, 25.860), 90, training="veteran", name="第61オートバイ狙撃兵大隊"),
     unit("de-11pz-arty", "de", "de-art-abt-lefh18", at(50.420, 25.720), 90, name="第11装甲師団砲兵"),
     # ======== 独 第16装甲師団(ベレステチコからコジン・ヴェルバへ) ========
     unit("de-16pz-pz2", "de", "de-pz-abt-1940", at(50.290, 25.420), 135, training="veteran", name="第2戦車連隊"),
-    unit("de-16pz-sr64", "de", "de-ir-1939", at(50.310, 25.380), 135, training="veteran", name="第64狙撃兵連隊"),
-    unit("de-16pz-sr79", "de", "de-ir-1939", at(50.340, 25.300), 180, training="veteran", name="第79狙撃兵連隊"),
+    unit("de-16pz-sr64", "de", "de-sr-1940", at(50.310, 25.380), 135, training="veteran", name="第64狙撃兵連隊"),
+    unit("de-16pz-sr79", "de", "de-sr-1940", at(50.340, 25.300), 180, training="veteran", name="第79狙撃兵連隊"),
     unit("de-16pz-arty", "de", "de-art-abt-lefh18", at(50.330, 25.340), 135, name="第16装甲師団砲兵"),
     # ======== 独 第13装甲師団(ムリニウからロウノへ) ========
     unit("de-13pz-pz4", "de", "de-pz-abt-1940", at(50.540, 25.680), 60, training="regular", name="第4戦車連隊"),
-    unit("de-13pz-sr66", "de", "de-ir-1939", at(50.520, 25.640), 60, training="regular", name="第66狙撃兵連隊"),
-    unit("de-13pz-sr93", "de", "de-ir-1939", at(50.555, 25.620), 60, training="regular", name="第93狙撃兵連隊"),
+    unit("de-13pz-sr66", "de", "de-sr-1940", at(50.520, 25.640), 60, training="regular", name="第66狙撃兵連隊"),
+    unit("de-13pz-sr93", "de", "de-sr-1940", at(50.555, 25.620), 60, training="regular", name="第93狙撃兵連隊"),
     unit("de-13pz-arty", "de", "de-art-abt-lefh18", at(50.530, 25.600), 60, name="第13装甲師団砲兵"),
     # ======== 独 後続の歩兵(第44・第111・第75歩兵師団の連隊。TODO(要裏取り):26日の位置) ========
     unit("de-44id", "de", "de-ir-1939", at(50.470, 25.520), 90, training="regular", name="第44歩兵師団の連隊"),

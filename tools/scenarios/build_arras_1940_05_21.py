@@ -94,8 +94,8 @@ units = [
     unit("uk-6dli", "uk", "uk-inf-bn-1941", S.offset(P["dainville"], 1500, 1000), 180),
     # 独第7装甲師団の第6・第7狙撃兵連隊はワイイの付近で行軍中(ロンメルはワイイで英の右縦隊に出くわした)。
     # 自動車化の狙撃兵連隊を1939〜41年の歩兵連隊の実数で代えた(TODO(要裏取り):1940年の狙撃兵連隊の KStN)
-    unit("de-7pz-sr7", "de", "de-ir-1939", S.offset(W, -1500, -500), 20, "column"),
-    unit("de-7pz-sr6", "de", "de-ir-1939", S.offset(W, 2000, -1000), 340, "column"),
+    unit("de-7pz-sr7", "de", "de-sr-1940", S.offset(W, -1500, -500), 20, "column"),
+    unit("de-7pz-sr6", "de", "de-sr-1940", S.offset(W, 2000, -1000), 340, "column"),
     unit("de-7pz-art", "de", "de-art-abt-lefh18", S.offset(W, 0, -3000), 0),
     unit("de-7pz-flak", "de", "de-flak88-bty-1940", S.offset(W, 0, -800), 0),
     # SSトーテンコップ師団の一部はワルリュ・ベルヌヴィルの方。英の戦車に押されて崩れた(Wikipedia)→ 未熟
