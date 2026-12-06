@@ -224,5 +224,27 @@ describe("任務部隊", () => {
       expect(sf.taskForces!["w-tf"]!.squadrons).not.toContain("w-cvg");
       expect(rf.results[0]!.events.some((e) => e.type === "tfMergeFailed")).toBe(true);
     });
+
+    it("期待挙動:配備のない任務部隊に合同すると、加わった戦隊の前の命令は消えて陣形を組み直す", () => {
+      const near = three((f) => {
+        for (const u of f.units) if (/^w-(cv|dd[1-4])$/.test(u.id)) u.x += 6000;
+      });
+      const ctx = fixed(near.ctx);
+      let st = run(near.start(1), ctx, [{ squadron: "w-tf", separate: ["w-cvg"] }]).state;
+      // 独立した空母の群に向かう点を命じておく(前の命令)
+      st = run(st, ctx, [{ squadron: "w-cvg", toward: { x: 40000, y: 46000 } }]).state;
+      expect(st.squadrons!["w-cvg"]!.toward).toBeDefined();
+      // 配備を解いてから合同する
+      st = run(st, ctx, [{ squadron: "w-tf", disposition: null }]).state;
+      expect(st.taskForces!["w-tf"]!.disposition).toBeFalsy();
+      st = run(st, ctx, [{ squadron: "w-cvg", mergeInto: "w-tf" }]).state;
+      const tf = st.taskForces!["w-tf"]!;
+      expect(tf.squadrons).toContain("w-cvg");
+      expect(tf.disposition).toBeTruthy();
+      const cvg = st.squadrons!["w-cvg"]!;
+      expect(cvg.toward).toBeUndefined();
+      expect(cvg.route).toBeUndefined();
+      expect(!!cvg.station || !!cvg.follow || tf.guide === "w-cvg").toBe(true);
+    });
   });
 });

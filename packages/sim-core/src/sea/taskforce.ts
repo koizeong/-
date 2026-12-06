@@ -466,6 +466,8 @@ function settlePending(
         events.push({ unitId: theirLead?.id ?? ids[0]!, type: "tfMergeFailed", taskForce: tfId, squadrons: ids });
         continue;
       }
+      // 合同した側の配備(持ち場を組む型)。合同先に配備がなければこれを使う
+      const fromDisposition = from?.disposition ?? ids.map((k) => taskForceOf(tfs, k)).map((t) => (t ? tfs[t]?.disposition : undefined)).find((d) => !!d);
       if (p.absorb.from) dissolve(tfs, p.absorb.from, squadrons);
       // 1つの戦隊が別の任務部隊にいたなら、そこから外す
       for (const k of ids) {
@@ -486,7 +488,15 @@ function settlePending(
       tf.squadrons.push(...ids);
       tf.carrier ||= ids.some((k) => squadronMembers(squadrons[k]!, byId).some((u) => !!ctx.toes.toes[u.toe]?.carrier));
       events.push({ unitId: theirLead.id, type: "tfMerged", taskForce: tfId, squadrons: ids });
-      if (tf.disposition) assignStations(tfId, tf, [...Object.keys(tf.members), ...ids], squadrons, byId, ctx);
+      // 合同したら必ず陣形を組み直す(ユーザー判断):合同先に配備がなければ、合同した側の配備か、空母のいる任務部隊は持ち場の型・ほかは単縦の戦列。
+      // 加わった戦隊の前の命令(針路・向かう点・交戦)は持ち場につくときに消える
+      if (!tf.disposition) {
+        const ds = rulesOf(ctx)!.dispositions;
+        const firstOf = (kind: string) => Object.entries(ds).find(([, d]) => d.kind === kind)?.[0];
+        tf.disposition = (fromDisposition && ds[fromDisposition] ? fromDisposition : undefined) ?? (tf.carrier ? firstOf("stations") : firstOf("column")) ?? Object.keys(ds)[0];
+        tf.refCourse = squadrons[tf.guide]?.course ?? tf.refCourse;
+      }
+      if (tf.disposition) assignStations(tfId, tf, taskForceChildren(tf, squadrons), squadrons, byId, ctx);
       continue;
     }
     const before = Object.keys(tf.members);
