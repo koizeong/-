@@ -21,5 +21,8 @@ export function TuningNote({ note, testId }: { note?: string | undefined; testId
   );
 }
 
+/** 装備編成(武器の開発・連隊テンプレート・差し替え・おまかせ・配属)はまるごと調整中(ユーザー判断 2026-12。済んだらここを空にすれば札が消える) */
+export const DEVELOPMENT_TUNING = "装備編成(武器の開発・連隊テンプレート・差し替え・おまかせ編成・配属)はまだ調整中です。点数や強さの釣り合いが変わることがあります";
+
 /** 選択肢の名前に添える(<option> には札を置けないので文字で) */
 export const withTuning = (name: string, note?: string) => (note ? `${name}【調整中】` : name);

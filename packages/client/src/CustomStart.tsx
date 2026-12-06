@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { AttachPanel, type AttachmentDraft } from "./Attach.js";
 import { applied, budgetOf, loadBundle } from "./custom.js";
 
+import { DEVELOPMENT_TUNING, TuningNote } from "./Tuning.js";
+
 /** 送るのは、差し替えに使うテンプレートと、それが載せている開発した武器だけ(ほかの作りかけの物の誤りで始められなくならないように) */
 function usedPart(bundle: CustomBundle, subs: Record<string, string>): CustomBundle {
   const templates = Object.fromEntries(Object.entries(bundle.templates).filter(([id]) => Object.values(subs).includes(id)));
@@ -91,6 +93,7 @@ export function CustomStartPanel({
           装備編成して始める:{scenario.name}・{scenario.sides.find((s) => s.id === side)?.name}
         </h3>
       )}
+      <TuningNote note={DEVELOPMENT_TUNING} testId="custom-tuning-note" />
       {error && <p className="note">{error}</p>}
       {info && a && (
         <>

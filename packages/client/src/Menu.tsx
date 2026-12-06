@@ -2,7 +2,7 @@ import type { ScenarioDetail, ScenarioSummary, Tutorial } from "@brigade/protoco
 import type { CampaignSnapshot } from "@brigade/campaign";
 import { putCampaignSave, setActiveCampaign } from "./campaignSaves";
 import { setCampaignTutorial } from "./campaignTutorial";
-import { TuningNote, TuningTag } from "./Tuning";
+import { DEVELOPMENT_TUNING, TuningNote, TuningTag } from "./Tuning";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
 import { setBgmScene } from "./bgm.js";
@@ -130,7 +130,8 @@ export function Menu({ game }: { game: Game }) {
               設定
             </button>
             <a className="button" href="/develop.html">
-              装備編成(武器の開発・連隊テンプレート)
+              装備編成(武器・連隊テンプレート)
+              <TuningTag note={DEVELOPMENT_TUNING} testId="title-develop-tuning" />
             </a>
           </nav>
           {/* 編制エディターは開発用の起動(pnpm dev)でだけ使える */}

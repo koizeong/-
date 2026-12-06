@@ -1,6 +1,7 @@
 import type { DevelopmentInfo, ScenarioSummary } from "@brigade/protocol";
 import { designWeapon, toeFire, toeHitPoints, USER_PREFIX, weaponCost, type CustomBundle, type RegimentTemplate, type Toe, type Weapon, type WeaponDesign } from "@brigade/sim-core";
 import { useEffect, useMemo, useState } from "react";
+import { DEVELOPMENT_TUNING, TuningNote, TuningTag } from "../Tuning.js";
 import { applied, costOf, downloadBundle, loadBundle, readBundle, saveBundle } from "../custom.js";
 
 /**
@@ -73,6 +74,7 @@ export function Develop() {
     <div className="editor develop">
       <div className="topbar">
         <b>装備編成(武器の開発・連隊テンプレート)</b>
+        <TuningTag note={DEVELOPMENT_TUNING} testId="dev-tuning" />
         <label>
           作戦:
           <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} data-testid="dev-scenario">
@@ -153,6 +155,7 @@ export function Develop() {
               )}
             </div>
           )}
+          <TuningNote note={DEVELOPMENT_TUNING} testId="dev-tuning-note" />
           <p className="muted">作ったものはこのブラウザに保存されます。戦闘では、開始画面の「装備編成して始める」で部隊を差し替えて使います。</p>
         </div>
         <div className="ed-main">
