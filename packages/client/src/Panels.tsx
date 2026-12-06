@@ -262,7 +262,7 @@ export function TopBar({ game }: { game: Game }) {
           ターン終了
         </button>
       )}
-      {s.phase === "waiting" && <span data-testid="waiting">{s.online ? "相手の命令を待っています…" : "解決中…"}</span>}
+      {s.phase === "waiting" && <span className="loading" data-testid="waiting">{s.online ? "相手の命令を待っています…" : "解決中…"}</span>}
       {s.phase === "replay" && (
         <span className="replay-ctl" data-testid="replay-ctl">
           再生の速さ

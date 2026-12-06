@@ -801,3 +801,22 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .settings-modal { z-index: 2000; }
 .settings-modal .card { width: min(980px, 96vw); }
 .menu-settings .menu-body { overflow: auto; }
+
+/* 読み込み・解決の待ち(ユーザー判断 2026-12):文字の前に回る輪。thumb-placeholder(地図を広げています)にも */
+.loading::before, .thumb-placeholder::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.5em;
+  vertical-align: -0.12em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: loading-spin 0.8s linear infinite;
+}
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading::before, .thumb-placeholder::before { animation-duration: 3s; } }
+/* 表紙の題の前の紋(アイコンと同じ) */
+.title-emblem { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 0.3em; filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.2)); }

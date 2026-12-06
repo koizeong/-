@@ -79,6 +79,7 @@ export function Menu({ game }: { game: Game }) {
           <div className="classified">作戦文書</div>
           <Photo img={art?.images.title ?? null} caption="1944年7月 フランス、155mm 榴弾砲の砲列" tilt={-2} className="title-photo" testId="title-photo" />
           <h1>
+            <img className="title-emblem" src="/favicon.svg" alt="" />
             STRATAGEM<span className="title-ja">戦機</span>
           </h1>
           <p className="subtitle">
@@ -156,7 +157,7 @@ export function Menu({ game }: { game: Game }) {
         </p>
       )}
       <div className="menu-body">
-      {screen === "scenarios" && (scenarios ? <ScenarioSelect game={game} scenarios={scenarios} /> : !error && <p className="muted">読み込んでいます…</p>)}
+      {screen === "scenarios" && (scenarios ? <ScenarioSelect game={game} scenarios={scenarios} /> : !error && <p className="muted loading">読み込んでいます…</p>)}
       {screen === "generate" && <Generate game={game} />}
       {screen === "campaign" && <CampaignSection game={game} />}
       {screen === "war" && <WarSection />}

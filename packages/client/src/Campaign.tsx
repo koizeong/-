@@ -130,7 +130,7 @@ export function CampaignSection({ game }: { game: Game }) {
         </>
       )}
       <h3>新しく始める</h3>
-      {!list && !error && <p className="muted">読み込んでいます…</p>}
+      {!list && !error && <p className="muted loading">読み込んでいます…</p>}
       {list?.length === 0 && <p className="muted">戦役がありません(data/campaigns)。</p>}
       {list?.map((c, i) => (
         <div key={c.id} className="card campaign-card">
@@ -233,7 +233,7 @@ function GeneratedCampaign({ onStart }: { onStart: (c: Summary, side: string) =>
           </div>
         </>
       ) : (
-        <p className="muted">戦役地図を作っています…</p>
+        <p className="muted loading">戦役地図を作っています…</p>
       )}
     </div>
   );
@@ -379,7 +379,7 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
         <button className="back" onClick={onClose}>
           ← 戦役の一覧へ
         </button>
-        {error ? <p className="note">{error}</p> : <p className="muted">戦役地図を広げています…</p>}
+        {error ? <p className="note">{error}</p> : <p className="muted loading">戦役地図を広げています…</p>}
       </section>
     );
   }
@@ -484,7 +484,7 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
         </span>
       </header>
       {error && <p className="note">{error}</p>}
-      {busy && <p className="note busy">{busy}</p>}
+      {busy && <p className="note busy loading">{busy}</p>}
       <div className="campaign-body">
         <OpMap
           detail={detail}

@@ -36,3 +36,9 @@ npm run dist:win-installer    # インストーラー(.exe)。Windows の上で�
 
 - 受け付けている間は、番号 47320 のすべてのアドレスで受け、自分のゲームサーバー(127.0.0.1:47321)へそのまま中継する
 - 離れた友人とは、両方の PC に Tailscale(無料の仲間内 VPN)を入れて同じネットワークに参加する。インターネットに口を開ける必要はない
+
+## アイコン
+
+紋は `packages/client/public/favicon.svg`(自作。作戦地図の方位の星と朱の菱形)。窓とタスクバーのアイコンは画面のビルドに入る `icon-512.png`、配る形のアイコンは `build/icon.png`(512×512)。
+`win.signAndEditExecutable` が false の間は、実行ファイル(.exe)そのものの紋は Electron のまま(Linux で作るときに wine がいらないように外してある)。Windows の上で作るなら true にすると .exe にも紋が入る。
+PNG は SVG から Chromium で描いて作った(作り直すときも同じ大きさで書き出す)。

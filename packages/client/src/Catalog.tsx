@@ -34,7 +34,7 @@ export function CatalogScreen() {
   const [itemId, setItemId] = useState<string | null>(null);
   const [shipId, setShipId] = useState<string | null>(null);
   const [airId, setAirId] = useState<string | null>(null);
-  if (!cat) return <p className="muted">図鑑を読み込んでいます…</p>;
+  if (!cat) return <p className="muted loading">図鑑を読み込んでいます…</p>;
   const range = ERAS.find((e) => e.id === era)!;
   const inEra = (from: number, to: number) => from <= range.to && to >= range.from;
   const nations = Object.keys(cat.nations).filter(
@@ -182,7 +182,7 @@ export function OrgModal({ toeId, strength, title, onClose }: { toeId: string; s
           </button>
         </header>
         {!cat ? (
-          <p className="muted">読み込んでいます…</p>
+          <p className="muted loading">読み込んでいます…</p>
         ) : item ? (
           <EquipmentCard id={item} cat={cat} onClose={() => setItem(null)} />
         ) : (

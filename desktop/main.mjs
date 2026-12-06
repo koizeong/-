@@ -134,6 +134,8 @@ app.whenReady().then(async () => {
       autoHideMenuBar: true,
       title: "STRATAGEM 戦機",
       backgroundColor: "#e9e4d6",
+      // 窓とタスクバーのアイコン(画面のビルドに入っている紋。Windows の実行ファイルの紋は build/icon.png から)
+      icon: `${appDir}web/icon-512.png`,
       webPreferences: { preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)) },
     });
     // 外へのリンクはふだんのブラウザで開く

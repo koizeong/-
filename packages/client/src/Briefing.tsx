@@ -150,7 +150,7 @@ export function Briefing({
 
         <section className="paragraph">
           <h3>三 戦闘序列</h3>
-          {!detail && <p className="muted">読み込んでいます…</p>}
+          {!detail && <p className="muted loading">読み込んでいます…</p>}
           <ul className="oob">
             {tree(undefined)}
             {loose.length > 0 && (

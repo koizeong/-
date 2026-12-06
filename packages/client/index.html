@@ -4,10 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>STRATAGEM 戦機</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="theme-color" content="#3b4a2e" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- 題字の画面:画面のプログラムを読み込む間だけ出す(React が描くと置き換わる) -->
+      <div class="splash" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#e9e4d6;color:#2b2418;font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif">
+        <img src="/favicon.svg" width="96" height="96" alt="" />
+        <div style="font-size:34px;letter-spacing:0.12em;font-weight:bold">STRATAGEM 戦機</div>
+        <div style="font-size:14px;color:#6b5d45">司令部を開いています…</div>
+        <div style="width:220px;height:3px;background:#d9cba6;overflow:hidden;border-radius:2px"><div style="width:40%;height:100%;background:#b3261e;animation:splash 1.2s ease-in-out infinite alternate"></div></div>
+        <style>@keyframes splash { from { transform: translateX(-100%); } to { transform: translateX(250%); } }</style>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

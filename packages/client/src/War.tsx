@@ -138,7 +138,7 @@ export function WarSection() {
   return (
     <div className="war-list">
       {error && <p className="note">{error}</p>}
-      {!list && !error && <p className="muted">読み込んでいます…</p>}
+      {!list && !error && <p className="muted loading">読み込んでいます…</p>}
       {list?.length === 0 && <p className="muted">戦争がありません(data/wars)。</p>}
       {list?.map((w) => (
         <div key={w.id} className="paper war-card" data-testid={`war-${w.id}`}>
@@ -177,7 +177,7 @@ function WarBoard({ snapshot, onChange, onClose, onDiscard }: { snapshot: WarSna
       .catch((e: Error) => setError(e.message));
   }, [snapshot]);
   if (error) return <p className="note">{error}</p>;
-  if (!def || !view) return <p className="muted">戦争地図を広げています…</p>;
+  if (!def || !view) return <p className="muted loading">戦争地図を広げています…</p>;
   const side = snapshot.side;
   const enemy = def.sides.find((s) => s.id !== side)!.id;
   const sideName = (id: string) => def.sides.find((s) => s.id === id)?.name ?? id;
@@ -231,7 +231,7 @@ function WarBoard({ snapshot, onChange, onClose, onDiscard }: { snapshot: WarSna
         </span>
         {/* 月を進めるボタンは上の帯に(右の欄をスクロールしても、いつも見える) */}
         <button className="primary" disabled={busy || !!view.result || pending} onClick={advance} data-testid="war-advance">
-          {busy ? "解いています…" : pending ? "戦役の結果を待っています" : "月を進める"}
+          {busy ? <span className="loading">解いています…</span> : pending ? "戦役の結果を待っています" : "月を進める"}
         </button>
         <button onClick={onClose}>一覧へ</button>
         <button
