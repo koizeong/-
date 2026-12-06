@@ -89,6 +89,26 @@ function remoteUrl(address) {
   return `http://${m[1]}:${m[2] ?? HOST_PORT}/?menu=online`;
 }
 
+/** 自分と相手のゲームの版(GET /api/version)を照らす。同じなら null、違えば知らせる言葉 */
+async function versionMismatch(home, remote) {
+  const get = async (u) => {
+    const r = await fetch(u, { signal: AbortSignal.timeout(5000) });
+    return r.ok ? r.json() : null;
+  };
+  const mine = await get(`${home}api/version`).catch(() => null);
+  let theirs;
+  try {
+    theirs = await get(remote);
+  } catch {
+    return "つながりませんでした。相手が「対戦を受け付ける」を入れているか、アドレスが合っているかを確かめてください";
+  }
+  if (!mine) return null;
+  if (!theirs) return `相手のゲームは版のチェックサムのない古い版です(あなたは 版 ${mine.version}・P${mine.program})。同じ版にそろえてください`;
+  if (theirs.program !== mine.program || theirs.data !== mine.data)
+    return `ゲームの版が違うのでつなげません。あなた:版 ${mine.version}・P${mine.program}・D${mine.data} / 相手:版 ${theirs.version}・P${theirs.program}・D${theirs.data}。同じ版にそろえてください`;
+  return null;
+}
+
 // 2つ目を起動したら、開いている窓を前に出す(ゲームサーバーを2つ立てない)
 if (!app.requestSingleInstanceLock()) app.quit();
 
@@ -113,6 +133,9 @@ app.whenReady().then(async () => {
     ipcMain.handle("desktop:connect", async (_e, address) => {
       const url = remoteUrl(address);
       if (!url) return { ok: false, error: "アドレスの形が正しくありません(例:192.168.1.23 や 100.64.0.5)" };
+      // 版のチェックサム:相手のゲームとプログラム・データが違えばつながない(ユーザー判断 2026-12)
+      const bad = await versionMismatch(home, new URL("/api/version", url).href);
+      if (bad) return { ok: false, error: bad };
       try {
         await win.loadURL(url);
         return { ok: true };

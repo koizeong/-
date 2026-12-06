@@ -828,3 +828,10 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 button .tuning-tag { margin-left: 8px; }
 /* 戦役の手引きの札(戦役地図の左下に浮かせる) */
 .tutorial.campaign-coach { position: fixed; left: 16px; bottom: 16px; z-index: 30; max-width: min(380px, calc(100% - 32px)); }
+
+/* 版のチェックサム(表紙の下・設定) */
+.title-version { margin: 4px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--ink-soft); opacity: 0.8; text-align: center; }
+.version-list { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 4px 0 8px; }
+.version-list dt { color: var(--ink-soft); }
+.version-list dd { margin: 0; }
+.version-list .mono { font-family: var(--mono); }

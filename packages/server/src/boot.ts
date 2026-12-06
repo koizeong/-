@@ -5,6 +5,7 @@ import { loadCampaignGenerator, loadCampaigns } from "./campaign.js";
 import { loadWars } from "./war.js";
 import { startServer } from "./server.js";
 import { findPackDirs, loadMods } from "./mods.js";
+import { computeGameVersion, setGameVersion } from "./version.js";
 
 export interface BootOptions {
   /** data/ のディレクトリ */
@@ -65,6 +66,10 @@ export function loadAll(dataDir: string, modsDirs: readonly string[] = [], extra
 /** data/ を読み込んでゲームサーバーを起動する(開発用の main.ts・本番用の prod.ts・デスクトップ版で共通) */
 export function boot(o: BootOptions) {
   const { scenarios, packs, mods, tutorials, generator, biomes, campaigns, scenarioPack, wars } = loadAll(o.dataDir, o.modsDirs);
+  // 版のチェックサム(記録・/api/version・オンライン対戦の部屋の入り口)
+  const version = computeGameVersion(o.dataDir, mods.filter((m) => m.info.ok).map((m) => m.dir));
+  setGameVersion(version);
+  console.log(`版 ${version.version}(プログラム ${version.program}・データ ${version.data}${version.mods ? `・パック ${version.mods}` : ""})`);
   const server = startServer({
     port: o.port,
     scenarios,

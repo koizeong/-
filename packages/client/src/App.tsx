@@ -40,9 +40,16 @@ export function App() {
   return (
     <div className="app battle-desk">
       <TopBar game={game} />
-      {s.resumed && (!s.resumed.sameData || s.resumed.diverged !== undefined) && (
+      {s.resumed && (!s.resumed.sameData || s.resumed.diverged !== undefined || s.resumed.sameProgram === false) && (
         <div className="note banner" data-testid="resume-mismatch">
-          {!s.resumed.sameData ? "保存したときからゲームのデータ(ルール・編成・作戦)が変わっています。" : "記録のチェックサムが合いません(ゲームのプログラムが変わったか、記録が書き換えられています)。"}
+          {s.resumed.sameProgram === false
+            ? `記録を作ったゲームの版(版 ${s.resumed.recordBuild?.version ?? "?"}・P${s.resumed.recordBuild?.program ?? "?"})と今の版が違います。`
+            : ""}
+          {!s.resumed.sameData
+            ? "保存したときからゲームのデータ(ルール・編成・作戦)が変わっています。"
+            : s.resumed.diverged !== undefined && s.resumed.sameProgram !== false
+              ? "記録のチェックサムが合いません(ゲームのプログラムが変わったか、記録が書き換えられています)。"
+              : ""}
           {s.resumed.diverged !== undefined ? `第${s.resumed.diverged}ターンの結果から、保存したときと状態が食い違っています。` : ""}
           続きから再開しましたが、保存したときと展開が違うことがあります。
         </div>

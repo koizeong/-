@@ -1,3 +1,4 @@
+import { gameVersion } from "./version.js";
 import { aiConfigFor, decide, type AiConfig } from "@brigade/ai";
 import { DebriefTracker } from "./debrief.js";
 import type { AttachmentInfo, CustomStart, DevelopmentInfo, GameRecord, TaskOrg, ModifiersByUnit, MovePreview, ScenarioDetail, ScenarioInfo, ScenarioSummary, TurnOutcome, UnitSymbols } from "@brigade/protocol";
@@ -109,6 +110,7 @@ export class Match {
       scenarioHash: this.scenario.hash,
       turns: structuredClone(this.turns),
       checksums: [...this.checksums],
+      ...(gameVersion() ? { build: gameVersion()! } : {}),
       ...(this.how.preset ? { preset: this.how.preset } : {}),
       ...(this.how.custom ? { custom: structuredClone(this.how.custom) } : {}),
       ...(this.how.aiAuto ? { aiAuto: this.how.aiAuto } : {}),
@@ -121,7 +123,7 @@ export class Match {
    * 記録から戦闘を作り直す(続きから)。記録の命令でターンを解決し直すので、データが同じなら保存したときと同じ状態になる。
    * 最後に解決したターンの結果も返す。装備編成の記録なら、scenario は記録の差し替えで読み込んだもの(startScenario)を渡す
    */
-  static resume(scenario: LoadedScenario, record: GameRecord, ai?: AiConfig): { match: Match; last: TurnOutcome | null; sameData: boolean; diverged: number | null } {
+  static resume(scenario: LoadedScenario, record: GameRecord, ai?: AiConfig): { match: Match; last: TurnOutcome | null; sameData: boolean; diverged: number | null; sameProgram: boolean | null } {
     if (record.scenarioId !== scenario.def.id) throw new Error(`記録の作戦(${record.scenarioId})が違います`);
     const match = new Match(scenario, record.side, record.seed, ai, startOptionsOf(record));
     let last: TurnOutcome | null = null;
@@ -130,7 +132,10 @@ export class Match {
       last = match.submit(match.turn, t.orders, t.hqCommands, t.seaOrders ?? []);
     }
     // 状態のチェックサムを照らし合わせる:データ・プログラムが変わったか、記録が書き換えられていれば食い違う
-    return { match, last, sameData: record.scenarioHash === scenario.hash, diverged: firstMismatch(record.checksums, match.checksums) };
+    // 版のチェックサム:記録を作ったプログラムと今のプログラムが同じか(記録か今の版が分からなければ null)
+    const now = gameVersion();
+    const sameProgram = record.build && now ? record.build.program === now.program : null;
+    return { match, last, sameData: record.scenarioHash === scenario.hash, diverged: firstMismatch(record.checksums, match.checksums), sameProgram };
   }
 
   view(): SideView {

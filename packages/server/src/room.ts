@@ -1,3 +1,4 @@
+import { gameVersion } from "./version.js";
 import { decide, DEFAULT_AI, type AiConfig } from "@brigade/ai";
 import { DebriefTracker } from "./debrief.js";
 import type { CustomStart, OnlineRecord, RoomStatus, TaskOrg, TurnOutcome } from "@brigade/protocol";
@@ -386,6 +387,7 @@ export class Room {
       scenarioHash: this.scenario!.hash,
       turns: structuredClone(this.turns),
       checksums: [...this.checksums],
+      ...(gameVersion() ? { build: gameVersion()! } : {}),
       custom,
       ...(this.preset ? { preset: this.preset } : {}),
       ...(Object.keys(taskOrg).length ? { taskOrg } : {}),

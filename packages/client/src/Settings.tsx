@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { audioSettings, onAudioSettings, playSfx, setAudioSettings, type AudioSettings } from "./audio.js";
 import { AI_LEVEL_NAMES, canScaleUi, UI_SCALES, usePref, type Prefs } from "./prefs.js";
 import { REPLAY_SPEEDS, type Game } from "./game.js";
+import { clientBuild, useGameVersion } from "./version.js";
 
 /**
  * 設定(ユーザー判断 2026-12):音・表示・再生・操作。表紙の「設定」と、戦闘中の上の帯の「設定」から開く。
@@ -114,7 +115,43 @@ export function SettingsPanel({ game }: { game?: Game }) {
           <span>ターン終了の前に、このターンに命令していない部隊の数を確かめる</span>
         </label>
       </section>
+      <VersionSection />
     </div>
+  );
+}
+
+/** 版のチェックサム:オンライン対戦で相手と見比べる(違えば部屋に入れない) */
+function VersionSection() {
+  const v = useGameVersion();
+  return (
+    <section data-testid="settings-version">
+      <h3>版</h3>
+      {v ? (
+        <dl className="version-list">
+          <dt>版</dt>
+          <dd>{v.version}</dd>
+          <dt>プログラム</dt>
+          <dd className="mono" data-testid="version-program">{v.program}</dd>
+          <dt>データ</dt>
+          <dd className="mono">{v.data}</dd>
+          {v.mods && (
+            <>
+              <dt>シナリオパック</dt>
+              <dd className="mono">{v.mods}</dd>
+            </>
+          )}
+          {clientBuild.program && clientBuild.program !== v.program && (
+            <>
+              <dt>この画面</dt>
+              <dd className="mono">{clientBuild.program}(ゲームサーバーと違います。画面を読み込み直してください)</dd>
+            </>
+          )}
+        </dl>
+      ) : (
+        <p className="muted">ゲームサーバーの版を読めませんでした。</p>
+      )}
+      <p className="muted">プログラムとデータの中身から作ったチェックサムです。オンライン対戦は、プログラムとデータが相手と同じでないと部屋に入れません(シナリオパックは部屋の主のものを使います)。</p>
+    </section>
   );
 }
 

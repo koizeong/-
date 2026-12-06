@@ -1,5 +1,6 @@
+import { programForRoom } from "./version.js";
 import { airShowEndMs, buildAirShow } from "./flavor.js";
-import type { ClientMessage, GameRecord, ModifiersByUnit, MovePreview, OnlineRecord, RoomStatus, ScenarioInfo, ServerMessage, Tutorial, TutorialUntil, TurnOutcome } from "@brigade/protocol";
+import type { ClientMessage, GameRecord, GameVersion, ModifiersByUnit, MovePreview, OnlineRecord, RoomStatus, ScenarioInfo, ServerMessage, Tutorial, TutorialUntil, TurnOutcome } from "@brigade/protocol";
 import { bearing, estimateEnemyLoss, lineUpOrders, type HqCommand, type SeaOrder, type SideReplay, type SideView, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Connection } from "./net.js";
@@ -159,7 +160,7 @@ export interface GameState {
   /** 手引き(チュートリアル)と、いま見ている段 */
   tutorial: { def: Tutorial; step: number } | null;
   /** 続きから始めたときの知らせ(再生したターンの数と、データが保存したときと同じか) */
-  resumed: { turns: number; sameData: boolean; diverged?: number } | null;
+  resumed: { turns: number; sameData: boolean; diverged?: number; sameProgram?: boolean; recordBuild?: GameVersion } | null;
   /** オンライン対戦の部屋(人間1人 対 AI なら null) */
   online: OnlineState | null;
   error: string | null;
@@ -480,7 +481,7 @@ export function useGame() {
       conn.current = c;
       // AI の難易度は設定のもの(続きからは記録の難易度)
       const level = getPref("aiLevel");
-      c.send("type" in join ? join : { type: "join", ...join, ...(!join.resume && level !== "normal" ? { aiLevel: level } : {}) });
+      c.send("type" in join ? { ...join, ...(programForRoom ? { program: programForRoom } : {}) } : { type: "join", ...join, ...(!join.resume && level !== "normal" ? { aiLevel: level } : {}) });
       previewSent.current.clear();
       setS({ ...fresh("connecting"), tutorial: tutorial ? { def: tutorial, step: 0 } : null });
     },

@@ -1,3 +1,4 @@
+import { gameVersion, programMismatch } from "./version.js";
 import { parseClientMessage, type ModPackInfo, type ServerMessage, type Tutorial } from "@brigade/protocol";
 import type { LoadedScenario, PackSet } from "@brigade/sim-core";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
@@ -101,6 +102,12 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
     if (req.method === "GET" && new URL(req.url ?? "/", "http://localhost").pathname === "/api/scenarios") {
       res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
       res.end(JSON.stringify([...opts.scenarios.values()].map((sc) => ({ ...scenarioSummary(sc), ...(opts.scenarioPack?.get(sc.def.id) ? { pack: opts.scenarioPack.get(sc.def.id) } : {}) }))));
+      return;
+    }
+    // ゲームの版のチェックサム(表紙・設定に出す。デスクトップ版は相手につなぐ前に照らす)
+    if (req.method === "GET" && new URL(req.url ?? "/", "http://localhost").pathname === "/api/version") {
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*" });
+      res.end(JSON.stringify(gameVersion() ?? null));
       return;
     }
     // 読み込んだシナリオパック(外したものも、誤りつきで)
@@ -337,6 +344,11 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       if (!parsed.ok) return send({ type: "error", message: `メッセージが不正です: ${parsed.error}` });
       const msg = parsed.value;
       try {
+        // 版のチェックサム:画面のプログラムがゲームサーバーと違えば部屋に入れない(ユーザー判断)
+        if (msg.type === "createRoom" || msg.type === "joinRoom" || msg.type === "rejoinRoom") {
+          const bad = programMismatch(msg.program);
+          if (bad) return send({ type: "error", message: bad });
+        }
         if (msg.type === "createRoom") {
           const scenario = findScenario(msg.scenarioId);
           if (!scenario) return send({ type: "error", message: `作戦 "${msg.scenarioId}" がありません` });
@@ -400,7 +412,13 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
               view: match.view(),
               modifiers: match.modifiers(),
               record: match.record(),
-              resumed: { turns: msg.resume.turns.length, sameData: r.sameData, ...(r.diverged !== null ? { diverged: r.diverged } : {}) },
+              resumed: {
+                turns: msg.resume.turns.length,
+                sameData: r.sameData,
+                ...(r.diverged !== null ? { diverged: r.diverged } : {}),
+                ...(r.sameProgram !== null ? { sameProgram: r.sameProgram } : {}),
+                ...(msg.resume.build ? { recordBuild: msg.resume.build } : {}),
+              },
               ...(r.last ? { last: r.last } : {}),
             });
           }

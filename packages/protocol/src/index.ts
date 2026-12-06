@@ -239,6 +239,21 @@ export interface GameRecord {
    * 続きからで作り直した状態と照らし合わせ、食い違いを知らせる。古い記録にはない
    */
   checksums?: string[];
+  /** 記録を作ったゲームの版(版の名前とプログラム・データのチェックサム)。古い記録にはない */
+  build?: GameVersion;
+}
+
+/**
+ * ゲームの版のチェックサム(GET /api/version)。プログラム(sim-core・AI・戦役・生成器・通信・サーバー・画面のソース)と
+ * データ(data/)の中身のハッシュ。シナリオパック(MOD)は別に mods。どれも改行を LF にそろえた中身から作る(改ざん防止ではない)
+ */
+export interface GameVersion {
+  /** 版の名前(package.json の version) */
+  version: string;
+  program: string;
+  data: string;
+  /** 読み込んだシナリオパックの中身のハッシュ(なければ空) */
+  mods?: string;
 }
 
 /** 出撃前の任務部隊の編成:任務部隊ごとの戦隊(2つ以上)。書かなかった戦隊は独立。id はシナリオの任務部隊の ID を使ってよい */
@@ -263,6 +278,8 @@ export interface OnlineRecord {
   taskOrg?: Record<string, TaskOrg>;
   /** 解決したターンごとの状態のチェックサム(turns と同じ並び) */
   checksums?: string[];
+  /** 部屋を開いたゲームサーバーの版 */
+  build?: GameVersion;
 }
 
 /** オンライン対戦の部屋の様子(両者に送る。命令の中身は含めない) */
@@ -511,10 +528,11 @@ export type ClientMessage =
   | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg; aiLevel?: "easy" | "normal" | "hard" }
   /** オンライン対戦:部屋を作る(陣営を選ぶ)・合言葉で入る(空いている陣営に座る)・鍵で戻る */
   /** players:部屋の人数(2〜4。揃ったら始まる)。commands:受け持つ指揮区分(省略は陣営の空いている指揮区分すべて) */
-  | { type: "createRoom"; scenarioId: string; side: string; timeLimitSec: number; seed?: number; custom?: CustomStart; preset?: string; taskOrg?: TaskOrg; players?: number; commands?: string[] }
+  /** program:画面のプログラムの版のチェックサム(ビルドで埋めた値。開発用の起動では送らない)。ゲームサーバーと違えば部屋に入れない */
+  | { type: "createRoom"; scenarioId: string; side: string; timeLimitSec: number; seed?: number; custom?: CustomStart; preset?: string; taskOrg?: TaskOrg; players?: number; commands?: string[]; program?: string }
   /** side・commands:座る陣営と指揮区分(省略は、人のいない陣営の指揮区分すべて。なければ空いている指揮区分) */
-  | { type: "joinRoom"; code: string; custom?: CustomStart; taskOrg?: TaskOrg; side?: string; commands?: string[] }
-  | { type: "rejoinRoom"; code: string; token: string }
+  | { type: "joinRoom"; code: string; custom?: CustomStart; taskOrg?: TaskOrg; side?: string; commands?: string[]; program?: string }
+  | { type: "rejoinRoom"; code: string; token: string; program?: string }
   | { type: "submitTurn"; turn: number; orders: UnitOrder[]; hqCommands: HqCommand[]; seaOrders?: SeaOrder[] }
   /** 移動の命令の下書きから経路を見積もる(何度送ってもよい。戦闘の状態は変えない) */
   | { type: "preview"; requestId: number; unitId: string; waypoints: { x: number; y: number }[]; moveMode?: "march" | "combat" };
@@ -568,7 +586,7 @@ export type ServerMessage =
    * 戦闘の始まり(続きからのときは、記録を再生した後の状態)。resumed:再生したターンの数と、データが保存したときと同じか、状態のチェックサムが食い違った最初のターン(diverged)。
    * last:続きからのとき、最後に解決したターンの結果(戦況の欄に出す)
    */
-  | { type: "welcome"; info: ScenarioInfo; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord; resumed?: { turns: number; sameData: boolean; diverged?: number }; last?: TurnOutcome }
+  | { type: "welcome"; info: ScenarioInfo; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord; resumed?: { turns: number; sameData: boolean; diverged?: number; sameProgram?: boolean; recordBuild?: GameVersion }; last?: TurnOutcome }
   /** record:人間1人 対 AI の戦闘の記録(オンライン対戦では送らない。終わってから roomRecord で両陣営の分を送る) */
   | { type: "turnResolved"; outcome: TurnOutcome; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord }
   /** オンライン対戦:部屋に座った(戻るための鍵と陣営)。部屋の様子。終わった戦闘の記録 */
@@ -663,6 +681,8 @@ export const TaskOrgSchema = z.object({
 /** AI の難易度(@brigade/ai の AI_LEVELS) */
 export const AiLevelSchema = z.enum(["easy", "normal", "hard"]);
 
+export const GameVersionSchema = z.object({ version: z.string().max(32), program: z.string().max(32), data: z.string().max(32), mods: z.string().max(32).optional() });
+
 export const GameRecordSchema = z.object({
   version: z.literal(1),
   scenarioId: z.string().max(200),
@@ -675,6 +695,8 @@ export const GameRecordSchema = z.object({
   preset: z.string().max(64).optional(),
   taskOrg: TaskOrgSchema.optional(),
   aiLevel: AiLevelSchema.optional(),
+  checksums: z.array(z.string().max(32)).max(5000).optional(),
+  build: GameVersionSchema.optional(),
 });
 
 export const ClientMessageSchema = z.union([
@@ -701,6 +723,7 @@ export const ClientMessageSchema = z.union([
     taskOrg: TaskOrgSchema.optional(),
     players: z.number().int().min(2).max(4).optional(),
     commands: z.array(z.string().max(64)).max(16).optional(),
+    program: z.string().max(32).optional(),
   }),
   z.object({
     type: z.literal("joinRoom"),
@@ -709,8 +732,9 @@ export const ClientMessageSchema = z.union([
     taskOrg: TaskOrgSchema.optional(),
     side: z.string().max(64).optional(),
     commands: z.array(z.string().max(64)).max(16).optional(),
+    program: z.string().max(32).optional(),
   }),
-  z.object({ type: z.literal("rejoinRoom"), code: z.string().max(16), token: z.string().max(100) }),
+  z.object({ type: z.literal("rejoinRoom"), code: z.string().max(16), token: z.string().max(100), program: z.string().max(32).optional() }),
   z.object({
     type: z.literal("submitTurn"),
     turn: z.number().int(),

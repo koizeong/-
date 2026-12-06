@@ -19,6 +19,7 @@ import { PacksScreen } from "./Packs.js";
 import { ArtCredits, artFor, Photo, useArt, yearOf } from "./Art.js";
 import { listSaves, looksLikeRecord, removeSave, type SaveEntry } from "./saves.js";
 import { tierText } from "./victory.js";
+import { useGameVersion, versionLabel } from "./version.js";
 
 /** 勝利条件を短い文に(必須の目標・目標の重み・損耗率) */
 /**
@@ -32,6 +33,7 @@ export function Menu({ game }: { game: Game }) {
   const [tutorials, setTutorials] = useState<Tutorial[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [saves, setSaves] = useState<SaveEntry[]>(() => listSaves());
+  const version = useGameVersion();
   const art = useArt();
 
   const [attempt, setAttempt] = useState(0);
@@ -138,6 +140,11 @@ export function Menu({ game }: { game: Game }) {
             </button>
             {import.meta.env.DEV && <a href="/editor.html">編制エディター</a>}
           </p>
+          {version && (
+            <p className="title-version" data-testid="title-version" title="プログラム・データの中身のチェックサム。オンライン対戦は相手と同じ版でないと入れません">
+              {versionLabel(version)}
+            </p>
+          )}
         </div>
       </div>
     );
