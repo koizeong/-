@@ -459,9 +459,11 @@ const SYNTH: Record<Sfx, (g: Graph, out: AudioNode, at: number) => number> = {
     return 0.06 + tone(g, out, at + 0.06, { type: "triangle", freq: 880, gain: 0.12, decay: 0.09 });
   },
   turnEnd: (g, out, at) => {
-    // ラッパの2音(ソ→ド)
-    note(g, out, at, 392, 0.18);
-    return 0.2 + note(g, out, at + 0.2, 523, 0.35);
+    // 重く控えめに(ユーザー判断 2026-12):机に判を押すような鈍い胴鳴りと、低い5度の和音がゆっくり消える。高い音は入れない
+    thump(g, out, at, 95, 0.28, 0.55);
+    noise(g, out, at, { type: "lowpass", freq: 320, freqEnd: 90, gain: 0.16, attack: 0.008, decay: 0.4 });
+    tone(g, out, at + 0.03, { type: "triangle", freq: 73.4, gain: 0.08, attack: 0.09, hold: 0.25, decay: 1.1 });
+    return 0.03 + tone(g, out, at + 0.03, { type: "sine", freq: 110, gain: 0.05, attack: 0.12, hold: 0.2, decay: 1.0 });
   },
   alert: (g, out, at) => {
     note(g, out, at, 784, 0.12, 0.14);
