@@ -232,6 +232,10 @@ scenario["formations"] = formations(
     [
         ("us-101abn", "第101空挺師団", "us", None, ["us-502-pir", "us-506-pir", "us-501-pir", "us-327-gir", "us-101-divarty"]),
         ("de-17ss", "第17SS装甲擲弾兵師団", "de", None, ["de-17ss-37", "de-17ss-stug"]),
+        # 第6降下猟兵連隊はカランタンの守りで第17SS装甲擲弾兵師団の指揮下に入った(Wikipedia「Battle of Carentan」の要約。
+        # 指揮下に入った日は TODO(要裏取り):出典候補 Balkoski『Utah Beach』)。木では第84軍団の下に並べて置く
+        ("de-lxxxiv", "第84軍団", "de", None, ["de-fjr6"]),
+        ("us-2ad", "第2機甲師団", "us", None, ["us-2ad-cca"]),
     ],
 )
 # 航空司令部(docs/air-design.md)。根拠は docs/research/validation.md「カランタンの航空」:13日のブラッディ・ガルチでは P-47 の機銃掃射が独の攻撃を退け、

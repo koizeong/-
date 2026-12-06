@@ -582,7 +582,8 @@
         "us-502-pir",
         "us-506-pir",
         "us-327-gir",
-        "us-705-td"
+        "us-705-td",
+        "us-101-divarty"
       ]
     },
     "us-10ad-ccb": {
@@ -629,7 +630,8 @@
       "side": "de",
       "parent": "de-xlvii",
       "units": [
-        "de-26vgd-77"
+        "de-26vgd-77",
+        "de-26vgd-art"
       ]
     }
   },

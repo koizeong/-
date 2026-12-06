@@ -523,7 +523,8 @@
         "us-23-ir",
         "us-38-ir",
         "us-741-tk",
-        "us-644-td"
+        "us-644-td",
+        "us-2id-arty"
       ]
     },
     "us-99id": {
@@ -531,13 +532,16 @@
       "side": "us",
       "units": [
         "us-99-393",
-        "us-99-394"
+        "us-99-394",
+        "us-99id-arty"
       ]
     },
     "de-1sspzk": {
       "name": "第1SS装甲軍団",
       "side": "de",
-      "units": []
+      "units": [
+        "de-arty"
+      ]
     },
     "de-12ss": {
       "name": "第12SS装甲師団",

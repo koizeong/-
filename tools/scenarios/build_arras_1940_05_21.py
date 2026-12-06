@@ -217,6 +217,8 @@ scenario["formations"] = formations(
         ("uk-right", "右縦隊", "uk", None, ["uk-7rtr", "uk-8dli", "uk-260-at"]),
         ("uk-left", "左縦隊", "uk", None, ["uk-4rtr", "uk-6dli"]),
         ("de-7pz", "第7装甲師団", "de", None, ["de-7pz-sr7", "de-7pz-sr6", "de-7pz-art", "de-7pz-flak", "de-25-pz"]),
+        # SS トーテンコップ師団は第7装甲師団の西隣の別の師団(上の部隊の名前)
+        ("de-sstk-div", "SSトーテンコップ師団", "de", None, ["de-sstk"]),
     ],
 )
 # 史実の指揮官(確かめた人だけ。tools/scenarios/historical_commanders.py)

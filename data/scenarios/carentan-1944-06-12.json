@@ -531,6 +531,20 @@
         "de-17ss-37",
         "de-17ss-stug"
       ]
+    },
+    "de-lxxxiv": {
+      "name": "第84軍団",
+      "side": "de",
+      "units": [
+        "de-fjr6"
+      ]
+    },
+    "us-2ad": {
+      "name": "第2機甲師団",
+      "side": "us",
+      "units": [
+        "us-2ad-cca"
+      ]
     }
   },
   "commanders": [

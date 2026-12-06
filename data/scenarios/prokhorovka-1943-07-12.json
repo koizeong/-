@@ -596,7 +596,9 @@
     "su-5gta": {
       "name": "第5親衛戦車軍",
       "side": "su",
-      "units": []
+      "units": [
+        "su-arty"
+      ]
     },
     "su-29tc": {
       "name": "第29戦車軍団",
@@ -630,7 +632,9 @@
     "de-iiss": {
       "name": "SS第2装甲軍団",
       "side": "de",
-      "units": []
+      "units": [
+        "de-arty"
+      ]
     },
     "de-lah": {
       "name": "ライプシュタンダルテ",

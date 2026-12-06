@@ -206,11 +206,11 @@ apply_names(scenario, {
 scenario["formations"] = formations(
     scenario,
     [
-        ("su-5gta", "第5親衛戦車軍", "su", None, []),
+        ("su-5gta", "第5親衛戦車軍", "su", None, ["su-arty"]),
         ("su-29tc", "第29戦車軍団", "su", "su-5gta", ["su-29tc-25", "su-29tc-31", "su-29tc-32", "su-29tc-1446"]),
         ("su-18tc", "第18戦車軍団", "su", "su-5gta", ["su-18tc-181", "su-18tc-170", "su-18tc-110"]),
         ("su-9gad", "第9親衛空挺師団", "su", None, ["su-9gad-26", "su-9gad-28"]),
-        ("de-iiss", "SS第2装甲軍団", "de", None, []),
+        ("de-iiss", "SS第2装甲軍団", "de", None, ["de-arty"]),
         ("de-lah", "ライプシュタンダルテ", "de", "de-iiss", ["de-lah-pz", "de-lah-pgr1", "de-lah-pgr2", "de-lah-stug"]),
         ("de-dr", "ダス・ライヒ", "de", "de-iiss", ["de-dr-pz", "de-dr-pgr"]),
         ("de-tk", "トーテンコップ", "de", "de-iiss", ["de-tk-pz", "de-tk-pgr"]),

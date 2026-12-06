@@ -585,6 +585,13 @@
         "de-7pz-flak",
         "de-25-pz"
       ]
+    },
+    "de-sstk-div": {
+      "name": "SSトーテンコップ師団",
+      "side": "de",
+      "units": [
+        "de-sstk"
+      ]
     }
   },
   "commanders": [
