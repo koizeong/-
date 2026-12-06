@@ -744,8 +744,15 @@ export const TutorialUntilSchema = z.union([
     field: z.enum(["waypoints", "moveMode", "stance", "conditional", "facingOnArrival", "deployAfterStop"]),
     value: z.union([z.string(), z.boolean()]).optional(),
   }),
-  /** その種類の司令部コマンドを下書きに入れた */
-  z.object({ type: z.literal("hq"), command: z.string() }),
+  /** その種類の司令部コマンドを下書きに入れた(kind を書けば、航空の要請の種類=攻撃・偵察など。工兵の地雷の種類にも) */
+  z.object({ type: z.literal("hq"), command: z.string(), kind: z.string().optional() }),
+  /** 海戦:戦隊(省けばどれか)の命令の下書きに、その項目が入った(value を書けば、その値になった) */
+  z.object({
+    type: z.literal("sea"),
+    squadron: z.string().optional(),
+    field: z.enum(["toward", "route", "course", "speed", "formation", "turn", "engage", "fire", "torpedoes", "reaction", "smoke", "evade"]),
+    value: z.union([z.string(), z.boolean()]).optional(),
+  }),
   /** そのターンの作戦フェイズになった(ターン終了を押して、再生が終わった) */
   z.object({ type: z.literal("turn"), atLeast: z.number().int().min(2) }),
 ]);

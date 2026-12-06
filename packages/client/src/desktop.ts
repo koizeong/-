@@ -18,4 +18,4 @@ export interface HostingStatus {
   port: number;
 }
 
-export const desktop: DesktopBridge | undefined = (window as unknown as { desktop?: DesktopBridge }).desktop;
+export const desktop: DesktopBridge | undefined = typeof window === "undefined" ? undefined : (window as unknown as { desktop?: DesktopBridge }).desktop;

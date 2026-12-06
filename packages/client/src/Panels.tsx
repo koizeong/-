@@ -886,6 +886,7 @@ export function HqPanel({ game }: { game: Game }) {
       })()}
       {view.own.some((u) => u.strength > 0 && !isShip(u) && !isAir(u)) && (
       <button
+        data-testid="patrol"
         onClick={() => s.selected && game.setTargeting({ kind: "patrol", unitId: s.selected })}
         disabled={
           !s.selected || patrolsLeft <= 0 || !!view.own.find((u) => u.id === s.selected)?.routed || s.hq.some((c) => c.type === "patrol" && c.unitId === s.selected)

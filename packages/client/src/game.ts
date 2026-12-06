@@ -351,7 +351,14 @@ export function tutorialDone(until: TutorialUntil, p: GameState): boolean {
       return until.value === undefined || v === until.value;
     }
     case "hq":
-      return p.hq.some((c) => c.type === until.command);
+      return p.hq.some((c) => c.type === until.command && (until.kind === undefined || (c as { kind?: string }).kind === until.kind));
+    case "sea":
+      return Object.entries(p.seaOrders).some(([id, o]) => {
+        if (until.squadron !== undefined && id !== until.squadron) return false;
+        const v = (o as Record<string, unknown>)[until.field];
+        if (v === undefined || v === null || (Array.isArray(v) && v.length === 0)) return false;
+        return until.value === undefined || v === until.value;
+      });
     case "turn":
       return p.phase === "planning" && !!p.view && p.view.turn >= until.atLeast;
   }

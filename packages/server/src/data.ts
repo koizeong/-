@@ -80,6 +80,8 @@ export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, Lo
       const own = new Set(sc.units.filter((u) => u.side === t.side).map((u) => u.id));
       t.steps.forEach((st, i) => {
         if (st.until && "unitId" in st.until && !own.has(st.until.unitId)) errors.push(`steps.${i}.until.unitId: "${st.until.unitId}" は陣営 "${t.side}" の初めからいる部隊ではありません`);
+        if (st.until?.type === "sea" && st.until.squadron !== undefined && !own.has(st.until.squadron) && sc.def.formations?.[st.until.squadron]?.side !== t.side)
+          errors.push(`steps.${i}.until.squadron: "${st.until.squadron}" は陣営 "${t.side}" の戦隊ではありません`);
         const { widthM, heightM } = sc.ctx.terrain;
         if (st.mark && (st.mark.x < 0 || st.mark.y < 0 || st.mark.x > widthM || st.mark.y > heightM)) errors.push(`steps.${i}.mark: 地図の外です`);
       });

@@ -197,24 +197,24 @@ export function SquadronControls({ game, u }: { game: Game; u: OwnUnitView }) {
         )}
       </div>
       <div className="row">
-        撃ち方:
-        <button className={fire === "free" ? "on" : ""} onClick={() => set({ fire: "free" })}>
+        <span data-testid="sea-fire">撃ち方:</span>
+        <button className={fire === "free" ? "on" : ""} data-testid="sea-fire-free" onClick={() => set({ fire: "free" })}>
           撃て
         </button>
-        <button className={fire === "hold" ? "on" : ""} title="撃ってきて位置の分かった艦にだけ撃ち返す(発砲の光で居場所を明かさない)" onClick={() => set({ fire: "hold" })}>
+        <button className={fire === "hold" ? "on" : ""} data-testid="sea-fire-hold" title="撃ってきて位置の分かった艦にだけ撃ち返す(発砲の光で居場所を明かさない)" onClick={() => set({ fire: "hold" })}>
           待て
         </button>
-        <button className={fire === "band" ? "on" : ""} title="交戦の距離の帯に入るまで撃たない(撃ってきて位置の分かった艦には撃ち返す)。夜の奇襲向き" onClick={() => set({ fire: "band" })}>
+        <button className={fire === "band" ? "on" : ""} data-testid="sea-fire-band" title="交戦の距離の帯に入るまで撃たない(撃ってきて位置の分かった艦には撃ち返す)。夜の奇襲向き" onClick={() => set({ fire: "band" })}>
           帯に入ってから
         </button>
       </div>
       {hasTubes && (
         <div className="row">
           雷撃:
-          <button className={torpedoes === "free" ? "on" : ""} onClick={() => set({ torpedoes: "free" })}>
+          <button className={torpedoes === "free" ? "on" : ""} data-testid="sea-torpedo-free" onClick={() => set({ torpedoes: "free" })}>
             自由
           </button>
-          <button className={torpedoes === "hold" ? "on" : ""} onClick={() => set({ torpedoes: "hold" })}>
+          <button className={torpedoes === "hold" ? "on" : ""} data-testid="sea-torpedo-hold" onClick={() => set({ torpedoes: "hold" })}>
             待て
           </button>
           <button className={torpedoes === "turnAway" ? "on" : ""} data-testid="sea-torpedo-turnaway" title="魚雷の射程の半分から撃ち、撃ったら一斉回頭で敵から離れる" onClick={() => set({ torpedoes: "turnAway" })}>
