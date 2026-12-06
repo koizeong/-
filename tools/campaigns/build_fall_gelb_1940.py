@@ -109,6 +109,8 @@ LINKS = [
 # 築城した地域(連合軍が守るときの塹壕線):グレッベ線・アルベール運河・リエージュ・ナミュールの要塞・アントウェルペン(TODO(要裏取り):出来上がり)
 FORTIFIED = {"grebbe": "trench", "albert-canal": "trench", "liege": "trench", "namur": "trench", "antwerp": "trench"}
 
+# 部隊1つ≒1個師団なので、装甲師団の狙撃兵旅団(狙撃兵連隊2・オートバイ狙撃兵大隊)も徒歩の3個大隊の歩兵連隊の大きさで代える。
+# GD 歩兵連隊だけは連隊そのものなので、GD の編制表(de-ir-gd-1940)にした(docs/research/oob-audit-2026-12.md の C)
 DE_INF = "de-ir-1939"
 PZ = "de-pz-abt-1940"
 PZ38 = "de-pz-abt-1940-38t"
@@ -168,7 +170,7 @@ FORMATIONS = [
     # 第15軍団(ホート=第5・第7装甲)、第4・第12・第16軍の歩兵
     # 同じ地域から攻めるとき、戦闘に出る部隊は ID の順に選ばれる(1つの戦闘に8部隊まで)。初めは歩兵の軍団の ID が先で、
     # AI 同士でアルデンヌの戦闘に歩兵ばかりが出て負け続けたので、歩兵の ID を de-inf-… にして装甲の軍団を先にした
-    formation("de-guderian", "de", "第19自動車化軍団(グデーリアン)", "eifel", panzer("1", "2", "10") + [("gd", DE_INF)], training="veteran"),
+    formation("de-guderian", "de", "第19自動車化軍団(グデーリアン)", "eifel", panzer("1", "2", "10") + [("gd", "de-ir-gd-1940")], training="veteran"),
     formation("de-reinhardt", "de", "第41自動車化軍団(ラインハルト)", "eifel", panzer("6", "8", czech=("6", "8")), training="veteran"),
     formation("de-hoth", "de", "第15自動車化軍団(ホート。ロンメルの第7装甲)", "eifel", panzer("5", "7", czech=("7",)), training="veteran"),
     formation("de-inf-a", "de", "第4・第12軍の歩兵", "eifel", [("i1", DE_INF), ("i2", DE_INF), ("i3", DE_INF), ("i4", DE_INF), ("i5", DE_INF), ("art", DE_ART)], training="regular"),

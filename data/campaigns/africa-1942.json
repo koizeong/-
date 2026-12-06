@@ -303,13 +303,23 @@
         },
         {
           "id": "de-15pz-i1",
-          "toe": "de-ir-1942",
+          "toe": "de-schuetzen-regt-1942",
           "training": "veteran",
           "strength": 0.5
         },
         {
           "id": "de-15pz-art",
           "toe": "de-art-abt-lefh18",
+          "training": "veteran"
+        },
+        {
+          "id": "de-15pz-aa",
+          "toe": "de-aa-1942",
+          "training": "veteran"
+        },
+        {
+          "id": "de-15pz-pzjg",
+          "toe": "de-pzjg-abt-1942",
           "training": "veteran"
         }
       ]
@@ -332,13 +342,23 @@
         },
         {
           "id": "de-21pz-i1",
-          "toe": "de-ir-1942",
+          "toe": "de-schuetzen-regt-1942",
           "training": "veteran",
           "strength": 0.5
         },
         {
           "id": "de-21pz-art",
           "toe": "de-art-abt-lefh18",
+          "training": "veteran"
+        },
+        {
+          "id": "de-21pz-aa",
+          "toe": "de-aa-1942",
+          "training": "veteran"
+        },
+        {
+          "id": "de-21pz-pzjg",
+          "toe": "de-pzjg-abt-1942",
           "training": "veteran"
         }
       ]
@@ -351,13 +371,13 @@
       "units": [
         {
           "id": "de-90le-i1",
-          "toe": "de-ir-1942",
+          "toe": "de-schuetzen-regt-1942",
           "training": "veteran",
           "strength": 0.6
         },
         {
           "id": "de-90le-i2",
-          "toe": "de-ir-1942",
+          "toe": "de-schuetzen-regt-1942",
           "training": "veteran",
           "strength": 0.6
         },
@@ -435,7 +455,7 @@
         },
         {
           "id": "it-inf-art",
-          "toe": "de-art-abt-lefh18",
+          "toe": "it-art-regt-1942",
           "training": "green"
         }
       ]

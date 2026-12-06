@@ -97,7 +97,11 @@ LINKS = [
 FORTIFIED = {"gazala": "trench", "bir-hakeim": "trench", "tobruk": "trench", "el-alamein": "trench"}
 
 PZ = "de-pz-abt-1942"
-DE_INF = "de-ir-1942"
+# 装甲師団と第90軽師団の歩兵は自動車化の狙撃兵連隊(前は徒歩の歩兵連隊 de-ir-1942。docs/research/oob-audit-2026-12.md の C)
+DE_INF = "de-schuetzen-regt-1942"
+DE_AA = "de-aa-1942"
+DE_PZJG = "de-pzjg-abt-1942"
+IT_ART = "it-art-regt-1942"
 DE_ART = "de-art-abt-lefh18"
 IT_TK = "it-m13-bn-1941"
 IT_INF = "it-ir-1940"
@@ -127,14 +131,16 @@ def formation(fid, side, name, region, units, arrive=None, training=None):
 FORMATIONS = [
     # ---- 枢軸(アフリカ装甲軍 ロンメル)----
     # ドイツ・アフリカ軍団:第15・第21装甲師団(戦車連隊は2個大隊ずつ。5月26日に III号・IV号・II号で約330両とされる)と第90軽師団。TODO(要裏取り):両数と隷下
-    formation("de-15pz", "de", "第15装甲師団", "tmimi", [("pz1", PZ), ("pz2", PZ), ("i1", DE_INF, 0.5), ("art", DE_ART)], training="veteran"),
-    formation("de-21pz", "de", "第21装甲師団", "tmimi", [("pz1", PZ), ("pz2", PZ), ("i1", DE_INF, 0.5), ("art", DE_ART)], training="veteran"),
+    # 師団直轄の捜索大隊(第33・第3)と戦車駆逐大隊(第33・第39)も入れた(docs/research/oob-audit-2026-12.md の B)
+    formation("de-15pz", "de", "第15装甲師団", "tmimi", [("pz1", PZ), ("pz2", PZ), ("i1", DE_INF, 0.5), ("art", DE_ART), ("aa", DE_AA), ("pzjg", DE_PZJG)], training="veteran"),
+    formation("de-21pz", "de", "第21装甲師団", "tmimi", [("pz1", PZ), ("pz2", PZ), ("i1", DE_INF, 0.5), ("art", DE_ART), ("aa", DE_AA), ("pzjg", DE_PZJG)], training="veteran"),
     formation("de-90le", "de", "第90軽師団", "tmimi", [("i1", DE_INF, 0.6), ("i2", DE_INF, 0.6), ("art", DE_ART)], training="veteran"),
     # 伊第20自動車化軍団:アリエテ機甲師団(M13/40)・トリエステ自動車化師団
     formation("it-ariete", "de", "アリエテ機甲師団", "tmimi", [("tk1", IT_TK), ("tk2", IT_TK), ("i1", IT_INF, 0.5)], training="regular"),
     formation("it-trieste", "de", "トリエステ自動車化師団", "tmimi", [("i1", IT_INF, 0.7), ("tk1", IT_TK, 0.5)], training="regular"),
     # 伊第10・第21軍団の歩兵師団(パヴィア・ブレシア・トレント・サブラタ。ガザラ線の正面)
-    formation("it-inf", "de", "伊第10・第21軍団の歩兵", "tmimi", [("i1", IT_INF), ("i2", IT_INF), ("i3", IT_INF), ("art", DE_ART)], training="green"),
+    # 伊の歩兵師団の砲兵は伊の砲兵連隊(前は独の砲兵大隊で代えていた)
+    formation("it-inf", "de", "伊第10・第21軍団の歩兵", "tmimi", [("i1", IT_INF), ("i2", IT_INF), ("i3", IT_INF), ("art", IT_ART)], training="green"),
     # 増援:リットリオ機甲師団(6月下旬)。TODO(要裏取り)
     formation("it-littorio", "de", "リットリオ機甲師団", "derna", [("tk1", IT_TK), ("tk2", IT_TK)], arrive=date(1942, 6, 22), training="green"),
     # ---- 英連邦(第8軍 リッチー→オーキンレック)----
