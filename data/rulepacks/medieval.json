@@ -2,6 +2,7 @@
   "id": "medieval",
   "name": "百年戦争(1337〜1453年)",
   "notes": "百年戦争の時代ルール(ユーザー判断で足した。tools/rulepacks/build_period_rulepacks.py)。長弓・弩の曲射、下馬した重装の兵と騎士の突撃、攻城の砲、杭の陣地。数値は仮置き",
+  "tuning": "この時代の戦い(ルール・数値・AI)はまだ調整中です。勝敗の釣り合いや史実らしさは今後変わります",
   "facing": {
     "frontHalfArcDeg": 60,
     "rearHalfArcDeg": 45,

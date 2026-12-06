@@ -820,3 +820,9 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 @media (prefers-reduced-motion: reduce) { .loading::before, .thumb-placeholder::before { animation-duration: 3s; } }
 /* 表紙の題の前の紋(アイコンと同じ) */
 .title-emblem { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 0.3em; filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.2)); }
+
+/* 調整中の札(戦争モード・ナポレオン戦争・百年戦争。ユーザー判断 2026-12) */
+.tuning-tag { display: inline-block; font-size: 11px; line-height: 1.4; color: #8a5a00; border: 1px dashed #b07a10; background: rgba(240, 200, 90, 0.18); padding: 0 5px; border-radius: 2px; margin-left: 6px; vertical-align: middle; white-space: nowrap; font-weight: normal; }
+.tuning-note { margin: 6px 0; padding: 6px 8px; font-size: 13px; color: #6b4a00; border-left: 3px solid #b07a10; background: rgba(240, 200, 90, 0.12); }
+.tuning-note .tuning-tag { margin-left: 0; margin-right: 4px; }
+button .tuning-tag { margin-left: 8px; }

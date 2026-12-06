@@ -1,4 +1,5 @@
 import type { ScenarioDetail, ScenarioSummary, Tutorial } from "@brigade/protocol";
+import { TuningNote, TuningTag } from "./Tuning";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
 import { setBgmScene } from "./bgm.js";
@@ -100,6 +101,8 @@ export function Menu({ game }: { game: Game }) {
             </button>
             <button onClick={() => setScreen("war")} data-testid="title-war">
               戦争(戦役を重ね、生産と開発)
+              {/* 戦争モードはまるごと調整中(ユーザー判断 2026-12。済んだらこの札を外す) */}
+              <TuningTag note="戦争モードはまだ調整中です" testId="title-war-tuning" />
             </button>
             <button onClick={() => setScreen("continue")} data-testid="title-continue" disabled={saves.length === 0}>
               続きから{saves.length > 0 ? `(${saves.length})` : ""}
@@ -297,6 +300,7 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
                       {x.startDate && <span className="date">{x.startDate}</span>}
                       <span className="name">{x.name}</span>
                       {x.pack && <span className="pack-tag" title={`シナリオパック「${x.pack.name}」`}>{x.pack.name}</span>}
+                      <TuningTag note={x.tuning} testId={`scenario-tuning-${x.id}`} />
                     </button>
                   </li>
                 ))}
@@ -324,6 +328,7 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
           {sc.days}日間・{sc.maxTurns}ターン
           {sc.pack ? `・シナリオパック「${sc.pack.name}」` : ""}
         </p>
+        <TuningNote note={sc.tuning} testId="scenario-tuning-note" />
         {sc.description && <p className="brief">{sc.description}</p>}
 
         <h3>陣営</h3>

@@ -1,4 +1,5 @@
 import { DebriefSection } from "./Debrief.js";
+import { TuningNote, TuningTag, withTuning } from "./Tuning";
 import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import { WarReturn } from "./War.js";
 import { relaxLayout, shortRegionName } from "./opmapLayout.js";
@@ -12,7 +13,7 @@ import { listSaves, saveKey } from "./saves.js";
 import { fetchFleet, TaskOrgModal } from "./TaskOrg.js";
 import type { ScenarioDetail } from "@brigade/protocol";
 
-type Summary = { id: string; name: string; description?: string; sides: { id: string; name: string }[]; startDate: string; stages: number; daysPerStage: number; formations: Record<string, number> };
+type Summary = { id: string; name: string; description?: string; tuning?: string; sides: { id: string; name: string }[]; startDate: string; stages: number; daysPerStage: number; formations: Record<string, number> };
 type Detail = Summary & Pick<CampaignDef, "regions" | "links" | "victory" | "control" | "historicalOutcome"> & {
     formationList: { id: string; name: string; side: string }[];
     wingList?: { id: string; name: string; side: string; rangeKm: number; kamikaze?: boolean }[];
@@ -135,7 +136,11 @@ export function CampaignSection({ game }: { game: Game }) {
       {list?.map((c, i) => (
         <div key={c.id} className="card campaign-card">
           <Photo img={artFor(art, { campaign: c.id, year: yearOf(c.startDate) })} tilt={i % 2 ? 1.2 : -1.2} className="card-photo" />
-          <h3>{c.name}</h3>
+          <h3>
+            {c.name}
+            <TuningTag note={c.tuning} testId={`campaign-tuning-${c.id}`} />
+          </h3>
+          <TuningNote note={c.tuning} />
           <p className="muted">
             {c.startDate} から・{c.stages}段階(1段階 {c.daysPerStage}日)
           </p>
@@ -161,7 +166,7 @@ export function CampaignSection({ game }: { game: Game }) {
   );
 }
 
-type GenOptions = { sizes: { id: string; name: string }[]; eras: { id: string; name: string; sides: { id: string; name: string }[] }[] };
+type GenOptions = { sizes: { id: string; name: string }[]; eras: { id: string; name: string; tuning?: string; sides: { id: string; name: string }[] }[] };
 
 /** 戦役を作る(自動生成):大きさ・編成・地図のシードを選んで、戦役地図を見比べてから陣営を選ぶ */
 function GeneratedCampaign({ onStart }: { onStart: (c: Summary, side: string) => void }) {
@@ -208,7 +213,7 @@ function GeneratedCampaign({ onStart }: { onStart: (c: Summary, side: string) =>
           <select value={era} onChange={(e) => setEra(e.target.value)} data-testid="gencamp-era">
             {opts.eras.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.name}
+                {withTuning(o.name, o.tuning)}
               </option>
             ))}
           </select>
@@ -223,6 +228,7 @@ function GeneratedCampaign({ onStart }: { onStart: (c: Summary, side: string) =>
       {detail ? (
         <>
           <MiniOpMap detail={detail} />
+          <TuningNote note={detail.tuning} />
           {detail.description && <p className="muted">{detail.description}</p>}
           <div className="row">
             {detail.sides.map((s, i) => (

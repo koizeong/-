@@ -1671,6 +1671,8 @@ export const RulePackSchema = z
     name: z.string().min(1),
     /** 数値の根拠や仮置きであることのメモ(JSONにはコメントが書けないため) */
     notes: z.string().optional(),
+    /** 調整中の時代ルール(ユーザー判断 2026-12):画面にこの一言を「調整中」の札で出す。調整が済んだら消す */
+    tuning: z.string().optional(),
     facing: FacingRulesSchema,
     /** 戦闘移動の速度(行軍速度に対する比) */
     combatMoveSpeedRatio: z.number().positive(),

@@ -138,7 +138,10 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
       res.end(
         JSON.stringify({
           missions: Object.entries(g?.missions ?? {}).map(([id, m]) => ({ id, name: m.name, description: m.description })),
-          eras: Object.entries(g?.eras ?? {}).map(([id, e]) => ({ id, name: e.name })),
+          eras: Object.entries(g?.eras ?? {}).map(([id, e]) => {
+            const tuning = opts.packs?.rules[e.rules ?? g!.rules]?.tuning;
+            return { id, name: e.name, ...(tuning ? { tuning } : {}) };
+          }),
           sizes: Object.entries(MAP_SIZES).map(([id, z]) => ({ id, name: z.name, widthM: z.widthM, heightM: z.heightM })),
           biomes: Object.entries(opts.biomes ?? {}).map(([id, b]) => ({ id, name: b.name, description: b.description })),
         }),

@@ -1,4 +1,5 @@
 import { CommanderLine } from "./Commander.js";
+import { TuningTag } from "./Tuning";
 import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import type { DevelopmentInfo, ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
 import { AttachPanel, type AttachmentDraft } from "./Attach.js";
@@ -108,7 +109,10 @@ export function Briefing({
     <div className="briefing">
       <div className="order-head">
         <div className="classified">作戦命令</div>
-        <h2>{sc.name}</h2>
+        <h2>
+          {sc.name}
+          <TuningTag note={sc.tuning} testId="briefing-tuning" />
+        </h2>
         <p className="muted">
           {sideName}・{sc.startDate ? `${sc.startDate} から ` : ""}
           {sc.days}日間・{sc.maxTurns}ターン{preset ? `・${sc.presets.find((p) => p.id === preset)?.name ?? preset}` : ""}

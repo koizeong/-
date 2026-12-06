@@ -307,6 +307,8 @@ export interface ScenarioSummary {
   presets: { id: string; name: string; description?: string }[];
   /** シナリオパックのシナリオなら、そのパック(基本のデータのシナリオにはない) */
   pack?: { id: string; name: string };
+  /** 調整中の時代ルールで戦う作戦なら、その一言(ルールパックの tuning。ユーザー判断 2026-12) */
+  tuning?: string;
 }
 
 /**

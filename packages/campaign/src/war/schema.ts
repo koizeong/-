@@ -112,6 +112,8 @@ export const WarDefSchema = z.object({
   name: z.string().min(1),
   description: z.string().optional(),
   notes: z.string().optional(),
+  /** 調整中(ユーザー判断 2026-12):画面にこの一言を「調整中」の札で出す。調整が済んだら消す */
+  tuning: z.string().optional(),
   sides: z.tuple([z.object({ id, name: z.string() }), z.object({ id, name: z.string() })]),
   calendar: z.object({ start: month, months: z.number().int().positive() }),
   regions: z.record(id, WarRegionSchema),

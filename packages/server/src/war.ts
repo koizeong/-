@@ -133,7 +133,7 @@ export async function handleWarRequest(
   const names = Object.fromEntries([...(campaigns?.defs.values() ?? [])].map((d) => [d.id, d.name]));
 
   if (req.method === "GET" && url.pathname === "/api/wars") {
-    return reply(200, [...wars.values()].map((d) => ({ id: d.id, name: d.name, description: d.description, sides: d.sides, start: d.calendar.start, months: d.calendar.months })));
+    return reply(200, [...wars.values()].map((d) => ({ id: d.id, name: d.name, description: d.description, sides: d.sides, start: d.calendar.start, months: d.calendar.months, ...(d.tuning ? { tuning: d.tuning } : {}) })));
   }
   if (req.method === "GET" && url.pathname === "/api/war") {
     const def = wars.get(url.searchParams.get("id") ?? "");

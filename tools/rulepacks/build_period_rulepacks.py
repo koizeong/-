@@ -38,6 +38,8 @@ def common(rp, rid, name, notes):
     rp["id"] = rid
     rp["name"] = name
     rp["notes"] = notes
+    # ユーザー判断 2026-12:この時代の戦いはまだ調整中。画面に札を出す(調整が済んだら消す)
+    rp["tuning"] = "この時代の戦い(ルール・数値・AI)はまだ調整中です。勝敗の釣り合いや史実らしさは今後変わります"
     # 航空司令部・盤上の航空隊・海戦は使わない
     # 工兵の作業(地雷原・障害物。docs/research/engineers.md)も WWI〜朝鮮のもの。この時代の工兵(坑道・攻城)は別に調べる TODO(要裏取り)
     for k in ("airOps", "airGroups", "naval", "engineering"):

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { runMatch } from "@brigade/ai";
 import {
   advanceSnapshot,
+  campaignRulesId,
   campaignView,
   CampaignDefSchema,
   checkSnapshot,
@@ -100,9 +101,14 @@ export function findCampaign(setup: CampaignSetup, id: string): CampaignDef | un
   return def;
 }
 
+const tuningOf = (t: string | undefined) => (t ? { tuning: t } : {});
+
 /** 一覧の札 */
-export function campaignSummary(def: CampaignDef) {
+export function campaignSummary(def: CampaignDef, env?: CampaignEnv) {
+  // 調整中の時代ルールで戦う戦役(ナポレオン戦争・百年戦争。ユーザー判断 2026-12)
+  const tuning = env ? env.packs.rules[campaignRulesId(def, env)]?.tuning : undefined;
   return {
+    ...(tuning ? { tuning } : {}),
     id: def.id,
     name: def.name,
     ...(def.description ? { description: def.description } : {}),
@@ -115,9 +121,9 @@ export function campaignSummary(def: CampaignDef) {
 }
 
 /** 戦役地図と勝利条件(両陣営に公開の情報) */
-export function campaignDetail(def: CampaignDef) {
+export function campaignDetail(def: CampaignDef, env?: CampaignEnv) {
   return {
-    ...campaignSummary(def),
+    ...campaignSummary(def, env),
     regions: def.regions,
     links: def.links,
     control: def.control,
@@ -187,7 +193,7 @@ export async function handleCampaignRequest(req: IncomingMessage, res: ServerRes
     }
   };
 
-  if (req.method === "GET" && url.pathname === "/api/campaigns") return reply(200, [...defs.values()].map(campaignSummary));
+  if (req.method === "GET" && url.pathname === "/api/campaigns") return reply(200, [...defs.values()].map((d) => campaignSummary(d, env)));
   // 自動生成の戦役で選べる大きさと編成
   if (req.method === "GET" && url.pathname === "/api/campaigns/options") {
     const g = setup.generator;
@@ -195,12 +201,12 @@ export async function handleCampaignRequest(req: IncomingMessage, res: ServerRes
       sizes: Object.entries(g?.sizes ?? {}).map(([id, z]) => ({ id, name: z.name })),
       eras: Object.keys(g?.eras ?? {})
         .filter((id) => env.generator.eras[id])
-        .map((id) => ({ id, name: env.generator.eras[id]!.name, sides: env.generator.eras[id]!.sides.map((s) => ({ id: s.id, name: s.name })) })),
+        .map((id) => ({ id, name: env.generator.eras[id]!.name, ...tuningOf(env.packs.rules[env.generator.eras[id]!.rules ?? env.generator.rules]?.tuning), sides: env.generator.eras[id]!.sides.map((s) => ({ id: s.id, name: s.name })) })),
     });
   }
   if (req.method === "GET" && url.pathname === "/api/campaign") {
     const def = find(url.searchParams.get("id") ?? "");
-    return def ? reply(200, campaignDetail(def)) : fail([`戦役 "${url.searchParams.get("id")}" がありません`], 404);
+    return def ? reply(200, campaignDetail(def, env)) : fail([`戦役 "${url.searchParams.get("id")}" がありません`], 404);
   }
   if (req.method !== "POST") return false;
 

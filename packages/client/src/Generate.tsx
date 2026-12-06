@@ -1,4 +1,5 @@
 import type { ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
+import { TuningNote, withTuning } from "./Tuning";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
 import type { Game } from "./game.js";
@@ -7,7 +8,7 @@ import { SIDE_COLORS } from "./MapView.js";
 import { tierText } from "./victory.js";
 
 type Option = { id: string; name: string; description?: string };
-type Options = { missions: Option[]; eras: Option[]; sizes: (Option & { widthM: number; heightM: number })[]; biomes: Option[] };
+type Options = { missions: Option[]; eras: (Option & { tuning?: string })[]; sizes: (Option & { widthM: number; heightM: number })[]; biomes: Option[] };
 
 const randomSeed = () => Math.floor(Math.random() * 1_000_000);
 
@@ -90,7 +91,7 @@ export function Generate({ game }: { game: Game }) {
         {sel("任務", mission, setMission, opts?.missions, "gen-mission")}
         {sel("地形", biome, setBiome, opts?.biomes, "gen-biome")}
         {sel("大きさ", size, setSize, opts?.sizes.map((z) => ({ ...z, name: `${z.name}(${z.widthM / 1000}×${z.heightM / 1000}km)` })), "gen-size")}
-        {sel("編成", era, setEra, opts?.eras, "gen-era")}
+        {sel("編成", era, setEra, opts?.eras.map((e) => ({ ...e, name: withTuning(e.name, e.tuning) })), "gen-era")}
         <label>
           シード <input value={seed} onChange={(e) => setSeed(Number(e.target.value.replace(/[^0-9]/g, "")) || 0)} inputMode="numeric" style={{ width: 90 }} data-testid="gen-seed" />
         </label>
@@ -109,6 +110,7 @@ export function Generate({ game }: { game: Game }) {
           <div className="dossier-text">
           <h2>{summary.name}</h2>
           <p className="muted">{summary.maxTurns}ターン</p>
+          <TuningNote note={summary.tuning} testId="gen-tuning-note" />
           {summary.description && <p className="brief">{summary.description}</p>}
           <h3>陣営</h3>
           <table className="victory sides">

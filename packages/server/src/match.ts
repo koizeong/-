@@ -498,6 +498,7 @@ export function scenarioSummary(scenario: LoadedScenario): ScenarioSummary {
     customizableSides: ctx.rules.development ? Object.keys(def.customization) : [],
     ...(def.commands.length ? { commands: Object.fromEntries(def.sides.map((s) => [s.id, sideCommands(def, s.id).map((c) => ({ id: c.id, name: c.name }))])) } : {}),
     presets: Object.entries(def.presets).map(([id, p]) => ({ id, name: p.name, ...(p.description ? { description: p.description } : {}) })),
+    ...(ctx.rules.tuning ? { tuning: ctx.rules.tuning } : {}),
   };
 }
 

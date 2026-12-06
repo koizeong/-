@@ -1,4 +1,5 @@
 import type { MonthReport, Posture, UnitTemplate, WarDef, WarDesign, WarOrders, WarResult, WarSnapshot, WarUnit } from "@brigade/campaign";
+import { TuningNote, TuningTag } from "./Tuning";
 import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import { useEffect, useMemo, useState } from "react";
 import { SIDE_COLORS } from "./MapView.js";
@@ -10,7 +11,7 @@ import type { CampaignSnapshot } from "@brigade/campaign";
  * サーバーは進み具合を持たず、画面がブラウザに残した記録(WarSnapshot)を送って1か月ずつ解いてもらう
  */
 
-type Summary = { id: string; name: string; description?: string; sides: { id: string; name: string }[]; start: string; months: number };
+type Summary = { id: string; name: string; description?: string; tuning?: string; sides: { id: string; name: string }[]; start: string; months: number };
 type FrontView = {
   id: string;
   open: boolean;
@@ -143,7 +144,11 @@ export function WarSection() {
       {list?.map((w) => (
         <div key={w.id} className="paper war-card" data-testid={`war-${w.id}`}>
           <Photo img={artFor(art, { war: w.id, year: yearOf(w.start) })} tilt={1} className="card-photo" />
-          <h3>{w.name}</h3>
+          <h3>
+            {w.name}
+            <TuningTag note={w.tuning} testId={`war-tuning-${w.id}`} />
+          </h3>
+          <TuningNote note={w.tuning} />
           <p>{w.description}</p>
           <p className="muted">
             {w.start} から {w.months} か月(1ターン=1か月)
@@ -222,6 +227,7 @@ function WarBoard({ snapshot, onChange, onClose, onDiscard }: { snapshot: WarSna
     <div className="war-board" data-testid="war-board">
       <div className="war-top paper">
         <strong>{def.name}</strong>
+        <TuningTag note={def.tuning} testId="war-top-tuning" />
         <span>{view.date}</span>
         <span>
           {sideName(side)}:工業力 {r0(view.stock.industry)}・人的資源 {r0(view.stock.manpower)}・燃料 {r0(view.stock.fuel)}
