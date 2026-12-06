@@ -1,27 +1,20 @@
 # 音の素材の置き場
 
 ## BGM(`bgm/`)
-曲のファイル(.ogg か .mp3)をここに置き、`bgm/manifest.json` に場面ごとに書きます。
+曲はユーザーの作曲(STRATAGEM 戦機のために)。ファイル(.m4a・.mp3・.ogg)をここに置き、`bgm/manifest.json` に場面ごとに書きます。今の割り当て:
 
-```json
-{
-  "tracks": [
-    { "file": "title.ogg", "title": "表紙", "scenes": ["title"] },
-    { "file": "briefing.ogg", "scenes": ["briefing"] },
-    { "file": "battle1.ogg", "scenes": ["battle"] },
-    { "file": "battle2.ogg", "scenes": ["battle"] },
-    { "file": "naval.ogg", "scenes": ["naval"] },
-    { "file": "campaign.ogg", "scenes": ["campaign", "war"] },
-    { "file": "victory.ogg", "scenes": ["victory"], "once": true },
-    { "file": "defeat.ogg", "scenes": ["defeat"], "once": true }
-  ]
-}
-```
+| 曲 | ファイル | 場面 |
+|---|---|---|
+| Main Theme | `main-theme.m4a` | `title`(表紙・作戦の選択・続きから・手引きなど)・`winning`(戦闘で優勢) |
+| Strategy | `strategy.m4a` | `strategy`(作戦命令・戦場を作る・オンライン対戦と待合・設定・シナリオパック・戦役と戦争の地図) |
+| 戦闘詳報 | `battle-report.m4a` | `report`(結果の画面・図鑑) |
+| Rearguard | `rearguard.m4a` | `losing`(戦闘で劣勢) |
+| Art of War・空母機動部隊・訓示 | `art-of-war.m4a`・`carrier-task-force.m4a`・`address.m4a` | `battle`(戦闘の通常時。前と違う曲をでたらめに) |
 
-- 場面:`title`(表紙とメニュー)・`briefing`(作戦命令)・`battle`(陸の戦闘)・`naval`(海戦)・`campaign`(戦役地図)・`war`(戦争地図)・`victory`・`defeat`(結果)
-- 1つの場面に曲が2つ以上あれば順に回します。曲のない場面は `title` の曲(勝敗は鳴らさない)
-- `once: true` の曲は繰り返しません。場面が変わると2秒かけて入れ替えます
-- 音量は設定の画面の「BGM」(`packages/client/src/audio.ts`)
+- 場面:`title`・`strategy`・`report`・`battle`・`naval`(海戦の通常時。なければ `battle`)・`winning`・`losing`。曲のない場面は、戦闘の系統なら `battle`、ほかは `title` の曲
+- 曲の切れ目は4秒の溶暗・溶明。1曲だけの場面も終わりの前に溶暗して頭から。新しい場面にも今の曲が合えば切らずに流す
+- 戦闘の戦況(`src/battleMood.ts`):自軍の損耗・敵の損耗の見積もり・始めからの目標の得失で測り、3ターン目から、同じ判定が2ターン続いたら変える(入る閾値ととどまる閾値を分ける)。そのうえ今の曲を90秒より長く流してから入れ替える(`bgm.ts` の `BATTLE_MIN_PLAY`)
+- 曲の大きさは -23 LUFS ほどにそろえ、AAC 128kbps に詰めた。音量の既定は控えめ(設定の「BGM」 0.3。`src/audio.ts`)
 
 ## 効果音(`sfx/`)
 置かなければブラウザの中で合成した音が鳴ります。今の素材は `tools/assets/fetch_sfx.py` が OpenGameArt と Wikimedia Commons の CC0・パブリックドメインの録音から切り出したもの(小銃・機関銃・砲・艦砲・砲撃・爆発・水柱・被弾・魚雷・マスケット・一斉射撃。飛行機・対空砲火と画面の音は合成のまま)。出典は表紙の「写真と音の出典」に出ます。素材を替えるときはスクリプトの `CLIPS`・`SOURCES` を直して作り直すか、ファイルを置いて `sfx/manifest.json` に書きます。

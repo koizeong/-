@@ -4,7 +4,7 @@ import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import type { DevelopmentInfo, ScenarioDetail, ScenarioSummary } from "@brigade/protocol";
 import { AttachPanel, type AttachmentDraft } from "./Attach.js";
 import { useEffect, useState } from "react";
-import { setBgmScene } from "./bgm.js";
+import { restoreMenuBgm, setBgmScene } from "./bgm.js";
 import { AiLevelPicker } from "./Settings.js";
 import { OrgModal } from "./Catalog.js";
 import { CustomStartPanel } from "./CustomStart.js";
@@ -40,8 +40,8 @@ export function Briefing({
 }) {
   // 作戦命令の BGM。閉じたらメニューの曲へ戻す
   useEffect(() => {
-    setBgmScene("briefing");
-    return () => setBgmScene("title");
+    setBgmScene("strategy");
+    return () => restoreMenuBgm();
   }, []);
   const [detail, setDetail] = useState<ScenarioDetail | null>(null);
   const art = useArt();

@@ -1,7 +1,8 @@
 import type { SideReplay } from "@brigade/sim-core";
 import { describe, expect, it } from "vitest";
 import { airCues, groundCues } from "../src/replaySound.js";
-import { pickTrack } from "../src/bgm.js";
+import { pickTrack, type BgmTrack } from "../src/bgm.js";
+import { initialMood, updateMood } from "../src/battleMood.js";
 import { buildAirShow } from "../src/flavor.js";
 import { DEFAULT_AUDIO, loadAudioSettings } from "../src/audio.js";
 
@@ -60,20 +61,66 @@ describe("再生の効果音の段取り", () => {
 
 describe("BGM の曲選び", () => {
   const list = [
-    { file: "t.ogg", scenes: ["title" as const] },
-    { file: "b1.ogg", scenes: ["battle" as const] },
-    { file: "b2.ogg", scenes: ["battle" as const] },
-    { file: "v.ogg", scenes: ["victory" as const], once: true },
+    { file: "t.m4a", scenes: ["title" as const, "winning" as const] },
+    { file: "b1.m4a", scenes: ["battle" as const] },
+    { file: "b2.m4a", scenes: ["battle" as const] },
+    { file: "b3.m4a", scenes: ["battle" as const] },
   ];
-  it("期待挙動:場面に曲が2つあれば順に回す", () => {
-    expect(pickTrack(list, "battle", 0)!.file).toBe("b1.ogg");
-    expect(pickTrack(list, "battle", 1)!.file).toBe("b2.ogg");
-    expect(pickTrack(list, "battle", 2)!.file).toBe("b1.ogg");
+  it("期待挙動:場面に曲がいくつかあれば、前の曲を避けてでたらめに選ぶ", () => {
+    for (const r of [0, 0.3, 0.6, 0.99]) {
+      const t = pickTrack(list, "battle", r, "b2.m4a")!;
+      expect(t.file).not.toBe("b2.m4a");
+      expect(t.file).toMatch(/^b/);
+    }
+    expect(new Set([0, 0.4, 0.8].map((r) => pickTrack(list, "battle", r)!.file)).size).toBe(3);
   });
-  it("期待挙動:曲のない場面は表紙の曲。勝敗の曲がなければ鳴らさない", () => {
-    expect(pickTrack(list, "naval", 0)!.file).toBe("t.ogg");
-    expect(pickTrack(list, "defeat", 0)).toBeNull();
+  it("期待挙動:曲のない場面は、戦闘の系統なら戦闘の曲、ほかは表紙の曲", () => {
+    expect(pickTrack(list, "naval", 0)!.file).toBe("b1.m4a");
+    expect(pickTrack(list, "losing", 0)!.file).toBe("b1.m4a");
+    expect(pickTrack(list, "winning", 0, "t.m4a")!.file).toBe("t.m4a");
+    expect(pickTrack(list, "report", 0)!.file).toBe("t.m4a");
     expect(pickTrack([], "title", 0)).toBeNull();
+  });
+  it("同梱の曲は manifest に書いた場面に揃っていて、ファイルがある", async () => {
+    const { readFileSync, existsSync } = await import("node:fs");
+    const { fileURLToPath } = await import("node:url");
+    const dir = fileURLToPath(new URL("../public/audio/bgm/", import.meta.url));
+    const m = JSON.parse(readFileSync(dir + "manifest.json", "utf8")) as { tracks: BgmTrack[] };
+    for (const t of m.tracks) expect(existsSync(dir + t.file), t.file).toBe(true);
+    for (const sc of ["title", "strategy", "report", "battle", "winning", "losing"] as const) expect(m.tracks.some((t) => t.scenes.includes(sc))).toBe(true);
+    expect(m.tracks.filter((t) => t.scenes.includes("battle")).length).toBe(3);
+  });
+});
+
+describe("BGM の戦況(頻繁に変えない縛り)", () => {
+  const base = { ownLoss: 0, enemyLoss: 0, objectives: { a: "us", b: "de" }, mySide: "us" };
+  const run = (steps: Partial<typeof base & { turn: number }>[]) => {
+    let st = initialMood();
+    const moods: string[] = [];
+    steps.forEach((x, i) => {
+      st = updateMood(st, { ...base, turn: i + 1, ...x });
+      moods.push(st.mood);
+    });
+    return moods;
+  };
+  it("期待挙動:敵の損耗が大きくても、2ターン続くまでは変えない。始めのターンは通常のまま", () => {
+    const m = run([{ enemyLoss: 0.3 }, { enemyLoss: 0.3 }, { enemyLoss: 0.3 }, { enemyLoss: 0.3 }]);
+    expect(m).toEqual(["normal", "normal", "normal", "winning"]);
+  });
+  it("期待挙動:1ターンだけの揺れでは変えず、閾値の近くで行き来しない", () => {
+    expect(run([{}, {}, { ownLoss: 0.2 }, {}, { ownLoss: 0.2 }, {}])).toEqual(Array(6).fill("normal"));
+    // 優勢に入った後は、点が少し下がってもとどまる
+    const m = run([{}, {}, { enemyLoss: 0.15 }, { enemyLoss: 0.15 }, { enemyLoss: 0.06 }, { enemyLoss: 0.06 }]);
+    expect(m.slice(3)).toEqual(["winning", "winning", "winning"]);
+  });
+  it("期待挙動:目標を奪われ続けると劣勢", () => {
+    const lost = { objectives: { a: "de", b: "de" } };
+    expect(run([{}, {}, lost, lost]).at(-1)).toBe("losing");
+  });
+  it("同じターンを何度測っても変わらない", () => {
+    let st = initialMood();
+    for (let i = 0; i < 5; i++) st = updateMood(st, { ...base, turn: 4, enemyLoss: 0.5 });
+    expect(st.mood).toBe("normal");
   });
 });
 

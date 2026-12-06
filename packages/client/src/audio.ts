@@ -44,7 +44,7 @@ export interface AudioSettings {
 }
 
 const KEY = "brigade.audio.v1";
-export const DEFAULT_AUDIO: AudioSettings = { master: 0.8, bgm: 0.6, sfx: 0.7, muted: false, uiSounds: true };
+export const DEFAULT_AUDIO: AudioSettings = { master: 0.8, bgm: 0.3, sfx: 0.7, muted: false, uiSounds: true };
 
 function clamp01(x: unknown, d: number): number {
   return typeof x === "number" && Number.isFinite(x) ? Math.max(0, Math.min(1, x)) : d;

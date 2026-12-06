@@ -1,0 +1,12 @@
+{
+  "composer": "ユーザーの作曲(STRATAGEM 戦機のために)",
+  "tracks": [
+    { "file": "main-theme.m4a", "title": "Main Theme", "scenes": ["title", "winning"] },
+    { "file": "strategy.m4a", "title": "Strategy", "scenes": ["strategy"] },
+    { "file": "battle-report.m4a", "title": "戦闘詳報", "scenes": ["report"] },
+    { "file": "rearguard.m4a", "title": "Rearguard", "scenes": ["losing"] },
+    { "file": "art-of-war.m4a", "title": "Art of War", "scenes": ["battle"] },
+    { "file": "carrier-task-force.m4a", "title": "空母機動部隊", "scenes": ["battle"] },
+    { "file": "address.m4a", "title": "訓示", "scenes": ["battle"] }
+  ]
+}

@@ -75,7 +75,7 @@ export function SettingsPanel({ game }: { game?: Game }) {
           <button onClick={() => playSfx("torpedo")}>魚雷</button>
           <button onClick={() => playSfx("turnEnd")}>ターン終了</button>
         </p>
-        <p className="muted">BGM は曲を public/audio/bgm/ に置くと鳴ります(置き方は public/audio/README.md)。</p>
+        <p className="muted">戦闘の BGM は戦況(優勢・劣勢)で変わります。同じ戦況が2ターン続き、今の曲を1分半より長く流してから、溶暗して入れ替えます。</p>
       </section>
       <section>
         <h3>表示</h3>

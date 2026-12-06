@@ -11,15 +11,43 @@ import { Lobby } from "./Online.js";
 import { TutorialCoach } from "./Tutorial.js";
 import { OperationPhoto } from "./Art.js";
 import { useReplaySound } from "./replaySound.js";
-import { setBgmScene } from "./bgm.js";
+import { setBgmScene, type BgmScene } from "./bgm.js";
+import { initialMood, updateMood, type MoodState } from "./battleMood.js";
+import { estimateEnemyLoss } from "@brigade/sim-core";
 
 export function App() {
   const game = useGame();
   const { s } = game;
   useReplaySound(game);
-  // BGM の場面:メニューの場面は Menu が決める。戦闘は陸・海と、結果
-  const result = s.phase === "over" ? s.last?.result : undefined;
-  const battleScene = s.phase === "menu" || !s.info ? null : result ? (result.winner && result.winner === s.info.mySide && result.level !== "draw" ? "victory" : result.winner ? "defeat" : "title") : s.info.fleet ? "naval" : "battle";
+  // BGM の場面:メニューの場面は Menu が決める。戦闘は通常・優勢・劣勢(battleMood.ts の縛りつき)、結果の画面は戦闘詳報、待合は strategy
+  const mood = useRef<{ info: unknown; st: MoodState }>({ info: null, st: initialMood() });
+  if (mood.current.info !== s.info) mood.current = { info: s.info, st: initialMood() };
+  if (s.info && s.view && s.phase === "planning") {
+    mood.current.st = updateMood(mood.current.st, {
+      turn: s.view.turn,
+      ownLoss: s.view.ownLoss,
+      enemyLoss: estimateEnemyLoss(s.view.contacts),
+      objectives: s.view.objectives,
+      mySide: s.info.mySide,
+    });
+  }
+  const m = mood.current.st.mood;
+  const battleScene: BgmScene | null =
+    s.phase === "menu"
+      ? null
+      : s.phase === "lobby" || (s.phase === "connecting" && s.online)
+        ? "strategy"
+        : !s.info
+          ? null
+          : s.phase === "over"
+            ? "report"
+            : m === "winning"
+              ? "winning"
+              : m === "losing"
+                ? "losing"
+                : s.info.fleet
+                  ? "naval"
+                  : "battle";
   useEffect(() => {
     if (battleScene) setBgmScene(battleScene);
   }, [battleScene]);

@@ -5,7 +5,7 @@ import { setCampaignTutorial } from "./campaignTutorial";
 import { DEVELOPMENT_TUNING, TuningNote, TuningTag } from "./Tuning";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
-import { setBgmScene } from "./bgm.js";
+import { setMenuBgm, type BgmScene } from "./bgm.js";
 import { SettingsPanel } from "./Settings.js";
 import { Generate } from "./Generate.js";
 import { CampaignSection } from "./Campaign.js";
@@ -26,9 +26,20 @@ import { useGameVersion, versionLabel } from "./version.js";
  * 開始画面:タイトルから、作戦選択・続きから・オンライン対戦・手引きの各画面へ。
  * どの画面から始めるかは game.s.menuScreen(戦闘を終えて「作戦選択へ」で戻るときなど)
  */
+const MENU_BGM: Partial<Record<MenuScreen, BgmScene>> = {
+  generate: "strategy",
+  campaign: "strategy",
+  war: "strategy",
+  online: "strategy",
+  settings: "strategy",
+  packs: "strategy",
+  catalog: "report",
+};
+
 export function Menu({ game }: { game: Game }) {
   const [screen, setScreen] = useState<MenuScreen>(game.s.menuScreen);
-  useEffect(() => setBgmScene(screen === "campaign" ? "campaign" : screen === "war" ? "war" : "title"), [screen]);
+  // BGM:表紙・作戦の選択などは Main Theme、設定の画面・戦役と戦争の地図は Strategy、図鑑は戦闘詳報(ユーザー判断 2026-12)
+  useEffect(() => setMenuBgm(MENU_BGM[screen] ?? "title"), [screen]);
   const [scenarios, setScenarios] = useState<ScenarioSummary[] | null>(null);
   const [tutorials, setTutorials] = useState<Tutorial[]>([]);
   const [error, setError] = useState<string | null>(null);
