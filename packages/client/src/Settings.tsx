@@ -68,9 +68,11 @@ export function SettingsPanel({ game }: { game?: Game }) {
         <p className="settings-try">
           試しに鳴らす:
           <button onClick={() => playSfx("artillery")}>砲撃</button>
+          <button onClick={() => playSfx("rifle")}>小銃</button>
           <button onClick={() => playSfx("mg")}>機関銃</button>
           <button onClick={() => playSfx("plane")}>航空機</button>
           <button onClick={() => playSfx("naval")}>艦砲</button>
+          <button onClick={() => playSfx("torpedo")}>魚雷</button>
           <button onClick={() => playSfx("turnEnd")}>ターン終了</button>
         </p>
         <p className="muted">BGM は曲を public/audio/bgm/ に置くと鳴ります(置き方は public/audio/README.md)。</p>

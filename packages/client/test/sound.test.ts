@@ -82,3 +82,30 @@ describe("音量の設定", () => {
     expect(loadAudioSettings()).toEqual(DEFAULT_AUDIO);
   });
 });
+
+// 録音の素材(ユーザー判断 2026-12):manifest.json の種類・ファイル・出典が揃っていること(公開のリポジトリなので CC0・PD だけ)
+describe("効果音の素材の一覧", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const { SFX_KINDS } = await import("../src/audio.js");
+  const dir = fileURLToPath(new URL("../public/audio/sfx/", import.meta.url));
+  const m = JSON.parse(readFileSync(dir + "manifest.json", "utf8")) as {
+    files: Record<string, string | string[]>;
+    gain: Record<string, number>;
+    credits: { title: string; author: string; license: string; source: string }[];
+  };
+  it("種類は効果音の種類のどれかで、ファイルはみなある", () => {
+    for (const [kind, files] of Object.entries(m.files)) {
+      expect(SFX_KINDS).toContain(kind);
+      for (const f of Array.isArray(files) ? files : [files]) expect(existsSync(dir + f), f).toBe(true);
+    }
+    for (const kind of Object.keys(m.gain)) expect(m.files[kind]).toBeDefined();
+  });
+  it("出典は CC0 かパブリックドメインだけ", () => {
+    expect(m.credits.length).toBeGreaterThan(0);
+    for (const c of m.credits) {
+      expect(["CC0", "パブリックドメイン"]).toContain(c.license);
+      expect(c.source).toMatch(/^https:\/\//);
+    }
+  });
+});

@@ -578,6 +578,9 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .art-credits li img { width: 110px; height: 74px; object-fit: cover; filter: sepia(0.5); flex: none; }
 .art-credits li b { word-break: break-word; }
 .art-credits .desc { margin: 2px 0; max-height: 3.6em; overflow: hidden; }
+.art-credits .sound-credits ul { display: block; }
+.art-credits .sound-credits li { display: block; padding: 6px 8px; margin-bottom: 4px; }
+.art-credits .sound-credits h2 { font-size: 15px; margin: 16px 0 4px; }
 .colophon .link + a { margin-left: 14px; }
 .card-photo { float: right; margin: 0 0 8px 12px; }
 .card-photo .photo-frame img { max-height: 120px; max-width: 220px; }

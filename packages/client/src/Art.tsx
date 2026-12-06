@@ -110,7 +110,7 @@ export function Photo({ img, caption, tilt = -1.5, className = "", testId }: { i
   );
 }
 
-/** 写真の出典の一覧(表紙の「写真の出典」) */
+/** 写真と音の出典の一覧(表紙の「写真と音の出典」) */
 export function ArtCredits() {
   const art = useArt();
   if (!art) return <p className="muted">写真を読み込めませんでした。</p>;
@@ -136,7 +136,53 @@ export function ArtCredits() {
           </li>
         ))}
       </ul>
+      <SoundCredits />
     </section>
+  );
+}
+
+interface SoundCredit {
+  title: string;
+  author: string;
+  license: string;
+  source: string;
+}
+
+/** 効果音の出典(public/audio/sfx/manifest.json の credits。tools/assets/fetch_sfx.py が書く) */
+function SoundCredits() {
+  const [credits, setCredits] = useState<SoundCredit[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/audio/sfx/manifest.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m: { credits?: SoundCredit[] } | null) => live && setCredits(m?.credits ?? []))
+      .catch(() => live && setCredits([]));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!credits?.length) return null;
+  return (
+    <div className="sound-credits" data-testid="sound-credits">
+      <h2>効果音</h2>
+      <p className="muted">
+        戦場の効果音は OpenGameArt と Wikimedia Commons の CC0・パブリックドメインの録音から切り出し、大きさをそろえたものです。飛行機・対空砲火と画面の音はブラウザの中で合成しています。
+      </p>
+      <ul>
+        {credits.map((c) => (
+          <li key={c.source + c.title}>
+            <b>{c.title}</b>
+            <span className="muted">
+              {" "}
+              {c.author}・{c.license}
+            </span>{" "}
+            <a href={c.source} target="_blank" rel="noreferrer">
+              出典のページ
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

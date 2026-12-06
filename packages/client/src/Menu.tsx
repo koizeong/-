@@ -136,7 +136,7 @@ export function Menu({ game }: { game: Game }) {
           {/* 編制エディターは開発用の起動(pnpm dev)でだけ使える */}
           <p className="colophon">
             <button className="link" onClick={() => setScreen("credits")} data-testid="title-credits">
-              写真の出典
+              写真と音の出典
             </button>
             {import.meta.env.DEV && <a href="/editor.html">編制エディター</a>}
           </p>
@@ -154,7 +154,7 @@ export function Menu({ game }: { game: Game }) {
     <div className={`paper menu menu-${screen}`}>
       <header className="menu-head">
         {back}
-        <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック", credits: "写真の出典", settings: "設定" }[screen]}</h1>
+        <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック", credits: "写真と音の出典", settings: "設定" }[screen]}</h1>
       </header>
       {message && (
         <p className="note">
