@@ -54,7 +54,8 @@ aside section > button { display: block; width: 100%; margin: 4px 0; text-align:
 .hq li { display: flex; justify-content: space-between; align-items: center; }
 .log li { padding: 2px 0; border-bottom: 1px dotted #eee; }
 .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #c0392b; color: #fff; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
-.overlay { position: fixed; inset: 0; background: #0006; display: flex; align-items: center; justify-content: center; }
+/* 小窓は後ろの地図(position のある要素)より前に。任務部隊の編成の小窓が戦役地図の下になって押せなかった */
+.overlay { position: fixed; inset: 0; z-index: 40; background: #0006; display: flex; align-items: center; justify-content: center; }
 .overlay .card { background: #fff; padding: 20px 28px; border-radius: 8px; min-width: 280px; }
 .loading { padding: 40px; text-align: center; color: var(--muted); }
 @media (max-width: 760px) {
