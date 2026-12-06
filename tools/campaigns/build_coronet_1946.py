@@ -106,6 +106,14 @@ US_TK = "us-tank-bn-1945"
 US_AI = "us-armd-inf-bn-1944"
 JP = "jp-inf-regt-1944"
 JP_TK = "jp-tank-regt-1945"
+# 砲兵(ユーザー判断 2026-12:部隊1つ≒1個師団の抽象に合わせ、米は軍団に師団砲兵1つ+軍団の155mm 大隊1つ、
+# 日本は軍に野砲兵大隊1つ・機動の第36軍に十五榴の大隊1つ。軍団砲兵の数・日本の砲兵の数と置き場所は TODO(要裏取り):
+# 出典候補 Skates『The Invasion of Japan』、Giangreco『Hell to Pay』、防衛研修所戦史室『本土決戦準備(1) 関東の防衛』)
+US_ART = "us-divarty-1944"
+US_HVY = "us-fa-bn-155"
+US_ARMD_ART = "us-armd-divarty-1944"
+JP_ART = "jp-field-art-bn-1941"
+JP_HVY = "jp-how-bn-150"
 
 
 def formation(fid, side, name, region, units, arrive=None, training=None, landing=False, strength=None):
@@ -125,25 +133,28 @@ FORMATIONS = [
     # 第1軍(ホッジス):九十九里浜に第24軍団(第7・第27・第96歩兵)と第3水陸両用軍団(第1・第4・第6海兵)。
     # 第8軍(アイケルバーガー):相模湾に第10軍団(第24・第31・第37歩兵)と第14軍団(第6・第32・第38歩兵)。
     # 後から第13軍団(第13・第20機甲師団)が相模湾に上がって平野へ出る計画。師団の割り振りは計画の版で違う(TODO(要裏取り))
-    formation("us-24corps", "us", "第24軍団(第7・第27・第96歩兵)", "kujukuri", [("7", US), ("27", US), ("96", US), ("tk", US_TK)], arrive=Y_DAY, training="veteran", landing=True),
-    formation("us-3ac", "us", "第3水陸両用軍団(第1・第4・第6海兵)", "kujukuri", [("1mar", US), ("4mar", US), ("6mar", US)], arrive=Y_DAY, training="veteran", landing=True),
-    formation("us-10corps", "us", "第10軍団(第24・第31・第37歩兵)", "sagami", [("24", US), ("31", US), ("37", US), ("tk", US_TK)], arrive=Y_DAY, training="veteran", landing=True),
-    formation("us-14corps", "us", "第14軍団(第6・第32・第38歩兵)", "sagami", [("6", US), ("32", US), ("38", US)], arrive=Y_DAY, training="veteran", landing=True),
-    formation("us-13corps", "us", "第13軍団(第13・第20機甲師団)", "sagami", [("13a", US_TK), ("13b", US_AI), ("20a", US_TK), ("20b", US_AI)], arrive=date(1946, 3, 11), training="regular", landing=True),
+    formation("us-24corps", "us", "第24軍団(第7・第27・第96歩兵)", "kujukuri", [("7", US), ("27", US), ("96", US), ("tk", US_TK), ("art", US_ART), ("hvy", US_HVY)], arrive=Y_DAY, training="veteran", landing=True),
+    formation("us-3ac", "us", "第3水陸両用軍団(第1・第4・第6海兵)", "kujukuri", [("1mar", US), ("4mar", US), ("6mar", US), ("art", US_ART), ("hvy", US_HVY)], arrive=Y_DAY, training="veteran", landing=True),
+    formation("us-10corps", "us", "第10軍団(第24・第31・第37歩兵)", "sagami", [("24", US), ("31", US), ("37", US), ("tk", US_TK), ("art", US_ART), ("hvy", US_HVY)], arrive=Y_DAY, training="veteran", landing=True),
+    formation("us-14corps", "us", "第14軍団(第6・第32・第38歩兵)", "sagami", [("6", US), ("32", US), ("38", US), ("art", US_ART), ("hvy", US_HVY)], arrive=Y_DAY, training="veteran", landing=True),
+    formation("us-13corps", "us", "第13軍団(第13・第20機甲師団)", "sagami", [("13a", US_TK), ("13b", US_AI), ("20a", US_TK), ("20b", US_AI), ("art", US_ARMD_ART)], arrive=date(1946, 3, 11), training="regular", landing=True),
     # 欧州から回る師団(第5・第44・第86・第87・第97歩兵ほか)。上がる日と場所は TODO(要裏取り)。ここでは3月中旬に2つの海岸に
-    formation("us-follow-e", "us", "後続の師団(欧州から。九十九里)", "kujukuri", [("d1", US), ("d2", US), ("d3", US)], arrive=date(1946, 3, 14), training="regular", landing=True),
-    formation("us-follow-w", "us", "後続の師団(欧州から。相模湾)", "sagami", [("d1", US), ("d2", US), ("d3", US)], arrive=date(1946, 3, 17), training="regular", landing=True),
+    formation("us-follow-e", "us", "後続の師団(欧州から。九十九里)", "kujukuri", [("d1", US), ("d2", US), ("d3", US), ("art", US_ART)], arrive=date(1946, 3, 14), training="regular", landing=True),
+    formation("us-follow-w", "us", "後続の師団(欧州から。相模湾)", "sagami", [("d1", US), ("d2", US), ("d3", US), ("art", US_ART)], arrive=date(1946, 3, 17), training="regular", landing=True),
     # ---- 日本軍(第12方面軍)----
-    # 第52軍(九十九里・房総)、第53軍(相模湾)、第51軍(鹿島灘)、第36軍(機動の決戦の兵力。戦車師団2を含む)、東京湾兵団・東京防衛軍。
-    # 師団の数と置き場所は TODO(要裏取り)。1945年に作った沿岸の師団は装備が足りなかった(未熟・戦力0.7)
-    formation("jp-52army", "jp", "第52軍(九十九里浜)", "kujukuri", [("d1", JP), ("d2", JP)], training="green", strength=0.7),
-    formation("jp-52army-b", "jp", "第52軍の後ろ(千葉・佐倉)", "chiba", [("d1", JP), ("d2", JP)], training="regular"),
+    # 師団の名と置き場所は WebSearch の要約(Wikipedia『Operation Downfall order of battle』ほか。確かさ 中):
+    # 第52軍(佐倉)=近衛第3師団・第147(茂原)・第152(銚子)・第234(匝瑳)、第53軍(伊勢原)=第84(小田原)・第140(鎌倉)・第316(伊勢原)、
+    # 第36軍=第202(高崎)・戦車第1師団ほか(戦車第4師団の位置は資料で割れる)。第51軍(鹿島灘)の顔ぶれは TODO(要裏取り)。
+    # 1945年に作った沿岸の師団は装備が足りなかった(未熟・戦力0.7)
+    formation("jp-52army", "jp", "第52軍(九十九里浜。第147・第234師団)", "kujukuri", [("147", JP), ("234", JP)], training="green", strength=0.7),
+    formation("jp-52army-b", "jp", "第52軍の後ろ(佐倉。近衛第3師団・軍砲兵)", "chiba", [("g3", JP), ("art", JP_ART)], training="regular"),
+    formation("jp-52army-choshi", "jp", "第52軍(銚子。第152師団)", "choshi", [("152", JP)], training="green", strength=0.7),
     formation("jp-52army-boso", "jp", "房総の守り", "boso", [("d1", JP)], training="green", strength=0.7),
-    formation("jp-53army", "jp", "第53軍(相模湾)", "sagami", [("d1", JP), ("d2", JP)], training="green", strength=0.7),
-    formation("jp-53army-b", "jp", "第53軍の後ろ(小田原)", "odawara", [("d1", JP)], training="regular"),
-    formation("jp-51army", "jp", "第51軍(鹿島灘)", "choshi", [("d1", JP), ("d2", JP)], training="green", strength=0.7),
-    formation("jp-36army-e", "jp", "第36軍(機動。東)", "omiya", [("d1", JP), ("d2", JP), ("d3", JP), ("tk", JP_TK)], training="regular"),
-    formation("jp-36army-w", "jp", "第36軍(機動。西)", "hachioji", [("d1", JP), ("d2", JP), ("d3", JP), ("tk", JP_TK)], training="regular"),
+    formation("jp-53army", "jp", "第53軍(相模湾。第140・第316師団)", "sagami", [("140", JP), ("316", JP)], training="green", strength=0.7),
+    formation("jp-53army-b", "jp", "第53軍の後ろ(小田原。第84師団・軍砲兵)", "odawara", [("84", JP), ("art", JP_ART)], training="regular"),
+    formation("jp-51army", "jp", "第51軍(鹿島灘)", "choshi", [("d1", JP), ("d2", JP), ("art", JP_ART)], training="green", strength=0.7),
+    formation("jp-36army-e", "jp", "第36軍(機動。東)", "omiya", [("d1", JP), ("d2", JP), ("d3", JP), ("tk", JP_TK), ("hvy", JP_HVY)], training="regular"),
+    formation("jp-36army-w", "jp", "第36軍(機動。西。第202師団ほか)", "hachioji", [("202", JP), ("d2", JP), ("d3", JP), ("tk", JP_TK), ("hvy", JP_HVY)], training="regular"),
     formation("jp-tokyo", "jp", "東京防衛軍", "tokyo", [("d1", JP), ("d2", JP)], training="green", strength=0.7),
     formation("jp-tokyo-bay", "jp", "東京湾兵団(横須賀)", "yokosuka", [("d1", JP)], training="green", strength=0.7),
 ]

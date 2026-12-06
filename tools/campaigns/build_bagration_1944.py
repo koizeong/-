@@ -263,7 +263,8 @@ def build():
 
 
 if __name__ == "__main__":
+    from artillery import add_artillery
     from historical_commanders import apply as apply_commanders
 
-    OUT.write_text(json.dumps(apply_commanders(build()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(apply_commanders(add_artillery(build(), {"de": "de-art-abt-lefh18", "su": "su-art-bn-m30"})), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"書き出し: {OUT.relative_to(ROOT)}")

@@ -365,6 +365,16 @@
           "id": "us-24corps-tk",
           "toe": "us-tank-bn-1945",
           "training": "veteran"
+        },
+        {
+          "id": "us-24corps-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-24corps-hvy",
+          "toe": "us-fa-bn-155",
+          "training": "veteran"
         }
       ]
     },
@@ -389,6 +399,16 @@
         {
           "id": "us-3ac-6mar",
           "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-3ac-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-3ac-hvy",
+          "toe": "us-fa-bn-155",
           "training": "veteran"
         }
       ]
@@ -420,6 +440,16 @@
           "id": "us-10corps-tk",
           "toe": "us-tank-bn-1945",
           "training": "veteran"
+        },
+        {
+          "id": "us-10corps-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-10corps-hvy",
+          "toe": "us-fa-bn-155",
+          "training": "veteran"
         }
       ]
     },
@@ -444,6 +474,16 @@
         {
           "id": "us-14corps-38",
           "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-14corps-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-14corps-hvy",
+          "toe": "us-fa-bn-155",
           "training": "veteran"
         }
       ]
@@ -475,6 +515,11 @@
           "id": "us-13corps-20b",
           "toe": "us-armd-inf-bn-1944",
           "training": "regular"
+        },
+        {
+          "id": "us-13corps-art",
+          "toe": "us-armd-divarty-1944",
+          "training": "regular"
         }
       ]
     },
@@ -499,6 +544,11 @@
         {
           "id": "us-follow-e-d3",
           "toe": "us-ir-1944",
+          "training": "regular"
+        },
+        {
+          "id": "us-follow-e-art",
+          "toe": "us-divarty-1944",
           "training": "regular"
         }
       ]
@@ -525,23 +575,28 @@
           "id": "us-follow-w-d3",
           "toe": "us-ir-1944",
           "training": "regular"
+        },
+        {
+          "id": "us-follow-w-art",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
     {
       "id": "jp-52army",
       "side": "jp",
-      "name": "第52軍(九十九里浜)",
+      "name": "第52軍(九十九里浜。第147・第234師団)",
       "region": "kujukuri",
       "units": [
         {
-          "id": "jp-52army-d1",
+          "id": "jp-52army-147",
           "toe": "jp-inf-regt-1944",
           "training": "green",
           "strength": 0.7
         },
         {
-          "id": "jp-52army-d2",
+          "id": "jp-52army-234",
           "toe": "jp-inf-regt-1944",
           "training": "green",
           "strength": 0.7
@@ -551,18 +606,32 @@
     {
       "id": "jp-52army-b",
       "side": "jp",
-      "name": "第52軍の後ろ(千葉・佐倉)",
+      "name": "第52軍の後ろ(佐倉。近衛第3師団・軍砲兵)",
       "region": "chiba",
       "units": [
         {
-          "id": "jp-52army-b-d1",
+          "id": "jp-52army-b-g3",
           "toe": "jp-inf-regt-1944",
           "training": "regular"
         },
         {
-          "id": "jp-52army-b-d2",
-          "toe": "jp-inf-regt-1944",
+          "id": "jp-52army-b-art",
+          "toe": "jp-field-art-bn-1941",
           "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "jp-52army-choshi",
+      "side": "jp",
+      "name": "第52軍(銚子。第152師団)",
+      "region": "choshi",
+      "units": [
+        {
+          "id": "jp-52army-choshi-152",
+          "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.7
         }
       ]
     },
@@ -583,17 +652,17 @@
     {
       "id": "jp-53army",
       "side": "jp",
-      "name": "第53軍(相模湾)",
+      "name": "第53軍(相模湾。第140・第316師団)",
       "region": "sagami",
       "units": [
         {
-          "id": "jp-53army-d1",
+          "id": "jp-53army-140",
           "toe": "jp-inf-regt-1944",
           "training": "green",
           "strength": 0.7
         },
         {
-          "id": "jp-53army-d2",
+          "id": "jp-53army-316",
           "toe": "jp-inf-regt-1944",
           "training": "green",
           "strength": 0.7
@@ -603,12 +672,17 @@
     {
       "id": "jp-53army-b",
       "side": "jp",
-      "name": "第53軍の後ろ(小田原)",
+      "name": "第53軍の後ろ(小田原。第84師団・軍砲兵)",
       "region": "odawara",
       "units": [
         {
-          "id": "jp-53army-b-d1",
+          "id": "jp-53army-b-84",
           "toe": "jp-inf-regt-1944",
+          "training": "regular"
+        },
+        {
+          "id": "jp-53army-b-art",
+          "toe": "jp-field-art-bn-1941",
           "training": "regular"
         }
       ]
@@ -628,6 +702,12 @@
         {
           "id": "jp-51army-d2",
           "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "jp-51army-art",
+          "toe": "jp-field-art-bn-1941",
           "training": "green",
           "strength": 0.7
         }
@@ -658,17 +738,22 @@
           "id": "jp-36army-e-tk",
           "toe": "jp-tank-regt-1945",
           "training": "regular"
+        },
+        {
+          "id": "jp-36army-e-hvy",
+          "toe": "jp-how-bn-150",
+          "training": "regular"
         }
       ]
     },
     {
       "id": "jp-36army-w",
       "side": "jp",
-      "name": "第36軍(機動。西)",
+      "name": "第36軍(機動。西。第202師団ほか)",
       "region": "hachioji",
       "units": [
         {
-          "id": "jp-36army-w-d1",
+          "id": "jp-36army-w-202",
           "toe": "jp-inf-regt-1944",
           "training": "regular"
         },
@@ -685,6 +770,11 @@
         {
           "id": "jp-36army-w-tk",
           "toe": "jp-tank-regt-1945",
+          "training": "regular"
+        },
+        {
+          "id": "jp-36army-w-hvy",
+          "toe": "jp-how-bn-150",
           "training": "regular"
         }
       ]

@@ -1,7 +1,7 @@
 {
   "id": "olympic-1945",
   "name": "オリンピック作戦(1945年11月・架空)",
-  "description": "実行されなかった南九州上陸の計画。米第6軍が串木野・有明湾・宮崎の3か所に上がり、鹿児島湾と飛行場を押さえようとする。日本の第16方面軍は上陸の地点に兵力を集めて海岸で戦う。1段階は3日、10段階。架空の戦い・v0・概略図(兵力の割り振りの多くは要裏取り)",
+  "description": "実行されなかった南九州上陸の計画。米第6軍が串木野・有明湾・宮崎の3か所に上がり、洋上の予備の第9軍団が薩摩半島の南に続いて、鹿児島湾と飛行場を押さえようとする。日本の第16方面軍は上陸の地点に兵力を集めて海岸で戦う。1段階は3日、10段階。架空の戦い・v0・概略図(兵力の割り振りの多くは要裏取り)",
   "notes": "根拠は docs/research/olympic-1945.md。作り直しは tools/campaigns/build_olympic_1945.py。部隊1つ≒1個師団。米の航空は入れていない(TODO)。特攻は上陸の増援を狙う航空隊",
   "era": "1945-kyushu",
   "sides": [
@@ -95,6 +95,17 @@
       "y": 116.6,
       "biome": "western-farmland"
     },
+    "satsuma-s": {
+      "name": "指宿・開聞岳(薩摩半島の南)",
+      "x": 56.4,
+      "y": 5.6,
+      "biome": "western-farmland",
+      "supply": "us",
+      "fortified": {
+        "works": "trench",
+        "side": "jp"
+      }
+    },
     "kumamoto": {
       "name": "熊本(北の補給)",
       "x": 66.7,
@@ -120,6 +131,16 @@
     {
       "a": "kushikino",
       "b": "izumi",
+      "kind": "road"
+    },
+    {
+      "a": "kushikino",
+      "b": "satsuma-s",
+      "kind": "road"
+    },
+    {
+      "a": "satsuma-s",
+      "b": "kagoshima",
       "kind": "road"
     },
     {
@@ -204,6 +225,7 @@
     "izumi": "jp",
     "hitoyoshi": "jp",
     "tsuno": "jp",
+    "satsuma-s": "jp",
     "kumamoto": "jp",
     "nobeoka": "jp"
   },
@@ -230,29 +252,39 @@
           "id": "us-vac-5mar",
           "toe": "us-ir-1944",
           "training": "veteran"
+        },
+        {
+          "id": "us-vac-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-vac-hvy",
+          "toe": "us-fa-bn-155",
+          "training": "veteran"
         }
       ]
     },
     {
       "id": "us-south",
       "side": "us",
-      "name": "有明湾の上陸の軍団",
+      "name": "第11軍団(アメリカル・第43歩兵・第1騎兵)",
       "region": "ariake",
       "arriveStage": 2,
       "landing": true,
       "units": [
         {
-          "id": "us-south-d1",
+          "id": "us-south-amer",
           "toe": "us-ir-1944",
           "training": "veteran"
         },
         {
-          "id": "us-south-d2",
+          "id": "us-south-43",
           "toe": "us-ir-1944",
           "training": "veteran"
         },
         {
-          "id": "us-south-d3",
+          "id": "us-south-1cav",
           "toe": "us-ir-1944",
           "training": "veteran"
         },
@@ -260,29 +292,39 @@
           "id": "us-south-tk",
           "toe": "us-tank-bn-1945",
           "training": "veteran"
+        },
+        {
+          "id": "us-south-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-south-hvy",
+          "toe": "us-fa-bn-155",
+          "training": "veteran"
         }
       ]
     },
     {
       "id": "us-east",
       "side": "us",
-      "name": "宮崎の上陸の軍団",
+      "name": "第1軍団(第25・第33・第41歩兵)",
       "region": "miyazaki",
       "arriveStage": 2,
       "landing": true,
       "units": [
         {
-          "id": "us-east-d1",
+          "id": "us-east-25",
           "toe": "us-ir-1944",
           "training": "veteran"
         },
         {
-          "id": "us-east-d2",
+          "id": "us-east-33",
           "toe": "us-ir-1944",
           "training": "veteran"
         },
         {
-          "id": "us-east-d3",
+          "id": "us-east-41",
           "toe": "us-ir-1944",
           "training": "veteran"
         },
@@ -290,44 +332,34 @@
           "id": "us-east-tk",
           "toe": "us-tank-bn-1945",
           "training": "veteran"
-        }
-      ]
-    },
-    {
-      "id": "us-reserve",
-      "side": "us",
-      "name": "第6軍の予備",
-      "region": "ariake",
-      "arriveStage": 4,
-      "landing": true,
-      "units": [
-        {
-          "id": "us-reserve-d1",
-          "toe": "us-ir-1944",
-          "training": "regular"
         },
         {
-          "id": "us-reserve-d2",
-          "toe": "us-ir-1944",
-          "training": "regular"
+          "id": "us-east-art",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-east-hvy",
+          "toe": "us-fa-bn-155",
+          "training": "veteran"
         }
       ]
     },
     {
       "id": "us-follow",
       "side": "us",
-      "name": "後続の3個師団(第9軍団か)",
-      "region": "miyazaki",
+      "name": "第9軍団(第81・第98歩兵ほか。洋上の予備)",
+      "region": "satsuma-s",
       "arriveStage": 3,
       "landing": true,
       "units": [
         {
-          "id": "us-follow-d1",
+          "id": "us-follow-81",
           "toe": "us-ir-1944",
           "training": "regular"
         },
         {
-          "id": "us-follow-d2",
+          "id": "us-follow-98",
           "toe": "us-ir-1944",
           "training": "regular"
         },
@@ -335,33 +367,30 @@
           "id": "us-follow-d3",
           "toe": "us-ir-1944",
           "training": "regular"
+        },
+        {
+          "id": "us-follow-art",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
     {
-      "id": "jp-40army",
-      "side": "jp",
-      "name": "第40軍(南西)",
-      "region": "kagoshima",
+      "id": "us-reserve",
+      "side": "us",
+      "name": "第6軍の予備(第11空挺・第77歩兵ほか)",
+      "region": "ariake",
+      "arriveStage": 4,
+      "landing": true,
       "units": [
         {
-          "id": "jp-40army-d1",
-          "toe": "jp-inf-regt-1944",
+          "id": "us-reserve-11ab",
+          "toe": "us-ir-1944",
           "training": "regular"
         },
         {
-          "id": "jp-40army-d2",
-          "toe": "jp-inf-regt-1944",
-          "training": "regular"
-        },
-        {
-          "id": "jp-40army-d3",
-          "toe": "jp-inf-regt-1944",
-          "training": "regular"
-        },
-        {
-          "id": "jp-40army-bde",
-          "toe": "jp-inf-regt-1944",
+          "id": "us-reserve-77",
+          "toe": "us-ir-1944",
           "training": "regular"
         }
       ]
@@ -369,66 +398,147 @@
     {
       "id": "jp-40army-coast",
       "side": "jp",
-      "name": "第40軍の海岸の守り(串木野)",
+      "name": "第40軍 第303・第206師団(川内・吹上)",
       "region": "kushikino",
       "units": [
         {
-          "id": "jp-40army-coast-d1",
+          "id": "jp-40army-coast-303",
+          "toe": "jp-inf-regt-1944",
+          "training": "green"
+        },
+        {
+          "id": "jp-40army-coast-206",
           "toe": "jp-inf-regt-1944",
           "training": "green"
         }
       ]
     },
     {
-      "id": "jp-ariake",
+      "id": "jp-40army-south",
       "side": "jp",
-      "name": "有明湾の守り",
-      "region": "ariake",
+      "name": "第40軍 第146師団・第125独立混成旅団(薩摩半島の南)",
+      "region": "satsuma-s",
       "units": [
         {
-          "id": "jp-ariake-d1",
+          "id": "jp-40army-south-146",
+          "toe": "jp-inf-regt-1944",
+          "training": "green"
+        },
+        {
+          "id": "jp-40army-south-125imb",
+          "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "jp-40army",
+      "side": "jp",
+      "name": "第40軍 第77師団(鹿児島)",
+      "region": "kagoshima",
+      "units": [
+        {
+          "id": "jp-40army-77",
           "toe": "jp-inf-regt-1944",
           "training": "regular"
         },
         {
-          "id": "jp-ariake-d2",
-          "toe": "jp-inf-regt-1944",
+          "id": "jp-40army-tk",
+          "toe": "jp-tank-regt-1945",
           "training": "regular"
+        },
+        {
+          "id": "jp-40army-art",
+          "toe": "jp-field-art-bn-1941",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "jp-ariake",
+      "side": "jp",
+      "name": "第57軍 第86師団・第98独立混成旅団(有明湾)",
+      "region": "ariake",
+      "units": [
+        {
+          "id": "jp-ariake-86",
+          "toe": "jp-inf-regt-1944",
+          "training": "green"
+        },
+        {
+          "id": "jp-ariake-98imb",
+          "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.5
         }
       ]
     },
     {
       "id": "jp-miyazaki",
       "side": "jp",
-      "name": "宮崎の守り",
+      "name": "第57軍 第154・第156・第212師団(宮崎)",
       "region": "miyazaki",
       "units": [
         {
-          "id": "jp-miyazaki-d1",
+          "id": "jp-miyazaki-154",
           "toe": "jp-inf-regt-1944",
-          "training": "regular"
+          "training": "green"
         },
         {
-          "id": "jp-miyazaki-d2",
+          "id": "jp-miyazaki-156",
           "toe": "jp-inf-regt-1944",
-          "training": "regular"
+          "training": "green"
+        },
+        {
+          "id": "jp-miyazaki-212",
+          "toe": "jp-inf-regt-1944",
+          "training": "green"
         }
       ]
     },
     {
       "id": "jp-reserve",
       "side": "jp",
-      "name": "南九州の予備(都城)",
+      "name": "第57軍 第25師団・第5・第6戦車旅団(都城)",
       "region": "miyakonojo",
       "units": [
         {
-          "id": "jp-reserve-d1",
+          "id": "jp-reserve-25",
           "toe": "jp-inf-regt-1944",
           "training": "regular"
         },
         {
-          "id": "jp-reserve-tk",
+          "id": "jp-reserve-5tkb",
           "toe": "jp-tank-regt-1945",
+          "training": "regular"
+        },
+        {
+          "id": "jp-reserve-6tkb",
+          "toe": "jp-tank-regt-1945",
+          "training": "regular"
+        },
+        {
+          "id": "jp-reserve-art",
+          "toe": "jp-field-art-bn-1941",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "jp-216",
+      "side": "jp",
+      "name": "第216師団(方面軍の予備か)",
+      "region": "kumamoto",
+      "units": [
+        {
+          "id": "jp-216-216",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular"
+        },
+        {
+          "id": "jp-216-hvy",
+          "toe": "jp-how-bn-150",
           "training": "regular"
         }
       ]

@@ -429,6 +429,11 @@
           "id": "un-tfkean-mar",
           "toe": "us-ir-1950",
           "training": "regular"
+        },
+        {
+          "id": "un-tfkean-art1",
+          "toe": "us-fa-bn-105",
+          "training": "regular"
         }
       ]
     },
@@ -451,6 +456,11 @@
         {
           "id": "un-us-n-tk",
           "toe": "us-tank-bn-1950-e8",
+          "training": "regular"
+        },
+        {
+          "id": "un-us-n-art1",
+          "toe": "us-fa-bn-105",
           "training": "regular"
         }
       ]
@@ -482,6 +492,18 @@
         {
           "id": "un-rok-r4",
           "toe": "us-ir-1950",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok-art1",
+          "toe": "us-fa-bn-105",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok-art2",
+          "toe": "us-fa-bn-105",
           "training": "green",
           "strength": 0.7
         }
@@ -523,6 +545,11 @@
           "id": "un-xcorps-tk",
           "toe": "us-tank-bn-1950-e8",
           "training": "veteran"
+        },
+        {
+          "id": "un-xcorps-art1",
+          "toe": "us-fa-bn-105",
+          "training": "veteran"
         }
       ]
     },
@@ -549,6 +576,12 @@
           "toe": "kp-inf-regt-1950",
           "training": "veteran",
           "strength": 0.6
+        },
+        {
+          "id": "kp-sw-art1",
+          "toe": "kp-art-bn-1950",
+          "training": "veteran",
+          "strength": 0.6
         }
       ]
     },
@@ -567,6 +600,12 @@
         {
           "id": "kp-4div-b",
           "toe": "kp-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "kp-4div-art1",
+          "toe": "kp-art-bn-1950",
           "training": "veteran",
           "strength": 0.6
         }
@@ -601,6 +640,18 @@
           "toe": "kp-tank-regt-1950",
           "training": "veteran",
           "strength": 0.6
+        },
+        {
+          "id": "kp-taegu-art1",
+          "toe": "kp-art-bn-1950",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "kp-taegu-art2",
+          "toe": "kp-art-bn-1950",
+          "training": "veteran",
+          "strength": 0.6
         }
       ]
     },
@@ -625,6 +676,12 @@
         {
           "id": "kp-n-c",
           "toe": "kp-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "kp-n-art1",
+          "toe": "kp-art-bn-1950",
           "training": "regular",
           "strength": 0.6
         }

@@ -618,6 +618,18 @@
           "toe": "de_motorized_infantry_regiment_1942",
           "training": "veteran",
           "strength": 0.7
+        },
+        {
+          "id": "de-pzg3-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-pzg3-art2",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
         }
       ]
     },
@@ -660,6 +672,18 @@
         {
           "id": "de-9army-i6",
           "toe": "de_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "de-9army-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "de-9army-art2",
+          "toe": "de_artillery_battalion_1942",
           "training": "veteran",
           "strength": 0.9
         }
@@ -724,6 +748,24 @@
           "toe": "de_motorized_infantry_regiment_1942",
           "training": "veteran",
           "strength": 0.7
+        },
+        {
+          "id": "de-pzg4-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-pzg4-art2",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-pzg4-art3",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
         }
       ],
       "commander": {
@@ -775,6 +817,18 @@
           "toe": "de_infantry_regiment_1942",
           "training": "veteran",
           "strength": 0.9
+        },
+        {
+          "id": "de-4army-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "de-4army-art2",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.9
         }
       ],
       "commander": {
@@ -811,6 +865,12 @@
         {
           "id": "de-2army-i4",
           "toe": "de_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "de-2army-art1",
+          "toe": "de_artillery_battalion_1942",
           "training": "veteran",
           "strength": 0.9
         }
@@ -863,6 +923,18 @@
           "toe": "de_motorized_infantry_regiment_1942",
           "training": "veteran",
           "strength": 0.7
+        },
+        {
+          "id": "de-pzg2-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-pzg2-art2",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.7
         }
       ],
       "commander": {
@@ -900,6 +972,18 @@
         {
           "id": "su-wf-n-r4",
           "toe": "su_rifle_regiment_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-wf-n-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-wf-n-art2",
+          "toe": "su_artillery_battalion_1942",
           "training": "green",
           "strength": 0.6
         }
@@ -945,6 +1029,24 @@
           "id": "su-wf-c-tb1",
           "toe": "su_tank_brigade_1942",
           "training": "green"
+        },
+        {
+          "id": "su-wf-c-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-wf-c-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-wf-c-art3",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
         }
       ]
     },
@@ -977,6 +1079,12 @@
           "toe": "su_rifle_regiment_1942",
           "training": "green",
           "strength": 0.6
+        },
+        {
+          "id": "su-rf-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
         }
       ]
     },
@@ -1007,6 +1115,12 @@
         {
           "id": "su-rf-2-r4",
           "toe": "su_rifle_regiment_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-rf-2-art1",
+          "toe": "su_artillery_battalion_1942",
           "training": "green",
           "strength": 0.6
         }
@@ -1052,6 +1166,18 @@
           "id": "su-bf-tb1",
           "toe": "su_tank_brigade_1942",
           "training": "green"
+        },
+        {
+          "id": "su-bf-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-bf-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
         }
       ]
     },
@@ -1137,6 +1263,12 @@
           "id": "su-5a-tb1",
           "toe": "su_tank_brigade_1942",
           "training": "green"
+        },
+        {
+          "id": "su-5a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
         }
       ]
     },
@@ -1164,6 +1296,12 @@
           "toe": "su_rifle_regiment_1942",
           "training": "green",
           "strength": 0.6
+        },
+        {
+          "id": "su-mzh-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "green",
+          "strength": 0.6
         }
       ]
     },
@@ -1189,6 +1327,12 @@
         {
           "id": "su-kf-r3",
           "toe": "su_rifle_regiment_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-kf-art1",
+          "toe": "su_artillery_battalion_1942",
           "training": "green",
           "strength": 0.6
         }
@@ -1229,6 +1373,18 @@
           "id": "su-far-east-tb1",
           "toe": "su_tank_brigade_1942",
           "training": "regular"
+        },
+        {
+          "id": "su-far-east-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-far-east-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1254,6 +1410,12 @@
         {
           "id": "su-tula-r3",
           "toe": "su_rifle_regiment_1942",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "su-tula-art1",
+          "toe": "su_artillery_battalion_1942",
           "training": "green",
           "strength": 0.6
         }
@@ -1294,6 +1456,18 @@
           "id": "su-1shock-tb1",
           "toe": "su_tank_brigade_1942",
           "training": "regular"
+        },
+        {
+          "id": "su-1shock-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1shock-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1326,6 +1500,12 @@
           "id": "su-20a-tb1",
           "toe": "su_tank_brigade_1942",
           "training": "regular"
+        },
+        {
+          "id": "su-20a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1363,6 +1543,18 @@
         {
           "id": "su-10a-r5",
           "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-10a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-10a-art2",
+          "toe": "su_artillery_battalion_1942",
           "training": "regular",
           "strength": 0.6
         }

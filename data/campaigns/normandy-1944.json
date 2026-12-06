@@ -397,6 +397,11 @@
           "id": "us-7corps-inf-30",
           "toe": "us_infantry_regiment_1944",
           "training": "veteran"
+        },
+        {
+          "id": "us-7corps-inf-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
         }
       ]
     },
@@ -430,6 +435,16 @@
           "id": "us-7corps-exp-3adb",
           "toe": "us_armored_task_force_m4",
           "training": "veteran"
+        },
+        {
+          "id": "us-7corps-exp-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "us-7corps-exp-art2",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
         }
       ]
     },
@@ -457,6 +472,11 @@
         {
           "id": "us-8corps-i2",
           "toe": "us_infantry_regiment_1944",
+          "training": "regular"
+        },
+        {
+          "id": "us-8corps-art1",
+          "toe": "us-divarty-1944",
           "training": "regular"
         }
       ],
@@ -488,6 +508,11 @@
         {
           "id": "us-19-5corps-i3",
           "toe": "us_infantry_regiment_1944",
+          "training": "regular"
+        },
+        {
+          "id": "us-19-5corps-art1",
+          "toe": "us-divarty-1944",
           "training": "regular"
         }
       ]
@@ -521,6 +546,16 @@
         {
           "id": "uk-2army-i3",
           "toe": "us_infantry_regiment_1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-2army-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-2army-art2",
+          "toe": "us-divarty-1944",
           "training": "veteran"
         }
       ],
@@ -559,6 +594,11 @@
           "id": "us-3army-90",
           "toe": "us_infantry_regiment_1944",
           "training": "regular"
+        },
+        {
+          "id": "us-3army-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
@@ -587,6 +627,11 @@
         {
           "id": "ca-2corps-ca3",
           "toe": "us_infantry_regiment_1944",
+          "training": "regular"
+        },
+        {
+          "id": "ca-2corps-art1",
+          "toe": "us-divarty-1944",
           "training": "regular"
         }
       ],
@@ -634,6 +679,18 @@
           "toe": "de_panzergrenadier_regiment_1944",
           "training": "veteran",
           "strength": 0.6
+        },
+        {
+          "id": "de-84k-pz-art1",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "de-84k-pz-art2",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
         }
       ]
     },
@@ -672,6 +729,18 @@
           "toe": "de_volksgrenadier_regiment_1944",
           "training": "regular",
           "strength": 0.5
+        },
+        {
+          "id": "de-84k-inf-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-84k-inf-art2",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
         }
       ]
     },
@@ -696,6 +765,12 @@
         {
           "id": "de-east-i3",
           "toe": "de_volksgrenadier_regiment_1944",
+          "training": "regular",
+          "strength": 0.7
+        },
+        {
+          "id": "de-east-art1",
+          "toe": "de-art-regt-1944",
           "training": "regular",
           "strength": 0.7
         }
@@ -734,6 +809,12 @@
         {
           "id": "de-pzgw-i1",
           "toe": "de_volksgrenadier_regiment_1944",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-pzgw-art1",
+          "toe": "de-art-regt-1944",
           "training": "veteran",
           "strength": 0.7
         }
@@ -775,6 +856,12 @@
         {
           "id": "de-luttich-116pzg",
           "toe": "de_panzergrenadier_regiment_1944",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-luttich-art1",
+          "toe": "de-art-regt-1944",
           "training": "veteran",
           "strength": 0.7
         }

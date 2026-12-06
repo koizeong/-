@@ -530,6 +530,18 @@
           "toe": "de-gr-1944",
           "training": "regular",
           "strength": 0.8
+        },
+        {
+          "id": "de-liii-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-liii-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
         }
       ]
     },
@@ -548,6 +560,12 @@
         {
           "id": "de-ix-i2",
           "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-ix-art1",
+          "toe": "de-art-abt-lefh18",
           "training": "regular",
           "strength": 0.8
         }
@@ -581,6 +599,18 @@
           "id": "de-vi-sg",
           "toe": "de-stug-brigade-1944",
           "training": "regular"
+        },
+        {
+          "id": "de-vi-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-vi-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
         }
       ]
     },
@@ -612,6 +642,18 @@
           "id": "de-xxvii-sg",
           "toe": "de-stug-brigade-1944",
           "training": "veteran"
+        },
+        {
+          "id": "de-xxvii-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "de-xxvii-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "veteran",
+          "strength": 0.8
         }
       ]
     },
@@ -655,6 +697,24 @@
           "id": "de-xxxix-pz",
           "toe": "de-pz4-abt-1944",
           "training": "regular"
+        },
+        {
+          "id": "de-xxxix-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-xxxix-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-xxxix-art3",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
         }
       ]
     },
@@ -685,6 +745,12 @@
         {
           "id": "de-xxxv-i4",
           "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-xxxv-art1",
+          "toe": "de-art-abt-lefh18",
           "training": "regular",
           "strength": 0.8
         }
@@ -722,6 +788,18 @@
         {
           "id": "de-xli-pg1",
           "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-xli-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-xli-art2",
+          "toe": "de-art-abt-lefh18",
           "training": "regular",
           "strength": 0.8
         }
@@ -790,6 +868,12 @@
           "toe": "de-gr-1944",
           "training": "regular",
           "strength": 0.8
+        },
+        {
+          "id": "de-2a-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.8
         }
       ]
     },
@@ -828,6 +912,11 @@
         {
           "id": "de-5pz-tg",
           "toe": "de-tiger-abt-1943",
+          "training": "veteran"
+        },
+        {
+          "id": "de-5pz-art1",
+          "toe": "de-art-abt-lefh18",
           "training": "veteran"
         }
       ]
@@ -896,6 +985,12 @@
           "toe": "de-gr-1944",
           "training": "green",
           "strength": 0.7
+        },
+        {
+          "id": "de-reserve-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "green",
+          "strength": 0.7
         }
       ]
     },
@@ -956,6 +1051,30 @@
           "id": "su-1bf-tb2",
           "toe": "su-tank-bde-1944",
           "training": "regular"
+        },
+        {
+          "id": "su-1bf-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bf-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bf-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bf-art4",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1016,6 +1135,30 @@
           "id": "su-3bf-n-sp1",
           "toe": "su-sp-regt-su76",
           "training": "regular"
+        },
+        {
+          "id": "su-3bf-n-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-3bf-n-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-3bf-n-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-3bf-n-art4",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1076,6 +1219,24 @@
           "id": "su-3bf-s-sp1",
           "toe": "su-sp-regt-su76",
           "training": "regular"
+        },
+        {
+          "id": "su-3bf-s-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-3bf-s-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-3bf-s-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1110,6 +1271,12 @@
           "id": "su-5gta-tb4",
           "toe": "su-tank-bde-1944",
           "training": "veteran"
+        },
+        {
+          "id": "su-5gta-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
         }
       ],
       "commander": {
@@ -1208,6 +1375,24 @@
           "id": "su-2bf-sp1",
           "toe": "su-sp-regt-su76",
           "training": "regular"
+        },
+        {
+          "id": "su-2bf-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1274,6 +1459,30 @@
           "id": "su-1bel-n-tb2",
           "toe": "su-tank-bde-1944",
           "training": "regular"
+        },
+        {
+          "id": "su-1bel-n-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-n-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-n-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-n-art4",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1339,6 +1548,30 @@
           "id": "su-1bel-s-sp1",
           "toe": "su-sp-regt-su76",
           "training": "regular"
+        },
+        {
+          "id": "su-1bel-s-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-s-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-s-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-s-art4",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     },
@@ -1478,6 +1711,36 @@
           "id": "su-1bel-l-sp1",
           "toe": "su-sp-regt-su76",
           "training": "veteran"
+        },
+        {
+          "id": "su-1bel-l-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-l-art2",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-l-art3",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-l-art4",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1bel-l-art5",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
         }
       ]
     },
@@ -1528,6 +1791,18 @@
           "id": "su-2ga-tb1",
           "toe": "su-tank-bde-1944",
           "training": "regular"
+        },
+        {
+          "id": "su-2ga-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2ga-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
         }
       ]
     }

@@ -474,6 +474,11 @@
           "id": "us-2corps-36",
           "toe": "us_infantry_regiment_1944",
           "training": "regular"
+        },
+        {
+          "id": "us-2corps-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
@@ -497,6 +502,11 @@
           "id": "uk-10corps-56",
           "toe": "us_infantry_regiment_1944",
           "training": "regular"
+        },
+        {
+          "id": "uk-10corps-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
@@ -514,6 +524,11 @@
         {
           "id": "fr-cef-3dia",
           "toe": "us_infantry_regiment_1944",
+          "training": "veteran"
+        },
+        {
+          "id": "fr-cef-art1",
+          "toe": "us-divarty-1944",
           "training": "veteran"
         }
       ]
@@ -534,6 +549,11 @@
         {
           "id": "us-6corps-uk1",
           "toe": "us_infantry_regiment_1944",
+          "training": "regular"
+        },
+        {
+          "id": "us-6corps-art1",
+          "toe": "us-divarty-1944",
           "training": "regular"
         }
       ]
@@ -559,6 +579,11 @@
           "id": "us-6corps-b-1adb",
           "toe": "us_armored_task_force_m4",
           "training": "regular"
+        },
+        {
+          "id": "us-6corps-b-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
@@ -577,6 +602,11 @@
         {
           "id": "nz-corps-4ind",
           "toe": "us_infantry_regiment_1944",
+          "training": "veteran"
+        },
+        {
+          "id": "nz-corps-art1",
+          "toe": "us-divarty-1944",
           "training": "veteran"
         }
       ]
@@ -605,6 +635,16 @@
         {
           "id": "uk-8army-ca5b",
           "toe": "us_armored_task_force_m4",
+          "training": "regular"
+        },
+        {
+          "id": "uk-8army-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
+        },
+        {
+          "id": "uk-8army-art2",
+          "toe": "us-divarty-1944",
           "training": "regular"
         }
       ]
@@ -661,6 +701,11 @@
           "id": "uk-13corps-6adb",
           "toe": "us_armored_task_force_m4",
           "training": "regular"
+        },
+        {
+          "id": "uk-13corps-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
         }
       ]
     },
@@ -706,6 +751,12 @@
           "toe": "de_panzergrenadier_regiment_1944",
           "training": "veteran",
           "strength": 0.8
+        },
+        {
+          "id": "de-14pzk-art1",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.8
         }
       ]
     },
@@ -723,6 +774,11 @@
         {
           "id": "de-cassino-44b",
           "toe": "de_volksgrenadier_regiment_1944",
+          "training": "veteran"
+        },
+        {
+          "id": "de-cassino-art1",
+          "toe": "de-art-regt-1944",
           "training": "veteran"
         }
       ]
@@ -742,6 +798,12 @@
         {
           "id": "de-51mtn-305",
           "toe": "de_volksgrenadier_regiment_1944",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-51mtn-art1",
+          "toe": "de-art-regt-1944",
           "training": "regular",
           "strength": 0.8
         }
@@ -778,6 +840,12 @@
           "toe": "de_volksgrenadier_regiment_1944",
           "training": "regular",
           "strength": 0.8
+        },
+        {
+          "id": "de-76pzk-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.8
         }
       ]
     },
@@ -796,6 +864,12 @@
         {
           "id": "de-res-90pzg",
           "toe": "de_panzergrenadier_regiment_1944",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "de-res-art1",
+          "toe": "de-art-regt-1944",
           "training": "veteran",
           "strength": 0.8
         }
@@ -855,6 +929,18 @@
         {
           "id": "de-14army-4fj",
           "toe": "de_volksgrenadier_regiment_1944",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-14army-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-14army-art2",
+          "toe": "de-art-regt-1944",
           "training": "regular",
           "strength": 0.9
         }
