@@ -6,6 +6,8 @@ export interface DesktopBridge {
   goHome(): Promise<void>;
   openModsFolder(): Promise<string>;
   restart(): Promise<void>;
+  /** 画面の拡大(1 = 標準)。古い版のデスクトップ版にはない */
+  setZoom?(factor: number): Promise<void>;
 }
 
 export interface HostingStatus {

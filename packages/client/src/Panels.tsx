@@ -6,7 +6,9 @@ import type { AttachmentInfo, ScenarioInfo } from "@brigade/protocol";
 import { OrgModal } from "./Catalog.js";
 import { SquadronControls, stopReasonText } from "./Squadron.js";
 import { AirGroupControls, ShipStatus } from "./FleetList.js";
-import { commandName, commandPointsOf, controls, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, REPLAY_SPEEDS, type Game } from "./game.js";
+import { commandName, commandPointsOf, controls, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, hasContent, REPLAY_SPEEDS, type Game } from "./game.js";
+import { SettingsModal } from "./Settings.js";
+import { getPref } from "./prefs.js";
 import { clockOf } from "./geo.js";
 import { previewLines } from "./preview.js";
 import { gaugeDelta, ModifierCard, UnitFights } from "./Report.js";
@@ -190,8 +192,18 @@ function LastStandGauge({ game }: { game: Game }) {
   );
 }
 
+/** 設定の「ターン終了の前に確かめる」:このターンに命令していない自分の受け持ちの陸の部隊があれば、数を出して確かめる */
+function confirmEndTurn(game: Game): boolean {
+  if (!getPref("confirmEndTurn")) return true;
+  const { s } = game;
+  const idle = (s.view?.own ?? []).filter((u) => u.strength > 0 && !isShip(u) && !isAir(u) && controls(s, u.id) && !(s.orders[u.id] && hasContent(s.orders[u.id]!)));
+  if (!idle.length) return true;
+  return window.confirm(`このターンに命令していない部隊が ${idle.length} あります(前のターンの命令は続きます)。ターンを終えますか?`);
+}
+
 export function TopBar({ game }: { game: Game }) {
   const { s, commandPointsUsed } = game;
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const info = s.info!;
   const view = s.view!;
   const cp = info.commandPoints;
@@ -241,8 +253,12 @@ export function TopBar({ game }: { game: Game }) {
       <AttritionGauge game={game} />
       <SecretBadge game={game} />
       <span className="spacer" />
+      <button onClick={() => setSettingsOpen(true)} title="音・表示・再生の速さ" data-testid="open-settings">
+        設定
+      </button>
+      {settingsOpen && <SettingsModal game={game} onClose={() => setSettingsOpen(false)} />}
       {s.phase === "planning" && (
-        <button className="primary" onClick={game.endTurn} data-testid="end-turn">
+        <button className="primary" onClick={() => confirmEndTurn(game) && game.endTurn()} data-testid="end-turn">
           ターン終了
         </button>
       )}

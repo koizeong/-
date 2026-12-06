@@ -1,0 +1,139 @@
+import { useEffect, useState } from "react";
+import { audioSettings, onAudioSettings, playSfx, setAudioSettings, type AudioSettings } from "./audio.js";
+import { canScaleUi, UI_SCALES, usePref } from "./prefs.js";
+import { REPLAY_SPEEDS, type Game } from "./game.js";
+
+/**
+ * 設定(ユーザー判断 2026-12):音・表示・再生・操作。表紙の「設定」と、戦闘中の上の帯の「設定」から開く。
+ * どれもブラウザ(デスクトップ版はアプリ)に覚え、ルールには関わらない
+ */
+
+function useAudioSettings(): AudioSettings {
+  const [s, setS] = useState(audioSettings);
+  useEffect(() => onAudioSettings(setS), []);
+  return s;
+}
+
+function Volume({ label, value, onChange, testId, disabled }: { label: string; value: number; onChange: (v: number) => void; testId: string; disabled?: boolean }) {
+  return (
+    <label className="settings-row">
+      <span>{label}</span>
+      <input type="range" min={0} max={100} step={5} value={Math.round(value * 100)} disabled={disabled} onChange={(e) => onChange(Number(e.target.value) / 100)} data-testid={testId} />
+      <span className="settings-val">{Math.round(value * 100)}</span>
+    </label>
+  );
+}
+
+const SPEED_NAME: Record<number, string> = { 0.25: "とても遅い", 0.5: "遅い", 1: "普通", 2: "速い" };
+
+function savedSpeed(): number {
+  try {
+    const v = Number(localStorage.getItem("brigade.replaySpeed"));
+    return (REPLAY_SPEEDS as readonly number[]).includes(v) ? v : 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function SettingsPanel({ game }: { game?: Game }) {
+  const a = useAudioSettings();
+  const [flavor, setFlavor] = usePref("flavor");
+  const [uiScale, setUiScale] = usePref("uiScale");
+  const [confirmEnd, setConfirmEnd] = usePref("confirmEndTurn");
+  const [speed, setSpeed] = useState(() => game?.s.replaySpeed ?? savedSpeed());
+  const changeSpeed = (v: number) => {
+    setSpeed(v);
+    if (game) game.setReplaySpeed(v);
+    else
+      try {
+        localStorage.setItem("brigade.replaySpeed", String(v));
+      } catch {}
+  };
+  return (
+    <div className="settings" data-testid="settings">
+      <section>
+        <h3>音</h3>
+        <label className="settings-row">
+          <input type="checkbox" checked={!a.muted} onChange={(e) => setAudioSettings({ muted: !e.target.checked })} data-testid="settings-sound" />
+          <span>音を出す</span>
+        </label>
+        <Volume label="全体" value={a.master} onChange={(master) => setAudioSettings({ master })} testId="settings-master" disabled={a.muted} />
+        <Volume label="BGM" value={a.bgm} onChange={(bgm) => setAudioSettings({ bgm })} testId="settings-bgm" disabled={a.muted} />
+        <Volume label="効果音" value={a.sfx} onChange={(sfx) => setAudioSettings({ sfx })} testId="settings-sfx" disabled={a.muted} />
+        <label className="settings-row">
+          <input type="checkbox" checked={a.uiSounds} onChange={(e) => setAudioSettings({ uiSounds: e.target.checked })} data-testid="settings-ui-sounds" />
+          <span>ボタンを押したときの音</span>
+        </label>
+        <p className="settings-try">
+          試しに鳴らす:
+          <button onClick={() => playSfx("artillery")}>砲撃</button>
+          <button onClick={() => playSfx("mg")}>機関銃</button>
+          <button onClick={() => playSfx("plane")}>航空機</button>
+          <button onClick={() => playSfx("naval")}>艦砲</button>
+          <button onClick={() => playSfx("turnEnd")}>ターン終了</button>
+        </p>
+        <p className="muted">BGM は曲を public/audio/bgm/ に置くと鳴ります(置き方は public/audio/README.md)。</p>
+      </section>
+      <section>
+        <h3>表示</h3>
+        <label className="settings-row">
+          <input type="checkbox" checked={flavor} onChange={(e) => setFlavor(e.target.checked)} data-testid="settings-flavor" />
+          <span>演出(航空機・煙・天候・夜の暗さ・残骸の炎)。重いときは切る</span>
+        </label>
+        <div className="settings-row">
+          <span>画面の大きさ</span>
+          {canScaleUi() ? (
+            <span className="seg">
+              {UI_SCALES.map((v) => (
+                <button key={v} className={uiScale === v ? "on" : ""} onClick={() => setUiScale(v)} data-testid={`settings-scale-${v}`}>
+                  {Math.round(v * 100)}%
+                </button>
+              ))}
+            </span>
+          ) : (
+            <span className="muted">ブラウザの拡大縮小(Ctrl と +・−、Mac は ⌘)で変えられます</span>
+          )}
+        </div>
+      </section>
+      <section>
+        <h3>再生と操作</h3>
+        <div className="settings-row">
+          <span>再生の速さ</span>
+          <span className="seg">
+            {REPLAY_SPEEDS.map((v) => (
+              <button key={v} className={speed === v ? "on" : ""} onClick={() => changeSpeed(v)} data-testid={`settings-speed-${v}`}>
+                {SPEED_NAME[v] ?? `×${v}`}
+              </button>
+            ))}
+          </span>
+        </div>
+        <label className="settings-row">
+          <input type="checkbox" checked={confirmEnd} onChange={(e) => setConfirmEnd(e.target.checked)} data-testid="settings-confirm-end" />
+          <span>ターン終了の前に、このターンに命令していない部隊の数を確かめる</span>
+        </label>
+      </section>
+    </div>
+  );
+}
+
+/** 戦闘中に開く設定の小窓 */
+export function SettingsModal({ game, onClose }: { game: Game; onClose: () => void }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
+  return (
+    <div className="overlay org-modal settings-modal" onClick={onClose}>
+      <div className="card" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="設定">
+        <header className="row">
+          <h2>設定</h2>
+          <button className="x" onClick={onClose} data-testid="settings-close">
+            閉じる
+          </button>
+        </header>
+        <SettingsPanel game={game} />
+      </div>
+    </div>
+  );
+}

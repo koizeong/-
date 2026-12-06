@@ -2,6 +2,7 @@ import type { ScenarioDetail, ScenarioSummary, Tutorial } from "@brigade/protoco
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
 import { setBgmScene } from "./bgm.js";
+import { SettingsPanel } from "./Settings.js";
 import { Generate } from "./Generate.js";
 import { CampaignSection } from "./Campaign.js";
 import { WarSection } from "./War.js";
@@ -116,6 +117,9 @@ export function Menu({ game }: { game: Game }) {
             <button onClick={() => setScreen("packs")} data-testid="title-packs">
               シナリオパック
             </button>
+            <button onClick={() => setScreen("settings")} data-testid="title-settings">
+              設定
+            </button>
             <a className="button" href="/develop.html">
               装備編成(武器の開発・連隊テンプレート)
             </a>
@@ -136,7 +140,7 @@ export function Menu({ game }: { game: Game }) {
     <div className={`paper menu menu-${screen}`}>
       <header className="menu-head">
         {back}
-        <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック", credits: "写真の出典" }[screen]}</h1>
+        <h1>{{ scenarios: "作戦の選択", generate: "戦場を作る", campaign: "戦役", war: "戦争", catalog: "装備と編制", continue: "続きから", online: "オンライン対戦", tutorials: "手引き", packs: "シナリオパック", credits: "写真の出典", settings: "設定" }[screen]}</h1>
       </header>
       {message && (
         <p className="note">
@@ -159,6 +163,7 @@ export function Menu({ game }: { game: Game }) {
       {screen === "catalog" && <CatalogScreen />}
       {screen === "packs" && <PacksScreen scenarios={scenarios} />}
       {screen === "credits" && <ArtCredits />}
+      {screen === "settings" && <SettingsPanel />}
       {screen === "continue" && <Continue game={game} saves={saves} onChange={() => setSaves(listSaves())} onError={setError} />}
       {screen === "online" && scenarios && <OnlineSection game={game} scenarios={scenarios} seed="" />}
       {screen === "tutorials" && (

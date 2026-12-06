@@ -1,6 +1,7 @@
 import { builtEnd, nearestOnSegment, obstacleLength, previewFireObservation, type ContactView, type FireObservation, type OwnUnitView, type Vec2 } from "@brigade/sim-core";
 import { AIR_MISSION_NAME } from "./AirOps.js";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePref } from "./prefs.js";
 import { controls, groundReplayMs, intendedMode, isAir, isShip, mapPickOf, squadronIdOf, type Game } from "./game.js";
 import { bearingDeg, clockOf, fitCamera, toScreen, toWorld, type Camera } from "./geo.js";
 import { drawPreview } from "./preview.js";
@@ -275,13 +276,7 @@ export function MapView({ game }: { game: Game }) {
   const pinch = useRef<{ d: number; scale: number } | null>(null);
   const [showSupply, setShowSupply] = useState(true);
   // 演出(航空機・煙・天候・夜の暗さ・残骸の炎)。ブラウザに覚えておく
-  const [flavor, setFlavor] = useState(() => {
-    try {
-      return localStorage.getItem("brigade.flavor") !== "off";
-    } catch {
-      return true;
-    }
-  });
+  const [flavor, setFlavor] = usePref("flavor");
   const [, setTick] = useState(0);
   const sizeRef = useRef(size);
   sizeRef.current = size;
@@ -2244,14 +2239,7 @@ export function MapView({ game }: { game: Game }) {
           <input
             type="checkbox"
             checked={flavor}
-            onChange={(e) => {
-              setFlavor(e.target.checked);
-              try {
-                localStorage.setItem("brigade.flavor", e.target.checked ? "on" : "off");
-              } catch {
-                /* 覚えられなくても表示は切り替わる */
-              }
-            }}
+            onChange={(e) => setFlavor(e.target.checked)}
           />
           演出
         </label>
