@@ -361,6 +361,9 @@ export function tutorialDone(until: TutorialUntil, p: GameState): boolean {
       });
     case "turn":
       return p.phase === "planning" && !!p.view && p.view.turn >= until.atLeast;
+    default:
+      // 戦役の条件は戦役地図で確かめる(campaignTutorial.ts)
+      return false;
   }
 }
 

@@ -26,16 +26,6 @@ export function loadAll(dataDir: string, modsDirs: readonly string[] = [], extra
   const dirs = [...new Set([...findPackDirs(modsDirs), ...extraPackDirs].map((d) => resolve(d)))];
   const { mods, sourceOf } = loadMods(dirs, packs, scenarios);
   const okMods = mods.filter((m) => m.info.ok);
-  const tutorials = loadTutorials(dataDir, scenarios);
-  for (const m of okMods) {
-    try {
-      const t = loadTutorials(m.dir, scenarios);
-      tutorials.push(...t);
-      m.info.tutorials = t.map((x) => x.id);
-    } catch (e) {
-      m.info.errors.push(`手引きを外しました: ${e instanceof Error ? e.message : String(e)}`);
-    }
-  }
   const generator = loadGeneratorData(dataDir);
   const biomes = loadBiomes(dataDir);
   const campaignEnv = generator ? { packs, generator, biomes } : null;
@@ -54,6 +44,17 @@ export function loadAll(dataDir: string, modsDirs: readonly string[] = [], extra
         m.info.errors.push(`戦役を外しました: ${e instanceof Error ? e.message : String(e)}`);
       }
     }
+  // 手引き(戦役の手引きは戦役を読み込んだ後で確かめる)
+  const tutorials = loadTutorials(dataDir, scenarios, campaignDefs);
+  for (const m of okMods) {
+    try {
+      const t = loadTutorials(m.dir, scenarios, campaignDefs);
+      tutorials.push(...t);
+      m.info.tutorials = t.map((x) => x.id);
+    } catch (e) {
+      m.info.errors.push(`手引きを外しました: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
   const campaigns = campaignEnv && campaignDefs ? { defs: campaignDefs, env: campaignEnv, ...(campaignGenerator ? { generator: campaignGenerator } : {}) } : undefined;
   const packName = new Map(okMods.map((m) => [m.manifest.id, m.manifest.name]));
   const scenarioPack = new Map([...sourceOf].map(([sc, id]) => [sc, { id, name: packName.get(id) ?? id }]));

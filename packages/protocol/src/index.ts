@@ -757,6 +757,15 @@ export const TutorialUntilSchema = z.union([
   }),
   /** そのターンの作戦フェイズになった(ターン終了を押して、再生が終わった) */
   z.object({ type: z.literal("turn"), atLeast: z.number().int().min(2) }),
+  // ---- 戦役の手引き(campaignId を書いた手引き。ユーザー判断 2026-12) ----
+  /** 戦役地図でその師団・旅団を選んだ */
+  z.object({ type: z.literal("campaignSelect"), formation: z.string() }),
+  /** その師団・旅団の行き先を下書きに入れた(to を書けば、その地域へ) */
+  z.object({ type: z.literal("campaignOrder"), formation: z.string(), to: z.string().optional() }),
+  /** 命令を確定した */
+  z.object({ type: z.literal("campaignCommit") }),
+  /** その段階になった(段階を進めた。始めは1) */
+  z.object({ type: z.literal("campaignStage"), atLeast: z.number().int().min(2) }),
 ]);
 
 export const TutorialStepSchema = z.object({
@@ -802,15 +811,31 @@ export interface ModPackInfo {
   tutorials: string[];
 }
 
-export const TutorialSchema = z.object({
-  id: z.string().min(1).max(100),
-  name: z.string().min(1).max(100),
-  description: z.string().max(500).optional(),
-  scenarioId: z.string(),
-  side: z.string(),
-  seed: z.number().int(),
-  steps: z.array(TutorialStepSchema).min(1).max(60),
-});
+export const TutorialSchema = z
+  .object({
+    id: z.string().min(1).max(100),
+    name: z.string().min(1).max(100),
+    description: z.string().max(500).optional(),
+    /** 戦闘の手引き:その作戦で始める */
+    scenarioId: z.string().optional(),
+    /** 戦役の手引き:その戦役で始め、戦役地図で案内する(ユーザー判断 2026-12)。scenarioId とどちらか1つ */
+    campaignId: z.string().optional(),
+    side: z.string(),
+    seed: z.number().int(),
+    steps: z.array(TutorialStepSchema).min(1).max(60),
+  })
+  .superRefine((t, ctx) => {
+    if ((t.scenarioId === undefined) === (t.campaignId === undefined))
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["scenarioId"], message: "scenarioId(戦闘の手引き)か campaignId(戦役の手引き)のどちらか1つを書いてください" });
+    const campaignKinds = new Set(["campaignSelect", "campaignOrder", "campaignCommit", "campaignStage"]);
+    t.steps.forEach((st, i) => {
+      if (!st.until) return;
+      const forCampaign = campaignKinds.has(st.until.type);
+      if (forCampaign !== (t.campaignId !== undefined))
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["steps", i, "until", "type"], message: forCampaign ? "戦役の条件は戦役の手引きにだけ書けます" : "戦闘の条件は戦役の手引きには書けません" });
+      if (st.mark && t.campaignId !== undefined) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["steps", i, "mark"], message: "戦役の手引きには地図の印を書けません(光らせる部品 highlight で地域を指す)" });
+    });
+  });
 
 export type TutorialUntil = z.infer<typeof TutorialUntilSchema>;
 export type TutorialStep = z.infer<typeof TutorialStepSchema>;

@@ -1,18 +1,11 @@
+import type { Tutorial } from "@brigade/protocol";
 import { useEffect } from "react";
 import { tutorialDone, type Game } from "./game.js";
 
-/**
- * 手引きの札(地図の上に出す)。段の説明と、進む条件(満たすと自動で次へ)。条件のない段は「次へ」で進む。
- * 段が指す画面の部品(data-testid)を光らせる
- */
-export function TutorialCoach({ game }: { game: Game }) {
-  const t = game.s.tutorial;
-  const step = t?.def.steps[t.step];
-  const highlight = step?.highlight;
-
+/** 段が指す画面の部品(data-testid)を光らせる。部品は後から現れることがある(部隊を選ぶと出る欄など)ので、少しおきに探し直す */
+function useHighlight(highlight: string | undefined) {
   useEffect(() => {
     if (!highlight) return;
-    // 部品は後から現れることがある(部隊を選ぶと出る欄など)ので、少しおきに探し直す
     let el: Element | null = null;
     const mark = () => {
       const next = document.querySelector(`[data-testid="${CSS.escape(highlight)}"]`);
@@ -21,7 +14,7 @@ export function TutorialCoach({ game }: { game: Game }) {
       el = next;
       el?.classList.add("tut-highlight");
       // 横の欄の下の方にある部品は、見える所までスクロールする(地図は動かさない)
-      if (el && highlight !== "map") el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (el && highlight !== "map" && highlight !== "campaign-map") el.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
     mark();
     const timer = setInterval(mark, 300);
@@ -30,45 +23,61 @@ export function TutorialCoach({ game }: { game: Game }) {
       el?.classList.remove("tut-highlight");
     };
   }, [highlight]);
+}
 
-  if (!t || !step) return null;
-  const last = t.step === t.def.steps.length - 1;
-  const waiting = !!step.until && !tutorialDone(step.until, game.s);
+/**
+ * 手引きの札。段の説明と、進む条件(満たすと自動で次へ)。条件のない段は「次へ」で進む。
+ * 戦闘(地図の上)と戦役地図(`CampaignCoach`)で共通
+ */
+export function CoachCard({ def, step, waiting, onStep, onClose, className }: { def: Tutorial; step: number; waiting: boolean; onStep: (delta: number) => void; onClose: () => void; className?: string }) {
+  const s = def.steps[step];
+  useHighlight(s?.highlight);
+  if (!s) return null;
+  const last = step === def.steps.length - 1;
   return (
-    <div className="tutorial" data-testid="tutorial">
+    <div className={`tutorial${className ? ` ${className}` : ""}`} data-testid="tutorial">
       <div className="tut-head">
         <span className="muted">
-          手引き {t.step + 1} / {t.def.steps.length}
+          手引き {step + 1} / {def.steps.length}
         </span>
-        <button className="tut-close" onClick={game.closeTutorial} title="手引きを閉じる(戦闘は続く)" aria-label="手引きを閉じる">
+        <button className="tut-close" onClick={onClose} title="手引きを閉じる(遊びは続く)" aria-label="手引きを閉じる">
           ×
         </button>
       </div>
-      <h4>{step.title}</h4>
-      {step.text.split("\n").map((line, i) => (
+      <h4>{s.title}</h4>
+      {s.text.split("\n").map((line, i) => (
         <p key={i}>{line}</p>
       ))}
       <div className="row">
-        <button onClick={() => game.tutorialStep(-1)} disabled={t.step === 0}>
+        <button onClick={() => onStep(-1)} disabled={step === 0}>
           戻る
         </button>
         {waiting ? (
           <span className="muted tut-wait">操作すると次へ進みます</span>
         ) : last ? (
-          <button className="primary" onClick={game.closeTutorial}>
+          <button className="primary" onClick={onClose} data-testid="tutorial-finish">
             終わる
           </button>
         ) : (
-          <button className="primary" onClick={() => game.tutorialStep(1)} data-testid="tutorial-next">
+          <button className="primary" onClick={() => onStep(1)} data-testid="tutorial-next">
             次へ
           </button>
         )}
         {waiting && (
-          <button className="tut-skip" onClick={() => game.tutorialStep(1)} title="この段を飛ばす">
+          <button className="tut-skip" onClick={() => onStep(1)} title="この段を飛ばす">
             飛ばす
           </button>
         )}
       </div>
     </div>
   );
+}
+
+/** 戦闘の手引きの札(地図の上に出す) */
+export function TutorialCoach({ game }: { game: Game }) {
+  const t = game.s.tutorial;
+  const step = t?.def.steps[t.step];
+  if (!t || !step) return null;
+  const waiting = !!step.until && !tutorialDone(step.until, game.s);
+  return <CoachCard def={t.def} step={t.step} waiting={waiting} onStep={game.tutorialStep} onClose={game.closeTutorial} />;
 }

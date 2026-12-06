@@ -1,4 +1,6 @@
 import { DebriefSection } from "./Debrief.js";
+import { campaignTutorialDone, getCampaignTutorial, setCampaignTutorial, type CampaignTutorialState } from "./campaignTutorial";
+import { CoachCard } from "./Tutorial";
 import { TuningNote, TuningTag, withTuning } from "./Tuning";
 import { artFor, Photo, useArt, yearOf } from "./Art.js";
 import { WarReturn } from "./War.js";
@@ -296,8 +298,23 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showSummary, setShowSummary] = useState(false);
+  /** 戦役の手引き(手引きの画面から始めたときだけ) */
+  const [tut, setTut] = useState<CampaignTutorialState | null>(() => getCampaignTutorial(save.key));
   const snap = cur.snapshot;
   const me = snap.side;
+  const tutProbe = { selected, drafts, committed: !!snap.orders, stage: snap.state.stage };
+  const tutStep = tut?.def.steps[tut.step];
+  const tutWaiting = !!tutStep?.until && !campaignTutorialDone(tutStep.until, tutProbe);
+  const moveTut = (t: CampaignTutorialState | null) => {
+    setCampaignTutorial(t);
+    setTut(t);
+  };
+  // 条件を満たしたら次の段へ(最後の段は「終わる」で閉じる)
+  useEffect(() => {
+    if (!tut || !tutStep?.until || tut.step >= tut.def.steps.length - 1 || tutWaiting) return;
+    moveTut({ ...tut, step: tut.step + 1 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tut, tutWaiting]);
 
   useEffect(() => {
     fetch(`/api/campaign?id=${encodeURIComponent(snap.campaignId)}`)
@@ -491,6 +508,16 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
       </header>
       {error && <p className="note">{error}</p>}
       {busy && <p className="note busy loading">{busy}</p>}
+      {tut && (
+        <CoachCard
+          className="campaign-coach"
+          def={tut.def}
+          step={tut.step}
+          waiting={tutWaiting}
+          onStep={(d) => moveTut({ ...tut, step: Math.max(0, Math.min(tut.def.steps.length - 1, tut.step + d)) })}
+          onClose={() => moveTut(null)}
+        />
+      )}
       <div className="campaign-body">
         <OpMap
           detail={detail}
@@ -784,7 +811,7 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
               )}
               <h3>この段階の戦闘</h3>
               {view.plan && view.plan.battles.length === 0 && <p className="muted">戦闘は起きません。</p>}
-              <ul className="battles">
+              <ul className="battles" data-testid="campaign-battles">
                 {view.plan?.battles.map((b) => (
                   <li key={b.id} className={b.id === snap.battleId ? "on" : ""}>
                     <div>

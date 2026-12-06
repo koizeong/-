@@ -826,3 +826,5 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .tuning-note { margin: 6px 0; padding: 6px 8px; font-size: 13px; color: #6b4a00; border-left: 3px solid #b07a10; background: rgba(240, 200, 90, 0.12); }
 .tuning-note .tuning-tag { margin-left: 0; margin-right: 4px; }
 button .tuning-tag { margin-left: 8px; }
+/* 戦役の手引きの札(戦役地図の左下に浮かせる) */
+.tutorial.campaign-coach { position: fixed; left: 16px; bottom: 16px; z-index: 30; max-width: min(380px, calc(100% - 32px)); }

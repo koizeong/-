@@ -1,4 +1,7 @@
 import type { ScenarioDetail, ScenarioSummary, Tutorial } from "@brigade/protocol";
+import type { CampaignSnapshot } from "@brigade/campaign";
+import { putCampaignSave, setActiveCampaign } from "./campaignSaves";
+import { setCampaignTutorial } from "./campaignTutorial";
 import { TuningNote, TuningTag } from "./Tuning";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
@@ -176,7 +179,11 @@ export function Menu({ game }: { game: Game }) {
             <div key={t.id} className="card">
               <h3>{t.name}</h3>
               {t.description && <p>{t.description}</p>}
-              <button className="primary" data-testid={`tutorial-${t.id}`} onClick={() => game.start({ scenarioId: t.scenarioId, side: t.side, seed: t.seed }, t)}>
+              <button
+                className="primary"
+                data-testid={`tutorial-${t.id}`}
+                onClick={() => (t.campaignId ? startCampaignTutorial(t).then(() => setScreen("campaign"), (e: Error) => setError(e.message)) : game.start({ scenarioId: t.scenarioId!, side: t.side, seed: t.seed }, t))}
+              >
                 手引きつきで始める
               </button>
             </div>
@@ -398,4 +405,16 @@ function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSu
       </article>
     </div>
   );
+}
+
+/** 戦役の手引き:決まったシードで戦役を始め、戦役の画面で手引きの札を出す(ユーザー判断 2026-12) */
+async function startCampaignTutorial(t: Tutorial): Promise<void> {
+  const r = await fetch("/api/campaign/start", { method: "POST", body: JSON.stringify({ campaignId: t.campaignId, side: t.side, seed: t.seed }) });
+  const j = (await r.json()) as { snapshot?: CampaignSnapshot; errors?: string[] };
+  if (!r.ok || !j.snapshot) throw new Error(j.errors?.join("\n") ?? "戦役を始められませんでした");
+  const list = (await (await fetch("/api/campaigns")).json()) as { id: string; name: string; sides: { id: string; name: string }[] }[];
+  const c = list.find((x) => x.id === t.campaignId);
+  const saved = putCampaignSave({ name: `${t.name}(手引き)`, sideName: c?.sides.find((s) => s.id === t.side)?.name ?? t.side, snapshot: j.snapshot });
+  setActiveCampaign(saved.key);
+  setCampaignTutorial({ saveKey: saved.key, def: t, step: 0 });
 }

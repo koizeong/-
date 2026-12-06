@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { BiomePackSchema, type Biome } from "@brigade/generator";
+import type { CampaignDef } from "@brigade/campaign";
 import { TutorialSchema, type Tutorial } from "@brigade/protocol";
 import { join } from "node:path";
 import {
@@ -63,7 +64,7 @@ export function loadDataDir(dataDir: string, overrides: Record<string, unknown> 
  * data/tutorials 以下の手引きを読む(なければ空)。形式に加えて、指しているシナリオ・陣営・部隊があるか、
  * 地図の印が地図の中かを確かめる。壊れていれば、どこが・なぜかを書いて例外にする
  */
-export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, LoadedScenario>): Tutorial[] {
+export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, LoadedScenario>, campaigns?: ReadonlyMap<string, CampaignDef>): Tutorial[] {
   const dir = join(dataDir, "tutorials");
   if (!existsSync(dir)) return [];
   const out: Tutorial[] = [];
@@ -73,7 +74,13 @@ export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, Lo
     if (!r.success) throw new Error(`${path}:\n${r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("\n")}`);
     const t = r.data;
     const errors: string[] = [];
-    const sc = scenarios.get(t.scenarioId);
+    if (t.campaignId !== undefined) {
+      checkCampaignTutorial(t, campaigns?.get(t.campaignId), errors);
+      if (errors.length) throw new Error(`${path}:\n${errors.join("\n")}`);
+      out.push(t);
+      continue;
+    }
+    const sc = scenarios.get(t.scenarioId!);
     if (!sc) errors.push(`scenarioId: シナリオ "${t.scenarioId}" がありません`);
     else {
       if (!sc.def.sides.some((x) => x.id === t.side)) errors.push(`side: 陣営 "${t.side}" はシナリオ "${t.scenarioId}" にありません`);
@@ -90,6 +97,23 @@ export function loadTutorials(dataDir: string, scenarios: ReadonlyMap<string, Lo
     out.push(t);
   }
   return out;
+}
+
+/** 戦役の手引き:戦役・陣営・師団旅団・地域が戦役にあるか(ユーザー判断 2026-12) */
+function checkCampaignTutorial(t: Tutorial, def: CampaignDef | undefined, errors: string[]) {
+  if (!def) {
+    errors.push(`campaignId: 戦役 "${t.campaignId}" がありません`);
+    return;
+  }
+  if (!def.sides.some((x) => x.id === t.side)) errors.push(`side: 陣営 "${t.side}" は戦役 "${t.campaignId}" にありません`);
+  const own = new Set(def.formations.filter((f) => f.side === t.side).map((f) => f.id));
+  t.steps.forEach((st, i) => {
+    const u = st.until;
+    if (!u) return;
+    if ((u.type === "campaignSelect" || u.type === "campaignOrder") && !own.has(u.formation)) errors.push(`steps.${i}.until.formation: "${u.formation}" は陣営 "${t.side}" の師団・旅団ではありません`);
+    if (u.type === "campaignOrder" && u.to !== undefined && !def.regions[u.to]) errors.push(`steps.${i}.until.to: 地域 "${u.to}" はありません`);
+    if (u.type === "campaignStage" && u.atLeast > def.calendar.stages) errors.push(`steps.${i}.until.atLeast: 戦役は ${def.calendar.stages} 段階までです`);
+  });
 }
 
 /** data/generators/biomes.json の地形の傾向(自動生成マップ)。なければ空 */
