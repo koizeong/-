@@ -401,6 +401,16 @@
       "formation": "deployed"
     },
     {
+      "id": "us-2-ecb",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 7875,
+      "y": 6875,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran"
+    },
+    {
       "id": "us-2id-arty",
       "side": "us",
       "toe": "us-divarty-1944",
@@ -451,6 +461,15 @@
       "toe": "de-jgpz-abt-1944",
       "x": 14125,
       "y": 4375,
+      "facing": 300,
+      "formation": "column"
+    },
+    {
+      "id": "de-12ss-aa",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 15125,
+      "y": 2875,
       "facing": 300,
       "formation": "column"
     },
@@ -524,7 +543,8 @@
         "us-38-ir",
         "us-741-tk",
         "us-644-td",
-        "us-2id-arty"
+        "us-2id-arty",
+        "us-2-ecb"
       ]
     },
     "us-99id": {
@@ -551,7 +571,8 @@
         "de-12ss-pzr",
         "de-12ss-25",
         "de-12ss-26",
-        "de-12ss-jg"
+        "de-12ss-jg",
+        "de-12ss-aa"
       ]
     },
     "de-277vgd": {
@@ -594,8 +615,10 @@
         "de-277-989": "de_volksgrenadier_regiment_1944",
         "de-277-990": "de_volksgrenadier_regiment_1944",
         "de-277-991": "de_volksgrenadier_regiment_1944",
+        "us-2-ecb": "engineer_battalion",
         "us-2id-arty": "artillery_group",
         "us-99id-arty": "artillery_group",
+        "de-12ss-aa": "recon_squadron",
         "de-arty": "artillery_group"
       }
     },
@@ -610,12 +633,14 @@
         "us-99-394": "infantry_regiment",
         "us-741-tk": "armored_task_force",
         "us-644-td": "tank_destroyer_battalion",
+        "us-2-ecb": "engineer_battalion",
         "us-2id-arty": "artillery_group",
         "us-99id-arty": "artillery_group",
         "de-12ss-pzr": "panzer_regiment",
         "de-12ss-25": "panzergrenadier_regiment",
         "de-12ss-26": "panzergrenadier_regiment",
         "de-12ss-jg": "tank_destroyer_battalion",
+        "de-12ss-aa": "recon_squadron",
         "de-277-989": "volksgrenadier_regiment",
         "de-277-990": "volksgrenadier_regiment",
         "de-277-991": "volksgrenadier_regiment",

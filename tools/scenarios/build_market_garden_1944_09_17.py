@@ -145,6 +145,9 @@ AIRBORNE = [
     airborne("al-101-506", "airborne_regiment", 1, "第506落下傘歩兵連隊", training="elite"),
     airborne("al-101-327", "glider_infantry_regiment", D.turn(2, 14), "第327グライダー歩兵連隊", training="veteran"),
     airborne("al-101-arty", "artillery_battalion", D.turn(2, 14), "第101空挺師団砲兵"),
+    # 第101空挺師団のグライダー野砲兵(第321・第907)は 19日のグライダーで着いた(docs/research/oob-audit-2026-12.md の B。確かさ中。
+    # 着いた時刻・数は TODO(要裏取り):Rapport & Northwood『Rendezvous with Destiny』)
+    airborne("al-101-gfab", "artillery_battalion", D.turn(3, 14), "第101空挺師団 グライダー野砲兵"),
     # ---- 米第82空挺師団:グラーヴェ〜ナイメーヘン〜フルースベーク ----
     airborne("al-82-504", "airborne_regiment", 1, "第504落下傘歩兵連隊", training="elite"),
     airborne("al-82-505", "airborne_regiment", 1, "第505落下傘歩兵連隊", training="elite"),
@@ -269,7 +272,7 @@ COMMANDS = [
 
 FORMATIONS = [
     ("al-1abcorps", "第1空挺軍団", "al", None, []),
-    ("al-101ab", "米第101空挺師団", "al", "al-1abcorps", ["al-101-501", "al-101-502", "al-101-506", "al-101-327", "al-101-arty"]),
+    ("al-101ab", "米第101空挺師団", "al", "al-1abcorps", ["al-101-501", "al-101-502", "al-101-506", "al-101-327", "al-101-arty", "al-101-gfab"]),
     ("al-82ab", "米第82空挺師団", "al", "al-1abcorps", ["al-82-504", "al-82-505", "al-82-508", "al-82-376", "al-82-arty", "al-82-80aaat"]),
     ("al-1ab", "英第1空挺師団", "al", "al-1abcorps", ["al-1ab-1bn", "al-1ab-2bn", "al-1ab-3bn", "al-1ab-1alb", "al-1ab-recon", "al-1ab-arty", "al-1ab-4pb"]),
     ("al-xxx", "英第30軍団", "al", None, ["al-xxx-irish", "al-xxx-grenadier", "al-xxx-coldstream", "al-xxx-welsh", "al-xxx-hcr", "al-xxx-gdsarty", "al-xxx-arty", "al-43-129", "al-43-214", "al-43-130"]),

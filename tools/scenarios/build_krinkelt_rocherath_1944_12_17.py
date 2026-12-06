@@ -95,6 +95,8 @@ units = [
     # 第741戦車大隊(18日の戦いで約20両)と第644駆逐戦車大隊(M10。1個中隊欠)
     unit("us-741-tk", "us", "armored_task_force", S.offset(K, -300, 0), 90),
     unit("us-644-td", "us", "tank_destroyer_battalion", S.offset(R, -300, 200), 90),
+    # 第2工兵戦闘大隊は双子村で歩兵として戦った(docs/research/oob-audit-2026-12.md の B。確かさ中)。位置は TODO(要裏取り):クリンケルトの西に暫定配置
+    unit("us-2-ecb", "us", "engineer_battalion", S.offset(K, -800, -300), 90, training="veteran"),
     # 砲兵:第2歩兵師団の4個大隊と第99歩兵師団の4個大隊がエルゼンボルンの高地から撃った。17〜19日に撃っていた大隊の数は TODO(要裏取り)
     unit("us-2id-arty", "us", "artillery_group", S.offset(P["elsenborn_camp"], -1500, 0), 90),
     unit("us-99id-arty", "us", "artillery_group", S.offset(P["elsenborn_camp"], -1500, 1000), 90),
@@ -103,6 +105,8 @@ units = [
     unit("de-12ss-25", "de", "panzergrenadier_regiment", S.offset(R, 5000, -500), 270, "column"),
     unit("de-12ss-26", "de", "panzergrenadier_regiment", S.offset(P["hunningen"], 4000, -500), 300, "column"),
     unit("de-12ss-jg", "de", "tank_destroyer_battalion", S.offset(P["murringen"], 4500, 0), 300, "column"),
+    # 第12SS装甲師団の捜索大隊(B。確かさ中。投入の時刻と位置は TODO(要裏取り))。師団の砲兵連隊は下の独軍の砲兵(de-arty)に含めて考える
+    unit("de-12ss-aa", "de", "recon_squadron", S.offset(P["murringen"], 5500, -1500), 300, "column"),
     # 独第277国民擲弾兵師団:16日は森を抜けて村に届かなかった。第989(ロッヒェラートへ)・第990(クリンケルトへ)・第991
     unit("de-277-989", "de", "volksgrenadier_regiment", S.offset(R, 4500, 2500), 250),
     unit("de-277-990", "de", "volksgrenadier_regiment", S.offset(K, 4500, 0), 270),

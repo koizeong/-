@@ -1124,6 +1124,13 @@
         "name": "第101空挺師団砲兵"
       },
       {
+        "id": "al-101-gfab",
+        "side": "al",
+        "toe": "artillery_battalion",
+        "availableFromTurn": 28,
+        "name": "第101空挺師団 グライダー野砲兵"
+      },
+      {
         "id": "al-82-504",
         "side": "al",
         "toe": "us-pir-1944",
@@ -1520,7 +1527,8 @@
         "al-101-502",
         "al-101-506",
         "al-101-327",
-        "al-101-arty"
+        "al-101-arty",
+        "al-101-gfab"
       ]
     },
     "al-82ab": {

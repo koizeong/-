@@ -418,11 +418,11 @@ BASTOGNE_FORMATIONS = [
 
 # クリンケルト=ロッヒェラートの上級部隊。第741戦車大隊・第644駆逐戦車大隊は第2歩兵師団に配属
 KRINKELT_FORMATIONS = [
-    ("us-2id", "第2歩兵師団", "us", None, ["us-9-ir", "us-23-ir", "us-38-ir", "us-741-tk", "us-644-td", "us-2id-arty"]),
+    ("us-2id", "第2歩兵師団", "us", None, ["us-9-ir", "us-23-ir", "us-38-ir", "us-741-tk", "us-644-td", "us-2id-arty", "us-2-ecb"]),
     ("us-99id", "第99歩兵師団", "us", None, ["us-99-393", "us-99-394", "us-99id-arty"]),
     # 独の砲兵(de-arty)はどの師団の砲兵連隊か確かめていないので軍団の直下に置く
     ("de-1sspzk", "第1SS装甲軍団", "de", None, ["de-arty"]),
-    ("de-12ss", "第12SS装甲師団", "de", "de-1sspzk", ["de-12ss-pzr", "de-12ss-25", "de-12ss-26", "de-12ss-jg"]),
+    ("de-12ss", "第12SS装甲師団", "de", "de-1sspzk", ["de-12ss-pzr", "de-12ss-25", "de-12ss-26", "de-12ss-jg", "de-12ss-aa"]),
     ("de-277vgd", "第277国民擲弾兵師団", "de", "de-1sspzk", ["de-277-989", "de-277-990", "de-277-991"]),
 ]
 

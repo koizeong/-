@@ -289,6 +289,8 @@ reinforcements = [
     reinforcement("us-1-26", "us", "infantry_regiment", edge("north_eupen"), 180, turn_at(17, 8.5), "第26歩兵連隊", training="veteran"),
     # 第1歩兵師団の第16・第18連隊:着いた日は TODO(要裏取り)(18日・19日に置いた)
     reinforcement("us-1-18", "us", "infantry_regiment", edge("north_eupen"), 180, turn_at(18, 10.5), "第18歩兵連隊", training="veteran"),
+    # 第1歩兵師団の師団砲兵(docs/research/oob-audit-2026-12.md の B。確かさ中)。着いた時刻は TODO(要裏取り):第18歩兵連隊の後とした
+    reinforcement("us-1-arty", "us", "artillery_group", edge("north_eupen"), 180, turn_at(18, 12.5), "第1歩兵師団砲兵"),
     reinforcement("us-1-16", "us", "infantry_regiment", edge("north_eupen"), 180, turn_at(19, 8.5), "第16歩兵連隊", training="veteran"),
     # 第7機甲師団:B戦闘団(クラーク)は17日の午後にザンクト・フィートへ(クラークは10:30に着き、隊は午後から夕方に着いた)。
     # A・R戦闘団は17日の夜〜18日。ヴィールザルムの側から来たとして西の端から(TODO(要裏取り):道筋)
@@ -308,6 +310,8 @@ reinforcements = [
     reinforcement("us-82-505", "us", "airborne_regiment", edge("west_werbomont"), 90, turn_at(19, 9.5), "第505落下傘歩兵連隊", training="elite"),
     reinforcement("us-82-508", "us", "airborne_regiment", edge("west_vielsalm"), 90, turn_at(19, 10.5), "第508落下傘歩兵連隊", training="elite"),
     reinforcement("us-82-325", "us", "glider_infantry_regiment", edge("west_werbomont"), 90, turn_at(19, 11.5), "第325グライダー歩兵連隊", training="veteran"),
+    # 第82空挺師団の師団砲兵(B。確かさ中)。着いた時刻は TODO(要裏取り):第325の後とした
+    reinforcement("us-82-arty", "us", "artillery_group", edge("west_werbomont"), 90, turn_at(19, 12.5), "第82空挺師団砲兵", training="veteran"),
     # 独第12SS装甲師団の残り・第150装甲旅団などは入れていない(19日までの北部での働きが小さいか、着いた時刻が分からない)
 ]
 
@@ -468,11 +472,11 @@ scenario["formations"] = formations(
         ("us-2id", "第2歩兵師団", "us", "us-v-corps", ["us-2-9", "us-2-38", "us-2-23", "us-741-tk", "us-644-td", "us-2id-arty"]),
         ("us-99id-n", "第99歩兵師団(北)", "us", "us-v-corps", ["us-99-395", "us-99-393", "us-99id-arty"]),
         ("us-99id-s", "第99歩兵師団(南)", "us", "us-v-corps", ["us-99-394"]),
-        ("us-1id", "第1歩兵師団", "us", "us-v-corps", ["us-1-26", "us-1-18", "us-1-16"]),
+        ("us-1id", "第1歩兵師団", "us", "us-v-corps", ["us-1-26", "us-1-18", "us-1-16", "us-1-arty"]),
         ("us-102cav", "第102騎兵群", "us", "us-v-corps", ["us-38cav"]),
         ("us-9ad-ccb", "第9機甲師団B戦闘団", "us", "us-viii-corps", ["us-ccb9"]),
         ("us-30id", "第30歩兵師団", "us", None, ["us-30-117", "us-30-119", "us-30-120", "us-30-arty"]),
-        ("us-82ab", "第82空挺師団", "us", None, ["us-82-504", "us-82-505", "us-82-508", "us-82-325"]),
+        ("us-82ab", "第82空挺師団", "us", None, ["us-82-504", "us-82-505", "us-82-508", "us-82-325", "us-82-arty"]),
         ("us-3ad-ccb", "第3機甲師団B戦闘団", "us", None, ["us-3-ccb"]),
         ("us-291eng", "第291工兵戦闘大隊", "us", None, ["us-291eng"]),
         ("us-viii-corps", "第8軍団", "us", None, []),

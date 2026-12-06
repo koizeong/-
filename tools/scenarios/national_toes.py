@@ -89,6 +89,7 @@ SCENARIOS = {
         E1944,
         {
             "us-741-tk": "us-tank-bn-1944",
+            "us-82-arty": "us-ab-divarty-1944",
             "us-7-ccb": "us-cc-1944",
             "us-7-cca": "us-cc-1944",
             "us-7-ccr": "us-cc-1944",

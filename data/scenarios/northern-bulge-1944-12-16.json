@@ -1138,6 +1138,17 @@
         "name": "第18歩兵連隊"
       },
       {
+        "id": "us-1-arty",
+        "side": "us",
+        "toe": "us-divarty-1944",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "formation": "column",
+        "turn": 24,
+        "name": "第1歩兵師団砲兵"
+      },
+      {
         "id": "us-1-16",
         "side": "us",
         "toe": "us-ir-1944",
@@ -1302,6 +1313,18 @@
         "training": "veteran",
         "turn": 32,
         "name": "第325グライダー歩兵連隊"
+      },
+      {
+        "id": "us-82-arty",
+        "side": "us",
+        "toe": "us-ab-divarty-1944",
+        "x": 125,
+        "y": 25625,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 33,
+        "name": "第82空挺師団砲兵"
       }
     ]
   },
@@ -1971,7 +1994,8 @@
       "units": [
         "us-1-26",
         "us-1-18",
-        "us-1-16"
+        "us-1-16",
+        "us-1-arty"
       ]
     },
     "us-102cav": {
@@ -2007,7 +2031,8 @@
         "us-82-504",
         "us-82-505",
         "us-82-508",
-        "us-82-325"
+        "us-82-325",
+        "us-82-arty"
       ]
     },
     "us-3ad-ccb": {
@@ -2323,8 +2348,10 @@
         "de-1ss-knittel": "recon_squadron",
         "de-12ss-jg": "tank_destroyer_battalion",
         "de-66-arty": "artillery_group",
+        "us-1-arty": "artillery_group",
         "us-7-arty": "artillery_group",
-        "us-30-arty": "artillery_group"
+        "us-30-arty": "artillery_group",
+        "us-82-arty": "artillery_group"
       }
     },
     "generic": {
@@ -2384,6 +2411,7 @@
         "de-66-arty": "artillery_group",
         "us-1-26": "infantry_regiment",
         "us-1-18": "infantry_regiment",
+        "us-1-arty": "artillery_group",
         "us-1-16": "infantry_regiment",
         "us-7-ccb": "armored_task_force",
         "us-7-arty": "artillery_group",
@@ -2397,7 +2425,8 @@
         "us-82-504": "airborne_regiment",
         "us-82-505": "airborne_regiment",
         "us-82-508": "airborne_regiment",
-        "us-82-325": "glider_infantry_regiment"
+        "us-82-325": "glider_infantry_regiment",
+        "us-82-arty": "artillery_group"
       }
     }
   },
