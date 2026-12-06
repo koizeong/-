@@ -172,23 +172,53 @@ export function initAudio(): void {
 
 // ---- 素材のファイル(あれば合成の代わりに鳴らす) ----
 
-const samples = new Map<Sfx, AudioBuffer>();
+/** 種類ごとの素材(いくつかあれば毎回選び直す)と、素材の音量の物差し */
+const samples = new Map<Sfx, AudioBuffer[]>();
+const sampleGain = new Map<Sfx, number>();
+const lastPick = new Map<Sfx, number>();
 
+/**
+ * 素材の一覧 public/audio/sfx/manifest.json:
+ *   { "files": { "<種類>": "<ファイル>" | ["<ファイル>", ...] }, "gain": { "<種類>": 倍率 }, "credits": [...] }
+ * 同じ種類に何通りか置けば、鳴らすたびに前と違うものを選ぶ(同じ音の繰り返しを避ける)
+ */
 async function loadSampleManifest(): Promise<void> {
   try {
     const res = await fetch("/audio/sfx/manifest.json");
     if (!res.ok) return;
-    const m = (await res.json()) as { files?: Record<string, string> };
-    for (const [kind, file] of Object.entries(m.files ?? {})) {
+    const m = (await res.json()) as { files?: Record<string, string | string[]>; gain?: Record<string, number> };
+    for (const [kind, files] of Object.entries(m.files ?? {})) {
       if (!(SFX_KINDS as readonly string[]).includes(kind) || !graph) continue;
-      const r = await fetch(`/audio/sfx/${file}`);
-      if (!r.ok) continue;
-      samples.set(kind as Sfx, await graph.ctx.decodeAudioData(await r.arrayBuffer()));
+      const bufs: AudioBuffer[] = [];
+      for (const file of Array.isArray(files) ? files : [files]) {
+        try {
+          const r = await fetch(`/audio/sfx/${file}`);
+          if (r.ok) bufs.push(await graph.ctx.decodeAudioData(await r.arrayBuffer()));
+        } catch {
+          /* 読めない素材は飛ばす */
+        }
+      }
+      if (bufs.length) samples.set(kind as Sfx, bufs);
+      const g = m.gain?.[kind];
+      if (typeof g === "number" && g > 0) sampleGain.set(kind as Sfx, g);
     }
   } catch {
     /* 素材がなければ合成で鳴らす */
   }
 }
+
+/** 何通りかの素材から、前と違うものを選ぶ */
+function pickSample(kind: Sfx): AudioBuffer | undefined {
+  const bufs = samples.get(kind);
+  if (!bufs?.length) return undefined;
+  let i = Math.floor(Math.random() * bufs.length);
+  if (bufs.length > 1 && i === lastPick.get(kind)) i = (i + 1) % bufs.length;
+  lastPick.set(kind, i);
+  return bufs[i];
+}
+
+/** 画面の音(ボタン・合図)は揺らさない。戦場の音は高さと大きさを少し揺らして、同じ素材でも毎回少し違って聞こえるように */
+const STEADY: ReadonlySet<Sfx> = new Set<Sfx>(["click", "order", "turnEnd", "alert", "victory", "defeat"]);
 
 // ---- 鳴らす ----
 
@@ -221,19 +251,31 @@ export function playSfx(kind: Sfx, opt: PlayOptions = {}): void {
   if (prev !== undefined && Math.abs(at - prev) < gap) return;
   if (voices >= MAX_VOICES) return;
   lastAt.set(kind, at);
+  const sample = pickSample(kind);
+  const steady = STEADY.has(kind);
+  const jitter = steady ? 1 : 0.85 + Math.random() * 0.3;
   const out = g.ctx.createGain();
-  out.gain.value = Math.max(0, Math.min(2, opt.gain ?? 1));
+  out.gain.value = Math.max(0, Math.min(2, (opt.gain ?? 1) * jitter * (sample ? (sampleGain.get(kind) ?? 1) : 1)));
   let tail: AudioNode = out;
+  // 遠い・小さい出来事(音量の倍率が小さい)は高い音を削って、くぐもって聞こえるように
+  const far = steady ? 0 : Math.max(0, Math.min(1, (0.7 - (opt.gain ?? 1)) / 0.6));
+  if (far > 0) {
+    const lp = g.ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 9000 * Math.pow(0.12, far);
+    tail.connect(lp);
+    tail = lp;
+  }
   if (opt.pan && g.ctx.createStereoPanner) {
     const p = g.ctx.createStereoPanner();
     p.pan.value = Math.max(-1, Math.min(1, opt.pan));
-    out.connect(p);
+    tail.connect(p);
     tail = p;
   }
   tail.connect(g.sfx);
   voices++;
-  const sample = samples.get(kind);
-  const dur = sample ? playSample(g, sample, out, at) : SYNTH[kind](g, out, at);
+  const rate = steady ? 1 : 0.94 + Math.random() * 0.12;
+  const dur = sample ? playSample(g, sample, out, at, rate) : SYNTH[kind](g, out, at);
   setTimeout(() => {
     voices--;
     out.disconnect();
@@ -241,12 +283,13 @@ export function playSfx(kind: Sfx, opt: PlayOptions = {}): void {
   }, (at - g.ctx.currentTime + dur + 0.2) * 1000);
 }
 
-function playSample(g: Graph, buf: AudioBuffer, out: AudioNode, at: number): number {
+function playSample(g: Graph, buf: AudioBuffer, out: AudioNode, at: number, rate = 1): number {
   const src = g.ctx.createBufferSource();
   src.buffer = buf;
+  src.playbackRate.value = rate;
   src.connect(out);
   src.start(at);
-  return buf.duration;
+  return buf.duration / rate;
 }
 
 // ---- 合成の部品 ----
