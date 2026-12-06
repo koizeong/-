@@ -205,6 +205,35 @@ describe("戦闘の記録と続きから", () => {
     expect(r.match.turn).toBe(2);
   });
 
+  it("期待挙動:記録には毎ターンの状態のチェックサムが残り、そのまま再生すれば食い違いなし", () => {
+    const m = new Match(bastogne, "us", 7);
+    m.submit(1, [{ unitId: "us-501-pir", waypoints: [{ x: 17125, y: 12625 }], moveMode: "march" }], []);
+    m.submit(2, [], []);
+    const rec = JSON.parse(JSON.stringify(m.record())) as ReturnType<Match["record"]>;
+    expect(rec.checksums).toHaveLength(2);
+    expect(rec.checksums![0]).toMatch(/^[0-9a-f]{16}$/);
+    expect(rec.checksums![0]).not.toBe(rec.checksums![1]);
+    const r = Match.resume(bastogne, rec);
+    expect(r.diverged).toBeNull();
+    expect(r.match.record().checksums).toEqual(rec.checksums);
+  });
+
+  it("期待挙動:記録の命令を書き換えると、書き換えたターンから食い違いを見つける。チェックサムのない古い記録は比べない", () => {
+    const m = new Match(bastogne, "us", 7);
+    m.submit(1, [], []);
+    m.submit(2, [{ unitId: "us-501-pir", waypoints: [{ x: 17125, y: 12625 }], moveMode: "march" }], []);
+    m.submit(3, [], []);
+    const rec = JSON.parse(JSON.stringify(m.record())) as ReturnType<Match["record"]>;
+    const edited = structuredClone(rec);
+    edited.turns[1]!.orders = [];
+    expect(Match.resume(bastogne, edited).diverged).toBe(2);
+    const forged = structuredClone(rec);
+    forged.checksums![2] = "0000000000000000";
+    expect(Match.resume(bastogne, forged).diverged).toBe(3);
+    const { checksums: _old, ...legacy } = rec;
+    expect(Match.resume(bastogne, legacy).diverged).toBeNull();
+  });
+
   it("開始画面の概要:陣営ごとの部隊の数・日数・勝利条件", async () => {
     const { scenarioSummary } = await import("../src/index.js");
     const eight = scenarios.get("bastogne-1944-12")!;

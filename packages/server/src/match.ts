@@ -47,6 +47,8 @@ import {
   seededCommanders,
   seaOrderSide,
   organizeTaskForces,
+  firstMismatch,
+  stateChecksum,
 } from "@brigade/sim-core";
 
 /**
@@ -60,6 +62,8 @@ export class Match {
   readonly aiSides: string[];
   /** 解決したターンごとの人間の命令(セーブデータ) */
   private readonly turns: GameRecord["turns"] = [];
+  /** 解決したターンごとの状態のチェックサム(記録に残し、続きからで照らし合わせる) */
+  private readonly checksums: string[] = [];
 
   private readonly how: StartOptions;
   private readonly ai: AiConfig;
@@ -104,6 +108,7 @@ export class Match {
       seed: this.seed,
       scenarioHash: this.scenario.hash,
       turns: structuredClone(this.turns),
+      checksums: [...this.checksums],
       ...(this.how.preset ? { preset: this.how.preset } : {}),
       ...(this.how.custom ? { custom: structuredClone(this.how.custom) } : {}),
       ...(this.how.aiAuto ? { aiAuto: this.how.aiAuto } : {}),
@@ -116,7 +121,7 @@ export class Match {
    * 記録から戦闘を作り直す(続きから)。記録の命令でターンを解決し直すので、データが同じなら保存したときと同じ状態になる。
    * 最後に解決したターンの結果も返す。装備編成の記録なら、scenario は記録の差し替えで読み込んだもの(startScenario)を渡す
    */
-  static resume(scenario: LoadedScenario, record: GameRecord, ai?: AiConfig): { match: Match; last: TurnOutcome | null; sameData: boolean } {
+  static resume(scenario: LoadedScenario, record: GameRecord, ai?: AiConfig): { match: Match; last: TurnOutcome | null; sameData: boolean; diverged: number | null } {
     if (record.scenarioId !== scenario.def.id) throw new Error(`記録の作戦(${record.scenarioId})が違います`);
     const match = new Match(scenario, record.side, record.seed, ai, startOptionsOf(record));
     let last: TurnOutcome | null = null;
@@ -124,7 +129,8 @@ export class Match {
       if (match.over) break;
       last = match.submit(match.turn, t.orders, t.hqCommands, t.seaOrders ?? []);
     }
-    return { match, last, sameData: record.scenarioHash === scenario.hash };
+    // 状態のチェックサムを照らし合わせる:データ・プログラムが変わったか、記録が書き換えられていれば食い違う
+    return { match, last, sameData: record.scenarioHash === scenario.hash, diverged: firstMismatch(record.checksums, match.checksums) };
   }
 
   view(): SideView {
@@ -197,6 +203,7 @@ export class Match {
       [...humanSea, ...aiDecisions.flatMap((d) => d.seaOrders ?? [])],
     );
     this.state = r.state;
+    this.checksums.push(stateChecksum(this.state));
     this.debrief.observe(r);
     const took = Date.now() - started;
     if (took >= 3000) console.log(`[遅い] ${this.scenario.def.id} のターン ${turn} の解決に ${(took / 1000).toFixed(1)} 秒かかりました(その間ほかの返事は止まります)`);

@@ -159,7 +159,7 @@ export interface GameState {
   /** 手引き(チュートリアル)と、いま見ている段 */
   tutorial: { def: Tutorial; step: number } | null;
   /** 続きから始めたときの知らせ(再生したターンの数と、データが保存したときと同じか) */
-  resumed: { turns: number; sameData: boolean } | null;
+  resumed: { turns: number; sameData: boolean; diverged?: number } | null;
   /** オンライン対戦の部屋(人間1人 対 AI なら null) */
   online: OnlineState | null;
   error: string | null;

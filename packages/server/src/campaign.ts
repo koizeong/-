@@ -138,7 +138,9 @@ export function campaignDetail(def: CampaignDef, env?: CampaignEnv) {
 /** 指揮した戦闘の記録を再生して、決着を出す。最後まで戦っていなければ、残りを AI 同士で解く */
 export function playedOutcome(scenario: LoadedScenario, record: GameRecord): BattleOutcome {
   if (record.scenarioId !== scenario.def.id) throw new Error("指揮した戦闘の記録が、この段階の戦闘のものではありません");
-  const { match, last } = Match.resume(scenario, record);
+  const { match, last, diverged } = Match.resume(scenario, record);
+  // 記録のチェックサムが合わない:プログラムが変わったか記録が書き換えられた。結果は作り直したほうを使う
+  if (diverged !== null) console.warn(`[チェックサム] ${scenario.def.id} の指揮した戦闘の記録は、第${diverged}ターンから保存したときと状態が食い違っています`);
   const st = match.fullState();
   if (match.over && last?.result) return outcomeOf(last.result, [...st.units, ...(st.escaped ?? [])], true, (st.escaped ?? []).map((u) => u.id), st.airGroups, airLossesOf(st.airOps), st.ledger, notArrivedOf(scenario, st.turn));
   const out = runMatch(st, scenario.ctx, {}, record.seed);

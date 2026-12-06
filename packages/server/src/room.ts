@@ -21,6 +21,7 @@ import {
   organizeTaskForces,
   sideCommands,
   unitCommand,
+  stateChecksum,
 } from "@brigade/sim-core";
 
 /**
@@ -78,6 +79,8 @@ export class Room {
   /** このターンの締め切り(制限時間がなければ null) */
   private deadline: number | null = null;
   private readonly turns: OnlineRecord["turns"] = [];
+  /** 解決したターンごとの状態のチェックサム(記録に残す) */
+  private readonly checksums: string[] = [];
   /** 部屋の人数(揃ったら始まる) */
   readonly players: number;
 
@@ -320,6 +323,7 @@ export class Room {
     this.turns.push(record);
     const r = resolveTurn(state, allOrders, ctx, allHq, allSea);
     this.state = r.state;
+    this.checksums.push(stateChecksum(r.state));
     this.debrief?.observe(r);
     const debrief = r.result && this.debrief ? this.debrief.build(this.scenario!, r.state) : undefined;
     for (const seat of this.seats.values()) {
@@ -381,6 +385,7 @@ export class Room {
       seed: this.seed,
       scenarioHash: this.scenario!.hash,
       turns: structuredClone(this.turns),
+      checksums: [...this.checksums],
       custom,
       ...(this.preset ? { preset: this.preset } : {}),
       ...(Object.keys(taskOrg).length ? { taskOrg } : {}),

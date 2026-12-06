@@ -44,6 +44,7 @@ export * from "./scenario.js";
 export * from "./weather.js";
 export * from "./turn.js";
 export * from "./scenarioFile.js";
+export * from "./checksum.js";
 export * from "./fog.js";
 export * from "./toe-summary.js";
 export * from "./armor.js";

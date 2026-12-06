@@ -234,6 +234,11 @@ export interface GameRecord {
   taskOrg?: TaskOrg;
   /** AI の難易度(easy・hard。標準は書かない) */
   aiLevel?: string;
+  /**
+   * 解決したターンごとの状態のチェックサム(turns と同じ並び。sim-core の stateChecksum)。
+   * 続きからで作り直した状態と照らし合わせ、食い違いを知らせる。古い記録にはない
+   */
+  checksums?: string[];
 }
 
 /** 出撃前の任務部隊の編成:任務部隊ごとの戦隊(2つ以上)。書かなかった戦隊は独立。id はシナリオの任務部隊の ID を使ってよい */
@@ -256,6 +261,8 @@ export interface OnlineRecord {
   preset?: string;
   /** 陣営ごとの出撃前の任務部隊の編成 */
   taskOrg?: Record<string, TaskOrg>;
+  /** 解決したターンごとの状態のチェックサム(turns と同じ並び) */
+  checksums?: string[];
 }
 
 /** オンライン対戦の部屋の様子(両者に送る。命令の中身は含めない) */
@@ -558,10 +565,10 @@ export type ModifiersByUnit = Record<string, UnitModifiers>;
 
 export type ServerMessage =
   /**
-   * 戦闘の始まり(続きからのときは、記録を再生した後の状態)。resumed:再生したターンの数と、データが保存したときと同じか。
+   * 戦闘の始まり(続きからのときは、記録を再生した後の状態)。resumed:再生したターンの数と、データが保存したときと同じか、状態のチェックサムが食い違った最初のターン(diverged)。
    * last:続きからのとき、最後に解決したターンの結果(戦況の欄に出す)
    */
-  | { type: "welcome"; info: ScenarioInfo; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord; resumed?: { turns: number; sameData: boolean }; last?: TurnOutcome }
+  | { type: "welcome"; info: ScenarioInfo; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord; resumed?: { turns: number; sameData: boolean; diverged?: number }; last?: TurnOutcome }
   /** record:人間1人 対 AI の戦闘の記録(オンライン対戦では送らない。終わってから roomRecord で両陣営の分を送る) */
   | { type: "turnResolved"; outcome: TurnOutcome; view: SideView; modifiers: ModifiersByUnit; record?: GameRecord }
   /** オンライン対戦:部屋に座った(戻るための鍵と陣営)。部屋の様子。終わった戦闘の記録 */

@@ -400,7 +400,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
               view: match.view(),
               modifiers: match.modifiers(),
               record: match.record(),
-              resumed: { turns: msg.resume.turns.length, sameData: r.sameData },
+              resumed: { turns: msg.resume.turns.length, sameData: r.sameData, ...(r.diverged !== null ? { diverged: r.diverged } : {}) },
               ...(r.last ? { last: r.last } : {}),
             });
           }
