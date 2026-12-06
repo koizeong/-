@@ -902,13 +902,13 @@
       {
         "id": "de-48-pz39",
         "side": "de",
-        "toe": "de-ss-pz-regt-1943",
+        "toe": "de-pz-regt-39-1943-07",
         "x": 1800,
         "y": 200,
         "facing": 0,
         "formation": "column",
         "training": "green",
-        "strength": 0.5,
+        "strength": 0.15,
         "turn": 19,
         "name": "第39戦車連隊(パンターの残り)"
       }
@@ -1235,7 +1235,7 @@
     {
       "id": "de-gd-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-gd-1943-07",
       "x": 10200,
       "y": 17400,
       "facing": 15,
@@ -1290,13 +1290,13 @@
     {
       "id": "de-3pz-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-army-1943-07",
       "x": 3000,
       "y": 18600,
       "facing": 15,
       "formation": "deployed",
       "training": "veteran",
-      "strength": 0.6,
+      "strength": 0.9,
       "name": "第3装甲師団 第6戦車連隊"
     },
     {
@@ -1313,13 +1313,13 @@
     {
       "id": "de-11pz-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-army-1943-07",
       "x": 15800,
       "y": 16200,
       "facing": 15,
       "formation": "deployed",
       "training": "veteran",
-      "strength": 0.7,
+      "strength": 1.0,
       "name": "第11装甲師団 第15戦車連隊"
     },
     {
@@ -1346,7 +1346,7 @@
     {
       "id": "de-lah-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-lah-1943-07",
       "x": 32600,
       "y": 13400,
       "facing": 0,
@@ -1379,7 +1379,7 @@
     {
       "id": "de-dr-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-dr-1943-07",
       "x": 37000,
       "y": 12600,
       "facing": 0,
@@ -1401,7 +1401,7 @@
     {
       "id": "de-tk-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-tk-1943-07",
       "x": 40200,
       "y": 10200,
       "facing": 0,
@@ -1455,13 +1455,13 @@
     {
       "id": "de-6pz-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-army-1943-07",
       "x": 41000,
       "y": 1800,
       "facing": 45,
       "formation": "deployed",
       "training": "veteran",
-      "strength": 0.8,
+      "strength": 1.0,
       "name": "第6装甲師団 第11戦車連隊"
     },
     {
@@ -1478,13 +1478,13 @@
     {
       "id": "de-19pz-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-army-1943-07",
       "x": 46200,
       "y": 1000,
       "facing": 45,
       "formation": "deployed",
       "training": "veteran",
-      "strength": 0.6,
+      "strength": 0.8,
       "name": "第19装甲師団 第27戦車連隊"
     },
     {
@@ -1501,13 +1501,13 @@
     {
       "id": "de-7pz-pz",
       "side": "de",
-      "toe": "de-ss-pz-regt-1943",
+      "toe": "de-pz-regt-army-1943-07",
       "x": 51000,
       "y": 1000,
       "facing": 45,
       "formation": "deployed",
       "training": "veteran",
-      "strength": 0.7,
+      "strength": 1.0,
       "name": "第7装甲師団 第25戦車連隊"
     },
     {

@@ -1,6 +1,6 @@
 {
   "id": "de",
-  "notes": "ドイツ軍の武器(1丁・1門・1両あたり)と装備品の一覧。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、射程・貫通力・装甲・年の根拠は docs/research/equipment-de.md(検索結果の要約による二次資料)。TODO(要裏取り):表より遠い帯は表の最後の値(de-kwk30、de-kwk36、de-kwk38、de-kwk39、de-kwk40l43、de-stuk40l43、de-stuk40l48、de-pak39、de-pak40sf、de-stuh42、de-stuh43、de-pak43sf、de-kwk39-1)。作り直しは tools/packs/build_de.py",
+  "notes": "ドイツ軍の武器(1丁・1門・1両あたり)と装備品の一覧。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、射程・貫通力・装甲・年の根拠は docs/research/equipment-de.md(検索結果の要約による二次資料)。TODO(要裏取り):表より遠い帯は表の最後の値(de-kwk30、de-kwk36、de-kwk38、de-kwk39、de-kwk40l43、de-stuk40l43、de-stuk40l48、de-pak39、de-pak40sf、de-stuh42、de-stuh43、de-pak43sf、de-kwk39-1、de-f34-beute)。作り直しは tools/packs/build_de.py",
   "personnelHitPoints": 0.5,
   "weapons": {
     "de-rifle": {
@@ -1332,6 +1332,34 @@
       "ammoPerMin": 0.04223778,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "de-f34-beute": {
+      "name": "76mm F-34(鹵獲した T-34)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.5,
+          "penetrationMm": 61
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.375,
+          "penetrationMm": 55
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.175,
+          "penetrationMm": 55
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0009375,
+      "suppression": 0.45,
+      "antiAir": 0
     }
   },
   "equipment": {
@@ -2250,6 +2278,39 @@
       },
       "specs": {
         "重量 t": 45
+      }
+    },
+    "de-t34-beute": {
+      "name": "T-34 中戦車(鹵獲)",
+      "short": "T-34(鹵獲)",
+      "nation": "de",
+      "category": "tank",
+      "years": {
+        "from": 1943,
+        "to": 1943
+      },
+      "weapons": [
+        {
+          "weapon": "de-f34-beute",
+          "count": 1
+        },
+        {
+          "weapon": "de-mg-vehicle",
+          "count": 2
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 90,
+        "side": 53,
+        "rear": 40,
+        "turretFront": 45,
+        "turretSide": 60
+      },
+      "specs": {
+        "重量 t": 28
       }
     },
     "de-tiger1": {

@@ -166,6 +166,9 @@ item("de-pz4d", "IV号戦車 D型(短砲身)", "tank", Y(1939, 1942), [("de-kwk3
 item("de-pz4f2", "IV号戦車 F2型", "tank", Y(1942, 1943), [("de-kwk40l43", 1), ("de-mg-vehicle", 2)], crew=5, hp=HP["medium_tank"], armor={"front": 50, "side": 30, "rear": 20, "turretFront": 50, "turretSide": 30}, short="IV号 F2")
 item("de-pz4h", "IV号戦車 H型", "tank", Y(1943, 1945), [("de-kwk40l48", 1), ("de-mg-vehicle", 2)], crew=5, hp=HP["medium_tank"], armor={"front": 81, "side": 30, "rear": 20, "turretFront": 51, "turretSide": 30}, specs={"重量 t": 25}, short="IV号 H")
 item("de-panther", "V号戦車 パンター A/G型", "tank", Y(1943, 1945), [("de-kwk42", 1), ("de-mg-vehicle", 2)], crew=5, hp=5.0, armor={"front": 139, "side": 40, "rear": 40, "turretFront": 100, "turretSide": 50}, specs={"重量 t": 45}, short="パンター")
+# 鹵獲した T-34(ダス・ライヒの第3大隊。諸元はソ連のパックの T-34 1942年型と同じ)
+W["de-f34-beute"] = c.tank_gun("76mm F-34(鹵獲した T-34)", 76, [(500, 61), (1000, 55)], far, "de-f34-beute")
+item("de-t34-beute", "T-34 中戦車(鹵獲)", "tank", Y(1943, 1943), [("de-f34-beute", 1), ("de-mg-vehicle", 2)], crew=4, hp=HP["medium_tank"], armor={"front": 90, "side": 53, "rear": 40, "turretFront": 45, "turretSide": 60}, specs={"重量 t": 28}, short="T-34(鹵獲)")
 item("de-tiger1", "VI号戦車 ティーガー I", "tank", Y(1942, 1944), [("de-kwk36-88", 1), ("de-mg-vehicle", 2)], crew=5, hp=HP["heavy_tank"], armor={"front": 100, "side": 60, "rear": 80, "turretFront": 100, "turretSide": 80}, specs={"重量 t": 57}, short="ティーガー")
 # 短砲身の III号突撃砲(A〜E型。7.5cm L/24):歩兵支援の本来の突撃砲。前面の装甲は E型の値(信頼度 中。TODO(要裏取り):Jentz『Panzer Tracts 8』)
 item("de-stug3e", "III号突撃砲 E型(短砲身)", "assault_gun", Y(1940, 1942), [("de-kwk37", 1)], crew=4, hp=HP["assault_gun"], armor={"front": 50, "side": 30, "rear": 30}, desc="7.5cm StuK 37 L/24。機関銃なし。歩兵を支える榴弾砲として作られた(A〜E型)", short="III突 E")
@@ -500,6 +503,82 @@ toe(
         el("重戦車中隊(ティーガー)", 1, 20, [("de-tiger1", 4)], "重戦車中隊"),
         el("戦車中隊(IV号)", 4, 60, [("de-pz4h", 12)], "戦車大隊"),
         el("軽戦車小隊(III号・II号)", 1, 40, [("de-pz3l", 5), ("de-pz2c", 4)], "戦車大隊"),
+    ],
+)
+# ---- クルスク南部(ツィタデレ作戦)の7月4〜5日の戦車連隊(docs/research/oob-audit-2026-12.md の C)----
+# 上の de-ss-pz-regt-1943 はプロホロフカの前夜(7月11日)の LAH の減った形なので、7月5日の攻勢の始めには別の表を使う。
+# 両数は検索の要約(フォーラムの転記を含む)で、確かさは中。出典候補は Zetterling & Frankson『Kursk 1943: A Statistical Analysis』、
+# Glantz & House『The Battle of Kursk』、Nipe『Blood, Steel, and Myth』。TODO(要裏取り):原典で確かめる
+# LAH 7月4日:III号13・IV号83・ティーガー13(Taylor & Francis の 2024年の論文・Osprey の記事の表。Dupuy Institute は IV号79)。II号4は 11日の表から
+toe(
+    "de-pz-regt-lah-1943-07",
+    "SS戦車連隊(ライプシュタンダルテ・独1943年7月5日)",
+    "panzer_regiment",
+    [
+        el("重戦車中隊(ティーガー)", 1, 65, [("de-tiger1", 13)], "重戦車中隊"),
+        el("戦車中隊(IV号)", 6, 75, [("de-pz4h", 13)], "戦車大隊"),
+        el("連隊本部・軽戦車小隊(III号・IV号・II号)", 1, 90, [("de-pz3l", 13), ("de-pz4h", 5), ("de-pz2c", 4)], "連隊本部"),
+    ],
+)
+# ダス・ライヒ:III号48・IV号30・ティーガー12・鹵獲した T-34 18(Axis History Forum の書き込み。日付は書いていないが、
+# 11日の Weidinger の数=III号34・IV号18・ティーガー1・T-34 8 より前の始めの数とみなす)。確かさは中〜低
+toe(
+    "de-pz-regt-dr-1943-07",
+    "SS戦車連隊(ダス・ライヒ・独1943年7月5日)",
+    "panzer_regiment",
+    [
+        el("重戦車中隊(ティーガー)", 1, 60, [("de-tiger1", 12)], "重戦車中隊"),
+        el("戦車中隊(IV号)", 2, 75, [("de-pz4h", 15)], "第I大隊"),
+        el("戦車中隊(III号)", 3, 80, [("de-pz3l", 16)], "第I大隊"),
+        el("鹵獲戦車中隊(T-34)", 1, 75, [("de-t34-beute", 18)], "第III大隊(T-34)"),
+    ],
+)
+# トーテンコップ 7月4日:III号(長砲身)59・IV号(短砲身)5・IV号(長砲身)42・ティーガー11(Glantz『The Battle of Kursk』の日ごとの表を
+# 書き込みで転記したもの。1日はティーガー15)。短砲身の IV号は F2 で代えた
+toe(
+    "de-pz-regt-tk-1943-07",
+    "SS戦車連隊(トーテンコップ・独1943年7月5日)",
+    "panzer_regiment",
+    [
+        el("重戦車中隊(ティーガー)", 1, 55, [("de-tiger1", 11)], "重戦車中隊"),
+        el("戦車中隊(IV号)", 3, 75, [("de-pz4h", 14)], "第I大隊"),
+        el("戦車中隊(IV号・短砲身ほか)", 1, 30, [("de-pz4f2", 5)], "第I大隊"),
+        el("戦車中隊(III号)", 4, 75, [("de-pz3l", 15)], "第II大隊"),
+    ],
+)
+# GD 戦車連隊:ティーガー15(第3大隊の重戦車中隊)。ほかは II号4・III号12・火炎放射戦車14(III号で代えた)・IV号68 の仮置き
+# (始めの戦車は 118両という要約がある。内訳の出典は未確認)。TODO(要裏取り):出典候補 Zetterling & Frankson、Spaeter『History of the Panzerkorps GD』
+toe(
+    "de-pz-regt-gd-1943-07",
+    "戦車連隊(グロースドイッチュラント・独1943年7月5日)",
+    "panzer_regiment",
+    [
+        el("重戦車中隊(ティーガー)", 1, 75, [("de-tiger1", 15)], "第III大隊(ティーガー)"),
+        el("戦車中隊(IV号)", 5, 75, [("de-pz4h", 13)], "第I・第II大隊"),
+        el("連隊本部・軽戦車・火炎放射戦車", 1, 150, [("de-pz4h", 3), ("de-pz3l", 26), ("de-pz2c", 4)], "連隊本部"),
+    ],
+)
+# 陸軍の装甲師団の戦車連隊(第3・第6・第7・第11・第19装甲師団):始めの両数は 89〜112(修理中を含む。フォーラムの書き込み)。
+# III号と IV号の割合は確かめていない=半分ずつの仮置き(90両)。師団ごとの差は部隊の戦力(strength)で表す。TODO(要裏取り):Zetterling & Frankson
+toe(
+    "de-pz-regt-army-1943-07",
+    "戦車連隊(陸軍の装甲師団・独1943年7月)",
+    "panzer_regiment",
+    [
+        el("戦車中隊(IV号)", 4, 70, [("de-pz4h", 11)], "戦車大隊"),
+        el("戦車中隊(III号)", 4, 70, [("de-pz3l", 11)], "戦車大隊"),
+        el("連隊本部・大隊本部", 1, 60, [("de-pz3l", 2)], "連隊本部"),
+    ],
+)
+# 第39戦車連隊(第10戦車旅団):パンター D 型200両の2個大隊(Dupuy Institute「Appendix II: The 39th Panzer Regiment at Kursk」の題の記事)。
+# 中隊22両・大隊本部・連隊本部の割り振りは仮置き。パンター D 型は A 型の品目で代えた
+toe(
+    "de-pz-regt-39-1943-07",
+    "第39戦車連隊(パンター・独1943年7月)",
+    "panzer_regiment",
+    [
+        el("戦車中隊(パンター)", 8, 90, [("de-panther", 22)], "第51・第52戦車大隊"),
+        el("連隊本部・大隊本部", 1, 90, [("de-panther", 24)], "連隊本部"),
     ],
 )
 # 1943年の装甲擲弾兵連隊(1944年の形から、1944年の装備=突撃銃・パンツァーファウストを除き、第1大隊を半装軌車にしたもの)。**仮置き**(TODO(要裏取り))

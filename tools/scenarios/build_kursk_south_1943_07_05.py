@@ -140,33 +140,35 @@ D = Days("1943-07-05", 5, 5, 21, 3)
 # 独の出発線(概略):西はトマロフカの北、東はベルゴロド。そこから北へが第1陣地帯
 units = [
     # ======== 独 第48装甲軍団(西):グロースドイッチュラント・第3・第11装甲師団。装甲師団の戦車・擲弾兵は古参(仮置き) ========
-    unit("de-gd-pz", "de", "de-ss-pz-regt-1943", at(50.735, 36.120), 15, training="veteran", name="GD 戦車連隊"),
+    # 戦車連隊は7月5日の形の編制表(tools/packs/build_de.py の de-pz-regt-*-1943-07。前は 11日の LAH の減った形を全部に使っていた)。
+    # 陸軍の装甲師団の戦力は始めの両数(修理中を含む 89〜112両)÷ 表の90両の仮置き。パンターは着いて動ける約30両(200両の 0.15)。
+    unit("de-gd-pz", "de", "de-pz-regt-gd-1943-07", at(50.735, 36.120), 15, training="veteran", name="GD 戦車連隊"),
     unit("de-gd-pz10", "de", "de-panther-abt-1944", at(50.715, 36.100), 15, training="green", strength=0.8, name="第10戦車旅団(パンター)"),
     unit("de-gd-gren", "de", "de-pzgr-regt-1943", at(50.750, 36.090), 15, training="veteran", name="GD 擲弾兵連隊"),
     unit("de-gd-fus", "de", "de-pzgr-regt-1943", at(50.752, 36.140), 15, training="veteran", name="GD フュージリア連隊"),
     unit("de-gd-arty", "de", "de-art-abt-sfh18", at(50.725, 36.130), 15, name="GD 砲兵連隊"),
-    unit("de-3pz-pz", "de", "de-ss-pz-regt-1943", at(50.745, 36.020), 15, training="veteran", strength=0.6, name="第3装甲師団 第6戦車連隊"),
+    unit("de-3pz-pz", "de", "de-pz-regt-army-1943-07", at(50.745, 36.020), 15, training="veteran", strength=0.9, name="第3装甲師団 第6戦車連隊"),
     unit("de-3pz-pzg", "de", "de-pzgr-regt-1943", at(50.770, 36.000), 15, training="veteran", name="第3装甲師団の擲弾兵"),
-    unit("de-11pz-pz", "de", "de-ss-pz-regt-1943", at(50.725, 36.200), 15, training="veteran", strength=0.7, name="第11装甲師団 第15戦車連隊"),
+    unit("de-11pz-pz", "de", "de-pz-regt-army-1943-07", at(50.725, 36.200), 15, training="veteran", strength=1.0, name="第11装甲師団 第15戦車連隊"),
     unit("de-11pz-pzg", "de", "de-pzgr-regt-1943", at(50.740, 36.230), 15, training="veteran", name="第11装甲師団の擲弾兵"),
     unit("de-48-arty", "de", "de-art-abt-sfh18", at(50.705, 36.150), 15, name="第48装甲軍団砲兵"),
     # ======== 独 第2SS装甲軍団(中):ライプシュタンダルテ・ダス・ライヒ・トーテンコップ ========
-    unit("de-lah-pz", "de", "de-ss-pz-regt-1943", at(50.700, 36.440), 0, training="veteran", name="LAH 戦車連隊"),
+    unit("de-lah-pz", "de", "de-pz-regt-lah-1943-07", at(50.700, 36.440), 0, training="veteran", name="LAH 戦車連隊"),
     unit("de-lah-pzg", "de", "de-pzgr-regt-1943", at(50.725, 36.430), 0, training="veteran", name="LAH 装甲擲弾兵"),
     unit("de-lah-stug", "de", "de-stug-abt-1942", at(50.712, 36.460), 0, training="veteran", name="LAH 突撃砲大隊"),
-    unit("de-dr-pz", "de", "de-ss-pz-regt-1943", at(50.690, 36.500), 0, training="veteran", name="ダス・ライヒ 戦車連隊"),
+    unit("de-dr-pz", "de", "de-pz-regt-dr-1943-07", at(50.690, 36.500), 0, training="veteran", name="ダス・ライヒ 戦車連隊"),
     unit("de-dr-pzg", "de", "de-pzgr-regt-1943", at(50.718, 36.505), 0, training="veteran", name="ダス・ライヒ 装甲擲弾兵"),
-    unit("de-tk-pz", "de", "de-ss-pz-regt-1943", at(50.670, 36.545), 0, training="veteran", name="トーテンコップ 戦車連隊"),
+    unit("de-tk-pz", "de", "de-pz-regt-tk-1943-07", at(50.670, 36.545), 0, training="veteran", name="トーテンコップ 戦車連隊"),
     unit("de-tk-pzg", "de", "de-pzgr-regt-1943", at(50.690, 36.555), 0, training="veteran", name="トーテンコップ 装甲擲弾兵"),
     unit("de-167-a", "de", "de-ir-1942", at(50.735, 36.340), 0, training="regular", name="第167歩兵師団の連隊(西)"),
     unit("de-167-b", "de", "de-ir-1942", at(50.730, 36.390), 0, training="regular", name="第167歩兵師団の連隊(東)"),
     unit("de-ss-arty", "de", "de-art-abt-sfh18", at(50.680, 36.470), 0, name="第2SS装甲軍団砲兵"),
     # ======== 独 ケンプフ軍支隊(東):第3装甲軍団・ラウス軍団 ========
-    unit("de-6pz-pz", "de", "de-ss-pz-regt-1943", at(50.595, 36.560), 45, training="veteran", strength=0.8, name="第6装甲師団 第11戦車連隊"),
+    unit("de-6pz-pz", "de", "de-pz-regt-army-1943-07", at(50.595, 36.560), 45, training="veteran", strength=1.0, name="第6装甲師団 第11戦車連隊"),
     unit("de-6pz-pzg", "de", "de-pzgr-regt-1943", at(50.605, 36.575), 45, training="veteran", name="第6装甲師団の擲弾兵"),
-    unit("de-19pz-pz", "de", "de-ss-pz-regt-1943", at(50.588, 36.630), 45, training="veteran", strength=0.6, name="第19装甲師団 第27戦車連隊"),
+    unit("de-19pz-pz", "de", "de-pz-regt-army-1943-07", at(50.588, 36.630), 45, training="veteran", strength=0.8, name="第19装甲師団 第27戦車連隊"),
     unit("de-19pz-pzg", "de", "de-pzgr-regt-1943", at(50.598, 36.625), 45, training="veteran", name="第19装甲師団の擲弾兵"),
-    unit("de-7pz-pz", "de", "de-ss-pz-regt-1943", at(50.585, 36.700), 45, training="veteran", strength=0.7, name="第7装甲師団 第25戦車連隊"),
+    unit("de-7pz-pz", "de", "de-pz-regt-army-1943-07", at(50.585, 36.700), 45, training="veteran", strength=1.0, name="第7装甲師団 第25戦車連隊"),
     unit("de-7pz-pzg", "de", "de-pzgr-regt-1943", at(50.595, 36.715), 45, training="veteran", name="第7装甲師団の擲弾兵"),
     unit("de-503", "de", "de-tiger-abt-1943", at(50.590, 36.665), 45, training="veteran", name="第503重戦車大隊(ティーガー)"),
     unit("de-168", "de", "de-ir-1942", at(50.612, 36.592), 45, training="regular", name="第168歩兵師団"),
@@ -269,7 +271,7 @@ reinforcements = [
     reinforcement("su-15g", "su", "su-rifle-regt-1942", EDGES["e_korocha"], 270, D.turn(2, 10), "第15親衛狙撃兵師団", training="regular"),
     # 独:ケンプフの第3装甲軍団の後続・第2SS の残り(TODO(要裏取り))
     reinforcement("de-ss-nebelwerfer", "de", "de-art-abt-sfh18", EDGES["s_belgorod"], 0, D.turn(2, 6), "第55ロケット砲連隊"),
-    reinforcement("de-48-pz39", "de", "de-ss-pz-regt-1943", EDGES["s_tomarovka"], 0, D.turn(2, 6), "第39戦車連隊(パンターの残り)", training="green", strength=0.5),
+    reinforcement("de-48-pz39", "de", "de-pz-regt-39-1943-07", EDGES["s_tomarovka"], 0, D.turn(2, 6), "第39戦車連隊(パンターの残り)", training="green", strength=0.15),
 ]
 
 EXITS = ["exit_oboyan"]

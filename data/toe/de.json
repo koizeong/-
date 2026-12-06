@@ -1662,6 +1662,358 @@
         "modifiers": []
       }
     },
+    "de-pz-regt-lah-1943-07": {
+      "name": "SS戦車連隊(ライプシュタンダルテ・独1943年7月5日)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 47.45,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "重戦車中隊(ティーガー)",
+          "count": 1,
+          "personnel": 65,
+          "equipment": [
+            {
+              "item": "de-tiger1",
+              "count": 13
+            }
+          ],
+          "group": "重戦車中隊"
+        },
+        {
+          "name": "戦車中隊(IV号)",
+          "count": 6,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-pz4h",
+              "count": 13
+            }
+          ],
+          "group": "戦車大隊"
+        },
+        {
+          "name": "連隊本部・軽戦車小隊(III号・IV号・II号)",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "de-pz3l",
+              "count": 13
+            },
+            {
+              "item": "de-pz4h",
+              "count": 5
+            },
+            {
+              "item": "de-pz2c",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pz-regt-dr-1943-07": {
+      "name": "SS戦車連隊(ダス・ライヒ・独1943年7月5日)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 42.7,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "重戦車中隊(ティーガー)",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "de-tiger1",
+              "count": 12
+            }
+          ],
+          "group": "重戦車中隊"
+        },
+        {
+          "name": "戦車中隊(IV号)",
+          "count": 2,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-pz4h",
+              "count": 15
+            }
+          ],
+          "group": "第I大隊"
+        },
+        {
+          "name": "戦車中隊(III号)",
+          "count": 3,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "de-pz3l",
+              "count": 16
+            }
+          ],
+          "group": "第I大隊"
+        },
+        {
+          "name": "鹵獲戦車中隊(T-34)",
+          "count": 1,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-t34-beute",
+              "count": 18
+            }
+          ],
+          "group": "第III大隊(T-34)"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pz-regt-tk-1943-07": {
+      "name": "SS戦車連隊(トーテンコップ・独1943年7月5日)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 45.71,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "重戦車中隊(ティーガー)",
+          "count": 1,
+          "personnel": 55,
+          "equipment": [
+            {
+              "item": "de-tiger1",
+              "count": 11
+            }
+          ],
+          "group": "重戦車中隊"
+        },
+        {
+          "name": "戦車中隊(IV号)",
+          "count": 3,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-pz4h",
+              "count": 14
+            }
+          ],
+          "group": "第I大隊"
+        },
+        {
+          "name": "戦車中隊(IV号・短砲身ほか)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "de-pz4f2",
+              "count": 5
+            }
+          ],
+          "group": "第I大隊"
+        },
+        {
+          "name": "戦車中隊(III号)",
+          "count": 4,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-pz3l",
+              "count": 15
+            }
+          ],
+          "group": "第II大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pz-regt-gd-1943-07": {
+      "name": "戦車連隊(グロースドイッチュラント・独1943年7月5日)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 46.23,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "重戦車中隊(ティーガー)",
+          "count": 1,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-tiger1",
+              "count": 15
+            }
+          ],
+          "group": "第III大隊(ティーガー)"
+        },
+        {
+          "name": "戦車中隊(IV号)",
+          "count": 5,
+          "personnel": 75,
+          "equipment": [
+            {
+              "item": "de-pz4h",
+              "count": 13
+            }
+          ],
+          "group": "第I・第II大隊"
+        },
+        {
+          "name": "連隊本部・軽戦車・火炎放射戦車",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-pz4h",
+              "count": 3
+            },
+            {
+              "item": "de-pz3l",
+              "count": 26
+            },
+            {
+              "item": "de-pz2c",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pz-regt-army-1943-07": {
+      "name": "戦車連隊(陸軍の装甲師団・独1943年7月)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 34.26,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "戦車中隊(IV号)",
+          "count": 4,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "de-pz4h",
+              "count": 11
+            }
+          ],
+          "group": "戦車大隊"
+        },
+        {
+          "name": "戦車中隊(III号)",
+          "count": 4,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "de-pz3l",
+              "count": 11
+            }
+          ],
+          "group": "戦車大隊"
+        },
+        {
+          "name": "連隊本部・大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "de-pz3l",
+              "count": 2
+            }
+          ],
+          "group": "連隊本部"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pz-regt-39-1943-07": {
+      "name": "第39戦車連隊(パンター・独1943年7月)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 86.82,
+        "fuelCapacityT": 40,
+        "fuelPerKmT": 0.4
+      },
+      "elements": [
+        {
+          "name": "戦車中隊(パンター)",
+          "count": 8,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "de-panther",
+              "count": 22
+            }
+          ],
+          "group": "第51・第52戦車大隊"
+        },
+        {
+          "name": "連隊本部・大隊本部",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "de-panther",
+              "count": 24
+            }
+          ],
+          "group": "連隊本部"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
     "de-pzgr-regt-1943": {
       "name": "装甲擲弾兵連隊(第1大隊が半装軌車・独1943)",
       "branch": "infantry",
