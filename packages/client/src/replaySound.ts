@@ -97,7 +97,7 @@ export function airCues(show: AirShow): Cue[] {
   return cues.sort((a, b) => a.at - b.at);
 }
 
-/** 再生の間、進みに合わせて鳴らす。結果が出たら勝敗の音 */
+/** 再生の間、進みに合わせて鳴らす(勝敗の音は鳴らさない) */
 export function useReplaySound(game: Game): void {
   const { s } = game;
   const rp = s.phase === "replay" ? s.last?.replay : undefined;
@@ -130,14 +130,5 @@ export function useReplaySound(game: Game): void {
       if (s.replayElapsedMs - c.at <= 1500) playSfx(c.kind, { gain: c.gain, pan: pan(c.x) });
     }
   }, [plan, s.phase, s.replayProgress, s.replayElapsedMs, widthM]);
-
-  // 勝敗が出たときの合図
-  const result = s.last?.result;
-  const me = s.info?.mySide;
-  const announced = useRef<unknown>(null);
-  useEffect(() => {
-    if (s.phase !== "over" || !result || announced.current === result) return;
-    announced.current = result;
-    playSfx(!result.winner || result.level === "draw" ? "alert" : result.winner === me ? "victory" : "defeat");
-  }, [s.phase, result, me]);
+  // 勝敗が出たときの音は鳴らさない(ユーザー判断 2026-12。結果の画面は BGM の「戦闘詳報」に任せる)
 }
