@@ -4,6 +4,7 @@ import type { DevelopmentInfo, ScenarioDetail, ScenarioSummary } from "@brigade/
 import { AttachPanel, type AttachmentDraft } from "./Attach.js";
 import { useEffect, useState } from "react";
 import { setBgmScene } from "./bgm.js";
+import { AiLevelPicker } from "./Settings.js";
 import { OrgModal } from "./Catalog.js";
 import { CustomStartPanel } from "./CustomStart.js";
 import type { Game } from "./game.js";
@@ -190,6 +191,7 @@ export function Briefing({
             <EngineerAttach scenarioId={sc.id} side={side} {...(preset ? { preset } : {})} attachments={engAttach} onChange={setEngAttach} />
           </>
         )}
+        <AiLevelPicker />
         <div className="row briefing-actions">
           {!sc.customizableSides.includes(side) && (
             <button

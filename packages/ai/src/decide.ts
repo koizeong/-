@@ -53,9 +53,28 @@ export interface AiConfig {
   holdFast?: boolean;
   /** 海戦の任務部隊の配備を使う(sea.ts の taskForceOrders)。省略は使う */
   taskForces?: boolean;
+  /** 司令部コマンド(砲撃・空襲・斥候など)のうち実際に出す割合(0〜1)。省略は全部。易しい AI は支援を使いきれない */
+  hqShare?: number;
 }
 
 export const DEFAULT_AI: AiConfig = { caution: 0.5, noise: 0.15 };
+
+/**
+ * AI の難易度(ユーザー判断 2026-12。画面で選ぶ)。どれも霧の内側だけで判断し、兵力や視界の上乗せはしない。
+ * - easy(易しい):判断のぶれが大きく、押している相手に詰めず、支援(砲撃・空襲など)の半分しか使わない
+ * - normal(標準):今までの AI
+ * - hard(難しい):ぶれをほとんどなくし、やや攻め気
+ * 数値は仮置き(AI 同士の対戦で 標準 が 易しい に、難しい が 標準 に勝ち越すことを試験で確かめる)
+ */
+export type AiLevel = "easy" | "normal" | "hard";
+export const AI_LEVELS: Record<AiLevel, AiConfig> = {
+  easy: { caution: 0.7, noise: 0.9, press: false, hqShare: 0.3 },
+  normal: DEFAULT_AI,
+  hard: { caution: 0.45, noise: 0.03 },
+};
+export function aiConfigFor(level: string | undefined): AiConfig {
+  return level && level in AI_LEVELS ? AI_LEVELS[level as AiLevel] : DEFAULT_AI;
+}
 
 export interface AiDecision {
   orders: UnitOrder[];
@@ -210,6 +229,16 @@ function hash(s: string): number {
  * 入力に敵の本当の位置は含まれない(視界のチートをしない)。同じ入力からは同じ出力になる。
  */
 export function decide(fullView: SideView, baseCtx: SimContext, baseConfig: AiConfig = DEFAULT_AI, seed = 0): AiDecision {
+  const d = decideAll(fullView, baseCtx, baseConfig, seed);
+  const share = baseConfig.hqShare;
+  if (share === undefined || share >= 1 || d.hqCommands.length === 0) return d;
+  // 支援を使いきれない:ターンと陣営で決まる順に、割合の分だけ残す(同じ入力からは同じ出力)
+  const rng = Rng.fromSeed(hash(`hq:${fullView.side}:${fullView.turn}:${seed}`));
+  const kept = d.hqCommands.filter(() => rng.next() < share);
+  return { ...d, hqCommands: kept };
+}
+
+function decideAll(fullView: SideView, baseCtx: SimContext, baseConfig: AiConfig, seed: number): AiDecision {
   // 架空の指揮官は戦闘の種で付け直したもの(解決と同じ顔ぶれ)
   const ctx = seededCommanders(baseCtx, fullView.commanderSeed);
   // 指揮官の個性:陣営の最上位の指揮官の気性で、慎重さが動く(猛将は攻め、慎重な人は守る)

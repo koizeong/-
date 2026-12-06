@@ -1,4 +1,4 @@
-import { decide, DEFAULT_AI, type AiConfig } from "@brigade/ai";
+import { aiConfigFor, decide, type AiConfig } from "@brigade/ai";
 import { DebriefTracker } from "./debrief.js";
 import type { AttachmentInfo, CustomStart, DevelopmentInfo, GameRecord, TaskOrg, ModifiersByUnit, MovePreview, ScenarioDetail, ScenarioInfo, ScenarioSummary, TurnOutcome, UnitSymbols } from "@brigade/protocol";
 import {
@@ -62,16 +62,19 @@ export class Match {
   private readonly turns: GameRecord["turns"] = [];
 
   private readonly how: StartOptions;
+  private readonly ai: AiConfig;
 
   constructor(
     private readonly scenario: LoadedScenario,
     readonly humanSide: string,
     private readonly seed: number,
-    private readonly ai: AiConfig = DEFAULT_AI,
-    /** 始め方(編成の選択・装備編成・AIの陣営のおまかせ編成)。scenario はすでにそれを当てたもの。記録に残す */
+    ai: AiConfig | undefined = undefined,
+    /** 始め方(編成の選択・装備編成・AIの陣営のおまかせ編成・AI の難易度)。scenario はすでにそれを当てたもの。記録に残す */
     how: StartOptions = {},
   ) {
     this.how = how;
+    // AI の性格:渡されたものか、始め方の難易度から
+    this.ai = ai ?? aiConfigFor(how.aiLevel);
     const sides = scenario.def.sides.map((s) => s.id);
     if (!sides.includes(humanSide)) throw new Error(`陣営 "${humanSide}" はこの作戦にありません`);
     this.aiSides = sides.filter((s) => s !== humanSide);
@@ -105,6 +108,7 @@ export class Match {
       ...(this.how.custom ? { custom: structuredClone(this.how.custom) } : {}),
       ...(this.how.aiAuto ? { aiAuto: this.how.aiAuto } : {}),
       ...(this.how.taskOrg ? { taskOrg: structuredClone(this.how.taskOrg) } : {}),
+      ...(this.how.aiLevel && this.how.aiLevel !== "normal" ? { aiLevel: this.how.aiLevel } : {}),
     };
   }
 
@@ -112,7 +116,7 @@ export class Match {
    * 記録から戦闘を作り直す(続きから)。記録の命令でターンを解決し直すので、データが同じなら保存したときと同じ状態になる。
    * 最後に解決したターンの結果も返す。装備編成の記録なら、scenario は記録の差し替えで読み込んだもの(startScenario)を渡す
    */
-  static resume(scenario: LoadedScenario, record: GameRecord, ai: AiConfig = DEFAULT_AI): { match: Match; last: TurnOutcome | null; sameData: boolean } {
+  static resume(scenario: LoadedScenario, record: GameRecord, ai?: AiConfig): { match: Match; last: TurnOutcome | null; sameData: boolean } {
     if (record.scenarioId !== scenario.def.id) throw new Error(`記録の作戦(${record.scenarioId})が違います`);
     const match = new Match(scenario, record.side, record.seed, ai, startOptionsOf(record));
     let last: TurnOutcome | null = null;
@@ -423,11 +427,13 @@ export interface StartOptions {
   aiAuto?: string;
   /** 出撃前の任務部隊の編成(人間の陣営) */
   taskOrg?: TaskOrg;
+  /** AI の難易度(easy・normal・hard。省略は標準) */
+  aiLevel?: string;
 }
 
 /** 記録から始め方を取り出す */
-export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAuto?: string; taskOrg?: TaskOrg }): StartOptions {
-  return { ...(r.preset ? { preset: r.preset } : {}), ...(r.custom ? { custom: r.custom } : {}), ...(r.aiAuto ? { aiAuto: r.aiAuto } : {}), ...(r.taskOrg ? { taskOrg: r.taskOrg } : {}) };
+export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAuto?: string; taskOrg?: TaskOrg; aiLevel?: string }): StartOptions {
+  return { ...(r.preset ? { preset: r.preset } : {}), ...(r.custom ? { custom: r.custom } : {}), ...(r.aiAuto ? { aiAuto: r.aiAuto } : {}), ...(r.taskOrg ? { taskOrg: r.taskOrg } : {}), ...(r.aiLevel && r.aiLevel !== "normal" ? { aiLevel: r.aiLevel } : {}) };
 }
 
 /**

@@ -13,12 +13,20 @@ export interface Prefs {
   uiScale: number;
   /** ターン終了の前に、命令を出していない部隊の数を確かめる */
   confirmEndTurn: boolean;
+  /** AI の難易度(新しく始める戦闘に効く。続きからは記録の難易度) */
+  aiLevel: "easy" | "normal" | "hard";
 }
+
+export const AI_LEVEL_NAMES: Record<Prefs["aiLevel"], { name: string; note: string }> = {
+  easy: { name: "易しい", note: "判断のぶれが大きく、押している相手に詰めず、砲撃・空襲などの支援を半分しか使わない" },
+  normal: { name: "標準", note: "ふつうの AI" },
+  hard: { name: "難しい", note: "判断のぶれがほとんどなく、やや攻め気。兵力や視界の上乗せはしない" },
+};
 
 export const UI_SCALES = [0.9, 1, 1.1, 1.25] as const;
 
-const KEYS: { [K in keyof Prefs]: string } = { flavor: "brigade.flavor", uiScale: "brigade.uiScale", confirmEndTurn: "brigade.confirmEndTurn" };
-const DEFAULTS: Prefs = { flavor: true, uiScale: 1, confirmEndTurn: false };
+const KEYS: { [K in keyof Prefs]: string } = { flavor: "brigade.flavor", uiScale: "brigade.uiScale", confirmEndTurn: "brigade.confirmEndTurn", aiLevel: "brigade.aiLevel" };
+const DEFAULTS: Prefs = { flavor: true, uiScale: 1, confirmEndTurn: false, aiLevel: "normal" };
 
 function read<K extends keyof Prefs>(k: K): Prefs[K] {
   try {
@@ -26,6 +34,7 @@ function read<K extends keyof Prefs>(k: K): Prefs[K] {
     if (raw === null) return DEFAULTS[k];
     if (k === "flavor") return (raw !== "off") as Prefs[K];
     if (k === "confirmEndTurn") return (raw === "on") as Prefs[K];
+    if (k === "aiLevel") return (raw === "easy" || raw === "hard" ? raw : "normal") as Prefs[K];
     const v = Number(raw);
     return ((UI_SCALES as readonly number[]).includes(v) ? v : DEFAULTS.uiScale) as Prefs[K];
   } catch {

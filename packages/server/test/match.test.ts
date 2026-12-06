@@ -187,6 +187,16 @@ describe("戦闘の記録と続きから", () => {
     expect(r.match.submit(4, [], [])).toEqual(m.submit(4, [], []));
   });
 
+  it("期待挙動:AI の難易度は記録に残り、続きからも同じ難易度で同じに進む。標準は記録に書かない", () => {
+    const easy = new Match(bastogne, "us", 7, undefined, { aiLevel: "easy" });
+    easy.submit(1, [], []);
+    const rec = JSON.parse(JSON.stringify(easy.record()));
+    expect(rec.aiLevel).toBe("easy");
+    const r = Match.resume(bastogne, rec);
+    expect(r.match.submit(2, [], [])).toEqual(easy.submit(2, [], []));
+    expect(new Match(bastogne, "us", 7, undefined, { aiLevel: "normal" }).record().aiLevel).toBeUndefined();
+  });
+
   it("データが変わっていれば、そのことを知らせる(再生はする)", () => {
     const m = new Match(bastogne, "us", 7);
     m.submit(1, [], []);

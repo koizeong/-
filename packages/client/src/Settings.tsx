@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { audioSettings, onAudioSettings, playSfx, setAudioSettings, type AudioSettings } from "./audio.js";
-import { canScaleUi, UI_SCALES, usePref } from "./prefs.js";
+import { AI_LEVEL_NAMES, canScaleUi, UI_SCALES, usePref, type Prefs } from "./prefs.js";
 import { REPLAY_SPEEDS, type Game } from "./game.js";
 
 /**
@@ -107,11 +107,31 @@ export function SettingsPanel({ game }: { game?: Game }) {
             ))}
           </span>
         </div>
+        <AiLevelPicker />
+        <p className="muted">AI の難易度は新しく始める戦闘に効きます(続きからは始めたときの難易度)。</p>
         <label className="settings-row">
           <input type="checkbox" checked={confirmEnd} onChange={(e) => setConfirmEnd(e.target.checked)} data-testid="settings-confirm-end" />
           <span>ターン終了の前に、このターンに命令していない部隊の数を確かめる</span>
         </label>
       </section>
+    </div>
+  );
+}
+
+/** AI の難易度を選ぶ(新しく始める戦闘に効く)。作戦命令の出撃の欄と設定の画面に出す */
+export function AiLevelPicker({ compact }: { compact?: boolean }) {
+  const [level, setLevel] = usePref("aiLevel");
+  return (
+    <div className="settings-row ai-level" data-testid="ai-level">
+      <span>AI の難易度</span>
+      <span className="seg">
+        {(Object.keys(AI_LEVEL_NAMES) as Prefs["aiLevel"][]).map((k) => (
+          <button key={k} className={level === k ? "on" : ""} onClick={() => setLevel(k)} title={AI_LEVEL_NAMES[k].note} data-testid={`ai-level-${k}`}>
+            {AI_LEVEL_NAMES[k].name}
+          </button>
+        ))}
+      </span>
+      {!compact && <span className="muted">{AI_LEVEL_NAMES[level].note}</span>}
     </div>
   );
 }

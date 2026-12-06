@@ -232,6 +232,8 @@ export interface GameRecord {
   preset?: string;
   /** 出撃前の任務部隊の編成(海戦) */
   taskOrg?: TaskOrg;
+  /** AI の難易度(easy・hard。標準は書かない) */
+  aiLevel?: string;
 }
 
 /** 出撃前の任務部隊の編成:任務部隊ごとの戦隊(2つ以上)。書かなかった戦隊は独立。id はシナリオの任務部隊の ID を使ってよい */
@@ -497,7 +499,7 @@ export interface DevelopmentInfo {
 }
 
 export type ClientMessage =
-  | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg }
+  | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg; aiLevel?: "easy" | "normal" | "hard" }
   /** オンライン対戦:部屋を作る(陣営を選ぶ)・合言葉で入る(空いている陣営に座る)・鍵で戻る */
   /** players:部屋の人数(2〜4。揃ったら始まる)。commands:受け持つ指揮区分(省略は陣営の空いている指揮区分すべて) */
   | { type: "createRoom"; scenarioId: string; side: string; timeLimitSec: number; seed?: number; custom?: CustomStart; preset?: string; taskOrg?: TaskOrg; players?: number; commands?: string[] }
@@ -649,6 +651,9 @@ export const TaskOrgSchema = z.object({
   taskForces: z.array(z.object({ id: z.string().min(1).max(100).optional(), squadrons: z.array(z.string().min(1).max(100)).max(40) })).max(20),
 });
 
+/** AI の難易度(@brigade/ai の AI_LEVELS) */
+export const AiLevelSchema = z.enum(["easy", "normal", "hard"]);
+
 export const GameRecordSchema = z.object({
   version: z.literal(1),
   scenarioId: z.string().max(200),
@@ -660,6 +665,7 @@ export const GameRecordSchema = z.object({
   aiAuto: z.string().max(64).optional(),
   preset: z.string().max(64).optional(),
   taskOrg: TaskOrgSchema.optional(),
+  aiLevel: AiLevelSchema.optional(),
 });
 
 export const ClientMessageSchema = z.union([
@@ -673,6 +679,7 @@ export const ClientMessageSchema = z.union([
     aiAuto: z.string().max(64).optional(),
     preset: z.string().max(64).optional(),
     taskOrg: TaskOrgSchema.optional(),
+    aiLevel: AiLevelSchema.optional(),
   }),
   z.object({
     type: z.literal("createRoom"),

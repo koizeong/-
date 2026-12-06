@@ -4,6 +4,7 @@ import { bearing, estimateEnemyLoss, lineUpOrders, type HqCommand, type SeaOrder
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Connection } from "./net.js";
 import { playSfx } from "./audio.js";
+import { getPref } from "./prefs.js";
 import { setUnitNames } from "./names.js";
 import { putRoom, putSave } from "./saves.js";
 
@@ -467,7 +468,9 @@ export function useGame() {
           setS((p) => ({ ...p, error: p.online ? "サーバーとの接続が切れました。開始画面の「部屋に戻る」で戻れます" : "サーバーとの接続が切れました" }));
       });
       conn.current = c;
-      c.send("type" in join ? join : { type: "join", ...join });
+      // AI の難易度は設定のもの(続きからは記録の難易度)
+      const level = getPref("aiLevel");
+      c.send("type" in join ? join : { type: "join", ...join, ...(!join.resume && level !== "normal" ? { aiLevel: level } : {}) });
       previewSent.current.clear();
       setS({ ...fresh("connecting"), tutorial: tutorial ? { def: tutorial, step: 0 } : null });
     },

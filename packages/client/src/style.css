@@ -791,11 +791,12 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .settings-row > span:first-child { min-width: 5em; }
 .settings-row input[type="range"] { flex: 1; min-width: 140px; }
 .settings-val { width: 2.5em; text-align: right; font-variant-numeric: tabular-nums; }
-.settings .seg { display: inline-flex; gap: 0; }
-.settings .seg button { border-radius: 0; margin-left: -1px; }
-.settings .seg button:first-child { border-radius: 4px 0 0 4px; }
-.settings .seg button:last-child { border-radius: 0 4px 4px 0; }
-.settings .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.settings .seg, .ai-level .seg { display: inline-flex; gap: 0; }
+.settings .seg button, .ai-level .seg button { border-radius: 0; margin-left: -1px; }
+.settings .seg button:first-child, .ai-level .seg button:first-child { border-radius: 4px 0 0 4px; }
+.settings .seg button:last-child, .ai-level .seg button:last-child { border-radius: 0 4px 4px 0; }
+.settings .seg button.on, .ai-level .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ai-level { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 .settings-try button { margin: 2px 4px 2px 0; }
 .settings-modal { z-index: 2000; }
 .settings-modal .card { width: min(980px, 96vw); }
