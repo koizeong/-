@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- STRATAGEM 戦機の紋(自作):作戦地図の方位の星と、朱の菱形。文字は入れない(小さくても読める形) -->
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="#3b4a2e"/>
-  <rect x="5.5" y="5.5" width="53" height="53" rx="7" fill="none" stroke="#ece3cc" stroke-width="2"/>
-  <circle cx="32" cy="32" r="19" fill="none" stroke="#ece3cc" stroke-width="1.6" stroke-dasharray="3 2.2"/>
-  <path d="M32 8 L36.5 27.5 L56 32 L36.5 36.5 L32 56 L27.5 36.5 L8 32 L27.5 27.5 Z" fill="#ece3cc"/>
-  <path d="M32 8 L36.5 27.5 L32 32 Z M56 32 L36.5 36.5 L32 32 Z M32 56 L27.5 36.5 L32 32 Z M8 32 L27.5 27.5 L32 32 Z" fill="#c9b98f"/>
-  <path d="M32 23 L41 32 L32 41 L23 32 Z" fill="#b3261e" stroke="#ece3cc" stroke-width="1.4"/>
+  <!-- STRATAGEM 戦機の紋(自作):作戦図の前線の対峙。上は敵の朱の菱形、下は味方の青い歩兵の記号、間に前線の波線。文字は入れない -->
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#efe5cb"/>
+  <path d="M32 7 L44 19 L32 31 L20 19 Z" fill="#b3261e"/>
+  <path d="M6 36 q4.5 -5 9 0 t9 0 t9 0 t9 0 t9 0 t9 0" fill="none" stroke="#3b4a2e" stroke-width="2.4"/>
+  <rect x="17" y="43" width="30" height="15" fill="#2f5c9a"/>
+  <path d="M17 43 L47 58 M47 43 L17 58" stroke="#efe5cb" stroke-width="2"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#3b4a2e" stroke-width="3"/>
 </svg>
