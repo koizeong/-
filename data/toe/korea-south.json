@@ -17,15 +17,15 @@
         {
           "name": "連隊本部・本部中隊",
           "count": 1,
-          "personnel": 150,
+          "personnel": 130,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 90
+              "count": 75
             },
             {
               "item": "us-carbine",
-              "count": 50
+              "count": 45
             }
           ],
           "group": "連隊本部"
@@ -33,11 +33,11 @@
         {
           "name": "大隊本部中隊",
           "count": 3,
-          "personnel": 90,
+          "personnel": 70,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 60
+              "count": 42
             },
             {
               "item": "us-carbine",
@@ -128,6 +128,36 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "弾薬・工兵小隊(A&P)",
+          "count": 3,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 18
+            }
+          ],
+          "engineer": true,
+          "group": "大隊"
+        },
+        {
+          "name": "情報偵察小隊",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 15
+            },
+            {
+              "item": "us-carbine",
+              "count": 5
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "motor"
         }
       ],
       "symbol": {
@@ -166,15 +196,15 @@
         {
           "name": "大隊本部中隊",
           "count": 3,
-          "personnel": 120,
+          "personnel": 94,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 70
+              "count": 50
             },
             {
               "item": "us-carbine",
-              "count": 45
+              "count": 39
             },
             {
               "item": "us-bazooka35",
@@ -247,6 +277,24 @@
               "count": 4
             }
           ],
+          "group": "歩兵大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "弾薬・工兵小隊(A&P)",
+          "count": 3,
+          "personnel": 26,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 20
+            },
+            {
+              "item": "us-carbine",
+              "count": 6
+            }
+          ],
+          "engineer": true,
           "group": "歩兵大隊",
           "groupCount": 3
         },

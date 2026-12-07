@@ -289,11 +289,13 @@ describe("勝利条件のしきい値と戦力の振り分け", () => {
     const nearestObjective = (p: { x: number; y: number }) =>
       [...sc.ctx.scenario.objectives].sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0]!.id;
     const destOf = (id: string) => d.orders.find((o) => o.unitId === id)?.waypoints?.[0] ?? s.units.find((u) => u.id === id)!.pos;
-    // 機動の部隊(歩兵・機甲・駆逐戦車)だけを数える。工兵・対戦車の大隊は町の守りに残ってよい
-    const infantry = s.units.filter((u) => u.side === "us" && ["infantry", "armor", "tank_destroyer"].includes(u.branch));
+    // 機動の部隊(歩兵・機甲・駆逐戦車・捜索)を数える。工兵・対戦車の大隊は町の守りに残ってよい
+    const infantry = s.units.filter((u) => u.side === "us" && ["infantry", "armor", "tank_destroyer", "recon"].includes(u.branch));
     const targets = infantry.map((u) => nearestObjective(destOf(u.id)));
     expect(new Set(targets).size).toBeGreaterThanOrEqual(4);
-    expect(targets.filter((t) => t === center.id).length).toBeLessThanOrEqual(infantry.length / 2);
+    // 6割まで:師団直轄の工兵・捜索(第10機甲師団の機甲工兵大隊・騎兵偵察大隊。tools/scenarios/divisional_troops.py)を足してから、
+    // 周辺の目標の一部へはこの2つが出て、落下傘歩兵は町に残るようになった(9のうち5)
+    expect(targets.filter((t) => t === center.id).length).toBeLessThanOrEqual(infantry.length * 0.6);
   });
 });
 

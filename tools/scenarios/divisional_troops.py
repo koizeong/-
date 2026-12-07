@@ -1,0 +1,344 @@
+"""
+史実の作戦の師団に、師団直轄の工兵大隊と捜索(騎兵・偵察)部隊を置く(ユーザー判断 2026-12。docs/research/divisional-troops.md)。
+
+- 師団の見分け:部隊の名前の「第N…師団」「第N戦車軍団」など、なければいちばん近い上級部隊の名前。名前のない有名な師団(GD・LAH ほか)は KNOWN
+- 師団の中(上級部隊の木の下と、名前で同じ師団の部隊)に工兵の兵科・捜索の兵科の部隊があれば足さない
+- 編制表は国・師団の種類・年で選ぶ(choose)。史実にない組み合わせ(米の空挺師団・1918年の米の師団の捜索、日本の1944年の師団の捜索など)は置かない
+- 置き場所は、その師団の始めからいる部隊の真ん中から、敵の真ん中と反対の向きへ 1.5km(後方)。陸でない升目は避ける。
+  師団の部隊がみな増援なら同じ入口から1ターン後の増援、みな空挺降下なら同じターンの空挺降下にする
+- 位置・名前(部隊番号)は史実を確かめていない(TODO(要裏取り))。各調査メモの戦闘序列で確かめたら build スクリプトで上書きする
+
+各 build スクリプトから national_toes.apply を通して呼ばれる。単独で動かすと data/scenarios の JSON に直接足す(足してあれば何もしない)。
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+_TOES: dict | None = None
+
+
+def _toes():
+    global _TOES
+    if _TOES is None:
+        _TOES = {}
+        for f in sorted((ROOT / "data/toe").glob("*.json")):
+            for k, v in json.loads(f.read_text())["toes"].items():
+                _TOES[k] = v
+    return _TOES
+
+
+# 番号のない師団(部隊・上級部隊の名前に含まれる文字 → 師団の呼び名)
+KNOWN = [
+    ("GD", "グロースドイッチュラント師団"),
+    ("LAH", "ライプシュタンダルテ"),
+    ("ライプシュタンダルテ", "ライプシュタンダルテ"),
+    ("ダス・ライヒ", "ダス・ライヒ"),
+    ("トーテンコップ", "トーテンコップ"),
+    ("装甲教導師団", "装甲教導師団"),
+    ("近衛機甲師団", "近衛機甲師団"),
+    ("アリエテ", "アリエテ装甲師団"),
+    ("トリエステ", "トリエステ自動車化師団"),
+]
+DIV_RE = re.compile(r"(第\d+[^\s()()の、・]*?(?:師団|師|戦車軍団|機械化軍団))")
+NATION_PREFIX = [("usmc", "usmc"), ("us", "us"), ("uk", "uk"), ("de", "de"), ("su", "su"), ("jp", "jp"), ("fr", "fr"), ("it", "it"), ("cn", "cn"), ("kp", "kp"), ("rok", "rok"), ("tr", "tr"), ("kmc", "rok")]
+# 陸の部隊を置けない地形(名前に含む文字)
+WET = ("sea", "river", "lake", "ocean", "tidal", "flat", "swamp", "marsh", "cliff")
+
+
+def division_of(name: str | None) -> str | None:
+    if not name:
+        return None
+    for s, key in KNOWN:
+        if s in name:
+            return key
+    m = DIV_RE.search(name)
+    return m.group(1) if m else None
+
+
+def _nation(toe_id: str) -> str | None:
+    head = re.split(r"[-_]", toe_id)[0]
+    for p, n in NATION_PREFIX:
+        if head == p:
+            return n
+    return None
+
+
+def _kind(key: str, nation: str) -> str:
+    if any(s in key for s in ("空挺", "降下猟兵", "落下傘")):
+        return "airborne"
+    if "海兵" in key or nation == "usmc":
+        return "marine"
+    if any(s in key for s in ("機甲", "装甲", "戦車", "機械化", "LAH", "ライプシュタンダルテ", "ダス・ライヒ", "トーテンコップ", "グロースドイッチュラント")):
+        return "armored"
+    if "自動車化" in key:
+        return "motorized"
+    return "infantry"
+
+
+def choose(nation: str, kind: str, year: int) -> tuple[str | None, str | None]:
+    """(工兵, 捜索) の編制表。None は置かない(史実にない・確かめていない)"""
+    if nation in ("us", "usmc", "rok"):
+        if year <= 1918:
+            return "us-eng-regt-1918", None  # AEF の師団には師団の騎兵がない
+        if kind == "marine" or nation == "usmc":
+            return "usmc-eng-bn-1944", "usmc-recon-coy-1944"
+        if kind == "airborne":
+            return "us-ab-eng-bn-1944", None  # 米の空挺師団の定数に捜索の部隊はない
+        if kind == "armored":
+            return "us-aeb-1944", "us-cav-recon-sqdn-1944"
+        return "us-ecb-1944", ("us-recon-coy-1950" if year >= 1950 else "us-cav-recon-troop")
+    if nation == "de":
+        if year <= 1918:
+            return "de-pi-bn-1918", "de-kav-esk-1918"
+        eng = "de-pi-bn-1940" if year <= 1943 else "de-pi-bn-1944"
+        if kind == "airborne":
+            return eng, None  # 降下猟兵師団の捜索は TODO(要裏取り)
+        if kind in ("armored", "motorized"):
+            return eng, "de-aa-1940" if year <= 1941 else "de-aa-1942" if year <= 1943 else "de-pz-aa-1944"
+        return eng, "de-aa-id-1940" if year <= 1943 else "de-fus-bn-1944"
+    if nation == "uk":
+        if kind == "airborne":
+            return "uk-ab-eng-sqn-1944", "uk-ab-recon-sqn-1944"
+        eng = "uk-re-fd-coys-1941" if year <= 1942 else "uk-re-fd-coys-1944"
+        if kind == "armored":
+            return eng, "uk-ac-regt-1944" if year >= 1944 else "uk-recce-regt-1941"
+        return eng, "uk-recce-regt-1941" if year <= 1942 else "uk-recce-regt-1944"
+    if nation == "su":
+        y = "1941" if year <= 1941 else "1942"
+        if kind == "armored":
+            return f"su-sap-bn-{y}", f"su-moto-bn-{y}"
+        return f"su-sap-bn-{y}", "su-recon-bn-1941" if year <= 1941 else "su-recon-coy-1942"
+    if nation == "jp":
+        return ("jp-eng-regt-1941", "jp-recon-regt-1941") if year <= 1942 else ("jp-eng-bn-1944", None)
+    if nation == "fr":
+        return "fr-genie-bn-1940", "fr-grdi-1940" if year >= 1939 else None
+    if nation == "it":
+        return "it-genio-bn-1940", "it-recon-1942"
+    if nation == "cn":
+        return "cn-eng-bn-1950", "cn-recon-coy-1950"
+    return None, None
+
+
+def _year(scenario) -> int:
+    t = scenario.get("time") or {}
+    m = re.match(r"(\d{4})", str(t.get("startDate") or scenario.get("id", "")))
+    if m:
+        return int(m.group(1))
+    m = re.search(r"(\d{4})", scenario.get("id", ""))
+    return int(m.group(1)) if m else 1944
+
+
+def _land(toe_id):
+    t = _toes().get(toe_id) or {}
+    return not (t.get("ship") or t.get("air") or t.get("naval"))
+
+
+class _Terrain:
+    def __init__(self, scenario):
+        m = scenario["map"]
+        self.cell = m["cellSizeM"]
+        self.rows = m["rows"]
+        self.legend = m["legend"]
+        self.h = len(self.rows)
+        self.w = len(self.rows[0]) if self.rows else 0
+
+    def ok(self, c, r):
+        if not (0 <= r < self.h and 0 <= c < self.w):
+            return False
+        # 地図の rows は北の行から書き、升目の行は南から数える(sim-core の terrain.ts)
+        name = self.legend.get(self.rows[self.h - 1 - r][c], "plain")
+        return not any(s in name for s in WET)
+
+    def place(self, x, y, taken):
+        c0, r0 = int(x // self.cell), int(y // self.cell)
+        c0 = min(max(c0, 1), self.w - 2)
+        r0 = min(max(r0, 1), self.h - 2)
+        best = None
+        for rad in range(0, 40):
+            for dc in range(-rad, rad + 1):
+                for dr in range(-rad, rad + 1):
+                    if max(abs(dc), abs(dr)) != rad:
+                        continue
+                    c, r = c0 + dc, r0 + dr
+                    if not self.ok(c, r) or (c, r) in taken:
+                        continue
+                    d = dc * dc + dr * dr
+                    if best is None or d < best[0]:
+                        best = (d, c, r)
+            if best:
+                break
+        if not best:
+            return None
+        taken.add((best[1], best[2]))
+        return (best[1] * self.cell + self.cell / 2, best[2] * self.cell + self.cell / 2)
+
+
+def _short(toe_id):
+    return _toes()[toe_id]["name"].split("(")[0]
+
+
+def apply(scenario):
+    sid = scenario.get("id", "")
+    if sid.startswith("test") or "rules" not in scenario or not scenario.get("map"):
+        return scenario
+    packs = scenario.get("packs", {})
+    rules_pack = packs.get("rules") if isinstance(packs, dict) else None
+    if rules_pack and rules_pack != "ww1-korea":
+        return scenario  # ナポレオン戦争・中世は工兵の決まりがない
+    toes = _toes()
+    rules = scenario["rules"]
+    start = list(scenario["units"])
+    reinf = list(rules.get("reinforcements", []))
+    air = list(rules.get("airborne", []))
+    every = start + reinf + air
+    if not any(_land(u["toe"]) for u in every):
+        return scenario
+    forms = scenario.get("formations") or {}
+    parent = {k: f.get("parent") for k, f in forms.items()}
+    form_of = {}
+    for k, f in forms.items():
+        for uid in f["units"]:
+            form_of[uid] = k
+
+    def ancestors(fid):
+        while fid:
+            yield fid
+            fid = parent.get(fid)
+
+    # 部隊 → 師団の呼び名と、師団の上級部隊
+    groups: dict[str, dict] = {}
+    for u in every:
+        if not _land(u["toe"]):
+            continue
+        key = division_of(u.get("name"))
+        fdiv = None
+        for fid in ancestors(form_of.get(u["id"])):
+            k2 = division_of(forms[fid]["name"])
+            if k2:
+                fdiv = fid
+                key = key or k2
+                break
+        if not key:
+            continue
+        key = re.sub(r"^(米|英|独|ソ|仏|伊|韓国|日本)", "", key)
+        g = groups.setdefault(key, {"units": [], "form": None})
+        g["units"].append(u)
+        if fdiv and g["form"] is None:
+            g["form"] = fdiv
+    if not groups:
+        return scenario
+    year = _year(scenario)
+    terrain = _Terrain(scenario)
+    taken = {(int(u["x"] // terrain.cell), int(u["y"] // terrain.cell)) for u in start + reinf if "x" in u}
+    ids = {u["id"] for u in every}
+    side_nation = {s["id"]: s.get("nation") for s in scenario.get("sides", [])}
+
+    def centroid(us):
+        us = [u for u in us if "x" in u]
+        if not us:
+            return None
+        return (sum(u["x"] for u in us) / len(us), sum(u["y"] for u in us) / len(us))
+
+    added = []
+    for key, g in groups.items():
+        us = g["units"]
+        side = us[0]["side"]
+        branches = {(toes.get(u["toe"]) or {}).get("branch") for u in us}
+        # 国は歩兵の部隊から(配属の戦車・砲兵はほかの国のこともある。カンティニーの仏の戦車と砲兵)
+        inf = [u for u in us if (toes.get(u["toe"]) or {}).get("branch") == "infantry"] or us
+        nats = [n for n in (_nation(u["toe"]) for u in inf) if n]
+        nation = max(set(nats), key=nats.count) if nats else side_nation.get(side)
+        if not nation:
+            continue
+        kind = _kind(key, nation)
+        eng, rec = choose(nation, kind, year)
+        if nation == "fr" and kind == "armored" and "予備機甲" in key:
+            rec = None  # 予備機甲師団(DCR)には捜索の部隊がない
+        if nation == "fr" and "騎兵師団" in key:
+            rec = None  # 軽騎兵師団(DLC)はそれ自体が騎兵
+        want = []
+        if eng and "engineer" not in branches and eng in toes:
+            want.append(("eng", eng))
+        if rec and "recon" not in branches and rec in toes:
+            want.append(("rec", rec))
+        if not want:
+            continue
+        g_start = [u for u in us if u in start]
+        base_id = g["form"] or us[0]["id"]
+        for n, (tag, toe_id) in enumerate(want):
+            uid = f"{base_id}-div-{tag}"
+            if uid in ids:
+                continue
+            name = f"{key} {_short(toe_id)}"
+            training = us[0].get("training")
+            extra = {"training": training} if training else {}
+            if g_start:
+                own = centroid(g_start)
+                enemy = centroid([u for u in start if u["side"] != side and _land(u["toe"])])
+                if enemy:
+                    dx, dy = own[0] - enemy[0], own[1] - enemy[1]
+                    d = math.hypot(dx, dy) or 1
+                    dx, dy = dx / d, dy / d
+                else:
+                    dx, dy = 0, 0
+                # 後ろへ 1.5km、2つ目は横へ 1km ずらす
+                x = own[0] + dx * 1500 + (-dy) * 1000 * n
+                y = own[1] + dy * 1500 + dx * 1000 * n
+                p = terrain.place(x, y, taken)
+                if not p:
+                    continue
+                u = {"id": uid, "side": side, "toe": toe_id, "x": p[0], "y": p[1], "facing": g_start[0]["facing"], "formation": g_start[0].get("formation", "deployed"), **extra, "name": name}
+                scenario["units"].append(u)
+            elif all(u in air for u in us):
+                a0 = us[0]
+                u = {"id": uid, "side": side, "toe": toe_id, "availableFromTurn": a0.get("availableFromTurn", 1), "name": name, **extra}
+                rules["airborne"].append(u)
+            else:
+                r0 = min((u for u in us if u in reinf), key=lambda u: u.get("turn", 0))
+                u = {k: v for k, v in r0.items() if k in ("side", "x", "y", "facing", "turn")}
+                u.update({"id": uid, "toe": toe_id, "formation": "column", "turn": r0.get("turn", 1) + 1, "name": name, **extra})
+                rules["reinforcements"].append(u)
+            ids.add(uid)
+            fid = g["form"] or form_of.get(us[0]["id"])
+            if fid:
+                forms[fid]["units"].append(uid)
+            added.append((uid, tag, toe_id))
+    if added:
+        nt = __import__("national_toes")
+        pack_of = nt._toe_pack()
+        needed = []
+        # 編成の選択:汎用の編成と、自分のパックを持つ編成(米独1944年の史実の編成など)では汎用の工兵大隊・捜索大隊
+        for pid, pr in (scenario.get("presets") or {}).items():
+            plist = (pr.get("packs") or {}).get("toe")
+            for uid, tag, t in added:
+                if pid == "generic" or (plist is not None and pack_of.get(t) not in plist):
+                    pr.setdefault("units", {})[uid] = "engineer_battalion" if tag == "eng" else "recon_squadron"
+        for _, _, t in added:
+            p = pack_of.get(t)
+            if p and p not in needed:
+                needed.append(p)
+        nt._add_packs(scenario["packs"], needed)
+    return scenario
+
+
+def main():
+    for f in sorted((ROOT / "data/scenarios").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        before = json.dumps(d, ensure_ascii=False)
+        apply(d)
+        after = json.dumps(d, ensure_ascii=False)
+        if after != before:
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f.name)
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    main()

@@ -868,6 +868,54 @@
         "strength": 0.7,
         "turn": 19,
         "name": "第2SS装甲軍団の戦車(第9・第10SS の一部)"
+      },
+      {
+        "side": "br",
+        "x": 30200,
+        "y": 39400,
+        "facing": 180,
+        "turn": 9,
+        "id": "br-7ad-div-eng",
+        "toe": "uk-re-fd-coys-1944",
+        "formation": "column",
+        "name": "第7機甲師団 師団工兵",
+        "training": "veteran"
+      },
+      {
+        "side": "br",
+        "x": 30200,
+        "y": 39400,
+        "facing": 180,
+        "turn": 9,
+        "id": "br-7ad-div-rec",
+        "toe": "uk-ac-regt-1944",
+        "formation": "column",
+        "name": "第7機甲師団 機甲車連隊",
+        "training": "veteran"
+      },
+      {
+        "side": "de",
+        "x": 59800,
+        "y": 23800,
+        "facing": 270,
+        "turn": 14,
+        "id": "de-12ss-kg-div-eng",
+        "toe": "de-pi-bn-1944",
+        "formation": "column",
+        "name": "第12SS装甲師団 工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "de",
+        "x": 59800,
+        "y": 23800,
+        "facing": 270,
+        "turn": 14,
+        "id": "de-12ss-kg-div-rec",
+        "toe": "de-pz-aa-1944",
+        "formation": "column",
+        "name": "第12SS装甲師団 装甲偵察大隊",
+        "training": "veteran"
       }
     ],
     "airForces": [
@@ -1510,6 +1558,204 @@
       "facing": 0,
       "formation": "deployed",
       "name": "第1SS装甲軍団砲兵"
+    },
+    {
+      "id": "br-11ad-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 33400.0,
+      "y": 35000.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第11機甲師団 師団工兵"
+    },
+    {
+      "id": "br-11ad-div-rec",
+      "side": "br",
+      "toe": "uk-ac-regt-1944",
+      "x": 31800.0,
+      "y": 35000.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第11機甲師団 機甲車連隊"
+    },
+    {
+      "id": "br-gds-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 31000.0,
+      "y": 38200.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "green",
+      "name": "近衛機甲師団 師団工兵"
+    },
+    {
+      "id": "br-gds-div-rec",
+      "side": "br",
+      "toe": "uk-ac-regt-1944",
+      "x": 30200.0,
+      "y": 38200.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "green",
+      "name": "近衛機甲師団 機甲車連隊"
+    },
+    {
+      "id": "br-3id-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 33000.0,
+      "y": 33800.0,
+      "facing": 150,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第3歩兵師団 師団工兵"
+    },
+    {
+      "id": "br-3id-div-rec",
+      "side": "br",
+      "toe": "uk-recce-regt-1944",
+      "x": 31800.0,
+      "y": 33800.0,
+      "facing": 150,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第3歩兵師団 偵察連隊"
+    },
+    {
+      "id": "br-2cdn-4-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 22600.0,
+      "y": 30600.0,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 師団工兵"
+    },
+    {
+      "id": "br-2cdn-4-div-rec",
+      "side": "br",
+      "toe": "uk-recce-regt-1944",
+      "x": 22200.0,
+      "y": 29400.0,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 偵察連隊"
+    },
+    {
+      "id": "de-21pzd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 34600.0,
+      "y": 25400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第21装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-21pzd-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 35400.0,
+      "y": 25800.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第21装甲師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-16lfd-a-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 32600.0,
+      "y": 28200.0,
+      "facing": 20,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第16空軍野戦師団 工兵大隊"
+    },
+    {
+      "id": "de-16lfd-a-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 33800.0,
+      "y": 28600.0,
+      "facing": 20,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第16空軍野戦師団 フュージリア大隊"
+    },
+    {
+      "id": "de-346-a-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 40200.0,
+      "y": 30600.0,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第346歩兵師団 工兵大隊"
+    },
+    {
+      "id": "de-346-a-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 40600.0,
+      "y": 31400.0,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第346歩兵師団 フュージリア大隊"
+    },
+    {
+      "id": "de-lah-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 30600.0,
+      "y": 19000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1SS装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-lah-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 31400.0,
+      "y": 19000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1SS装甲師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-272id-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 25800.0,
+      "y": 22600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第272歩兵師団 工兵大隊"
+    },
+    {
+      "id": "de-272id-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 26600.0,
+      "y": 22200.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第272歩兵師団 フュージリア大隊"
     }
   ],
   "depots": [
@@ -1575,7 +1821,9 @@
         "br-11ad-159",
         "br-11ad-arty",
         "br-11ad-2ny",
-        "br-11ad-at"
+        "br-11ad-at",
+        "br-11ad-div-eng",
+        "br-11ad-div-rec"
       ]
     },
     "br-gds": {
@@ -1589,7 +1837,9 @@
         "br-gds-32",
         "br-gds-arty",
         "br-gds-2wg",
-        "br-gds-at"
+        "br-gds-at",
+        "br-gds-div-eng",
+        "br-gds-div-rec"
       ]
     },
     "br-7ad": {
@@ -1603,7 +1853,9 @@
         "br-7ad-131",
         "br-7ad-arty",
         "br-7ad-8h",
-        "br-7ad-at"
+        "br-7ad-at",
+        "br-7ad-div-eng",
+        "br-7ad-div-rec"
       ]
     },
     "br-3id": {
@@ -1615,7 +1867,9 @@
         "br-3id-9",
         "br-3id-185",
         "br-51-153",
-        "br-3id-arty"
+        "br-3id-arty",
+        "br-3id-div-eng",
+        "br-3id-div-rec"
       ]
     },
     "br-cdn": {
@@ -1629,7 +1883,9 @@
         "br-2cdn-5",
         "br-2cdn-6",
         "br-2cab",
-        "br-cdn-arty"
+        "br-cdn-arty",
+        "br-2cdn-4-div-eng",
+        "br-2cdn-4-div-rec"
       ]
     },
     "de-pgw": {
@@ -1653,7 +1909,9 @@
         "de-21-pz22",
         "de-503",
         "de-21-stug200",
-        "de-21-arty"
+        "de-21-arty",
+        "de-21pzd-div-eng",
+        "de-21pzd-div-rec"
       ]
     },
     "de-lah": {
@@ -1666,7 +1924,9 @@
         "de-lah-pzg2",
         "de-lah-arty",
         "de-lah-stug",
-        "de-ridge-flak"
+        "de-ridge-flak",
+        "de-lah-div-eng",
+        "de-lah-div-rec"
       ]
     },
     "de-272id": {
@@ -1677,7 +1937,9 @@
         "de-272-a",
         "de-272-b",
         "de-272-c",
-        "de-1ssk-arty"
+        "de-1ssk-arty",
+        "de-272id-div-eng",
+        "de-272id-div-rec"
       ]
     },
     "de-86k": {
@@ -1690,7 +1952,11 @@
         "de-346-a",
         "de-346-b",
         "de-cagny-flak",
-        "de-86-arty"
+        "de-86-arty",
+        "de-16lfd-a-div-eng",
+        "de-16lfd-a-div-rec",
+        "de-346-a-div-eng",
+        "de-346-a-div-rec"
       ]
     },
     "de-ss-res": {
@@ -1700,7 +1966,9 @@
       "units": [
         "de-12ss-kg",
         "de-12ss-pz",
-        "de-2ss-pz"
+        "de-2ss-pz",
+        "de-12ss-kg-div-eng",
+        "de-12ss-kg-div-rec"
       ]
     }
   },

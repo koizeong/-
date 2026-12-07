@@ -275,6 +275,13 @@ def _add_packs(packs, needed):
 
 
 def apply(scenario):
+    _apply(scenario)
+    # 師団直轄の工兵・捜索(ユーザー判断 2026-12。tools/scenarios/divisional_troops.py)
+    __import__("divisional_troops").apply(scenario)
+    return scenario
+
+
+def _apply(scenario):
     spec = SCENARIOS.get(scenario.get("id"))
     if not spec:
         return scenario

@@ -444,6 +444,28 @@
         "x": 23875,
         "y": 16375,
         "facing": 240
+      },
+      {
+        "turn": 41,
+        "side": "de",
+        "x": 23875,
+        "y": 17875,
+        "facing": 240,
+        "id": "de-11pz-div-eng",
+        "toe": "de-pi-bn-1944",
+        "formation": "column",
+        "name": "第11装甲師団 工兵大隊"
+      },
+      {
+        "turn": 41,
+        "side": "de",
+        "x": 23875,
+        "y": 17875,
+        "facing": 240,
+        "id": "de-11pz-div-rec",
+        "toe": "de-pz-aa-1944",
+        "formation": "column",
+        "name": "第11装甲師団 装甲偵察大隊"
       }
     ],
     "airForces": [
@@ -588,6 +610,17 @@
       "facing": 330,
       "formation": "column",
       "training": "green"
+    },
+    {
+      "id": "us-4ad-cca-div-eng",
+      "side": "us",
+      "toe": "us-aeb-1944",
+      "x": 8875.0,
+      "y": 14625.0,
+      "facing": 120,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第4機甲師団 機甲工兵大隊"
     }
   ],
   "depots": [
@@ -641,7 +674,10 @@
         "de-11pz-kg": "de_panzer_regiment_1944",
         "de-11pz-pgr": "de_panzergrenadier_regiment_1944",
         "us-cca-arty": "artillery_group",
-        "us-25-cav": "recon_squadron"
+        "us-25-cav": "recon_squadron",
+        "us-4ad-cca-div-eng": "engineer_battalion",
+        "de-11pz-div-eng": "engineer_battalion",
+        "de-11pz-div-rec": "recon_squadron"
       }
     },
     "generic": {
@@ -659,7 +695,10 @@
         "de-111-pz": "panzer_regiment",
         "de-111-pgr": "panzergrenadier_regiment",
         "de-11pz-kg": "panzer_regiment",
-        "de-11pz-pgr": "panzergrenadier_regiment"
+        "de-11pz-pgr": "panzergrenadier_regiment",
+        "us-4ad-cca-div-eng": "engineer_battalion",
+        "de-11pz-div-eng": "engineer_battalion",
+        "de-11pz-div-rec": "recon_squadron"
       }
     }
   },
@@ -685,7 +724,8 @@
         "us-cca-hunter",
         "us-cca-abrams",
         "us-704-td",
-        "us-cca-arty"
+        "us-cca-arty",
+        "us-4ad-cca-div-eng"
       ]
     },
     "de-5pza": {
@@ -717,7 +757,9 @@
       "parent": "de-5pza",
       "units": [
         "de-11pz-kg",
-        "de-11pz-pgr"
+        "de-11pz-pgr",
+        "de-11pz-div-eng",
+        "de-11pz-div-rec"
       ]
     }
   },

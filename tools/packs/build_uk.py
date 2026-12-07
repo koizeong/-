@@ -486,4 +486,45 @@ for _t in ["uk-inf-bn-1941", "uk-inf-bn-1944", "uk-inf-bde-1944", "uk-inf-bde-19
 for _t in ["uk-inf-bn-1918", "uk-mg-bn-1918", "uk-inf-bde-1918"]:
     P.support(_t, trains="horse")
 
+
+# 大隊の中の工兵小隊とキャリア小隊(ユーザー判断 2026-12、docs/research/divisional-troops.md の1)。
+# 英の歩兵大隊の支援中隊(1941年に「本部中隊」から分けた)は迫撃砲・キャリア・対戦車・工兵の小隊。キャリア小隊は大隊の偵察と機動の予備
+# (中:WW2Talk『British Infantry Battalion 1944』・bayonetstrength.uk)。キャリア小隊を偵察の要素(車両)にする。
+for _t in ["uk-inf-bn-1944", "uk-inf-bde-1944"]:
+    next(e for e in P.T[_t]["elements"] if e["name"] == "キャリア小隊")["recon"] = "motor"
+# 1941〜42年の大隊は本部中隊にまとめて書いていたので、工兵小隊(約22)とキャリア小隊(約40・キャリア10)を分ける。人員は TODO(要裏取り):War Establishment II/233/1(1941)
+for _t, _n in [("uk-inf-bn-1941", 1), ("uk-inf-bde-1942", 3)]:
+    _g = "大隊本部" if _n == 1 else "大隊"
+    P.organic(_t, "工兵小隊", _n, 22, [("uk-smle", 20)], _g, engineer=True, carve="大隊本部・本部中隊")
+    P.organic(_t, "キャリア小隊", _n, 40, [("uk-smle", 30), ("uk-bren", 0), ("uk-carrier", 10)], _g, recon="motor", carve="大隊本部・本部中隊")
+# 自動車化大隊(1942)の大隊本部のキャリアを偵察の要素に(自動車化大隊の偵察小隊。人員は TODO(要裏取り))
+next(e for e in P.T["uk-motor-bde-1942"]["elements"] if e["name"] == "大隊本部")["recon"] = "motor"
+
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("uk-re-fd-coys-1944", "師団工兵(野戦中隊3・野戦工兵廠・英1944)", "engineer_battalion", [
+    el("師団工兵本部", 1, 40, [("uk-no4", 30)], "本部"),
+    el("野戦中隊", 3, 250, [("uk-no4", 220), ("uk-sten", 20), ("uk-bren", 6), ("uk-piat", 3)], "野戦中隊"),
+    el("野戦工兵廠中隊", 1, 150, [("uk-no4", 130), ("uk-truck", 20)], "直轄"),
+])
+toe("uk-re-fd-coys-1941", "師団工兵(野戦中隊3・野戦工兵廠・英1940〜42)", "engineer_battalion", [
+    el("師団工兵本部", 1, 40, [("uk-smle", 30)], "本部"),
+    el("野戦中隊", 3, 250, [("uk-smle", 230), ("uk-thompson", 6), ("uk-bren", 6), ("uk-boys", 3)], "野戦中隊"),
+    el("野戦工兵廠中隊", 1, 150, [("uk-smle", 130), ("uk-truck", 20)], "直轄"),
+])
+toe("uk-recce-regt-1944", "偵察連隊(歩兵師団・英1944)", "recon_squadron", [
+    el("連隊本部", 1, 80, [("uk-no4", 60), ("uk-dingo", 3)], "連隊本部"),
+    {**el("偵察中隊", 3, 150, [("uk-no4", 80), ("uk-sten", 30), ("uk-bren", 10), ("uk-piat", 3), ("uk-carrier", 13), ("uk-daimler-ac", 3), ("uk-dingo", 3)], "中隊"), "recon": "motor"},
+], echelon="regiment")
+toe("uk-recce-regt-1941", "師団騎兵・偵察連隊(英1940〜42)", "recon_squadron", [
+    el("連隊本部", 1, 80, [("uk-smle", 60)], "連隊本部"),
+    {**el("偵察中隊", 3, 140, [("uk-smle", 100), ("uk-thompson", 10), ("uk-bren", 10), ("uk-boys", 3), ("uk-carrier", 13)], "中隊"), "recon": "motor"},
+], echelon="regiment")
+toe("uk-ab-eng-sqn-1944", "空挺工兵(落下傘中隊・英1944)", "engineer_battalion", [
+    el("本部", 1, 30, [("uk-no4", 20), ("uk-sten", 10)], "本部"),
+    el("落下傘工兵中隊", 2, 140, [("uk-no4", 100), ("uk-sten", 30), ("uk-bren", 4), ("uk-piat", 2)], "中隊"),
+], modifiers=["airborne"])
+
 P.write(W_NOTES, T_NOTES)

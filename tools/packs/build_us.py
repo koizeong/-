@@ -598,4 +598,48 @@ for _t in ["us-armd-inf-bn-1944", "us-inf-bn-1950", "us-regt-troops-1950"]:
 # 1918年の米派遣軍の連隊の段列は馬(TODO(要裏取り):AEF の歩兵連隊の補給中隊の馬車。出典候補 Order of Battle of the US Land Forces in the World War)
 P.support("us-ir-1918", trains="horse")
 
+
+# 連隊・大隊の中の工兵の小隊(ユーザー判断 2026-12、docs/research/divisional-troops.md の1)。今までは本部中隊の人員に数えていて印がなかったので、
+# 本部中隊から分けて印を付ける(合計の人員は変えない)。
+# 歩兵大隊の本部中隊の弾薬・工兵小隊(A&P 小隊。将校1・兵約25。地雷の敷設・啓開・簡単な築城):T/O&E 7-16(1944)の大隊本部中隊。中(Tactical Notebook・FM 7-20)。
+# 人員の内訳は TODO(要裏取り):T/O&E 7-16 26 Feb 1944
+for _t in ["us-ir-1944", "us-ir-1950"]:
+    P.organic(_t, "弾薬・工兵小隊(A&P)", 3, 26, [("us-m1", 20), ("us-carbine", 6)], "大隊", engineer=True, carve="大隊本部中隊(対戦車小隊を含む)" if _t == "us-ir-1944" else "大隊本部中隊")
+P.organic("us-inf-bn-1950", "弾薬・工兵小隊(A&P)", 1, 26, [("us-m1", 20), ("us-carbine", 6)], "大隊", engineer=True, carve="大隊本部中隊")
+# 1918年の歩兵連隊の本部中隊の工兵小隊(pioneer platoon)。中(1918年の T/O の本部中隊=工兵小隊・37mm 砲小隊・ストークス迫撃砲小隊)。人員は TODO(要裏取り):Order of Battle of the U.S. Land Forces in the World War
+P.organic("us-ir-1918", "工兵小隊(本部中隊)", 1, 50, [("us-m1917", 50)], "連隊本部", engineer=True, carve="連隊本部・本部中隊")
+# 空挺歩兵連隊の連隊本部中隊の爆破小隊(3個分隊。第506連隊の「汚れた13人」は爆破小隊の第1分隊)。人員は TODO(要裏取り):T/O&E 7-31(1944)
+P.organic("us-pir-1944", "爆破小隊(連隊本部中隊)", 1, 40, [("us-m1", 30), ("us-carbine", 6), ("us-thompson", 4)], "連隊本部", engineer=True, carve="連隊本部・本部中隊・勤務中隊")
+# 1950年の海兵大隊の武器中隊の突撃小隊(3.5インチ ロケット発射器・火炎放射器・爆薬)。中(Korean War の海兵大隊の T/O)。人員は TODO(要裏取り):USMC T/O K-1(1950)
+P.organic("usmc-bn-1950", "突撃小隊(武器中隊)", 1, 40, [("us-m1", 28), ("us-carbine", 6), ("us-bazooka35", 6)], "大隊", engineer=True, carve="武器中隊")
+
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("us-aeb-1944", "機甲工兵大隊(米1944)", "engineer_battalion", [
+    el("大隊本部・本部付勤務中隊", 1, 200, [("us-m1", 120), ("us-carbine", 60), ("us-m2hb", 6), ("us-m3ht", 6)], "大隊本部"),
+    el("機甲工兵中隊", 3, 180, [("us-m1", 140), ("us-carbine", 30), ("us-bazooka", 9), ("us-m1919a4", 6), ("us-m2hb", 3), ("us-m3ht", 5)], "大隊"),
+])
+toe("us-ab-eng-bn-1944", "空挺工兵大隊(米1944)", "engineer_battalion", [
+    el("大隊本部・本部中隊", 1, 80, [("us-m1", 50), ("us-carbine", 25), ("us-m1919a4", 2)], "大隊本部"),
+    el("空挺工兵中隊", 3, 130, [("us-m1", 100), ("us-carbine", 25), ("us-bazooka", 4), ("us-m1919a4", 2)], "大隊"),
+], modifiers=["airborne"])
+toe("us-eng-regt-1918", "工兵連隊(米1918)", "engineer_battalion", [
+    el("連隊本部・本部中隊", 1, 100, [("us-m1917", 90)], "連隊本部"),
+    el("工兵中隊", 6, 250, [("us-m1917", 240), ("us-chauchat", 4)], "大隊"),
+], echelon="regiment")
+toe("us-recon-coy-1950", "偵察中隊(米1950)", "recon_squadron", [
+    el("中隊本部", 1, 40, [("us-carbine", 30), ("us-jeep", 4)], "中隊本部"),
+    {**el("偵察小隊", 3, 35, [("us-carbine", 20), ("us-m1", 10), ("us-m1919a4", 2), ("us-mortar60", 1), ("us-jeep", 5)], "中隊"), "recon": "motor"},
+], echelon="company")
+toe("usmc-eng-bn-1944", "海兵工兵大隊(米1942〜50)", "engineer_battalion", [
+    el("大隊本部・本部中隊", 1, 150, [("us-m1", 100), ("us-carbine", 40), ("us-m1919a4", 2)], "大隊本部"),
+    el("工兵中隊", 3, 180, [("us-m1", 140), ("us-carbine", 30), ("us-bar", 6), ("us-bazooka", 4)], "大隊"),
+], amphibious=True)
+toe("usmc-recon-coy-1944", "海兵師団の偵察中隊(米1942〜50)", "recon_squadron", [
+    el("中隊本部", 1, 20, [("us-carbine", 15), ("us-jeep", 3)], "中隊本部"),
+    {**el("偵察小隊", 3, 30, [("us-m1", 15), ("us-carbine", 10), ("us-thompson", 3), ("us-bar", 2), ("us-jeep", 2)], "中隊"), "recon": "motor"},
+], echelon="company", amphibious=True)
+
 P.write(W_NOTES, T_NOTES)

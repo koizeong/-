@@ -569,6 +569,134 @@
       "facing": 45,
       "formation": "deployed",
       "name": "軍団の砲兵"
+    },
+    {
+      "id": "su-29tc-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 13125.0,
+      "y": 11875.0,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "第29戦車軍団 工兵大隊"
+    },
+    {
+      "id": "su-29tc-div-rec",
+      "side": "su",
+      "toe": "su-moto-bn-1942",
+      "x": 12625.0,
+      "y": 12875.0,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "第29戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-18tc-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 11375.0,
+      "y": 15625.0,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "第18戦車軍団 工兵大隊"
+    },
+    {
+      "id": "su-18tc-div-rec",
+      "side": "su",
+      "toe": "su-moto-bn-1942",
+      "x": 10625.0,
+      "y": 15625.0,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "第18戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-9gad-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 11125.0,
+      "y": 14125.0,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第9親衛空挺師団 工兵大隊"
+    },
+    {
+      "id": "su-9gad-div-rec",
+      "side": "su",
+      "toe": "su-recon-coy-1942",
+      "x": 10625.0,
+      "y": 14875.0,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第9親衛空挺師団 偵察中隊"
+    },
+    {
+      "id": "de-lah-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 6125.0,
+      "y": 8875.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 工兵大隊"
+    },
+    {
+      "id": "de-lah-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 6625.0,
+      "y": 8125.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 偵察大隊"
+    },
+    {
+      "id": "de-dr-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 5125.0,
+      "y": 2375.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 工兵大隊"
+    },
+    {
+      "id": "de-dr-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 6125.0,
+      "y": 1875.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 偵察大隊"
+    },
+    {
+      "id": "de-tk-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 1375.0,
+      "y": 14625.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "トーテンコップ 工兵大隊"
+    },
+    {
+      "id": "de-tk-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 1125.0,
+      "y": 13625.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "トーテンコップ 偵察大隊"
     }
   ],
   "depots": [
@@ -608,7 +736,9 @@
         "su-29tc-25",
         "su-29tc-31",
         "su-29tc-32",
-        "su-29tc-1446"
+        "su-29tc-1446",
+        "su-29tc-div-eng",
+        "su-29tc-div-rec"
       ]
     },
     "su-18tc": {
@@ -618,7 +748,9 @@
       "units": [
         "su-18tc-181",
         "su-18tc-170",
-        "su-18tc-110"
+        "su-18tc-110",
+        "su-18tc-div-eng",
+        "su-18tc-div-rec"
       ]
     },
     "su-9gad": {
@@ -626,7 +758,9 @@
       "side": "su",
       "units": [
         "su-9gad-26",
-        "su-9gad-28"
+        "su-9gad-28",
+        "su-9gad-div-eng",
+        "su-9gad-div-rec"
       ]
     },
     "de-iiss": {
@@ -644,7 +778,9 @@
         "de-lah-pz",
         "de-lah-pgr1",
         "de-lah-pgr2",
-        "de-lah-stug"
+        "de-lah-stug",
+        "de-lah-div-eng",
+        "de-lah-div-rec"
       ]
     },
     "de-dr": {
@@ -653,7 +789,9 @@
       "parent": "de-iiss",
       "units": [
         "de-dr-pz",
-        "de-dr-pgr"
+        "de-dr-pgr",
+        "de-dr-div-eng",
+        "de-dr-div-rec"
       ]
     },
     "de-tk": {
@@ -662,7 +800,9 @@
       "parent": "de-iiss",
       "units": [
         "de-tk-pz",
-        "de-tk-pgr"
+        "de-tk-pgr",
+        "de-tk-div-eng",
+        "de-tk-div-rec"
       ]
     }
   },

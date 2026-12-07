@@ -262,4 +262,24 @@ T_NOTES = (
 for _t in ["jp-inf-regt-1941", "jp-inf-bn-1941", "jp-inf-regt-1944"]:
     P.support(_t, trains="porter")
 
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("jp-eng-regt-1941", "工兵連隊(日1941)", "engineer_battalion", [
+    el("連隊本部", 1, 60, [("jp-type38", 50)], "連隊本部"),
+    el("工兵中隊", 3, 200, [("jp-type38", 180), ("jp-type96-lmg", 6)], "連隊"),
+    el("材料中隊", 1, 150, [("jp-type38", 120), ("jp-truck", 15)], "連隊"),
+], echelon="regiment")
+toe("jp-eng-bn-1944", "工兵隊(大隊・日1944)", "engineer_battalion", [
+    el("本部", 1, 40, [("jp-type99", 30)], "本部"),
+    el("工兵中隊", 3, 150, [("jp-type99", 140), ("jp-type99-lmg", 4)], "大隊"),
+])
+toe("jp-recon-regt-1941", "捜索連隊(日1941)", "recon_squadron", [
+    el("連隊本部", 1, 50, [("jp-type38", 40)], "連隊本部"),
+    {**el("乗馬中隊", 1, 150, [("jp-type38", 140), ("jp-type96-lmg", 6)], "連隊"), "recon": "horse"},
+    el("装甲車中隊", 1, 80, [("jp-type38", 40), ("jp-hago", 7)], "連隊"),
+    {**el("自動車化歩兵中隊", 1, 150, [("jp-type38", 130), ("jp-type96-lmg", 6), ("jp-truck", 10)], "連隊"), "recon": "motor"},
+], echelon="regiment")
+
 P.write(W_NOTES, T_NOTES)

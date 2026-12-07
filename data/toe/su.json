@@ -178,6 +178,23 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 55
+            },
+            {
+              "item": "su-ppsh",
+              "count": 5
+            }
+          ],
+          "engineer": true,
+          "group": "連隊直轄"
         }
       ],
       "symbol": {
@@ -842,15 +859,15 @@
         {
           "name": "連隊本部・本部中隊",
           "count": 1,
-          "personnel": 150,
+          "personnel": 120,
           "equipment": [
             {
               "item": "su-mosin",
-              "count": 110
+              "count": 84
             },
             {
               "item": "su-ppd",
-              "count": 10
+              "count": 6
             }
           ],
           "group": "連隊本部"
@@ -986,6 +1003,40 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 55
+            },
+            {
+              "item": "su-ppd",
+              "count": 5
+            }
+          ],
+          "engineer": true,
+          "group": "連隊直轄"
+        },
+        {
+          "name": "乗馬偵察小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 26
+            },
+            {
+              "item": "su-ppd",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
         }
       ],
       "symbol": {
@@ -1259,6 +1310,402 @@
       ],
       "symbol": {
         "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "su-sap-bn-1941": {
+      "name": "工兵大隊(狙撃兵師団・ソ1941)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 9.63,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 30
+            },
+            {
+              "item": "su-ppd",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 70
+            },
+            {
+              "item": "su-ppd",
+              "count": 8
+            },
+            {
+              "item": "su-dp",
+              "count": 2
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "su-moto-bn-1941": {
+      "name": "オートバイ大隊(戦車・機械化軍団・ソ1941)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 8.23,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 20
+            },
+            {
+              "item": "su-ppd",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "オートバイ中隊",
+          "count": 2,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 60
+            },
+            {
+              "item": "su-ppd",
+              "count": 30
+            },
+            {
+              "item": "su-dp",
+              "count": 9
+            }
+          ],
+          "group": "大隊",
+          "recon": "motor"
+        },
+        {
+          "name": "対戦車小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-45mm",
+              "count": 4
+            },
+            {
+              "item": "su-truck",
+              "count": 4
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "su-sap-bn-1942": {
+      "name": "工兵大隊(狙撃兵師団・ソ1942)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 9.63,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 30
+            },
+            {
+              "item": "su-ppsh",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 70
+            },
+            {
+              "item": "su-ppsh",
+              "count": 8
+            },
+            {
+              "item": "su-dp",
+              "count": 2
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "su-moto-bn-1942": {
+      "name": "オートバイ大隊(戦車・機械化軍団・ソ1942)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 8.23,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 20
+            },
+            {
+              "item": "su-ppsh",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "オートバイ中隊",
+          "count": 2,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 60
+            },
+            {
+              "item": "su-ppsh",
+              "count": 30
+            },
+            {
+              "item": "su-dp",
+              "count": 9
+            }
+          ],
+          "group": "大隊",
+          "recon": "motor"
+        },
+        {
+          "name": "対戦車小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-45mm",
+              "count": 4
+            },
+            {
+              "item": "su-truck",
+              "count": 4
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "su-recon-coy-1942": {
+      "name": "偵察中隊(狙撃兵師団・ソ1942〜43)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 3.07,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "中隊本部",
+          "count": 1,
+          "personnel": 15,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 10
+            },
+            {
+              "item": "su-ppsh",
+              "count": 5
+            }
+          ],
+          "group": "中隊本部"
+        },
+        {
+          "name": "乗馬偵察小隊",
+          "count": 1,
+          "personnel": 35,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 25
+            },
+            {
+              "item": "su-ppsh",
+              "count": 8
+            },
+            {
+              "item": "su-dp",
+              "count": 2
+            }
+          ],
+          "group": "中隊",
+          "recon": "horse"
+        },
+        {
+          "name": "偵察小隊(徒歩)",
+          "count": 2,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 12
+            },
+            {
+              "item": "su-ppsh",
+              "count": 15
+            },
+            {
+              "item": "su-dp",
+              "count": 2
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      }
+    },
+    "su-recon-bn-1941": {
+      "name": "偵察大隊(狙撃兵師団・ソ1941)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 5.13,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 25
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "騎兵中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 100
+            },
+            {
+              "item": "su-ppd",
+              "count": 10
+            },
+            {
+              "item": "su-dp",
+              "count": 6
+            }
+          ],
+          "group": "大隊",
+          "recon": "horse"
+        },
+        {
+          "name": "狙撃兵中隊(自動車化)",
+          "count": 1,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 85
+            },
+            {
+              "item": "su-dp",
+              "count": 6
+            },
+            {
+              "item": "su-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
         "modifiers": []
       }
     }

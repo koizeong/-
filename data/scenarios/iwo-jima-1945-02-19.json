@@ -879,6 +879,30 @@
         "formation": "deployed",
         "turn": 28,
         "name": "第5水陸両用軍団砲兵(155mm)"
+      },
+      {
+        "side": "us",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "turn": 33,
+        "id": "us-3mardiv-div-eng",
+        "toe": "usmc-eng-bn-1944",
+        "formation": "column",
+        "name": "第3海兵師団 海兵工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 3350,
+        "y": 2950,
+        "facing": 330,
+        "turn": 33,
+        "id": "us-3mardiv-div-rec",
+        "toe": "usmc-recon-coy-1944",
+        "formation": "column",
+        "name": "第3海兵師団 海兵師団の偵察中隊",
+        "training": "veteran"
       }
     ],
     "naval": {
@@ -1287,6 +1311,60 @@
       "name": "海軍の砲台(東)",
       "indirectAmmo": 0.6,
       "entrenchment": 5
+    },
+    {
+      "id": "us-5mardiv-div-eng",
+      "side": "us",
+      "toe": "usmc-eng-bn-1944",
+      "x": 1550.0,
+      "y": 1050.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵師団 海兵工兵大隊"
+    },
+    {
+      "id": "us-5mardiv-div-rec",
+      "side": "us",
+      "toe": "usmc-recon-coy-1944",
+      "x": 1950.0,
+      "y": 1050.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵師団 海兵師団の偵察中隊"
+    },
+    {
+      "id": "us-4mardiv-div-eng",
+      "side": "us",
+      "toe": "usmc-eng-bn-1944",
+      "x": 2850.0,
+      "y": 2450.0,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第4海兵師団 海兵工兵大隊"
+    },
+    {
+      "id": "us-4mardiv-div-rec",
+      "side": "us",
+      "toe": "usmc-recon-coy-1944",
+      "x": 3050.0,
+      "y": 2650.0,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第4海兵師団 海兵師団の偵察中隊"
+    },
+    {
+      "id": "jp-109div-div-eng",
+      "side": "jp",
+      "toe": "jp-eng-bn-1944",
+      "x": 5450.0,
+      "y": 6050.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第109師団 工兵隊"
     }
   ],
   "depots": [
@@ -1340,7 +1418,10 @@
       "name": "第5海兵師団",
       "side": "us",
       "parent": "us-vac",
-      "units": []
+      "units": [
+        "us-5mardiv-div-eng",
+        "us-5mardiv-div-rec"
+      ]
     },
     "us-28mar": {
       "name": "第28海兵連隊",
@@ -1394,7 +1475,10 @@
       "name": "第4海兵師団",
       "side": "us",
       "parent": "us-vac",
-      "units": []
+      "units": [
+        "us-4mardiv-div-eng",
+        "us-4mardiv-div-rec"
+      ]
     },
     "us-23mar": {
       "name": "第23海兵連隊",
@@ -1447,7 +1531,9 @@
         "us-3-21",
         "us-3tk",
         "us-1-9",
-        "us-2-9"
+        "us-2-9",
+        "us-3mardiv-div-eng",
+        "us-3mardiv-div-rec"
       ]
     },
     "us-corps": {
@@ -1461,7 +1547,9 @@
     "jp-109div": {
       "name": "第109師団(小笠原兵団)",
       "side": "jp",
-      "units": []
+      "units": [
+        "jp-109div-div-eng"
+      ]
     },
     "jp-suri": {
       "name": "摺鉢山地区隊",
@@ -1749,7 +1837,14 @@
         "jp-navy-guns": "artillery_battalion",
         "us-3-13": "artillery_battalion",
         "us-3-14": "artillery_battalion",
-        "us-corps-arty": "artillery_battalion"
+        "us-corps-arty": "artillery_battalion",
+        "us-5mardiv-div-eng": "engineer_battalion",
+        "us-5mardiv-div-rec": "recon_squadron",
+        "us-4mardiv-div-eng": "engineer_battalion",
+        "us-4mardiv-div-rec": "recon_squadron",
+        "jp-109div-div-eng": "engineer_battalion",
+        "us-3mardiv-div-eng": "engineer_battalion",
+        "us-3mardiv-div-rec": "recon_squadron"
       }
     }
   }

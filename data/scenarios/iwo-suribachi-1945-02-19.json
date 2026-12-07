@@ -447,6 +447,38 @@
       "facing": 135,
       "formation": "deployed",
       "entrenchment": 3
+    },
+    {
+      "id": "us-5mardiv-div-eng",
+      "side": "us",
+      "toe": "usmc-eng-bn-1944",
+      "x": 4125.0,
+      "y": 3125.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵師団 海兵工兵大隊"
+    },
+    {
+      "id": "us-5mardiv-div-rec",
+      "side": "us",
+      "toe": "usmc-recon-coy-1944",
+      "x": 3625.0,
+      "y": 3875.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵師団 海兵師団の偵察中隊"
+    },
+    {
+      "id": "jp-109div-div-eng",
+      "side": "jp",
+      "toe": "jp-eng-bn-1944",
+      "x": 1625.0,
+      "y": 875.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第109師団 工兵隊"
     }
   ],
   "depots": [
@@ -478,7 +510,9 @@
       "side": "us",
       "units": [
         "us-5tank-c",
-        "us-3-13"
+        "us-3-13",
+        "us-5mardiv-div-eng",
+        "us-5mardiv-div-rec"
       ]
     },
     "us-28mar": {
@@ -505,7 +539,8 @@
       "side": "jp",
       "units": [
         "jp-north",
-        "jp-2mixed"
+        "jp-2mixed",
+        "jp-109div-div-eng"
       ]
     },
     "jp-suribachi": {
@@ -591,7 +626,10 @@
       "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
         "jp-guns": "artillery_battalion",
-        "us-3-13": "artillery_battalion"
+        "us-3-13": "artillery_battalion",
+        "us-5mardiv-div-eng": "engineer_battalion",
+        "us-5mardiv-div-rec": "recon_squadron",
+        "jp-109div-div-eng": "engineer_battalion"
       }
     }
   }

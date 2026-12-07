@@ -591,6 +591,112 @@
       "formation": "column",
       "strength": 0.8,
       "name": "総統護衛旅団の擲弾兵"
+    },
+    {
+      "id": "us-9ad-ccb-div-eng",
+      "side": "us",
+      "toe": "us-aeb-1944",
+      "x": 7375.0,
+      "y": 4875.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第9機甲師団 機甲工兵大隊"
+    },
+    {
+      "id": "us-9ad-ccb-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-sqdn-1944",
+      "x": 7875.0,
+      "y": 4125.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第9機甲師団 騎兵偵察大隊"
+    },
+    {
+      "id": "us-106id-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 7875.0,
+      "y": 1625.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第106歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-106id-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 8625.0,
+      "y": 1125.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第106歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-28id-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 4875.0,
+      "y": 2625.0,
+      "facing": 150,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第28歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-28id-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 5375.0,
+      "y": 1625.0,
+      "facing": 150,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第28歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "de-18vgd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 15125.0,
+      "y": 9375.0,
+      "facing": 230,
+      "formation": "deployed",
+      "name": "第18国民擲弾兵師団 工兵大隊"
+    },
+    {
+      "id": "de-18vgd-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 15125.0,
+      "y": 10375.0,
+      "facing": 230,
+      "formation": "deployed",
+      "name": "第18国民擲弾兵師団 フュージリア大隊"
+    },
+    {
+      "id": "de-62vgd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 13875.0,
+      "y": 3625.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第62国民擲弾兵師団 工兵大隊"
+    },
+    {
+      "id": "de-62vgd-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 14375.0,
+      "y": 4375.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第62国民擲弾兵師団 フュージリア大隊"
     }
   ],
   "depots": [
@@ -674,21 +780,27 @@
       "name": "第9機甲師団B戦闘団",
       "side": "us",
       "units": [
-        "us-ccb9"
+        "us-ccb9",
+        "us-9ad-ccb-div-eng",
+        "us-9ad-ccb-div-rec"
       ]
     },
     "us-106id": {
       "name": "第106歩兵師団",
       "side": "us",
       "units": [
-        "us-424"
+        "us-424",
+        "us-106id-div-eng",
+        "us-106id-div-rec"
       ]
     },
     "us-28id": {
       "name": "第28歩兵師団",
       "side": "us",
       "units": [
-        "us-112"
+        "us-112",
+        "us-28id-div-eng",
+        "us-28id-div-rec"
       ]
     },
     "de-lxvi": {
@@ -704,7 +816,9 @@
         "de-18-293",
         "de-18-294",
         "de-18-295",
-        "de-18-arty"
+        "de-18-arty",
+        "de-18vgd-div-eng",
+        "de-18vgd-div-rec"
       ]
     },
     "de-62vgd": {
@@ -714,7 +828,9 @@
       "units": [
         "de-62-164",
         "de-62-183",
-        "de-62-190"
+        "de-62-190",
+        "de-62vgd-div-eng",
+        "de-62vgd-div-rec"
       ]
     },
     "de-fbb": {
@@ -820,7 +936,17 @@
         "us-7ad-arty": "artillery_group",
         "us-ccb9": "armor_combat_command",
         "us-14cav": "recon_squadron",
-        "de-18-arty": "artillery_group"
+        "de-18-arty": "artillery_group",
+        "us-9ad-ccb-div-eng": "engineer_battalion",
+        "us-9ad-ccb-div-rec": "recon_squadron",
+        "us-106id-div-eng": "engineer_battalion",
+        "us-106id-div-rec": "recon_squadron",
+        "us-28id-div-eng": "engineer_battalion",
+        "us-28id-div-rec": "recon_squadron",
+        "de-18vgd-div-eng": "engineer_battalion",
+        "de-18vgd-div-rec": "recon_squadron",
+        "de-62vgd-div-eng": "engineer_battalion",
+        "de-62vgd-div-rec": "recon_squadron"
       }
     },
     "generic": {
@@ -845,7 +971,17 @@
         "de-62-183": "volksgrenadier_regiment",
         "de-62-190": "volksgrenadier_regiment",
         "de-fbb-pg": "panzergrenadier_regiment",
-        "de-fbb-pz": "panzer_regiment"
+        "de-fbb-pz": "panzer_regiment",
+        "us-9ad-ccb-div-eng": "engineer_battalion",
+        "us-9ad-ccb-div-rec": "recon_squadron",
+        "us-106id-div-eng": "engineer_battalion",
+        "us-106id-div-rec": "recon_squadron",
+        "us-28id-div-eng": "engineer_battalion",
+        "us-28id-div-rec": "recon_squadron",
+        "de-18vgd-div-eng": "engineer_battalion",
+        "de-18vgd-div-rec": "recon_squadron",
+        "de-62vgd-div-eng": "engineer_battalion",
+        "de-62vgd-div-rec": "recon_squadron"
       }
     }
   },

@@ -946,6 +946,198 @@
         "echelon": "battalion",
         "modifiers": []
       }
+    },
+    "jp-eng-regt-1941": {
+      "name": "工兵連隊(日1941)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 23.44,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 50
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 180
+            },
+            {
+              "item": "jp-type96-lmg",
+              "count": 6
+            }
+          ],
+          "group": "連隊"
+        },
+        {
+          "name": "材料中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 120
+            },
+            {
+              "item": "jp-truck",
+              "count": 15
+            }
+          ],
+          "group": "連隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "jp-eng-bn-1944": {
+      "name": "工兵隊(大隊・日1944)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 14.95,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 30
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 140
+            },
+            {
+              "item": "jp-type99-lmg",
+              "count": 4
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-recon-regt-1941": {
+      "name": "捜索連隊(日1941)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 11.51,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "乗馬中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 140
+            },
+            {
+              "item": "jp-type96-lmg",
+              "count": 6
+            }
+          ],
+          "group": "連隊",
+          "recon": "horse"
+        },
+        {
+          "name": "装甲車中隊",
+          "count": 1,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            },
+            {
+              "item": "jp-hago",
+              "count": 7
+            }
+          ],
+          "group": "連隊"
+        },
+        {
+          "name": "自動車化歩兵中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 130
+            },
+            {
+              "item": "jp-type96-lmg",
+              "count": 6
+            },
+            {
+              "item": "jp-truck",
+              "count": 10
+            }
+          ],
+          "group": "連隊",
+          "recon": "motor"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
     }
   }
 }

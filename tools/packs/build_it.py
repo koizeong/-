@@ -113,4 +113,17 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_it.py"
 )
 T_NOTES = "イタリア軍の実数の編制表(1940〜41年)。根拠は docs/research/equipment-it.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_it.py"
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("it-genio-bn-1940", "師団工兵大隊(伊1940〜42)", "engineer_battalion", [
+    el("大隊本部", 1, 30, [("it-carcano", 25)], "大隊本部"),
+    el("工兵中隊", 2, 180, [("it-carcano", 170), ("it-breda30", 6)], "大隊"),
+])
+toe("it-recon-1942", "捜索群(ベルサリエリのオートバイ・伊1942)", "recon_squadron", [
+    el("群本部", 1, 30, [("it-carcano", 25)], "群本部"),
+    {**el("オートバイ中隊", 2, 120, [("it-carcano", 100), ("it-breda30", 9), ("it-47-32", 2)], "群"), "recon": "motor"},
+])
+
 P.write(W_NOTES, T_NOTES)

@@ -17,7 +17,7 @@
         {
           "name": "連隊本部・本部中隊",
           "count": 1,
-          "personnel": 250,
+          "personnel": 210,
           "equipment": [
             {
               "item": "fr-mas36",
@@ -25,7 +25,7 @@
             },
             {
               "item": "fr-lebel",
-              "count": 120
+              "count": 80
             }
           ],
           "group": "連隊本部"
@@ -103,6 +103,19 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(本部中隊)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 40
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
         }
       ],
       "symbol": {
@@ -453,6 +466,140 @@
             }
           ],
           "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "fr-genie-bn-1940": {
+      "name": "師団工兵大隊(仏1940)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 13.95,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 35
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 2,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "fr-mas36",
+              "count": 60
+            },
+            {
+              "item": "fr-lebel",
+              "count": 130
+            },
+            {
+              "item": "fr-fm2429",
+              "count": 6
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "fr-grdi-1940": {
+      "name": "師団偵察群(GRDI・仏1940)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 9.89,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "群本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 50
+            }
+          ],
+          "group": "群本部"
+        },
+        {
+          "name": "乗馬中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "fr-mas36",
+              "count": 140
+            },
+            {
+              "item": "fr-fm2429",
+              "count": 6
+            }
+          ],
+          "group": "群",
+          "recon": "horse"
+        },
+        {
+          "name": "オートバイ中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "fr-mas36",
+              "count": 100
+            },
+            {
+              "item": "fr-fm2429",
+              "count": 8
+            }
+          ],
+          "group": "群",
+          "recon": "motor"
+        },
+        {
+          "name": "機関銃・対戦車中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 100
+            },
+            {
+              "item": "fr-hotchkiss",
+              "count": 8
+            },
+            {
+              "item": "fr-25mm",
+              "count": 2
+            }
+          ],
+          "group": "群"
         }
       ],
       "symbol": {

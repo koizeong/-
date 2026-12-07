@@ -115,7 +115,8 @@ describe("戦闘(人間 対 AI)", () => {
   it("戦闘の情報には、自陣営の砲兵の射程が入る", () => {
     const info = new Match(bastogne, "us", 1).info();
     expect(info.mySide).toBe("us");
-    expect(Object.keys(info.artilleryRanges).sort()).toEqual(["us-101-divarty", "us-420-afab", "us-755-fab", "us-969-fab"]);
+    // 第10機甲師団の騎兵偵察大隊(師団直轄。tools/scenarios/divisional_troops.py)は突撃砲中隊の M8 自走榴弾砲で間接射撃できる
+    expect(Object.keys(info.artilleryRanges).sort()).toEqual(["us-101-divarty", "us-10ad-ccb-div-rec", "us-420-afab", "us-755-fab", "us-969-fab"]);
     expect(info.map.rows.length).toBe(100);
   });
 });

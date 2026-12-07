@@ -66,4 +66,9 @@ T_NOTES = (
     "朝鮮戦争の国連軍のうち韓国・トルコの部隊の実数の編制表(装備品は米のパック us)。根拠は docs/research/equipment-korea.md。"
     "ほとんど**仮置き**で TODO(要裏取り)。作り直しは tools/packs/build_korea_south.py"
 )
+
+# 韓国軍の連隊は米式の編成(本部中隊の情報偵察小隊・大隊本部中隊の A&P 小隊)。1950年6月の装備の差は TODO(要裏取り):Appleman『South to the Naktong』
+P.organic("rok-inf-regt-1950", "弾薬・工兵小隊(A&P)", 3, 20, [("us-m1", 18)], "大隊", engineer=True, carve="大隊本部中隊")
+P.organic("rok-inf-regt-1950", "情報偵察小隊", 1, 20, [("us-m1", 15), ("us-carbine", 5)], "連隊本部", recon="motor", carve="連隊本部・本部中隊")
+
 P.write("朝鮮戦争の国連軍(韓国・トルコ)の武器と装備品。どれも米のパック(us)のものを使うので、ここには書かない。作り直しは tools/packs/build_korea_south.py", T_NOTES, "korea-south")

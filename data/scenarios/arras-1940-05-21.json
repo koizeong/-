@@ -557,6 +557,38 @@
       "formation": "column",
       "training": "green",
       "name": "SSトーテンコップの連隊"
+    },
+    {
+      "id": "de-7pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 8625.0,
+      "y": 1875.0,
+      "facing": 20,
+      "formation": "column",
+      "name": "第7装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-sstk-div-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 2875.0,
+      "y": 4375.0,
+      "facing": 20,
+      "formation": "column",
+      "training": "green",
+      "name": "トーテンコップ 工兵大隊"
+    },
+    {
+      "id": "de-sstk-div-div-rec",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 3875.0,
+      "y": 3875.0,
+      "facing": 20,
+      "formation": "column",
+      "training": "green",
+      "name": "トーテンコップ 捜索大隊"
     }
   ],
   "depots": [
@@ -616,14 +648,17 @@
         "de-25-pz",
         "de-7pz-pzjg42",
         "de-7pz-aa37",
-        "de-7pz-k7"
+        "de-7pz-k7",
+        "de-7pz-div-eng"
       ]
     },
     "de-sstk-div": {
       "name": "SSトーテンコップ師団",
       "side": "de",
       "units": [
-        "de-sstk"
+        "de-sstk",
+        "de-sstk-div-div-eng",
+        "de-sstk-div-div-rec"
       ]
     }
   },

@@ -954,6 +954,78 @@
         "formation": "column",
         "turn": 36,
         "name": "第14自動車化軍団砲兵"
+      },
+      {
+        "side": "fr",
+        "x": 18200,
+        "y": 200,
+        "facing": 30,
+        "turn": 25,
+        "id": "fr-3dcr-div-eng",
+        "toe": "fr-genie-bn-1940",
+        "formation": "column",
+        "name": "第3予備機甲師団 師団工兵大隊",
+        "training": "green"
+      },
+      {
+        "side": "fr",
+        "x": 45400,
+        "y": 200,
+        "facing": 330,
+        "turn": 29,
+        "id": "fr-3dim-div-eng",
+        "toe": "fr-genie-bn-1940",
+        "formation": "column",
+        "name": "第3自動車化歩兵師団 師団工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "fr",
+        "x": 45400,
+        "y": 200,
+        "facing": 330,
+        "turn": 29,
+        "id": "fr-3dim-div-rec",
+        "toe": "fr-grdi-1940",
+        "formation": "column",
+        "name": "第3自動車化歩兵師団 師団偵察群",
+        "training": "regular"
+      },
+      {
+        "side": "fr",
+        "x": 200,
+        "y": 27000,
+        "facing": 90,
+        "turn": 22,
+        "id": "fr-5dlc-div-eng",
+        "toe": "fr-genie-bn-1940",
+        "formation": "column",
+        "name": "第5軽騎兵師団 師団工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "turn": 22,
+        "id": "de-29mot-15-div-eng",
+        "toe": "de-pi-bn-1940",
+        "formation": "column",
+        "name": "第29自動車化歩兵師団 工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 42200,
+        "y": 55800,
+        "facing": 180,
+        "turn": 22,
+        "id": "de-29mot-15-div-rec",
+        "toe": "de-aa-1940",
+        "formation": "column",
+        "name": "第29自動車化歩兵師団 捜索大隊",
+        "training": "regular"
       }
     ],
     "airForces": [
@@ -1449,6 +1521,83 @@
       "formation": "deployed",
       "training": "green",
       "name": "第4戦車大隊(FCM 36)"
+    },
+    {
+      "id": "de-1pzd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 33400.0,
+      "y": 41800.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-2pzd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 28200.0,
+      "y": 43800.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第2装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-10pzd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 37400.0,
+      "y": 38600.0,
+      "facing": 200,
+      "formation": "column",
+      "training": "regular",
+      "name": "第10装甲師団 工兵大隊"
+    },
+    {
+      "id": "fr-55di-div-eng",
+      "side": "fr",
+      "toe": "fr-genie-bn-1940",
+      "x": 31000.0,
+      "y": 30600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第55歩兵師団 師団工兵大隊"
+    },
+    {
+      "id": "fr-55di-div-rec",
+      "side": "fr",
+      "toe": "fr-grdi-1940",
+      "x": 31800.0,
+      "y": 30200.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第55歩兵師団 師団偵察群"
+    },
+    {
+      "id": "fr-71di-div-eng",
+      "side": "fr",
+      "toe": "fr-genie-bn-1940",
+      "x": 39000.0,
+      "y": 29000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第71歩兵師団 師団工兵大隊"
+    },
+    {
+      "id": "fr-71di-div-rec",
+      "side": "fr",
+      "toe": "fr-grdi-1940",
+      "x": 39800.0,
+      "y": 29400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第71歩兵師団 師団偵察群"
     }
   ],
   "depots": [
@@ -1515,7 +1664,8 @@
         "de-gd",
         "de-1pz-arty",
         "de-1pz-aa",
-        "de-1pz-pzjg"
+        "de-1pz-pzjg",
+        "de-1pzd-div-eng"
       ]
     },
     "de-2pzd": {
@@ -1529,7 +1679,8 @@
         "de-2pz-k2",
         "de-2pz-arty",
         "de-2pz-aa",
-        "de-2pz-pzjg"
+        "de-2pz-pzjg",
+        "de-2pzd-div-eng"
       ]
     },
     "de-10pzd": {
@@ -1543,7 +1694,8 @@
         "de-10pz-sr86",
         "de-10pz-arty",
         "de-10pz-aa",
-        "de-10pz-pzjg"
+        "de-10pz-pzjg",
+        "de-10pzd-div-eng"
       ]
     },
     "de-xivk": {
@@ -1556,7 +1708,9 @@
         "de-29mot-arty",
         "de-xiv-a",
         "de-xiv-b",
-        "de-xiv-arty"
+        "de-xiv-arty",
+        "de-29mot-15-div-eng",
+        "de-29mot-15-div-rec"
       ]
     },
     "fr-2a": {
@@ -1580,7 +1734,9 @@
         "fr-55-331",
         "fr-55-295",
         "fr-55-arty",
-        "fr-10-arty"
+        "fr-10-arty",
+        "fr-55di-div-eng",
+        "fr-55di-div-rec"
       ]
     },
     "fr-71di": {
@@ -1591,7 +1747,9 @@
         "fr-71-a",
         "fr-71-b",
         "fr-71-c",
-        "fr-71-arty"
+        "fr-71-arty",
+        "fr-71di-div-eng",
+        "fr-71di-div-rec"
       ]
     },
     "fr-10res": {
@@ -1621,7 +1779,8 @@
         "fr-3dcr-42",
         "fr-3dcr-45",
         "fr-3dcr-16bcp",
-        "fr-3dcr-arty"
+        "fr-3dcr-arty",
+        "fr-3dcr-div-eng"
       ]
     },
     "fr-3dim": {
@@ -1632,7 +1791,9 @@
         "fr-3dim-51",
         "fr-3dim-67",
         "fr-3dim-91",
-        "fr-3dim-arty"
+        "fr-3dim-arty",
+        "fr-3dim-div-eng",
+        "fr-3dim-div-rec"
       ]
     },
     "fr-west": {
@@ -1641,7 +1802,8 @@
       "parent": "fr-2a",
       "units": [
         "fr-5dlc",
-        "fr-spahi"
+        "fr-spahi",
+        "fr-5dlc-div-eng"
       ]
     }
   },

@@ -113,4 +113,22 @@ T_NOTES = (
 # 段列(docs/research/organic-recon-trains.md):志願軍は自動車が少なく、人と駄獣で運んだ(TODO(要裏取り):Shrader『Communist Logistics in the Korean War』)
 P.support("cn-inf-regt-1950", trains="porter")
 
+
+# 志願軍の歩兵連隊(団)の直属の工兵小隊(工兵排)・偵察小隊(偵察排)(ユーザー判断 2026-12)。
+# 1950年の団は通信・警衛・偵察・工兵の直属の分隊を持った(低:論壇の要約。人員は約30・約40)。TODO(要裏取り):『抗美援朝戦争史』(軍事科学院)の編制表。
+# 連隊本部・直属中隊の人員に数えていたので分ける。偵察は徒歩なので斥候の足は変えない(書くのは工兵だけ)
+P.organic("cn-inf-regt-1950", "工兵小隊(工兵排)", 1, 30, [("cn-rifle", 28)], "連隊本部", engineer=True, carve="連隊本部・直属中隊")
+
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("cn-eng-bn-1950", "工兵大隊(志願軍の師・1950)", "engineer_battalion", [
+    el("大隊本部", 1, 30, [("cn-rifle", 25)], "大隊本部"),
+    el("工兵中隊", 3, 100, [("cn-rifle", 90), ("cn-zb26", 2)], "大隊"),
+])
+toe("cn-recon-coy-1950", "偵察中隊(志願軍の師・1950)", "recon_squadron", [
+    el("偵察小隊", 3, 35, [("cn-rifle", 20), ("cn-smg", 12), ("cn-zb26", 1)], "中隊"),
+], echelon="company")
+
 P.write(W_NOTES, T_NOTES, "korea-north")

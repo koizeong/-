@@ -1325,6 +1325,114 @@
         "training": "veteran",
         "turn": 33,
         "name": "第82空挺師団砲兵"
+      },
+      {
+        "side": "us",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "turn": 12,
+        "id": "us-1id-div-eng",
+        "toe": "us-ecb-1944",
+        "formation": "column",
+        "name": "第1歩兵師団 工兵戦闘大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "turn": 12,
+        "id": "us-1id-div-rec",
+        "toe": "us-cav-recon-troop",
+        "formation": "column",
+        "name": "第1歩兵師団 騎兵偵察中隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "turn": 15,
+        "id": "us-7ad-div-eng",
+        "toe": "us-aeb-1944",
+        "formation": "column",
+        "name": "第7機甲師団 機甲工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 125,
+        "y": 14375,
+        "facing": 90,
+        "turn": 15,
+        "id": "us-7ad-div-rec",
+        "toe": "us-cav-recon-sqdn-1944",
+        "formation": "column",
+        "name": "第7機甲師団 騎兵偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "turn": 21,
+        "id": "us-30id-div-eng",
+        "toe": "us-ecb-1944",
+        "formation": "column",
+        "name": "第30歩兵師団 工兵戦闘大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 26125,
+        "y": 49875,
+        "facing": 180,
+        "turn": 21,
+        "id": "us-30id-div-rec",
+        "toe": "us-cav-recon-troop",
+        "formation": "column",
+        "name": "第30歩兵師団 騎兵偵察中隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 125,
+        "y": 34375,
+        "facing": 150,
+        "turn": 31,
+        "id": "us-3ad-ccb-div-eng",
+        "toe": "us-aeb-1944",
+        "formation": "column",
+        "name": "第3機甲師団 機甲工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 125,
+        "y": 34375,
+        "facing": 150,
+        "turn": 31,
+        "id": "us-3ad-ccb-div-rec",
+        "toe": "us-cav-recon-sqdn-1944",
+        "formation": "column",
+        "name": "第3機甲師団 騎兵偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "us",
+        "x": 125,
+        "y": 25625,
+        "facing": 90,
+        "turn": 30,
+        "id": "us-82ab-div-eng",
+        "toe": "us-ab-eng-bn-1944",
+        "formation": "column",
+        "name": "第82空挺師団 空挺工兵大隊",
+        "training": "elite"
       }
     ]
   },
@@ -1881,6 +1989,167 @@
       "facing": 270,
       "formation": "deployed",
       "name": "第66軍団砲兵"
+    },
+    {
+      "id": "us-99id-n-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 39875.0,
+      "y": 33875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第99歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-99id-n-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 39125.0,
+      "y": 33125.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第99歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-2id-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 38125.0,
+      "y": 35875.0,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-2id-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 37375.0,
+      "y": 35125.0,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-9ad-ccb-div-eng",
+      "side": "us",
+      "toe": "us-aeb-1944",
+      "x": 27375.0,
+      "y": 28125.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第9機甲師団 機甲工兵大隊"
+    },
+    {
+      "id": "us-9ad-ccb-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-sqdn-1944",
+      "x": 27375.0,
+      "y": 27125.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第9機甲師団 騎兵偵察大隊"
+    },
+    {
+      "id": "us-106id-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 36375.0,
+      "y": 11875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第106歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "de-277vgd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 48625.0,
+      "y": 31625.0,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第277国民擲弾兵師団 工兵大隊"
+    },
+    {
+      "id": "de-277vgd-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 48125.0,
+      "y": 32625.0,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第277国民擲弾兵師団 フュージリア大隊"
+    },
+    {
+      "id": "de-12vgd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 48625.0,
+      "y": 25875.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第12国民擲弾兵師団 工兵大隊"
+    },
+    {
+      "id": "de-12vgd-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 48875.0,
+      "y": 26875.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第12国民擲弾兵師団 フュージリア大隊"
+    },
+    {
+      "id": "de-3fjd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 47375.0,
+      "y": 21875.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第3降下猟兵師団 工兵大隊"
+    },
+    {
+      "id": "de-1sspd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 55375.0,
+      "y": 22125.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "elite",
+      "name": "第1SS装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-12sspd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 55625.0,
+      "y": 32875.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第12SS装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-12sspd-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 55375.0,
+      "y": 33625.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第12SS装甲師団 装甲偵察大隊"
     }
   ],
   "depots": [
@@ -1966,7 +2235,9 @@
         "us-2-23",
         "us-741-tk",
         "us-644-td",
-        "us-2id-arty"
+        "us-2id-arty",
+        "us-2id-div-eng",
+        "us-2id-div-rec"
       ]
     },
     "us-99id-n": {
@@ -1976,7 +2247,9 @@
       "units": [
         "us-99-395",
         "us-99-393",
-        "us-99id-arty"
+        "us-99id-arty",
+        "us-99id-n-div-eng",
+        "us-99id-n-div-rec"
       ]
     },
     "us-99id-s": {
@@ -1995,7 +2268,9 @@
         "us-1-26",
         "us-1-18",
         "us-1-16",
-        "us-1-arty"
+        "us-1-arty",
+        "us-1id-div-eng",
+        "us-1id-div-rec"
       ]
     },
     "us-102cav": {
@@ -2011,7 +2286,9 @@
       "side": "us",
       "parent": "us-viii-corps",
       "units": [
-        "us-ccb9"
+        "us-ccb9",
+        "us-9ad-ccb-div-eng",
+        "us-9ad-ccb-div-rec"
       ]
     },
     "us-30id": {
@@ -2021,7 +2298,9 @@
         "us-30-117",
         "us-30-119",
         "us-30-120",
-        "us-30-arty"
+        "us-30-arty",
+        "us-30id-div-eng",
+        "us-30id-div-rec"
       ]
     },
     "us-82ab": {
@@ -2032,14 +2311,17 @@
         "us-82-505",
         "us-82-508",
         "us-82-325",
-        "us-82-arty"
+        "us-82-arty",
+        "us-82ab-div-eng"
       ]
     },
     "us-3ad-ccb": {
       "name": "第3機甲師団B戦闘団",
       "side": "us",
       "units": [
-        "us-3-ccb"
+        "us-3-ccb",
+        "us-3ad-ccb-div-eng",
+        "us-3ad-ccb-div-rec"
       ]
     },
     "us-291eng": {
@@ -2063,7 +2345,8 @@
         "us-106-423",
         "us-106-424",
         "us-106-arty",
-        "us-168eng"
+        "us-168eng",
+        "us-106id-div-rec"
       ]
     },
     "us-14cav": {
@@ -2082,7 +2365,9 @@
         "us-7-ccb",
         "us-7-cca",
         "us-7-ccr",
-        "us-7-arty"
+        "us-7-arty",
+        "us-7ad-div-eng",
+        "us-7ad-div-rec"
       ]
     },
     "de-6pzarmee": {
@@ -2115,7 +2400,9 @@
       "units": [
         "de-277-989",
         "de-277-990",
-        "de-277-991"
+        "de-277-991",
+        "de-277vgd-div-eng",
+        "de-277vgd-div-rec"
       ]
     },
     "de-12vgd": {
@@ -2125,7 +2412,9 @@
       "units": [
         "de-12vg-27",
         "de-12vg-48",
-        "de-12vg-89"
+        "de-12vg-89",
+        "de-12vgd-div-eng",
+        "de-12vgd-div-rec"
       ]
     },
     "de-3fjd": {
@@ -2135,7 +2424,8 @@
       "units": [
         "de-3fj-5",
         "de-3fj-8",
-        "de-3fj-9"
+        "de-3fj-9",
+        "de-3fjd-div-eng"
       ]
     },
     "de-1sspk-arty": {
@@ -2154,7 +2444,8 @@
         "de-1ss-peiper",
         "de-1ss-hansen",
         "de-1ss-sandig",
-        "de-1ss-knittel"
+        "de-1ss-knittel",
+        "de-1sspd-div-eng"
       ]
     },
     "de-12sspd": {
@@ -2165,7 +2456,9 @@
         "de-12ss-pzr",
         "de-12ss-25",
         "de-12ss-26",
-        "de-12ss-jg"
+        "de-12ss-jg",
+        "de-12sspd-div-eng",
+        "de-12sspd-div-rec"
       ]
     },
     "de-5pzarmee": {
@@ -2351,7 +2644,31 @@
         "us-1-arty": "artillery_group",
         "us-7-arty": "artillery_group",
         "us-30-arty": "artillery_group",
-        "us-82-arty": "artillery_group"
+        "us-82-arty": "artillery_group",
+        "us-99id-n-div-eng": "engineer_battalion",
+        "us-99id-n-div-rec": "recon_squadron",
+        "us-2id-div-eng": "engineer_battalion",
+        "us-2id-div-rec": "recon_squadron",
+        "us-9ad-ccb-div-eng": "engineer_battalion",
+        "us-9ad-ccb-div-rec": "recon_squadron",
+        "us-106id-div-rec": "recon_squadron",
+        "de-277vgd-div-eng": "engineer_battalion",
+        "de-277vgd-div-rec": "recon_squadron",
+        "de-12vgd-div-eng": "engineer_battalion",
+        "de-12vgd-div-rec": "recon_squadron",
+        "de-3fjd-div-eng": "engineer_battalion",
+        "de-1sspd-div-eng": "engineer_battalion",
+        "de-12sspd-div-eng": "engineer_battalion",
+        "de-12sspd-div-rec": "recon_squadron",
+        "us-1id-div-eng": "engineer_battalion",
+        "us-1id-div-rec": "recon_squadron",
+        "us-7ad-div-eng": "engineer_battalion",
+        "us-7ad-div-rec": "recon_squadron",
+        "us-30id-div-eng": "engineer_battalion",
+        "us-30id-div-rec": "recon_squadron",
+        "us-3ad-ccb-div-eng": "engineer_battalion",
+        "us-3ad-ccb-div-rec": "recon_squadron",
+        "us-82ab-div-eng": "engineer_battalion"
       }
     },
     "generic": {
@@ -2426,7 +2743,31 @@
         "us-82-505": "airborne_regiment",
         "us-82-508": "airborne_regiment",
         "us-82-325": "glider_infantry_regiment",
-        "us-82-arty": "artillery_group"
+        "us-82-arty": "artillery_group",
+        "us-99id-n-div-eng": "engineer_battalion",
+        "us-99id-n-div-rec": "recon_squadron",
+        "us-2id-div-eng": "engineer_battalion",
+        "us-2id-div-rec": "recon_squadron",
+        "us-9ad-ccb-div-eng": "engineer_battalion",
+        "us-9ad-ccb-div-rec": "recon_squadron",
+        "us-106id-div-rec": "recon_squadron",
+        "de-277vgd-div-eng": "engineer_battalion",
+        "de-277vgd-div-rec": "recon_squadron",
+        "de-12vgd-div-eng": "engineer_battalion",
+        "de-12vgd-div-rec": "recon_squadron",
+        "de-3fjd-div-eng": "engineer_battalion",
+        "de-1sspd-div-eng": "engineer_battalion",
+        "de-12sspd-div-eng": "engineer_battalion",
+        "de-12sspd-div-rec": "recon_squadron",
+        "us-1id-div-eng": "engineer_battalion",
+        "us-1id-div-rec": "recon_squadron",
+        "us-7ad-div-eng": "engineer_battalion",
+        "us-7ad-div-rec": "recon_squadron",
+        "us-30id-div-eng": "engineer_battalion",
+        "us-30id-div-rec": "recon_squadron",
+        "us-3ad-ccb-div-eng": "engineer_battalion",
+        "us-3ad-ccb-div-rec": "recon_squadron",
+        "us-82ab-div-eng": "engineer_battalion"
       }
     }
   },

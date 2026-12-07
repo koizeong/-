@@ -470,6 +470,28 @@
       "formation": "deployed",
       "strength": 0.6,
       "fatigue": 0.5
+    },
+    {
+      "id": "us-1mardiv-div-eng",
+      "side": "us",
+      "toe": "usmc-eng-bn-1944",
+      "x": 5375.0,
+      "y": 6625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第1海兵師団 海兵工兵大隊"
+    },
+    {
+      "id": "us-1mardiv-div-rec",
+      "side": "us",
+      "toe": "usmc-recon-coy-1944",
+      "x": 4625.0,
+      "y": 6875.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第1海兵師団 海兵師団の偵察中隊"
     }
   ],
   "depots": [
@@ -511,7 +533,9 @@
       "name": "第1海兵師団",
       "side": "us",
       "units": [
-        "us-1tank"
+        "us-1tank",
+        "us-1mardiv-div-eng",
+        "us-1mardiv-div-rec"
       ]
     },
     "us-edson": {
@@ -595,7 +619,9 @@
       "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
         "us-5-11": "artillery_battalion",
-        "us-1tank": "tank_battalion"
+        "us-1tank": "tank_battalion",
+        "us-1mardiv-div-eng": "engineer_battalion",
+        "us-1mardiv-div-rec": "recon_squadron"
       }
     }
   }

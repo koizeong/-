@@ -281,6 +281,29 @@ class Pack:
         if recon:
             t["elements"][0]["recon"] = recon
 
+    def organic(self, tid, name, count, personnel, equip, group, engineer=False, recon=None, carve=None):
+        """
+        連隊・大隊の中の工兵小隊・偵察(騎兵)小隊を足す(ユーザー判断 2026-12、docs/research/divisional-troops.md の1)。
+        engineer:常設の工兵の要素、recon:偵察の足(horse・bicycle・motor)。
+        carve:本部の要素の名前。その要素がこの小隊を含めて数えていたときは、人員と同じ装備品をそこから分ける(合計は変えない)。
+        書かなければ足す(今の編制表に抜けていた小隊)
+        """
+        t = self.T[tid]
+        e = self.el(name, count, personnel, equip, group, engineer=engineer)
+        if recon:
+            e["recon"] = recon
+        if carve:
+            src = next(x for x in t["elements"] if x["name"] == carve)
+            per = count / src["count"]
+            # 要素の辞書はほかの編制表と共有していることがある(連隊を大隊の要素から組む)ので、作り直して差し替える
+            i = t["elements"].index(src)
+            take = {r["item"]: r["count"] * per for r in e["equipment"]}
+            eq = [{"item": r["item"], "count": max(0, round(r["count"] - take.get(r["item"], 0)))} for r in src["equipment"]]
+            src = {**src, "personnel": round(src["personnel"] - personnel * per), "equipment": [r for r in eq if r["count"] > 0]}
+            assert src["personnel"] > 0, (tid, carve)
+            t["elements"] = t["elements"][:i] + [src] + t["elements"][i + 1:]
+        t["elements"] = t["elements"] + [e]
+
     def write(self, w_notes: str, t_notes: str, pack_id: str | None = None):
         for w in self.W.values():
             w.setdefault("suppression", 1)

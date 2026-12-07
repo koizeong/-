@@ -918,4 +918,52 @@ for _t in ["de-ir-1918", "de-ir-1939", "de-ir-1942", "de-gr-1944", "de-vgr-1944"
 for _t in ["de-pzgr-bn-1944", "de-pzgr-regt-1943", "de-pzgr-regt-1944", "de-pzgr-regt-1944-spw", "de-schuetzen-regt-1942"]:
     P.support(_t, trains="motor")
 
+# 連隊の中の工兵小隊・乗馬(自転車)小隊(ユーザー判断 2026-12、docs/research/divisional-troops.md の1)。
+# 1939年の歩兵連隊の連隊本部中隊は通信小隊・工兵小隊(Pionierzug)・乗馬小隊(Reiterzug)(miniatures.de『German Infantry Regiment, 1939』、
+# Lone Sentry『German Infantry Regiment』(Tactical and Technical Trends)の「乗馬の偵察小隊」)。1944年の擲弾兵連隊は乗馬小隊が自転車小隊に。
+# 人員(工兵小隊約45・乗馬小隊約32・自転車小隊約30)は TODO(要裏取り):Tessin『Verbände und Truppen』第15巻の KStN 1944(Bundesarchiv の Bd_15)。
+# 今までの本部は通信小隊だけを数えていたので、小隊は足す(人員が増える)
+for _t, _mount in [("de-ir-1939", "horse"), ("de-ir-1942", "horse"), ("de-gr-1944", "bicycle"), ("de-vgr-1944", "bicycle")]:
+    P.organic(_t, "工兵小隊(連隊本部中隊)", 1, 45, [("de-kar98k", 36), ("de-mp40", 4), ("de-mg34", 3)], "連隊本部", engineer=True)
+    P.organic(_t, "乗馬小隊(連隊本部中隊)" if _mount == "horse" else "自転車小隊(連隊本部中隊)", 1, 32 if _mount == "horse" else 30,
+              [("de-kar98k", 26), ("de-mp40", 3), ("de-mg34", 2)], "連隊本部", recon=_mount)
+# 自動車化の狙撃兵連隊(1940)・狙撃兵連隊(1942)の連隊本部の工兵小隊(自動車化)。中(TM-E 30-451 の装甲師団の狙撃兵連隊の本部中隊)。人員は TODO(要裏取り)
+P.organic("de-sr-1940", "工兵小隊(自動車化)", 1, 40, [("de-kar98k", 32), ("de-mp40", 4), ("de-mg34", 3), ("de-truck", 3)], "連隊本部", engineer=True, carve="連隊本部・本部中隊(自動車化)")
+P.organic("de-schuetzen-regt-1942", "工兵小隊(自動車化)", 1, 40, [("de-kar98k", 32), ("de-mp40", 4), ("de-mg34", 3), ("de-truck", 3)], "連隊本部", engineer=True)
+# 1943年の装甲擲弾兵連隊の工兵中隊(1944年の連隊と同じ形。1943年に連隊の工兵中隊が付いた時期は TODO(要裏取り):Nafziger『German Order of Battle: Panzers and Artillery』)
+P.organic("de-pzgr-regt-1943", "工兵中隊", 1, 150, [("de-kar98k", 110), ("de-mp40", 20), ("de-mg42", 12), ("de-truck", 10)], "連隊直轄", engineer=True)
+# 1944年の降下猟兵連隊の第15中隊(工兵)。中(Wikipedia『Fallschirmjäger-Regiment』の1944年の編成、人員は TODO(要裏取り))
+P.organic("de-fjr-1944", "第15中隊(工兵)", 1, 150, [("de-kar98k", 110), ("de-mp40", 25), ("de-mg42", 10), ("de-flammenwerfer41", 3)], "連隊直轄", engineer=True)
+# オートバイ狙撃兵大隊の重中隊の工兵小隊(重中隊の名前どおり。今までは人員に数えて印がなかった)。人員は TODO(要裏取り)
+P.organic("de-krad-bn-1940", "工兵小隊(重中隊)", 1, 40, [("de-kar98k", 32), ("de-truck", 3)], "大隊", engineer=True, carve="重中隊(歩兵砲・対戦車・工兵)")
+
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("de-pi-bn-1940", "工兵大隊(独1939〜42)", "engineer_battalion", [
+    el("大隊本部", 1, 60, [("de-kar98k", 45), ("de-mp40", 8)], "大隊本部"),
+    el("工兵中隊", 3, 150, [("de-kar98k", 120), ("de-mp40", 12), ("de-mg34", 9), ("de-flammenwerfer41", 3), ("de-pzb39", 3)], "大隊"),
+])
+toe("de-pi-bn-1918", "工兵大隊(独1918)", "engineer_battalion", [
+    el("大隊本部", 1, 30, [("de-gew98", 25)], "大隊本部"),
+    el("工兵中隊", 2, 220, [("de-gew98", 200), ("de-mg0815", 4)], "大隊"),
+])
+# 歩兵師団の捜索大隊(1939〜43):乗馬中隊・自転車中隊・重中隊(TM-E 30-451、中)
+toe("de-aa-id-1940", "捜索大隊(歩兵師団・独1939〜43)", "recon_squadron", [
+    el("大隊本部", 1, 40, [("de-kar98k", 30), ("de-mp40", 6)], "大隊本部"),
+    {**el("乗馬中隊", 1, 210, [("de-kar98k", 180), ("de-mp40", 10), ("de-mg34", 9)], "大隊"), "recon": "horse"},
+    {**el("自転車中隊", 1, 160, [("de-kar98k", 140), ("de-mp40", 8), ("de-mg34", 9)], "大隊"), "recon": "bicycle"},
+    el("重中隊", 1, 140, [("de-kar98k", 100), ("de-leig18", 2), ("de-pak36", 3), ("de-sdkfz222", 3)], "大隊"),
+])
+# 1944年の歩兵・国民擲弾兵師団の捜索は自転車のフュージリア大隊(中:KStN 149 V 1944年9月の自転車フュージリア中隊)
+toe("de-fus-bn-1944", "フュージリア大隊(自転車・独1944)", "recon_squadron", [
+    el("大隊本部", 1, 50, [("de-kar98k", 35), ("de-mp40", 10)], "大隊本部"),
+    {**el("フュージリア中隊(自転車)", 3, 140, [("de-kar98k", 95), ("de-mp40", 20), ("de-stg44", 10), ("de-mg42", 12), ("de-pzf30", 6)], "大隊"), "recon": "bicycle"},
+    el("重中隊", 1, 130, [("de-kar98k", 90), ("de-grw34", 6), ("de-leig18", 2)], "大隊"),
+])
+toe("de-kav-esk-1918", "師団騎兵中隊(独1918)", "recon_squadron", [
+    {**el("騎兵中隊", 1, 150, [("de-gew98", 140), ("de-mg0815", 2)], "中隊"), "recon": "horse"},
+], echelon="company")
+
 P.write(W_NOTES, T_NOTES)

@@ -38,15 +38,15 @@
         {
           "name": "大隊本部中隊(対戦車小隊を含む)",
           "count": 3,
-          "personnel": 120,
+          "personnel": 94,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 70
+              "count": 50
             },
             {
               "item": "us-carbine",
-              "count": 40
+              "count": 34
             },
             {
               "item": "us-57mm",
@@ -192,6 +192,23 @@
           "personnel": 135,
           "equipment": [],
           "group": "連隊直轄"
+        },
+        {
+          "name": "弾薬・工兵小隊(A&P)",
+          "count": 3,
+          "personnel": 26,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 20
+            },
+            {
+              "item": "us-carbine",
+              "count": 6
+            }
+          ],
+          "engineer": true,
+          "group": "大隊"
         }
       ],
       "symbol": {
@@ -215,11 +232,11 @@
         {
           "name": "連隊本部・本部中隊",
           "count": 1,
-          "personnel": 300,
+          "personnel": 250,
           "equipment": [
             {
               "item": "us-m1917",
-              "count": 270
+              "count": 220
             },
             {
               "item": "us-stokes",
@@ -260,6 +277,19 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(本部中隊)",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "us-m1917",
+              "count": 50
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
         }
       ],
       "symbol": {
@@ -1293,15 +1323,15 @@
         {
           "name": "大隊本部中隊",
           "count": 3,
-          "personnel": 120,
+          "personnel": 94,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 70
+              "count": 50
             },
             {
               "item": "us-carbine",
-              "count": 45
+              "count": 39
             },
             {
               "item": "us-bazooka35",
@@ -1408,6 +1438,23 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "弾薬・工兵小隊(A&P)",
+          "count": 3,
+          "personnel": 26,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 20
+            },
+            {
+              "item": "us-carbine",
+              "count": 6
+            }
+          ],
+          "engineer": true,
+          "group": "大隊"
         }
       ],
       "symbol": {
@@ -1431,15 +1478,15 @@
         {
           "name": "大隊本部中隊",
           "count": 1,
-          "personnel": 120,
+          "personnel": 94,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 70
+              "count": 50
             },
             {
               "item": "us-carbine",
-              "count": 45
+              "count": 39
             },
             {
               "item": "us-bazooka35",
@@ -1514,6 +1561,23 @@
           ],
           "group": "大隊",
           "groupCount": 1
+        },
+        {
+          "name": "弾薬・工兵小隊(A&P)",
+          "count": 1,
+          "personnel": 26,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 20
+            },
+            {
+              "item": "us-carbine",
+              "count": 6
+            }
+          ],
+          "engineer": true,
+          "group": "大隊"
         }
       ],
       "symbol": {
@@ -1609,19 +1673,19 @@
         {
           "name": "連隊本部・本部中隊・勤務中隊",
           "count": 1,
-          "personnel": 368,
+          "personnel": 328,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 200
+              "count": 170
             },
             {
               "item": "us-carbine",
-              "count": 140
+              "count": 134
             },
             {
               "item": "us-thompson",
-              "count": 10
+              "count": 6
             },
             {
               "item": "us-m1919a4",
@@ -1691,6 +1755,27 @@
           ],
           "group": "大隊",
           "groupCount": 3
+        },
+        {
+          "name": "爆破小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 30
+            },
+            {
+              "item": "us-carbine",
+              "count": 6
+            },
+            {
+              "item": "us-thompson",
+              "count": 4
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
         }
       ],
       "symbol": {
@@ -2925,15 +3010,15 @@
         {
           "name": "武器中隊",
           "count": 1,
-          "personnel": 160,
+          "personnel": 120,
           "equipment": [
             {
               "item": "us-m1",
-              "count": 60
+              "count": 32
             },
             {
               "item": "us-carbine",
-              "count": 90
+              "count": 84
             },
             {
               "item": "us-m1917a1",
@@ -2942,14 +3027,31 @@
             {
               "item": "us-mortar81",
               "count": 6
-            },
-            {
-              "item": "us-bazooka35",
-              "count": 4
             }
           ],
           "group": "大隊",
           "groupCount": 1
+        },
+        {
+          "name": "突撃小隊(武器中隊)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 28
+            },
+            {
+              "item": "us-carbine",
+              "count": 6
+            },
+            {
+              "item": "us-bazooka35",
+              "count": 6
+            }
+          ],
+          "engineer": true,
+          "group": "大隊"
         }
       ],
       "symbol": {
@@ -3142,6 +3244,378 @@
       ],
       "symbol": {
         "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "us-aeb-1944": {
+      "name": "機甲工兵大隊(米1944)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 57.2,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部付勤務中隊",
+          "count": 1,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 120
+            },
+            {
+              "item": "us-carbine",
+              "count": 60
+            },
+            {
+              "item": "us-m2hb",
+              "count": 6
+            },
+            {
+              "item": "us-m3ht",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "機甲工兵中隊",
+          "count": 3,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 140
+            },
+            {
+              "item": "us-carbine",
+              "count": 30
+            },
+            {
+              "item": "us-bazooka",
+              "count": 9
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 6
+            },
+            {
+              "item": "us-m2hb",
+              "count": 3
+            },
+            {
+              "item": "us-m3ht",
+              "count": 5
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "us-ab-eng-bn-1944": {
+      "name": "空挺工兵大隊(米1944)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 27.63,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 50
+            },
+            {
+              "item": "us-carbine",
+              "count": 25
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 2
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "空挺工兵中隊",
+          "count": 3,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 100
+            },
+            {
+              "item": "us-carbine",
+              "count": 25
+            },
+            {
+              "item": "us-bazooka",
+              "count": 4
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 2
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "airborne"
+        ]
+      }
+    },
+    "us-eng-regt-1918": {
+      "name": "工兵連隊(米1918)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 45.9,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "連隊本部・本部中隊",
+          "count": 1,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us-m1917",
+              "count": 90
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 6,
+          "personnel": 250,
+          "equipment": [
+            {
+              "item": "us-m1917",
+              "count": 240
+            },
+            {
+              "item": "us-chauchat",
+              "count": 4
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "us-recon-coy-1950": {
+      "name": "偵察中隊(米1950)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 4.55,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "中隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 30
+            },
+            {
+              "item": "us-jeep",
+              "count": 4
+            }
+          ],
+          "group": "中隊本部"
+        },
+        {
+          "name": "偵察小隊",
+          "count": 3,
+          "personnel": 35,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 20
+            },
+            {
+              "item": "us-m1",
+              "count": 10
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 2
+            },
+            {
+              "item": "us-mortar60",
+              "count": 1
+            },
+            {
+              "item": "us-jeep",
+              "count": 5
+            }
+          ],
+          "group": "中隊",
+          "recon": "motor"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      }
+    },
+    "usmc-eng-bn-1944": {
+      "name": "海兵工兵大隊(米1942〜50)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": true,
+      "supply": {
+        "ammoCapacityT": 36.79,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 100
+            },
+            {
+              "item": "us-carbine",
+              "count": 40
+            },
+            {
+              "item": "us-m1919a4",
+              "count": 2
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 140
+            },
+            {
+              "item": "us-carbine",
+              "count": 30
+            },
+            {
+              "item": "us-bar",
+              "count": 6
+            },
+            {
+              "item": "us-bazooka",
+              "count": 4
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "usmc-recon-coy-1944": {
+      "name": "海兵師団の偵察中隊(米1942〜50)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": true,
+      "supply": {
+        "ammoCapacityT": 2.78,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "中隊本部",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "us-carbine",
+              "count": 15
+            },
+            {
+              "item": "us-jeep",
+              "count": 3
+            }
+          ],
+          "group": "中隊本部"
+        },
+        {
+          "name": "偵察小隊",
+          "count": 3,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "us-m1",
+              "count": 15
+            },
+            {
+              "item": "us-carbine",
+              "count": 10
+            },
+            {
+              "item": "us-thompson",
+              "count": 3
+            },
+            {
+              "item": "us-bar",
+              "count": 2
+            },
+            {
+              "item": "us-jeep",
+              "count": 2
+            }
+          ],
+          "group": "中隊",
+          "recon": "motor"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
         "modifiers": []
       }
     }

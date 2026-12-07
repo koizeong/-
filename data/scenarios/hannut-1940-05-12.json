@@ -282,6 +282,30 @@
         "facing": 270,
         "training": "veteran",
         "name": "第3装甲師団 戦車大隊 IV"
+      },
+      {
+        "turn": 6,
+        "side": "de",
+        "x": 17875,
+        "y": 7625,
+        "facing": 270,
+        "id": "de-3pz-div-eng",
+        "toe": "de-pi-bn-1940",
+        "formation": "column",
+        "name": "第3装甲師団 工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 6,
+        "side": "de",
+        "x": 17875,
+        "y": 7625,
+        "facing": 270,
+        "id": "de-3pz-div-rec",
+        "toe": "de-aa-1940",
+        "formation": "column",
+        "name": "第3装甲師団 捜索大隊",
+        "training": "veteran"
       }
     ],
     "airForces": [
@@ -499,6 +523,37 @@
       "facing": 270,
       "formation": "deployed",
       "name": "第4装甲師団 砲兵"
+    },
+    {
+      "id": "fr-3dlm-div-eng",
+      "side": "fr",
+      "toe": "fr-genie-bn-1940",
+      "x": 7625.0,
+      "y": 5875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第3軽機械化師団 師団工兵大隊"
+    },
+    {
+      "id": "fr-3dlm-div-rec",
+      "side": "fr",
+      "toe": "fr-grdi-1940",
+      "x": 7625.0,
+      "y": 4875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第3軽機械化師団 師団偵察群"
+    },
+    {
+      "id": "de-4pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 17625.0,
+      "y": 5625.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第4装甲師団 工兵大隊"
     }
   ],
   "depots": [
@@ -539,7 +594,9 @@
         "fr-3dlm-h39-b",
         "fr-3dlm-h39-c",
         "fr-3dlm-rdp",
-        "fr-3dlm-art"
+        "fr-3dlm-art",
+        "fr-3dlm-div-eng",
+        "fr-3dlm-div-rec"
       ]
     },
     "de-xvi": {
@@ -560,7 +617,8 @@
         "de-4pz-sr33",
         "de-4pz-aa",
         "de-4pz-pzjg",
-        "de-4pz-art"
+        "de-4pz-art",
+        "de-4pz-div-eng"
       ]
     },
     "de-3pz": {
@@ -572,7 +630,9 @@
         "de-3pz-5-2",
         "de-3pz-6-1",
         "de-3pz-6-2",
-        "de-3pz-sr"
+        "de-3pz-sr",
+        "de-3pz-div-eng",
+        "de-3pz-div-rec"
       ]
     }
   },

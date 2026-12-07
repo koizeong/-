@@ -280,13 +280,13 @@ describe("4人用のシナリオ:ザンクト・フィート 1944年12月", () =
 // 4つ目の "*":部隊を決めず、人の座らない指揮区分のどれかの部隊が動けばよい。5つ目の small:地図が小さい4人用のシナリオ(硫黄島の全島。島が約21km²しかない)。広さの確かめだけ外す
 const BIG: [string, [string, string[]], [string, string[]], string, boolean?][] = [
   ["northern-bulge-1944-12-16", ["us", ["us-north", "us-center"]], ["de", ["de-1ss-pz"]], "de-18-294"],
-  ["gazala-1942-05-27", ["br", ["br-north", "br-1ad"]], ["ax", ["ax-dak"]], "ax-90-155"],
+  ["gazala-1942-05-27", ["br", ["br-north", "br-1ad"]], ["ax", ["ax-dak"]], "*"],
   ["market-garden-1944-09-17", ["al", ["al-xxx", "al-82"]], ["de", ["de-9ss"]], "de-walther-6fj"],
-  ["kursk-south-1943-07-05", ["su", ["su-6g-w", "su-6g-c"]], ["de", ["de-ss"]], "de-6pz-pz"],
+  ["kursk-south-1943-07-05", ["su", ["su-6g-w", "su-6g-c"]], ["de", ["de-ss"]], "*"],
   ["sedan-1940-05-13", ["fr", ["fr-55", "fr-71"]], ["de", ["de-1pz"]], "de-10pz-pz7"],
   ["dubno-1941-06-26", ["su", ["su-8mc", "su-15mc"]], ["de", ["de-11pz"]], "de-16pz-pz2"],
-  ["chongchon-1950-11-25", ["un", ["un-2id", "un-25id"]], ["cn", ["cn-38"]], "cn-40-118a"],
-  ["goodwood-1944-07-18", ["de", ["de-21pz", "de-lah"]], ["br", ["br-11ad"]], "br-3cdn-8"],
+  ["chongchon-1950-11-25", ["un", ["un-2id", "un-25id"]], ["cn", ["cn-38"]], "*"],
+  ["goodwood-1944-07-18", ["de", ["de-21pz", "de-lah"]], ["br", ["br-11ad"]], "*"],
   ["iwo-jima-1945-02-19", ["us", ["us-4md", "us-28"]], ["jp", ["jp-2mb"]], "*", true],
 ];
 

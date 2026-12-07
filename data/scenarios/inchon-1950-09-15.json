@@ -604,6 +604,28 @@
       "formation": "deployed",
       "training": "green",
       "strength": 0.5
+    },
+    {
+      "id": "us-1mardiv-div-eng",
+      "side": "us",
+      "toe": "usmc-eng-bn-1944",
+      "x": 3125.0,
+      "y": 5375.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1海兵師団 海兵工兵大隊"
+    },
+    {
+      "id": "us-1mardiv-div-rec",
+      "side": "us",
+      "toe": "usmc-recon-coy-1944",
+      "x": 3125.0,
+      "y": 4875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1海兵師団 海兵師団の偵察中隊"
     }
   ],
   "depots": [
@@ -648,7 +670,9 @@
         "nk-18div": "infantry_regiment",
         "nk-t34": "tank_battalion",
         "nk-t34-inf": "infantry_battalion",
-        "nk-78ind": "infantry_regiment"
+        "nk-78ind": "infantry_regiment",
+        "us-1mardiv-div-eng": "engineer_battalion",
+        "us-1mardiv-div-rec": "recon_squadron"
       }
     }
   },
@@ -659,7 +683,9 @@
       "units": [
         "us-kmc",
         "us-1tank",
-        "us-11mar"
+        "us-11mar",
+        "us-1mardiv-div-eng",
+        "us-1mardiv-div-rec"
       ]
     },
     "us-5mar": {

@@ -508,6 +508,69 @@
       "y": 7625,
       "facing": 270,
       "formation": "deployed"
+    },
+    {
+      "id": "us-2id-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 7375.0,
+      "y": 8375.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-99id-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 7625.0,
+      "y": 7875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第99歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-99id-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 7375.0,
+      "y": 6875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第99歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "de-12ss-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 14875.0,
+      "y": 3125.0,
+      "facing": 300,
+      "formation": "column",
+      "name": "第12SS装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-277vgd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 14875.0,
+      "y": 7875.0,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第277国民擲弾兵師団 工兵大隊"
+    },
+    {
+      "id": "de-277vgd-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 14875.0,
+      "y": 8875.0,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第277国民擲弾兵師団 フュージリア大隊"
     }
   ],
   "depots": [
@@ -544,7 +607,8 @@
         "us-741-tk",
         "us-644-td",
         "us-2id-arty",
-        "us-2-ecb"
+        "us-2-ecb",
+        "us-2id-div-rec"
       ]
     },
     "us-99id": {
@@ -553,7 +617,9 @@
       "units": [
         "us-99-393",
         "us-99-394",
-        "us-99id-arty"
+        "us-99id-arty",
+        "us-99id-div-eng",
+        "us-99id-div-rec"
       ]
     },
     "de-1sspzk": {
@@ -572,7 +638,8 @@
         "de-12ss-25",
         "de-12ss-26",
         "de-12ss-jg",
-        "de-12ss-aa"
+        "de-12ss-aa",
+        "de-12ss-div-eng"
       ]
     },
     "de-277vgd": {
@@ -582,7 +649,9 @@
       "units": [
         "de-277-989",
         "de-277-990",
-        "de-277-991"
+        "de-277-991",
+        "de-277vgd-div-eng",
+        "de-277vgd-div-rec"
       ]
     }
   },
@@ -619,7 +688,13 @@
         "us-2id-arty": "artillery_group",
         "us-99id-arty": "artillery_group",
         "de-12ss-aa": "recon_squadron",
-        "de-arty": "artillery_group"
+        "de-arty": "artillery_group",
+        "us-2id-div-rec": "recon_squadron",
+        "us-99id-div-eng": "engineer_battalion",
+        "us-99id-div-rec": "recon_squadron",
+        "de-12ss-div-eng": "engineer_battalion",
+        "de-277vgd-div-eng": "engineer_battalion",
+        "de-277vgd-div-rec": "recon_squadron"
       }
     },
     "generic": {
@@ -644,7 +719,13 @@
         "de-277-989": "volksgrenadier_regiment",
         "de-277-990": "volksgrenadier_regiment",
         "de-277-991": "volksgrenadier_regiment",
-        "de-arty": "artillery_group"
+        "de-arty": "artillery_group",
+        "us-2id-div-rec": "recon_squadron",
+        "us-99id-div-eng": "engineer_battalion",
+        "us-99id-div-rec": "recon_squadron",
+        "de-12ss-div-eng": "engineer_battalion",
+        "de-277vgd-div-eng": "engineer_battalion",
+        "de-277vgd-div-rec": "recon_squadron"
       }
     }
   },

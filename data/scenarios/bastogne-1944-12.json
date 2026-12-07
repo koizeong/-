@@ -462,6 +462,65 @@
         "y": 125,
         "facing": 0,
         "name": "第4機甲師団R戦闘団"
+      },
+      {
+        "turn": 29,
+        "side": "de",
+        "x": 12125,
+        "y": 125,
+        "facing": 0,
+        "id": "de-5fj-div-eng",
+        "toe": "de-pi-bn-1944",
+        "formation": "column",
+        "name": "第5降下猟兵師団 工兵大隊"
+      },
+      {
+        "turn": 55,
+        "side": "de",
+        "x": 6125,
+        "y": 18625,
+        "facing": 135,
+        "id": "de-15pzg-div-eng",
+        "toe": "de-pi-bn-1944",
+        "formation": "column",
+        "name": "第15装甲擲弾兵師団 工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 55,
+        "side": "de",
+        "x": 6125,
+        "y": 18625,
+        "facing": 135,
+        "id": "de-15pzg-div-rec",
+        "toe": "de-pz-aa-1944",
+        "formation": "column",
+        "name": "第15装甲擲弾兵師団 装甲偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 65,
+        "side": "us",
+        "x": 12125,
+        "y": 125,
+        "facing": 0,
+        "id": "us-4ad-div-eng",
+        "toe": "us-aeb-1944",
+        "formation": "column",
+        "name": "第4機甲師団 機甲工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 65,
+        "side": "us",
+        "x": 12125,
+        "y": 125,
+        "facing": 0,
+        "id": "us-4ad-div-rec",
+        "toe": "us-cav-recon-sqdn-1944",
+        "formation": "column",
+        "name": "第4機甲師団 騎兵偵察大隊",
+        "training": "veteran"
       }
     ],
     "airForces": [
@@ -736,6 +795,90 @@
       "facing": 270,
       "formation": "deployed",
       "name": "第26国民擲弾兵師団砲兵"
+    },
+    {
+      "id": "us-10ad-ccb-div-eng",
+      "side": "us",
+      "toe": "us-aeb-1944",
+      "x": 16125.0,
+      "y": 13125.0,
+      "facing": 30,
+      "formation": "deployed",
+      "name": "第10機甲師団 機甲工兵大隊"
+    },
+    {
+      "id": "us-10ad-ccb-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-sqdn-1944",
+      "x": 16625.0,
+      "y": 12375.0,
+      "facing": 30,
+      "formation": "deployed",
+      "name": "第10機甲師団 騎兵偵察大隊"
+    },
+    {
+      "id": "de-2pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 19625.0,
+      "y": 22375.0,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-2pz-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 18875.0,
+      "y": 22875.0,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2装甲師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-lehr-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 21625.0,
+      "y": 14125.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "装甲教導師団 工兵大隊"
+    },
+    {
+      "id": "de-lehr-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 21375.0,
+      "y": 14875.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "装甲教導師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-26vgd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 24125.0,
+      "y": 12625.0,
+      "facing": 290,
+      "formation": "column",
+      "name": "第26国民擲弾兵師団 工兵大隊"
+    },
+    {
+      "id": "de-26vgd-div-rec",
+      "side": "de",
+      "toe": "de-fus-bn-1944",
+      "x": 24125.0,
+      "y": 13625.0,
+      "facing": 290,
+      "formation": "column",
+      "name": "第26国民擲弾兵師団 フュージリア大隊"
     }
   ],
   "depots": [
@@ -783,7 +926,9 @@
         "us-team-desobry",
         "us-team-cherry",
         "us-team-ohara",
-        "us-420-afab"
+        "us-420-afab",
+        "us-10ad-ccb-div-eng",
+        "us-10ad-ccb-div-rec"
       ]
     },
     "us-viii-arty": {
@@ -798,7 +943,9 @@
       "name": "第4機甲師団",
       "side": "us",
       "units": [
-        "us-4ad-ccr"
+        "us-4ad-ccr",
+        "us-4ad-div-eng",
+        "us-4ad-div-rec"
       ]
     },
     "us-1128ecg": {
@@ -819,7 +966,9 @@
       "parent": "de-xlvii",
       "units": [
         "de-2pz-kg-north",
-        "de-2pz-pgr"
+        "de-2pz-pgr",
+        "de-2pz-div-eng",
+        "de-2pz-div-rec"
       ]
     },
     "de-lehr": {
@@ -828,7 +977,9 @@
       "parent": "de-xlvii",
       "units": [
         "de-lehr-902",
-        "de-lehr-130"
+        "de-lehr-130",
+        "de-lehr-div-eng",
+        "de-lehr-div-rec"
       ]
     },
     "de-26vgd": {
@@ -840,21 +991,26 @@
         "de-26vgd-78",
         "de-26vgd-39",
         "de-26vgd-kg-kunkel",
-        "de-26vgd-art"
+        "de-26vgd-art",
+        "de-26vgd-div-eng",
+        "de-26vgd-div-rec"
       ]
     },
     "de-5fj": {
       "name": "第5降下猟兵師団",
       "side": "de",
       "units": [
-        "de-5fj-14"
+        "de-5fj-14",
+        "de-5fj-div-eng"
       ]
     },
     "de-15pzg": {
       "name": "第15装甲擲弾兵師団",
       "side": "de",
       "units": [
-        "de-15pzg-115"
+        "de-15pzg-115",
+        "de-15pzg-div-eng",
+        "de-15pzg-div-rec"
       ]
     }
   },
@@ -901,7 +1057,20 @@
         "de-26vgd-art": "artillery_group",
         "de-26vgd-kg-kunkel": "recon_squadron",
         "de-5fj-14": "volksgrenadier_regiment",
-        "us-4ad-ccr": "armor_combat_command"
+        "us-4ad-ccr": "armor_combat_command",
+        "us-10ad-ccb-div-eng": "engineer_battalion",
+        "us-10ad-ccb-div-rec": "recon_squadron",
+        "de-2pz-div-eng": "engineer_battalion",
+        "de-2pz-div-rec": "recon_squadron",
+        "de-lehr-div-eng": "engineer_battalion",
+        "de-lehr-div-rec": "recon_squadron",
+        "de-26vgd-div-eng": "engineer_battalion",
+        "de-26vgd-div-rec": "recon_squadron",
+        "de-5fj-div-eng": "engineer_battalion",
+        "de-15pzg-div-eng": "engineer_battalion",
+        "de-15pzg-div-rec": "recon_squadron",
+        "us-4ad-div-eng": "engineer_battalion",
+        "us-4ad-div-rec": "recon_squadron"
       }
     },
     "generic": {
@@ -934,7 +1103,20 @@
         "de-26vgd-kg-kunkel": "recon_squadron",
         "de-5fj-14": "volksgrenadier_regiment",
         "de-15pzg-115": "panzergrenadier_regiment",
-        "us-4ad-ccr": "armor_combat_command"
+        "us-4ad-ccr": "armor_combat_command",
+        "us-10ad-ccb-div-eng": "engineer_battalion",
+        "us-10ad-ccb-div-rec": "recon_squadron",
+        "de-2pz-div-eng": "engineer_battalion",
+        "de-2pz-div-rec": "recon_squadron",
+        "de-lehr-div-eng": "engineer_battalion",
+        "de-lehr-div-rec": "recon_squadron",
+        "de-26vgd-div-eng": "engineer_battalion",
+        "de-26vgd-div-rec": "recon_squadron",
+        "de-5fj-div-eng": "engineer_battalion",
+        "de-15pzg-div-eng": "engineer_battalion",
+        "de-15pzg-div-rec": "recon_squadron",
+        "us-4ad-div-eng": "engineer_battalion",
+        "us-4ad-div-rec": "recon_squadron"
       }
     }
   },

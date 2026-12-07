@@ -163,4 +163,24 @@ W_NOTES = (
     f"TODO(要裏取り):表より遠い帯は表の最後の値({'、'.join(far)})。作り直しは tools/packs/build_fr.py"
 )
 T_NOTES = "フランス軍の実数の編制表(1918年・1940年)。根拠は docs/research/equipment-fr.md。多くは TODO(要裏取り)。作り直しは tools/packs/build_fr.py"
+
+# 1940年の歩兵連隊の本部中隊(CHR)の工兵小隊(section de pionniers)。中(愛好家の要約。偵察は師団の GRDI がもつので連隊には書かない)。
+# 人員は TODO(要裏取り):1940年の歩兵連隊の定数表(Service historique de la Défense)
+P.organic("fr-ir-1940", "工兵小隊(本部中隊)", 1, 40, [("fr-lebel", 40)], "連隊本部", engineer=True, carve="連隊本部・本部中隊")
+
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+toe("fr-genie-bn-1940", "師団工兵大隊(仏1940)", "engineer_battalion", [
+    el("大隊本部", 1, 40, [("fr-lebel", 35)], "大隊本部"),
+    el("工兵中隊", 2, 200, [("fr-mas36", 60), ("fr-lebel", 130), ("fr-fm2429", 6)], "大隊"),
+])
+toe("fr-grdi-1940", "師団偵察群(GRDI・仏1940)", "recon_squadron", [
+    el("群本部", 1, 60, [("fr-lebel", 50)], "群本部"),
+    {**el("乗馬中隊", 1, 150, [("fr-mas36", 140), ("fr-fm2429", 6)], "群"), "recon": "horse"},
+    {**el("オートバイ中隊", 1, 120, [("fr-mas36", 100), ("fr-fm2429", 8)], "群"), "recon": "motor"},
+    el("機関銃・対戦車中隊", 1, 120, [("fr-lebel", 100), ("fr-hotchkiss", 8), ("fr-25mm", 2)], "群"),
+])
+
 P.write(W_NOTES, T_NOTES)

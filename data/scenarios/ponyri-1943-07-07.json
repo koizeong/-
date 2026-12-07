@@ -339,6 +339,50 @@
         "x": 13625,
         "y": 11625,
         "facing": 210
+      },
+      {
+        "turn": 4,
+        "side": "su",
+        "x": 7125,
+        "y": 375,
+        "facing": 0,
+        "id": "su-3tc-div-eng",
+        "toe": "su-sap-bn-1942",
+        "formation": "column",
+        "name": "第3戦車軍団 工兵大隊"
+      },
+      {
+        "turn": 4,
+        "side": "su",
+        "x": 7125,
+        "y": 375,
+        "facing": 0,
+        "id": "su-3tc-div-rec",
+        "toe": "su-moto-bn-1942",
+        "formation": "column",
+        "name": "第3戦車軍団 オートバイ大隊"
+      },
+      {
+        "turn": 18,
+        "side": "su",
+        "x": 7625,
+        "y": 625,
+        "facing": 0,
+        "id": "su-6gd-div-eng",
+        "toe": "su-sap-bn-1942",
+        "formation": "column",
+        "name": "第6親衛狙撃兵師団 工兵大隊"
+      },
+      {
+        "turn": 18,
+        "side": "su",
+        "x": 7625,
+        "y": 625,
+        "facing": 0,
+        "id": "su-6gd-div-rec",
+        "toe": "su-recon-coy-1942",
+        "formation": "column",
+        "name": "第6親衛狙撃兵師団 偵察中隊"
       }
     ],
     "airForces": [
@@ -623,6 +667,106 @@
       "y": 4125,
       "facing": 0,
       "formation": "deployed"
+    },
+    {
+      "id": "de-292-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 7875.0,
+      "y": 12625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第292歩兵師団 工兵大隊"
+    },
+    {
+      "id": "de-292-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 6875.0,
+      "y": 12375.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第292歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-86-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 12125.0,
+      "y": 11875.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "第86歩兵師団 工兵大隊"
+    },
+    {
+      "id": "de-86-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 11375.0,
+      "y": 12375.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "第86歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-18pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 6875.0,
+      "y": 13625.0,
+      "facing": 180,
+      "formation": "column",
+      "name": "第18装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-18pz-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 5875.0,
+      "y": 13625.0,
+      "facing": 180,
+      "formation": "column",
+      "name": "第18装甲師団 偵察大隊"
+    },
+    {
+      "id": "su-307-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 9125.0,
+      "y": 5625.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第307狙撃兵師団 工兵大隊"
+    },
+    {
+      "id": "su-307-div-rec",
+      "side": "su",
+      "toe": "su-recon-coy-1942",
+      "x": 10125.0,
+      "y": 5625.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第307狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-81-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 11125.0,
+      "y": 7375.0,
+      "facing": 20,
+      "formation": "deployed",
+      "name": "第81狙撃兵師団 工兵大隊"
+    },
+    {
+      "id": "su-81-div-rec",
+      "side": "su",
+      "toe": "su-recon-coy-1942",
+      "x": 11875.0,
+      "y": 7625.0,
+      "facing": 20,
+      "formation": "deployed",
+      "name": "第81狙撃兵師団 偵察中隊"
     }
   ],
   "depots": [
@@ -685,7 +829,21 @@
         "su-6gd-a": "infantry_regiment",
         "su-6gd-b": "infantry_regiment",
         "de-9pz": "panzer_regiment",
-        "de-78-508": "infantry_regiment"
+        "de-78-508": "infantry_regiment",
+        "de-292-div-eng": "engineer_battalion",
+        "de-292-div-rec": "recon_squadron",
+        "de-86-div-eng": "engineer_battalion",
+        "de-86-div-rec": "recon_squadron",
+        "de-18pz-div-eng": "engineer_battalion",
+        "de-18pz-div-rec": "recon_squadron",
+        "su-307-div-eng": "engineer_battalion",
+        "su-307-div-rec": "recon_squadron",
+        "su-81-div-eng": "engineer_battalion",
+        "su-81-div-rec": "recon_squadron",
+        "su-3tc-div-eng": "engineer_battalion",
+        "su-3tc-div-rec": "recon_squadron",
+        "su-6gd-div-eng": "engineer_battalion",
+        "su-6gd-div-rec": "recon_squadron"
       }
     }
   },
@@ -705,7 +863,9 @@
       "units": [
         "de-292-507",
         "de-292-508",
-        "de-292-509"
+        "de-292-509",
+        "de-292-div-eng",
+        "de-292-div-rec"
       ]
     },
     "de-86": {
@@ -714,7 +874,9 @@
       "parent": "de-xli",
       "units": [
         "de-86-a",
-        "de-86-b"
+        "de-86-b",
+        "de-86-div-eng",
+        "de-86-div-rec"
       ]
     },
     "de-18pz": {
@@ -723,7 +885,9 @@
       "parent": "de-xli",
       "units": [
         "de-18pz-pz",
-        "de-18pz-pg"
+        "de-18pz-pg",
+        "de-18pz-div-eng",
+        "de-18pz-div-rec"
       ]
     },
     "su-307": {
@@ -732,7 +896,9 @@
       "units": [
         "su-307-1019",
         "su-307-1021",
-        "su-307-1023"
+        "su-307-1023",
+        "su-307-div-eng",
+        "su-307-div-rec"
       ]
     },
     "su-81": {
@@ -740,7 +906,9 @@
       "side": "su",
       "units": [
         "su-81-rd",
-        "su-81-rd-2"
+        "su-81-rd-2",
+        "su-81-div-eng",
+        "su-81-div-rec"
       ]
     },
     "su-3tc": {
@@ -748,7 +916,9 @@
       "side": "su",
       "units": [
         "su-3tc-51",
-        "su-3tc-103"
+        "su-3tc-103",
+        "su-3tc-div-eng",
+        "su-3tc-div-rec"
       ]
     },
     "su-6gd": {
@@ -756,7 +926,9 @@
       "side": "su",
       "units": [
         "su-6gd-a",
-        "su-6gd-b"
+        "su-6gd-b",
+        "su-6gd-div-eng",
+        "su-6gd-div-rec"
       ]
     }
   },

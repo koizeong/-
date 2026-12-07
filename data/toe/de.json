@@ -123,6 +123,48 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 45,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 36
+            },
+            {
+              "item": "de-mp40",
+              "count": 4
+            },
+            {
+              "item": "de-mg34",
+              "count": 3
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "乗馬小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 32,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 26
+            },
+            {
+              "item": "de-mp40",
+              "count": 3
+            },
+            {
+              "item": "de-mg34",
+              "count": 2
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
         }
       ],
       "symbol": {
@@ -146,23 +188,23 @@
         {
           "name": "連隊本部・本部中隊(自動車化)",
           "count": 1,
-          "personnel": 120,
+          "personnel": 80,
           "equipment": [
             {
               "item": "de-kar98k",
-              "count": 90
+              "count": 58
             },
             {
               "item": "de-mp40",
-              "count": 15
+              "count": 11
             },
             {
               "item": "de-mg34",
-              "count": 4
+              "count": 1
             },
             {
               "item": "de-truck",
-              "count": 15
+              "count": 12
             }
           ],
           "group": "連隊本部"
@@ -301,6 +343,31 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(自動車化)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 32
+            },
+            {
+              "item": "de-mp40",
+              "count": 4
+            },
+            {
+              "item": "de-mg34",
+              "count": 3
+            },
+            {
+              "item": "de-truck",
+              "count": 3
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
         }
       ],
       "symbol": {
@@ -568,11 +635,11 @@
         {
           "name": "重中隊(歩兵砲・対戦車・工兵)",
           "count": 1,
-          "personnel": 150,
+          "personnel": 110,
           "equipment": [
             {
               "item": "de-kar98k",
-              "count": 110
+              "count": 78
             },
             {
               "item": "de-leig18",
@@ -584,9 +651,26 @@
             },
             {
               "item": "de-truck",
-              "count": 15
+              "count": 12
             }
           ],
+          "group": "大隊"
+        },
+        {
+          "name": "工兵小隊(重中隊)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 32
+            },
+            {
+              "item": "de-truck",
+              "count": 3
+            }
+          ],
+          "engineer": true,
           "group": "大隊"
         }
       ],
@@ -720,6 +804,48 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 45,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 36
+            },
+            {
+              "item": "de-mp40",
+              "count": 4
+            },
+            {
+              "item": "de-mg34",
+              "count": 3
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "自転車小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 26
+            },
+            {
+              "item": "de-mp40",
+              "count": 3
+            },
+            {
+              "item": "de-mg34",
+              "count": 2
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "bicycle"
         }
       ],
       "symbol": {
@@ -841,6 +967,48 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 45,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 36
+            },
+            {
+              "item": "de-mp40",
+              "count": 4
+            },
+            {
+              "item": "de-mg34",
+              "count": 3
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "自転車小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 26
+            },
+            {
+              "item": "de-mp40",
+              "count": 3
+            },
+            {
+              "item": "de-mg34",
+              "count": 2
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "bicycle"
         }
       ],
       "symbol": {
@@ -1994,6 +2162,48 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 45,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 36
+            },
+            {
+              "item": "de-mp40",
+              "count": 4
+            },
+            {
+              "item": "de-mg34",
+              "count": 3
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "乗馬小隊(連隊本部中隊)",
+          "count": 1,
+          "personnel": 32,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 26
+            },
+            {
+              "item": "de-mp40",
+              "count": 3
+            },
+            {
+              "item": "de-mg34",
+              "count": 2
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
         }
       ],
       "symbol": {
@@ -2769,6 +2979,31 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 110
+            },
+            {
+              "item": "de-mp40",
+              "count": 20
+            },
+            {
+              "item": "de-mg42",
+              "count": 12
+            },
+            {
+              "item": "de-truck",
+              "count": 10
+            }
+          ],
+          "engineer": true,
+          "group": "連隊直轄"
         }
       ],
       "symbol": {
@@ -3406,6 +3641,31 @@
               "count": 36
             }
           ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "第15中隊(工兵)",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 110
+            },
+            {
+              "item": "de-mp40",
+              "count": 25
+            },
+            {
+              "item": "de-mg42",
+              "count": 10
+            },
+            {
+              "item": "de-flammenwerfer41",
+              "count": 3
+            }
+          ],
+          "engineer": true,
           "group": "連隊直轄"
         }
       ],
@@ -4431,6 +4691,31 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(自動車化)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 32
+            },
+            {
+              "item": "de-mp40",
+              "count": 4
+            },
+            {
+              "item": "de-mg34",
+              "count": 3
+            },
+            {
+              "item": "de-truck",
+              "count": 3
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
         }
       ],
       "symbol": {
@@ -4728,6 +5013,332 @@
       ],
       "symbol": {
         "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "de-pi-bn-1940": {
+      "name": "工兵大隊(独1939〜42)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 53.71,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 45
+            },
+            {
+              "item": "de-mp40",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 3,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 120
+            },
+            {
+              "item": "de-mp40",
+              "count": 12
+            },
+            {
+              "item": "de-mg34",
+              "count": 9
+            },
+            {
+              "item": "de-flammenwerfer41",
+              "count": 3
+            },
+            {
+              "item": "de-pzb39",
+              "count": 3
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-pi-bn-1918": {
+      "name": "工兵大隊(独1918)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 13.55,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "de-gew98",
+              "count": 25
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 2,
+          "personnel": 220,
+          "equipment": [
+            {
+              "item": "de-gew98",
+              "count": 200
+            },
+            {
+              "item": "de-mg0815",
+              "count": 4
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-aa-id-1940": {
+      "name": "捜索大隊(歩兵師団・独1939〜43)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 16.03,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 30
+            },
+            {
+              "item": "de-mp40",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "乗馬中隊",
+          "count": 1,
+          "personnel": 210,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 180
+            },
+            {
+              "item": "de-mp40",
+              "count": 10
+            },
+            {
+              "item": "de-mg34",
+              "count": 9
+            }
+          ],
+          "group": "大隊",
+          "recon": "horse"
+        },
+        {
+          "name": "自転車中隊",
+          "count": 1,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 140
+            },
+            {
+              "item": "de-mp40",
+              "count": 8
+            },
+            {
+              "item": "de-mg34",
+              "count": 9
+            }
+          ],
+          "group": "大隊",
+          "recon": "bicycle"
+        },
+        {
+          "name": "重中隊",
+          "count": 1,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 100
+            },
+            {
+              "item": "de-leig18",
+              "count": 2
+            },
+            {
+              "item": "de-pak36",
+              "count": 3
+            },
+            {
+              "item": "de-sdkfz222",
+              "count": 3
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-fus-bn-1944": {
+      "name": "フュージリア大隊(自転車・独1944)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 31.31,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 35
+            },
+            {
+              "item": "de-mp40",
+              "count": 10
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "フュージリア中隊(自転車)",
+          "count": 3,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 95
+            },
+            {
+              "item": "de-mp40",
+              "count": 20
+            },
+            {
+              "item": "de-stg44",
+              "count": 10
+            },
+            {
+              "item": "de-mg42",
+              "count": 12
+            },
+            {
+              "item": "de-pzf30",
+              "count": 6
+            }
+          ],
+          "group": "大隊",
+          "recon": "bicycle"
+        },
+        {
+          "name": "重中隊",
+          "count": 1,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "de-kar98k",
+              "count": 90
+            },
+            {
+              "item": "de-grw34",
+              "count": 6
+            },
+            {
+              "item": "de-leig18",
+              "count": 2
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "de-kav-esk-1918": {
+      "name": "師団騎兵中隊(独1918)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 2.58,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "騎兵中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "de-gew98",
+              "count": 140
+            },
+            {
+              "item": "de-mg0815",
+              "count": 2
+            }
+          ],
+          "group": "中隊",
+          "recon": "horse"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
         "modifiers": []
       }
     }

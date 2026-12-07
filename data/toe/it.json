@@ -339,6 +339,103 @@
         "echelon": "regiment",
         "modifiers": []
       }
+    },
+    "it-genio-bn-1940": {
+      "name": "師団工兵大隊(伊1940〜42)",
+      "branch": "engineer",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 12.11,
+        "fuelCapacityT": 4,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 25
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 2,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 170
+            },
+            {
+              "item": "it-breda30",
+              "count": 6
+            }
+          ],
+          "group": "大隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "it-recon-1942": {
+      "name": "捜索群(ベルサリエリのオートバイ・伊1942)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 7.21,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "群本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 25
+            }
+          ],
+          "group": "群本部"
+        },
+        {
+          "name": "オートバイ中隊",
+          "count": 2,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 100
+            },
+            {
+              "item": "it-breda30",
+              "count": 9
+            },
+            {
+              "item": "it-47-32",
+              "count": 2
+            }
+          ],
+          "group": "群",
+          "recon": "motor"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
     }
   }
 }

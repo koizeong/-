@@ -610,6 +610,28 @@
         "formation": "deployed",
         "turn": 27,
         "name": "第126師の連隊(2)"
+      },
+      {
+        "side": "un",
+        "x": 25800,
+        "y": 200,
+        "facing": 0,
+        "turn": 44,
+        "id": "un-1cd-fa-div-eng",
+        "toe": "us-ecb-1944",
+        "formation": "column",
+        "name": "第1騎兵師団 工兵戦闘大隊"
+      },
+      {
+        "side": "un",
+        "x": 25800,
+        "y": 200,
+        "facing": 0,
+        "turn": 44,
+        "id": "un-1cd-fa-div-rec",
+        "toe": "us-recon-coy-1950",
+        "formation": "column",
+        "name": "第1騎兵師団 偵察中隊"
       }
     ],
     "darkTurns": [
@@ -1195,6 +1217,380 @@
       "training": "regular",
       "strength": 1.0,
       "name": "第126師の連隊(1)"
+    },
+    {
+      "id": "un-2id-div-eng",
+      "side": "un",
+      "toe": "us-ecb-1944",
+      "x": 27800.0,
+      "y": 25400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "un-2id-div-rec",
+      "side": "un",
+      "toe": "us-recon-coy-1950",
+      "x": 29000.0,
+      "y": 25000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 偵察中隊"
+    },
+    {
+      "id": "un-25id-div-eng",
+      "side": "un",
+      "toe": "us-ecb-1944",
+      "x": 12200.0,
+      "y": 30200.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第25歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "un-25id-div-rec",
+      "side": "un",
+      "toe": "us-recon-coy-1950",
+      "x": 12600.0,
+      "y": 29000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第25歩兵師団 偵察中隊"
+    },
+    {
+      "id": "un-rok7-a-div-eng",
+      "side": "un",
+      "toe": "us-ecb-1944",
+      "x": 51000.0,
+      "y": 33800.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第7師団 工兵戦闘大隊"
+    },
+    {
+      "id": "un-rok7-a-div-rec",
+      "side": "un",
+      "toe": "us-recon-coy-1950",
+      "x": 51800.0,
+      "y": 34600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第7師団 偵察中隊"
+    },
+    {
+      "id": "un-rok8-a-div-eng",
+      "side": "un",
+      "toe": "us-ecb-1944",
+      "x": 59000.0,
+      "y": 25400.0,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第8師団 工兵戦闘大隊"
+    },
+    {
+      "id": "un-rok8-a-div-rec",
+      "side": "un",
+      "toe": "us-recon-coy-1950",
+      "x": 59400.0,
+      "y": 26200.0,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第8師団 偵察中隊"
+    },
+    {
+      "id": "un-rok6-div-eng",
+      "side": "un",
+      "toe": "us-ecb-1944",
+      "x": 47400.0,
+      "y": 24200.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第6師団 工兵戦闘大隊"
+    },
+    {
+      "id": "un-rok6-div-rec",
+      "side": "un",
+      "toe": "us-recon-coy-1950",
+      "x": 48600.0,
+      "y": 24600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第6師団 偵察中隊"
+    },
+    {
+      "id": "cn-40-118a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 27800.0,
+      "y": 46200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第118師 工兵大隊"
+    },
+    {
+      "id": "cn-40-118a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 26600.0,
+      "y": 46200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第118師 偵察中隊"
+    },
+    {
+      "id": "cn-40-119a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 37800.0,
+      "y": 45400.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第119師 工兵大隊"
+    },
+    {
+      "id": "cn-40-119a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 37000.0,
+      "y": 46200.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第119師 偵察中隊"
+    },
+    {
+      "id": "cn-40-120a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 30200.0,
+      "y": 50600.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第120師 工兵大隊"
+    },
+    {
+      "id": "cn-40-120a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 29400.0,
+      "y": 50600.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第120師 偵察中隊"
+    },
+    {
+      "id": "cn-39-115a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 9800.0,
+      "y": 50200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第115師 工兵大隊"
+    },
+    {
+      "id": "cn-39-115a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 9000.0,
+      "y": 49800.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第115師 偵察中隊"
+    },
+    {
+      "id": "cn-39-116a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 1800.0,
+      "y": 50200.0,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第116師 工兵大隊"
+    },
+    {
+      "id": "cn-39-116a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 1400.0,
+      "y": 49400.0,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第116師 偵察中隊"
+    },
+    {
+      "id": "cn-39-117a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 17800.0,
+      "y": 49800.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第117師 工兵大隊"
+    },
+    {
+      "id": "cn-39-117a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 16600.0,
+      "y": 49400.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第117師 偵察中隊"
+    },
+    {
+      "id": "cn-38-112a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 47000.0,
+      "y": 47000.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第112師 工兵大隊"
+    },
+    {
+      "id": "cn-38-112a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 46600.0,
+      "y": 47400.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第112師 偵察中隊"
+    },
+    {
+      "id": "cn-38-113a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 57000.0,
+      "y": 45400.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第113師 工兵大隊"
+    },
+    {
+      "id": "cn-38-113a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 56200.0,
+      "y": 46200.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第113師 偵察中隊"
+    },
+    {
+      "id": "cn-38-114a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 52600.0,
+      "y": 51400.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第114師 工兵大隊"
+    },
+    {
+      "id": "cn-38-114a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 51800.0,
+      "y": 52200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第114師 偵察中隊"
+    },
+    {
+      "id": "cn-42-124a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 59400.0,
+      "y": 35000.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第124師 工兵大隊"
+    },
+    {
+      "id": "cn-42-124a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 59400.0,
+      "y": 36200.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第124師 偵察中隊"
+    },
+    {
+      "id": "cn-42-125a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 59400.0,
+      "y": 23800.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第125師 工兵大隊"
+    },
+    {
+      "id": "cn-42-125a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 59400.0,
+      "y": 24600.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第125師 偵察中隊"
+    },
+    {
+      "id": "cn-42-126a-div-eng",
+      "side": "cn",
+      "toe": "cn-eng-bn-1950",
+      "x": 59400.0,
+      "y": 41800.0,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第126師 工兵大隊"
+    },
+    {
+      "id": "cn-42-126a-div-rec",
+      "side": "cn",
+      "toe": "cn-recon-coy-1950",
+      "x": 59400.0,
+      "y": 42200.0,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第126師 偵察中隊"
     }
   ],
   "depots": [
@@ -1263,7 +1659,9 @@
         "un-2id-23",
         "un-2id-72tk",
         "un-2id-fa105",
-        "un-2id-fa155"
+        "un-2id-fa155",
+        "un-2id-div-eng",
+        "un-2id-div-rec"
       ]
     },
     "un-25id": {
@@ -1276,7 +1674,9 @@
         "un-25id-27",
         "un-25id-89tk",
         "un-25id-fa105",
-        "un-25id-fa155"
+        "un-25id-fa155",
+        "un-25id-div-eng",
+        "un-25id-div-rec"
       ]
     },
     "un-ixres": {
@@ -1289,7 +1689,9 @@
         "un-1cd-5",
         "un-1cd-8",
         "un-1cd-7",
-        "un-1cd-fa"
+        "un-1cd-fa",
+        "un-1cd-fa-div-eng",
+        "un-1cd-fa-div-rec"
       ]
     },
     "un-rokii": {
@@ -1302,7 +1704,13 @@
         "un-rok8-a",
         "un-rok8-b",
         "un-rok6",
-        "un-rok-arty"
+        "un-rok-arty",
+        "un-rok7-a-div-eng",
+        "un-rok7-a-div-rec",
+        "un-rok8-a-div-eng",
+        "un-rok8-a-div-rec",
+        "un-rok6-div-eng",
+        "un-rok6-div-rec"
       ]
     },
     "cn-13": {
@@ -1320,7 +1728,13 @@
         "cn-40-119a",
         "cn-40-119b",
         "cn-40-120a",
-        "cn-40-120b"
+        "cn-40-120b",
+        "cn-40-118a-div-eng",
+        "cn-40-118a-div-rec",
+        "cn-40-119a-div-eng",
+        "cn-40-119a-div-rec",
+        "cn-40-120a-div-eng",
+        "cn-40-120a-div-rec"
       ]
     },
     "cn-39a": {
@@ -1333,7 +1747,13 @@
         "cn-39-116a",
         "cn-39-116b",
         "cn-39-117a",
-        "cn-39-117b"
+        "cn-39-117b",
+        "cn-39-115a-div-eng",
+        "cn-39-115a-div-rec",
+        "cn-39-116a-div-eng",
+        "cn-39-116a-div-rec",
+        "cn-39-117a-div-eng",
+        "cn-39-117a-div-rec"
       ]
     },
     "cn-38a": {
@@ -1349,7 +1769,13 @@
         "cn-38-113c",
         "cn-38-114a",
         "cn-38-114b",
-        "cn-38-114c"
+        "cn-38-114c",
+        "cn-38-112a-div-eng",
+        "cn-38-112a-div-rec",
+        "cn-38-113a-div-eng",
+        "cn-38-113a-div-rec",
+        "cn-38-114a-div-eng",
+        "cn-38-114a-div-rec"
       ]
     },
     "cn-42a": {
@@ -1362,7 +1788,13 @@
         "cn-42-125a",
         "cn-42-125b",
         "cn-42-126a",
-        "cn-42-126b"
+        "cn-42-126b",
+        "cn-42-124a-div-eng",
+        "cn-42-124a-div-rec",
+        "cn-42-125a-div-eng",
+        "cn-42-125a-div-rec",
+        "cn-42-126a-div-eng",
+        "cn-42-126a-div-rec"
       ]
     }
   },
@@ -1479,7 +1911,43 @@
         "un-rok8-a": "infantry_regiment",
         "un-rok8-b": "infantry_regiment",
         "un-rok6": "infantry_regiment",
-        "un-turk": "infantry_regiment"
+        "un-turk": "infantry_regiment",
+        "un-2id-div-eng": "engineer_battalion",
+        "un-2id-div-rec": "recon_squadron",
+        "un-25id-div-eng": "engineer_battalion",
+        "un-25id-div-rec": "recon_squadron",
+        "un-rok7-a-div-eng": "engineer_battalion",
+        "un-rok7-a-div-rec": "recon_squadron",
+        "un-rok8-a-div-eng": "engineer_battalion",
+        "un-rok8-a-div-rec": "recon_squadron",
+        "un-rok6-div-eng": "engineer_battalion",
+        "un-rok6-div-rec": "recon_squadron",
+        "cn-40-118a-div-eng": "engineer_battalion",
+        "cn-40-118a-div-rec": "recon_squadron",
+        "cn-40-119a-div-eng": "engineer_battalion",
+        "cn-40-119a-div-rec": "recon_squadron",
+        "cn-40-120a-div-eng": "engineer_battalion",
+        "cn-40-120a-div-rec": "recon_squadron",
+        "cn-39-115a-div-eng": "engineer_battalion",
+        "cn-39-115a-div-rec": "recon_squadron",
+        "cn-39-116a-div-eng": "engineer_battalion",
+        "cn-39-116a-div-rec": "recon_squadron",
+        "cn-39-117a-div-eng": "engineer_battalion",
+        "cn-39-117a-div-rec": "recon_squadron",
+        "cn-38-112a-div-eng": "engineer_battalion",
+        "cn-38-112a-div-rec": "recon_squadron",
+        "cn-38-113a-div-eng": "engineer_battalion",
+        "cn-38-113a-div-rec": "recon_squadron",
+        "cn-38-114a-div-eng": "engineer_battalion",
+        "cn-38-114a-div-rec": "recon_squadron",
+        "cn-42-124a-div-eng": "engineer_battalion",
+        "cn-42-124a-div-rec": "recon_squadron",
+        "cn-42-125a-div-eng": "engineer_battalion",
+        "cn-42-125a-div-rec": "recon_squadron",
+        "cn-42-126a-div-eng": "engineer_battalion",
+        "cn-42-126a-div-rec": "recon_squadron",
+        "un-1cd-fa-div-eng": "engineer_battalion",
+        "un-1cd-fa-div-rec": "recon_squadron"
       }
     }
   }

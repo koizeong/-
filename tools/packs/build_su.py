@@ -331,4 +331,38 @@ for _t in ["su-rifle-regt-1941", "su-rifle-regt-1944"]:
     P.support(_t, trains="horse")
 P.support("su-rifle-regt-1942", trains="horse", recon="horse")
 
+
+# 狙撃兵連隊の工兵中隊と乗馬偵察小隊(ユーザー判断 2026-12、docs/research/divisional-troops.md の1)。
+# 1941年7月の 04/601・1942年の 04/551 の連隊に工兵中隊(сапёрная рота)、乗馬偵察小隊と徒歩の偵察小隊(中:balagan.info の Crossfire 用の要約、
+# BoardGameGeek『Late War Soviet Rifle Divisions』)。人員(工兵中隊約60・乗馬偵察小隊約30)は TODO(要裏取り):Шталь 04/601・04/551 の原表。
+# 1942年の連隊は本部中隊に乗馬偵察を数えていたのでそのまま、工兵中隊は足す
+for _t in ["su-rifle-regt-1941", "su-rifle-regt-1942"]:
+    P.organic(_t, "工兵中隊", 1, 60, [("su-mosin", 55), ("su-ppsh" if _t.endswith("1942") else "su-ppd", 5)], "連隊直轄", engineer=True)
+P.organic("su-rifle-regt-1941", "乗馬偵察小隊", 1, 30, [("su-mosin", 26), ("su-ppd", 4)], "連隊本部", recon="horse", carve="連隊本部・本部中隊")
+
+
+# ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。
+# 人員・装備の多くは仮置きで TODO(要裏取り)。根拠と出典の候補は docs/research/divisional-troops.md
+
+for _y, _smg in [("1941", "su-ppd"), ("1942", "su-ppsh")]:
+    toe(f"su-sap-bn-{_y}", f"工兵大隊(狙撃兵師団・ソ{_y})", "engineer_battalion", [
+        el("大隊本部", 1, 40, [("su-mosin", 30), (_smg, 6)], "大隊本部"),
+        el("工兵中隊", 3, 80, [("su-mosin", 70), (_smg, 8), ("su-dp", 2)], "大隊"),
+    ])
+    toe(f"su-moto-bn-{_y}", f"オートバイ大隊(戦車・機械化軍団・ソ{_y})", "recon_squadron", [
+        el("大隊本部", 1, 30, [("su-mosin", 20), (_smg, 6)], "大隊本部"),
+        {**el("オートバイ中隊", 2, 100, [("su-mosin", 60), (_smg, 30), ("su-dp", 9)], "大隊"), "recon": "motor"},
+        el("対戦車小隊", 1, 30, [("su-45mm", 4), ("su-truck", 4)], "大隊"),
+    ])
+toe("su-recon-coy-1942", "偵察中隊(狙撃兵師団・ソ1942〜43)", "recon_squadron", [
+    el("中隊本部", 1, 15, [("su-mosin", 10), ("su-ppsh", 5)], "中隊本部"),
+    {**el("乗馬偵察小隊", 1, 35, [("su-mosin", 25), ("su-ppsh", 8), ("su-dp", 2)], "中隊"), "recon": "horse"},
+    el("偵察小隊(徒歩)", 2, 30, [("su-mosin", 12), ("su-ppsh", 15), ("su-dp", 2)], "中隊"),
+], echelon="company")
+toe("su-recon-bn-1941", "偵察大隊(狙撃兵師団・ソ1941)", "recon_squadron", [
+    el("大隊本部", 1, 30, [("su-mosin", 25)], "大隊本部"),
+    {**el("騎兵中隊", 1, 120, [("su-mosin", 100), ("su-ppd", 10), ("su-dp", 6)], "大隊"), "recon": "horse"},
+    el("狙撃兵中隊(自動車化)", 1, 100, [("su-mosin", 85), ("su-dp", 6), ("su-truck", 8)], "大隊"),
+])
+
 P.write(W_NOTES, T_NOTES)

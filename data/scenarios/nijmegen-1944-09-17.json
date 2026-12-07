@@ -697,6 +697,90 @@
         "y": 13125,
         "facing": 0,
         "training": "veteran"
+      },
+      {
+        "turn": 11,
+        "side": "de",
+        "x": 14375,
+        "y": 125,
+        "facing": 0,
+        "id": "de-406-div-eng",
+        "toe": "de-pi-bn-1944",
+        "formation": "column",
+        "name": "第406師団 工兵大隊",
+        "training": "green"
+      },
+      {
+        "turn": 11,
+        "side": "de",
+        "x": 14375,
+        "y": 125,
+        "facing": 0,
+        "id": "de-406-div-rec",
+        "toe": "de-fus-bn-1944",
+        "formation": "column",
+        "name": "第406師団 フュージリア大隊",
+        "training": "green"
+      },
+      {
+        "turn": 24,
+        "side": "de",
+        "x": 12125,
+        "y": 16875,
+        "facing": 180,
+        "id": "de-10ss-div-eng",
+        "toe": "de-pi-bn-1944",
+        "formation": "column",
+        "name": "第10SS装甲師団 工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 24,
+        "side": "de",
+        "x": 12125,
+        "y": 16875,
+        "facing": 180,
+        "id": "de-10ss-div-rec",
+        "toe": "de-pz-aa-1944",
+        "formation": "column",
+        "name": "第10SS装甲師団 装甲偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 28,
+        "side": "us",
+        "x": 3125,
+        "y": 125,
+        "facing": 0,
+        "id": "gb-gds-div-eng",
+        "toe": "uk-re-fd-coys-1944",
+        "formation": "column",
+        "name": "近衛機甲師団 師団工兵",
+        "training": "veteran"
+      },
+      {
+        "turn": 28,
+        "side": "us",
+        "x": 3125,
+        "y": 125,
+        "facing": 0,
+        "id": "gb-gds-div-rec",
+        "toe": "uk-ac-regt-1944",
+        "formation": "column",
+        "name": "近衛機甲師団 機甲車連隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 45,
+        "side": "us",
+        "x": 10125,
+        "y": 13125,
+        "facing": 0,
+        "id": "us-82abn-div-eng",
+        "toe": "us-ab-eng-bn-1944",
+        "formation": "column",
+        "name": "第82空挺師団 空挺工兵大隊",
+        "training": "veteran"
       }
     ],
     "airborne": [
@@ -819,7 +903,8 @@
         "us-508-pir",
         "us-376-pfab",
         "us-82-divarty",
-        "us-80-aaat"
+        "us-80-aaat",
+        "us-82abn-div-eng"
       ]
     },
     "us-504": {
@@ -844,7 +929,9 @@
       "parent": "gb-xxx",
       "units": [
         "gb-grenadier",
-        "gb-irish"
+        "gb-irish",
+        "gb-gds-div-eng",
+        "gb-gds-div-rec"
       ]
     },
     "de-kg-henke": {
@@ -862,7 +949,9 @@
         "de-406-goebel",
         "de-406-becker",
         "de-406-fuerstenberg",
-        "de-406-greschick"
+        "de-406-greschick",
+        "de-406-div-eng",
+        "de-406-div-rec"
       ]
     },
     "de-10ss": {
@@ -871,7 +960,9 @@
       "units": [
         "de-10ss-euling",
         "de-10ss-reinhold",
-        "de-10ss-art"
+        "de-10ss-art",
+        "de-10ss-div-eng",
+        "de-10ss-div-rec"
       ]
     },
     "de-ii-fj": {
@@ -982,7 +1073,14 @@
         "us-508-pir": "airborne_regiment",
         "us-376-pfab": "artillery_battalion",
         "us-82-divarty": "artillery_group",
-        "us-80-aaat": "antitank_battalion"
+        "us-80-aaat": "antitank_battalion",
+        "de-406-div-eng": "engineer_battalion",
+        "de-406-div-rec": "recon_squadron",
+        "de-10ss-div-eng": "engineer_battalion",
+        "de-10ss-div-rec": "recon_squadron",
+        "gb-gds-div-eng": "engineer_battalion",
+        "gb-gds-div-rec": "recon_squadron",
+        "us-82abn-div-eng": "engineer_battalion"
       }
     }
   }

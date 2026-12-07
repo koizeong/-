@@ -315,6 +315,36 @@
       "facing": 270,
       "formation": "deployed",
       "name": "第82予備師団 砲兵(2)"
+    },
+    {
+      "id": "us-1id-div-eng",
+      "side": "us",
+      "toe": "us-eng-regt-1918",
+      "x": 625.0,
+      "y": 5625.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第1師団 工兵連隊"
+    },
+    {
+      "id": "de-82rd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1918",
+      "x": 8875.0,
+      "y": 4625.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第82予備師団 工兵大隊"
+    },
+    {
+      "id": "de-82rd-div-rec",
+      "side": "de",
+      "toe": "de-kav-esk-1918",
+      "x": 8875.0,
+      "y": 5625.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第82予備師団 師団騎兵中隊"
     }
   ],
   "depots": [
@@ -346,7 +376,8 @@
         "us-28-ir",
         "fr-5-btn-chars",
         "us-1-fa-a",
-        "us-1-fa-b"
+        "us-1-fa-b",
+        "us-1id-div-eng"
       ]
     },
     "de-82rd": {
@@ -357,7 +388,9 @@
         "de-82r-art",
         "de-82r-art2",
         "de-82r-b",
-        "de-82r-c"
+        "de-82r-c",
+        "de-82rd-div-eng",
+        "de-82rd-div-rec"
       ]
     }
   },

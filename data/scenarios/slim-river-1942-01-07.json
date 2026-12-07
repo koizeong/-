@@ -494,6 +494,48 @@
       "y": 18625,
       "facing": 180,
       "formation": "deployed"
+    },
+    {
+      "id": "uk-11div-div-eng",
+      "side": "uk",
+      "toe": "uk-re-fd-coys-1941",
+      "x": 7875.0,
+      "y": 8625.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第11インド師団 師団工兵"
+    },
+    {
+      "id": "uk-11div-div-rec",
+      "side": "uk",
+      "toe": "uk-recce-regt-1941",
+      "x": 8625.0,
+      "y": 9125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第11インド師団 師団騎兵・偵察連隊"
+    },
+    {
+      "id": "jp-5div-div-eng",
+      "side": "jp",
+      "toe": "jp-eng-regt-1941",
+      "x": 1875.0,
+      "y": 18625.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第5師団 工兵連隊"
+    },
+    {
+      "id": "jp-5div-div-rec",
+      "side": "jp",
+      "toe": "jp-recon-regt-1941",
+      "x": 875.0,
+      "y": 18625.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第5師団 捜索連隊"
     }
   ],
   "depots": [
@@ -517,7 +559,9 @@
       "name": "第5師団",
       "side": "jp",
       "units": [
-        "jp-arty"
+        "jp-arty",
+        "jp-5div-div-eng",
+        "jp-5div-div-rec"
       ]
     },
     "jp-ando": {
@@ -535,7 +579,9 @@
       "side": "uk",
       "units": [
         "uk-137-fd",
-        "uk-155-fd"
+        "uk-155-fd",
+        "uk-11div-div-eng",
+        "uk-11div-div-rec"
       ]
     },
     "uk-12bde": {
@@ -581,7 +627,11 @@
       "name": "汎用の編成(仮置き)",
       "description": "部隊の編制表を、国によらない汎用の編制表(ww1-korea-generic。数値は仮置き)に戻す。国ごとの実数の編制表に替える前の中身で、AI 同士の勝敗の比べに使う。読み替えの一覧は docs/research/national-toes.md",
       "units": {
-        "jp-arty": "artillery_battalion"
+        "jp-arty": "artillery_battalion",
+        "uk-11div-div-eng": "engineer_battalion",
+        "uk-11div-div-rec": "recon_squadron",
+        "jp-5div-div-eng": "engineer_battalion",
+        "jp-5div-div-rec": "recon_squadron"
       }
     }
   },
