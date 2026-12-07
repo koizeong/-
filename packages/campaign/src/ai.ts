@@ -270,12 +270,14 @@ function towardFront(def: CampaignDef, state: CampaignState, side: string, from:
 const FIGHTER_HEAVY = 1.5;
 /** 届く戦闘があるときに、攻撃機の航空隊を戦略の任務に回す割合 */
 const STRATEGIC_SHARE = 0.3;
+/** 戦闘機の多い航空隊を、味方の攻撃機の出る戦闘の空の制空に回す見込み(敵の戦闘機が届く所だけ。残りは上空を守る) */
+const SWEEP_SHARE = 0.5;
 /** 航空基地を叩くのに要る、基地の敵の編隊の数 */
 const AIRFIELD_MIN_GROUPS = 1;
 
 /**
  * 作戦の層の AI の航空の命令(段階の割り出しの後で決める)。
- * 戦闘機の多い航空隊は上空を守り、攻撃機のある航空隊は、届く範囲に自陣営の出る戦闘があればいちばん大きな戦闘へ出る(戦闘ごとに順に振り分ける。
+ * 戦闘機の多い航空隊は上空を守る(味方の攻撃機の出る戦闘に敵の戦闘機が届けば、半分ほどはその空の制空へ)。攻撃機のある航空隊は、届く範囲に自陣営の出る戦闘があればいちばん大きな戦闘へ出る(戦闘ごとに順に振り分ける。
  * 3割ほどは戦略の任務へ)。戦闘がなければ、届く敵の航空基地に編隊が多ければそこを、なければ敵部隊のいちばん多い地域の部隊か補給を叩く
  */
 export function campaignAirOrders(def: CampaignDef, state: CampaignState, side: string, plan: StagePlan, env: CampaignEnv): CampaignAirOrder[] {
@@ -293,6 +295,7 @@ export function campaignAirOrders(def: CampaignDef, state: CampaignState, side: 
     .sort((x, y) => y.weight - x.weight || (x.b.id < y.b.id ? -1 : 1));
   const used = new Map<string, number>();
   const orders: CampaignAirOrder[] = [];
+  const fighterHeavy: string[] = [];
   // 前の飛行場へ移る:今の基地から敵に届かず、敵に届く自陣営の飛行場(取った飛行場も)があれば、いちばん敵に近いそこへ
   const enemyRegions = Object.keys(def.regions).filter((r) => enemyAt(r) > 0);
   const enemyFormationIn = (r: string) => Object.values(state.formations).some((f) => f.region === r && f.side !== side);
@@ -319,7 +322,7 @@ export function campaignAirOrders(def: CampaignDef, state: CampaignState, side: 
       continue;
     }
     if (w.strike <= 0 || w.fighters > w.strike * FIGHTER_HEAVY) {
-      orders.push({ wing: id, mission: "cap" });
+      fighterHeavy.push(id);
       continue;
     }
     // 届く戦闘があっても、3割ほどは戦略の任務に回す(敵の部隊・補給・航空基地を削る)
@@ -343,6 +346,19 @@ export function campaignAirOrders(def: CampaignDef, state: CampaignState, side: 
       .sort((a, b) => enemyAt(b) - enemyAt(a) || (a < b ? -1 : 1))[0];
     if (target) orders.push({ wing: id, mission: rng.next() < 0.6 ? "units" : "supply", region: target });
     else orders.push({ wing: id, mission: "cap" });
+  }
+  // 戦闘機の多い航空隊(ユーザー判断 2026-12):味方の攻撃機が出る戦闘のうち、敵の戦闘機が届く所があれば、半分ほどはそこの制空に。ほかは上空を守る
+  const enemyFighters = (region: string) =>
+    Object.entries(wings)
+      .filter(([wid, x]) => x.side !== side && x.fighters > 0 && inRange(def, state, wid, region))
+      .reduce((t, [, x]) => t + x.fighters, 0);
+  const strikeBattles = [...new Set(orders.filter((o) => o.mission === "battle" && o.region).map((o) => o.region!))].sort();
+  for (const id of fighterHeavy) {
+    const w = wings[id]!;
+    const target = strikeBattles
+      .filter((r) => w.fighters > 0 && inRange(def, state, id, r) && enemyFighters(r) > 0)
+      .sort((a, b) => enemyFighters(b) - enemyFighters(a) || (a < b ? -1 : 1))[0];
+    orders.push(target && rng.next() < SWEEP_SHARE ? { wing: id, mission: "superiority", region: target } : { wing: id, mission: "cap" });
   }
   return orders;
 }

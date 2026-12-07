@@ -80,6 +80,35 @@ describe("戦闘機の使い方(ユーザー判断 2026-12。airOps.fighterUse)"
     expect(thick).toBeLessThan(standard);
   });
 
+  it("期待挙動:機の質(機種の世代)が高い迎撃の戦闘機ほど、攻撃の編隊に爆弾を捨てさせ、多く落とす", () => {
+    const withQuality = (q: number) => ({
+      ...noRecon,
+      scenario: { ...noRecon.scenario, airForces: noRecon.scenario.airForces.map((f) => (f.side === b ? { ...f, squadrons: f.squadrons.map((x) => (x.id === "fg" ? { ...x, quality: q } : x)) } : f)) },
+    });
+    const run = (q: number) => {
+      const ctx = withQuality(q);
+      let aborts = 0;
+      let lost = 0;
+      for (let seed = 1; seed <= 400; seed++) {
+        const s = sc.start(1);
+        const ops: AirOpsState = structuredClone(s.airOps!);
+        const p = { x: sc.ctx.terrain.widthM / 2, y: sc.ctx.terrain.heightM / 2 };
+        const base = { pos: { ...p }, entry: { x: 0, y: p.y }, station: { x: p.x + 20000, y: p.y }, phase: "inbound" as const, onStationSec: s.time, offStationSec: s.time + 3600 };
+        ops[`${a}-af`]!.flights = [{ ...base, id: "strike", force: `${a}-af`, side: a, squadron: "bb", toe: "gen_air_bomber", mission: "support", aircraft: 12 }] as Flight[];
+        ops[`${b}-af`]!.flights = [{ ...base, station: { ...p }, phase: "station", id: "int", force: `${b}-af`, side: b, squadron: "fg", toe: "gen_air_fighter", mission: "intercept", aircraft: 8 }];
+        stepFlights(ops, [], structuredClone(s.intel), s.time, 60, true, ctx, Rng.fromSeed(seed));
+        const st = ops[`${a}-af`]!.flights!.find((f) => f.id === "strike");
+        if (st?.aborted) aborts++;
+        lost += 12 - (st?.aircraft ?? 0);
+      }
+      return { aborts, lost };
+    };
+    const plain = run(1);
+    const better = run(1.5);
+    expect(better.aborts).toBeGreaterThan(plain.aborts);
+    expect(better.lost).toBeGreaterThan(plain.lost);
+  });
+
   it("期待挙動:上空を張る飛行隊は、迎撃の分を残して交代で戦場の上に編隊を出し続ける", () => {
     const s = sc.start(1);
     const ops: AirOpsState = structuredClone(s.airOps!);

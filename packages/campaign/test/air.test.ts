@@ -191,6 +191,62 @@ describe("戦役の航空隊", () => {
     expect(covered.some((x) => x.wing === "blue-fighter" && x.mission === "cap" && x.region === "crossing" && (x.kills ?? 0) > 0)).toBe(true);
   });
 
+  it("期待挙動:制空に出した戦闘機は、その地域の敵の戦闘機と先に空戦し、味方の攻撃機の空襲が迎え撃たれにくくなる", () => {
+    const run = (sweep: boolean) => {
+      const s = startCampaign(def, env, 1);
+      const plan = assignAir(planStage(def, s, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] }), {
+        blue: [{ wing: "blue-strike", mission: "units", region: "crossing" }, ...(sweep ? [{ wing: "blue-fighter", mission: "superiority" as const, region: "crossing" }] : [])],
+        red: [{ wing: "red-fighter", mission: "battle", region: "crossing" }],
+      });
+      const b = plan.battles[0]!;
+      const units = [...b.sides.blue!.units, ...b.sides.red!.units];
+      const outcome: BattleOutcome = {
+        winner: null,
+        level: "draw",
+        played: true,
+        units: Object.fromEntries(units.map((id) => [id, { strength: 0.9, morale: 0.9, ammo: 0.8, fuel: 0.9, fatigue: 0.2 }])),
+      };
+      return resolveStage(def, s, plan, env, { [b.id]: outcome }).history[0]!.air!;
+    };
+    const lostOf = (air: ReturnType<typeof run>) => air.find((x) => x.wing === "blue-strike")!.lost.strike;
+    const swept = run(true);
+    expect(lostOf(swept)).toBeLessThan(lostOf(run(false)));
+    // (制空の空戦の報告。戦術の戦闘に出た分の報告も同じ任務の名前で別にある)
+    const rep = swept.find((x) => x.wing === "blue-fighter" && x.effect)!;
+    expect(rep.mission).toBe("superiority");
+    expect(rep.region).toBe("crossing");
+    expect(rep.effect?.groups ?? 0).toBeGreaterThan(0);
+  });
+
+  it("期待挙動:戦闘機の質(機種の世代)が高い側は、制空の空戦で失う戦闘機が少なく、落とす数が多い", () => {
+    const run = (blueQ: number) => {
+      const d = airDef((raw) => {
+        for (const w of raw.airWings) if (w.id === "blue-fighter") w.fighterQuality = blueQ;
+      });
+      const s = startCampaign(d, env, 1);
+      const plan = assignAir(planStage(d, s, { blue: [], red: [] }), {
+        blue: [{ wing: "blue-fighter", mission: "superiority", region: "crossing" }],
+        red: [{ wing: "red-fighter", mission: "cap" }],
+      });
+      const rep = resolveStage(d, s, plan, env, {}).history[0]!.air!.find((x) => x.wing === "blue-fighter" && x.effect)!;
+      return rep;
+    };
+    const even = run(1);
+    const better = run(1.5);
+    expect(even.effect!.groups).toBeGreaterThan(0);
+    expect(better.lost.fighters).toBeLessThan(even.lost.fighters);
+    expect(better.kills!).toBeGreaterThan(even.kills!);
+  });
+
+  it("制空は戦闘機のある航空隊だけ", () => {
+    const s = startCampaign(def, env, 1);
+    const plan = planStage(def, s, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] });
+    expect(checkAirOrders(def, s, "blue", [{ wing: "blue-fighter", mission: "superiority", region: "crossing" }], plan)).toEqual([]);
+    const s2 = structuredClone(s);
+    s2.wings!["blue-fighter"]!.fighters = 0;
+    expect(checkAirOrders(def, s2, "blue", [{ wing: "blue-fighter", mission: "superiority", region: "crossing" }], plan)[0]).toContain("戦闘機がありません");
+  });
+
   it("期待挙動:基地を敵に取られた航空隊は、近い自陣営の航空基地へ移る。どこもなければ失われる", () => {
     const s = startCampaign(def, env, 1);
     s.control["blue-base"] = "red";
@@ -213,8 +269,18 @@ describe("戦役の航空隊", () => {
       const orders = campaignAirOrders(def, s, side, plan, env);
       expect(checkAirOrders(def, s, side, orders, plan)).toEqual([]);
       expect(orders.find((o) => o.wing === `${side}-strike`)).toMatchObject({ mission: "battle", region: "crossing" });
-      expect(orders.find((o) => o.wing === `${side}-fighter`)).toMatchObject({ mission: "cap" });
+      // 戦闘機の多い航空隊は上空を守るか、味方の攻撃機の出る戦闘の空の制空へ(敵の戦闘機が届くので)
+      const f = orders.find((o) => o.wing === `${side}-fighter`)!;
+      expect(f.mission === "cap" || (f.mission === "superiority" && f.region === "crossing")).toBe(true);
     }
+    // 種を替えれば、制空に出すこともある
+    const missions = new Set<string>();
+    for (let seed = 1; seed <= 12; seed++) {
+      const s2 = startCampaign(def, env, seed);
+      const p2 = planStage(def, s2, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] });
+      missions.add(campaignAirOrders(def, s2, "blue", p2, env).find((o) => o.wing === "blue-fighter")!.mission);
+    }
+    expect(missions.has("superiority")).toBe(true);
   });
 
   it("進み具合:航空隊があれば、戦闘を選ぶ前に航空の命令を確定する。相手の航空の命令は確定するまで見せない", () => {
@@ -300,6 +366,38 @@ describe("戦闘に出した航空隊を航空司令部として渡す(rules.air
     const rep = next.history[0]!.air!.find((x) => x.wing === "blue-strike")!;
     expect(rep.sent.strike).toBeCloseTo(1.5);
     expect(rep.lost.strike).toBeCloseTo(1);
+  });
+
+  it("期待挙動:制空に出した航空隊は、戦闘機の飛行隊だけを「上空を張る」使い方で渡す(攻撃機は出さない)", () => {
+    const s = startCampaign(opsDef, env, 1);
+    const plan = assignAir(planStage(opsDef, s, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] }), {
+      blue: [{ wing: "blue-strike", mission: "superiority", region: "crossing" }],
+      red: [],
+    });
+    const b = plan.battles[0]!;
+    expect(b.airSweep).toEqual(["blue-strike"]);
+    const file = battleScenarioFile(opsDef, s, b, env);
+    const f = (file.rules as { airForces: any[] }).airForces.find((x) => x.side === "blue");
+    expect(f.squadrons.map((q: any) => [q.id, q.use])).toEqual([["blue-strike-f", "patrol"]]);
+    const sc = buildScenario(file, env.packs);
+    expect(sc.ok).toBe(true);
+    if (sc.ok) expect(sc.value.start(3).airOps!["camp-blue"]!.squadrons["blue-strike-f"]!.use).toBe("patrol");
+  });
+
+  it("戦闘機の質は、戦術の戦闘の戦闘機の飛行隊の quality として渡す", () => {
+    const d = airDef((raw) => {
+      raw.rules = { air: { airOps: { aircraftPerGroup: { fighter: 4, strike: 8 }, fighterToe: "gen_air_fighter", strikeToe: "gen_air_fighter_bomber" } } };
+      for (const w of raw.airWings) if (w.id === "blue-fighter") w.fighterQuality = 1.3;
+    });
+    const s = startCampaign(d, env, 1);
+    const plan = assignAir(planStage(d, s, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] }), {
+      blue: [{ wing: "blue-fighter", mission: "battle", region: "crossing" }],
+      red: [],
+    });
+    const file = battleScenarioFile(d, s, plan.battles[0]!, env);
+    const f = (file.rules as { airForces: any[] }).airForces.find((x) => x.side === "blue");
+    expect(f.squadrons.find((q: any) => q.id === "blue-fighter-f").quality).toBe(1.3);
+    expect(buildScenario(file, env.packs).ok).toBe(true);
   });
 
   it("出す割合は、戦闘に出すときだけ 0〜1 で書ける", () => {

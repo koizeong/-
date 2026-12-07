@@ -1714,6 +1714,7 @@
       "rangeKm": 200,
       "fighters": 1.5,
       "strike": 0,
+      "fighterQuality": 0.7,
       "arriveStage": 4,
       "navalToes": {
         "fighter": "at-gladiator-12"
@@ -1727,6 +1728,7 @@
       "rangeKm": 250,
       "fighters": 3,
       "strike": 0,
+      "fighterQuality": 0.85,
       "arriveStage": 11,
       "navalToes": {
         "fighter": "at-hurricane-12"

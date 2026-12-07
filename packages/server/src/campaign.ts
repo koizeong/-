@@ -274,7 +274,7 @@ export async function handleCampaignRequest(req: IncomingMessage, res: ServerRes
           ((o as CampaignAirOrder).share === undefined || typeof (o as CampaignAirOrder).share === "number"),
       );
       if (valid.length !== orders.length) return fail(["航空の命令の形が違います"]);
-      const r = commitAir(def, env, snap, valid.map((o) => ({ wing: o.wing, mission: o.mission, ...(o.region !== undefined ? { region: o.region } : {}) })));
+      const r = commitAir(def, env, snap, valid.map((o) => ({ wing: o.wing, mission: o.mission, ...(o.region !== undefined ? { region: o.region } : {}), ...(o.share !== undefined ? { share: o.share } : {}) })));
       return r.ok ? ok(def, r.value) : fail(r.errors);
     }
     if (url.pathname === "/api/campaign/battle") {

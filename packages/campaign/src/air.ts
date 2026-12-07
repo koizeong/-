@@ -6,12 +6,14 @@ import type { LandAirUnit } from "./naval.js";
  * 戦役の航空隊(作戦の層)。航空基地に置いた航空隊を、段階ごとに次のどれかに出す:
  * cap(基地の範囲の上空を守り、敵の戦略の任務を迎え撃つ。命令しなければこれ)、units(地域の敵部隊の戦力・士気を削る)、
  * supply(地域の敵部隊の携行備蓄と、その段階の補充を削る)、airfield(敵の航空基地の編隊を地上で壊す)、
- * battle(その地域の戦闘に出る:戦術の戦闘で司令部コマンドの航空作戦に使える編隊になる)、rebase(ほかの航空基地へ移る)。
+ * battle(その地域の戦闘に出る:戦術の戦闘で司令部コマンドの航空作戦に使える編隊になる)、rebase(ほかの航空基地へ移る)、
+ * superiority(制空:戦闘機だけでその地域の空へ出て、そこを守る敵の戦闘機と空戦する。空戦した敵の戦闘機は、その段階にその地域への味方の空襲を迎え撃てない。
+ * その地域の陸の戦闘には、上空を張る戦闘機として加わる。ユーザー判断 2026-12)。
  * 届くのは基地から rangeKm 以内の地域だけ。数値の決まりは戦役の rules.air(仮置き)
  */
 
-export type AirMission = "cap" | "units" | "supply" | "airfield" | "battle" | "rebase";
-export const AIR_MISSIONS: readonly AirMission[] = ["cap", "units", "supply", "airfield", "battle", "rebase"];
+export type AirMission = "cap" | "units" | "supply" | "airfield" | "battle" | "rebase" | "superiority";
+export const AIR_MISSIONS: readonly AirMission[] = ["cap", "units", "supply", "airfield", "battle", "rebase", "superiority"];
 
 /** 航空隊の今の状態(編隊の数は失った分だけ減る。小数のこともある) */
 export interface WingState {
@@ -113,6 +115,7 @@ export function checkAirOrders(def: CampaignDef, state: CampaignState, side: str
       continue;
     }
     if ((o.mission === "units" || o.mission === "supply" || o.mission === "airfield") && w.strike <= 0) errors.push(`"${o.wing}" には攻撃機がありません`);
+    if (o.mission === "superiority" && w.fighters <= 0) errors.push(`"${o.wing}" には戦闘機がありません`);
     if (o.mission === "airfield" && (!def.regions[o.region]!.airbase || state.control[o.region] === side)) errors.push(`${def.regions[o.region]!.name} は敵の航空基地ではありません`);
     if (o.mission === "rebase" && (!def.regions[o.region]!.airbase || state.control[o.region] !== side)) errors.push(`${def.regions[o.region]!.name} は自陣営の航空基地ではありません`);
     if (o.mission === "battle" && !plan?.battles.some((b) => b.region === o.region && (b.sides[side]?.units.length ?? 0) > 0)) errors.push(`${def.regions[o.region]!.name} には自陣営の出る戦闘がありません`);
@@ -165,14 +168,17 @@ export function assignAir(plan: StagePlan, orders: Record<string, readonly Campa
   const battles = [...plan.battles, ...raids].map((b): CampaignBattle => {
     const air: Record<string, string[]> = {};
     const airShare: Record<string, number> = {};
+    const airSweep: string[] = [];
     for (const [side, list] of Object.entries(orders)) {
-      const sent = list.filter((o) => o.mission === "battle" && o.region === b.region);
+      // 制空の航空隊は、陸の戦闘にだけ戦闘機で加わる(海戦には出ない)
+      const sent = list.filter((o) => o.region === b.region && (o.mission === "battle" || (o.mission === "superiority" && b.mission !== "naval")));
       const ids = sent.map((o) => o.wing).sort();
       if (ids.length && b.sides[side]) air[side] = ids;
-      for (const o of sent) if (b.sides[side] && o.share !== undefined && o.share < 1) airShare[o.wing] = o.share;
+      for (const o of sent) if (b.sides[side] && o.mission === "battle" && o.share !== undefined && o.share < 1) airShare[o.wing] = o.share;
+      for (const o of sent) if (b.sides[side] && o.mission === "superiority") airSweep.push(o.wing);
     }
-    const { air: _old, airShare: _oldShare, ...rest } = b;
-    return Object.keys(air).length ? { ...rest, air, ...(Object.keys(airShare).length ? { airShare } : {}) } : rest;
+    const { air: _old, airShare: _oldShare, airSweep: _oldSweep, ...rest } = b;
+    return Object.keys(air).length ? { ...rest, air, ...(Object.keys(airShare).length ? { airShare } : {}), ...(airSweep.length ? { airSweep: airSweep.sort() } : {}) } : rest;
   });
   return { ...plan, battles, air: Object.fromEntries(Object.entries(orders).map(([s, l]) => [s, l.map((o) => ({ ...o }))])) };
 }
@@ -205,9 +211,11 @@ export function battleAirForces(def: CampaignDef, state: CampaignState, battle: 
         const deg = (Math.atan2(base.x - at.x, base.y - at.y) * 180) / Math.PI;
         bases.push({ id: w.base, name: base.name, distanceM: Math.round(distanceKm(def, w.base, battle.region) * 1000), bearingDeg: Math.round((deg + 360) % 360) });
       }
+      // 制空の航空隊は戦闘機だけで、上空を張る
+      const sweep = !!battle.airSweep?.includes(id);
       const f = Math.round(w.fighters * share * ops.aircraftPerGroup.fighter);
-      const s = Math.round(w.strike * share * ops.aircraftPerGroup.strike);
-      if (f > 0) squadrons.push({ id: squadronId(id, "f"), name: `${d.name}(戦闘機)`, toe: ops.fighterToe, base: w.base, aircraft: f });
+      const s = sweep ? 0 : Math.round(w.strike * share * ops.aircraftPerGroup.strike);
+      if (f > 0) squadrons.push({ id: squadronId(id, "f"), name: `${d.name}(戦闘機)`, toe: ops.fighterToe, base: w.base, aircraft: f, ...(sweep ? { use: "patrol" } : {}), ...(d.fighterQuality !== undefined && d.fighterQuality !== 1 ? { quality: d.fighterQuality } : {}) });
       if (s > 0) squadrons.push({ id: squadronId(id, "s"), name: `${d.name}(攻撃機)`, toe: ops.strikeToe, base: w.base, aircraft: s });
     }
     if (!squadrons.length) continue;
@@ -228,10 +236,10 @@ export function battleAirForces(def: CampaignDef, state: CampaignState, battle: 
 export function battleAirRules(def: CampaignDef, state: CampaignState, battle: CampaignBattle): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [side, ids] of Object.entries(battle.air ?? {})) {
-    const wings = ids.map((id) => ({ s: state.wings?.[id], d: wingDef(def, id) })).filter((x) => x.s && x.d);
-    const strike = round2(wings.reduce((t, x) => t + x.s!.strike, 0));
+    const wings = ids.map((id) => ({ id, s: state.wings?.[id], d: wingDef(def, id) })).filter((x) => x.s && x.d);
+    const strike = round2(wings.reduce((t, x) => t + (battle.airSweep?.includes(x.id) ? 0 : x.s!.strike), 0));
     const fighters = round2(wings.reduce((t, x) => t + x.s!.fighters, 0));
-    const lead = wings.find((x) => x.s!.strike > 0)?.d ?? wings[0]?.d;
+    const lead = wings.find((x) => x.s!.strike > 0 && !battle.airSweep?.includes(x.id))?.d ?? wings[0]?.d;
     if (strike <= 0 && fighters <= 0) continue;
     out[side] = {
       ...(strike > 0 ? { strike: { groups: strike, replacementPerDay: 0, weapon: lead?.weapon ?? def.rules.air.weapon, count: lead?.count ?? def.rules.air.count, strikeMinutes: 10 } } : {}),
@@ -271,7 +279,8 @@ export function carryBattleAir(
         }
         const share = battle.airShare?.[id] ?? 1;
         const lost = { fighters: round2(Math.min(w.fighters, lostPlanes.fighter / per.fighter)), strike: round2(Math.min(w.strike, lostPlanes.strike / per.strike)) };
-        reports.push({ wing: id, side, mission: "battle", region: battle.region, sent: { fighters: round2(w.fighters * share), strike: round2(w.strike * share) }, lost });
+        const sweep = !!battle.airSweep?.includes(id);
+        reports.push({ wing: id, side, mission: sweep ? "superiority" : "battle", region: battle.region, sent: { fighters: round2(w.fighters * share), strike: sweep ? 0 : round2(w.strike * share) }, lost });
         w.fighters = round2(w.fighters - lost.fighters);
         w.strike = round2(w.strike - lost.strike);
       }
@@ -299,16 +308,18 @@ export function carryBattleAir(
   }
   for (const [side, ids] of Object.entries(battle.air ?? {})) {
     const wings = ids.map((id) => [id, state.wings?.[id]] as const).filter((x): x is readonly [string, WingState] => !!x[1]);
+    const sweep = (id: string) => !!battle.airSweep?.includes(id);
     const f0 = wings.reduce((t, [, w]) => t + w.fighters, 0);
-    const s0 = wings.reduce((t, [, w]) => t + w.strike, 0);
+    const s0 = wings.reduce((t, [id, w]) => t + (sweep(id) ? 0 : w.strike), 0);
     const g = final?.[side];
     const fr = g && f0 > 0 ? Math.min(1, g.fighters / f0) : 1;
     const sr = g && s0 > 0 ? Math.min(1, g.attack / s0) : 1;
     for (const [id, w] of wings) {
-      const lost = { fighters: round2(w.fighters * (1 - fr)), strike: round2(w.strike * (1 - sr)) };
-      reports.push({ wing: id, side, mission: "battle", region: battle.region, sent: { fighters: round2(w.fighters), strike: round2(w.strike) }, lost });
+      const k = sweep(id) ? 1 : sr;
+      const lost = { fighters: round2(w.fighters * (1 - fr)), strike: round2(w.strike * (1 - k)) };
+      reports.push({ wing: id, side, mission: sweep(id) ? "superiority" : "battle", region: battle.region, sent: { fighters: round2(w.fighters), strike: sweep(id) ? 0 : round2(w.strike) }, lost });
       w.fighters = round2(w.fighters * fr);
-      w.strike = round2(w.strike * sr);
+      w.strike = round2(w.strike * k);
     }
   }
 }
@@ -337,6 +348,55 @@ export function resolveStrategicAir(
     .sort();
   const kills: Record<string, number> = {};
   const defLost: Record<string, number> = {};
+  /** 制空の空戦で手がふさがった敵の戦闘機(地域 → 航空隊 → 編隊の数):その段階、その地域への空襲を迎え撃てない */
+  const tied: Record<string, Record<string, number>> = {};
+  /** 地域 region を守れる、side の敵の戦闘機(届く cap と、その地域の戦闘・制空に出た航空隊。手のふさがった分を引く) */
+  const defendersOf = (side: string, region: string): Map<string, number> => {
+    const avail = new Map<string, number>();
+    for (const id of cap) if (wings[id]!.side !== side && inRange(def, state, id, region)) avail.set(id, wings[id]!.fighters);
+    for (const [id, x] of ordered) {
+      if ((x.mission !== "battle" && x.mission !== "superiority") || x.region !== region || wings[id]!.side === side || wings[id]!.fighters <= 0) continue;
+      avail.set(id, round2(wings[id]!.fighters * (x.mission === "battle" ? (x.share ?? 1) : 1)));
+    }
+    for (const [id, n] of Object.entries(tied[region] ?? {})) if (avail.has(id)) avail.set(id, Math.max(0, avail.get(id)! - n));
+    for (const [id, n] of avail) if (n <= 0) avail.delete(id);
+    return avail;
+  };
+  /** 戦闘機の質(機種の世代。ユーザー判断 2026-12) */
+  const fq = (id: string) => wingDef(def, id)?.fighterQuality ?? 1;
+  /** 守る戦闘機の質の平均(機数の重み) */
+  const qOf = (avail: Map<string, number>, D: number) => (D > 0 ? [...avail].reduce((t, [id, n]) => t + fq(id) * n, 0) / D : 1);
+  /** 損害の比に掛ける質の比(0.5〜2 に収める) */
+  const ratio = (a: number, b: number) => Math.min(2, Math.max(0.5, a / b));
+  // 制空(ユーザー判断 2026-12):空襲の前に、制空の航空隊がその地域を守る敵の戦闘機と空戦する(両方が同じだけ失う)。
+  // 相手をした敵の戦闘機は、その段階、その地域への空襲を迎え撃てない
+  const sweeps = [...ordered.values()]
+    .filter((o) => o.mission === "superiority" && wings[o.wing]!.fighters > 0)
+    .sort((a, b) => sideIds.indexOf(wings[a.wing]!.side) - sideIds.indexOf(wings[b.wing]!.side) || (a.wing < b.wing ? -1 : 1));
+  for (const o of sweeps) {
+    const w = wings[o.wing]!;
+    const region = o.region!;
+    const avail = defendersOf(w.side, region);
+    const defenders = [...avail.keys()].sort();
+    const D = defenders.reduce((t, id) => t + avail.get(id)!, 0);
+    const E = w.fighters;
+    const engaged = Math.min(D, E);
+    const qD = qOf(avail, D);
+    const qE = fq(o.wing);
+    // 両方が同じだけ失う。質の差があれば、その比で偏る
+    const defLoss = Math.min(D, r.interceptKill * engaged * 0.5 * ratio(qE, qD));
+    const ownLoss = Math.min(E, r.interceptKill * engaged * 0.5 * ratio(qD, qE));
+    for (const id of defenders) {
+      const share = D > 0 ? avail.get(id)! / D : 0;
+      const l = Math.min(wings[id]!.fighters, defLoss * share);
+      wings[id]!.fighters = round2(Math.max(0, wings[id]!.fighters - l));
+      defLost[id] = (defLost[id] ?? 0) + l;
+      kills[id] = (kills[id] ?? 0) + ownLoss * share;
+      (tied[region] ??= {})[id] = (tied[region]![id] ?? 0) + engaged * share;
+    }
+    w.fighters = round2(E - ownLoss);
+    reports.push({ wing: o.wing, side: w.side, mission: "superiority", region, sent: { fighters: round2(E), strike: 0 }, lost: { fighters: round2(ownLoss), strike: 0 }, kills: round2(defLoss), effect: { groups: round2(engaged) } });
+  }
   const cut: Record<string, Record<string, number>> = {};
   const damaged = new Set<string>();
   const raids = [...ordered.values()]
@@ -347,21 +407,19 @@ export function resolveStrategicAir(
     const region = o.region!;
     // 戦闘の結果、任務の地域が届かなくなった(基地を移った)ことはない。届くかは確かめ済み
     // 迎え撃つのは、届く cap の航空隊と、この地域の戦闘に出た航空隊の戦闘機(出した割合の分。ユーザー判断:戦闘に出た戦闘機はその地域の空も守る)
-    const avail = new Map<string, number>();
-    for (const id of cap) if (wings[id]!.side !== w.side && inRange(def, state, id, region)) avail.set(id, wings[id]!.fighters);
-    for (const [id, x] of ordered) {
-      if (x.mission !== "battle" || x.region !== region || wings[id]!.side === w.side || wings[id]!.fighters <= 0) continue;
-      avail.set(id, round2(wings[id]!.fighters * (x.share ?? 1)));
-    }
+    const avail = defendersOf(w.side, region);
     const defenders = [...avail.keys()].sort();
     const D = defenders.reduce((t, id) => t + avail.get(id)!, 0);
     const S = w.strike;
     const E = w.fighters;
     const engaged = Math.min(D, E);
     const free = D - engaged;
-    const escortLoss = Math.min(E, r.interceptKill * engaged * 0.5);
-    const strikeLoss = Math.min(S, r.interceptKill * free + r.flakLoss * S);
-    const defLoss = Math.min(D, r.interceptKill * engaged * 0.5 + r.interceptKill * 0.15 * Math.min(S, free));
+    // 戦闘機の質(機種の世代):護衛と守る戦闘機の空戦は質の比で偏り、守る戦闘機の質が高いほど攻撃機を多く落とす
+    const qD = qOf(avail, D);
+    const qE = fq(o.wing);
+    const escortLoss = Math.min(E, r.interceptKill * engaged * 0.5 * ratio(qD, qE));
+    const strikeLoss = Math.min(S, r.interceptKill * free * Math.min(2, Math.max(0.5, qD)) + r.flakLoss * S);
+    const defLoss = Math.min(D, r.interceptKill * engaged * 0.5 * ratio(qE, qD) + r.interceptKill * 0.15 * Math.min(S, free));
     for (const id of defenders) {
       const share = D > 0 ? avail.get(id)! / D : 0;
       const l = defLoss * share;
@@ -439,7 +497,7 @@ export function resolveStrategicAir(
     if (!kills[id]) continue;
     const o = ordered.get(id);
     // 戦闘に出た航空隊の迎撃は、戦闘の記録とは別の行(送った・失った編隊は戦闘の行に入っている)
-    reports.push({ wing: id, side: wings[id]!.side, mission: "cap", ...(o?.mission === "battle" ? { region: o.region } : {}), sent: { fighters: wings[id]!.fighters, strike: 0 }, lost: { fighters: round2(defLost[id] ?? 0), strike: 0 }, kills: round2(kills[id]!) });
+    reports.push({ wing: id, side: wings[id]!.side, mission: "cap", ...(o?.mission === "battle" || o?.mission === "superiority" ? { region: o.region } : {}), sent: { fighters: wings[id]!.fighters, strike: 0 }, lost: { fighters: round2(defLost[id] ?? 0), strike: 0 }, kills: round2(kills[id]!) });
   }
   return { cut, damaged };
 }

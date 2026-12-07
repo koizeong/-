@@ -319,8 +319,9 @@ AIR_WINGS = [
     L([("id", "de-stg1"), ("side", "de"), ("name", "第1急降下爆撃航空団(Ju 87)"), ("base", "trondheim"), ("rangeKm", 300), ("fighters", 0), ("strike", 2), ("arriveStage", stage_of(date(1940, 4, 17)))]),
     L([("id", "al-hatston"), ("side", "al"), ("name", "英海軍航空隊のスクア(ハットストン)"), ("base", "orkney"), ("rangeKm", 550), ("fighters", 0), ("strike", 1.5)]),
     L([("id", "al-raf"), ("side", "al"), ("name", "英空軍の爆撃機(ウェリントン・ハンプデン・ブレニム)"), ("base", "orkney"), ("rangeKm", 800), ("fighters", 0), ("strike", 2)]),
-    L([("id", "al-263-lesja"), ("side", "al"), ("name", "第263飛行隊(グラディエーター。レシャスコーグ)"), ("base", "dombas"), ("rangeKm", 200), ("fighters", 1.5), ("strike", 0), ("arriveStage", stage_of(date(1940, 4, 24)))]),
-    L([("id", "al-bardufoss"), ("side", "al"), ("name", "第263・第46飛行隊(グラディエーター・ハリケーン。バルドゥフォス)"), ("base", "harstad"), ("rangeKm", 250), ("fighters", 3), ("strike", 0), ("arriveStage", stage_of(date(1940, 5, 22)))]),
+    # 戦闘機の質(ユーザー判断 2026-12。ゲームの物差しの仮置き):複葉のグラディエーターは Bf 109・Bf 110 に劣るので 0.7、ハリケーンと混ぜた隊は 0.85
+    L([("id", "al-263-lesja"), ("side", "al"), ("name", "第263飛行隊(グラディエーター。レシャスコーグ)"), ("base", "dombas"), ("rangeKm", 200), ("fighters", 1.5), ("strike", 0), ("fighterQuality", 0.7), ("arriveStage", stage_of(date(1940, 4, 24)))]),
+    L([("id", "al-bardufoss"), ("side", "al"), ("name", "第263・第46飛行隊(グラディエーター・ハリケーン。バルドゥフォス)"), ("base", "harstad"), ("rangeKm", 250), ("fighters", 3), ("strike", 0), ("fighterQuality", 0.85), ("arriveStage", stage_of(date(1940, 5, 22)))]),
 ]
 # 海戦に出るときの機種(盤上の航空隊。tools/packs/build_atlantic_air_1941.py)
 NAVAL_TOES = {

@@ -388,13 +388,17 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     m.set(by, (m.get(by) ?? 0) + amount);
     shooters.set(target, m);
   };
+  // 機の質(機種の世代。飛行隊の quality、省略は1)
+  const qualityOf = (x: Flight) => ctx.scenario.airForces.find((a) => a.id === x.force)?.squadrons.find((s) => s.id === x.squadron)?.quality ?? 1;
   for (const f of all) {
     if (f.aircraft <= 0 || !FIGHTER_WORK.includes(f.mission) || f.phase === "outbound" || (f.combatSec ?? 0) >= r.combatMinutes * 60) continue;
     const toe = ctx.toes.toes[f.toe]!;
     const enemy = all.filter((e) => e.side !== f.side && e.aircraft > 0 && distance(e.pos, f.pos) <= r.interceptRadiusM);
     if (enemy.length === 0) continue;
     f.combatSec = (f.combatSec ?? 0) + dt;
-    const power = f.aircraft * aircraftAntiAir(toe, ctx) * trainingOf({ training: ctx.scenario.airForces.find((x) => x.id === f.force)?.squadrons.find((s) => s.id === f.squadron)?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier;
+    const sq = ctx.scenario.airForces.find((x) => x.id === f.force)?.squadrons.find((s) => s.id === f.squadron);
+    const q = qualityOf(f);
+    const power = f.aircraft * aircraftAntiAir(toe, ctx) * q * trainingOf({ training: sq?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier;
     // 力を相手の編隊に分ける:戦闘機の仕事の編隊(護衛・迎撃・上空を張る)は機数 × escortDraw、ほかは機数の重みで引きつける
     // (厚い護衛ほど、敵の戦闘機の力が攻撃の編隊に向かわない。戦闘機の使い方。ユーザー判断 2026-12)
     const draw = ctx.rules.airOps!.fighterUse.escortDraw;
@@ -406,12 +410,12 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
       losses.set(e.id, (losses.get(e.id) ?? 0) + lost);
       credit(e.id, f.id, lost);
       // 襲われた側も撃ち返す(攻撃機の旋回機銃・戦闘機どうし)
-      const back = (e.aircraft * aircraftAntiAir(eToe, ctx) * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe) / Math.max(1, enemy.length);
+      const back = (e.aircraft * aircraftAntiAir(eToe, ctx) * qualityOf(e) * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe) / Math.max(1, enemy.length);
       losses.set(f.id, (losses.get(f.id) ?? 0) + back);
       credit(f.id, e.id, back);
       // 攻撃の編隊は、襲われると爆弾を捨てて帰ることがある
       // (護衛が敵の戦闘機を引きつけた分だけ、捨てる見込みは下がる:相手の力のうちこの編隊に向いた割合を掛ける)
-      if (STRIKE.includes(e.mission) && e.phase !== "outbound" && e.strikeFromSec === undefined && rng.next() < r.abortChance * minutes * (weight(e) / Math.max(1e-9, totalWeight)) * enemy.filter((x) => STRIKE.includes(x.mission)).length) {
+      if (STRIKE.includes(e.mission) && e.phase !== "outbound" && e.strikeFromSec === undefined && rng.next() < r.abortChance * minutes * (q / qualityOf(e)) * (weight(e) / Math.max(1e-9, totalWeight)) * enemy.filter((x) => STRIKE.includes(x.mission)).length) {
         e.aborted = true;
         out.events.push({ side: e.side, type: "airAbort", flight: e.id });
       }

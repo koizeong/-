@@ -247,10 +247,11 @@ AIRBASES = ["singora", "jitra", "gurun", "kota-bharu", "kuantan", "singapore"]
 AIR_WINGS = [
     L([("id", "jp-fighters"), ("side", "jp"), ("name", "陸海軍の戦闘機隊"), ("base", "singora"), ("rangeKm", 350), ("fighters", 12.5), ("strike", 0)]),
     L([("id", "jp-bombers"), ("side", "jp"), ("name", "陸海軍の爆撃機隊"), ("base", "singora"), ("rangeKm", 750), ("fighters", 0), ("strike", 20.8)]),
-    L([("id", "uk-north-fighters"), ("side", "uk"), ("name", "第21飛行隊(Buffalo)"), ("base", "gurun"), ("rangeKm", 250), ("fighters", 1.2), ("strike", 0)]),
+    # 戦闘機の質(ユーザー判断 2026-12。ゲームの物差しの仮置き):Buffalo は零戦・一式戦に劣ったので 0.8。ほかは 1
+    L([("id", "uk-north-fighters"), ("side", "uk"), ("name", "第21飛行隊(Buffalo)"), ("base", "gurun"), ("rangeKm", 250), ("fighters", 1.2), ("strike", 0), ("fighterQuality", 0.8)]),
     L([("id", "uk-blenheims"), ("side", "uk"), ("name", "Blenheim の飛行隊"), ("base", "jitra"), ("rangeKm", 500), ("fighters", 0), ("strike", 3.9)]),
     L([("id", "uk-hudsons"), ("side", "uk"), ("name", "Hudson の飛行隊(豪)"), ("base", "kota-bharu"), ("rangeKm", 600), ("fighters", 0), ("strike", 2)]),
-    L([("id", "uk-singapore-fighters"), ("side", "uk"), ("name", "シンガポールの戦闘機隊(Buffalo)"), ("base", "singapore"), ("rangeKm", 250), ("fighters", 4), ("strike", 0)]),
+    L([("id", "uk-singapore-fighters"), ("side", "uk"), ("name", "シンガポールの戦闘機隊(Buffalo)"), ("base", "singapore"), ("rangeKm", 250), ("fighters", 4), ("strike", 0), ("fighterQuality", 0.8)]),
     L([("id", "uk-vildebeests"), ("side", "uk"), ("name", "Vildebeest の飛行隊"), ("base", "singapore"), ("rangeKm", 400), ("fighters", 0), ("strike", 2)]),
     L([("id", "uk-hurricanes"), ("side", "uk"), ("name", "ハリケーンの戦闘機隊"), ("base", "singapore"), ("rangeKm", 300), ("fighters", 4.2), ("strike", 0), ("arriveStage", 8)]),
 ]

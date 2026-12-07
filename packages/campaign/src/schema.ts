@@ -169,6 +169,11 @@ export const CampaignDefSchema = z
            * 届く地域へ海を渡って来る・上陸する敵の増援も自動で狙う。陸の地域への任務はふつうの攻撃
            */
           kamikaze: z.boolean().optional(),
+          /**
+           * 戦闘機の質(機種の世代。1=ふつう。ユーザー判断 2026-12):戦略の空戦で、相手に与える損害と受ける損害の比に掛ける。
+           * 陸の戦闘に出たときは、戦術の戦闘の戦闘機の飛行隊の quality になる。数値はゲームの物差し(仮置き)で、どの機種かは name・notes に
+           */
+          fighterQuality: z.number().min(0.5).max(2).optional(),
           /** 海戦に出るときの機種(盤上の航空隊の編制表。省略は naval.landAir の既定) */
           navalToes: z.object({ fighter: id.optional(), strike: id.optional(), scout: id.optional() }).optional(),
         }),

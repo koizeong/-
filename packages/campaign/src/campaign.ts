@@ -91,6 +91,8 @@ export interface CampaignBattle {
   air?: Record<string, string[]>;
   /** 航空隊ごとの、戦闘に出す割合(1 でないものだけ) */
   airShare?: Record<string, number>;
+  /** 制空の命令で加わった航空隊(戦闘機だけで、上空を張る。ユーザー判断 2026-12) */
+  airSweep?: string[];
   /** 艦隊への空襲(陸の航空隊が海域の敵の艦隊を叩く海戦。攻め手は航空隊だけで、勝っても海域は取らない) */
   airRaid?: boolean;
 }

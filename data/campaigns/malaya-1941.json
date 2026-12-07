@@ -998,6 +998,7 @@
       "rangeKm": 250,
       "fighters": 1.2,
       "strike": 0,
+      "fighterQuality": 0.8,
       "navalToes": {
         "fighter": "lb-buffalo-12"
       }
@@ -1035,6 +1036,7 @@
       "rangeKm": 250,
       "fighters": 4,
       "strike": 0,
+      "fighterQuality": 0.8,
       "navalToes": {
         "fighter": "lb-buffalo-12"
       }

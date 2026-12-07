@@ -215,6 +215,11 @@ export const AirForceSchema = z.object({
         radiusM: z.number().positive().optional(),
         /** 戦闘機の始めの使い方(FIGHTER_USES。省略は標準。戦役の制空任務で出た戦闘機は上空を張る) */
         use: z.enum(FIGHTER_USES).optional(),
+        /**
+         * 機の質(機種の世代。1=編制表の機種どおり。ユーザー判断 2026-12):空戦の力と、襲った攻撃の編隊に爆弾を捨てさせる見込みに掛ける。
+         * 汎用の機種で世代の違いを表す(戦役の航空隊の fighterQuality から)。0.5〜2
+         */
+        quality: z.number().min(0.5).max(2).optional(),
       }),
     )
     .min(1),

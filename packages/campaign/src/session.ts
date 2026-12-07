@@ -251,6 +251,8 @@ export interface WingView {
   strike: number;
   maxFighters: number;
   maxStrike: number;
+  /** 戦闘機の質(機種の世代。1=ふつう) */
+  fighterQuality: number;
   supplied: boolean;
   /** 基地から届く地域 */
   reach: string[];
@@ -370,6 +372,7 @@ export function campaignView(def: CampaignDef, env: CampaignEnv, snap: CampaignS
           strike: w.strike,
           maxFighters: d.fighters,
           maxStrike: d.strike,
+          fighterQuality: d.fighterQuality ?? 1,
           supplied: supplied[w.side]!.includes(w.base),
           reach: Object.keys(def.regions).filter((r) => distanceKm(def, w.base, r) <= d.rangeKm + 1e-9).sort(),
         };

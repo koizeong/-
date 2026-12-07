@@ -40,6 +40,7 @@ const AIR_NAMES: Record<AirMission, string> = {
   airfield: "航空基地を叩く",
   battle: "戦闘に出る",
   rebase: "基地を移る",
+  superiority: "制空",
 };
 const SEA_COLOR = "#3f6f9f";
 const LEVEL_NAMES: Record<string, string> = { decisive: "決定的勝利", limited: "限定的勝利", draw: "引き分け" };
@@ -432,6 +433,11 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
     if (mission === "battle") return (view.plan?.battles ?? []).filter((b) => (b.sides[me]?.units ?? 0) > 0 && w.reach.includes(b.region)).map((b) => b.region);
     if (mission === "airfield") return w.reach.filter((r) => detail.regions[r]?.airbase && snap.state.control[r] !== me);
     if (mission === "rebase") return w.reach.filter((r) => detail.regions[r]?.airbase && snap.state.control[r] === me && r !== w.base);
+    // 制空:届く地域のうち、自陣営の出る戦闘・敵の部隊・敵の航空基地のある所(戦闘のある所を先に)
+    if (mission === "superiority") {
+      const battle = new Set((view.plan?.battles ?? []).filter((b) => (b.sides[me]?.units ?? 0) > 0).map((b) => b.region));
+      return w.reach.filter((r) => battle.has(r) || enemyAt(r) || (detail.regions[r]?.airbase && snap.state.control[r] !== me)).sort((a, b) => Number(battle.has(b)) - Number(battle.has(a)));
+    }
     return w.reach.filter(enemyAt);
   };
   const own = view.formations.filter((f) => f.side === me);
@@ -562,7 +568,8 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
                     {a.effect?.strength ? `・敵の戦力 −${pct(a.effect.strength)}` : ""}
                     {a.effect?.stock ? `・敵の備蓄 −${pct(a.effect.stock)}・補充 −${pct(a.effect.cut ?? 0)}` : ""}
                     {a.effect?.destroyed ? `・地上で ${a.effect.destroyed.toFixed(1)} 編隊を壊した` : ""}
-                    {a.kills ? `・${a.kills.toFixed(1)} 編隊を迎え撃った` : ""}
+                    {a.mission === "superiority" && a.effect ? `・敵の戦闘機 ${a.effect.groups.toFixed(1)} 編隊と空戦` : ""}
+                    {a.kills ? (a.mission === "superiority" ? `・${a.kills.toFixed(1)} 編隊を落とした` : `・${a.kills.toFixed(1)} 編隊を迎え撃った`) : ""}
                     {a.lost.fighters + a.lost.strike > 0 ? <span className="muted">(失った編隊 {(a.lost.fighters + a.lost.strike).toFixed(1)})</span> : null}
                   </li>
                 ))}
@@ -748,19 +755,20 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
                 <div className="air-orders" data-testid="campaign-air">
                   <h3>航空の命令</h3>
                   <p className="muted">
-                    航空隊ごとに任務を選びます(選ばなければ上空を守り、届く範囲に来た敵の航空隊を迎え撃ちます)。「戦闘に出る」を選んだ航空隊は、その戦闘で司令部コマンドの空襲・近接支援・制空任務などに使えます。
+                    航空隊ごとに任務を選びます(選ばなければ上空を守り、届く範囲に来た敵の航空隊を迎え撃ちます)。「戦闘に出る」を選んだ航空隊は、その戦闘で司令部コマンドの空襲・近接支援・制空任務などに使えます。「制空」は戦闘機だけで地域の空へ出て、そこを守る敵の戦闘機と空戦します。相手をした敵の戦闘機は、その段階、その地域への味方の空襲を迎え撃てません。地域に戦闘があれば、上空を張る戦闘機として加わります。
                   </p>
                   <ul className="wings">
                     {ownWings.map((w) => {
                       const d = airDrafts[w.id] ?? { mission: "cap" as AirMission };
-                      const missions = (Object.keys(AIR_NAMES) as AirMission[]).filter((m) => m === "cap" || ((m === "battle" || m === "rebase" || w.strike > 0) && airTargets(w, m).length > 0));
+                      const missions = (Object.keys(AIR_NAMES) as AirMission[]).filter((m) => m === "cap" || ((m === "superiority" ? w.fighters > 0 : m === "battle" || m === "rebase" || w.strike > 0) && airTargets(w, m).length > 0));
                       const targets = airTargets(w, d.mission);
                       return (
                         <li key={w.id}>
                           <b>{w.name}</b>
                           <span className="muted">
                             {" "}
-                            {regionName(w.base)}・戦闘機 {w.fighters.toFixed(1)}/{w.maxFighters}・攻撃機 {w.strike.toFixed(1)}/{w.maxStrike}・航続 {w.rangeKm}km
+                            {regionName(w.base)}・戦闘機 {w.fighters.toFixed(1)}/{w.maxFighters}
+                            {w.fighterQuality !== 1 ? `(質 ${w.fighterQuality})` : ""}・攻撃機 {w.strike.toFixed(1)}/{w.maxStrike}・航続 {w.rangeKm}km
                           </span>
                           <select
                             value={d.mission}
