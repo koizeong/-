@@ -334,7 +334,7 @@ describe("4人用の大地図(ユーザー判断)", () => {
 
 // 2人用の中規模の作戦(ユーザー判断 2026-12):1人用と4人用の大地図の中間。各陣営2つの指揮区分で、
 // 1対1でも、2人で1つの陣営を受け持って AI と戦っても遊べる。[作戦, 海戦か]
-const MID: [string, boolean?][] = [["kasserine-1943-02-19"]];
+const MID: [string, boolean?][] = [["kasserine-1943-02-19"], ["gembloux-1940-05-14"]];
 
 describe("2人用の中規模の作戦(ユーザー判断)", () => {
   const bastogne = data.scenarios.get("bastogne-1944-12")!;

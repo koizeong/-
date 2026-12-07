@@ -1,0 +1,1184 @@
+{
+  "id": "gembloux-1940-05-14",
+  "name": "ジャンブルー 1940年5月14〜15日(2人用 v0・概略図)",
+  "description": "アニューの戦車戦の続き。ヘープナーの第16自動車化軍団(第3・第4装甲師団)が、仏第1軍のジャンブルーの隙間の陣地を突く。守るのは第1モロッコ歩兵師団と第15自動車化歩兵師団で、仏の砲兵は多い。ブリュッセル〜ナミュールの鉄道の土手が戦車の障害になる。32×28kmに両軍あわせて約30の連隊・大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。史実では15日の攻撃は止められ(仏の防御の成功)、仏軍は16日にセダンの突破のために退いた。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置は概略、連隊ごとの位置・戦力・時刻の多くは TODO(要裏取り)。鉄道の土手と未完成の対戦車障害(コワンテ)は表していない。第35戦車大隊の R35 は H35 の群で代えた。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/gembloux-1940-05.md。作り直しは tools/scenarios/build_gembloux_1940_05_14.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "de",
+      "fr",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "de",
+      "fr",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    },
+    {
+      "id": "fr",
+      "name": "フランス軍",
+      "nation": "fr"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 8,
+    "startDate": "1940-05-14"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "~": "river"
+    },
+    "rows": [
+      "......H.......F.....F.............FF.FFFF.........F..................HHH..HH.HHH",
+      "........~............................FFFF.........F.........H........HH.........",
+      "........~............................FFFFF..........................HHH.........",
+      ".........~............................FFFF..........................HHH.........",
+      "FF.......~...........................FFFFFF..........................HH.........",
+      "FF.......~..........................FFFFFFF...........................H.........",
+      "FF.......~~.........................FFF.........................................",
+      "F........H~H......................FF............................................",
+      ".........H~H.......................................HH.......................F...",
+      "HH........~~.............HH......................HHHH......................FF...",
+      "H.........H~.....................................HHH............................",
+      "H.........H~....................................FFHHF...........................",
+      "..........H~....................................FFHF............................",
+      "..........H.~..FF......FFF..............F........FFF............................",
+      "H...........~..FFF.....FFF.......................FF.............................",
+      "H...........~..FF.......F.........................H.............................",
+      "HH..........~~..F.................................H.............................",
+      "HH..........H~H..................................HH.............................",
+      "HH....HHH....~H.....................................H.......H...H...............",
+      "....HHHHH...~~HH.T..................................H...H...HHHHH...............",
+      "...HH.......~HHH.............................F................HHH...............",
+      "....H.......~HHHH..................................TTT..........................",
+      "....H......~~.HHH..................................TTT..........................",
+      "FFFFH......~..FF...............T.............T.....TTT.FF.......................",
+      ".FFFF......~..........................................FF........................",
+      "......H...~...........................................F.........................",
+      "..........~.......T.............................................................",
+      ".....FF...~.............H.......................................................",
+      "....FFF..~.........FF.T.....................................F...................",
+      "H...FF...~........FFH...FFH...F........................FF..FFF..................",
+      "........~~.........FFFFFFFF.....................................................",
+      "........~.................F................................................F....",
+      ".......~~.............................................................T.........",
+      ".H.....~.................T......................T.F.....................F.......",
+      "F......~..........................................F...................FFF......F",
+      "......~........HH............................HH........................FFF.....F",
+      "......~...............................T.........................................",
+      ".....~F.........................................................................",
+      "....F~F.........................................................................",
+      "....~FH.............H..........TTT..........F..............HHHFF................",
+      "....~FF........................TTT..........................HHFF................",
+      "......................HH.......TTT......H...................H.F.................",
+      "......................HHHHH.....F............FF.................................",
+      "....HHHHH.....F........HHHH....FFF...........FFF................................",
+      "FFFFHH................H..HH....FFF.F.........FFF.FF.............................",
+      "FFFFF.................H...H.FF.FFF.FF........FF...F.............................",
+      "..FFFF..........................................................................",
+      "....FFF.............H...................T.......................................",
+      ".....FF........T....H...........................................HH..............",
+      "....HHFF............H...................HH......................HHH.............",
+      "....FFF.......FFF...............................................................",
+      "...FFF........FFF...............................................................",
+      ".....FF.......FFF...............................................................",
+      ".....FF..HH....FF.....F.....................................................F...",
+      ".....F...HH....F............................................FF..............F..H",
+      "....FF........F.............................................FFF..............FFH",
+      ".....F......................................................FFF.................",
+      ".....FF......................................................FF.................",
+      ".....FFFF......................................................................F",
+      "....FFFFFF................H..................FF.................F..............F",
+      "....FFFFF.......................................................................",
+      "....FFF.....................................................F...................",
+      "....FFF...........................................................F.............",
+      "....FFFF......HH.................................................FFF............",
+      "....FFFF.........................................................FFFFF..........",
+      ".....FF..........................................................FFFFF..........",
+      ".................................................................FFFFFF.........",
+      "................................................................FFFF.FFF........",
+      ".................................................................FFF............",
+      "..........H.............................F......................................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "perbais": {
+        "x": 7400,
+        "y": 17400
+      },
+      "ernage": {
+        "x": 10200,
+        "y": 14600
+      },
+      "gembloux": {
+        "x": 13000,
+        "y": 11800
+      },
+      "beuzet": {
+        "x": 16200,
+        "y": 9000
+      },
+      "walhain": {
+        "x": 12600,
+        "y": 18600
+      },
+      "chastre": {
+        "x": 9000,
+        "y": 16600
+      },
+      "sombreffe": {
+        "x": 6200,
+        "y": 8600
+      },
+      "mont_st_guibert": {
+        "x": 7000,
+        "y": 20200
+      },
+      "baudeset": {
+        "x": 15400,
+        "y": 13400
+      },
+      "grand_leez": {
+        "x": 19400,
+        "y": 14600
+      },
+      "thorembais": {
+        "x": 18200,
+        "y": 18600
+      },
+      "perwez": {
+        "x": 21000,
+        "y": 19000
+      },
+      "eghezee": {
+        "x": 28200,
+        "y": 15000
+      },
+      "e_hannut": {
+        "x": 31800,
+        "y": 17800
+      },
+      "ne_jodoigne": {
+        "x": 27000,
+        "y": 27800
+      },
+      "w_nivelles": {
+        "x": 200,
+        "y": 20200
+      },
+      "s_namur": {
+        "x": 22200,
+        "y": 200
+      }
+    },
+    "edges": [
+      {
+        "from": "e_hannut",
+        "to": "eghezee",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "eghezee",
+        "to": "grand_leez",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "grand_leez",
+        "to": "baudeset",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "baudeset",
+        "to": "gembloux",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_jodoigne",
+        "to": "perwez",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "perwez",
+        "to": "thorembais",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thorembais",
+        "to": "walhain",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "walhain",
+        "to": "perbais",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thorembais",
+        "to": "ernage",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "perwez",
+        "to": "grand_leez",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ernage",
+        "to": "gembloux",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ernage",
+        "to": "chastre",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "perbais",
+        "to": "chastre",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chastre",
+        "to": "mont_st_guibert",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mont_st_guibert",
+        "to": "w_nivelles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "gembloux",
+        "to": "sombreffe",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sombreffe",
+        "to": "w_nivelles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "gembloux",
+        "to": "beuzet",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "beuzet",
+        "to": "s_namur",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "eghezee",
+        "to": "s_namur",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "perbais",
+        "to": "mont_st_guibert",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 30,
+    "objectives": [
+      {
+        "id": "gembloux",
+        "name": "ジャンブルー",
+        "x": 13000,
+        "y": 11800,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "ernage",
+        "name": "エルナージュ",
+        "x": 10200,
+        "y": 14600,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "perbais",
+        "name": "ペルベ",
+        "x": 7400,
+        "y": 17400,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "beuzet",
+        "name": "ブーゼ",
+        "x": 16200,
+        "y": 9000,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "chastre",
+        "name": "シャストル(第1モロッコ歩兵師団の後ろ)",
+        "x": 9000,
+        "y": 16600,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "sombreffe",
+        "name": "ソンブレフ(第15自動車化歩兵師団の後ろ)",
+        "x": 6200,
+        "y": 8600,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "fr"
+      },
+      {
+        "id": "exit_west",
+        "name": "西への出口(ニヴェル・シャルルロワの方角)",
+        "x": 200,
+        "y": 20200,
+        "radiusM": 2500,
+        "weight": 0,
+        "initialHolder": null
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:gembloux",
+            "type": "hold",
+            "objective": "gembloux",
+            "points": 3
+          },
+          {
+            "id": "hold:ernage",
+            "type": "hold",
+            "objective": "ernage",
+            "points": 2
+          },
+          {
+            "id": "hold:perbais",
+            "type": "hold",
+            "objective": "perbais",
+            "points": 1
+          },
+          {
+            "id": "hold:beuzet",
+            "type": "hold",
+            "objective": "beuzet",
+            "points": 1
+          },
+          {
+            "id": "hold:chastre",
+            "type": "hold",
+            "objective": "chastre",
+            "points": 1
+          },
+          {
+            "id": "hold:sombreffe",
+            "type": "hold",
+            "objective": "sombreffe",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          },
+          {
+            "id": "exit",
+            "type": "exitShare",
+            "objectives": [
+              "exit_west"
+            ],
+            "min": 0.08,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:gembloux",
+            "hold:ernage"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:gembloux"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "fr": {
+        "conditions": [
+          {
+            "id": "hold:gembloux",
+            "type": "hold",
+            "objective": "gembloux",
+            "points": 3
+          },
+          {
+            "id": "hold:ernage",
+            "type": "hold",
+            "objective": "ernage",
+            "points": 2
+          },
+          {
+            "id": "hold:perbais",
+            "type": "hold",
+            "objective": "perbais",
+            "points": 1
+          },
+          {
+            "id": "hold:beuzet",
+            "type": "hold",
+            "objective": "beuzet",
+            "points": 1
+          },
+          {
+            "id": "hold:chastre",
+            "type": "hold",
+            "objective": "chastre",
+            "points": 1
+          },
+          {
+            "id": "hold:sombreffe",
+            "type": "hold",
+            "objective": "sombreffe",
+            "points": 1
+          },
+          {
+            "id": "deny-exit",
+            "type": "exitShare",
+            "objectives": [
+              "exit_west"
+            ],
+            "side": "de",
+            "max": 0.03,
+            "points": 1
+          },
+          {
+            "id": "loss-ratio",
+            "type": "lossRatio",
+            "max": 1,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:gembloux",
+            "hold:ernage",
+            "loss-ratio"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:gembloux"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 14,
+      "fr": 14
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 14,
+      "hours": 8,
+      "everyTurns": 17
+    },
+    "reinforcements": [
+      {
+        "id": "de-35id-a",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 31800,
+        "y": 17800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 20,
+        "name": "第35歩兵師団の歩兵連隊(先頭)"
+      },
+      {
+        "id": "de-35id-b",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 27000,
+        "y": 27800,
+        "facing": 220,
+        "formation": "column",
+        "training": "regular",
+        "turn": 23,
+        "name": "第35歩兵師団の歩兵連隊(第2)"
+      },
+      {
+        "id": "de-35id-art",
+        "side": "de",
+        "toe": "de-art-abt-lefh18",
+        "x": 31800,
+        "y": 17800,
+        "facing": 270,
+        "formation": "column",
+        "turn": 22,
+        "name": "第35歩兵師団砲兵"
+      },
+      {
+        "id": "fr-1a-art",
+        "side": "fr",
+        "toe": "fr-art-grp-75",
+        "x": 200,
+        "y": 20200,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "turn": 16,
+        "name": "第1軍の重砲兵"
+      },
+      {
+        "id": "fr-1a-tk",
+        "side": "fr",
+        "toe": "fr-h39-bn-1940",
+        "x": 200,
+        "y": 20200,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "turn": 18,
+        "name": "第1軍の戦車大隊(H39)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "de-viii-fk",
+        "side": "de",
+        "name": "第8航空軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jg",
+            "name": "戦闘機(Bf 109)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 80
+          },
+          {
+            "id": "stg",
+            "name": "急降下爆撃機(Ju 87)",
+            "toe": "gen_air_dive_bomber",
+            "base": "b1",
+            "aircraft": 150
+          }
+        ],
+        "allotment": {
+          "min": 0.4,
+          "max": 0.7
+        },
+        "notes": "機数はアニューと同じ仮置き。TODO(要裏取り)"
+      },
+      {
+        "id": "fr-zoan",
+        "side": "fr",
+        "name": "仏 北部空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "gc",
+            "name": "戦闘機",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 40
+          },
+          {
+            "id": "gb",
+            "name": "爆撃機",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 20
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "fr-1dim-7rtm",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 8600,
+      "y": 16600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第7モロッコ狙撃兵連隊(第1モロッコ歩兵師団)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-1dim-2rtm",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 11000,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第2モロッコ狙撃兵連隊(第1モロッコ歩兵師団)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-1dim-1rtm",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 6600,
+      "y": 16200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1モロッコ狙撃兵連隊(第1モロッコ歩兵師団・予備)",
+      "entrenchment": 1
+    },
+    {
+      "id": "fr-1dim-art",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 7000,
+      "y": 15800,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第1モロッコ歩兵師団砲兵(第64アフリカ砲兵連隊)"
+    },
+    {
+      "id": "fr-1dim-art2",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 8200,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第1モロッコ歩兵師団砲兵(重砲)"
+    },
+    {
+      "id": "fr-35bcc",
+      "side": "fr",
+      "toe": "fr-h35-sqn-grp-1940",
+      "x": 7000,
+      "y": 15000,
+      "facing": 90,
+      "formation": "column",
+      "training": "regular",
+      "name": "第35戦車大隊(R35。H35 の群で代え)"
+    },
+    {
+      "id": "fr-15dim-4ri",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 13400,
+      "y": 12200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第4歩兵連隊(第15自動車化歩兵師団)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-15dim-27ri",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 15800,
+      "y": 9400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第27歩兵連隊(第15自動車化歩兵師団)",
+      "entrenchment": 2
+    },
+    {
+      "id": "fr-15dim-134ri",
+      "side": "fr",
+      "toe": "fr-ir-1940",
+      "x": 11800,
+      "y": 10200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第134歩兵連隊(第15自動車化歩兵師団・予備)",
+      "entrenchment": 1
+    },
+    {
+      "id": "fr-15dim-art",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 10200,
+      "y": 10200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第15自動車化歩兵師団砲兵"
+    },
+    {
+      "id": "fr-4c-art",
+      "side": "fr",
+      "toe": "fr-art-grp-75",
+      "x": 8200,
+      "y": 11800,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第4軍団砲兵(155mm)"
+    },
+    {
+      "id": "fr-3dlm-s35",
+      "side": "fr",
+      "toe": "fr-s35-sqn-grp-1940",
+      "x": 19000,
+      "y": 15000,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第3軽機械化師団の S35 の後衛",
+      "strength": 0.5
+    },
+    {
+      "id": "fr-3dlm-h39",
+      "side": "fr",
+      "toe": "fr-h39-bn-1940",
+      "x": 18200,
+      "y": 13000,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第3軽機械化師団の H39 の後衛",
+      "strength": 0.5
+    },
+    {
+      "id": "de-3pz-pz5",
+      "side": "de",
+      "toe": "de-pz-regt-1940",
+      "x": 24600,
+      "y": 19400,
+      "facing": 250,
+      "formation": "column",
+      "training": "regular",
+      "name": "第5戦車連隊(第3装甲師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-3pz-pz6",
+      "side": "de",
+      "toe": "de-pz-regt-1940",
+      "x": 25800,
+      "y": 20600,
+      "facing": 250,
+      "formation": "column",
+      "training": "regular",
+      "name": "第6戦車連隊(第3装甲師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-3pz-sr3",
+      "side": "de",
+      "toe": "de-sr-1940",
+      "x": 23800,
+      "y": 18600,
+      "facing": 250,
+      "formation": "column",
+      "training": "regular",
+      "name": "第3狙撃兵連隊(第3装甲師団)"
+    },
+    {
+      "id": "de-3pz-art",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 27400,
+      "y": 20200,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第3装甲師団砲兵(第75砲兵連隊)"
+    },
+    {
+      "id": "de-4pz-pz35",
+      "side": "de",
+      "toe": "de-pz-regt-1940",
+      "x": 24600,
+      "y": 15000,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第35戦車連隊(第4装甲師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-4pz-pz36",
+      "side": "de",
+      "toe": "de-pz-regt-1940",
+      "x": 25800,
+      "y": 14200,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第36戦車連隊(第4装甲師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-4pz-sr12",
+      "side": "de",
+      "toe": "de-sr-1940",
+      "x": 23000,
+      "y": 15800,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第12狙撃兵連隊(第4装甲師団)"
+    },
+    {
+      "id": "de-4pz-sr33",
+      "side": "de",
+      "toe": "de-sr-1940",
+      "x": 23800,
+      "y": 13400,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第33狙撃兵連隊(第4装甲師団)"
+    },
+    {
+      "id": "de-4pz-art",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 27400,
+      "y": 14600,
+      "facing": 260,
+      "formation": "deployed",
+      "name": "第4装甲師団砲兵(第103砲兵連隊)"
+    },
+    {
+      "id": "de-16k-art",
+      "side": "de",
+      "toe": "de-art-abt-sfh18",
+      "x": 28200,
+      "y": 16600,
+      "facing": 260,
+      "formation": "deployed",
+      "name": "第16自動車化軍団砲兵"
+    },
+    {
+      "id": "fr-1dimd-div-eng",
+      "side": "fr",
+      "toe": "fr-genie-bn-1940",
+      "x": 6600.0,
+      "y": 15400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1モロッコ歩兵師団 師団工兵大隊"
+    },
+    {
+      "id": "fr-1dimd-div-rec",
+      "side": "fr",
+      "toe": "fr-grdi-1940",
+      "x": 6600.0,
+      "y": 14200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1モロッコ歩兵師団 師団偵察群"
+    },
+    {
+      "id": "fr-15dimd-div-eng",
+      "side": "fr",
+      "toe": "fr-genie-bn-1940",
+      "x": 11400.0,
+      "y": 9800.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第15自動車化歩兵師団 師団工兵大隊"
+    },
+    {
+      "id": "fr-15dimd-div-rec",
+      "side": "fr",
+      "toe": "fr-grdi-1940",
+      "x": 11800.0,
+      "y": 9000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第15自動車化歩兵師団 師団偵察群"
+    },
+    {
+      "id": "de-3pzd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 26600.0,
+      "y": 20200.0,
+      "facing": 250,
+      "formation": "column",
+      "training": "regular",
+      "name": "第3装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-3pzd-div-rec",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 26200.0,
+      "y": 21400.0,
+      "facing": 250,
+      "formation": "column",
+      "training": "regular",
+      "name": "第3装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-4pzd-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 26600.0,
+      "y": 14600.0,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第4装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-4pzd-div-rec",
+      "side": "de",
+      "toe": "de-aa-1940",
+      "x": 26200.0,
+      "y": 15800.0,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第4装甲師団 捜索大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-hannut",
+      "side": "de",
+      "nodeId": "e_hannut",
+      "ammoT": 700,
+      "fuelT": 250,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 60
+    },
+    {
+      "id": "fr-nivelles",
+      "side": "fr",
+      "nodeId": "w_nivelles",
+      "ammoT": 900,
+      "fuelT": 200,
+      "ammoPerDayT": 250,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "fr-namur",
+      "side": "fr",
+      "nodeId": "s_namur",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 30
+    }
+  ],
+  "formations": {
+    "de-6a": {
+      "name": "第6軍",
+      "side": "de",
+      "units": []
+    },
+    "de-16k": {
+      "name": "第16自動車化軍団",
+      "side": "de",
+      "parent": "de-6a",
+      "units": [
+        "de-16k-art"
+      ]
+    },
+    "de-3pzd": {
+      "name": "第3装甲師団",
+      "side": "de",
+      "parent": "de-16k",
+      "units": [
+        "de-3pz-pz5",
+        "de-3pz-pz6",
+        "de-3pz-sr3",
+        "de-3pz-art",
+        "de-3pzd-div-eng",
+        "de-3pzd-div-rec"
+      ]
+    },
+    "de-4pzd": {
+      "name": "第4装甲師団",
+      "side": "de",
+      "parent": "de-16k",
+      "units": [
+        "de-4pz-pz35",
+        "de-4pz-pz36",
+        "de-4pz-sr12",
+        "de-4pz-sr33",
+        "de-4pz-art",
+        "de-4pzd-div-eng",
+        "de-4pzd-div-rec"
+      ]
+    },
+    "de-35id": {
+      "name": "第35歩兵師団",
+      "side": "de",
+      "parent": "de-6a",
+      "units": [
+        "de-35id-a",
+        "de-35id-b",
+        "de-35id-art"
+      ]
+    },
+    "fr-1a": {
+      "name": "仏第1軍",
+      "side": "fr",
+      "units": [
+        "fr-1a-art",
+        "fr-1a-tk"
+      ]
+    },
+    "fr-4c": {
+      "name": "第4軍団",
+      "side": "fr",
+      "parent": "fr-1a",
+      "units": [
+        "fr-4c-art"
+      ]
+    },
+    "fr-1dimd": {
+      "name": "第1モロッコ歩兵師団",
+      "side": "fr",
+      "parent": "fr-4c",
+      "units": [
+        "fr-1dim-7rtm",
+        "fr-1dim-2rtm",
+        "fr-1dim-1rtm",
+        "fr-1dim-art",
+        "fr-1dim-art2",
+        "fr-35bcc",
+        "fr-1dimd-div-eng",
+        "fr-1dimd-div-rec"
+      ]
+    },
+    "fr-15dimd": {
+      "name": "第15自動車化歩兵師団",
+      "side": "fr",
+      "parent": "fr-4c",
+      "units": [
+        "fr-15dim-4ri",
+        "fr-15dim-27ri",
+        "fr-15dim-134ri",
+        "fr-15dim-art",
+        "fr-15dimd-div-eng",
+        "fr-15dimd-div-rec"
+      ]
+    },
+    "fr-cc": {
+      "name": "騎兵軍団(プリウー)の後衛",
+      "side": "fr",
+      "parent": "fr-1a",
+      "units": [
+        "fr-3dlm-s35",
+        "fr-3dlm-h39"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "de-3pz",
+      "side": "de",
+      "name": "第3装甲師団と軍団砲兵(北の道)",
+      "formations": [
+        "de-3pzd",
+        "de-16k"
+      ]
+    },
+    {
+      "id": "de-4pz",
+      "side": "de",
+      "name": "第4装甲師団と第35歩兵師団(南の道)",
+      "formations": [
+        "de-4pzd",
+        "de-35id"
+      ]
+    },
+    {
+      "id": "fr-1dim",
+      "side": "fr",
+      "name": "第1モロッコ歩兵師団(北)と第1軍の予備",
+      "formations": [
+        "fr-1dimd",
+        "fr-1a"
+      ]
+    },
+    {
+      "id": "fr-15dim",
+      "side": "fr",
+      "name": "第15自動車化歩兵師団・第4軍団砲兵・騎兵軍団の後衛(南)",
+      "formations": [
+        "fr-15dimd",
+        "fr-cc"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "fr",
+    "level": "limited",
+    "summary": "15日、第3・第4装甲師団はジャンブルーとエルナージュの線を攻めたが、仏の砲兵と第1モロッコ歩兵師団・第15自動車化歩兵師団に止められた。仏の防御の成功だったが、セダンの突破のため仏第1軍は16日に退いた。"
+  }
+}
