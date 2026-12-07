@@ -30,6 +30,7 @@ import {
   type Pontoon,
 } from "./engineering.js";
 import type { EngineerTask } from "./engineering-rules.js";
+import type { FighterUse } from "./airops/rules.js";
 
 /** 工兵の司令部コマンド(指揮ポイントを使わない) */
 export const ENGINEER_COMMANDS = ["layMines", "buildObstacle", "continueObstacle", "breachObstacle", "bridgeRiver"] as const;
@@ -115,6 +116,14 @@ export type HqCommand =
       target: Vec2;
       turn?: number;
       unitId?: string;
+    }
+  | {
+      side: string;
+      /** 航空司令部 force の戦闘機の飛行隊 squadron の使い方を変える(次の出撃から。ユーザー判断 2026-12。airops の FIGHTER_USES) */
+      type: "airFighterUse";
+      force: string;
+      squadron: string;
+      use: FighterUse;
     }
   | {
       side: string;
@@ -513,7 +522,7 @@ export function scheduleHqCommands(
   const observedNow = (c: Extract<HqCommand, { type: "fireMission" }>) =>
     ctx.rules.combat.observedFireDelayMinutes !== undefined && !nowIsNight && (!!ctx.rules.combat.observation || isObserved(c.side, c.target));
   // 航空司令部への命令(哨戒の空域・上空援護)は、ここでは扱わない(airops)
-  for (const c of commands.filter((x): x is Exclude<HqCommand, { type: "airRequest" }> => x.type !== "airRequest")) {
+  for (const c of commands.filter((x): x is Exclude<HqCommand, { type: "airRequest" | "airFighterUse" }> => x.type !== "airRequest" && x.type !== "airFighterUse")) {
     const reason =
       isEngineerCommand(c)
         ? validateEngineer(c, units, obstacles, engineerOrders, ctx, pontoons)

@@ -1,4 +1,4 @@
-import { freeAircraft, type AirForceState, type AirRequest } from "@brigade/sim-core";
+import { FIGHTER_USES, freeAircraft, type AirForceState, type AirRequest, type FighterUse } from "@brigade/sim-core";
 import type { ScenarioInfo } from "@brigade/protocol";
 import type { Game } from "./game.js";
 import { clockOf } from "./geo.js";
@@ -17,6 +17,15 @@ export const AIR_MISSION_NAME: Record<string, string> = {
   recon: "偵察",
   airlift: "空輸",
   armedRecon: "武装偵察",
+  patrol: "上空を張る",
+};
+/** 戦闘機の使い方(ユーザー判断 2026-12。sim-core の FIGHTER_USES) */
+export const FIGHTER_USE_NAME: Record<FighterUse, string> = { standard: "標準", escort: "護衛を厚く", patrol: "上空を張る", strafe: "機銃掃射" };
+const FIGHTER_USE_TIP: Record<FighterUse, string> = {
+  standard: "攻撃の編隊に1編隊が護衛に付き、来た敵の編隊ごとに1編隊が迎え撃ちます",
+  escort: "攻撃・偵察・空輸の編隊に、その機数と同じくらいの護衛を付けます。敵の戦闘機を引きつけ、攻撃の編隊を守ります",
+  patrol: "戦場の上空(味方から敵の方へ寄った所)に交代で1編隊を居続けさせ、来た敵の編隊にすぐ襲いかかります。1日に飛べる回数を早く使います。迎撃の分に4分の1を残します",
+  strafe: "迎撃の分に半分を残し、残りで武装偵察に出て、見つけた地上の敵を機銃で撃ちます。護衛には出ません",
 };
 export const AIR_REQUEST_NAME: Record<string, string> = { support: "攻撃", onCall: "攻撃", recon: "偵察", airlift: "空輸" };
 const STATUS: Record<AirRequest["status"], string> = { accepted: "飛び立った", scheduled: "予約した", flown: "予約が飛び立った", refused: "断られた", cancelled: "取りやめ" };
@@ -39,7 +48,7 @@ export function AirOpsPanel({ game }: { game: Game }) {
     <section data-testid="air-ops">
       <h3>航空司令部</h3>
       <p className="muted">
-        航空司令部は別の指揮系統です。こちらは要請(攻撃・偵察・空輸)を出し、どれも今すぐ出せる機が飛び立ちます(戦場に着くのは基地からの行きの時間の後)。戦闘機は護衛と迎撃に、残りの攻撃機は武装偵察に自動で出ます。
+        航空司令部は別の指揮系統です。こちらは要請(攻撃・偵察・空輸)を出し、どれも今すぐ出せる機が飛び立ちます(戦場に着くのは基地からの行きの時間の後)。戦闘機は飛行隊ごとの使い方(標準・護衛を厚く・上空を張る・機銃掃射)で自動で出ます。残りの攻撃機は武装偵察に出ます。
       </p>
       {info.airForces.map((f) => {
         const st = view.airOps![f.id];
@@ -82,6 +91,7 @@ function AirForceBlock({ game, force, st }: { game: Game; force: ScenarioInfo["a
                 {" "}
                 {base?.name}・{Math.round((base?.distanceM ?? 0) / 1000)}km{q.transitMinutes !== undefined ? `(片道 ${q.transitMinutes}分・上空 ${q.stationMinutes}分${q.sortiesPerDay !== undefined ? `・1機1日 ${q.sortiesPerDay}回` : ""})` : ""}{bw ? `・基地の天候 ${weather(bw.current)}` : ""}
               </span>
+              {q.role === "fighter" && <FighterUseButtons game={game} forceId={force.id} squadron={q.id} current={sq?.use ?? "standard"} />}
               {q.inRange === false && (
                 <span className="bad" data-testid={`air-out-of-range-${q.id}`}>
                   {" "}
@@ -157,6 +167,31 @@ function AirForceBlock({ game, force, st }: { game: Game; force: ScenarioInfo["a
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** 戦闘機の使い方のボタン(計画中だけ押せる。次の出撃から効く) */
+function FighterUseButtons({ game, forceId, squadron, current }: { game: Game; forceId: string; squadron: string; current: FighterUse }) {
+  const { s } = game;
+  const info = s.info!;
+  const planning = s.phase === "planning";
+  const pendingAt = s.hq.findIndex((c) => c.type === "airFighterUse" && c.force === forceId && c.squadron === squadron);
+  const pending = pendingAt >= 0 ? (s.hq[pendingAt] as { use: FighterUse }).use : undefined;
+  const shown = pending ?? current;
+  const choose = (use: FighterUse) => {
+    if (pendingAt >= 0) game.removeHq(pendingAt);
+    if (use !== current) game.addHq({ side: info.mySide, type: "airFighterUse", force: forceId, squadron, use });
+  };
+  return (
+    <div className="row fighter-use" data-testid={`fighter-use-${squadron}`}>
+      <span className="muted">使い方:</span>
+      {FIGHTER_USES.map((u) => (
+        <button key={u} className={u === shown ? "active" : ""} disabled={!planning} title={FIGHTER_USE_TIP[u]} data-testid={`fighter-use-${squadron}-${u}`} onClick={() => choose(u)}>
+          {FIGHTER_USE_NAME[u]}
+        </button>
+      ))}
+      {pending && pending !== current ? <span className="muted">(次のターンから)</span> : null}
     </div>
   );
 }

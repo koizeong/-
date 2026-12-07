@@ -11,10 +11,19 @@ export type AirRole = (typeof AIR_ROLES)[number];
 
 /**
  * 任務。support=要請の地点を叩く(即応・予約)、recon・airlift=予約の偵察・空輸、escort=攻撃の編隊の護衛、intercept=敵の編隊の迎撃(戦闘機は自動)、
- * armedRecon=武装偵察(要請に使われていない攻撃機を航空司令部が自動で出し、見つけた敵を叩く。ユーザー判断)
+ * armedRecon=武装偵察(要請に使われていない攻撃機を航空司令部が自動で出し、見つけた敵を叩く。ユーザー判断)、
+ * patrol=戦場の上空を張る(戦闘機の使い方の「上空を張る」の飛行隊が交代で出す。ユーザー判断 2026-12)
  */
-export const AIR_MISSIONS = ["support", "recon", "airlift", "escort", "intercept", "armedRecon"] as const;
+export const AIR_MISSIONS = ["support", "recon", "airlift", "escort", "intercept", "armedRecon", "patrol"] as const;
 export type AirMissionKind = (typeof AIR_MISSIONS)[number];
+
+/**
+ * 戦闘機の使い方(飛行隊ごとに1つ。ユーザー判断 2026-12)。standard=今までどおり(攻撃の編隊に1編隊の護衛・敵の編隊ごとに1編隊の迎撃)、
+ * escort=護衛を厚く(攻撃・偵察・空輸の機数に合わせて付く)、patrol=戦場の上空を張る(交代で1編隊を居続けさせ、来た敵の編隊にすぐ襲いかかる)、
+ * strafe=機銃掃射(迎撃に取っておく分を残して、武装偵察で地上の敵を撃つ)。迎撃にはどの使い方でも出せる機が出る
+ */
+export const FIGHTER_USES = ["standard", "escort", "patrol", "strafe"] as const;
+export type FighterUse = (typeof FIGHTER_USES)[number];
 
 /**
  * ルールパックの airOps。roles:役割ごとの、1日の出撃の上限・積み直しの分・編隊の機数・空域にいられる分・就ける任務。
@@ -117,6 +126,21 @@ export const AirOpsRulesSchema = z.object({
       fallbackAircraft: z.number().int().min(1).optional(),
     })
     .optional(),
+  /**
+   * 戦闘機の使い方(FIGHTER_USES)の数値。escortDraw:空戦で、戦闘機の仕事の編隊が相手の力を引きつける重み(機数 × これ。攻撃の編隊は機数 × 1)。
+   * 厚い護衛ほど敵の戦闘機の力が攻撃の編隊に向かわない。escortPerAircraft:護衛を厚くした飛行隊が、守る編隊の1機あたりに付ける機数。
+   * patrolReserveShare・strafeReserveShare:上空を張る・機銃掃射の飛行隊が、迎撃に取っておく機の割合。
+   * patrolChaseM:上空を張る編隊が、見えた敵の編隊へ向かう距離。数値は仮置き
+   */
+  fighterUse: z
+    .object({
+      escortDraw: z.number().min(0),
+      escortPerAircraft: z.number().min(0),
+      patrolReserveShare: z.number().min(0).max(1),
+      strafeReserveShare: z.number().min(0).max(1),
+      patrolChaseM: z.number().min(0),
+    })
+    .default({ escortDraw: 2, escortPerAircraft: 1, patrolReserveShare: 0.25, strafeReserveShare: 0.5, patrolChaseM: 15000 }),
   /** 飛べる昼の長さ(分)。1機が1日に回れる回数(昼 ÷ 1回の出撃の時間)と、武装偵察を1日に散らすのに使う。省略は回数の計算に使わない */
   flyingDayMinutes: z.number().positive().optional(),
   /**
@@ -189,6 +213,8 @@ export const AirForceSchema = z.object({
         training: z.enum(["green", "regular", "veteran", "elite"]).optional(),
         /** 機種の行動半径(m)を、この飛行隊について書き換える(汎用の機種で史実の長い足を表す。出典は notes に) */
         radiusM: z.number().positive().optional(),
+        /** 戦闘機の始めの使い方(FIGHTER_USES。省略は標準。戦役の制空任務で出た戦闘機は上空を張る) */
+        use: z.enum(FIGHTER_USES).optional(),
       }),
     )
     .min(1),

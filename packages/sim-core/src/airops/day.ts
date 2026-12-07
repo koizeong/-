@@ -3,9 +3,9 @@ import type { HqCommand, RejectedHqCommand } from "../hq.js";
 import { dayOfTurn, isDarkTurn, isNightTurn } from "../scenario.js";
 import type { GameState } from "../turn.js";
 import { airAllowed, type WeatherState } from "../weather.js";
-import { isDayStart, squadronSpec, type AirOpsState } from "./plan.js";
+import { isDayStart, isFighterSquadron, squadronSpec, type AirOpsState } from "./plan.js";
 import { decideRequest, launchScheduled, type AirRequest } from "./requests.js";
-import type { AirForce } from "./rules.js";
+import { FIGHTER_USES, type AirForce } from "./rules.js";
 import { baseFlyable } from "./weather.js";
 
 /** 要請の結果(要請した陣営にだけ伝える) */
@@ -41,6 +41,17 @@ export function applyAirOpsCommands(
   const rejected: RejectedHqCommand[] = [];
   const requests: AirRequestEvent[] = [];
   for (const c of commands) {
+    // 戦闘機の使い方(ユーザー判断 2026-12):戦闘機の飛行隊だけ。次の出撃から効く(飛んでいる編隊はそのまま)
+    if (c.type === "airFighterUse") {
+      const force = ctx.scenario.airForces.find((f) => f.id === c.force);
+      const st = airOps[c.force];
+      if (!force || !st || force.side !== c.side) rejected.push({ command: c, reason: "自陣営の航空司令部ではありません" });
+      else if (!force.squadrons.some((q) => q.id === c.squadron) || !st.squadrons[c.squadron]) rejected.push({ command: c, reason: "その飛行隊はありません" });
+      else if (!isFighterSquadron(force, c.squadron, ctx)) rejected.push({ command: c, reason: "戦闘機の飛行隊ではありません" });
+      else if (!FIGHTER_USES.includes(c.use)) rejected.push({ command: c, reason: "その使い方はありません" });
+      else st.squadrons[c.squadron] = { ...st.squadrons[c.squadron]!, use: c.use };
+      continue;
+    }
     if (c.type !== "airRequest") continue;
     const force = ctx.scenario.airForces.find((f) => f.id === c.force);
     const st = airOps[c.force];

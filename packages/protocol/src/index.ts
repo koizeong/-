@@ -661,6 +661,7 @@ export const HqCommandSchema = z.union([
   z.object({ side: z.string(), type: z.literal("continueObstacle"), unitId: z.string().max(200), obstacleId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("breachObstacle"), unitId: z.string().max(200), obstacleId: z.string().max(200), at: Vec2Schema }),
   z.object({ side: z.string(), type: z.literal("bridgeRiver"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema }),
+  z.object({ side: z.string(), type: z.literal("airFighterUse"), force: z.string().max(100), squadron: z.string().max(200), use: z.enum(["standard", "escort", "patrol", "strafe"]) }),
   z.object({ side: z.string(), type: z.literal("airRequest"), force: z.string().max(100), kind: z.enum(["support", "onCall", "recon", "airlift"]), target: Vec2Schema, turn: z.number().int().optional(), unitId: z.string().max(200).optional() }),
 ]);
 

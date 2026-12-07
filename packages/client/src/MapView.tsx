@@ -1131,6 +1131,7 @@ export function MapView({ game }: { game: Game }) {
         ring(c.target, info.ranges.airborneScatterM, "#2e7d32", `空挺降下 ${c.unitId}(要請中・次ターン)`);
         continue;
       }
+      if (c.type === "airFighterUse") continue;
       if (c.type === "airRequest") {
         const kinds: Record<string, string> = { support: "攻撃", onCall: "攻撃", recon: "偵察", airlift: "空輸" };
         if (c.kind === "recon") continue; // 偵察は地点を決めない(戦場全体を撮る)

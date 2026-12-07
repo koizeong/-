@@ -19,6 +19,7 @@ import { SymbolIcon } from "./SymbolIcon.js";
 import { conditionText, lossGoals, tierText } from "./victory.js";
 import { unitLabel } from "./names.js";
 import { describe } from "./eventText.js";
+import { FIGHTER_USE_NAME } from "./AirOps.js";
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 /** 段列の足・中の偵察の要素(docs/research/organic-recon-trains.md) */
@@ -1001,6 +1002,8 @@ export function HqPanel({ game }: { game: Game }) {
                                     ? `架橋 ${label(c.unitId)}`
                                   : c.type === "airRequest"
                                         ? `航空の要請(${AIR_REQUEST_KIND[c.kind]})${c.turn !== undefined ? `・${c.turn}ターン目` : ""}`
+                                  : c.type === "airFighterUse"
+                                        ? `戦闘機の使い方:${FIGHTER_USE_NAME[c.use]}`
                                         : `近接航空支援 ${label(c.unitId)}(このターン)`}
             <button onClick={() => game.removeHq(i)}>×</button>
           </li>

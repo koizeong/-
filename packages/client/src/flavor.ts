@@ -527,7 +527,7 @@ export function drawPrecipitation(g: CanvasRenderingContext2D, w: number, h: num
 }
 
 /** 航空司令部の編隊の任務 → 描く機の形 */
-const FLIGHT_KIND: Record<string, PlaneKind> = { support: "attack", armedRecon: "attack", escort: "fighter", intercept: "fighter", recon: "recon", airlift: "transport" };
+const FLIGHT_KIND: Record<string, PlaneKind> = { support: "attack", armedRecon: "attack", escort: "fighter", intercept: "fighter", patrol: "fighter", recon: "recon", airlift: "transport" };
 /** 空戦の輪の半径(m) */
 const STATION_R = 700;
 
@@ -708,7 +708,7 @@ export function buildAirShow(rp: SideReplay, groundMs: number, label: (own: bool
         same.label = label(f.own, f.mission, same.aircraft);
       } else
         raws.push({ ...blank, kind: "pass", plane: f.mission === "recon" ? "recon" : plane, own: f.own, at, dir: inboundDir(f, at), t, aircraft: n, label: label(f.own, f.mission, n), flak: flak.length > 0, lost, drop: drops.length > 0, strafe: attacks.length > 0 });
-    } else if (f.own && f.mission !== "escort" && !f.fx.some((e) => e.kind === "dogfight")) {
+    } else if (f.own && f.mission !== "escort" && f.mission !== "patrol" && !f.fx.some((e) => e.kind === "dogfight")) {
       // 何も起こさなかった自軍の飛行は速報に1行だけ
       const what = f.mission === "armedRecon" ? "武装偵察" : f.mission === "intercept" ? "迎撃" : f.mission === "support" ? "攻撃" : "出撃";
       notes.push({ t: f.points[f.points.length - 1]!.t, text: `${what} ${n}機:会敵せず帰投` });

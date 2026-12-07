@@ -13,7 +13,7 @@ import { addAmmoT, ammoNeedT } from "../supply.js";
 import { trainingOf } from "../training.js";
 import type { Unit } from "../unit.js";
 import { weaponPowerAt } from "../weapon.js";
-import { availableAircraft, cycleMinutes, freeAircraft, pickSquadron, sortiesLeftToday, sortiesPerAircraftPerDay, squadronSpec, type AirForceState, type AirOpsState, type AirPhoto, type AirTask } from "./plan.js";
+import { availableAircraft, cycleMinutes, fighterUseOf, freeAircraft, pickSquadron, sortiesLeftToday, sortiesPerAircraftPerDay, squadronSpec, type AirForceState, type AirOpsState, type AirPhoto, type AirTask } from "./plan.js";
 import { makeSortie } from "./requests.js";
 import type { AirForce, AirMissionKind } from "./rules.js";
 import { baseFlyable } from "./weather.js";
@@ -76,7 +76,7 @@ export type FlightEvent =
   | { side: string; type: "airScramble"; flight: string; chase: string };
 
 const STRIKE: readonly AirMissionKind[] = ["support", "armedRecon"];
-const FIGHTER_WORK: readonly AirMissionKind[] = ["escort", "intercept"];
+const FIGHTER_WORK: readonly AirMissionKind[] = ["escort", "intercept", "patrol"];
 /** 戦闘機が迎え撃つ敵の任務 */
 const INTERCEPTED: readonly AirMissionKind[] = ["support", "recon", "airlift", "armedRecon"];
 
@@ -126,6 +126,19 @@ function entryTime(task: AirTask, force: AirForce, all: readonly Flight[], units
   const sq = force.squadrons.find((s) => s.id === task.squadron)!;
   const entry = edgePoint(baseBearing(force, sq.base, units, ctx), ctx);
   return task.onStationSec - distance(entry, stationOf(task, all, ctx)) / speedMps(ctx.toes.toes[sq.toe]!);
+}
+
+/** 上空を張る地点:自陣営の地上の部隊の重心から、陣営が少し前(1時間)までに見た敵の重心へ6割寄った所(敵を知らなければ自陣営の重心) */
+function patrolPoint(side: string, units: readonly Unit[], intel: IntelState, t: number, ctx: SimContext): Vec2 {
+  const center = { x: ctx.terrain.widthM / 2, y: ctx.terrain.heightM / 2 };
+  const own = units.filter((u) => u.side === side && u.strength > 0 && !ctx.toes.toes[u.toe]?.air && !ctx.toes.toes[u.toe]?.naval);
+  const c = own.length ? { x: own.reduce((s, u) => s + u.pos.x, 0) / own.length, y: own.reduce((s, u) => s + u.pos.y, 0) / own.length } : center;
+  const seen = Object.entries(intel[side]?.entries ?? {})
+    .filter(([id, e]) => !e.confirmedDestroyed && !id.startsWith(PHANTOM) && t - e.lastSeenTime <= 3600)
+    .map(([, e]) => e.lastSeenPos);
+  if (!seen.length) return c;
+  const e = { x: seen.reduce((s, p) => s + p.x, 0) / seen.length, y: seen.reduce((s, p) => s + p.y, 0) / seen.length };
+  return { x: c.x + (e.x - c.x) * 0.6, y: c.y + (e.y - c.y) * 0.6 };
 }
 
 /** 1機の耐久(編制表は1機あたり) */
@@ -223,10 +236,12 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
       let k = st.sorties.length + (st.launched?.length ?? 0);
       for (const sq of force.squadrons) {
         const spec = squadronSpec(force, sq.id, ctx);
-        if (!spec.role?.missions.includes("armedRecon")) continue;
+        // 機銃掃射の戦闘機(戦闘機の使い方。ユーザー判断 2026-12)も、迎撃に取っておく分を残して武装偵察に出る
+        const strafe = fighterUseOf(force, st, sq.id, ctx) === "strafe";
+        if (!spec.role || (!spec.role.missions.includes("armedRecon") && !strafe)) continue;
         if (!baseFlyable(airOps, force.id, sq.base, ctx)) continue;
         const size = spec.role.flightSize;
-        const reserve = Math.ceil((st.squadrons[sq.id]?.aircraft ?? 0) * ar.reserveShare);
+        const reserve = Math.ceil((st.squadrons[sq.id]?.aircraft ?? 0) * (strafe ? ctx.rules.airOps!.fighterUse.strafeReserveShare : ar.reserveShare));
         // 1日に散らす:その日の武装偵察の出撃の数を、飛べる昼の経った割合までにとどめる(朝にまとめて飛び立たない)
         let paceLeft = Infinity;
         const dayMin = ctx.rules.airOps!.flyingDayMinutes;
@@ -243,6 +258,32 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
           makeSortie(force, st, "armedRecon", sq.id, size, t + cycleMinutes(force, sq.id, ctx).transit * 60, `${force.id}:ar:${t}:${sq.id}:${k}`, ctx, { target: { ...target } });
           k++;
         }
+      }
+    }
+  }
+  // 1の3:上空を張る(戦闘機の使い方。ユーザー判断 2026-12):その飛行隊の張る編隊が、今の編隊の帰る前に次が着くよう交代で出す。
+  //   迎撃に取っておく分(patrolReserveShare)は残す。張る地点は、自陣営の地上の部隊の重心から、知っている敵の重心へ6割寄った所
+  if (flyable) {
+    const fu = ctx.rules.airOps!.fighterUse;
+    for (const force of forces) {
+      const st = airOps[force.id];
+      if (!st) continue;
+      const point = patrolPoint(force.side, units, intel, t, ctx);
+      for (const sq of force.squadrons) {
+        if (fighterUseOf(force, st, sq.id, ctx) !== "patrol") continue;
+        if (!baseFlyable(airOps, force.id, sq.base, ctx)) continue;
+        const spec = squadronSpec(force, sq.id, ctx);
+        const size = spec.role?.flightSize ?? 4;
+        const { transit } = cycleMinutes(force, sq.id, ctx);
+        // 交代の時刻:今張っている・張りに行く編隊のうち、いちばん遅く離れる時刻(なければ今すぐ着く時刻)
+        const mine = [...(st.flights ?? []).filter((x) => x.mission === "patrol" && x.squadron === sq.id && x.phase !== "outbound"), ...st.sorties.filter((x) => x.mission === "patrol" && x.squadron === sq.id)];
+        const until = mine.reduce((m, x) => Math.max(m, x.offStationSec), 0);
+        const arrive = t + transit * 60;
+        if (until > arrive) continue;
+        const reserve = Math.ceil((st.squadrons[sq.id]?.aircraft ?? 0) * fu.patrolReserveShare);
+        const free = availableAircraft(force, st, sq.id, t, ctx) - reserve;
+        if (free < Math.min(size, 2)) continue;
+        makeSortie(force, st, "patrol", sq.id, Math.min(free, size), Math.max(arrive, until), `${force.id}:p:${t}:${sq.id}`, ctx, { target: { ...point } });
       }
     }
   }
@@ -323,6 +364,14 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
         f.phase = "station";
         out.events.push({ side: f.side, type: "airArrived", flight: f.id, mission: f.mission, at: { ...f.pos } });
       }
+    } else if (f.phase === "station" && f.mission === "patrol") {
+      // 上空を張る:見えた敵の編隊(patrolChaseM の内)へ向かい、いなければ張る地点へ戻る
+      const chaseM = ctx.rules.airOps!.fighterUse.patrolChaseM;
+      const prey = all
+        .filter((e) => e.side !== f.side && e.aircraft > 0 && e.phase !== "outbound" && distance(e.pos, f.pos) <= chaseM)
+        .sort((a, b) => distance(a.pos, f.pos) - distance(b.pos, f.pos) || (a.id < b.id ? -1 : 1))[0];
+      f.pos = moveToward(f.pos, prey ? prey.pos : f.station, step);
+      if (t >= f.offStationSec || (f.combatSec ?? 0) >= r.combatMinutes * 60) f.phase = "outbound";
     } else if (f.phase === "station") {
       const strikeDone = f.strikeFromSec !== undefined && t - f.strikeFromSec >= r.strikeMinutes * 60;
       if (t >= f.offStationSec || f.aborted || strikeDone || f.dropped) f.phase = "outbound";
@@ -345,10 +394,15 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     const enemy = all.filter((e) => e.side !== f.side && e.aircraft > 0 && distance(e.pos, f.pos) <= r.interceptRadiusM);
     if (enemy.length === 0) continue;
     f.combatSec = (f.combatSec ?? 0) + dt;
-    const power = (f.aircraft * aircraftAntiAir(toe, ctx) * trainingOf({ training: ctx.scenario.airForces.find((x) => x.id === f.force)?.squadrons.find((s) => s.id === f.squadron)?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier) / enemy.length;
+    const power = f.aircraft * aircraftAntiAir(toe, ctx) * trainingOf({ training: ctx.scenario.airForces.find((x) => x.id === f.force)?.squadrons.find((s) => s.id === f.squadron)?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier;
+    // 力を相手の編隊に分ける:戦闘機の仕事の編隊(護衛・迎撃・上空を張る)は機数 × escortDraw、ほかは機数の重みで引きつける
+    // (厚い護衛ほど、敵の戦闘機の力が攻撃の編隊に向かわない。戦闘機の使い方。ユーザー判断 2026-12)
+    const draw = ctx.rules.airOps!.fighterUse.escortDraw;
+    const weight = (e: Flight) => e.aircraft * (FIGHTER_WORK.includes(e.mission) ? draw : 1);
+    const totalWeight = enemy.reduce((t, e) => t + weight(e), 0);
     for (const e of enemy) {
       const eToe = ctx.toes.toes[e.toe]!;
-      const lost = (power * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(eToe);
+      const lost = (((power * weight(e)) / Math.max(1e-9, totalWeight)) * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(eToe);
       losses.set(e.id, (losses.get(e.id) ?? 0) + lost);
       credit(e.id, f.id, lost);
       // 襲われた側も撃ち返す(攻撃機の旋回機銃・戦闘機どうし)
@@ -356,7 +410,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
       losses.set(f.id, (losses.get(f.id) ?? 0) + back);
       credit(f.id, e.id, back);
       // 攻撃の編隊は、襲われると爆弾を捨てて帰ることがある
-      if (STRIKE.includes(e.mission) && e.phase !== "outbound" && e.strikeFromSec === undefined && rng.next() < r.abortChance * minutes) {
+      // (護衛が敵の戦闘機を引きつけた分だけ、捨てる見込みは下がる:相手の力のうちこの編隊に向いた割合を掛ける)
+      if (STRIKE.includes(e.mission) && e.phase !== "outbound" && e.strikeFromSec === undefined && rng.next() < r.abortChance * minutes * (weight(e) / Math.max(1e-9, totalWeight)) * enemy.filter((x) => STRIKE.includes(x.mission)).length) {
         e.aborted = true;
         out.events.push({ side: e.side, type: "airAbort", flight: e.id });
       }

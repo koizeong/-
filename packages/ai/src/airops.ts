@@ -1,4 +1,4 @@
-import { availableAircraft, distance, forecastFlyable, isDarkTurn, isNightTurn, pickSquadron, type HqCommand, type SideView, type SimContext, type Vec2 } from "@brigade/sim-core";
+import { availableAircraft, distance, forecastFlyable, isDarkTurn, isNightTurn, pickSquadron, type AirForce, type AirForceState, type FighterUse, type HqCommand, type SideView, type SimContext, type Vec2 } from "@brigade/sim-core";
 import type { AssaultPlan } from "./assault.js";
 import type { Assessment } from "./assess.js";
 
@@ -7,7 +7,7 @@ import type { Assessment } from "./assess.js";
  * - 即応:交戦中の味方の近くに見えている敵がいて、今飛べて、出せる攻撃機があれば
  * - 予約の攻撃:総攻撃の目標へ、前もって(予報で飛べるターンに)頼んでおく
  * - 予約の偵察:敵が1つも見えていなければ、敵の重心のあたりを撮ってもらう(1日1回)
- * 戦闘機は航空司令部が護衛と迎撃に自動で出すので、頼まない。
+ * 戦闘機は航空司令部が護衛と迎撃に自動で出すので、頼まない。使い方(標準・護衛を厚く・上空を張る・機銃掃射)だけを決める。
  * 1日の枠があれば、その日の残りのターンにならして使う。枠がなければ、出せる攻撃機の編隊の数まで別々の敵へ即応を頼む(1ターンに3つまで)。
  * 要請に使われない攻撃機は、航空司令部が武装偵察に自動で出す。指揮ポイントは使わない(別枠。ユーザー判断)
  */
@@ -56,6 +56,9 @@ export function airOpsCommands(view: SideView, a: Assessment, ctx: SimContext, _
         request({ kind: "onCall", target: { ...c.pos } });
       }
     }
+    // 戦闘機の使い方(ユーザー判断 2026-12):敵に航空司令部がなければ機銃掃射。敵に攻撃機があり自陣営に攻撃機がなければ上空を張る。
+    // 自陣営に大きな攻撃の編隊(1編隊6機以上)があれば護衛を厚く。ほかは標準。今と違うときだけ命じる
+    out.push(...fighterUses(view, force, st, ctx));
     // 偵察(即応):敵が1つも見えていなければ(1日1回)。偵察機がいて、今飛べるときだけ
     const hasRecon = force.squadrons.some((sq) => ctx.rules.airOps!.roles[ctx.toes.toes[sq.toe]?.air?.role ?? ""]?.missions.includes("recon"));
     if (budget > 0 && nowFlyable && hasRecon && seen.length === 0 && !st.requests.some((r) => r.kind === "recon")) request({ kind: "recon", target: { ...a.enemyCentroid } });
@@ -65,4 +68,19 @@ export function airOpsCommands(view: SideView, a: Assessment, ctx: SimContext, _
 
 function armorWeight(branch: string | undefined): number {
   return branch === "armor" || branch === "tank_destroyer" || branch === "assault_gun" ? 1.5 : 1;
+}
+
+/** 戦闘機の飛行隊の使い方を決める(AI。敵の航空司令部があるかどうかはシナリオで分かる) */
+function fighterUses(view: SideView, force: AirForce, st: AirForceState, ctx: SimContext): HqCommand[] {
+  const roleOf = (toe: string) => ctx.rules.airOps!.roles[ctx.toes.toes[toe]?.air?.role ?? ""];
+  const strikes = (f: AirForce) => f.squadrons.some((q) => roleOf(q.toe)?.missions.includes("support"));
+  const enemy = ctx.scenario.airForces.filter((f) => f.side !== view.side);
+  const ownBig = force.squadrons.some((q) => roleOf(q.toe)?.missions.includes("support") && (roleOf(q.toe)?.flightSize ?? 0) >= 6);
+  const want: FighterUse = enemy.length === 0 ? "strafe" : enemy.some(strikes) && !strikes(force) ? "patrol" : ownBig ? "escort" : "standard";
+  const out: HqCommand[] = [];
+  for (const q of force.squadrons) {
+    if (!roleOf(q.toe)?.missions.includes("intercept")) continue;
+    if ((st.squadrons[q.id]?.use ?? "standard") !== want) out.push({ side: view.side, type: "airFighterUse", force: force.id, squadron: q.id, use: want });
+  }
+  return out;
 }

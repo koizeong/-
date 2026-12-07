@@ -2,7 +2,7 @@ import type { SimContext } from "../context.js";
 import { Rng } from "../rng.js";
 import type { Vec2 } from "../geometry.js";
 import { isNightTurn } from "../scenario.js";
-import type { AirForce, AirMissionKind } from "./rules.js";
+import type { AirForce, AirMissionKind, FighterUse } from "./rules.js";
 import type { AirRequest } from "./requests.js";
 import type { Flight } from "./flights.js";
 import type { WeatherState } from "../weather.js";
@@ -37,7 +37,7 @@ export interface AirTask {
 export interface AirForceState {
   side: string;
   /** 飛行隊ごとの使える機数(失った分は引いてある)と失った機数・飛んだ出撃数、帰ってきて積み直し中の機(until まで使えない) */
-  squadrons: Record<string, { aircraft: number; lost: number; sorties?: number; today?: number; todayRecon?: number; recovering?: { n: number; until: number }[] }>;
+  squadrons: Record<string, { aircraft: number; lost: number; sorties?: number; today?: number; todayRecon?: number; recovering?: { n: number; until: number }[]; use?: FighterUse }>;
   /** 今日の要請の残り(朝に戻る。枠のない航空司令部は持たない) */
   requestsLeft?: number;
   /** 要請(予約は飛ぶまで残る) */
@@ -81,7 +81,7 @@ export function initialAirOps(ctx: SimContext, seed = 0): AirOpsState {
     out[f.id] = {
       side: f.side,
       ...(f.allotment ? { share } : {}),
-      squadrons: Object.fromEntries(f.squadrons.map((s) => [s.id, { aircraft: Math.round(s.aircraft * share), lost: 0 }])),
+      squadrons: Object.fromEntries(f.squadrons.map((s) => [s.id, { aircraft: Math.round(s.aircraft * share), lost: 0, ...(s.use && s.use !== "standard" ? { use: s.use } : {}) }])),
       ...(f.requestsPerDay !== undefined ? { requestsLeft: f.requestsPerDay } : {}),
       requests: [],
       sorties: [],
@@ -174,6 +174,16 @@ export function sortiesLeftToday(force: AirForce, st: AirForceState, squadronId:
 export function availableAircraft(force: AirForce, st: AirForceState, squadronId: string, t: number, ctx: SimContext): number {
   if (!inRange(force, squadronId, ctx)) return 0;
   return Math.min(freeAircraft(st, squadronId, t), sortiesLeftToday(force, st, squadronId, ctx));
+}
+
+/** 戦闘機の飛行隊か(役割が迎撃に就ける) */
+export function isFighterSquadron(force: AirForce, squadronId: string, ctx: SimContext): boolean {
+  return !!squadronSpec(force, squadronId, ctx).role?.missions.includes("intercept");
+}
+
+/** 飛行隊の戦闘機の使い方(戦闘機でなければ standard) */
+export function fighterUseOf(force: AirForce, st: AirForceState, squadronId: string, ctx: SimContext): FighterUse {
+  return isFighterSquadron(force, squadronId, ctx) ? (st.squadrons[squadronId]?.use ?? "standard") : "standard";
 }
 
 /** 任務 mission に就ける飛行隊のうち、今出せる機がいちばん多いもの(同じなら定義の順) */

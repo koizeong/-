@@ -1,7 +1,7 @@
 import type { SimContext } from "../context.js";
 import type { Vec2 } from "../geometry.js";
 import type { AirForce, AirMissionKind } from "./rules.js";
-import { cycleMinutes, freeAircraft, pickSquadron, squadronSpec, type AirForceState, type AirTask } from "./plan.js";
+import { cycleMinutes, fighterUseOf, freeAircraft, isFighterSquadron, pickSquadron, squadronSpec, type AirForceState, type AirTask } from "./plan.js";
 
 /**
  * 要請(docs/air-design.md)。ユーザー判断で、要請はすべて即応(予約はやめた):
@@ -50,11 +50,19 @@ export function makeSortie(
   const { station } = cycleMinutes(force, squadron, ctx);
   const task: AirTask = { id, force: force.id, squadron, mission, aircraft, onStationSec, offStationSec: onStationSec + station * 60, ...extra };
   st.sorties.push(task);
-  if (mission === "support" || mission === "armedRecon") {
-    const fighter = pickSquadron(force, st, "escort", onStationSec, ctx);
+  // 護衛(戦闘機の使い方。ユーザー判断 2026-12):護衛を厚くした飛行隊を先に、なければ標準の飛行隊から。
+  // 上空を張る・機銃掃射の飛行隊は護衛に出さない。攻撃の編隊には標準でも付き、偵察・空輸には護衛を厚くした飛行隊だけが付く。
+  // 機銃掃射に出た戦闘機(自分が戦闘機)には付けない
+  const self = isFighterSquadron(force, squadron, ctx);
+  const strike = mission === "support" || mission === "armedRecon";
+  if (!self && (strike || mission === "recon" || mission === "airlift")) {
+    const use = (u: string) => (sq: string) => fighterUseOf(force, st, sq, ctx) === u;
+    const fighter = pickSquadron(force, st, "escort", onStationSec, ctx, use("escort")) ?? (strike ? pickSquadron(force, st, "escort", onStationSec, ctx, use("standard")) : null);
     if (fighter) {
       const size = squadronSpec(force, fighter.id, ctx).role?.flightSize ?? 4;
-      const esc = Math.min(fighter.free, size);
+      const thick = fighterUseOf(force, st, fighter.id, ctx) === "escort";
+      const want = thick ? Math.max(size, Math.ceil(aircraft * (ctx.rules.airOps?.fighterUse.escortPerAircraft ?? 1))) : size;
+      const esc = Math.min(fighter.free, want);
       const { station: es } = cycleMinutes(force, fighter.id, ctx);
       st.sorties.push({ id: `${id}:esc`, force: force.id, squadron: fighter.id, mission: "escort", aircraft: esc, onStationSec, offStationSec: onStationSec + es * 60, escortOf: id, ...(extra.target ? { target: { ...extra.target } } : {}) });
     }
