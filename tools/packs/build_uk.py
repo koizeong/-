@@ -91,6 +91,8 @@ item("uk-25pdr", "25ポンド砲", "field_gun", Y(1940, 1953), [("uk-25pdr", 1)]
 item("uk-matilda1", "マチルダ I 歩兵戦車(A11)", "tank", Y(1938, 1940), [("uk-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 60, "side": 60, "rear": 60, "turretFront": 60, "turretSide": 60}, desc="機関銃1挺だけの歩兵戦車。装甲は最大60mm(10〜60mm。中:Wikipedia)で、面ごとの厚さは**仮置き**。アラスでは独の 37mm 対戦車砲が通らなかった", short="マチルダ I")
 item("uk-matilda2", "マチルダ II 歩兵戦車", "tank", Y(1939, 1942), [("uk-2pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=4, hp=HP["medium_tank"], armor={"front": 78, "side": 65, "rear": 55, "turretFront": 75, "turretSide": 75}, desc="装甲の値は**仮置き**(広く引かれる値。TODO(要裏取り))。1940〜41年はドイツ・イタリアの多くの対戦車砲で抜けなかった", short="マチルダ II")
 item("uk-crusader3", "クルセーダー III 巡航戦車", "tank", Y(1942, 1943), [("uk-6pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=3, hp=HP["medium_tank"], armor={"front": 51, "side": 28, "rear": 28, "turretFront": 51, "turretSide": 28}, desc="最大51mm(中:Wikipedia、The Tank Museum)。側面・後面は**仮置き**(TODO(要裏取り))。速いが故障が多かった", short="クルセーダー III")
+item("uk-crusader2", "クルセーダー II 巡航戦車(2ポンド砲)", "tank", Y(1941, 1942), [("uk-2pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=4, hp=HP["medium_tank"], armor={"front": 49, "side": 28, "rear": 28, "turretFront": 49, "turretSide": 24}, desc="クルセーダー作戦(1941年11月)の主力の巡航戦車。前面49mm は広く引かれる値で、ほかの面は**仮置き**(TODO(要裏取り):The Tank Museum、Fletcher『The Great Tank Scandal』)。故障が多かった", short="クルセーダー II")
+item("uk-a13", "巡航戦車 Mk IV(A13 Mk II)", "tank", Y(1939, 1941), [("uk-2pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=4, hp=HP["light_tank"], armor={"front": 30, "side": 14, "rear": 14, "turretFront": 30, "turretSide": 20}, desc="クリスティー式の足の速い巡航戦車。装甲は最大30mm(中)で、面ごとの厚さは**仮置き**(TODO(要裏取り))。1941年の第7機甲旅団には A10・A13 が混じっていた", short="A13")
 item("uk-valentine", "ヴァレンタイン歩兵戦車(2ポンド砲)", "tank", Y(1940, 1944), [("uk-2pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=3, hp=HP["medium_tank"], armor={"front": 65, "side": 60, "rear": 60, "turretFront": 65, "turretSide": 60}, desc="前面65mm(中)。側面60は確かめられず**仮置き**(TODO(要裏取り))。ソ連にも多く送られた", short="ヴァレンタイン")
 item("uk-grant", "グラント中戦車(M3 の英軍型)", "tank", Y(1942, 1943), [("uk-75mm-m2", 1), ("uk-2pdr-tank", 1), ("uk-mg-vehicle", 2)], crew=6, hp=HP["medium_tank"], armor={"front": 51, "side": 38, "rear": 38, "turretFront": 51, "turretSide": 51}, desc="米の M3 リーの砲塔を英軍向けにしたもの。装甲は M3 リーと同じ。砲塔の 37mm は2ポンド砲とほぼ同じ威力とみなした", short="グラント")
 item("uk-cromwell", "クロムウェル巡航戦車", "tank", Y(1944, 1950), [("uk-75mm", 1), ("uk-mg-vehicle", 2)], crew=5, hp=HP["medium_tank"], armor={"front": 76, "side": 32, "rear": 32, "turretFront": 76, "turretSide": 60}, desc="最大76mm(中)。どの面かと側面・砲塔側面は**仮置き**(TODO(要裏取り))。足が速い", short="クロムウェル")
@@ -258,6 +260,23 @@ toe(
     ],
     echelon="regiment",
 )
+# 1941年11月(クルセーダー作戦)の巡航戦車連隊・軽戦車連隊:連隊本部4・中隊3(各16)の**仮置き**(TODO(要裏取り):Joslen『Orders of Battle』、
+# Jentz『Tank Combat in North Africa』の連隊ごとの両数。第7機甲旅団は A10・A13・クルセーダーが混じる)
+for _tid, _name, _tank, _crew in [
+    ("uk-cruiser-regt-1941", "巡航戦車連隊(クルセーダー II・英1941)", "uk-crusader2", 70),
+    ("uk-a13-regt-1941", "巡航戦車連隊(A13・英1941)", "uk-a13", 70),
+    ("uk-stuart-regt-1941", "軽戦車連隊(スチュアート・英1941)", "uk-stuart", 70),
+]:
+    toe(
+        _tid,
+        _name,
+        "tank_battalion",
+        [
+            el("連隊本部(戦車)", 1, 30, [(_tank, 4)], "連隊本部"),
+            el("戦車中隊", 3, _crew, [(_tank, 16)], "中隊"),
+        ],
+        echelon="regiment",
+    )
 toe(
     "uk-valentine-bn-1942",
     "陸軍戦車大隊(ヴァレンタイン・英1942)",

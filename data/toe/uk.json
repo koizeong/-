@@ -902,6 +902,132 @@
         "modifiers": []
       }
     },
+    "uk-cruiser-regt-1941": {
+      "name": "巡航戦車連隊(クルセーダー II・英1941)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 20.12,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-crusader2",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "uk-crusader2",
+              "count": 16
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "uk-a13-regt-1941": {
+      "name": "巡航戦車連隊(A13・英1941)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 20.12,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-a13",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "uk-a13",
+              "count": 16
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "uk-stuart-regt-1941": {
+      "name": "軽戦車連隊(スチュアート・英1941)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 22.31,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "uk-stuart",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "uk-stuart",
+              "count": 16
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
     "uk-valentine-bn-1942": {
       "name": "陸軍戦車大隊(ヴァレンタイン・英1942)",
       "branch": "armor",

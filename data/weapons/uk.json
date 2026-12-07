@@ -1105,6 +1105,68 @@
       },
       "description": "最大51mm(中:Wikipedia、The Tank Museum)。側面・後面は**仮置き**(TODO(要裏取り))。速いが故障が多かった"
     },
+    "uk-crusader2": {
+      "name": "クルセーダー II 巡航戦車(2ポンド砲)",
+      "short": "クルセーダー II",
+      "nation": "uk",
+      "category": "tank",
+      "years": {
+        "from": 1941,
+        "to": 1942
+      },
+      "weapons": [
+        {
+          "weapon": "uk-2pdr-tank",
+          "count": 1
+        },
+        {
+          "weapon": "uk-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 49,
+        "side": 28,
+        "rear": 28,
+        "turretFront": 49,
+        "turretSide": 24
+      },
+      "description": "クルセーダー作戦(1941年11月)の主力の巡航戦車。前面49mm は広く引かれる値で、ほかの面は**仮置き**(TODO(要裏取り):The Tank Museum、Fletcher『The Great Tank Scandal』)。故障が多かった"
+    },
+    "uk-a13": {
+      "name": "巡航戦車 Mk IV(A13 Mk II)",
+      "short": "A13",
+      "nation": "uk",
+      "category": "tank",
+      "years": {
+        "from": 1939,
+        "to": 1941
+      },
+      "weapons": [
+        {
+          "weapon": "uk-2pdr-tank",
+          "count": 1
+        },
+        {
+          "weapon": "uk-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 30,
+        "side": 14,
+        "rear": 14,
+        "turretFront": 30,
+        "turretSide": 20
+      },
+      "description": "クリスティー式の足の速い巡航戦車。装甲は最大30mm(中)で、面ごとの厚さは**仮置き**(TODO(要裏取り))。1941年の第7機甲旅団には A10・A13 が混じっていた"
+    },
     "uk-valentine": {
       "name": "ヴァレンタイン歩兵戦車(2ポンド砲)",
       "short": "ヴァレンタイン",
