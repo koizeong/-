@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { SideReplay } from "@brigade/sim-core";
 import { playSfx, type Sfx } from "./audio.js";
-import { airShowEndMs, buildAirShow, h01, type AirShow } from "./flavor.js";
+import { airShowEndMs, buildAirShow, h01, killU, type AirShow } from "./flavor.js";
 import { FLIGHT_MIN, FLIGHT_PER_M } from "./seafx.js";
 import { groundReplayMs, type Game } from "./game.js";
 
@@ -86,8 +86,10 @@ export function airCues(show: AirShow): Cue[] {
   for (const v of show.vignettes) {
     cues.push({ at: v.start, kind: "plane", gain: Math.min(1, 0.6 + v.aircraft * 0.03), x: v.at.x });
     if (v.kind === "dogfight") {
-      cues.push({ at: v.start + v.dur * 0.3, kind: "mg", gain: 0.6, x: v.at.x });
-      cues.push({ at: v.start + v.dur * 0.6, kind: "mg", gain: 0.6, x: v.at.x });
+      // 入り乱れる間の機銃、撃墜ごとの爆発(場面の段取りは flavor.ts の drawDogfight と同じ)
+      for (const k of [0.22, 0.34, 0.46, 0.6, 0.72]) cues.push({ at: v.start + v.dur * k, kind: "mg", gain: 0.55, x: v.at.x });
+      const kills = Math.min(4, Math.round(v.ownLost)) + Math.min(4, Math.round(v.enemyLost));
+      for (let i = 0; i < kills; i++) cues.push({ at: v.start + v.dur * killU(i, kills), kind: "explosion", gain: 0.6, x: v.at.x });
       continue;
     }
     if (v.flak) cues.push({ at: v.start + v.dur * 0.3, kind: "flak", gain: 0.7, x: v.at.x });

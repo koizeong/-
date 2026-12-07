@@ -618,6 +618,16 @@ export interface AirVignette {
   /** 空戦:自軍・敵の落ちた機 */
   ownLost: number;
   enemyLost: number;
+  /** 空戦:加わった機数(敵は見えていた編隊だけ)・そのうち攻撃機・爆弾を捨てて帰った攻撃機・入ってきた向き・自軍の任務の名前 */
+  ownAircraft: number;
+  enemyAircraft: number;
+  ownStrike: number;
+  enemyStrike: number;
+  ownAborted: number;
+  enemyAborted: number;
+  ownDir: Vec2;
+  enemyDir: Vec2;
+  ownRole: string;
 }
 
 export interface AirShow {
@@ -628,7 +638,7 @@ export interface AirShow {
 
 /** 場面の長さ(ミリ秒):通り抜け・空戦・照準の印を先に出す長さ・落ちる機・落下傘・爆発 */
 const PASS_MS = 5000;
-const DOGFIGHT_MS = 4500;
+const DOGFIGHT_MS = 7000;
 const MARK_LEAD_MS = 1200;
 const FALL_MS = 2400;
 const DROP_MS = 3000;
@@ -685,7 +695,10 @@ export function buildAirShow(rp: SideReplay, groundMs: number, label: (own: bool
   const raws: Raw[] = [];
   const notes: AirShow["notes"] = [];
   const near = (a: Vec2, b: Vec2) => Math.hypot(a.x - b.x, a.y - b.y) <= GROUP_M;
-  const blank = { flak: false, lost: 0, drop: false, strafe: false, ownLost: 0, enemyLost: 0 };
+  const blank = { flak: false, lost: 0, drop: false, strafe: false, ownLost: 0, enemyLost: 0, ownAircraft: 0, enemyAircraft: 0, ownStrike: 0, enemyStrike: 0, ownAborted: 0, enemyAborted: 0, ownDir: { x: 0, y: -1 }, enemyDir: { x: 0, y: 1 }, ownRole: "" };
+  // 空戦に加わった編隊(場面ごと)
+  type Member = { own: boolean; n: number; mission: string; dir: Vec2; aborted: boolean };
+  const members = new Map<Raw, Map<string, Member>>();
   for (const f of rp.flights ?? []) {
     if (!f.points.length) continue;
     const n = f.points[0]!.aircraft;
@@ -708,22 +721,72 @@ export function buildAirShow(rp: SideReplay, groundMs: number, label: (own: bool
         same.label = label(f.own, f.mission, same.aircraft);
       } else
         raws.push({ ...blank, kind: "pass", plane: f.mission === "recon" ? "recon" : plane, own: f.own, at, dir: inboundDir(f, at), t, aircraft: n, label: label(f.own, f.mission, n), flak: flak.length > 0, lost, drop: drops.length > 0, strafe: attacks.length > 0 });
-    } else if (f.own && f.mission !== "escort" && f.mission !== "patrol" && !f.fx.some((e) => e.kind === "dogfight")) {
+    } else if (f.own && f.mission !== "escort" && f.mission !== "patrol" && !f.fx.some((e) => e.kind === "dogfight" || e.kind === "abort")) {
       // 何も起こさなかった自軍の飛行は速報に1行だけ
       const what = f.mission === "armedRecon" ? "武装偵察" : f.mission === "intercept" ? "迎撃" : f.mission === "support" ? "攻撃" : "出撃";
       notes.push({ t: f.points[f.points.length - 1]!.t, text: `${what} ${n}機:会敵せず帰投` });
     }
-    // 空戦:撃ち合った所と時刻ごとに1つの場面
-    for (const e of f.fx.filter((x) => x.kind === "dogfight")) {
+    // 空戦:撃ち合った所と時刻ごとに1つの場面。加わった編隊の機数・落ちた機・爆弾を捨てて帰った攻撃隊を集める
+    for (const e of f.fx.filter((x) => x.kind === "dogfight" || x.kind === "abort")) {
       const at = flightPos(f, e.t);
-      const same = raws.find((r) => r.kind === "dogfight" && Math.abs(r.t - e.t) <= GROUP_S && near(r.at, at));
-      const lostOwn = f.own ? (e.lost ?? 0) : 0;
-      const lostEnemy = f.own ? 0 : (e.lost ?? 0);
-      if (same) {
-        same.ownLost += lostOwn;
-        same.enemyLost += lostEnemy;
-      } else raws.push({ ...blank, kind: "dogfight", plane: "fighter", own: f.own, at, dir: { x: 0, y: -1 }, t: e.t, aircraft: 0, label: "空戦", ownLost: lostOwn, enemyLost: lostEnemy });
+      let fight = raws.find((r) => r.kind === "dogfight" && Math.abs(r.t - e.t) <= GROUP_S && near(r.at, at));
+      if (!fight) {
+        fight = { ...blank, kind: "dogfight", plane: "fighter", own: f.own, at, dir: { x: 0, y: -1 }, t: e.t, aircraft: 0, label: "空戦" };
+        raws.push(fight);
+        members.set(fight, new Map());
+      }
+      const m = members.get(fight)!;
+      const mem = m.get(f.id) ?? { own: f.own, n, mission: f.mission, dir: inboundDir(f, at), aborted: false };
+      m.set(f.id, mem);
+      if (e.kind === "abort") mem.aborted = true;
+      if (f.own) fight.ownLost += e.lost ?? 0;
+      else fight.enemyLost += e.lost ?? 0;
     }
+  }
+  // 損害を受けなかった編隊も、その時刻にその場にいれば空戦に加わったものとする(迎え撃って無傷の戦闘機など)
+  for (const [fight, m] of members)
+    for (const f of rp.flights ?? []) {
+      if (m.has(f.id) || !f.points.length) continue;
+      const P = f.points;
+      if (P[0]!.t > fight.t + 120 || P[P.length - 1]!.t < fight.t - 120) continue;
+      const at = flightPos(f, fight.t);
+      if (Math.hypot(at.x - fight.at.x, at.y - fight.at.y) > GROUP_M) continue;
+      m.set(f.id, { own: f.own, n: P[0]!.aircraft, mission: f.mission, dir: inboundDir(f, at), aborted: false });
+    }
+  // 空戦の顔ぶれ:機数・攻撃機・退避・入ってきた向き・自軍の任務
+  const ROLE: Record<string, string> = { intercept: "迎撃", escort: "護衛", patrol: "上空直衛", support: "攻撃", armedRecon: "武装偵察", recon: "偵察", airlift: "空輸" };
+  for (const [fight, m] of members) {
+    const list = [...m.values()];
+    for (const own of [true, false]) {
+      const side = list.filter((x) => x.own === own);
+      const strike = side.filter((x) => FLIGHT_KIND[x.mission] !== "fighter");
+      const n = side.reduce((t, x) => t + x.n, 0);
+      const ns = strike.reduce((t, x) => t + x.n, 0);
+      const ab = strike.filter((x) => x.aborted).reduce((t, x) => t + x.n, 0);
+      const dir = (strike[0] ?? side[0])?.dir;
+      if (own) {
+        fight.ownAircraft = n;
+        fight.ownStrike = ns;
+        fight.ownAborted = ab;
+        if (dir) fight.ownDir = dir;
+        fight.ownRole = [...new Set(side.map((x) => ROLE[x.mission] ?? ""))].filter(Boolean).join("・");
+      } else {
+        fight.enemyAircraft = n;
+        fight.enemyStrike = ns;
+        fight.enemyAborted = ab;
+        if (dir) fight.enemyDir = dir;
+        else fight.enemyDir = { x: -fight.ownDir.x, y: -fight.ownDir.y };
+      }
+    }
+    if (!list.some((x) => x.own)) fight.ownDir = { x: -fight.enemyDir.x, y: -fight.enemyDir.y };
+    // 速報:顔ぶれと結果
+    const parts: string[] = [];
+    if (fight.enemyLost >= 0.5) parts.push(`撃墜 ${Math.round(fight.enemyLost)}`);
+    if (fight.ownLost >= 0.5) parts.push(`損失 ${Math.round(fight.ownLost)}`);
+    if (fight.enemyAborted > 0) parts.push(`敵の攻撃隊 ${fight.enemyAborted}機が退避`);
+    if (fight.ownAborted > 0) parts.push(`味方の攻撃隊 ${fight.ownAborted}機が爆弾を捨てて退避`);
+    const who = `${fight.ownRole ? fight.ownRole + " " : ""}${fight.ownAircraft ? fight.ownAircraft + "機" : ""} 対 敵 ${fight.enemyAircraft ? fight.enemyAircraft + "機" : "?"}`;
+    notes.push({ t: fight.t, text: `空戦:${who}${parts.length ? "。" + parts.join("・") : ""}` });
   }
   // ターン全体に散らす(ユーザー判断):起きた順のまま、地上の再生の始めから終わりまで等間隔に始める。
   // 同時に見せるのは AIR_MAX_CONCURRENT まで(足りなければ後ろへずらす。地上の再生を越えてもよい)
@@ -893,54 +956,203 @@ export function drawAirShow(d: DrawCtx, show: AirShow, nowMs: number, extent: nu
       g.fillText(v.label, q.x + 16, q.y - 14);
       return;
     }
-    // 空戦:戦闘機が入り乱れて回る(自軍2機・敵2機)
-    const mid = v.start + v.dur / 2;
-    if (detail && t >= mid && t <= mid + FALL_MS) {
-      for (let i = 0; i < Math.min(3, Math.round(v.ownLost)); i++) drawFalling(d, "fighter", d.ownColor, add(v.at, { x: (h01(vi + i) - 0.5) * 900, y: (h01(vi * 3 + i) - 0.5) * 900 }), 60 * i, ((t - mid) / FALL_MS) * FALL_S, vi * 17 + i);
-      for (let i = 0; i < Math.min(3, Math.round(v.enemyLost)); i++) drawFalling(d, "fighter", d.enemyColor, add(v.at, { x: (h01(vi * 5 + i) - 0.5) * 900, y: (h01(vi * 7 + i) - 0.5) * 900 }), 120 + 60 * i, ((t - mid) / FALL_MS) * FALL_S, vi * 19 + i);
-    }
-    if (u < 0 || u > 1) return;
-    g.globalAlpha = Math.min(1, u / 0.1, (1 - u) / 0.1);
-    const planes: { pos: Vec2; heading: number; color: string }[] = [];
-    for (let i = 0; i < 4; i++) {
-      const dirn = i % 2 ? -1 : 1;
-      const a = u * Math.PI * 2 * 2.2 * dirn + i * 1.7 + vi;
-      const r = STATION_R * (0.7 + 0.25 * i);
-      const c = { x: v.at.x + Math.cos(i * 2.1) * 250, y: v.at.y + Math.sin(i * 2.1) * 250 };
-      planes.push({ pos: { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r }, heading: headingOf(-Math.sin(a) * dirn, Math.cos(a) * dirn), color: i < 2 ? d.ownColor : d.enemyColor });
-    }
-    // 曳光:自軍と敵の間に短い線
-    if (detail)
-      for (let i = 0; i < 2; i++) {
-        if (h01(Math.floor(t / 120) + i * 5 + vi) < 0.35) continue;
-        const a = S(planes[i]!.pos);
-        const b = S(planes[2 + ((i + Math.floor(t / 300)) % 2)]!.pos);
-        g.strokeStyle = h01(Math.floor(t / 120) + i) > 0.5 ? "#ffe36b" : "#ff9a5a";
-        g.lineWidth = 1.6;
-        g.beginPath();
-        g.moveTo(a.x, a.y);
-        g.lineTo(a.x + (b.x - a.x) * 0.55, a.y + (b.y - a.y) * 0.55);
-        g.stroke();
-      }
-    const size = PLANE_PX.fighter * PASS_PLANE_SCALE;
-    for (const pl of planes) {
-      const p = S(pl.pos);
-      g.fillStyle = "rgba(20, 20, 20, 0.22)";
-      planeShape(g, "fighter", p.x + 12, p.y + 20, pl.heading, size);
-      g.fillStyle = "#1b1b1b";
-      planeShape(g, "fighter", p.x, p.y, pl.heading, size + 2.5);
-      g.fillStyle = pl.color;
-      planeShape(g, "fighter", p.x, p.y, pl.heading, size);
-    }
-    const q = S(v.at);
-    g.font = "bold 12px sans-serif";
-    g.lineWidth = 3;
-    g.strokeStyle = "rgba(255,255,255,0.9)";
-    g.strokeText("空戦", q.x + 22, q.y - 22);
-    g.fillStyle = "#6b4a00";
-    g.fillText("空戦", q.x + 22, q.y - 22);
-    g.globalAlpha = 1;
+    drawDogfight(d, v, vi, t, detail);
   });
+}
+
+/** 空戦の場面の段取り(場面の進み u):寄ってくる・入り乱れる・攻撃隊が引き返す・撃墜・結果 */
+const DF_MEET = 0.18;
+const DF_BREAK = 0.85;
+const DF_ABORT = 0.5;
+/** 撃墜の起きる進み(i 番目。0.3〜0.75 に散らす) */
+export const killU = (i: number, n: number) => 0.3 + (0.45 * (i + 0.5)) / Math.max(1, n);
+
+/** 浮かぶ大きな文字(海戦の「命中×n」と同じ見た目) */
+function floatText(g: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, k: number, size = 13) {
+  g.font = `bold ${size}px sans-serif`;
+  g.globalAlpha = Math.max(0, Math.min(1, (1 - k) * 2));
+  g.lineWidth = 3.5;
+  g.strokeStyle = "rgba(0,0,0,0.75)";
+  g.strokeText(text, x, y - 16 * k);
+  g.fillStyle = color;
+  g.fillText(text, x, y - 16 * k);
+  g.globalAlpha = 1;
+  g.font = "12px sans-serif";
+}
+
+/**
+ * 空戦の場面(海戦の演出くらい分かりやすく。ユーザー判断 2026-12):
+ * - はじめ:自軍と敵の編隊が、それぞれ入ってきた向きから寄ってくる(機の数は機数に合わせて片側2〜5機)
+ * - 入り乱れ:戦闘機が回りながら撃ち合い、両軍の色の曳光と銃口の光。攻撃機は真っすぐ進もうとする
+ * - 撃墜:空中の火の玉と「撃墜」「被撃墜」の文字、煙を引いて落ち、ときどき落下傘
+ * - 退避:襲われて爆弾を捨てた攻撃隊は、爆弾を落としながら反転して帰る(「爆弾を捨てて退避」)
+ * - 上の札:はじめは顔ぶれ(味方 n機 対 敵 m機)、終わりに結果(撃墜・損失・退避)
+ */
+function drawDogfight(d: DrawCtx, v: AirVignette, vi: number, t: number, detail: boolean) {
+  const { g, S } = d;
+  const u = (t - v.start) / v.dur;
+  const center = S(v.at);
+  // 撃墜(落ちる機と文字は、場面の後も少し残る)
+  const kills: { own: boolean; i: number; n: number }[] = [];
+  const nOwnLost = Math.min(4, Math.round(v.ownLost));
+  const nEnemyLost = Math.min(4, Math.round(v.enemyLost));
+  for (let i = 0; i < nEnemyLost; i++) kills.push({ own: false, i, n: nEnemyLost + nOwnLost });
+  for (let i = 0; i < nOwnLost; i++) kills.push({ own: true, i: nEnemyLost + i, n: nEnemyLost + nOwnLost });
+  kills.forEach((k, j) => {
+    const ku = killU(k.i, k.n);
+    const tk = v.start + ku * v.dur;
+    if (t < tk || t > tk + FALL_MS) return;
+    const age = (t - tk) / FALL_MS;
+    const from = add(v.at, { x: (h01(vi * 7 + j) - 0.5) * 1400, y: (h01(vi * 11 + j) - 0.5) * 1400 });
+    const p = S(from);
+    // 空中の火の玉
+    if (age < 0.35) {
+      const kk = age / 0.35;
+      g.fillStyle = `rgba(255, 170, 50, ${0.95 * (1 - kk)})`;
+      g.beginPath();
+      g.arc(p.x, p.y - 16, 5 + 16 * kk, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = `rgba(255, 245, 200, ${0.95 * (1 - kk)})`;
+      g.beginPath();
+      g.arc(p.x, p.y - 16, 3 + 6 * kk, 0, Math.PI * 2);
+      g.fill();
+    }
+    if (detail) {
+      drawFalling(d, "fighter", k.own ? d.ownColor : d.enemyColor, from, 40 + j * 70, age * FALL_S, vi * 19 + j);
+      // ときどき落下傘
+      if (h01(vi * 23 + j) > 0.5 && age > 0.2) drawChutes(g, S, add(from, { x: 300, y: -200 }), (age - 0.2) * 700, 1);
+    }
+    floatText(g, k.own ? "被撃墜" : "撃墜", p.x + 10, p.y - 24, k.own ? "#ff6b6b" : "#ffe066", age, 14);
+  });
+  // 爆弾を捨てて退避(文字は場面の後も少し残る)
+  const tAbort = v.start + DF_ABORT * v.dur;
+  for (const own of [true, false]) {
+    const ab = own ? v.ownAborted : v.enemyAborted;
+    if (ab <= 0 || t < tAbort || t > tAbort + 2600) continue;
+    const k = (t - tAbort) / 2600;
+    floatText(g, `${own ? "味方" : "敵"}の攻撃隊 ${ab}機 爆弾を捨てて退避`, center.x - 60, center.y + 44, own ? "#ff6b6b" : "#ffe066", k, 13);
+  }
+  if (u < 0 || u > 1) return;
+  const fade = Math.min(1, u / 0.06, (1 - u) / 0.06);
+  g.globalAlpha = fade;
+  // 機の数:機数に合わせて片側2〜5機(見えた敵がいなければ2機)
+  const count = (n: number) => Math.max(2, Math.min(5, Math.ceil(n / 4)));
+  const strikeCount = (n: number) => (n > 0 ? Math.max(1, Math.min(3, Math.ceil(n / 6))) : 0);
+  type P = { pos: Vec2; heading: number; color: string; kind: PlaneKind; own: boolean };
+  const planes: P[] = [];
+  const R = STATION_R * 1.4;
+  for (const own of [true, false]) {
+    const dir = own ? v.ownDir : v.enemyDir;
+    const color = own ? d.ownColor : d.enemyColor;
+    const nAll = own ? v.ownAircraft : v.enemyAircraft;
+    const nStrike = own ? v.ownStrike : v.enemyStrike;
+    const nF = count(Math.max(0, nAll - nStrike) || (nStrike ? 0 : 4));
+    const nS = strikeCount(nStrike);
+    const aborted = (own ? v.ownAborted : v.enemyAborted) > 0;
+    const hd = headingOf(dir.x, dir.y);
+    // 戦闘機:寄ってきて(はじめ)、輪になって回り(入り乱れ)、離れる(終わり)
+    for (let i = 0; i < nF; i++) {
+      const spin = (own ? 1 : -1) * (i % 2 ? 1 : -1);
+      const a = u * Math.PI * 2 * 2.4 * spin + i * 1.9 + vi + (own ? 0 : 0.8);
+      const r = R * (0.45 + 0.18 * i);
+      const c = { x: v.at.x + Math.cos(i * 2.3 + (own ? 0 : 1)) * 350, y: v.at.y + Math.sin(i * 2.3 + (own ? 0 : 1)) * 350 };
+      const orbit: PlaneAt = { pos: { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r }, heading: headingOf(-Math.sin(a) * spin, Math.cos(a) * spin) };
+      let pl = orbit;
+      if (u < DF_MEET) {
+        // 寄ってくる:入口の向きの後ろ(dir の逆)から楔形で
+        const k = u / DF_MEET;
+        const lead = add(v.at, dir, -R * 4 * (1 - k));
+        const at = slot({ pos: lead, heading: hd }, i, 260);
+        pl = { pos: { x: at.pos.x + (orbit.pos.x - at.pos.x) * k * k, y: at.pos.y + (orbit.pos.y - at.pos.y) * k * k }, heading: hd };
+      } else if (u > DF_BREAK) {
+        const k = (u - DF_BREAK) / (1 - DF_BREAK);
+        pl = { pos: add(orbit.pos, dir, -R * 3 * k * (own ? 1 : 1)), heading: hd + 180 };
+      }
+      planes.push({ ...pl, color, kind: "fighter", own });
+    }
+    // 攻撃機:真っすぐ進もうとする。退避するなら真ん中で反転して爆弾を捨てる
+    for (let i = 0; i < nS; i++) {
+      let x = (u - 0.5) * 2;
+      let heading = hd;
+      if (aborted && u > DF_ABORT) {
+        x = 0 - (u - DF_ABORT) * 2.4;
+        heading = hd + 180;
+      }
+      const lead = add(v.at, dir, R * 2.2 * x);
+      const at = slot({ pos: lead, heading }, i, 320);
+      planes.push({ pos: at.pos, heading, color, kind: "attack", own });
+      // 捨てた爆弾:反転のあと少しの間、小さな黒い点が落ちる
+      if (aborted && u > DF_ABORT && u < DF_ABORT + 0.12) {
+        const q = S(at.pos);
+        const k = (u - DF_ABORT) / 0.12;
+        g.fillStyle = "#222";
+        for (let b = 0; b < 3; b++) {
+          g.beginPath();
+          g.arc(q.x + (b - 1) * 4, q.y - 20 + 26 * k + b * 3, 1.8, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+    }
+  }
+  // 曳光と銃口の光(入り乱れている間。両軍の色)
+  if (u > DF_MEET * 0.7 && u < DF_BREAK) {
+    const own = planes.filter((p) => p.own && p.kind === "fighter");
+    const enemy = planes.filter((p) => !p.own);
+    const shooters: [P, P][] = [];
+    for (let i = 0; i < own.length; i++) if (enemy.length) shooters.push([own[i]!, enemy[(i + Math.floor(t / 400)) % enemy.length]!]);
+    const enemyF = planes.filter((p) => !p.own && p.kind === "fighter");
+    const ownAll = planes.filter((p) => p.own);
+    for (let i = 0; i < enemyF.length; i++) if (ownAll.length) shooters.push([enemyF[i]!, ownAll[(i + Math.floor(t / 400)) % ownAll.length]!]);
+    shooters.forEach(([a, b], i) => {
+      if (h01(Math.floor(t / 110) + i * 7 + vi) < 0.4) return;
+      const pa = S(a.pos);
+      const pb = S(b.pos);
+      const k0 = h01(Math.floor(t / 110) + i) * 0.3;
+      g.strokeStyle = a.own ? "rgba(255, 227, 107, 0.95)" : "rgba(255, 120, 90, 0.95)";
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(pa.x + (pb.x - pa.x) * k0, pa.y - 20 + (pb.y - pa.y) * k0);
+      g.lineTo(pa.x + (pb.x - pa.x) * (k0 + 0.35), pa.y - 20 + (pb.y - pa.y) * (k0 + 0.35));
+      g.stroke();
+      g.fillStyle = "rgba(255, 250, 210, 0.95)";
+      g.beginPath();
+      g.arc(pa.x, pa.y - 20, 2.5, 0, Math.PI * 2);
+      g.fill();
+    });
+  }
+  // 機(影・縁取り・陣営の色)
+  for (const pl of planes) {
+    const p = S(pl.pos);
+    const size = PLANE_PX[pl.kind] * PASS_PLANE_SCALE;
+    g.fillStyle = "rgba(20, 20, 20, 0.22)";
+    planeShape(g, pl.kind, p.x + 12, p.y, pl.heading, size);
+    g.fillStyle = "#1b1b1b";
+    planeShape(g, pl.kind, p.x, p.y - 20, pl.heading, size + 2.5);
+    g.fillStyle = pl.color;
+    planeShape(g, pl.kind, p.x, p.y - 20, pl.heading, size);
+  }
+  // 上の札:顔ぶれ → 結果
+  const head = `空戦  味方${v.ownRole ? " " + v.ownRole : ""} ${v.ownAircraft || "?"}機 対 敵 ${v.enemyAircraft || "?"}機`;
+  const res: string[] = [];
+  if (v.enemyLost >= 0.5) res.push(`撃墜 ${Math.round(v.enemyLost)}`);
+  if (v.ownLost >= 0.5) res.push(`損失 ${Math.round(v.ownLost)}`);
+  if (v.enemyAborted > 0) res.push("敵の攻撃隊 退避");
+  if (v.ownAborted > 0) res.push("味方の攻撃隊 退避");
+  if (!res.length) res.push("決着つかず");
+  const text = u < 0.75 ? head : res.join("・");
+  g.font = "bold 13px sans-serif";
+  const w = g.measureText(text).width + 16;
+  const bx = center.x - w / 2;
+  const by = center.y - R * 0 - 86;
+  g.fillStyle = "rgba(10, 20, 35, 0.78)";
+  g.fillRect(bx, by, w, 22);
+  g.strokeStyle = "#c9a227";
+  g.lineWidth = 1;
+  g.strokeRect(bx + 0.5, by + 0.5, w - 1, 21);
+  g.fillStyle = u < 0.75 ? "#ffe9a8" : v.ownLost > v.enemyLost || v.ownAborted > v.enemyAborted ? "#ff8a80" : "#ffe066";
+  g.fillText(text, bx + 8, by + 16);
+  g.font = "12px sans-serif";
+  g.globalAlpha = 1;
 }
 
 // ---------------------------------------------------------------- 黒色火薬の時代の射撃(ナポレオン戦争。撃ち方 ReplayShot.style)

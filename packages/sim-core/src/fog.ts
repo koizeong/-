@@ -272,8 +272,8 @@ export interface ReplayFlight {
   own: boolean;
   mission: string;
   points: { t: number; x: number; y: number; aircraft: number; phase: string }[];
-  /** 見えていた出来事:攻撃・対空砲火や空戦で落ちた機・空輸の投下 */
-  fx: { t: number; kind: "attack" | "flak" | "dogfight" | "drop"; lost?: number }[];
+  /** 見えていた出来事:攻撃・対空砲火や空戦で落ちた機・空輸の投下・襲われて爆弾を捨てて帰った(abort) */
+  fx: { t: number; kind: "attack" | "flak" | "dogfight" | "drop" | "abort"; lost?: number }[];
 }
 
 /**
@@ -448,6 +448,7 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
         fx.push({ t: e.t, kind: e.cause === "flak" ? "flak" : "dogfight", ...(whole > 0 ? { lost: whole } : {}) });
       }
       else if (e.type === "airSupplied") fx.push({ t: e.t, kind: "drop" });
+      else if (e.type === "airAbort") fx.push({ t: e.t, kind: "abort" });
     }
     flights.push({ id: own ? fid : `e${++enemyNo}`, own, mission: tr.mission, points: pts.map(({ t, x, y, aircraft, phase }) => ({ t, x, y, aircraft, phase })), fx });
   }
