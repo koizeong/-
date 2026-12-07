@@ -166,6 +166,31 @@ describe("戦役の航空隊", () => {
     expect(next.history[0]!.air!.filter((x) => x.mission === "battle").map((x) => x.wing).sort()).toEqual(["blue-fighter", "blue-strike"]);
   });
 
+  it("期待挙動:戦闘に出た戦闘機は、その地域へ来る敵の戦略の空襲も迎え撃つ(出した割合の分)", () => {
+    const run = (withFighter: boolean) => {
+      const s = startCampaign(def, env, 1);
+      if (!withFighter) delete s.wings!["blue-fighter"];
+      const plan = assignAir(planStage(def, s, { blue: [{ formation: "blue-1div", to: "crossing" }], red: [{ formation: "red-1div", to: "crossing" }] }), {
+        blue: withFighter ? [{ wing: "blue-fighter", mission: "battle", region: "crossing" }] : [],
+        red: [{ wing: "red-strike", mission: "units", region: "crossing" }],
+      });
+      const b = plan.battles[0]!;
+      const units = [...b.sides.blue!.units, ...b.sides.red!.units];
+      const outcome: BattleOutcome = {
+        winner: null,
+        level: "draw",
+        played: true,
+        units: Object.fromEntries(units.map((id) => [id, { strength: 0.9, morale: 0.9, ammo: 0.8, fuel: 0.9, fatigue: 0.2 }])),
+        airGroups: withFighter ? { blue: { fighters: 3, attack: 0 } } : {},
+      };
+      return resolveStage(def, s, plan, env, { [b.id]: outcome }).history[0]!.air!;
+    };
+    const lostOf = (air: ReturnType<typeof run>) => air.find((x) => x.wing === "red-strike")!.lost.strike;
+    const covered = run(true);
+    expect(lostOf(covered)).toBeGreaterThan(lostOf(run(false)));
+    expect(covered.some((x) => x.wing === "blue-fighter" && x.mission === "cap" && x.region === "crossing" && (x.kills ?? 0) > 0)).toBe(true);
+  });
+
   it("期待挙動:基地を敵に取られた航空隊は、近い自陣営の航空基地へ移る。どこもなければ失われる", () => {
     const s = startCampaign(def, env, 1);
     s.control["blue-base"] = "red";

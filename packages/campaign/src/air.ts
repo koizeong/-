@@ -336,6 +336,7 @@ export function resolveStrategicAir(
     .filter((id) => (ordered.get(id)?.mission ?? "cap") === "cap" && wings[id]!.fighters > 0)
     .sort();
   const kills: Record<string, number> = {};
+  const defLost: Record<string, number> = {};
   const cut: Record<string, Record<string, number>> = {};
   const damaged = new Set<string>();
   const raids = [...ordered.values()]
@@ -345,8 +346,15 @@ export function resolveStrategicAir(
     const w = wings[o.wing]!;
     const region = o.region!;
     // 戦闘の結果、任務の地域が届かなくなった(基地を移った)ことはない。届くかは確かめ済み
-    const defenders = cap.filter((id) => wings[id]!.side !== w.side && inRange(def, state, id, region));
-    const D = defenders.reduce((t, id) => t + wings[id]!.fighters, 0);
+    // 迎え撃つのは、届く cap の航空隊と、この地域の戦闘に出た航空隊の戦闘機(出した割合の分。ユーザー判断:戦闘に出た戦闘機はその地域の空も守る)
+    const avail = new Map<string, number>();
+    for (const id of cap) if (wings[id]!.side !== w.side && inRange(def, state, id, region)) avail.set(id, wings[id]!.fighters);
+    for (const [id, x] of ordered) {
+      if (x.mission !== "battle" || x.region !== region || wings[id]!.side === w.side || wings[id]!.fighters <= 0) continue;
+      avail.set(id, round2(wings[id]!.fighters * (x.share ?? 1)));
+    }
+    const defenders = [...avail.keys()].sort();
+    const D = defenders.reduce((t, id) => t + avail.get(id)!, 0);
     const S = w.strike;
     const E = w.fighters;
     const engaged = Math.min(D, E);
@@ -355,10 +363,11 @@ export function resolveStrategicAir(
     const strikeLoss = Math.min(S, r.interceptKill * free + r.flakLoss * S);
     const defLoss = Math.min(D, r.interceptKill * engaged * 0.5 + r.interceptKill * 0.15 * Math.min(S, free));
     for (const id of defenders) {
-      const share = D > 0 ? wings[id]!.fighters / D : 0;
+      const share = D > 0 ? avail.get(id)! / D : 0;
       const l = defLoss * share;
       wings[id]!.fighters = round2(Math.max(0, wings[id]!.fighters - l));
       kills[id] = (kills[id] ?? 0) + (escortLoss + strikeLoss) * share;
+      defLost[id] = (defLost[id] ?? 0) + l;
     }
     w.fighters = round2(E - escortLoss);
     w.strike = round2(S - strikeLoss);
@@ -426,9 +435,11 @@ export function resolveStrategicAir(
     }
     reports.push({ wing: o.wing, side: w.side, mission: o.mission, region, sent: { fighters: round2(E), strike: round2(S) }, lost: { fighters: round2(escortLoss), strike: round2(strikeLoss) }, effect });
   }
-  for (const id of cap) {
+  for (const id of Object.keys(kills).sort()) {
     if (!kills[id]) continue;
-    reports.push({ wing: id, side: wings[id]!.side, mission: "cap", sent: { fighters: wings[id]!.fighters, strike: 0 }, lost: { fighters: 0, strike: 0 }, kills: round2(kills[id]!) });
+    const o = ordered.get(id);
+    // 戦闘に出た航空隊の迎撃は、戦闘の記録とは別の行(送った・失った編隊は戦闘の行に入っている)
+    reports.push({ wing: id, side: wings[id]!.side, mission: "cap", ...(o?.mission === "battle" ? { region: o.region } : {}), sent: { fighters: wings[id]!.fighters, strike: 0 }, lost: { fighters: round2(defLost[id] ?? 0), strike: 0 }, kills: round2(kills[id]!) });
   }
   return { cut, damaged };
 }

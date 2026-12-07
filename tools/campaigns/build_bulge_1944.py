@@ -308,7 +308,7 @@ def build():
             ("airWings", AIR_WINGS),
             # 独軍の燃料不足:燃料が足りず多くの装甲車両を捨てた。パイパー戦闘団は19日にストゥモンで燃料がほぼ尽き、24日に車両を捨てた
             # (army.mil・dvidshub・Cole『The Ardennes』第16章の要約。docs/research/bulge-1944.md)。補給で戻る燃料は4割まで(仮置き)
-            ("rules", L([("stockCap", L([("de", L([("fuel", 0.4)]))])), ("air", L([("airOps", L([("aircraftPerGroup", L([("fighter", 4), ("strike", 8)])), ("fighterToe", "gen_air_fighter_bomber"), ("strikeToe", "gen_air_bomber")]))]))])),
+            ("rules", L([("stockCap", L([("de", L([("fuel", 0.4)]))])), ("air", L([("airOps", L([("aircraftPerGroup", L([("fighter", 4), ("strike", 8)])), ("fighterToe", "gen_air_fighter"), ("strikeToe", "gen_air_bomber")]))]))])),
             (
                 "historicalOutcome",
                 L(
