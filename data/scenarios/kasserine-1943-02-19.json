@@ -1,0 +1,1173 @@
+{
+  "id": "kasserine-1943-02-19",
+  "name": "カセリーヌ峠 1943年2月19〜21日(2人用 v0・概略図)",
+  "description": "ロンメルの DAK 突撃隊とイタリアのケンタウロ師団が、カセリーヌの峠を守る米のスターク部隊を押し破る。峠の向こうで道は北のタラと西のテベッサ(連合の補給の要)へ分かれ、英第26機甲旅団群と米第1機甲師団B戦闘団が待つ。20日の朝から独第10装甲師団が加わる。36×42kmに両軍あわせて約30の連隊・大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。史実では峠は20日に破られ、21日にタラの南の尾根とテベッサ道で止められ、22日にロンメルは退いた。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置・山・川は概略、部隊ごとの戦力・位置・時刻の多くは TODO(要裏取り)。米の戦車駆逐大隊は M10 で代え(史実は M3 GMC・M6 が多い)、英第26機甲旅団群の連隊はヴァレンタインで代えた(仮置き)。根拠は docs/research/kasserine-1943-02.md。作り直しは tools/scenarios/build_kasserine_1943_02_19.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "uk",
+      "it",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "uk",
+      "it",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ・イタリア軍",
+      "nation": "de"
+    },
+    {
+      "id": "us",
+      "name": "米英軍",
+      "nation": "us"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1943-02-19"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "H": "hill",
+      "X": "impassable_high",
+      "~": "river"
+    },
+    "rows": [
+      "..............................................HHHHHHHHH...HHHH............................",
+      "..............................................HHHHHHHHH...HHHH............................",
+      "..............................................HHHHHHHHH...HHHH............................",
+      "...............................................HHHH.......HHH.............................",
+      "..........................HHHHHHHHHHHHHHHHHHHHHH....................HH....................",
+      "..........................HHHHHHHHHHHHHHHHHHHHHH....................HHHH.HHHH.............",
+      ".......HH.................HHHHHHHHHHHHHHHHHHHHHH...................HHHHHHHHH..............",
+      "......HHHHH...............HHHHHHHHHHHHHHHHHHHHHH..................HHHHHHHHH...............",
+      "......HHHHH...............HHHHHHHHHHHHHHHHHHHHHH.................HHHHHHHHHH...............",
+      "......HHHHH...............HHHHHHHHHHHHHHHHHHHHHH...................HHHHHHHH...............",
+      "......HHHHH...............HHHHHHHHHHHHHHHHHHHHHH....................HHHHHHH...............",
+      ".....HHHHH................HHHHHHHHHHHHHHHHHHHHHH.....................HHHHHH...............",
+      ".....HHHHH............................................................HHHHH...............",
+      "......HHHH.............................................................HHHH...............",
+      "HH.....HHH..............................................................H.................",
+      "HHH.........HHH...HHHH....................................................................",
+      "HHH........HHHHH.HHHHH....................................................................",
+      "HHH.........HHH...HHHH....................................................................",
+      "HHH..........H............................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "...........................................HHH............................................",
+      "..........................................HHHH............................................",
+      "...............HHHH.......................HHHHHH..........................................",
+      "..............HHHHH.......................HHHHHHH..................................HH.....",
+      "...............HHHH.......................HHHHHHH.........................................",
+      "................H.........................................................................",
+      "..........................HHHHHHHHHH...................................HHH................",
+      "..........................HHHHHHHHHH..................................HHHHHH..............",
+      "..........................HHHHHHHHHH............HHHHHHH..............HHHHHHH..............",
+      "................H.........HHHHHHHHHH...........HHHHHHHHHHH...........HHHHHHH..............",
+      "...............HHH........HHHHHHHHHH...........HHHHHHHHHHH..........HHHHHHHH..............",
+      "..............HHHH........HHHHHHHHHH...........HHHHHHHHHHH..........HHHHHHHHH.............",
+      "...............HHH........HHHHHHHHHH.............HHHHHHHHH...........HHHHHHH..............",
+      "...............HHH........HHHHHHHHHH................HHHHH............HHHHH................",
+      "...............HH.........HHHHHHHHHH.................HHHH.............HHHH................",
+      "..........................HHHHHHHHHH...................................HH.................",
+      "..........................HHHHHHHHHH......................................................",
+      "..........................HHHHHHHHHH......................................................",
+      "..........................HHHHHHHHHH...HHH................................................",
+      "..........................HHHHHHHHHH...HHH................................................",
+      "..........................HHHHHHHHHH...HHH................................................",
+      "..........................HHHHHHHHHH...HHH................................................",
+      "..........................HHHHHHHHHH..HH..................................................",
+      "..........................HHHHHHHHHHHHHH..................................................",
+      "..........................HHHHHHHHHHHHH...................................................",
+      "..........................HHHHHHHHHHHH....................................................",
+      "..........................HHHHHHHHHH.........................HHHHH.....................HHH",
+      "..........................HHHHHHHHHH........................HHHHHH.....................HHH",
+      "..........................HHHHHHHHHH........................HHHHHH.....................HHH",
+      "..........................HHHHHHHHHH........................HHHHHH.....................HHH",
+      ".......................HHHHHHHHHHHHH.......................HHHHHHH.....................HHH",
+      ".......................HHHHHHHHHHHHH.......................HHHHHH.....................HHHH",
+      ".......................HHHHHHHHHHHHH..................................................HHHH",
+      ".......................HHHHHHHHHHHHH...................................................HHH",
+      "......................HHHHHHHHHHHHHH.................H.................................HHH",
+      "......................HHHHHHHHHHHHHH................HHH................................HHH",
+      "......................HHHHHHHHHHHHHH...................................................HHH",
+      "......................HHHHHHHHHHHHHH....................................................HH",
+      "......................HHHHHHHHHHHHHH......................................................",
+      "......................HHHHHHHHHHHHH~~.....................HHHHHHHHHHHHHHHHHHHHHHHH........",
+      ".......................HHHH.........~~.......H............HHHHHHHHHHHHHHHHHHHHHHHH........",
+      ".....................................~~....HHHH...........HHHHHHHHHHHHHHHHHHHHHHHH........",
+      ".....HHHHHH...........................~~..HHHHH...........HHHHHHHHHHHHHHHHHHHHHHHH........",
+      ".....HHHHHH............................~~.HHHHH...........HHHHHXXXXXXXXXXXXXHHHHHH........",
+      ".....HHHHHH.............................~~HHHH............HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "...............HHHHHHHHHHHH.............H~~...............HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "...............HHHHHHHHHHHH.............H.~~..............HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "...............HHHHHHHHHHHH................~~.............HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "...............HHHHHHHHHHHH.................~~............HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "...H...........HHHHHHHHHHHH..................~~...........HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "HHHHH..........HHHHHHHHHHHH...................~...........HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "HHHHHH.........HHHHHHHHHHHH....................~..........HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "HHHHH..........HHHHHHHHHHHH.....................~.........HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "HHHHH.........HHHHHHHHHHHHH.....................~~........HHHHHXXXXXXXXXXXXXHHHHHH........",
+      "HHHHH.........HHHHHHHHHHHHH......................~~.......HHHHHXXXXXXXXXXXXXHHHHHH........",
+      ".HHHH.........HHHHHHHHHHHHH.......................~~......HHHHHHHHHHHHHHHHHHHHHHHH........",
+      "HHHHH.........HHHHHHHHHHHHH........................~......HHHHHHHHHHHHHHHHHHHHHHHH........",
+      "HHH...........HHHHH.....................H...........~.....HHHHHHHHHHHHHHHHHHHHHHHH........",
+      "HH............HHHH....................HHHHH..........~....HHHHHHHHHHHHHHHHHHHHHHHH........",
+      "HH............HHHH....................HHHHHH.........~~.HHHHHHHHHHHHHHHHHHHHHHHHHH........",
+      "HH.............HHH........HHHHHHHHHHHHHHHHHHHHHHHHHHH.~~...HHHH...HHHHH.........H.........",
+      "HH........................HHHHHHHHHHHHHHHHHHHHHHHHHHH..~~.........HHH...........H.........",
+      "H.........................HHHHHHHHHHHHHHHHHHHHHHHHHHH...~~......................H.........",
+      "..........................HHHHHHHHHHHHHHHHHHHHHHHHHHH....~~...............................",
+      "..........................HHHHHHHXXXXXXXXXXXXXXXXHHHH.....~~..............................",
+      "..........................HHHHHHHXXXXXXXXXXXXXXXXHHHH......~~.............................",
+      "..........................HHHHHHHXXXXXXXXXXXXXXXXHHHH.......~~............................",
+      "..........................HHHHHHHXXXXXXXXXXXXXXXXHHHH........~~...........................",
+      "..........................HHHHHHHXXXXXXXXXXXXXXXXHHHH.........~~..........................",
+      "....................HHH...HHHHHHHXXXXXXXXXXXXXXXXHHHH..........~~.........................",
+      "....................HHHHHHHHHHHHHXXXXXXXXXXXXXXXXHHHH...........~~........................",
+      "...................HHHHHHHHHHHHHHXXXXXXXXXXXXXXXXHHHH............~~.......................",
+      "...................HHHHHHHHHHHHHHXXXXXXXXXXXXXXXXHHHH.............~~......................",
+      "..................HHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXHHHH..............~~.....................",
+      ".................HHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXHHHH...............~~....................",
+      "................HHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXHHHH................~TTT.................",
+      "................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................TTT.................",
+      ".................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................TTT.................",
+      "..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....................~................",
+      "......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................~...............",
+      ".......................HH.HHHHHHHHHHHHHHHHHHHHHHHHHHH......................~..............",
+      "..........................HHHHHHHHHHHHHHHHHHHHHHHHHHH.......................~.............",
+      "H.............................HHHHHH..........HHHHHH......................................",
+      "H............................HHHHHHHH........HHHHHHHH..................HHH................"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "kasserine": {
+        "x": 28600,
+        "y": 3000
+      },
+      "pass": {
+        "x": 22200,
+        "y": 9000
+      },
+      "fork": {
+        "x": 18600,
+        "y": 13400
+      },
+      "hamra": {
+        "x": 9000,
+        "y": 13400
+      },
+      "bou_chebka": {
+        "x": 3400,
+        "y": 7800
+      },
+      "bou_hadjar": {
+        "x": 16600,
+        "y": 24200
+      },
+      "thala_ridge": {
+        "x": 14200,
+        "y": 39800
+      },
+      "sbiba_road": {
+        "x": 34200,
+        "y": 17800
+      },
+      "se_feriana": {
+        "x": 25800,
+        "y": 200
+      },
+      "e_sbeitla": {
+        "x": 35800,
+        "y": 5000
+      },
+      "n_thala": {
+        "x": 14200,
+        "y": 41800
+      },
+      "w_tebessa": {
+        "x": 200,
+        "y": 9800
+      }
+    },
+    "edges": [
+      {
+        "from": "se_feriana",
+        "to": "kasserine",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "e_sbeitla",
+        "to": "kasserine",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kasserine",
+        "to": "pass",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass",
+        "to": "fork",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "fork",
+        "to": "hamra",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hamra",
+        "to": "bou_chebka",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bou_chebka",
+        "to": "w_tebessa",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hamra",
+        "to": "w_tebessa",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "fork",
+        "to": "bou_hadjar",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bou_hadjar",
+        "to": "thala_ridge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thala_ridge",
+        "to": "n_thala",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "e_sbeitla",
+        "to": "sbiba_road",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sbiba_road",
+        "to": "bou_hadjar",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 35,
+    "objectives": [
+      {
+        "id": "pass",
+        "name": "カセリーヌ峠",
+        "x": 22200,
+        "y": 9000,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "fork",
+        "name": "峠の北の分かれ道",
+        "x": 18600,
+        "y": 13400,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "hamra",
+        "name": "ジェベル・エル・ハムラ(テベッサ道)",
+        "x": 9000,
+        "y": 13400,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "bou_hadjar",
+        "name": "タラ道の中ほど",
+        "x": 16600,
+        "y": 24200,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "thala",
+        "name": "タラの南の尾根(タラへの出口)",
+        "x": 14200,
+        "y": 39800,
+        "radiusM": 900,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "tebessa",
+        "name": "テベッサへの出口",
+        "x": 200,
+        "y": 9800,
+        "radiusM": 2000,
+        "weight": 2,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:pass",
+            "type": "hold",
+            "objective": "pass",
+            "points": 3
+          },
+          {
+            "id": "hold:fork",
+            "type": "hold",
+            "objective": "fork",
+            "points": 2
+          },
+          {
+            "id": "hold:hamra",
+            "type": "hold",
+            "objective": "hamra",
+            "points": 2
+          },
+          {
+            "id": "hold:bou_hadjar",
+            "type": "hold",
+            "objective": "bou_hadjar",
+            "points": 1
+          },
+          {
+            "id": "hold:thala",
+            "type": "hold",
+            "objective": "thala",
+            "points": 3
+          },
+          {
+            "id": "hold:tebessa",
+            "type": "hold",
+            "objective": "tebessa",
+            "points": 3
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 11,
+          "requires": [
+            "hold:pass",
+            "hold:fork"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:pass"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:pass",
+            "type": "hold",
+            "objective": "pass",
+            "points": 2
+          },
+          {
+            "id": "hold:fork",
+            "type": "hold",
+            "objective": "fork",
+            "points": 1
+          },
+          {
+            "id": "hold:hamra",
+            "type": "hold",
+            "objective": "hamra",
+            "points": 2
+          },
+          {
+            "id": "hold:thala",
+            "type": "hold",
+            "objective": "thala",
+            "points": 3
+          },
+          {
+            "id": "hold:tebessa",
+            "type": "hold",
+            "objective": "tebessa",
+            "points": 3
+          },
+          {
+            "id": "loss-ratio",
+            "type": "lossRatio",
+            "max": 1,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 12,
+          "requires": [
+            "hold:thala",
+            "hold:tebessa",
+            "hold:pass",
+            "loss-ratio"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:thala",
+            "hold:tebessa"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 14,
+      "us": 14
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.04,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 12,
+      "hours": 13,
+      "everyTurns": 12
+    },
+    "reinforcements": [
+      {
+        "id": "us-ccb-13ar",
+        "side": "us",
+        "toe": "us-tank-bn-1942-lee",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "name": "第13機甲連隊 第2大隊(M3 中戦車)",
+        "turn": 19
+      },
+      {
+        "id": "us-ccb-lt",
+        "side": "us",
+        "toe": "us-lt-tank-bn-1942",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "name": "第13機甲連隊の軽戦車大隊",
+        "strength": 0.6,
+        "turn": 19
+      },
+      {
+        "id": "us-ccb-6air",
+        "side": "us",
+        "toe": "us-armd-inf-bn-1944",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "formation": "deployed",
+        "training": "regular",
+        "name": "第6機甲歩兵連隊 第2大隊",
+        "turn": 19
+      },
+      {
+        "id": "us-ccb-27afa",
+        "side": "us",
+        "toe": "us-afa-bn-m7",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "formation": "deployed",
+        "name": "第27機甲野砲兵大隊",
+        "turn": 19
+      },
+      {
+        "id": "us-ccb-601td",
+        "side": "us",
+        "toe": "us-td-bn-m10",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "name": "第601戦車駆逐大隊",
+        "strength": 0.6,
+        "turn": 19
+      },
+      {
+        "id": "uk-26ab-1721",
+        "side": "us",
+        "toe": "uk-valentine-bn-1942",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "name": "第17/21槍騎兵連隊(ヴァレンタイン)",
+        "turn": 22
+      },
+      {
+        "id": "uk-26ab-lothian",
+        "side": "us",
+        "toe": "uk-valentine-bn-1942",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "name": "第2ロージアン・ボーダー騎兵連隊(ヴァレンタイン)",
+        "turn": 22
+      },
+      {
+        "id": "uk-26ab-rbde",
+        "side": "us",
+        "toe": "uk-motor-bn-1942",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "deployed",
+        "training": "regular",
+        "name": "第10ライフル旅団大隊",
+        "turn": 22
+      },
+      {
+        "id": "uk-26ab-art",
+        "side": "us",
+        "toe": "uk-field-regt-25pdr",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "deployed",
+        "name": "第26機甲旅団群の野砲連隊",
+        "turn": 22
+      },
+      {
+        "id": "de-10pz-7a",
+        "side": "de",
+        "toe": "de-pz-abt-1942",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 14,
+        "name": "第7戦車連隊 第1大隊"
+      },
+      {
+        "id": "de-10pz-7b",
+        "side": "de",
+        "toe": "de-pz-abt-1942",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.7,
+        "turn": 15,
+        "name": "第7戦車連隊 第2大隊"
+      },
+      {
+        "id": "de-10pz-86",
+        "side": "de",
+        "toe": "de-schuetzen-regt-1942",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 14,
+        "name": "第86装甲擲弾兵連隊(第10装甲師団)"
+      },
+      {
+        "id": "de-10pz-k10",
+        "side": "de",
+        "toe": "de-krad-bn-1940",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 13,
+        "name": "第10オートバイ狙撃兵大隊(第10装甲師団)"
+      },
+      {
+        "id": "de-10pz-art",
+        "side": "de",
+        "toe": "de-art-abt-lefh18",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "formation": "column",
+        "turn": 16,
+        "name": "第90砲兵連隊の一部(第10装甲師団)"
+      },
+      {
+        "id": "uk-25leic",
+        "side": "us",
+        "toe": "uk-inf-bn-1941",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "column",
+        "training": "green",
+        "turn": 16,
+        "name": "第2/5レスター連隊大隊"
+      },
+      {
+        "id": "us-9div-art1",
+        "side": "us",
+        "toe": "us-fa-bn-105",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "column",
+        "turn": 25,
+        "name": "第9歩兵師団砲兵の野砲兵大隊(105mm)"
+      },
+      {
+        "id": "us-9div-art2",
+        "side": "us",
+        "toe": "us-fa-bn-105",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "column",
+        "turn": 25,
+        "name": "第9歩兵師団砲兵の野砲兵大隊(105mm・第2)"
+      },
+      {
+        "id": "us-9div-art3",
+        "side": "us",
+        "toe": "us-fa-bn-155",
+        "x": 14200,
+        "y": 41800,
+        "facing": 180,
+        "formation": "column",
+        "turn": 26,
+        "name": "第9歩兵師団砲兵の野砲兵大隊(155mm)"
+      },
+      {
+        "id": "us-ccb-16ar",
+        "side": "us",
+        "toe": "us-tank-bn-1942-lee",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 22,
+        "name": "第13機甲連隊の第2の中戦車大隊"
+      },
+      {
+        "side": "us",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "turn": 20,
+        "id": "us-ccbf-div-eng",
+        "toe": "us-aeb-1944",
+        "formation": "column",
+        "name": "第1機甲師団 機甲工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "us",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "turn": 20,
+        "id": "us-ccbf-div-rec",
+        "toe": "us-cav-recon-sqdn-1944",
+        "formation": "column",
+        "name": "第1機甲師団 騎兵偵察大隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "turn": 14,
+        "id": "de-10pzd-div-eng",
+        "toe": "de-pi-bn-1940",
+        "formation": "column",
+        "name": "第10装甲師団 工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "de",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "turn": 14,
+        "id": "de-10pzd-div-rec",
+        "toe": "de-aa-1942",
+        "formation": "column",
+        "name": "第10装甲師団 偵察大隊",
+        "training": "veteran"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "de-fliegerkorps-tunis",
+        "side": "de",
+        "name": "チュニジア航空軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jg",
+            "name": "戦闘機(Bf 109・Fw 190)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "stg",
+            "name": "急降下爆撃機(Ju 87)",
+            "toe": "gen_air_dive_bomber",
+            "base": "b1",
+            "aircraft": 40
+          }
+        ],
+        "allotment": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      },
+      {
+        "id": "us-12asc",
+        "side": "us",
+        "name": "第12航空支援軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fg",
+            "name": "戦闘機(P-40・P-39・スピットファイア)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "bg",
+            "name": "攻撃機(A-20・DB-7)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 30
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.5
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "de-dak-aa33",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 26600,
+      "y": 4600,
+      "facing": 315,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第33捜索大隊"
+    },
+    {
+      "id": "de-dak-pgr",
+      "side": "de",
+      "toe": "de-pzgr-regt-1943",
+      "x": 27800,
+      "y": 3400,
+      "facing": 315,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "アフリカ装甲擲弾兵連隊",
+      "strength": 0.8
+    },
+    {
+      "id": "de-dak-pz",
+      "side": "de",
+      "toe": "de-pz-abt-1942",
+      "x": 29400,
+      "y": 2600,
+      "facing": 315,
+      "formation": "column",
+      "training": "veteran",
+      "name": "DAK 突撃隊の戦車(第8戦車連隊の一部)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-dak-art",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 28600,
+      "y": 1800,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "DAK 突撃隊の砲兵"
+    },
+    {
+      "id": "it-cen-tk",
+      "side": "de",
+      "toe": "it-m13-bn-1941",
+      "x": 30600,
+      "y": 1800,
+      "facing": 315,
+      "formation": "column",
+      "training": "regular",
+      "name": "ケンタウロ師団の戦車大隊(M14/41)",
+      "strength": 0.7
+    },
+    {
+      "id": "it-cen-bers",
+      "side": "de",
+      "toe": "it-ir-1940",
+      "x": 29800,
+      "y": 2600,
+      "facing": 315,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第5ベルサリエリ連隊(ケンタウロ師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "it-cen-art",
+      "side": "de",
+      "toe": "it-art-regt-1942",
+      "x": 29800,
+      "y": 1000,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "ケンタウロ師団の砲兵"
+    },
+    {
+      "id": "us-26ir",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 21400,
+      "y": 10200,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第26歩兵連隊(第1歩兵師団)",
+      "strength": 0.7,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-19eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 23800,
+      "y": 9400,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第19工兵連隊(歩兵として峠の東の斜面)",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-3-6air",
+      "side": "us",
+      "toe": "us-armd-inf-bn-1944",
+      "x": 20200,
+      "y": 11800,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第6機甲歩兵連隊 第3大隊"
+    },
+    {
+      "id": "us-33fab",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 19800,
+      "y": 12600,
+      "facing": 135,
+      "formation": "deployed",
+      "name": "第33野砲兵大隊"
+    },
+    {
+      "id": "us-805td",
+      "side": "us",
+      "toe": "us-td-bn-m10",
+      "x": 21000,
+      "y": 12200,
+      "facing": 135,
+      "formation": "column",
+      "training": "green",
+      "name": "第805戦車駆逐大隊",
+      "strength": 0.4
+    },
+    {
+      "id": "it-cen-div-eng",
+      "side": "de",
+      "toe": "it-genio-bn-1940",
+      "x": 31000.0,
+      "y": 600.0,
+      "facing": 315,
+      "formation": "column",
+      "training": "regular",
+      "name": "第131機甲師団 師団工兵大隊"
+    },
+    {
+      "id": "it-cen-div-rec",
+      "side": "de",
+      "toe": "it-recon-1942",
+      "x": 31800.0,
+      "y": 1400.0,
+      "facing": 315,
+      "formation": "column",
+      "training": "regular",
+      "name": "第131機甲師団 捜索群"
+    },
+    {
+      "id": "us-stark-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 20200.0,
+      "y": 12200.0,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第1歩兵師団 騎兵偵察中隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-kasserine",
+      "side": "de",
+      "nodeId": "se_feriana",
+      "ammoT": 600,
+      "fuelT": 200,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "de-sbeitla",
+      "side": "de",
+      "nodeId": "e_sbeitla",
+      "ammoT": 400,
+      "fuelT": 150,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "us-tebessa",
+      "side": "us",
+      "nodeId": "w_tebessa",
+      "ammoT": 900,
+      "fuelT": 300,
+      "ammoPerDayT": 250,
+      "fuelPerDayT": 80
+    },
+    {
+      "id": "uk-thala",
+      "side": "us",
+      "nodeId": "n_thala",
+      "ammoT": 600,
+      "fuelT": 200,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 50
+    }
+  ],
+  "formations": {
+    "de-ag": {
+      "name": "アフリカ軍集団(ロンメルの攻撃隊)",
+      "side": "de",
+      "units": []
+    },
+    "de-dakf": {
+      "name": "DAK 突撃隊",
+      "side": "de",
+      "parent": "de-ag",
+      "units": [
+        "de-dak-aa33",
+        "de-dak-pgr",
+        "de-dak-pz",
+        "de-dak-art"
+      ]
+    },
+    "it-cen": {
+      "name": "第131機甲師団ケンタウロ",
+      "side": "de",
+      "parent": "de-ag",
+      "units": [
+        "it-cen-tk",
+        "it-cen-bers",
+        "it-cen-art",
+        "it-cen-div-eng",
+        "it-cen-div-rec"
+      ]
+    },
+    "de-10pzd": {
+      "name": "第10装甲師団",
+      "side": "de",
+      "parent": "de-ag",
+      "units": [
+        "de-10pz-7a",
+        "de-10pz-7b",
+        "de-10pz-86",
+        "de-10pz-k10",
+        "de-10pz-art",
+        "de-10pzd-div-eng",
+        "de-10pzd-div-rec"
+      ]
+    },
+    "us-2c": {
+      "name": "米第2軍団",
+      "side": "us",
+      "units": []
+    },
+    "us-stark": {
+      "name": "スターク部隊(第1歩兵師団 第26歩兵連隊ほか)",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-26ir",
+        "us-19eng",
+        "us-3-6air",
+        "us-33fab",
+        "us-805td",
+        "us-stark-div-rec"
+      ]
+    },
+    "us-ccbf": {
+      "name": "第1機甲師団B戦闘団",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-ccb-13ar",
+        "us-ccb-lt",
+        "us-ccb-6air",
+        "us-ccb-27afa",
+        "us-ccb-601td",
+        "us-ccb-16ar",
+        "us-ccbf-div-eng",
+        "us-ccbf-div-rec"
+      ]
+    },
+    "us-9art": {
+      "name": "第9歩兵師団砲兵",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-9div-art1",
+        "us-9div-art2",
+        "us-9div-art3"
+      ]
+    },
+    "uk-26ab": {
+      "name": "英 第26機甲旅団群(ニック部隊)",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "uk-26ab-1721",
+        "uk-26ab-lothian",
+        "uk-26ab-rbde",
+        "uk-26ab-art",
+        "uk-25leic"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "de-dak",
+      "side": "de",
+      "name": "DAK 突撃隊とケンタウロ師団(峠)",
+      "formations": [
+        "de-dakf",
+        "it-cen"
+      ]
+    },
+    {
+      "id": "de-10pz",
+      "side": "de",
+      "name": "第10装甲師団(20日の朝から)",
+      "formations": [
+        "de-10pzd"
+      ]
+    },
+    {
+      "id": "us-pass",
+      "side": "us",
+      "name": "スターク部隊とニック部隊(峠とタラ道)",
+      "formations": [
+        "us-stark",
+        "uk-26ab",
+        "us-9art"
+      ]
+    },
+    {
+      "id": "us-ccb",
+      "side": "us",
+      "name": "第1機甲師団B戦闘団(テベッサ道)",
+      "formations": [
+        "us-ccbf"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": null,
+    "level": "draw",
+    "summary": "枢軸は20日にカセリーヌ峠を破ったが、21日にタラの南の尾根で英第26機甲旅団群と米第9歩兵師団の砲兵に、テベッサ道で第1機甲師団B戦闘団に止められ、22日に退いた。米軍は大きな損害を出したが、連合は峠を取り戻した。"
+  }
+}

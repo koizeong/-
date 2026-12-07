@@ -182,6 +182,10 @@ def _short(toe_id):
     return _toes()[toe_id]["name"].split("(")[0]
 
 
+# 足さない師団(作戦の ID → 師団の呼び名)。師団の一部(砲兵だけなど)しか来ていない戦い。各 build スクリプトが書く
+SKIP: dict[str, set[str]] = {}
+
+
 def apply(scenario):
     sid = scenario.get("id", "")
     if sid.startswith("test") or "rules" not in scenario or not scenario.get("map"):
@@ -226,6 +230,8 @@ def apply(scenario):
         if not key:
             continue
         key = re.sub(r"^(米|英|独|ソ|仏|伊|韓国|日本)", "", key)
+        if key in SKIP.get(sid, ()):
+            continue
         g = groups.setdefault(key, {"units": [], "form": None})
         g["units"].append(u)
         if fdiv and g["form"] is None:

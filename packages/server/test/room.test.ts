@@ -331,3 +331,44 @@ describe("4人用の大地図(ユーザー判断)", () => {
     }, 60000);
   }
 });
+
+// 2人用の中規模の作戦(ユーザー判断 2026-12):1人用と4人用の大地図の中間。各陣営2つの指揮区分で、
+// 1対1でも、2人で1つの陣営を受け持って AI と戦っても遊べる。[作戦, 海戦か]
+const MID: [string, boolean?][] = [["kasserine-1943-02-19"]];
+
+describe("2人用の中規模の作戦(ユーザー判断)", () => {
+  const bastogne = data.scenarios.get("bastogne-1944-12")!;
+  const area = (d: typeof bastogne.def) => d.map.rows.length * [...d.map.rows[0]!].length * d.map.cellSizeM ** 2;
+  for (const [id, naval] of MID) {
+    const sc = data.scenarios.get(id)!;
+    it(`${id}:両軍とも2つの指揮区分で、どの部隊もどれかに入る。陸の地図は1人用より広く、4人用の大地図より狭い`, () => {
+      expect(sc, id).toBeDefined();
+      if (!naval) {
+        expect(area(sc.def) / area(bastogne.def)).toBeGreaterThanOrEqual(1);
+        expect(area(sc.def) / area(bastogne.def)).toBeLessThan(4);
+      }
+      const all = [...sc.def.units, ...sc.def.rules.reinforcements, ...sc.def.rules.airborne];
+      expect(all.length).toBeGreaterThanOrEqual(20);
+      for (const side of sc.def.sides.map((x) => x.id)) expect(sideCommands(sc.def, side)).toHaveLength(2);
+      for (const u of all) expect(unitCommand(sc.def, u.id, u.side), u.id).toBeDefined();
+    });
+    it(`${id}:1対1(陣営ごとに1人)でも、2人で1つの陣営を受け持って AI と戦っても進む`, () => {
+      const [a, b] = sc.def.sides.map((x) => x.id) as [string, string];
+      const vs = new Room("MID1V1", sc, data.packs, 1, 0, { resolved: () => {}, status: () => {} }, undefined, undefined, 2);
+      expect(vs.sit(a, "a", 0).ok).toBe(true);
+      expect(vs.sit(b, "b", 0).ok).toBe(true);
+      expect(vs.started).toBe(true);
+      vs.submit("p1", 1, [], [], 0);
+      vs.submit("p2", 1, [], [], 0);
+      expect(vs.current!.turn).toBe(2);
+      const coop = new Room("MIDCOOP", sc, data.packs, 1, 0, { resolved: () => {}, status: () => {} }, undefined, undefined, 2);
+      const [c1, c2] = sideCommands(sc.def, a).map((c) => c.id);
+      expect(coop.sit(a, "a", 0, undefined, undefined, [c1!]).ok).toBe(true);
+      expect(coop.sit(a, "b", 0, undefined, undefined, [c2!]).ok).toBe(true);
+      expect(coop.started).toBe(true);
+      coop.submit("p1", 1, [], [], 0);
+      coop.submit("p2", 1, [], [], 0);
+      expect(coop.current!.turn).toBe(2);
+    }, 60000);
+  }
+});
