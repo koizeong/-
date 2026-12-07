@@ -1,4 +1,5 @@
 import { updateSmoke } from "./blackpowder.js";
+import { updateCrowding } from "./crowding.js";
 import { addDisorder, disorderFromMove, markVolley, recoverDisorder, volleyLoaded, volleyStateAt } from "./linear.js";
 import { seededCommanders, unitCommander } from "./commanders.js";
 import { airBasePos, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
@@ -1827,6 +1828,8 @@ export function resolveTurn(
       }
       refreshSubContacts(units, tEnd);
     }
+    // 密集:動いた後の重なりを測り、居座った部隊に効かせる(crowding.ts)
+    updateCrowding(units, ctx.stepSeconds, ctx);
     react(tEnd, detect(tEnd));
     photograph(s, tEnd);
     scout(s, tEnd);

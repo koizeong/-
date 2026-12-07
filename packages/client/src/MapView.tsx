@@ -1763,7 +1763,7 @@ export function MapView({ game }: { game: Game }) {
         g.fillStyle = color;
         g.fillRect(p.x - 13, y, 26 * Math.max(0, Math.min(1, v)), 3);
       });
-      // 状態の札(潰走・動揺・補給切れ・弾薬切れ・燃料切れ)
+      // 状態の札(潰走・動揺・補給切れ・弾薬切れ・燃料切れ・密集)
       const tags: [string, string][] = [];
       if (u.routed) tags.push(["潰走", "#555"]);
       else if (u.morale < info.shakenBelow) tags.push(["動揺", "#c79100"]);
@@ -1771,6 +1771,8 @@ export function MapView({ game }: { game: Game }) {
       if (!u.supplied && !sea && view.depots.length > 0) tags.push(["補給×", "#c0392b"]);
       if (u.ammo <= 0 && !sea) tags.push(["弾切", "#c0392b"]);
       if (u.fuel <= 0 && !sea) tags.push(["燃切", "#c0392b"]);
+      // 密集:味方と重なり合っている(居座ると砲撃の的・射撃と足が落ち・士気が下がる。combat.crowding)
+      if ("crowding" in u && u.crowding && u.crowding.sec > 0) tags.push(["密集", "#b9770e"]);
       if (info.fireBlockedUnderFire && u.underFire && info.artilleryRanges[u.id]) tags.push(["砲撃不可", "#8e44ad"]);
       let tx = p.x - 13;
       for (const [label, color] of tags) {

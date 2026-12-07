@@ -1,4 +1,5 @@
 import { armorNow, armoredDamageFraction } from "./armor.js";
+import { crowdingIndirectDamageTaken } from "./crowding.js";
 import { formationDamageTaken, moraleStateDamageTaken, type FireResult } from "./combat.js";
 import type { SimContext } from "./context.js";
 import { frontCoverage, frontOf } from "./frontage.js";
@@ -51,7 +52,8 @@ export function computeAirStrike(
       formationDamageTaken(t, ctx) *
         rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
       stanceOf(t, rules).damageTakenMultiplier *
-      moraleStateDamageTaken(t, ctx);
+      moraleStateDamageTaken(t, ctx) *
+      crowdingIndirectDamageTaken(t, ctx);
     const points = firepower * covered * minutes * c.damageScale * taken * rng.spread(c.damageSpread);
     const frac = armoredDamageFraction(t, ctx, w.effectiveness.soft, w.effectiveness.armored);
     results.push({ attackerId: `air:${m.side}`, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: w.suppression, ...(frac !== undefined ? { armoredFraction: frac } : {}) });
@@ -149,7 +151,8 @@ export function computeCloseSupport(side: string, supported: Unit, units: readon
       formationDamageTaken(t, ctx) *
       rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
       stanceOf(t, rules).damageTakenMultiplier *
-      moraleStateDamageTaken(t, ctx);
+      moraleStateDamageTaken(t, ctx) *
+      crowdingIndirectDamageTaken(t, ctx);
     const points = firepower * minutes * c.damageScale * taken * rng.spread(c.damageSpread);
     const frac = armoredDamageFraction(t, ctx, w.effectiveness.soft, w.effectiveness.armored);
     results.push({ attackerId: `air:${side}`, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: w.suppression, ...(frac !== undefined ? { armoredFraction: frac } : {}) });

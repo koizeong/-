@@ -47,7 +47,9 @@ describe("総攻撃の段取り", () => {
     expect(p?.requestBarrage).toBe(false);
     const d = decide(viewForSide(s, "us"), ctx, { caution: 0.5, noise: 0 });
     for (const o of d.orders.filter((x) => p!.slots.has(x.unitId) && x.waypoints?.length)) {
-      expect(Math.abs(distance(o.waypoints!.at(-1)!, center) - STAGING_M)).toBeLessThan(450);
+      // 集結点:目標の手前 STAGING_M の線に、正面幅の間隔で横に並ぶ(密集を避ける)
+      expect(distance(o.waypoints!.at(-1)!, p!.slots.get(o.unitId)!)).toBeLessThan(450);
+      expect(distance(p!.slots.get(o.unitId)!, center)).toBeGreaterThanOrEqual(STAGING_M - 1);
       expect(o.stance).not.toBe("attack");
     }
     expect(d.hqCommands.some((h) => h.type === "fireMission" && distance(h.target, center) < 100)).toBe(false);

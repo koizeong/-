@@ -493,7 +493,8 @@ function settlePending(
       if (!tf.disposition) {
         const ds = rulesOf(ctx)!.dispositions;
         const firstOf = (kind: string) => Object.entries(ds).find(([, d]) => d.kind === kind)?.[0];
-        tf.disposition = (fromDisposition && ds[fromDisposition] ? fromDisposition : undefined) ?? (tf.carrier ? firstOf("stations") : firstOf("column")) ?? Object.keys(ds)[0];
+        const picked = (fromDisposition && ds[fromDisposition] ? fromDisposition : undefined) ?? (tf.carrier ? firstOf("stations") : firstOf("column")) ?? Object.keys(ds)[0];
+        if (picked) tf.disposition = picked;
         tf.refCourse = squadrons[tf.guide]?.course ?? tf.refCourse;
       }
       if (tf.disposition) assignStations(tfId, tf, taskForceChildren(tf, squadrons), squadrons, byId, ctx);

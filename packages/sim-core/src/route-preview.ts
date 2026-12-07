@@ -1,4 +1,5 @@
 import { deploySecondsOf } from "./branch.js";
+import { crowdingSpeed } from "./crowding.js";
 import { commanderEffect } from "./commanders.js";
 import { floodingSpeedMultiplier } from "./gunnery.js";
 import { navalFormationOf, shipSpeedMultiplier } from "./naval.js";
@@ -47,7 +48,7 @@ export function moveSpeedMps(u: Unit, toward: RoutePoint, ctx: SimContext): numb
   const pinned = u.airPinnedSec ? (ctx.rules.airOps?.effects.pin?.speedMultiplier ?? 1) : 1;
   // 展開したまま動く隊形ごとの速さ(ナポレオン戦争の横隊は遅く、縦隊・散兵は速い)
   const formationK = u.moveMode === "combat" ? stanceOf(u, ctx.rules).moveSpeedMultiplier : 1;
-  return (branch.marchSpeedMpm / 60) * modeRatio * formationK * ground * infiltration * routed * soil * pinned * fatigueSpeedMultiplier(u, ctx) * commanderEffect(u, "speed", ctx);
+  return (branch.marchSpeedMpm / 60) * modeRatio * formationK * ground * infiltration * routed * soil * pinned * crowdingSpeed(u, ctx) * fatigueSpeedMultiplier(u, ctx) * commanderEffect(u, "speed", ctx);
 }
 
 /** 経路の上の1点(道のりは出発点からの距離 m、時刻は今のターンの始めからの秒) */

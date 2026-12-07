@@ -73,4 +73,5 @@ export * from "./airops/requests.js";
 export * from "./airops/weather.js";
 export * from "./blackpowder.js";
 export * from "./linear.js";
+export * from "./crowding.js";
 export * from "./engineering.js";

@@ -582,6 +582,11 @@ export function UnitPanel({ game }: { game: Game }) {
           </p>
           <ModifierCard mods={s.modifiers[u.id]} strength={u.strength} />
           <UnitFights game={game} unitId={u.id} />
+          {u.crowding && u.crowding.sec > 0 && (
+            <p className="note">
+              味方と重なり合っています({Math.round(u.crowding.sec / 60)}分)。前衛と後衛の入れ替えのような短い重なりは構いませんが、居座ると砲撃・空襲の的になり、射撃と移動が落ち、混乱で士気が下がります。横へ離してください。
+            </p>
+          )}
           {u.encircledTurns > 0 && (
             <p className="note">包囲されています({u.encircledTurns}ターン目)。士気が回復せず、士気か弾薬が尽きると死守していても投降します。</p>
           )}

@@ -168,7 +168,8 @@ export function canBreakThrough(
   // 後手からの一撃:前進してきた敵へ、待っていた部隊が反撃に出るなら突破しやすい(突破を試みる部隊は動いている)
   const counter = counterattackMultiplier(mover, zone.unit, ctx, "breakthrough", true);
   const support = supporters.reduce((s, f) => s + breakthroughPower(f, ctx), 0) * w;
-  return (breakthroughPower(mover, ctx) * counter + support) / hold >= ctx.rules.breakthrough.ratioThreshold;
+  // 比べ方の余裕:左右を入れ替えた配置の三角関数の丸め誤差で、ちょうど閾値の判定が揺れないようにする
+  return (breakthroughPower(mover, ctx) * counter + support) / hold >= ctx.rules.breakthrough.ratioThreshold - 1e-9;
 }
 
 /**

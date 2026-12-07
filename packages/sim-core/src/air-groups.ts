@@ -730,7 +730,7 @@ export function computeAirCombat(units: readonly Unit[], ctx: SimContext, rng: R
     const formation = tNaval ? (navalFormationOf(target, ctx)?.airDamageTakenMultiplier ?? 1) : 1;
     // 陣地(島の守備隊の掩体など)は空からの攻撃の損害も減らす
     const dug = c.entrenchmentDamageTaken[target.entrenchment - ctx.rules.entrenchment.minLevel] ?? 1;
-    const points = fire.firepower * g.strength * commanderEffect(g, "firepower", ctx) * minutes * c.damageScale * r.strikeScale * formation * dug * factorProduct(damageTakenFactors(target, ctx)) * rng.spread(c.damageSpread);
+    const points = fire.firepower * g.strength * commanderEffect(g, "firepower", ctx) * minutes * c.damageScale * r.strikeScale * formation * dug * factorProduct(damageTakenFactors(target, ctx), { indirect: true }) * rng.spread(c.damageSpread);
     out.push({
       attackerId: g.id,
       targetId: target.id,

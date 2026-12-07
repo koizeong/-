@@ -1,3 +1,4 @@
+import { spreadDestinations } from "./spacing.js";
 import { holdFastUnits } from "./holdfast.js";
 import { isArtilleryUnit } from "./assault.js";
 import {
@@ -51,6 +52,8 @@ export interface AiConfig {
   press?: boolean;
   /** 防勢の陣営の陣地の堅守(holdfast.ts)。省略は使う */
   holdFast?: boolean;
+  /** 行き先で味方と重なりすぎる命令を横へずらす(密集。spacing.ts)。省略は使う */
+  spacing?: boolean;
   /** 海戦の任務部隊の配備を使う(sea.ts の taskForceOrders)。省略は使う */
   taskForces?: boolean;
   /** 司令部コマンド(砲撃・空襲・斥候など)のうち実際に出す割合(0〜1)。省略は全部。易しい AI は支援を使いきれない */
@@ -253,7 +256,10 @@ function decideAll(fullView: SideView, baseCtx: SimContext, baseConfig: AiConfig
   const landRaw = decideLand({ ...fullView, own: fullView.own.filter((u) => !isNavalUnit(u, ctx) && !isAirUnit(u, ctx)) }, ctx, config, seed);
   const land = seaEscape?.hq.length ? { ...landRaw, hqCommands: [...seaEscape.hq, ...landRaw.hqCommands] } : landRaw;
   // 入れない地形(海など)を目的地にした陸の命令は出さない(島の守備隊が海へ下がろうとするなど)
-  const d = { ...land, orders: land.orders.filter((o) => reachableDestination(o, fullView, ctx)) };
+  const cpLeft = ctx.scenario.commandPoints[fullView.side];
+  const reachable = land.orders.filter((o) => reachableDestination(o, fullView, ctx));
+  // 行き先で味方と重なりすぎる命令は、横へずらす(密集。spacing.ts)
+  const d = { ...land, orders: config.spacing === false ? reachable : spreadDestinations(reachable, fullView, ctx, cpLeft === undefined ? Infinity : cpLeft - reachable.length - land.hqCommands.length) };
   const withSea = seaOrders.length ? { seaOrders } : {};
   if (sea.length === 0) return { ...d, ...withSea };
   // 指揮ポイントは陸の命令を先に(海戦のシナリオは指揮ポイントを決めないのがふつう)

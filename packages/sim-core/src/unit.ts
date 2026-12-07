@@ -21,6 +21,8 @@ export interface Unit {
   airPinnedSec?: number;
   /** 障害物(地雷原・鉄条網・対戦車壕)で止まっている残り(秒)。この間は動けない(engineering.ts) */
   obstacleHaltSec?: number;
+  /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */
+  crowding?: { sec: number; overlap: number };
   /** 工兵資材の残り(0〜1。省略は満タン)。上限は工兵の人員 × ルールパックの engineering.storesPerEngineerT */
   engineerStores?: number;
 

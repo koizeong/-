@@ -1,4 +1,5 @@
 import { armorNow, armoredDamageFraction } from "./armor.js";
+import { crowdingIndirectDamageTaken } from "./crowding.js";
 import type { SimContext } from "./context.js";
 import { fatigueFirepowerMultiplier } from "./fatigue.js";
 import { isDarkTurn, isNightTurn } from "./scenario.js";
@@ -404,7 +405,8 @@ export function computeNavalGunfire(m: NavalMission, units: readonly Unit[], ctx
       formationDamageTaken(t, ctx) *
       rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
       stanceOf(t, rules).damageTakenMultiplier *
-      moraleStateDamageTaken(t, ctx);
+      moraleStateDamageTaken(t, ctx) *
+      crowdingIndirectDamageTaken(t, ctx);
     const points = firepower * covered * minutes * c.damageScale * c.indirectDamageScale * taken * rng.spread(c.damageSpread);
     const frac = armoredDamageFraction(t, ctx, w.effectiveness.soft, w.effectiveness.armored);
     results.push({ attackerId: `naval:${m.side}`, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: w.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });
@@ -916,7 +918,8 @@ export function computeIndirectFire(
         formationDamageTaken(t, ctx) *
         rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
         stanceOf(t, rules).damageTakenMultiplier *
-        moraleStateDamageTaken(t, ctx);
+        moraleStateDamageTaken(t, ctx) *
+      crowdingIndirectDamageTaken(t, ctx);
       const points = firepower * rate * covered * minutes * c.damageScale * c.indirectDamageScale * taken * massed * opening * ob.effect * rng.spread(c.damageSpread);
       const frac = armoredDamageFraction(t, ctx, toeFire(aToe, ctx.weapons, d, 0, true).firepower, toeFire(aToe, ctx.weapons, d, 1, true).firepower);
       results.push({ attackerId: a.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(tToe), suppressionMultiplier: fire.suppression, ...repeatedShelling(t, ctx), ...(frac !== undefined ? { armoredFraction: frac } : {}) });

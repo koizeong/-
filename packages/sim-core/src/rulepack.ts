@@ -525,6 +525,30 @@ export const CombatRulesSchema = z.object({
    */
   repeatedBombardment: z.object({ strengthMultiplier: z.number().min(0).max(1) }).optional(),
   /**
+   * 密集(ユーザー判断 2026-12。crowding.ts):同じ陣営の陸の部隊が重なり合ったまま居座ると不利になる。
+   * 部隊の帯(正面幅。縦隊などの点は pointWidthM)のうち、前後 depthM の内にいる味方の帯とかぶる割合を小ステップごとに測り、
+   * overlapThreshold 以上なら重なりの時間をため、そうでなければ clearRate 倍の速さで減らす。
+   * ためた時間が graceMinutes を超えたら効き始め、さらに rampMinutes で最大に(前衛と後衛の入れ替えで通り抜けるだけなら効かない)。
+   * 効きの強さはかぶる割合 saturateOverlap で頭打ち。最大のとき:砲撃・空襲・艦砲で受ける損害 indirectDamageTaken 倍、
+   * 直接射撃 firepower 倍、移動の速さ speed 倍、士気が毎分 moraleLossPerMin 下がる(混乱だけでは潰走させないよう moraleFloor より下げない)。密集した部隊は士気の立ち直りも遅い。艦・航空隊には効かない。省略すると使わない(数値は仮置き)
+   */
+  crowding: z
+    .object({
+      overlapThreshold: z.number().positive(),
+      depthM: z.number().positive(),
+      pointWidthM: z.number().positive(),
+      graceMinutes: z.number().min(0),
+      rampMinutes: z.number().positive(),
+      clearRate: z.number().positive(),
+      saturateOverlap: z.number().positive(),
+      indirectDamageTaken: z.number().min(1),
+      firepower: z.number().min(0).max(1),
+      speed: z.number().min(0).max(1),
+      moraleLossPerMin: z.number().min(0),
+      moraleFloor: z.number().min(0).max(1).default(0.4),
+    })
+    .optional(),
+  /**
    * 対砲兵戦。revealChance:砲撃(司令部コマンド)を撃ち始めたとき、その砲兵の位置が敵に標定される確率(1ターン・1回の砲撃ごと。
    * 発砲の閃光・音源の標定。標定された砲兵は、敵の地図に兵種つきのゴーストとして出て、砲撃の目標にできる)。
    * blockWhenUnderFire:前のターンに撃たれた(直接射撃・砲撃・空襲のどれでも)砲兵は、砲撃を要請できない。

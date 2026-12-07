@@ -1,5 +1,6 @@
 import { screenDamageMultiplier, smokeFireMultiplier } from "./blackpowder.js";
 import { commanderEffect, commandersOf } from "./commanders.js";
+import { crowdingFirepower, crowdingIndirectDamageTaken } from "./crowding.js";
 import { isAirGroup } from "./air-groups.js";
 import type { Weapon } from "./weapon.js";
 import type { Toe } from "./toe.js";
@@ -62,6 +63,8 @@ export interface Factor {
   value: number;
   /** 直接射撃にだけかかる(砲撃・空襲にはかからない) */
   directOnly?: boolean;
+  /** 砲撃・空襲にだけかかる(直接射撃にはかからない) */
+  indirectOnly?: boolean;
 }
 
 export interface UnitModifiers {
@@ -81,7 +84,7 @@ export interface UnitModifiers {
 
 /** 倍率の積 */
 export function factorProduct(fs: readonly Factor[], opts: { indirect?: boolean } = {}): number {
-  return fs.reduce((p, f) => (opts.indirect && f.directOnly ? p : p * f.value), 1);
+  return fs.reduce((p, f) => ((opts.indirect && f.directOnly) || (!opts.indirect && f.indirectOnly) ? p : p * f.value), 1);
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -111,6 +114,7 @@ export function firepowerFactors(a: Unit, ctx: SimContext): Factor[] {
   if (pl && powerOut(a)) push(out, "powerOut", "動力停止(各砲塔の照準)", pl.accuracyMultiplier);
   push(out, "commander", commanderLabel(a, ctx), commanderEffect(a, "firepower", ctx));
   push(out, "disorder", `隊形の乱れ ${pct(disorderOf(a))}`, disorderFirepowerMultiplier(a, ctx));
+  push(out, "crowding", "密集(味方が射線をふさぐ)", crowdingFirepower(a, ctx));
   return out;
 }
 
@@ -141,6 +145,8 @@ export function damageTakenFactors(t: Unit, ctx: SimContext): Factor[] {
   push(out, "branch", br.name, br.directDamageTakenMultiplier, true);
   push(out, "commander", commanderLabel(t, ctx), commanderEffect(t, "damageTaken", ctx));
   push(out, "disorder", `隊形の乱れ ${pct(disorderOf(t))}`, disorderDamageTakenMultiplier(t, ctx));
+  const crowd = crowdingIndirectDamageTaken(t, ctx);
+  if (Math.abs(crowd - 1) > 1e-9) out.push({ id: "crowding", label: "密集(砲撃・空襲の的)", value: crowd, indirectOnly: true });
   return out;
 }
 

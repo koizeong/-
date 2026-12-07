@@ -187,6 +187,20 @@
     "repeatedBombardment": {
       "strengthMultiplier": 0.5
     },
+    "crowding": {
+      "overlapThreshold": 0.5,
+      "depthM": 400,
+      "pointWidthM": 300,
+      "graceMinutes": 15,
+      "rampMinutes": 15,
+      "clearRate": 3,
+      "saturateOverlap": 1.5,
+      "indirectDamageTaken": 1.5,
+      "firepower": 0.8,
+      "speed": 0.7,
+      "moraleLossPerMin": 0.003,
+      "moraleFloor": 0.4
+    },
     "counterBattery": {
       "revealChance": 0.5,
       "blockWhenUnderFire": true

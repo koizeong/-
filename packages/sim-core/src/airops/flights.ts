@@ -1,4 +1,5 @@
 import { antiAirOf } from "../air.js";
+import { crowdingIndirectDamageTaken } from "../crowding.js";
 import { armorNow, armoredDamageFraction } from "../armor.js";
 import { formationDamageTaken, moraleStateDamageTaken, type FireResult } from "../combat.js";
 import type { SimContext } from "../context.js";
@@ -515,7 +516,8 @@ function flightStrike(f: Flight, toe: Toe, units: readonly Unit[], ctx: SimConte
       formationDamageTaken(t, ctx) *
       ctx.rules.terrain[ctx.terrain.terrainAt(t.pos)]!.damageTakenMultiplier *
       stanceOf(t, ctx.rules).damageTakenMultiplier *
-      moraleStateDamageTaken(t, ctx);
+      moraleStateDamageTaken(t, ctx) *
+      crowdingIndirectDamageTaken(t, ctx);
     const fx = ctx.rules.airOps!.effects;
     const points = f.aircraft * fp * skill * covered * minutes * c.damageScale * fx.strikeScale * taken * rng.spread(c.damageSpread);
     const frac = armoredDamageFraction(t, ctx, soft / fp, armored / fp);

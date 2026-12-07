@@ -178,8 +178,13 @@ export function planAssault(view: SideView, a: Assessment, ctx: SimContext, seed
       if (distance(u.pos, target) > SIEGE_OUTER_M * 0.8) via.set(u.id, at(SIEGE_OUTER_M));
     });
   } else {
+    // 横に並べる間隔は、部隊の正面幅(狭ければ SLOT_SPACING_M)。帯が重なり合う集結は密集になる(combat.crowding)
+    const widths = group.map((u) => Math.max(SLOT_SPACING_M, ctx.toes.toes[u.toe]?.frontageM ?? 0));
+    const total = widths.reduce((a, b) => a + b, 0);
+    let edge = -total / 2;
     group.forEach((u, i) => {
-      const off = (i - (group.length - 1) / 2) * SLOT_SPACING_M;
+      const off = edge + widths[i]! / 2;
+      edge += widths[i]!;
       slots.set(u.id, clampToMap({ x: target.x + dir.x * STAGING_M + perp.x * off, y: target.y + dir.y * STAGING_M + perp.y * off }, ctx));
     });
   }
