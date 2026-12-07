@@ -355,6 +355,90 @@
       },
       "trains": "porter"
     },
+    "jp-tank-regt-3-1939": {
+      "name": "戦車第3連隊(八九式中戦車・日本1939)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 10.8,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-chiha",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "中戦車中隊(八九式)",
+          "count": 2,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "jp-type89",
+              "count": 13
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "jp-tank-regt-4-1939": {
+      "name": "戦車第4連隊(九五式軽戦車・日本1939)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 12.12,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "連隊本部(戦車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type89",
+              "count": 8
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "軽戦車中隊(九五式)",
+          "count": 3,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "jp-hago",
+              "count": 12
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
     "jp-tank-regt-1941": {
       "name": "戦車連隊(九七式中戦車・日本1941)",
       "branch": "armor",

@@ -81,6 +81,7 @@ item("jp-type94-37", "九四式三十七粍砲", "at_gun", Y(1936, 1945), [("jp-
 item("jp-type1-47", "一式機動四十七粍速射砲", "at_gun", Y(1942, 1945), [("jp-type1-47", 1)], crew=11, specs={"貫通 mm/500m": 40}, short="47mm 速射砲")
 # 戦車(装甲は実質の厚さ mm)
 item("jp-hago", "九五式軽戦車(ハ号)", "tank", Y(1936, 1945), [("jp-type94-tank37", 1), ("jp-mg-vehicle", 2)], crew=3, hp=HP["light_tank"], armor={"front": 12, "side": 12, "rear": 12, "turretFront": 12, "turretSide": 12}, specs={"重量 t": 7.4}, desc="装甲 12mm(中〜低。pacific-weapons-1941-45.md)。ボーイズ対戦車銃でも近くなら抜ける", short="九五式軽戦車")
+item("jp-type89", "八九式中戦車(イ号)", "tank", Y(1931, 1942), [("jp-type97-57", 1), ("jp-mg-vehicle", 2)], crew=4, hp=HP["medium_tank"], armor={"front": 17, "side": 15, "rear": 15, "turretFront": 17, "turretSide": 15}, specs={"重量 t": 12.8}, desc="ノモンハンの戦車第3連隊の主力。主砲は九〇式五十七粍戦車砲(チハと同じ威力とみなした)。装甲は17mm 前後で**仮置き**(TODO(要裏取り):『戦史叢書 関東軍(1)』、Zaloga『Japanese Tanks 1939-45』)", short="八九式")
 item("jp-chiha", "九七式中戦車(チハ)", "tank", Y(1938, 1945), [("jp-type97-57", 1), ("jp-mg-vehicle", 2)], crew=4, hp=HP["medium_tank"], armor={"front": 25, "side": 20, "rear": 20, "turretFront": 33, "turretSide": 26}, specs={"重量 t": 15}, desc="車体前面25・側面20、砲塔は防盾33・側面26(資料で幅がある。中〜低)。短砲身の57mm は歩兵の支援が主", short="チハ")
 item("jp-chiha-kai", "九七式中戦車改(新砲塔チハ)", "tank", Y(1942, 1945), [("jp-type1-tank47", 1), ("jp-mg-vehicle", 2)], crew=4, hp=HP["medium_tank"], armor={"front": 25, "side": 20, "rear": 20, "turretFront": 33, "turretSide": 26}, specs={"重量 t": 15.8}, desc="47mm の長い砲に積み替えた。新しい砲塔の厚さは見つからず、旧い砲塔と同じにした(仮置き)", short="新砲塔チハ")
 item("jp-chihe", "一式中戦車(チヘ)", "tank", Y(1943, 1945), [("jp-type1-tank47", 1), ("jp-mg-vehicle", 2)], crew=5, hp=HP["medium_tank"], armor={"front": 50, "side": 25, "rear": 20, "turretFront": 50, "turretSide": 25}, specs={"重量 t": 17.2}, desc="新砲塔チハと同じ 47mm で、装甲を前面50mm に厚くした(中〜低:ゲームの wiki と一致)。本土決戦のために温存された", short="チヘ")
@@ -143,6 +144,28 @@ toe(
 )
 # 1941年の戦車連隊:軽戦車中隊1(九五式10)・中戦車中隊3(九七式10+九五式2)(戦車第23連隊の例と TM-E 30-480 の記述B を合わせた形。中〜低)。
 # 本部の両数・人員は TODO(要裏取り:Niehorster の戦車団の表、『戦史叢書 マレー進攻作戦』)
+# 1939年(ノモンハン)の戦車連隊。安岡支隊の戦車第3連隊=八九式26・九七式4・九四式軽装甲車、戦車第4連隊=九五式35・八九式8(広く引かれる数。中〜低。
+# TODO(要裏取り):『戦史叢書 関東軍(1)』、Coox『Nomonhan』)。中隊への分け方・人員は仮置き。九四式軽装甲車は表さない
+toe(
+    "jp-tank-regt-3-1939",
+    "戦車第3連隊(八九式中戦車・日本1939)",
+    "tank_battalion",
+    [
+        el("連隊本部(戦車)", 1, 30, [("jp-chiha", 4)], "連隊本部"),
+        el("中戦車中隊(八九式)", 2, 60, [("jp-type89", 13)], "中隊"),
+    ],
+    echelon="regiment",
+)
+toe(
+    "jp-tank-regt-4-1939",
+    "戦車第4連隊(九五式軽戦車・日本1939)",
+    "tank_battalion",
+    [
+        el("連隊本部(戦車)", 1, 30, [("jp-type89", 8)], "連隊本部"),
+        el("軽戦車中隊(九五式)", 3, 40, [("jp-hago", 12)], "中隊"),
+    ],
+    echelon="regiment",
+)
 toe(
     "jp-tank-regt-1941",
     "戦車連隊(九七式中戦車・日本1941)",

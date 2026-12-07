@@ -98,6 +98,8 @@ item("su-m30", "122mm 榴弾砲 M-30", "howitzer", Y(1939, 1953), [("su-m30", 1)
 item("su-zis3-at", "76mm 師団砲 ZiS-3(対戦車砲兵)", "at_gun", Y(1942, 1953), [("su-zis3-at", 1)], crew=7, desc="対戦車砲兵連隊は ZiS-3 を対戦車砲として直接照準で使った(中)", short="ZiS-3(対戦車)")
 item("su-61k", "37mm 高射機関砲 61-K", "aa_gun", Y(1939, 1953), [("su-61k", 1)], crew=8, short="61-K")
 item("su-t26", "T-26 軽戦車(1933年型)", "tank", Y(1933, 1942), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=3, hp=HP["light_tank"], armor={"front": 15, "side": 15, "rear": 15, "turretFront": 15, "turretSide": 15}, specs={"弾数": 122}, desc="1941年の赤軍でいちばん多い戦車。装甲は最大13〜15mm(中〜低)。ゲームの wiki の砲塔前面30は使わない", short="T-26")
+item("su-bt5", "BT-5 快速戦車", "tank", Y(1933, 1941), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=3, hp=HP["light_tank"], armor={"front": 13, "side": 13, "rear": 10, "turretFront": 13, "turretSide": 13}, desc="ノモンハンの第11戦車旅団の主力。装甲は最大13mm(中〜低)、面ごとの厚さは**仮置き**(TODO(要裏取り):Zaloga『BT Fast Tank』)。ガソリンの機関で燃えやすかった", short="BT-5")
+item("su-ba10", "BA-10 装甲車", "armored_car", Y(1938, 1943), [("su-20k", 1), ("su-mg-vehicle", 2)], crew=4, hp=HP["armored_car"], desc="45mm 砲の装甲車。ノモンハンの自動車化装甲旅団の主力。装甲は 10mm 前後で、装甲の要素にしない(中〜低)", short="BA-10")
 item("su-bt7", "BT-7 快速戦車", "tank", Y(1935, 1942), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=3, hp=HP["light_tank"], armor={"front": 20, "side": 13, "rear": 13, "turretFront": 15, "turretSide": 15}, desc="装甲は**仮置き**(13〜20mm の幅の表は列の見出しが読めなかった。TODO(要裏取り:Zaloga『BT Fast Tank』))。足が速い", short="BT-7")
 item("su-t70", "T-70 軽戦車", "tank", Y(1942, 1943), [("su-20k", 1), ("su-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 35, "side": 15, "rear": 15, "turretFront": 50, "turretSide": 35}, desc="車体前面は見つからず 35 の仮置き(weapons-1942-de-su.md)", short="T-70")
 item("su-t34", "T-34 中戦車(1942年型)", "tank", Y(1941, 1944), [("su-f34", 1), ("su-mg-vehicle", 2)], crew=4, hp=HP["medium_tank"], armor={"front": 90, "side": 53, "rear": 40, "turretFront": 45, "turretSide": 60}, specs={"重量 t": 28}, short="T-34")
@@ -271,6 +273,26 @@ toe(
     [
         el("大隊本部(戦車)", 1, 10, [("su-t26", 1)], "大隊本部"),
         el("軽戦車中隊(T-26)", 3, 35, [("su-t26", 10)], "中隊"),
+    ],
+)
+# 1939年(ノモンハン)の戦車大隊(BT-5)と装甲車大隊(BA-10)。第11戦車旅団は BT-5 約180両(4個大隊)、第7・第8・第9自動車化装甲旅団は
+# BA-6・BA-10 が主(広く引かれる数。中〜低。TODO(要裏取り):Coox『Nomonhan』、Kondratiev『Халхин-Гол』)。中隊の数・両数は仮置き
+toe(
+    "su-bt5-tank-bn-1939",
+    "快速戦車大隊(BT-5・ソ1939)",
+    "tank_battalion",
+    [
+        el("大隊本部(戦車)", 1, 12, [("su-bt5", 3)], "大隊本部"),
+        el("快速戦車中隊(BT-5)", 3, 45, [("su-bt5", 15)], "中隊"),
+    ],
+)
+toe(
+    "su-armd-car-bn-1939",
+    "装甲車大隊(BA-10・ソ1939)",
+    "recon_squadron",
+    [
+        el("大隊本部(装甲車)", 1, 20, [("su-ba10", 2), ("su-mosin", 10)], "大隊本部"),
+        el("装甲車中隊(BA-10)", 3, 50, [("su-ba10", 15), ("su-mosin", 10)], "中隊"),
     ],
 )
 toe(

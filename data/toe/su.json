@@ -1087,6 +1087,98 @@
         "modifiers": []
       }
     },
+    "su-bt5-tank-bn-1939": {
+      "name": "快速戦車大隊(BT-5・ソ1939)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 11.95,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部(戦車)",
+          "count": 1,
+          "personnel": 12,
+          "equipment": [
+            {
+              "item": "su-bt5",
+              "count": 3
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "快速戦車中隊(BT-5)",
+          "count": 3,
+          "personnel": 45,
+          "equipment": [
+            {
+              "item": "su-bt5",
+              "count": 15
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "su-armd-car-bn-1939": {
+      "name": "装甲車大隊(BA-10・ソ1939)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 33.75,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "大隊本部(装甲車)",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "su-ba10",
+              "count": 2
+            },
+            {
+              "item": "su-mosin",
+              "count": 10
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "装甲車中隊(BA-10)",
+          "count": 3,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "su-ba10",
+              "count": 15
+            },
+            {
+              "item": "su-mosin",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
     "su-bt-tank-bn-1941": {
       "name": "快速戦車大隊(BT-7・ソ1941)",
       "branch": "armor",

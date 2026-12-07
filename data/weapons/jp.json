@@ -791,6 +791,40 @@
       },
       "description": "装甲 12mm(中〜低。pacific-weapons-1941-45.md)。ボーイズ対戦車銃でも近くなら抜ける"
     },
+    "jp-type89": {
+      "name": "八九式中戦車(イ号)",
+      "short": "八九式",
+      "nation": "jp",
+      "category": "tank",
+      "years": {
+        "from": 1931,
+        "to": 1942
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type97-57",
+          "count": 1
+        },
+        {
+          "weapon": "jp-mg-vehicle",
+          "count": 2
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 17,
+        "side": 15,
+        "rear": 15,
+        "turretFront": 17,
+        "turretSide": 15
+      },
+      "specs": {
+        "重量 t": 12.8
+      },
+      "description": "ノモンハンの戦車第3連隊の主力。主砲は九〇式五十七粍戦車砲(チハと同じ威力とみなした)。装甲は17mm 前後で**仮置き**(TODO(要裏取り):『戦史叢書 関東軍(1)』、Zaloga『Japanese Tanks 1939-45』)"
+    },
     "jp-chiha": {
       "name": "九七式中戦車(チハ)",
       "short": "チハ",

@@ -992,6 +992,60 @@
       },
       "description": "1941年の赤軍でいちばん多い戦車。装甲は最大13〜15mm(中〜低)。ゲームの wiki の砲塔前面30は使わない"
     },
+    "su-bt5": {
+      "name": "BT-5 快速戦車",
+      "short": "BT-5",
+      "nation": "su",
+      "category": "tank",
+      "years": {
+        "from": 1933,
+        "to": 1941
+      },
+      "weapons": [
+        {
+          "weapon": "su-20k",
+          "count": 1
+        },
+        {
+          "weapon": "su-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 13,
+        "side": 13,
+        "rear": 10,
+        "turretFront": 13,
+        "turretSide": 13
+      },
+      "description": "ノモンハンの第11戦車旅団の主力。装甲は最大13mm(中〜低)、面ごとの厚さは**仮置き**(TODO(要裏取り):Zaloga『BT Fast Tank』)。ガソリンの機関で燃えやすかった"
+    },
+    "su-ba10": {
+      "name": "BA-10 装甲車",
+      "short": "BA-10",
+      "nation": "su",
+      "category": "armored_car",
+      "years": {
+        "from": 1938,
+        "to": 1943
+      },
+      "weapons": [
+        {
+          "weapon": "su-20k",
+          "count": 1
+        },
+        {
+          "weapon": "su-mg-vehicle",
+          "count": 2
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 1.5,
+      "description": "45mm 砲の装甲車。ノモンハンの自動車化装甲旅団の主力。装甲は 10mm 前後で、装甲の要素にしない(中〜低)"
+    },
     "su-bt7": {
       "name": "BT-7 快速戦車",
       "short": "BT-7",
