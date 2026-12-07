@@ -184,6 +184,11 @@ export interface ScenarioInfo {
   artilleryRanges: Record<string, number>;
   /** 砲弾を弾薬と分ける時代か(ルールパックの supply.shells)。部隊の欄に砲弾のゲージを出す */
   shellsSeparate?: boolean;
+  /**
+   * 砲弾の目安(砲弾を分ける時代だけ)。部隊ID → 間接射撃の門数(満の戦力)・1門の基数(発)・
+   * 続けて撃つと1時間に減る割合・補給が届けば1日に戻る割合(段列の速さ込み。集積所の在庫が足りなければ減る)
+   */
+  shells?: Record<string, { guns: number; roundsPerGun: number; sharePerHour: number; refillPerDay?: number }>;
   /** 対砲兵戦:前のターンに撃たれた砲兵は砲撃を要請できない(ルールパックの combat.counterBattery) */
   fireBlockedUnderFire: boolean;
   /** 砲撃は要請したターンのうちに着弾するか(弾着観測のある時代。combat.observation)。夜の前のターンでも昼なら撃てる */

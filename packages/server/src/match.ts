@@ -27,6 +27,9 @@ import {
   resolveTurn,
   toeDirectMaxRange,
   toeIndirectMaxRange,
+  toeIndirectAmmoPerMin,
+  toeShellCapacityT,
+  trainsFactors,
   unitModifiers,
   viewForSide,
   zoneWarnings,
@@ -258,6 +261,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
   const air = ctx.scenario.air[side];
   const artilleryRanges: Record<string, number> = {};
   const directRanges: Record<string, number> = {};
+  const shells: NonNullable<ScenarioInfo["shells"]> = {};
   // 盤上の部隊に加えて、後から来る増援と、マップの外で待つ空挺部隊も(降りた・着いた後に砲撃の要請や射程の表示に使う)
   const toeOf = new Map<string, string>();
   for (const r of [...ctx.scenario.reinforcements, ...ctx.scenario.airborne]) if (r.side === side) toeOf.set(r.id, r.toe);
@@ -268,6 +272,30 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     if (r > 0) artilleryRanges[u.id] = r;
     const dr = toeDirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons);
     if (dr > 0) directRanges[u.id] = dr;
+    // 砲弾の目安(部隊の欄・司令部の欄に「1門あたり何発・あと何時間撃てるか・1日に戻る量」を出す)
+    const sh = rules.supply.shells;
+    const t = ctx.toes.toes[u.toe]!;
+    const cap = toeShellCapacityT(t, ctx.weapons, sh);
+    if (sh && cap > 0) {
+      let guns = 0;
+      let rounds = 0;
+      for (const e of t.elements) for (const ref of e.weapons) {
+        const w = ctx.weapons.weapons[ref.weapon];
+        if (!w?.indirect || w.ammoPerMin <= 0) continue;
+        guns += e.count * ref.count;
+        rounds += e.count * ref.count * (w.basicLoadRounds ?? sh.basicLoadRounds);
+      }
+      // 撃つ速さは砲撃の計算と同じ(supply.shells.fireRateMultiplier)。観測の試射・姿勢の倍率は入れない目安
+      const perHour = (toeIndirectAmmoPerMin(t, ctx.weapons, 0) * (sh.fireRateMultiplier ?? 1) * 60) / cap;
+      const full = rules.supply.resupply?.indirectHoursToFull;
+      const rate = trainsFactors(t.trains, ctx).rate;
+      shells[u.id] = {
+        guns,
+        roundsPerGun: guns > 0 ? rounds / guns : 0,
+        sharePerHour: perHour,
+        ...(full !== undefined ? { refillPerDay: Math.min(1, (24 * rate) / full) } : {}),
+      };
+    }
   }
   return {
     id: def.id,
@@ -386,7 +414,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     },
     patrolsPerDay: rules.patrol.perDay,
     artilleryRanges,
-    ...(rules.supply.shells ? { shellsSeparate: true } : {}),
+    ...(rules.supply.shells ? { shellsSeparate: true, shells } : {}),
     fireBlockedUnderFire: rules.combat.counterBattery?.blockWhenUnderFire ?? false,
     ...(rules.combat.observation && rules.combat.observedFireDelayMinutes !== undefined ? { fireSameTurn: true } : {}),
     ...(rules.combat.observation ? { fireObservation: fireObservationRules(side, ctx)! } : {}),

@@ -28,6 +28,37 @@ const RECON_NAME: Record<"horse" | "bicycle" | "motor", string> = { horse: "乗�
 const FORMATION: Record<string, string> = { column: "縦隊", deploying: "展開中", deployed: "展開済み" };
 const label = unitLabel;
 
+/** 砲弾の残りを「1門あたり何発・続けて撃てる時間・1日に戻る量」で言い直す(数値は目安) */
+export function shellText(share: number, sh: { guns: number; roundsPerGun: number; sharePerHour: number } | undefined): { rounds: string; hours: string } | null {
+  if (!sh || sh.sharePerHour <= 0) return null;
+  const h = share / sh.sharePerHour;
+  return {
+    rounds: `1門あたり約${Math.round(share * sh.roundsPerGun)}発`,
+    hours: share <= 0 ? "撃てません" : h < 1 ? `続けて撃てるのは約${Math.max(5, Math.round((h * 60) / 5) * 5)}分` : `続けて撃てるのは約${h < 3 ? h.toFixed(1) : Math.round(h)}時間`,
+  };
+}
+
+function ShellGauge({ u, info, before }: { u: { id: string; indirectAmmo: number; supplied: boolean }; info: ScenarioInfo; before: number | undefined }) {
+  const sh = info.shells?.[u.id];
+  const t = shellText(u.indirectAmmo, sh);
+  const delta = before !== undefined ? u.indirectAmmo - before : undefined;
+  return (
+    <>
+      <Bar name="砲弾" value={u.indirectAmmo} delta={delta} />
+      {t && sh && (
+        <p className={u.indirectAmmo < 0.25 ? "note" : "muted"} data-testid="shell-detail">
+          {u.indirectAmmo <= 0 ? "砲弾がありません。補給が届くまで砲撃できません。" : `${t.rounds}(${sh.guns}門・満載 ${Math.round(sh.roundsPerGun)}発/門)・${t.hours}。`}
+          {sh.refillPerDay !== undefined &&
+            (u.supplied
+              ? `補給路から1日に約${Math.round(sh.refillPerDay * sh.roundsPerGun)}発/門戻る(集積所の弾薬が足りれば)。`
+              : "補給切れ:砲弾は戻りません。")}
+          {u.indirectAmmo > 0 && u.indirectAmmo < 0.25 ? "残りわずかです。大事な目標に取っておいてください。" : ""}
+        </p>
+      )}
+    </>
+  );
+}
+
 function Bar({ name, value, bad = false, delta, ceiling }: { name: string; value: number; bad?: boolean; delta?: number | undefined; ceiling?: number | undefined }) {
   // bad = true は「多いほど悪い」ゲージ(制圧・疲労)
   const v = Math.max(0, Math.min(1, value));
@@ -572,7 +603,7 @@ export function UnitPanel({ game }: { game: Game }) {
           <Bar name="疲労" value={u.fatigue} bad />
           {u.disorder !== undefined ? <Bar name="隊形の乱れ" value={u.disorder} bad /> : null}
           <Bar name="弾薬" value={u.ammo} />
-          {info.shellsSeparate && (info.artilleryRanges[u.id] ?? 0) > 0 ? <Bar name="砲弾" value={u.indirectAmmo} /> : null}
+          {info.shellsSeparate && (info.artilleryRanges[u.id] ?? 0) > 0 ? <ShellGauge u={u} info={info} before={s.phase === "planning" ? s.before[u.id]?.indirectAmmo : undefined} /> : null}
           {u.fuel < 1 || info.branchNames[u.branch] !== "歩兵" ? <Bar name="燃料" value={u.fuel} /> : null}
           <p className="muted">
             {FORMATION[u.formation]}・陣地 {u.entrenchment}・{u.supplied ? "補給あり" : "補給切れ"}
@@ -796,11 +827,40 @@ export function HqPanel({ game }: { game: Game }) {
   // 弾着観測のある時代は、砲撃は要請したターンのうちに着弾する(このターンが夜でなければ撃てる)
   const fireNow = !!info.fireSameTurn && !isNightTurn({ night: info.night }, view.turn);
   const artillery = view.own.filter((u) => info.artilleryRanges[u.id] && !u.routed);
+  const noShells = (u: { indirectAmmo: number }) => !!info.shellsSeparate && u.indirectAmmo <= 0;
+  const shellHours = (u: { id: string; indirectAmmo: number }) => {
+    const sh = info.shells?.[u.id];
+    if (!sh || sh.sharePerHour <= 0 || u.indirectAmmo <= 0) return "";
+    const h = u.indirectAmmo / sh.sharePerHour;
+    return h < 1 ? `・約${Math.max(5, Math.round((h * 60) / 5) * 5)}分分` : `・約${h < 3 ? h.toFixed(1) : Math.round(h)}時間分`;
+  };
+  // 陣営の砲弾のまとめ(砲兵の満載に対する残りの割合と、少ない砲兵の数)
+  const shellSummary = (() => {
+    if (!info.shellsSeparate || !info.shells) return null;
+    let have = 0, full = 0, low = 0, empty = 0;
+    for (const u of artillery) {
+      const sh = info.shells[u.id];
+      if (!sh) continue;
+      const load = sh.guns * sh.roundsPerGun * u.strength;
+      have += load * u.indirectAmmo;
+      full += load;
+      if (u.indirectAmmo <= 0) empty++;
+      else if (u.indirectAmmo < 0.25) low++;
+    }
+    return full > 0 ? { share: have / full, rounds: have, low, empty } : null;
+  })();
   const patrolsLeft = (view.patrolsLeft ?? info.patrolsPerDay) - s.hq.filter((c) => c.type === "patrol").length;
   return (
     <section>
       <h3>司令部</h3>
       {nextNight && <p className="note">{fireNow ? "次のターンは夜です。航空は使えません(砲撃はこのターンのうちに着弾します)。" : "次のターンは夜です。砲撃・航空は使えません。"}</p>}
+      {shellSummary && (
+        <p className={shellSummary.share < 0.3 ? "note" : "muted"} data-testid="shell-summary" title="砲兵の手元の砲弾の合計(満載に対する割合)。部隊ごとの残りと続けて撃てる時間は、砲兵を選ぶと部隊の欄に出ます。補給路がつながっていれば、集積所の弾薬から少しずつ戻ります">
+          砲弾(砲兵の手元):満載の{Math.round(shellSummary.share * 100)}%・約{Math.round(shellSummary.rounds).toLocaleString()}発
+          {shellSummary.low > 0 ? `・残りわずか ${shellSummary.low}部隊` : ""}
+          {shellSummary.empty > 0 ? `・砲弾なし ${shellSummary.empty}部隊` : ""}
+        </p>
+      )}
       {(!nextNight || fireNow) &&
         artillery.map((u) => {
           // 前のターンに撃たれた砲兵は、撃ち返されている間は砲撃できない(対砲兵戦)
@@ -809,11 +869,13 @@ export function HqPanel({ game }: { game: Game }) {
             <button
               key={u.id}
               onClick={() => game.setTargeting({ kind: "fireMission", unitId: u.id })}
-              disabled={u.formation !== "deployed" || pinned}
-              title={pinned ? "前のターンに攻撃を受けたため、砲撃できません" : undefined}
+              disabled={u.formation !== "deployed" || pinned || noShells(u)}
+              title={pinned ? "前のターンに攻撃を受けたため、砲撃できません" : noShells(u) ? "砲弾がありません。補給が届くまで砲撃できません" : shellText(u.indirectAmmo, info.shells?.[u.id])?.rounds}
               data-testid={`fire-mission-${u.id}`}
             >
-              砲撃:{label(u.id)}(射程 {Math.round(info.artilleryRanges[u.id]! / 1000)}km){pinned ? "・攻撃を受けている" : ""}
+              砲撃:{label(u.id)}(射程 {Math.round(info.artilleryRanges[u.id]! / 1000)}km
+              {info.shellsSeparate ? `・砲弾 ${Math.round(u.indirectAmmo * 100)}%${shellHours(u)}` : ""}){pinned ? "・攻撃を受けている" : ""}
+              {noShells(u) ? "・砲弾なし" : ""}
             </button>
           );
         })}

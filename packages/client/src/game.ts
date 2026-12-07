@@ -73,7 +73,7 @@ export type Targeting =
   | null;
 
 /** 1ターン前の自軍のゲージ(このターンの変化を見せるため) */
-export type Gauges = { strength: number; morale: number; suppression: number };
+export type Gauges = { strength: number; morale: number; suppression: number; indirectAmmo?: number };
 
 /** 戦況の推移(作戦フェイズごと):自軍の損耗率(正確)と、敵の損耗率の見積もり(霧の内側から) */
 export interface ProgressPoint {
@@ -446,7 +446,7 @@ export function useGame() {
         hq: [],
         targeting: null,
         previews: {},
-        before: Object.fromEntries((p.view?.own ?? []).map((u) => [u.id, { strength: u.strength, morale: u.morale, suppression: u.suppression }])),
+        before: Object.fromEntries((p.view?.own ?? []).map((u) => [u.id, { strength: u.strength, morale: u.morale, suppression: u.suppression, indirectAmmo: u.indirectAmmo }])),
       }));
     } else if (m.type === "preview") {
       // 頼んだ後に下書きが変わっていたら、古い見積もりは捨てる

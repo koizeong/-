@@ -920,8 +920,9 @@ export function MapView({ game }: { game: Game }) {
       g.font = "11px sans-serif";
       g.fillStyle = "#0b4d1f";
       // 1日に入ってくる量があれば添える(後方からの補給。ユーザー判断 2026-12)
-      const inflow = d.ammoPerDayT || d.fuelPerDayT ? ` (+弾${Math.round(d.ammoPerDayT ?? 0)}・燃${Math.round(d.fuelPerDayT ?? 0)}t/日)` : "";
-      g.fillText(`集積所 弾${Math.round(d.ammoT)}t 燃${Math.round(d.fuelT)}t${inflow}`, p.x + 11, p.y + 4);
+      // 弾薬と砲弾は同じ在庫から出す(resupply.ts)
+      const inflow = d.ammoPerDayT || d.fuelPerDayT ? ` (1日に +${Math.round(d.ammoPerDayT ?? 0)}t・+${Math.round(d.fuelPerDayT ?? 0)}t)` : "";
+      g.fillText(`集積所 弾薬・砲弾${Math.round(d.ammoT)}t 燃料${Math.round(d.fuelT)}t${inflow}`, p.x + 11, p.y + 4);
     }
 
     // スコールと煙幕(目で見るのをさえぎる雲)
@@ -1775,6 +1776,12 @@ export function MapView({ game }: { game: Game }) {
       // 密集:味方と重なり合っている(居座ると砲撃の的・射撃と足が落ち・士気が下がる。combat.crowding)
       if ("crowding" in u && u.crowding && u.crowding.sec > 0) tags.push(["密集", "#b9770e"]);
       if (info.fireBlockedUnderFire && u.underFire && info.artilleryRanges[u.id]) tags.push(["砲撃不可", "#8e44ad"]);
+      // 砲弾:尽きた・残りわずか(自軍の砲兵だけ。続けて撃てるのが1時間を切ったら)
+      if (info.shellsSeparate && info.artilleryRanges[u.id] && "indirectAmmo" in u && typeof u.indirectAmmo === "number") {
+        const sh = info.shells?.[u.id];
+        if (u.indirectAmmo <= 0) tags.push(["砲弾なし", "#c0392b"]);
+        else if (sh && u.indirectAmmo < sh.sharePerHour) tags.push(["砲弾少", "#b9770e"]);
+      }
       let tx = p.x - 13;
       for (const [label, color] of tags) {
         const tw = g.measureText(label).width + 6;
