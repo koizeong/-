@@ -75,6 +75,8 @@ export function groundCues(rp: SideReplay, impacts: SideReplay["impacts"] = rp.i
     else if (e.type === "destroyed") cues.push({ at: e.t, kind: "explosion", gain: 0.9 });
     else if (e.type === "routed" || e.type === "encircled") cues.push({ at: e.t, kind: "alert", gain: 0.6 });
   }
+  // 陸・空の命中の印:敵の撃破・大損害に着弾の音を重ねる(撃ち合いの音は撃った側で鳴っている)
+  for (const m of rp.hitMarks ?? []) if (m.dir === "out" && (m.kind !== "hit" || (m.loss ?? 0) >= 0.04)) cues.push({ at: m.t, kind: m.kind === "hit" ? "shellHit" : "explosion", gain: 0.6, x: m.x });
   for (const s of rp.seaSights ?? []) cues.push({ at: s.t, kind: s.kind === "torpedoHit" ? "torpedo" : "bigExplosion", gain: 0.9, x: s.x });
   for (const e of rp.publicEvents) if (e.type === "objectiveCaptured" || e.type === "bridgeDestroyed") cues.push({ at: e.t, kind: e.type === "bridgeDestroyed" ? "explosion" : "alert", gain: 0.8 });
   return cues.sort((a, b) => a.at - b.at);

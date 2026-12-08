@@ -244,6 +244,26 @@ function shotStyle(s: { style?: ReplayShot["style"]; widthM?: number; facing?: n
 }
 
 /** 見えていた敵の艦に起きた大きな出来事(水柱・爆発・沈没は目で見える。再生の表示用) */
+/**
+ * 命中の印(再生の演出用。艦は海戦の演出が受け持つので入れない)。
+ * 部隊が受けた損害を時間の窓ごとにまとめたもの。自軍は正確な値、敵はその刻みに見えていた部隊だけで、段階に丸めた値。
+ * 撃破・潰走・投降・蹂躙も、自軍と見えていた敵のものを出す
+ */
+export interface ReplayHitMark {
+  t: number;
+  x: number;
+  y: number;
+  /** out:敵が損害を受けた(自軍の戦果) in:自軍が損害を受けた */
+  dir: "out" | "in";
+  kind: "hit" | "destroyed" | "routed" | "surrendered" | "overrun";
+  /** 失った戦力の割合(hit だけ。敵は段階の代表値) */
+  loss?: number;
+}
+/** 命中の印をまとめる時間の窓(秒)と、出す下限(戦力の割合) */
+const HIT_MARK_WINDOW_SEC = 600;
+const HIT_MARK_MIN_LOSS = 0.001;
+const BAND_VALUE: Record<LossBand, number> = { slight: 0.002, light: 0.006, moderate: 0.02, heavy: 0.05 };
+
 export interface ReplaySeaSight {
   t: number;
   contactId: string;
@@ -328,6 +348,8 @@ export interface SideReplay {
   shots: ReplayShot[];
   /** 見えていた敵の艦の被雷・誘爆・沈没 */
   seaSights?: ReplaySeaSight[];
+  /** 命中・撃破などの印(艦のほか。演出用) */
+  hitMarks?: ReplayHitMark[];
   /** 砲撃・空襲の着弾(見えたものだけ) */
   impacts: ReplayImpact[];
   /** 航空司令部の編隊の軌跡 */
@@ -398,6 +420,38 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
     const p = track[i]!;
     seaSights.push({ t: e.t, contactId, x: p.x, y: p.y, kind });
   }
+  // 命中の印:艦でない部隊の損害を窓ごとにまとめる(自軍は全部、敵は見えていた刻みだけ)
+  const hitMarks: ReplayHitMark[] = [];
+  const markAt = (unitId: string, t: number): { x: number; y: number } | undefined => {
+    const track = result.tracks[unitId];
+    if (!track?.length) return undefined;
+    let i = track.findIndex((p) => p.t >= t);
+    if (i < 0) i = track.length - 1;
+    if (!ownIds.has(unitId) && ((levels[unitId]?.[i] ?? 0) <= 0 || !entries[unitId])) return undefined;
+    return { x: track[i]!.x, y: track[i]!.y };
+  };
+  const windows = new Map<string, { t: number; x: number; y: number; dir: "out" | "in"; loss: number }>();
+  for (const e of result.events) {
+    const u = allUnits.get(e.unitId);
+    if (!u || u.hull) continue;
+    const dir = ownIds.has(e.unitId) ? "in" : "out";
+    if (e.type === "hit") {
+      if (e.strength >= 0) continue;
+      const key = `${e.unitId}@${Math.floor(e.t / HIT_MARK_WINDOW_SEC)}`;
+      const w = windows.get(key);
+      if (w) { w.loss += -e.strength; continue; }
+      const at = markAt(e.unitId, e.t);
+      if (at) windows.set(key, { t: e.t, ...at, dir, loss: -e.strength });
+    } else if (e.type === "destroyed" || e.type === "routed" || e.type === "surrendered" || e.type === "overrun") {
+      const at = markAt(e.unitId, e.t);
+      if (at) hitMarks.push({ t: e.t, ...at, dir, kind: e.type });
+    }
+  }
+  for (const w of windows.values()) {
+    if (w.loss < HIT_MARK_MIN_LOSS) continue;
+    hitMarks.push({ t: w.t, x: w.x, y: w.y, dir: w.dir, kind: "hit", loss: w.dir === "in" ? w.loss : BAND_VALUE[lossBand(w.loss)] });
+  }
+  hitMarks.sort((a, b) => a.t - b.t || a.x - b.x || a.y - b.y);
   const impacts: ReplayImpact[] = result.impacts
     .filter((i) => i.seenBy.includes(side))
     .map((i) => ({ t: i.t, kind: i.kind, own: i.side === side, x: i.x, y: i.y, radiusM: i.radiusM, ...(i.onMap ? { onMap: true } : {}) }));
@@ -460,6 +514,7 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
     hqEvents: result.hqEvents.filter((e) => e.side === side),
     shots,
     ...(seaSights.length ? { seaSights } : {}),
+    ...(hitMarks.length ? { hitMarks } : {}),
     impacts,
   };
 }

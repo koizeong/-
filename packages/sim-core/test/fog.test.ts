@@ -71,3 +71,20 @@ describe("敵の潰走が見えるか", () => {
     expect(far!.routed).toBeUndefined();
   });
 });
+
+describe("命中の印(再生の演出)", () => {
+  it("撃ち合うと、自軍の被弾は正確な値で、見えている敵の損害は段階で印になる。見えない敵の損害は出さない", () => {
+    const s0 = state(inf("us-1", 1000, 5000, { formation: "deployed" }), ger("de-1", 1500, 5000, { formation: "deployed" }), ger("de-x", 9500, 9500));
+    // 見えない敵にも損害を与えておく(印に出てはいけない)
+    const r = resolveTurn(s0, [], wideCtx);
+    r.events.push({ t: 600, unitId: "de-x", type: "hit", strength: -0.05, suppression: 0, morale: 0 });
+    const rep = replayForSide(r, "us");
+    const marks = rep.hitMarks ?? [];
+    expect(marks.some((m) => m.dir === "out" && m.kind === "hit")).toBe(true);
+    expect(marks.some((m) => m.dir === "in" && m.kind === "hit")).toBe(true);
+    for (const m of marks) if (m.dir === "out" && m.kind === "hit") expect([0.002, 0.006, 0.02, 0.05]).toContain(m.loss);
+    // 見えない敵(9500, 9500)の所に印はない
+    expect(marks.some((m) => Math.hypot(m.x - 9500, m.y - 9500) < 1000)).toBe(false);
+    expect(JSON.stringify(marks)).not.toContain("de-");
+  });
+});

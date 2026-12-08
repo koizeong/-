@@ -10,6 +10,7 @@ import { drawSymbol, largestShipAbbr, specOf, symbolTop } from "./symbols.js";
 import { buildSorties, drawDarkness, drawFlak, drawGround, drawImpactSmoke, drawMuzzleFlashes, drawVolleys, drawHaze, drawPrecipitation, buildAirShow, drawAirShow, retimeAirImpacts, drawSorties, drawWreck, h01 } from "./flavor.js";
 import { unitLabel } from "./names.js";
 import { bigSeaEvents, drawBigSeaEvents, drawShellFire, drawTorpedoWakes } from "./seafx.js";
+import { drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
 import { aircraftOf, airSendDraft, sortiePlan } from "./FleetList.js";
 
@@ -1827,6 +1828,8 @@ export function MapView({ game }: { game: Game }) {
       drawTorpedoWakes(fx, rp);
       drawShellFire(fx, rp);
       drawBigSeaEvents(fx, bigSeaEvents(rp));
+      // 陸・空の命中・撃破(海戦の「命中」と同じ見せ方)
+      drawHitMarks(fx, rp.hitMarks, tEnd - tStart);
     }
     // 再生中の航空機(部隊の上を飛ぶ)
     if (flavor && replaying) drawSorties(fx, sorties);
