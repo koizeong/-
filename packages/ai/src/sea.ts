@@ -1,5 +1,5 @@
 import { distance, squadronMainRange, type SeaBand, type SeaOrder, type SideView, type SimContext, type SquadronState, type Vec2 } from "@brigade/sim-core";
-import { CARRIER_STANDOFF_M, mainApLeft, navigable, RETIRE_BELOW, retreatPoint, searchPoint, SHIP_WEIGHT, torpedoesSpent, UNKNOWN_SHIP_WEIGHT } from "./naval.js";
+import { blockObjectives, CARRIER_STANDOFF_M, mainApLeft, navigable, RETIRE_BELOW, retreatPoint, searchPoint, SHIP_WEIGHT, torpedoesSpent, UNKNOWN_SHIP_WEIGHT } from "./naval.js";
 
 /**
  * 海戦の戦隊の AI(docs/naval-design.md の7)。戦隊の命令(SeaOrder)を出す。
@@ -28,6 +28,9 @@ const OUTGUNNED_DEFENDING = 0.4;
 const RETIRE_STEP_M = 20000;
 /** 空母の護衛が、空母を離れて敵を叩きに行く距離の上限(m)と、空母から離れすぎたとみなす距離(m) */
 const ESCORT_ENGAGE_M = 50000;
+/** 空母が寄る、最後に見た敵の艦からの距離(攻撃隊の届く距離の目安)と、地図の端を見る先の距離 */
+const CARRIER_HOLD_M = 250000;
+const EDGE_LOOKAHEAD_M = 60000;
 const ESCORT_STATION_M = 10000;
 /** 主砲の徹甲弾がこれより少なく、魚雷も撃ち尽くした戦隊は引き揚げる */
 const SHELLS_RETIRE_BELOW = 0.25;
@@ -146,7 +149,12 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
     const weak = avg < RETIRE_BELOW || lost > 0 || spentShells || spentTorpedoes;
     const defending = !!guard;
     const outgunned = !!nearest && ourPower < theirPower * (defending ? OUTGUNNED_DEFENDING : OUTGUNNED);
-    const goalPress = urgent && !defending ? goal : undefined;
+    // 護送:勝利条件で届け先の決まった部隊(unitReach)のいる戦隊は、目標の持ち主にかかわらず届け先へ向かう(先に着いた味方の艦が目標を押さえても止まらない)
+    const escort = (ctx.scenario.victory[view.side]?.conditions ?? [])
+      .flatMap((c) => (c.type === "unitReach" ? [c] : []))
+      .map((c) => ({ u: ms.find((m) => m.id === c.unit), o: ctx.scenario.objectives.find((ob) => ob.id === c.objective) }))
+      .find((x) => x.u && x.o && distance(x.u.pos, x.o) > x.o.radiusM * 0.5)?.o;
+    const goalPress = urgent && escort ? escort : urgent && !defending ? goal : undefined;
 
     if (withdraw) {
       // 引き揚げの刻限:敵がいても引き揚げる
@@ -159,7 +167,16 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
         const p = retreatPoint(at, nearest.pos, RETIRE_STEP_M, ctx);
         if (p) toward(p);
         speed("flank");
-      } else speed("cruise");
+      } else {
+        speed("cruise");
+        // 長い海戦で空母が針路のまま地図の端へ走り去らないように:最後に見た敵の艦から攻撃隊の届く距離(CARRIER_HOLD_M)まで寄り、
+        // 何も知らなければ、地図の端が近づいたら地図の真ん中へ向きを変える
+        const seen = [...recent].sort((p, q) => q.lastSeenTime - p.lastSeenTime || (p.contactId < q.contactId ? -1 : 1))[0];
+        const rad = ((lead.facing ?? 0) * Math.PI) / 180;
+        const ahead = { x: at.x + Math.sin(rad) * EDGE_LOOKAHEAD_M, y: at.y + Math.cos(rad) * EDGE_LOOKAHEAD_M };
+        if (seen && distance(seen.pos, at) > CARRIER_HOLD_M) toward(seen.pos);
+        else if (!seen && !sq.toward && !navigable(ahead, ctx)) toward({ x: ctx.terrain.widthM / 2, y: ctx.terrain.heightM / 2 });
+      }
     } else if (goalPress) {
       // 急ぎ度に追われる攻め手:劣勢でも退かず、目標へ進み続ける(見える敵には撃ちながら)
       want("line_ahead");
@@ -222,7 +239,15 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
         .filter((c) => c.currentLevel === 0 && distance(c.pos, at) <= HUNT_RANGE_M && distance(c.pos, at) > HUNT_GIVE_UP_M)
         .sort((p, q) => distance(p.pos, at) - distance(q.pos, at) || (p.contactId < q.contactId ? -1 : 1))[0];
       const carrier = carriers.map(([, c]) => members(c, view)[0]).filter((u): u is Own => !!u).sort((p, q) => distance(p.pos, at) - distance(q.pos, at))[0];
-      if (carrier) {
+      // 通せんぼ:敵を出口へ通さない条件(exitShare の上限)の出口があり、自分の上級部隊に空母がいない水上の戦隊は、空母の護衛に回らず出口で待つ
+      const block = blockObjectives(view, ctx)
+        .filter((ob) => navigable(ob, ctx))
+        .sort((p, q) => distance(p, at) - distance(q, at) || (p.id < q.id ? -1 : 1))[0];
+      const ownCarrier = !!formation?.units.some((x) => ctx.toes.toes[view.own.find((o) => o.id === x)?.toe ?? ""]?.carrier);
+      if (carrier && block && !ownCarrier && !weak) {
+        if (distance(block, at) > ESCORT_STATION_M) toward(block);
+        speed("cruise");
+      } else if (carrier) {
         // 空母の護衛:空母のそばにつく
         if (distance(carrier.pos, at) > ESCORT_STATION_M) toward(carrier.pos);
         speed("cruise");

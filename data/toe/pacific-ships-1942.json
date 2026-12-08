@@ -1460,6 +1460,111 @@
       },
       "carrier": true
     },
+    "jp-ap-transport": {
+      "name": "輸送船(陸軍・海軍の徴用船)",
+      "branch": "naval",
+      "armorRatio": 0.2,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 370,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 400,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "輸送船(陸軍・海軍の徴用船)",
+          "count": 1,
+          "hitPoints": 314,
+          "weapons": [
+            {
+              "weapon": "jp_12cm_45",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "auxiliary",
+        "displacementT": 7000,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "jp_12cm_45",
+            "guns": 1,
+            "bow": 1,
+            "beam": 1,
+            "stern": 1,
+            "apPerGun": 100,
+            "hePerGun": 150
+          }
+        ],
+        "nightLookout": 1.8
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "notes": "船団の1隻。排水量・速さ・兵装は仮置き。TODO(要裏取り)"
+    },
+    "us-ao-cimarron": {
+      "name": "シマロン級給油艦(ネオショー)",
+      "branch": "naval",
+      "armorRatio": 0.2,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 556,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 400,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "シマロン級給油艦(ネオショー)",
+          "count": 1,
+          "hitPoints": 926,
+          "weapons": [
+            {
+              "weapon": "us_5in_38",
+              "count": 4
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "auxiliary",
+        "displacementT": 25000,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "us_5in_38",
+            "guns": 4,
+            "bow": 1,
+            "beam": 2,
+            "stern": 1,
+            "apPerGun": 150,
+            "hePerGun": 250
+          }
+        ]
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "notes": "艦隊の給油艦。兵装は 5in/38 で代えた(実際は 5in/51 ほか)。TODO(要裏取り)"
+    },
     "us-cv-lexington": {
       "name": "レキシントン級空母(サラトガ)",
       "branch": "naval",

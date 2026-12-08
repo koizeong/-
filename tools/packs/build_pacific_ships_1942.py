@@ -229,6 +229,10 @@ TOES = {
     "jp-cv-junyo": ship("空母 隼鷹型(隼鷹・飛鷹)", "carrier", 24140, 25.5, [b("jp_127_40", 12, 3, 6, 3)], aa=4, belt=50, deck=25, carrier=True,
         note=f"商船(橿原丸級)からの改造。装甲は機関部の一部だけ({TOD})"),
     "jp-cvl-zuiho": ship("空母 瑞鳳", "light_carrier", 11262, 28.0, [b("jp_127_40", 8, 2, 4, 2)], aa=3, carrier=True),
+    # 輸送船・給油艦(珊瑚海海戦の2人用。ユーザー判断 2026-12)。兵装は自衛の小さな砲1門、排水量・速さは仮置き(TODO(要裏取り):
+    # 攻略部隊の輸送船の船名と総トン数は Lundstrom『The First Team』、Wikipedia「Battle of the Coral Sea order of battle」。ネオショーはシマロン級)
+    "jp-ap-transport": ship("輸送船(陸軍・海軍の徴用船)", "auxiliary", 7000, 12.0, [b("jp_12cm_45", 1, 1, 1, 1)], aa=1, note=f"船団の1隻。排水量・速さ・兵装は仮置き。{TOD}"),
+    "us-ao-cimarron": ship("シマロン級給油艦(ネオショー)", "auxiliary", 25000, 18.0, [b("us_5in_38", 4, 1, 2, 1)], aa=1, note=f"艦隊の給油艦。兵装は 5in/38 で代えた(実際は 5in/51 ほか)。{TOD}"),
     "us-cv-lexington": ship("レキシントン級空母(サラトガ)", "carrier", 36000, 33.0, [b("us_5in_38", 8, 2, 4, 2)], aa=5, belt=152, deck=50, carrier=True,
         note=f"1942年の改装で 8in 砲を降ろし 5in/38 連装4基。CXAM 電探(対水上 30km は仮置き。{TOD})", radar=30000),
     "us-cv-wasp": ship("空母 ワスプ", "carrier", 14700, 29.5, [b("us_5in_38", 8, 2, 4, 2)], aa=3, belt=16, deck=32, carrier=True,

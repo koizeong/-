@@ -80,6 +80,16 @@ export function isAirUnit(u: Own, ctx: SimContext): boolean {
 }
 
 /** 艦艇が入れる地点か */
+/** 敵の艦を近づけたくない出口:勝利条件で、敵陣営を出口へ通さない(exitShare の上限)目標 */
+export function blockObjectives(view: SideView, ctx: SimContext): { id: string; x: number; y: number; radiusM: number }[] {
+  return (ctx.scenario.victory[view.side]?.conditions ?? [])
+    .flatMap((c) => (c.type === "exitShare" && c.side && c.side !== view.side && c.max !== undefined ? c.objectives : []))
+    .map((id) => ctx.scenario.objectives.find((ob) => ob.id === id))
+    .filter((ob): ob is NonNullable<typeof ob> => !!ob);
+}
+/** 通せんぼの出口からこの距離の内の敵の艦は、攻撃隊を温存せずに叩く */
+const BLOCK_THREAT_M = 200000;
+
 export function navigable(p: Vec2, ctx: SimContext): boolean {
   if (p.x < 0 || p.y < 0 || p.x > ctx.terrain.cols * ctx.terrain.cellSizeM || p.y > ctx.terrain.rows * ctx.terrain.cellSizeM) return false;
   return terrainSpeed(ctx.terrain.terrainAt(p), "naval", ctx) > 0;
@@ -379,7 +389,10 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     const torpedo = groupOrdnance(g, ctx) === "torpedo";
     // 陸の飛行場の攻撃隊(陸攻など)は艦を叩くのが役目なので温存しない(見えた艦をすぐ叩く)
     const late = view.turn >= ctx.scenario.maxTurns * LATE_SHARE || g.air?.baseId === undefined;
-    const list = carriers.length ? carriers : late ? (ships.length ? ships : torpedo ? [] : land) : torpedo ? [] : land;
+    // 通せんぼの出口(敵を出口へ通さない勝利条件)へ迫る艦(攻略の船団など)は、空母を見つけていなくても温存せずに叩く
+    const blocks = blockObjectives(view, ctx);
+    const threat = ships.filter((c) => blocks.some((o) => distance(c.pos, o) <= BLOCK_THREAT_M));
+    const list = carriers.length ? carriers : late ? (ships.length ? ships : torpedo ? [] : land) : threat.length ? threat : torpedo ? [] : land;
     return [...list].sort((p, q) => distance(p.pos, from) - distance(q.pos, from) || (p.contactId < q.contactId ? -1 : 1));
   };
   // 兵装の積み替え:目標に合わない兵装の隊は積み替える(rearmLoadouts)。積み替える隊はこのターンは出さない
