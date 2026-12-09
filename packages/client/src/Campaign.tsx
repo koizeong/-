@@ -534,6 +534,10 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
           onRegion={clickRegion}
           onFormation={(f) => !committed && view.formations.find((x) => x.id === f)?.side === me && setSelected(f === selected ? null : f)}
           sideIndex={sideIndex}
+          last={last}
+          airDrafts={airDrafts}
+          wname={wname}
+          sname={sname}
         />
         <aside className="campaign-side">
           {!result && view.formations.some((f) => f.intel) && (
@@ -949,6 +953,56 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
  * 戦役地図:地域(持ち主の色・補給の源・勝利点)、結び(鉄道は二重線・小道は点線)、師団・旅団の札、
  * 下書きの命令(矢印)と、確定した後の両陣営の動き・戦闘の印。x は東、y は北(km)
  */
+const SUB_COLOR = "#1f3b5c";
+/** 地図の札の短い任務の名前 */
+const AIR_SHORT: Record<AirMission, string> = { cap: "直掩", units: "攻撃", supply: "補給攻撃", airfield: "基地攻撃", battle: "戦闘支援", rebase: "移動", superiority: "制空" };
+const SUB_TARGET_SHORT: Record<SubOrder["target"], string> = { auto: "哨戒", fleet: "艦隊狙い", convoy: "船団狙い" };
+
+/** 前の段階の航空・潜水艦・艦砲の戦果を、起きた地域ごとの札に(戦闘の外で出したものが分かるように) */
+function stageFx(last: StageReport | null, view: CampaignView, mine: string, wname: (w: string) => string, sname: (g: string) => string): { region: string; side: string; text: string; title: string }[] {
+  if (!last) return [];
+  const out: { region: string; side: string; text: string; title: string }[] = [];
+  const p = (x: number) => `${Math.round(x * 100)}%`;
+  const own = (side: string) => (side === mine ? "" : "敵の");
+  for (const a of last.air ?? []) {
+    if (a.mission === "rebase" || a.mission === "battle") continue;
+    const lost = a.lost.fighters + a.lost.strike;
+    const tail = lost >= 0.05 ? ` 損失${lost.toFixed(1)}` : "";
+    const region = a.region ?? view.wings.find((w) => w.id === a.wing)?.base;
+    if (!region) continue;
+    let text = "";
+    if (a.kamikaze) text = `特攻${a.effect?.strength ? ` −${p(a.effect.strength)}` : ""}`;
+    else if (a.mission === "cap") text = a.kills ? `✈迎撃 撃墜${a.kills.toFixed(1)}` : "";
+    else if (a.mission === "superiority") text = `✈制空${a.kills ? ` 撃墜${a.kills.toFixed(1)}` : ""}`;
+    else if (a.effect?.strength) text = `✈空襲 戦力−${p(a.effect.strength)}`;
+    else if (a.effect?.stock) text = `✈補給線 −${p(a.effect.stock)}`;
+    else if (a.effect?.destroyed) text = `✈飛行場 ${a.effect.destroyed.toFixed(1)}編隊撃破`;
+    else if (a.sent.strike > 0) text = "✈空襲 戦果なし";
+    if (!text) continue;
+    out.push({ region, side: a.side, text: text + tail, title: `${own(a.side)}${wname(a.wing)}(${AIR_NAMES[a.mission]})` });
+  }
+  for (const x of last.submarines ?? []) {
+    out.push({
+      region: x.region,
+      side: x.side,
+      text: `▼雷撃 命中${x.hits}${x.sunk.length ? ` 撃沈${x.sunk.length}` : ""}${x.lostBoats ? ` 喪失${x.lostBoats}` : ""}`,
+      title: `${own(x.side)}${sname(x.group)}の雷撃`,
+    });
+  }
+  for (const x of last.convoyAttacks ?? []) {
+    const f = view.formations.find((y) => y.id === x.formation);
+    const region = last.arrivals?.find((y) => y.formation === x.formation)?.region ?? f?.region;
+    if (!region || !f) continue;
+    // 襲った側(色を分けるだけなので、自陣営か相手かが分かればよい)
+    out.push({ region, side: f.side === mine ? `not:${mine}` : mine, text: `${x.by === "submarine" ? "▼船団を襲撃" : "特攻"} −${p(x.loss)}`, title: `${f.name}が渡る途中で襲われた` });
+  }
+  for (const b of last.bombardments ?? []) {
+    const f = view.formations.find((y) => y.id === b.formation);
+    out.push({ region: b.region, side: f?.side ?? mine, text: `艦砲射撃 ${b.groups.toFixed(1)}編隊撃破`, title: `${f?.name ?? b.formation}の飛行場への艦砲射撃` });
+  }
+  return out;
+}
+
 function OpMap({
   detail,
   view,
@@ -958,6 +1012,10 @@ function OpMap({
   onRegion,
   onFormation,
   sideIndex,
+  last,
+  airDrafts,
+  wname,
+  sname,
 }: {
   detail: Detail;
   view: CampaignView;
@@ -967,6 +1025,10 @@ function OpMap({
   onRegion: (r: string) => void;
   onFormation: (f: string) => void;
   sideIndex: (s: string) => number;
+  last: StageReport | null;
+  airDrafts: Record<string, { mission: AirMission; region?: string }>;
+  wname: (w: string) => string;
+  sname: (g: string) => string;
 }) {
   const W = 900;
   const PAD = 70;
@@ -1009,13 +1071,40 @@ function OpMap({
   const at = selected ? view.formations.find((f) => f.id === selected)?.region : undefined;
   const sea = (r: string) => !!detail.regions[r]?.sea;
   const reachable = at ? new Set([at, ...detail.links.flatMap((l) => (l.a === at ? [l.b] : l.b === at ? [l.a] : [])).filter((r) => sea(r) === sea(at))]) : null;
-  // 航空の命令(自陣営の分と、確定した後は相手の分も):基地から任務の地域への細い点線
-  const airLines = Object.entries(view.plan?.air ?? {}).flatMap(([side, list]) =>
+  // 航空の命令(確定する前は自陣営の下書き、確定した後は両陣営):基地から任務の地域への動く点線と、任務の札
+  const airOrders: Record<string, { wing: string; mission: AirMission; region?: string }[]> = view.plan
+    ? view.plan.air
+    : { [mine]: Object.entries(airDrafts).map(([wing, d]) => ({ wing, ...d })) };
+  const airLines = Object.entries(airOrders).flatMap(([side, list]) =>
     list.flatMap((o) => {
       const w = view.wings.find((x) => x.id === o.wing);
-      return w && o.region && o.region !== w.base ? [{ key: `${side}-${o.wing}`, from: w.base, to: o.region, side }] : [];
+      return w && o.region && o.region !== w.base ? [{ key: `${side}-${o.wing}`, from: w.base, to: o.region, side, label: `✈${AIR_SHORT[o.mission]}`, title: `${w.name}:${AIR_NAMES[o.mission]}` }] : [];
     }),
   );
+  // 潜水艦の群れの哨戒(自陣営だけ):港から哨戒する海域への点線
+  const subLines = view.subs.flatMap((g) =>
+    g.order?.region && g.order.region !== g.base && g.active
+      ? [{ key: `sub-${g.id}`, from: g.base, to: g.order.region, label: `▼${SUB_TARGET_SHORT[g.order.target]}`, title: `${g.name}(${g.boats}隻):${SUB_TARGET_SHORT[g.order.target]}` }]
+      : [],
+  );
+  // 前の段階の航空・潜水艦・艦砲の戦果(命令を確定するまで、地域の横に札で)
+  const fx = view.plan ? [] : stageFx(last, view, mine, wname, sname);
+  const fxAt = new Map<string, typeof fx>();
+  for (const e of fx) fxAt.set(e.region, [...(fxAt.get(e.region) ?? []), e]);
+  const sortieBadge = (a: { x: number; y: number }, b: { x: number; y: number }, label: string, color: string, title: string, key: string, testid: string) => {
+    const x = a.x + (b.x - a.x) * 0.62;
+    const y = a.y + (b.y - a.y) * 0.62;
+    const w = label.length * 11 + 10;
+    return (
+      <g key={key} data-testid={testid}>
+        <rect x={x - w / 2} y={y - 10} width={w} height={19} rx={9} fill="#fffaf0" stroke={color} strokeWidth={1.8} />
+        <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight="bold" fill={color}>
+          {label}
+        </text>
+        <title>{title}</title>
+      </g>
+    );
+  };
 
   return (
     <div className="opmap-wrap">
@@ -1070,7 +1159,12 @@ function OpMap({
       {airLines.map((l) => {
         const a = pos(l.from);
         const b = pos(l.to);
-        return <line key={l.key} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={SIDE_COLORS[sideIndex(l.side)]} strokeWidth={1.5} strokeDasharray="3 4" opacity={0.9} />;
+        return <line key={l.key} className="sortie-line" x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={SIDE_COLORS[sideIndex(l.side)]} strokeWidth={2.5} strokeDasharray="7 5" opacity={0.9} />;
+      })}
+      {subLines.map((l) => {
+        const a = pos(l.from);
+        const b = pos(l.to);
+        return <line key={l.key} className="sortie-line" x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={SUB_COLOR} strokeWidth={2.5} strokeDasharray="2 5" opacity={0.95} />;
       })}
       {Object.entries(detail.regions).map(([id, r]) => {
         const p = pos(id);
@@ -1158,6 +1252,48 @@ function OpMap({
               <title>
                 {w.name}・戦闘機 {w.fighters.toFixed(1)}・攻撃機 {w.strike.toFixed(1)} 編隊・航続 {w.rangeKm}km
               </title>
+            </g>
+          );
+        });
+      })}
+      {Object.keys(detail.regions).map((id) => {
+        const p = pos(id);
+        const nWings = view.wings.filter((w) => w.base === id).length;
+        return view.subs
+          .filter((g) => g.base === id)
+          .map((g, k) => {
+            const n = nWings + k;
+            const x = p.x - 60 + (n % 2) * 62;
+            const y = p.y + 50 + Math.floor(n / 2) * 18;
+            return (
+              <g key={g.id} data-testid={`campaign-subchip-${g.id}`} opacity={g.active ? 1 : 0.5}>
+                <rect x={x} y={y} width={58} height={16} rx={8} fill="#e6edf5" stroke={SUB_COLOR} strokeWidth={2} />
+                <text x={x + 29} y={y + 12} textAnchor="middle" fontSize={10} fill={SUB_COLOR}>
+                  ▼潜 {g.boats}隻
+                </text>
+                <title>
+                  {g.name}・潜水艦 {g.boats}隻{g.active ? "" : "(まだ働いていない)"}
+                </title>
+              </g>
+            );
+          });
+      })}
+      {airLines.map((l) => sortieBadge(pos(l.from), pos(l.to), l.label, SIDE_COLORS[sideIndex(l.side)]!, l.title, `b-${l.key}`, `campaign-sortie-${l.key}`))}
+      {subLines.map((l) => sortieBadge(pos(l.from), pos(l.to), l.label, SUB_COLOR, l.title, `b-${l.key}`, `campaign-${l.key}`))}
+      {[...fxAt.entries()].map(([region, list]) => {
+        const p = pos(region);
+        return list.map((e, k) => {
+          const color = e.side === mine ? "#8a5a00" : "#b03a2e";
+          const w = e.text.length * 10.5 + 12;
+          const x = p.x + 30;
+          const y = p.y - 24 + k * 20;
+          return (
+            <g key={`${region}-${k}`} className="stage-fx" data-testid={`campaign-fx-${region}-${k}`}>
+              <rect x={x} y={y} width={w} height={18} rx={3} fill={e.side === mine ? "#fff3c4" : "#fde2dc"} stroke={color} strokeWidth={1.5} />
+              <text x={x + 6} y={y + 13} fontSize={11} fontWeight="bold" fill={color}>
+                {e.text}
+              </text>
+              <title>{e.title}</title>
             </g>
           );
         });

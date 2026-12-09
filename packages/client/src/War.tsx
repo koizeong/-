@@ -456,6 +456,32 @@ function WarMap({ def, view, side }: { def: WarDef; view: View; side: string }) 
           </text>
         </g>
       ))}
+      {/* 自軍の航空軍:戦線に出ている数と向かっている数(陸の力に上乗せする)。地域の点の上に、前線の印の下側へ */}
+      {fronts.map(({ f, fd }) => {
+        const a = fd.regions[f.boundary - 1];
+        const b = fd.regions[f.boundary];
+        if (!a || !b || !f.open) return null;
+        const cx = (def.regions[a]!.mapX + def.regions[b]!.mapX) / 2;
+        const cy = (def.regions[a]!.mapY + def.regions[b]!.mapY) / 2;
+        const air = view.units.filter((u) => u.side === side && def.templates[u.template]?.kind === "air");
+        const here = air.filter((u) => !u.moving && u.front === f.id).length;
+        const coming = air.filter((u) => u.moving?.to === f.id).length;
+        if (!here && !coming) return null;
+        const label = `${here ? `✈${here}` : ""}${coming ? `${here ? " " : ""}→✈${coming}` : ""}`;
+        const w = label.length * 1.3 + 1.2;
+        return (
+          <g key={`air-${f.id}`} className="war-air" data-testid={`war-air-${f.id}`}>
+            <rect x={cx - w / 2} y={cy + 1.6} width={w} height={2.6} rx={1.2} fill="#eef3f8" stroke={color(side)} strokeWidth={0.25} />
+            <text x={cx} y={cy + 3.5} fontSize={1.8} textAnchor="middle" fill={color(side)}>
+              {label}
+            </text>
+            <title>
+              {fd.name}:自軍の航空軍 {here}
+              {coming > 0 ? `(向かっている ${coming})` : ""}。その戦線の陸の力に上乗せする
+            </title>
+          </g>
+        );
+      })}
       {def.sides.map((s, i) => (
         <g key={s.id}>
           <circle cx={3 + i * 30} cy={97} r={1.2} fill={color(s.id)} />

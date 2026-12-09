@@ -839,3 +839,9 @@ button .tuning-tag, a.button .tuning-tag { margin-left: 8px; }
 .version-list dt { color: var(--ink-soft); }
 .version-list dd { margin: 0; }
 .version-list .mono { font-family: var(--mono); }
+/* 戦役地図:戦闘の外に出した航空隊・潜水艦の線(流れる点線)と、前の段階の戦果の札(数回またたく) */
+.opmap .sortie-line { animation: sortie-flow 1.2s linear infinite; }
+@keyframes sortie-flow { to { stroke-dashoffset: -24; } }
+.opmap .stage-fx { animation: stage-fx-blink 0.9s ease-in-out 4; }
+@keyframes stage-fx-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .opmap .sortie-line, .opmap .stage-fx { animation: none; } }
