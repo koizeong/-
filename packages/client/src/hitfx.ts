@@ -1,5 +1,5 @@
 import type { ReplayHitMark } from "@brigade/sim-core";
-import { h01, type DrawCtx } from "./flavor.js";
+import { bombMs, h01, type AirShow, type DrawCtx } from "./flavor.js";
 
 /**
  * 陸・空の戦いの命中の演出(海戦の「命中」と同じ見せ方。ルールには関わらない)。
@@ -22,6 +22,11 @@ const BIG_OUT: Record<Exclude<ReplayHitMark["kind"], "hit">, string> = {
 
 /** 敵に与えた損害の文字(戦力の割合で3段階) */
 export function hitLabel(m: ReplayHitMark): string {
+  // 盤上の航空隊:撃ち落とした・落とされた
+  if (m.air) {
+    if (m.dir === "in") return m.kind === "hit" ? `被撃墜 −${Math.max(1, Math.round((m.loss ?? 0) * 100))}%` : "全機喪失";
+    return m.kind === "hit" ? "撃墜!" : "全機撃墜!";
+  }
   if (m.dir === "in") return `被弾 −${Math.max(1, Math.round((m.loss ?? 0) * 100))}%`;
   if (m.kind !== "hit") return BIG_OUT[m.kind];
   const loss = m.loss ?? 0;
@@ -41,15 +46,22 @@ function outline(g: CanvasRenderingContext2D, text: string, x: number, y: number
 /** 命中の炸裂と文字。turnSpan はこのターンの長さ(秒) */
 export function drawHitMarks(d: DrawCtx, marks: readonly ReplayHitMark[] | undefined, turnSpan: number) {
   if (!marks?.length) return;
-  const { g, S, t } = d;
+  const { t } = d;
   const hitSec = Math.max(60, turnSpan * HIT_SHARE);
   const bigSec = Math.max(90, turnSpan * BIG_SHARE);
   marks.forEach((m, n) => {
-    const big = m.kind !== "hit";
-    const dur = big ? bigSec : hitSec;
+    const dur = m.kind !== "hit" ? bigSec : hitSec;
     const age = t - m.t;
     if (age < 0 || age > dur) return;
-    const k = age / dur;
+    drawHitMark(d, m, age / dur, n);
+  });
+}
+
+/** 印を1つ描く(k:0〜1 の進み、n:ずらしの種) */
+export function drawHitMark(d: DrawCtx, m: ReplayHitMark, k: number, n: number) {
+  const { g, S } = d;
+  {
+    const big = m.kind !== "hit";
     const p = S(m);
     // 同じ所に重ならないよう、印ごとに少しずらす
     const ox = (h01(n * 31 + 7) - 0.5) * 10;
@@ -77,7 +89,7 @@ export function drawHitMarks(d: DrawCtx, marks: readonly ReplayHitMark[] | undef
       g.beginPath();
       g.arc(x, y, 8 + 34 * k, 0, Math.PI * 2);
       g.stroke();
-      if (out && k < 0.85) outline(g, hitLabel(m), x + 12, y - 26 - 18 * k, 20, "#ffe066");
+      if ((out || m.air) && k < 0.85) outline(g, hitLabel(m), x + 12, y - 26 - 18 * k, 20, out ? "#ffe066" : "#ff6b6b");
       return;
     }
     // 命中:炸裂(損害が大きいほど大きく)と、浮かぶ文字
@@ -100,5 +112,27 @@ export function drawHitMarks(d: DrawCtx, marks: readonly ReplayHitMark[] | undef
       g.fillRect(x + Math.cos(a) * dd, y + Math.sin(a) * dd, 2, 2);
     }
     if (k < 0.75) outline(g, hitLabel(m), x + 9 * size, y - 9 - 12 * k, loss >= 0.04 ? 17 : 14, out ? "#ffe066" : "#ff6b6b");
-  });
+  }
+}
+
+/** 航空司令部の攻撃の場面の命中の長さ(実際のミリ秒) */
+const AIR_HIT_MS = 1800;
+const AIR_BIG_MS = 2600;
+
+/**
+ * 航空司令部の攻撃の場面に合わせた命中(場面は地上の再生と別の時計で流れるので、
+ * 攻撃で当たった印は地上の再生の時刻ではなく、場面の投弾の時刻から少しずつずらして出す)
+ */
+export function drawAirShowHits(d: DrawCtx, show: AirShow, nowMs: number) {
+  let n = 0;
+  for (const v of show.vignettes) {
+    if (!v.hits?.length) continue;
+    const t0 = bombMs(v);
+    v.hits.forEach((m, i) => {
+      const age = nowMs - (t0 + 150 + i * 220);
+      const dur = m.kind !== "hit" ? AIR_BIG_MS : AIR_HIT_MS;
+      if (age >= 0 && age <= dur) drawHitMark(d, m, age / dur, 500 + n);
+      n++;
+    });
+  }
 }

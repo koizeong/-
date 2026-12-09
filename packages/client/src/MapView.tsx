@@ -7,10 +7,10 @@ import { bearingDeg, clockOf, fitCamera, toScreen, toWorld, type Camera } from "
 import { drawPreview } from "./preview.js";
 import { BAND, minus, pairingBalance, pairings } from "./Report.js";
 import { drawSymbol, largestShipAbbr, specOf, symbolTop } from "./symbols.js";
-import { buildSorties, drawDarkness, drawFlak, drawGround, drawImpactSmoke, drawMuzzleFlashes, drawVolleys, drawHaze, drawPrecipitation, buildAirShow, drawAirShow, retimeAirImpacts, drawSorties, drawWreck, h01 } from "./flavor.js";
+import { buildSorties, drawDarkness, drawFlak, drawGround, drawImpactSmoke, drawMuzzleFlashes, drawVolleys, drawHaze, drawPrecipitation, buildAirShow, drawAirShow, retimeAirImpacts, retimeAirHitMarks, drawSorties, drawWreck, h01 } from "./flavor.js";
 import { unitLabel } from "./names.js";
 import { bigSeaEvents, drawBigSeaEvents, drawShellFire, drawTorpedoWakes } from "./seafx.js";
-import { drawHitMarks } from "./hitfx.js";
+import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
 import { aircraftOf, airSendDraft, sortiePlan } from "./FleetList.js";
 
@@ -394,7 +394,7 @@ export function MapView({ game }: { game: Game }) {
   }, [s.last]);
   const airShown = useMemo(() => {
     const rp = s.last?.replay;
-    return rp && airShow ? { ...rp, impacts: retimeAirImpacts(rp, airShow) } : null;
+    return rp && airShow ? { ...rp, impacts: retimeAirImpacts(rp, airShow), hitMarks: retimeAirHitMarks(rp, airShow) } : null;
   }, [s.last, airShow]);
 
   // 作戦フェイズでも、降るもの・霧・燃える残骸があれば少しずつ動かす(1秒に12回ほど描き直す)
@@ -1834,7 +1834,10 @@ export function MapView({ game }: { game: Game }) {
     // 再生中の航空機(部隊の上を飛ぶ)
     if (flavor && replaying) drawSorties(fx, sorties);
     // 再生中の航空司令部の編隊(飛んだことが分かるようにデフォルメ。演出を切っても機と道筋は出す)
-    if (rp && replaying && airShow) drawAirShow(fx, airShow, s.replayElapsedMs, Math.max(widthM, heightM) * 0.45, flavor);
+    if (rp && replaying && airShow) {
+      drawAirShow(fx, airShow, s.replayElapsedMs, Math.max(widthM, heightM) * 0.45, flavor);
+      drawAirShowHits(fx, airShow, s.replayElapsedMs);
+    }
     // 降るもの(雨・雪)
     if (flavor) drawPrecipitation(g, w, h, view.weather, now);
     // 再生中の速報:地図の左上に、直近の大きな出来事を時刻つきで(古いものから薄れて消える)

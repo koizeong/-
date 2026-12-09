@@ -258,6 +258,8 @@ export interface ReplayHitMark {
   kind: "hit" | "destroyed" | "routed" | "surrendered" | "overrun";
   /** 失った戦力の割合(hit だけ。敵は段階の代表値) */
   loss?: number;
+  /** 盤上の航空隊(撃墜の言い方にする) */
+  air?: true;
 }
 /** 命中の印をまとめる時間の窓(秒)と、出す下限(戦力の割合) */
 const HIT_MARK_WINDOW_SEC = 600;
@@ -430,26 +432,27 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
     if (!ownIds.has(unitId) && ((levels[unitId]?.[i] ?? 0) <= 0 || !entries[unitId])) return undefined;
     return { x: track[i]!.x, y: track[i]!.y };
   };
-  const windows = new Map<string, { t: number; x: number; y: number; dir: "out" | "in"; loss: number }>();
+  const windows = new Map<string, { t: number; x: number; y: number; dir: "out" | "in"; loss: number; air: boolean }>();
   for (const e of result.events) {
     const u = allUnits.get(e.unitId);
     if (!u || u.hull) continue;
     const dir = ownIds.has(e.unitId) ? "in" : "out";
+    const air = !!u.air;
     if (e.type === "hit") {
       if (e.strength >= 0) continue;
       const key = `${e.unitId}@${Math.floor(e.t / HIT_MARK_WINDOW_SEC)}`;
       const w = windows.get(key);
       if (w) { w.loss += -e.strength; continue; }
       const at = markAt(e.unitId, e.t);
-      if (at) windows.set(key, { t: e.t, ...at, dir, loss: -e.strength });
+      if (at) windows.set(key, { t: e.t, ...at, dir, loss: -e.strength, air });
     } else if (e.type === "destroyed" || e.type === "routed" || e.type === "surrendered" || e.type === "overrun") {
       const at = markAt(e.unitId, e.t);
-      if (at) hitMarks.push({ t: e.t, ...at, dir, kind: e.type });
+      if (at) hitMarks.push({ t: e.t, ...at, dir, kind: e.type, ...(air ? { air: true as const } : {}) });
     }
   }
   for (const w of windows.values()) {
     if (w.loss < HIT_MARK_MIN_LOSS) continue;
-    hitMarks.push({ t: w.t, x: w.x, y: w.y, dir: w.dir, kind: "hit", loss: w.dir === "in" ? w.loss : BAND_VALUE[lossBand(w.loss)] });
+    hitMarks.push({ t: w.t, x: w.x, y: w.y, dir: w.dir, kind: "hit", loss: w.dir === "in" ? w.loss : BAND_VALUE[lossBand(w.loss)], ...(w.air ? { air: true as const } : {}) });
   }
   hitMarks.sort((a, b) => a.t - b.t || a.x - b.x || a.y - b.y);
   const impacts: ReplayImpact[] = result.impacts

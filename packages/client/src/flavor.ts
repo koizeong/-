@@ -1,4 +1,4 @@
-import type { SideReplay, Vec2 } from "@brigade/sim-core";
+import type { ReplayHitMark, SideReplay, Vec2 } from "@brigade/sim-core";
 
 /**
  * 戦場の雰囲気を出す演出(表示だけ。ルールには関わらない)。
@@ -628,6 +628,8 @@ export interface AirVignette {
   ownDir: Vec2;
   enemyDir: Vec2;
   ownRole: string;
+  /** 通り抜けの攻撃:この攻撃で当たった命中の印(地上の再生の時刻では描かず、投弾に合わせて描く) */
+  hits?: ReplayHitMark[];
 }
 
 export interface AirShow {
@@ -803,7 +805,37 @@ export function buildAirShow(rp: SideReplay, groundMs: number, label: (own: bool
     }
     placed.push({ ...r, start, dur });
   });
+  // 攻撃の場面に、その攻撃で当たった命中の印を結びつける(目標の近く・攻撃の時刻から少しの間。自軍の攻撃は敵への印、敵の攻撃は自軍への印)
+  const taken = new Set<ReplayHitMark>();
+  for (const v of placed) {
+    if (v.kind !== "pass" || !v.strafe) continue;
+    const hits = (rp.hitMarks ?? []).filter(
+      (m) => !taken.has(m) && !m.air && (m.dir === "out") === v.own && m.t >= v.t - 60 && m.t <= v.t + GROUP_S && Math.hypot(m.x - v.at.x, m.y - v.at.y) <= GROUP_M,
+    );
+    for (const m of hits) taken.add(m);
+    if (hits.length) v.hits = hits.slice(0, 6);
+  }
   return { vignettes: placed, notes };
+}
+
+/** 場面に結びつけた命中の印を、地上の再生の印から外す */
+export function retimeAirHitMarks(rp: SideReplay, show: AirShow): ReplayHitMark[] {
+  const taken = new Set(show.vignettes.flatMap((v) => v.hits ?? []));
+  return (rp.hitMarks ?? []).filter((m) => !taken.has(m));
+}
+
+/** 通り抜けの投弾の時刻(再生を始めてからのミリ秒。passPos は増える関数なので、二分法で投弾の位置に来る時刻を求める) */
+export function bombMs(v: AirVignette): number {
+  const attack = v.plane === "attack";
+  const xb = 2 * BOMB_U - 1;
+  let lo = 0;
+  let hi = 1;
+  for (let k = 0; k < 30; k++) {
+    const m = (lo + hi) / 2;
+    if (passPos(m, attack) < xb) lo = m;
+    else hi = m;
+  }
+  return v.start + ((lo + hi) / 2) * v.dur;
 }
 
 /** 通り抜けで投弾する所(進み u。急降下の底) */
@@ -844,16 +876,7 @@ export function drawAirShow(d: DrawCtx, show: AirShow, nowMs: number, extent: nu
     if (v.kind === "pass") {
       const attack = v.plane === "attack";
       // 投弾の時刻:位置が目標の手前(BOMB_U の位置)に来た時
-      const xb = 2 * BOMB_U - 1;
-      // passPos は増える関数なので、二分法で投弾の位置に来る時刻を求める
-      let lo = 0;
-      let hi = 1;
-      for (let k = 0; k < 30; k++) {
-        const m = (lo + hi) / 2;
-        if (passPos(m, attack) < xb) lo = m;
-        else hi = m;
-      }
-      const tBomb = v.start + ((lo + hi) / 2) * v.dur;
+      const tBomb = bombMs(v);
       // 照準の印:少し前から目標に出て、投弾で消える
       if (attack && t >= v.start - MARK_LEAD_MS && t <= tBomb) {
         const q = S(v.at);
@@ -897,6 +920,12 @@ export function drawAirShow(d: DrawCtx, show: AirShow, nowMs: number, extent: nu
         const n = Math.min(3, Math.max(1, Math.round(v.lost)));
         const hd = headingOf(v.dir.x, v.dir.y);
         for (let i = 0; i < n; i++) drawFalling(d, v.plane, color, add(v.at, { x: (h01(vi * 7 + i) - 0.5) * 600, y: (h01(vi * 11 + i) - 0.5) * 600 }), hd + i * 30, ((t - tBomb) / FALL_MS) * FALL_S, vi * 13 + i);
+      }
+      // 対空砲火で落ちた機の文字(演出を切っても出す。空戦の「撃墜」「被撃墜」と同じ見た目)
+      if (v.lost >= 0.5 && t >= tBomb && t <= tBomb + FALL_MS) {
+        const q = S(v.at);
+        const n = Math.max(1, Math.round(v.lost));
+        floatText(g, v.own ? `被撃墜 ${n}機` : `撃墜 ${n}機`, q.x + 18, q.y - 30, v.own ? "#ff6b6b" : "#ffe066", (t - tBomb) / FALL_MS, 15);
       }
       // 空輸の落下傘
       if (v.drop && t >= tBomb && t <= tBomb + DROP_MS) drawChutes(g, S, v.at, ((t - tBomb) / DROP_MS) * 900, 8);
