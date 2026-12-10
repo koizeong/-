@@ -44,7 +44,7 @@ W["us-hmg"] = c.mg("重機関銃 M1917A1(三脚・水冷)", c.RE["hmg"], tripod=
 W["us-hotchkiss"] = c.mg("重機関銃 オチキス M1914(三脚)", c.RE["hmg"] * 0.9, tripod=True)
 W["us-mg-vehicle"] = c.mg("車載機関銃", c.RE["lmg"])
 # M2 12.7mm:車両に1挺。重機関銃と同じ形で 1.2 倍(弾が重い。ゲームの見立て)
-W["us-hmg50"] = c.mg("重機関銃 M2 12.7mm(車載)", c.RE["hmg"] * 1.2, tripod=True)
+W["us-hmg50"] = c.mg("重機関銃 M2 12.7mm(車載)", c.RE["hmg"] * 1.2, tripod=True, antiAir=0.1)  # 対空の力は4連装の M45(0.4)の4分の1にそろえる(ユーザー判断 2026-12-10。前は小銃弾の機関銃と同じ扱いで 0.005)
 # バズーカ 2.36インチ(M6A1/M6A3):90〜127mm の幅(weapons-1944-us-de.md)→ 100mm。実用 約120yd・照準は300ydまで
 W["us-bazooka"] = c.at_weapon("バズーカ 2.36インチ", [100, 100], 110, 275)
 # 3.5インチ M20(M28A2):よく引かれる値は 280mm(200mm・100mm の資料もあり。信頼度 低〜中)。有効 約300yd(静止目標)

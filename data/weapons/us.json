@@ -284,7 +284,7 @@
       "indirect": false,
       "ammoPerMin": 0.00020625,
       "suppression": 1.15,
-      "antiAir": 0.00495
+      "antiAir": 0.1
     },
     "us-bazooka": {
       "name": "バズーカ 2.36インチ",
