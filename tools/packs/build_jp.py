@@ -62,6 +62,7 @@ W["jp-type98-320"] = c.howitzer("九八式臼砲(320mm)", 300.0 * 0.3, 1200)
 W["jp-rocket-20cm"] = c.howitzer("噴進砲(20cm)", 90.0 * 0.5, 2500)
 # 海軍の十二糎砲(陸に揚げた砲台):弾 約20kg・最大約15,000m(低。TODO(要裏取り):硫黄島の海軍の砲台の砲の種類)
 W["jp-navy-12cm"] = c.howitzer("海軍 十二糎砲(陸揚げ)", 20.4, 15000)
+W["jp-type98-20"] = c.piece("aa_gun", 0.6, "九八式二十粍高射機関砲")
 
 # ---------------------------------------------------------------- 装備品
 item = P.item
@@ -95,6 +96,7 @@ item("jp-type98-320", "九八式臼砲(320mm)", "heavy_artillery", Y(1938, 1945)
 item("jp-rocket-20cm", "噴進砲(20cm)", "heavy_artillery", Y(1944, 1945), [("jp-rocket-20cm", 1)], crew=6, specs={"弾 kg": "約90(低)", "最大射程 m": "約2,500(低)"}, desc="発射台から撃つロケット弾。当たりはばらついた", short="噴進砲")
 item("jp-navy-12cm", "海軍 十二糎砲(陸揚げ)", "heavy_artillery", Y(1922, 1945), [("jp-navy-12cm", 1)], crew=10, specs={"弾 kg": "約20(低)", "最大射程 m": "約15,000(低)"}, desc="艦の砲を陸の砲台にした。砲の種類は TODO(要裏取り)", short="海軍 12cm 砲")
 item("jp-truck", "九四式六輪自動貨車", "truck", Y(1934, 1945), desc="年・名前は TODO(要裏取り)", short="トラック")
+item("jp-type98-20", "九八式二十粍高射機関砲", "aa_gun", Y(1938, 1945), [("jp-type98-20", 1)], crew=6, desc="師団・連隊の野戦機関砲隊の砲。地上の目標にも撃った", short="九八式 20mm")
 
 # ---------------------------------------------------------------- 編制表
 el = P.el
@@ -315,5 +317,13 @@ toe("jp-recon-1944", "捜索隊(日1944)", "recon_squadron", [
 for _t, _r in [("jp-inf-regt-1941", "jp-type38"), ("jp-inf-regt-1944", "jp-type99")]:
     P.organic(_t, "作業小隊(工兵)", 1, 40, [(_r, 36)], "連隊本部", engineer=True)
     P.organic(_t, "乗馬小隊", 1, 30, [(_r, 28)], "連隊本部", recon="horse", carve="連隊本部")
+
+# 師団の対空砲兵(ユーザー判断 2026-12-10:推測で置く。docs/research/divisional-troops.md の対空。門数・人員は TODO(要裏取り))
+# 日:師団の野戦機関砲隊(推測。師団によって配属の野戦高射砲隊・機関砲中隊。2個中隊 × 4門とみなす)
+for _tid, _y, _r in [("jp-aa-1941", "1941〜42", "jp-type38"), ("jp-aa-1944", "1943〜45", "jp-type99")]:
+    toe(_tid, f"野戦機関砲隊(日{_y})", "aa_battalion", [
+        el("本部", 1, 30, [(_r, 20)], "本部"),
+        el("機関砲中隊", 2, 70, [(_r, 40), ("jp-type98-20", 4), ("jp-truck", 4)], "中隊"),
+    ], echelon="company")
 
 P.write(W_NOTES, T_NOTES)

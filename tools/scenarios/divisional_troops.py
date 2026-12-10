@@ -1,5 +1,5 @@
 """
-史実の作戦の師団に、師団直轄の工兵大隊と捜索(騎兵・偵察)部隊を置く(ユーザー判断 2026-12。docs/research/divisional-troops.md)。
+史実の作戦の師団に、師団直轄の工兵大隊と捜索(騎兵・偵察)部隊・対空砲兵を置く(ユーザー判断 2026-12。docs/research/divisional-troops.md)。
 
 - 師団の見分け:部隊の名前の「第N…師団」「第N戦車軍団」など、なければいちばん近い上級部隊の名前。名前のない有名な師団(GD・LAH ほか)は KNOWN
 - 師団の中(上級部隊の木の下と、名前で同じ師団の部隊)に工兵の兵科・捜索の兵科の部隊があれば足さない
@@ -122,6 +122,33 @@ def choose(nation: str, kind: str, year: int) -> tuple[str | None, str | None]:
     if nation == "cn":
         return "cn-eng-bn-1950", "cn-recon-coy-1950"
     return None, None
+
+
+def choose_aa(nation: str, kind: str, year: int) -> str | None:
+    """師団の対空砲兵の編制表(ユーザー判断 2026-12-10:推測で置く。TODO(要裏取り))。None は置かない"""
+    if year < 1939 and nation != "jp":
+        return None  # 第一次大戦の師団に対空の部隊はない
+    if nation == "us":
+        return None if kind == "airborne" else "us-aaa-aw-bn-1944"  # 空挺は対空・対戦車大隊(us-ab-aaat-bn-1944)で、あるシナリオだけ
+    if nation == "de":
+        if kind in ("armored", "motorized") and year >= 1942:
+            return "de-flak-abt-1944"
+        return "de-fla-kp-1940"
+    if nation == "uk":
+        return None if kind == "airborne" else "uk-laa-regt-1941" if year <= 1942 else "uk-laa-regt-1944"
+    if nation == "su":
+        return "su-aa-regt-1943" if kind == "armored" and year >= 1943 else "su-aa-bn-1941"
+    if nation == "jp":
+        return "jp-aa-1941" if year <= 1942 else "jp-aa-1944"
+    if nation == "it":
+        return "it-aa-bty-1940"
+    if nation == "fr":
+        return "fr-aa-bty-1940"
+    return None  # 海兵・韓国・志願軍・朝鮮人民軍などは置かない
+
+
+# 対空の部隊とみなす編制表(兵科が対空でないもの)
+AA_TOES = {"us-ab-aaat-bn-1944"}
 
 
 def _year(scenario) -> int:
@@ -270,6 +297,9 @@ def apply(scenario):
             want.append(("eng", eng))
         if rec and "recon" not in branches and rec in toes:
             want.append(("rec", rec))
+        aa = choose_aa(nation, kind, year)
+        if aa and "anti_aircraft" not in branches and not any(u["toe"] in AA_TOES for u in us) and aa in toes:
+            want.append(("aa", aa))
         if not want:
             continue
         g_start = [u for u in us if u in start]
@@ -290,9 +320,10 @@ def apply(scenario):
                     dx, dy = dx / d, dy / d
                 else:
                     dx, dy = 0, 0
-                # 後ろへ 1.5km、2つ目は横へ 1km ずらす
-                x = own[0] + dx * 1500 + (-dy) * 1000 * n
-                y = own[1] + dy * 1500 + dx * 1000 * n
+                # 後ろへ 1.5km、2つ目は横へ 1km、3つ目は反対の横へ 1km ずらす
+                side_off = (0, 1, -1)[n] if n < 3 else n
+                x = own[0] + dx * 1500 + (-dy) * 1000 * side_off
+                y = own[1] + dy * 1500 + dx * 1000 * side_off
                 p = terrain.place(x, y, taken)
                 if not p:
                     continue
@@ -321,7 +352,7 @@ def apply(scenario):
             plist = (pr.get("packs") or {}).get("toe")
             for uid, tag, t in added:
                 if pid == "generic" or (plist is not None and pack_of.get(t) not in plist):
-                    pr.setdefault("units", {})[uid] = "engineer_battalion" if tag == "eng" else "recon_squadron"
+                    pr.setdefault("units", {})[uid] = {"eng": "engineer_battalion", "rec": "recon_squadron", "aa": "aa_battalion"}[tag]
         for _, _, t in added:
             p = pack_of.get(t)
             if p and p not in needed:

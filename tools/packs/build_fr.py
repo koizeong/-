@@ -39,6 +39,7 @@ W["fr-37-sa18"] = c.tank_gun("37mm SA 18 短砲身(FCM 36・H35)", 37, [(500, 12
 W["fr-75-short"] = c.mortar("75mm 短砲身(シュナイダー CA1)", 5.3, 600)
 # 75mm 野砲 Mle 1897:榴弾 5.3〜5.4kg・有効 8,500m(中:Wikipedia)
 W["fr-75-1897"] = c.howitzer("75mm 野砲 Mle 1897", 5.3, 8500)
+W["fr-25aa"] = c.piece("aa_gun", 0.7, "25mm 高射機関砲 オチキス Mle 1938")
 
 item = P.item
 Y = c.years
@@ -61,6 +62,7 @@ item("fr-h39", "オチキス H39 軽戦車", "tank", Y(1939, 1940), [("fr-37-sa3
 item("fr-fcm36", "FCM 36 軽戦車", "tank", Y(1938, 1940), [("fr-37-sa18", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 40, "side": 40, "rear": 40, "turretFront": 40, "turretSide": 40}, specs={"重量 t": 12.4}, desc="溶接の傾斜装甲。歩兵直協の軽戦車で、37mm 短砲身は独の III号を抜けなかった(中)", short="FCM 36")
 # H35:H39 の前の型。37mm 短砲身・装甲 34mm(砲塔 40)は**仮置き**(TODO(要裏取り):Zaloga『French Tanks of World War II』)
 item("fr-h35", "オチキス H35 軽戦車", "tank", Y(1936, 1940), [("fr-37-sa18", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 34, "side": 34, "rear": 34, "turretFront": 40, "turretSide": 40}, short="H35")
+item("fr-25aa", "25mm 高射機関砲 オチキス Mle 1938", "aa_gun", Y(1938, 1940), [("fr-25aa", 1)], crew=6, desc="師団の対空砲中隊(BDAC)の砲。1940年には数が足りなかった", short="25mm 高射")
 
 el = P.el
 toe = P.toe
@@ -182,5 +184,12 @@ toe("fr-grdi-1940", "師団偵察群(GRDI・仏1940)", "recon_squadron", [
     {**el("オートバイ中隊", 1, 120, [("fr-mas36", 100), ("fr-fm2429", 8)], "群"), "recon": "motor"},
     el("機関銃・対戦車中隊", 1, 120, [("fr-lebel", 100), ("fr-hotchkiss", 8), ("fr-25mm", 2)], "群"),
 ])
+
+# 師団の対空砲兵(ユーザー判断 2026-12-10:推測で置く。docs/research/divisional-troops.md の対空。門数・人員は TODO(要裏取り))
+# 仏:師団の対空砲中隊(batterie divisionnaire antichar et antiaérienne の対空の分。推測で6門)
+toe("fr-aa-bty-1940", "師団の対空砲中隊(25mm・仏1940)", "aa_battalion", [
+    el("本部", 1, 20, [("fr-lebel", 15)], "本部"),
+    el("対空砲小隊", 2, 45, [("fr-lebel", 25), ("fr-25aa", 3)], "中隊"),
+], echelon="company")
 
 P.write(W_NOTES, T_NOTES)

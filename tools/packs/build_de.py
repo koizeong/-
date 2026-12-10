@@ -966,4 +966,11 @@ toe("de-kav-esk-1918", "師団騎兵中隊(独1918)", "recon_squadron", [
     {**el("騎兵中隊", 1, 150, [("de-gew98", 140), ("de-mg0815", 2)], "中隊"), "recon": "horse"},
 ], echelon="company")
 
+# 師団の対空砲兵(ユーザー判断 2026-12-10:推測で置く。docs/research/divisional-troops.md の対空。門数・人員は TODO(要裏取り))
+# 独:歩兵の師団の高射機関砲中隊(戦車猟兵大隊の第14中隊。2cm 12門)。装甲・装甲擲弾兵の師団の1942年からは陸軍の高射砲大隊(de-flak-abt-1944)
+toe("de-fla-kp-1940", "高射機関砲中隊(2cm・独1940〜45)", "aa_battalion", [
+    el("中隊本部", 1, 30, [("de-kar98k", 25), ("de-truck", 3)], "本部"),
+    el("高射機関砲小隊", 3, 55, [("de-kar98k", 40), ("de-flak38", 4), ("de-truck", 5)], "中隊"),
+], echelon="company")
+
 P.write(W_NOTES, T_NOTES)

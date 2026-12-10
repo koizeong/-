@@ -37,6 +37,7 @@ W["it-65-17"] = c.mortar("65/17 歩兵砲 mod.13", 4.2, 6800)
 # 師団の砲(間接射撃):75/27 mod.06・mod.11(弾 6.35kg・最大 10,240m。中:Wikipedia)、100/17 mod.14(弾 13.3kg・最大 9,280m。中)
 W["it-75-27"] = c.howitzer("75/27 野砲", 6.35, 10240)
 W["it-100-17"] = c.howitzer("100/17 榴弾砲 mod.14", 13.3, 9280)
+W["it-breda20"] = c.piece("aa_gun", 0.6, "20/65 機関砲 mod.35(ブレダ)")
 
 item = P.item
 Y = c.years
@@ -52,6 +53,7 @@ item("it-65-17", "65/17 歩兵砲 mod.13", "infantry_gun", Y(1913, 1945), [("it-
 item("it-75-27", "75/27 野砲", "field_gun", Y(1906, 1945), [("it-75-27", 1)], crew=8, specs={"弾 kg": 6.35, "最大射程 m": 10240}, desc="第一次大戦からの野砲。アリエテ師団の砲兵連隊の主力(中)", short="75/27")
 item("it-100-17", "100/17 榴弾砲 mod.14", "howitzer", Y(1914, 1945), [("it-100-17", 1)], crew=8, specs={"弾 kg": 13.3, "最大射程 m": 9280}, desc="オーストリア=ハンガリーのシュコダの榴弾砲を戦利品として使った(中)", short="100/17")
 item("it-m13", "M13/40 中戦車", "tank", Y(1940, 1942), [("it-47-32-tank", 1), ("it-mg-vehicle", 3)], crew=4, hp=HP["medium_tank"], armor={"front": 30, "side": 25, "rear": 25, "turretFront": 42, "turretSide": 25}, specs={"重量 t": "13〜14", "弾数": 104}, desc="前面30・砲塔前面42・側面25(中:2件が一致)。後面・砲塔側面は**仮置き**", short="M13/40")
+item("it-breda20", "20/65 機関砲 mod.35(ブレダ)", "aa_gun", Y(1935, 1945), [("it-breda20", 1)], crew=6, desc="師団の砲兵連隊の対空砲中隊の砲。北アフリカでは地上の目標にも撃った", short="ブレダ 20mm")
 
 el = P.el
 toe = P.toe
@@ -130,5 +132,12 @@ toe("it-recon-1942", "捜索群(ベルサリエリのオートバイ・伊1942)"
 # TODO(要裏取り):Jowett『The Italian Army 1940–45』)
 P.organic("it-ir-1940", "工兵小隊", 1, 35, [("it-carcano", 32)], "連隊本部", engineer=True)
 P.organic("it-ir-1940", "偵察小隊(自転車)", 1, 30, [("it-carcano", 27), ("it-breda30", 1)], "連隊本部", recon="bicycle", carve="連隊本部・本部中隊")
+
+# 師団の対空砲兵(ユーザー判断 2026-12-10:推測で置く。docs/research/divisional-troops.md の対空。門数・人員は TODO(要裏取り))
+# 伊:師団の砲兵連隊の 20mm 対空砲中隊(推測で2個中隊 × 4門)
+toe("it-aa-bty-1940", "20mm 対空砲中隊(伊1940〜43)", "aa_battalion", [
+    el("本部", 1, 20, [("it-carcano", 15)], "本部"),
+    el("20mm 対空砲中隊", 2, 50, [("it-carcano", 30), ("it-breda20", 4)], "中隊"),
+], echelon="company")
 
 P.write(W_NOTES, T_NOTES)

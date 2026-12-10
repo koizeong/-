@@ -392,4 +392,11 @@ toe("su-recon-bn-1941", "偵察大隊(狙撃兵師団・ソ1941)", "recon_squadr
     el("狙撃兵中隊(自動車化)", 1, 100, [("su-mosin", 85), ("su-dp", 6), ("su-truck", 8)], "大隊"),
 ])
 
+# 師団の対空砲兵(ユーザー判断 2026-12-10:推測で置く。docs/research/divisional-troops.md の対空。門数・人員は TODO(要裏取り))
+# ソ:狙撃兵師団の高射砲大隊(37mm 61-K 12門と DShK)。戦車・機械化軍団の1943年からは高射砲連隊(su-aa-regt-1943)
+toe("su-aa-bn-1941", "高射砲大隊(37mm・ソ1941〜45)", "aa_battalion", [
+    el("大隊本部", 1, 30, [("su-mosin", 25)], "大隊本部"),
+    el("高射砲中隊", 3, 60, [("su-mosin", 45), ("su-61k", 4), ("su-truck", 5)], "中隊"),
+], echelon="battalion")
+
 P.write(W_NOTES, T_NOTES)

@@ -653,4 +653,11 @@ toe("us-mtd-recon-1918", "師団の騎乗偵察隊(米1918)", "recon_squadron", 
     {**el("騎乗偵察小隊", 3, 30, [("us-m1917", 28)], "隊"), "recon": "horse"},
 ], echelon="company")
 
+# 師団の対空砲兵(ユーザー判断 2026-12-10:推測で置く。docs/research/divisional-troops.md の対空。門数・人員は TODO(要裏取り))
+# 米:師団に付けた自動火器対空砲大隊(機動)。4個中隊 × (40mm 8門・M16 8両)。歩兵の師団は牽引、機甲は自走(M15・M16)だが同じとみなす。1950年は師団の中の大隊
+toe("us-aaa-aw-bn-1944", "自動火器対空砲大隊(40mm・M16・米1942〜50)", "aa_battalion", [
+    el("大隊本部", 1, 60, [("us-carbine", 40), ("us-jeep", 6)], "大隊本部"),
+    el("対空砲中隊", 4, 180, [("us-carbine", 120), ("us-m1-40mm", 8), ("us-m16", 8), ("us-truck", 10)], "中隊"),
+], echelon="battalion")
+
 P.write(W_NOTES, T_NOTES)
