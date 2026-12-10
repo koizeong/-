@@ -1,4 +1,4 @@
-import { aircraftOf, flagshipOf, loadoutToeId, type Unit } from "@brigade/sim-core";
+import { aircraftOf, deckClosed, flagshipOf, loadoutToeId, type Unit } from "@brigade/sim-core";
 import { bearing, distance, terrainSpeed, type SideView, type SimContext, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 
 /**
@@ -340,9 +340,8 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     if (!a) return false;
     if (a.baseId === undefined) return !!a.basePos;
     const b = view.own.find((x) => x.id === a.baseId);
-    const maxFire = ctx.rules.airGroups!.carrierOpsMaxFire;
-    // 火災の大きい母艦からは発艦できない
-    if (b && maxFire !== undefined && (b.hull?.fire ?? b.shipDamage?.fire ?? 0) > maxFire) return false;
+    // 火災の大きい母艦・飛行甲板に穴の開いた母艦からは発艦できない
+    if (b && deckClosed(b as Unit, ctx)) return false;
     return !!b && b.strength >= ctx.rules.airGroups!.carrierOpsMinStrength;
   };
   const ready = groups.filter((g) => g.air?.status === "ready" && baseUsable(g));

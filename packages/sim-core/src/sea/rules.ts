@@ -34,7 +34,25 @@ export const SeaDamageSchema = z.object({
     runawayAbove: z.number().min(0).max(1),
     runawayGrowthPerMin: z.number().min(0),
     carrierMultiplier: z.number().min(0),
+    /** 空母に当たった爆弾・砲弾が火災を起こす見込みの倍率(格納庫の燃料と兵装。書かなければ1。ユーザー判断 2026-12-10) */
+    carrierHitMultiplier: z.number().min(0).optional(),
   }),
+  /**
+   * 空母の飛行甲板の損傷(ユーザー判断 2026-12-10)。甲板・艦首・艦尾に当たった弾は飛行甲板に穴を開ける:
+   * 1発の損傷 = perHit × (弾の重さ ÷ referenceKg)^exponent。損傷が opsMax を超えている間は発着艦できない。
+   * 応急で毎分 repairPerMin(標準の練度。練度の火力の倍率を掛ける)ずつふさぐ。編制表の ship.flightDeckMm(装甲した飛行甲板)を抜けない弾は穴を開けない
+   */
+  /**
+   * 空母の航空ガソリンの気化(ユーザー判断 2026-12-10。レキシントン・大鳳・翔鶴・飛鷹):魚雷(と甲板を抜けた爆弾)が空母に当たると、
+   * torpedoChance(bombChance)で燃料の管・タンクが裂け、minMinutes〜maxMinutes 後に気化したガソリンが爆発して火災 fire・構造の損害 structure。
+   * 見込みは応急(練度の火力の倍率)で割る
+   */
+  avgas: z
+    .object({ torpedoChance: z.number().min(0).max(1), bombChance: z.number().min(0).max(1), minMinutes: z.number().min(0), maxMinutes: z.number().min(0), fire: z.number().min(0).max(1), structure: z.number().min(0).max(1) })
+    .optional(),
+  flightDeck: z
+    .object({ perHit: z.number().min(0), referenceKg: z.number().positive(), exponent: z.number().min(0), opsMax: z.number().min(0).max(1), repairPerMin: z.number().min(0) })
+    .optional(),
   /** 浸水:1つの穴の毎分の流入 = 弾は perShell × (弾の重さ ÷ 100kg)^0.5、魚雷は perTorpedo × (炸薬 ÷ 200kg) に、(基準排水量 ÷ 艦の排水量)^sizeExponent を掛ける */
   leak: z.object({ perShell: z.number().min(0), perTorpedo: z.number().min(0), bowMultiplier: z.number().min(0), sternMultiplier: z.number().min(0), sizeExponent: z.number().min(0), referenceT: z.number().positive() }),
   /** 応急(標準の練度。練度の火力の倍率を掛ける):毎分の消火・穴をふさぐ割合・注水で傾きを戻す量 */

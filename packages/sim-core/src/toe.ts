@@ -130,6 +130,8 @@ export const ToeSchema = z.object({
       turnDiameterM: z.number().positive().optional(),
       beltMm: z.number().min(0).default(0),
       deckMm: z.number().min(0).default(0),
+      /** 空母の装甲した飛行甲板の厚さ(mm。大鳳・英の装甲空母)。これを抜けない爆弾は飛行甲板に穴を開けない。省略は0 */
+      flightDeckMm: z.number().min(0).optional(),
       turretMm: z.number().min(0).default(0),
       /** 砲塔の基部(バーベット)・司令塔の装甲の厚さ(mm)。省略は砲塔・舷側と同じ */
       barbetteMm: z.number().min(0).optional(),

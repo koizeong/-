@@ -39,6 +39,10 @@ export interface Hull {
   powerOutSec?: number;
   /** 司令塔をやられて、艦の指揮が乱れている残り(秒)。この間は戦隊の動きに従わない */
   conFusedSec?: number;
+  /** 空母の航空ガソリンが気化している:この秒が過ぎると爆発する(naval.damage.avgas) */
+  vaporSec?: number;
+  /** 空母の飛行甲板の損傷(0〜1。naval.damage.flightDeck.opsMax を超えると発着艦できない) */
+  flightDeck?: number;
 }
 
 
@@ -56,7 +60,19 @@ export type DamageEvent =
   | { kind: "conningTower" }
   | { kind: "rudderJam" }
   | { kind: "fire" }
+  | { kind: "flightDeck" }
+  | { kind: "avgasLeak" }
+  | { kind: "avgasExplosion" }
   | { kind: "capsized" };
+
+/** 空母の航空ガソリンの管・タンクが裂けたか(naval.damage.avgas)。裂ければ爆発までの秒を持つ */
+function avgasLeak(target: Unit, toe: Toe, h: Hull, chance: number, ctx: SimContext, rng: Rng, events: DamageEvent[]): void {
+  const a = ctx.rules.naval?.damage?.avgas;
+  if (!a || !toe.carrier || h.vaporSec !== undefined) return;
+  if (rng.next() >= chance / trainingOf(target, ctx.rules).firepowerMultiplier) return;
+  h.vaporSec = (a.minMinutes + rng.next() * (a.maxMinutes - a.minMinutes)) * 60;
+  events.push({ kind: "avgasLeak" });
+}
 
 export function newHull(): Hull {
   return { structure: 0, floodPort: 0, floodStbd: 0, leakPort: 0, leakStbd: 0, fire: 0, gunsOut: {}, director: 0, engine: 0, bow: 0 };
@@ -183,7 +199,13 @@ export function applyShell(target: Unit, hit: ShellHit, ctx: SimContext, rng: Rn
   let structure = (r.structurePerShell.coefficient * Math.pow(hit.shellKg, r.structurePerShell.exponent)) / hp;
   structure *= penetrated ? (overpen ? ov.damageMultiplier : 1) : r.nonPenetrating;
   const events: DamageEvent[] = [];
-  const fireMul = hit.he ? r.fire.heMultiplier : 1;
+  const fireMul = (hit.he ? r.fire.heMultiplier : 1) * (toe.carrier ? (r.fire.carrierHitMultiplier ?? 1) : 1);
+  // 空母の飛行甲板:甲板・艦首・艦尾に落ちた弾は穴を開ける(装甲した飛行甲板を抜けなければ開けない)
+  const fd = r.flightDeck;
+  if (fd && toe.carrier && onDeck && (location === "deck" || location === "bow" || location === "stern") && hit.deckPenMm >= (toe.ship?.flightDeckMm ?? 0)) {
+    h.flightDeck = Math.min(1, (h.flightDeck ?? 0) + fd.perHit * Math.pow(hit.shellKg / fd.referenceKg, fd.exponent));
+    events.push({ kind: "flightDeck" });
+  }
   const addFire = (chance: number) => {
     if (rng.next() < chance * fireMul) {
       h.fire = Math.min(1, h.fire + r.fire.step);
@@ -222,6 +244,7 @@ export function applyShell(target: Unit, hit: ShellHit, ctx: SimContext, rng: Rn
       if (penetrated && !overpen) {
         if (rng.next() < r.deckPen.engine) engineHit();
         magazine(r.deckPen.magazine);
+        if (r.avgas) avgasLeak(target, toe, h, r.avgas.bombChance, ctx, rng, events);
       }
       addFire(penetrated ? r.fire.penetrating : r.fire.nonPenetrating);
       break;
@@ -311,6 +334,7 @@ export function applyTorpedo(target: Unit, warheadKg: number, hits: number, star
       }
     }
     if (where === "stern" && rng.next() < r.torpedo.rudderJam) jamRudder(h, t, r, rng, events);
+    if (r.avgas) avgasLeak(target, toe, h, r.avgas.torpedoChance, ctx, rng, events);
     if (where !== "stern" && rng.next() < r.torpedo.magazine && rng.next() < r.magazineDetonation) events.push({ kind: "magazine" });
   }
   h.structure = Math.min(1, h.structure + structure);
@@ -357,6 +381,22 @@ export function stepHull(u: Unit, minutes: number, ctx: SimContext): { lost: num
   if (Math.abs(listDeg(h, r)) > r.capsizeDeg) {
     h.structure = 1;
     events.push({ kind: "capsized" });
+  }
+  // 気化した航空ガソリンの爆発
+  if (h.vaporSec !== undefined && r.avgas) {
+    h.vaporSec -= minutes * 60;
+    if (h.vaporSec <= 0) {
+      delete h.vaporSec;
+      h.fire = Math.min(1, h.fire + r.avgas.fire);
+      h.structure = Math.min(1, h.structure + r.avgas.structure);
+      if (r.flightDeck) h.flightDeck = 1;
+      events.push({ kind: "avgasExplosion" });
+    }
+  }
+    // 飛行甲板の穴をふさぐ
+  if (h.flightDeck && r.flightDeck) {
+    h.flightDeck = Math.max(0, h.flightDeck - r.flightDeck.repairPerMin * dc * minutes);
+    if (h.flightDeck === 0) delete h.flightDeck;
   }
   if (h.powerOutSec !== undefined) {
     h.powerOutSec -= minutes * 60;

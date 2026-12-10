@@ -197,6 +197,8 @@ export interface AirState {
   point?: Vec2;
   /** 攻撃の残り時間(秒) */
   attackLeftSec?: number;
+  /** 帰ってきて、母艦の甲板が空くのを上で待った秒(airGroups.deckClosedHoldMinutes) */
+  holdSec?: number;
   /** 積み直しが終わる時刻(秒) */
   readyAt?: number;
   /** 上空直衛で上にいられる刻限(秒。過ぎたら帰投する) */

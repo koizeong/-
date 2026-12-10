@@ -1270,6 +1270,8 @@
     "opportunityNotes": "会敵しなかった攻撃隊は、帰り道に自分の目で見つけた敵の艦へ一度だけ向かい直す(ユーザー判断。攻撃隊の指揮官の裁量で、見つけた艦を叩いた例がある)。40km は空からの視界より少し広い仮置き",
     "carrierOpsMinStrength": 0.6,
     "carrierOpsMaxFire": 0.5,
+    "deckClosedHoldMinutes": 30,
+    "deckClosedNotes": "2026-12-10(ユーザー判断):爆弾で空母が戦えなくならず、米が2波・3波を重ねて翔鶴を沈めていた(珊瑚海で日本の攻撃隊は1戦に7発ほど当てても米の空母は飛ばし続けた)。飛行甲板の穴 naval.damage.flightDeck(250kg 1発 0.35、0.25 を超えると発着艦できない、標準の応急で毎分 0.004 ふさぐ:1発で約25分・2発で約2時間・3発で約3時間止まる)と、空母に当たった弾の火災の見込み2倍 fire.carrierHitMultiplier、航空ガソリンの気化 naval.damage.avgas(魚雷1本で20%・甲板を抜けた爆弾で3%、30分〜5時間後に爆発して火災0.7・構造0.15。レキシントン・大鳳・翔鶴・飛鷹)を入れた。帰ってきた隊は甲板が空くまで30分上で待ち、過ぎれば不時着水。数値は仮置き TODO(要裏取り):翔鶴は爆弾3発で着艦できず、ヨークタウン(ミッドウェー)・エンタープライズ(第二次ソロモン)は爆弾3発から約1時間で発着艦を戻した。出典候補は米海軍の War Damage Report(No.16 レキシントン・No.25 ヨークタウン)、Lundstrom『The First Team』",
     "deck": { "launchMinutes": 10, "recoverMinutes": 10 },
     "ordnance": {
       "notes": "艦への爆弾・魚雷(1機1発)。数値は仮置き(TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各攻撃の機数と命中、Lundstrom『The First Team』)。急降下爆撃・雷撃の命中は、対空砲火のない1万トンの艦に15%(ミッドウェーの米の急降下爆撃は、加賀に約30機で4〜5発、蒼龍に17機で3発ほどという要約から)。対空の力1につき照準の乱れ exp(−0.01)。爆弾の損害は 0.9 × 重さ(kg)^0.8 の浮力(250kg で約75、1000ポンドで約120)と火災 0.25。兵装中・発艦待ちの隊を載せた空母は、隊1つにつき火災が 0.15 増える(誘爆)。火災が 0.5 を超えた母艦は発着艦できない。飛行甲板は1隊ずつ、発艦・着艦に10分",
@@ -1350,7 +1352,7 @@
       "conningTowerMinutes": 8,
       "rudderJam": {"chance": 0.12, "minMinutes": 5, "maxMinutes": 30},
       "bowDamagePerHit": 0.12,
-      "fire": {"penetrating": 0.25, "nonPenetrating": 0.08, "superstructure": 0.35, "heMultiplier": 2, "step": 0.15, "structurePerMin": 0.003, "runawayAbove": 0.6, "runawayGrowthPerMin": 0.004, "carrierMultiplier": 3},
+      "fire": {"penetrating": 0.25, "nonPenetrating": 0.08, "superstructure": 0.35, "heMultiplier": 2, "step": 0.15, "structurePerMin": 0.003, "runawayAbove": 0.6, "runawayGrowthPerMin": 0.004, "carrierMultiplier": 3, "carrierHitMultiplier": 2}, "avgas": {"torpedoChance": 0.2, "bombChance": 0.03, "minMinutes": 30, "maxMinutes": 300, "fire": 0.7, "structure": 0.15}, "flightDeck": {"perHit": 0.35, "referenceKg": 250, "exponent": 0.5, "opsMax": 0.25, "repairPerMin": 0.004},
       "leak": {"perShell": 0.003, "perTorpedo": 0.008, "bowMultiplier": 1.5, "sternMultiplier": 1, "sizeExponent": 0.7, "referenceT": 10000},
       "damageControl": {"fireOutPerMin": 0.012, "leakSealPerMin": 0.08, "counterfloodPerMin": 0.004},
       "listPerFlood": 60,

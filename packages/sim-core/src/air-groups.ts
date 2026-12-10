@@ -113,10 +113,20 @@ export function baseOperational(u: Unit, units: readonly Unit[], ctx: SimContext
   if (!a) return false;
   if (a.baseId === undefined) return a.basePos !== undefined;
   const base = units.find((x) => x.id === a.baseId);
+  if (base && deckClosed(base, ctx)) return false;
+  return !!base && base.strength >= (ctx.rules.airGroups?.carrierOpsMinStrength ?? 0);
+}
+
+/**
+ * 母艦の甲板がしばらく使えない(火災が大きい・飛行甲板の穴をふさぎ終えていない)。戦力が残っていれば、時間がたてば戻る
+ */
+export function deckClosed(base: Unit, ctx: SimContext): boolean {
   const maxFire = ctx.rules.airGroups?.carrierOpsMaxFire;
   // 火災の大きい母艦は発着艦できない
-  if (base && maxFire !== undefined && (base.hull?.fire ?? base.shipDamage?.fire ?? 0) > maxFire) return false;
-  return !!base && base.strength >= (ctx.rules.airGroups?.carrierOpsMinStrength ?? 0);
+  if (maxFire !== undefined && (base.hull?.fire ?? base.shipDamage?.fire ?? 0) > maxFire) return true;
+  // 飛行甲板の穴(naval.damage.flightDeck)
+  const fd = ctx.rules.naval?.damage?.flightDeck;
+  return !!fd && (base.hull?.flightDeck ?? 0) > fd.opsMax;
 }
 
 /** 命令を確かめる(弾く理由。よければ null)。目標の敵は intel で探す */
@@ -310,7 +320,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
     // 帰る母艦が沈んだ・発着艦できなくなった:ほかの母艦へ
     if (isAirborne(u) && a.baseId !== undefined && !baseOperational(u, units, ctx)) {
       const alt = units
-        .filter((x) => x.side === u.side && x.strength >= r.carrierOpsMinStrength && ctx.toes.toes[x.toe]?.carrier && distance(x.pos, u.pos) <= spec.radiusM)
+        .filter((x) => x.side === u.side && x.strength >= r.carrierOpsMinStrength && ctx.toes.toes[x.toe]?.carrier && !deckClosed(x, ctx) && distance(x.pos, u.pos) <= spec.radiusM)
         .sort((p, q) => distance(p.pos, u.pos) - distance(q.pos, u.pos) || (p.id < q.id ? -1 : 1))[0];
       if (alt) a.baseId = alt.id;
     }
@@ -355,6 +365,15 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
     };
     if (a.status === "returning") {
       if (!base || !baseOperational(u, units, ctx)) {
+        // 母艦が浮いていて甲板がしばらく使えないだけなら、上で待つ(燃料の続く deckClosedHoldMinutes まで。過ぎれば不時着水)
+        const carrier = a.baseId !== undefined ? units.find((x) => x.id === a.baseId && x.strength > 0) : undefined;
+        const hold = r.deckClosedHoldMinutes;
+        if (base && carrier && hold !== undefined && deckClosed(carrier, ctx) && carrier.strength >= r.carrierOpsMinStrength) {
+          if (fly(base)) {
+            a.holdSec = (a.holdSec ?? 0) + dt;
+            if (a.holdSec <= hold * 60) continue;
+          } else continue;
+        }
         // 降りる所がない
         u.strength = 0;
         emit({ t: tEnd, unitId: u.id, type: "airLost", reason: "noBase" });
@@ -377,6 +396,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         const carrier = a.baseId !== undefined ? units.find((x) => x.id === a.baseId) : undefined;
         if (r.deck && carrier) carrier.deckBusySec = (carrier.deckBusySec ?? 0) + r.deck.recoverMinutes * 60;
         delete a.delivered;
+        delete a.holdSec;
         delete a.struck;
         delete a.diverted;
         delete a.untilSec;

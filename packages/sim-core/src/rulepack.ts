@@ -1657,6 +1657,11 @@ export const AirGroupRulesSchema = z.object({
   /** 母艦の火災がこれを超えると発着艦できない(1隻ずつの艦の火災。省略は火災で止めない) */
   carrierOpsMaxFire: z.number().min(0).max(1).optional(),
   /**
+   * 帰ってきた隊の母艦の甲板がしばらく使えない(火災・飛行甲板の穴)とき、上で待てる分(燃料の残り)。過ぎれば不時着水して失う。
+   * 省略は待たない(すぐ失う。前の決まり)。ユーザー判断 2026-12-10
+   */
+  deckClosedHoldMinutes: z.number().min(0).optional(),
+  /**
    * 飛行甲板:空母は1度に1隊ずつ発艦・着艦する。launchMinutes・recoverMinutes は1隊あたりの時間(甲板に並べて飛ばす・降ろして格納する)。
    * 命令を受けた隊は、甲板が空くまで発艦の準備(spotting)で待つ。省略すると、すぐに飛び立ち・降りる
    */
