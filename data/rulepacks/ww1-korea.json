@@ -1230,7 +1230,7 @@
       "transport": {"maxSortiesPerDay": 1, "turnaroundMinutes": 120, "flightSize": 9, "stationMinutes": 10, "missions": ["airlift"]}
     },
     "requests": {"preplanLeadTurns": 2},
-    "flightNotes": "2026-12-10 対空砲火の飽和(ユーザー判断):師団の対空砲兵・軍団の重高射砲を足すと攻撃の地点のまわりの対空の力が1〜4から20〜57に増え、攻撃機の1出撃あたりの対空の損耗が5〜43%に跳ねた。合計 F を 5 × (1 − e^(−F/5)) に直し(厚い所でも 5 まで)、物差しは 0.08 → 0.025(足す前から攻撃機の対空の損耗が3〜5%と史実の1〜2%より高かったので、全体を下げた。プロホロフカの独は1出撃あたり対空1.4〜1.5%で前に合わせた値のまま)。docs/research/divisional-troops.md の2.3。AIR9 の1回目:空戦の物差し airCombatScale 0.004・対空砲 flakScale 0.08。プロホロフカ12日の独第8航空軍団の損耗(654出撃で19機、うち攻撃機の11機は対空砲)に、AI 同士の1出撃あたりの損耗率(独2.6%・うち対空砲59%)を寄せた。docs/air-design.md",
+    "flightNotes": "2026-12-10 空戦(ユーザー判断):迎え撃つ戦闘機が攻撃の編隊をほとんど落とせなかった(近くのすべての編隊に力を散らし、攻撃機に向くのは1割ほど。試験の場面で戦闘機16機の迎撃で落ちる攻撃機が0)。迎撃は追う編隊とその護衛にだけ撃ちかかり、攻撃・偵察・空輸の機を撃つときは vsBomberMultiplier 4 倍。8倍は迎撃された攻撃機が約12%落ちて史実の無護衛の攻撃隊に近いが、クルスク南部の独の損耗が1出撃あたり4〜6%と史実(独1%台・ソがずっと多い)から離れたので4倍(プロホロフカの独は1.8〜2.5%で前に合わせた2.6%のまま)。docs/air-design.md の末尾。対空砲火の飽和(ユーザー判断):師団の対空砲兵・軍団の重高射砲を足すと攻撃の地点のまわりの対空の力が1〜4から20〜57に増え、攻撃機の1出撃あたりの対空の損耗が5〜43%に跳ねた。合計 F を 5 × (1 − e^(−F/5)) に直し(厚い所でも 5 まで)、物差しは 0.08 → 0.025(足す前から攻撃機の対空の損耗が3〜5%と史実の1〜2%より高かったので、全体を下げた。プロホロフカの独は1出撃あたり対空1.4〜1.5%で前に合わせた値のまま)。docs/research/divisional-troops.md の2.3。AIR9 の1回目:空戦の物差し airCombatScale 0.004・対空砲 flakScale 0.08。プロホロフカ12日の独第8航空軍団の損耗(654出撃で19機、うち攻撃機の11機は対空砲)に、AI 同士の1出撃あたりの損耗率(独2.6%・うち対空砲59%)を寄せた。docs/air-design.md",
     "effectsNotes": "AIR4 の効果は仮置き:写真の判読の遅れ(2時間)・戦果の誇張(1.5〜3倍)。味方撃ち・誤認・前線の印はユーザー判断で外した。誇張の幅は TODO(要裏取り):戦闘爆撃機の戦車撃破の報告と戦後の現地調査の照合(1944年ノルマンディーの英作戦研究班 ORS の報告など)",
     "effects": {"photoDelayMinutes": 120, "claimInflation": {"min": 1.5, "max": 3}, "strikeScale": 3, "moraleMultiplier": 3, "pin": {"minutes": 30, "speedMultiplier": 0.5}},
     "strikeNotes": "2026-11 に史実の物差しで合わせ直した(ユーザー判断)。(1)出撃の頻度:XIX 戦術航空軍団は1944年8月に戦闘爆撃機で12,292回(5〜9個群、1個群75機として1機1日約0.8〜1.2回。悪天候の日も含む)、戦闘機群は1日に最大5回の任務。前はゲームで攻撃機1機が1日に約2.5〜4回出撃していたので、役割の maxSortiesPerDay(戦闘爆撃機・急降下爆撃機・襲撃機1.5、爆撃機1、戦闘機・偵察機2、輸送機1)を効かせた。(2)戦果:モルタン(1944年8月7〜10日)は8月7日だけで英第83航空群294回・米第9戦術航空軍団200回出撃し、操縦士は戦車252両を報告したが、英作戦研究班の現地調査で航空の撃破と確かめられたのは9両(失われた46両のうち。ロケット7・爆弾2)。乗員が戦車を捨てた士気の効き目の方が大きかった。前は6機の編隊で当たった部隊の約2〜3%(戦車大隊なら約5回の出撃で1両)と10倍以上強かったので、strikeScale 10 → 3(約0.6〜0.9%。捨てられた・損傷した車両も戦力に数える分、撃破の数より大きめ)、士気の打撃 moraleMultiplier 2 → 3、足止め 20分 → 30分にした。残りの課題 TODO(要裏取り):1個群の機数と稼働率(XIX TAC の月報)、ドイツ空軍・ソ連空軍の1機あたりの出撃数。出典は検索の要約(EUCMH『XIX TAC 12,000 sorties 1944』、RAF『Air Power Review』vol.8、Wikipedia『Hawker Typhoon』、Copp『Montgomery’s Scientists』の孫引き)",
@@ -1241,7 +1241,7 @@
     "flyingDayMinutes": 720,
     "range": {"fullStationShare": 0.7, "minStationShare": 0.25},
     "forecast": {"leadTurns": 9, "errorPerTurn": 0.04, "maxError": 0.35},
-    "flight": {"interceptRadiusM": 8000, "airCombatScale": 0.004, "strikeMinutes": 5, "strikeRadiusM": 600, "flakRadiusM": 2500, "flakScale": 0.025, "flakSaturation": 5, "abortChance": 0.15, "combatMinutes": 5, "sightM": 15000, "visionM": 6000, "airliftPayloadT": 2, "warningMinutes": 15}
+    "flight": {"interceptRadiusM": 8000, "airCombatScale": 0.004, "strikeMinutes": 5, "strikeRadiusM": 600, "flakRadiusM": 2500, "flakScale": 0.025, "flakSaturation": 5, "vsBomberMultiplier": 4, "abortChance": 0.15, "combatMinutes": 5, "sightM": 15000, "visionM": 6000, "airliftPayloadT": 2, "warningMinutes": 15}
   },
   "airGroups": {
     "notes": "盤上の航空隊(空母・飛行場から出る戦闘機・攻撃機・索敵機)。数値はすべてゲームの設計による仮置き(TODO(要裏取り):出典候補は Lundstrom『The First Team』の空戦の損害、Parshall & Tully『Shattered Sword』の発艦・収容・積み直しの時間)。攻撃は10分、帰ってから再発進まで90分(収容・給油・兵装の積み直し)。空戦は8km、対空射撃は5km 以内。母艦は戦力6割を下回ると発着艦できない(飛行甲板の損傷)",

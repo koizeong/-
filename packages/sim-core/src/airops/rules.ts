@@ -66,6 +66,11 @@ export const AirOpsRulesSchema = z.object({
        * 少ないうちはほぼ比例、厚い所では S に近づく(撃てる砲は限られ、編隊は避けて飛ぶ)。書かなければ比例のまま
        */
       flakSaturation: z.number().positive().optional(),
+      /**
+       * 戦闘機の仕事でない編隊(攻撃・偵察・空輸)を戦闘機が撃つときの倍率(ユーザー判断 2026-12-10)。
+       * 爆弾を抱えた機・編隊を組んだ機は避けられず、戦闘機は後ろから何度も撃てる。書かなければ1
+       */
+      vsBomberMultiplier: z.number().min(0).optional(),
       abortChance: z.number().min(0).max(1),
       /** 1回の出撃で空戦できる分(弾と燃料の限り) */
       combatMinutes: z.number().positive().default(5),

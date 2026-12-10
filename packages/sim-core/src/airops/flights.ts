@@ -386,6 +386,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
   }
   // 4:空戦(戦闘機の仕事の編隊は、近くの敵の編隊に襲いかかる。襲われた側も撃ち返す)
   const losses = new Map<string, number>();
+  // うち対空砲の分(落ちた機の原因を、空戦と対空砲の大きいほうにする)
+  const flakLosses = new Map<string, number>();
   // 誰が落としたか(実際に落ちた機を、撃った編隊に割り振って戦果にする)
   const shooters = new Map<string, Map<string, number>>();
   const credit = (target: string, by: string, amount: number) => {
@@ -398,7 +400,10 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
   for (const f of all) {
     if (f.aircraft <= 0 || !FIGHTER_WORK.includes(f.mission) || f.phase === "outbound" || (f.combatSec ?? 0) >= r.combatMinutes * 60) continue;
     const toe = ctx.toes.toes[f.toe]!;
-    const enemy = all.filter((e) => e.side !== f.side && e.aircraft > 0 && distance(e.pos, f.pos) <= r.interceptRadiusM);
+    const near = all.filter((e) => e.side !== f.side && e.aircraft > 0 && distance(e.pos, f.pos) <= r.interceptRadiusM);
+    // 迎撃の編隊は、追う編隊とその護衛にだけ襲いかかる(追う編隊が近くにいるとき。ほかの編隊との乱戦に力を散らさない)
+    const prey = f.mission === "intercept" && f.chase ? near.filter((e) => e.id === f.chase || e.escortOf === f.chase) : [];
+    const enemy = prey.some((e) => e.id === f.chase) ? prey : near;
     if (enemy.length === 0) continue;
     f.combatSec = (f.combatSec ?? 0) + dt;
     const sq = ctx.scenario.airForces.find((x) => x.id === f.force)?.squadrons.find((s) => s.id === f.squadron);
@@ -411,7 +416,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     const totalWeight = enemy.reduce((t, e) => t + weight(e), 0);
     for (const e of enemy) {
       const eToe = ctx.toes.toes[e.toe]!;
-      const lost = (((power * weight(e)) / Math.max(1e-9, totalWeight)) * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(eToe);
+      const vs = FIGHTER_WORK.includes(e.mission) ? 1 : (r.vsBomberMultiplier ?? 1);
+      const lost = (((power * weight(e)) / Math.max(1e-9, totalWeight)) * vs * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(eToe);
       losses.set(e.id, (losses.get(e.id) ?? 0) + lost);
       credit(e.id, f.id, lost);
       // 襲われた側も撃ち返す(攻撃機の旋回機銃・戦闘機どうし)
@@ -484,7 +490,11 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     // 対空砲:攻撃している間、まわりの敵の対空の力に撃たれる
     const flakSum = units.filter((u) => u.side !== f.side && u.strength > 0 && distance(u.pos, f.station) <= r.flakRadiusM).reduce((s, u) => s + antiAirOf(u, ctx), 0);
     const flak = saturatedFlak(flakSum, r.flakSaturation);
-    if (flak > 0) losses.set(f.id, (losses.get(f.id) ?? 0) + (flak * r.flakScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe));
+    if (flak > 0) {
+      const l = (flak * r.flakScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe);
+      losses.set(f.id, (losses.get(f.id) ?? 0) + l);
+      flakLosses.set(f.id, (flakLosses.get(f.id) ?? 0) + l);
+    }
     // 攻撃:範囲の敵の部隊(味方撃ちは表さない。ユーザー判断)
     const fire = flightStrike(f, toe, units, ctx, rng, force, minutes);
     for (const x of fire) {
@@ -515,7 +525,7 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     const sq = airOps[f.force]!.squadrons[f.squadron]!;
     sq.aircraft = Math.max(0, sq.aircraft - lost);
     sq.lost += lost;
-    out.events.push({ side: f.side, type: "airLoss", flight: f.id, lost, cause: FIGHTER_WORK.some((m) => m === f.mission) || !f.strikeFromSec ? "airCombat" : "flak" });
+    out.events.push({ side: f.side, type: "airLoss", flight: f.id, lost, cause: (flakLosses.get(f.id) ?? 0) * 2 > l ? "flak" : "airCombat" });
   }
   // 7:帰り着いた・全機を失った編隊を消す。帰り着いた編隊は戦果を報告し(誇張する)、写真を判読に回し、基地へ戻って積み直す(行き + 積み直しの分は出せない)
   for (const force of forces) {

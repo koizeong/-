@@ -209,21 +209,43 @@ describe("盤上の飛行", () => {
   });
 
   it("期待挙動:敵の戦闘機は見えた攻撃の編隊を自動で迎え撃ち、攻撃の編隊は機を失う。失った機は飛行隊から減る", () => {
-    // 空戦の物差しは試験の値(ルールパックの値は小さく、16機の迎撃でも落ちる機が確率で0になる。対空砲火の物差しを下げた 2026-12-10 から)
-    const hard = (sc: LoadedScenario) => {
-      const air = sc.ctx.rules.airOps!;
-      return { ...sc.ctx, rules: { ...sc.ctx.rules, airOps: { ...air, flight: { ...air.flight, airCombatScale: air.flight.airCombatScale * 10 } } } };
-    };
     const q = strikeVsFighters(0);
     const h = strikeVsFighters(16);
-    const quiet = run(q, 4, hard(q));
-    const hot = run(h, 4, hard(h));
+    const quiet = run(q, 4);
+    const hot = run(h, 4);
     const [, b] = strikeVsFighters(0).def.sides.map((x) => x.id);
     expect(hot.events.some((e) => e.side === b && e.type === "airScramble")).toBe(true);
     expect(quiet.events.some((e) => e.type === "airScramble")).toBe(false);
     const fb = (s: typeof quiet.s) => Object.values(s.airOps!).find((f) => f.squadrons["fb"])!.squadrons["fb"]!;
     expect(fb(hot.s).lost).toBeGreaterThan(fb(quiet.s).lost);
     expect(fb(hot.s).aircraft).toBe(16 - fb(hot.s).lost);
+  });
+
+  it("期待挙動:護衛のない攻撃の編隊は、迎え撃つ戦闘機より多くの機を失う(戦闘機は攻撃機を撃ちやすい vsBomberMultiplier)", () => {
+    const tally = (v: number) => {
+      const t = { strike: 0, fighter: 0 };
+      for (let seed = 1; seed <= 4; seed++) {
+        const sc = strikeVsFighters(16);
+        const air = sc.ctx.rules.airOps!;
+        const ctx = { ...sc.ctx, rules: { ...sc.ctx.rules, airOps: { ...air, flight: { ...air.flight, vsBomberMultiplier: v } } } };
+        const [a, b] = sc.def.sides.map((x) => x.id) as [string, string];
+        let s = sc.start(seed);
+        for (let k = 0; k < 4; k++) {
+          const r = resolveTurn(s, [], ctx, k < 3 ? [req(a, { kind: "onCall", target: enemyPos(s, b) })] : []);
+          for (const e of r.hqEvents as { side: string; type: string; lost?: number }[]) {
+            if (e.type !== "airLoss") continue;
+            if (e.side === a) t.strike += e.lost ?? 0;
+            else t.fighter += e.lost ?? 0;
+          }
+          s = r.state;
+        }
+      }
+      return t;
+    };
+    const ruled = tally(load().ctx.rules.airOps!.flight.vsBomberMultiplier ?? 1);
+    const flat = tally(1);
+    expect(ruled.strike).toBeGreaterThan(ruled.fighter);
+    expect(ruled.strike).toBeGreaterThan(flat.strike);
   });
 
   it("霧のフィルタ:敵の編隊は、地上の部隊・自陣営の編隊から見える距離の内だけ見える", () => {
