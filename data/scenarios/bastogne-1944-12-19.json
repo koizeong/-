@@ -615,6 +615,27 @@
       "name": "第10機甲師団 騎兵偵察大隊"
     },
     {
+      "id": "us-10ad-ccb-div-aa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 15625.0,
+      "y": 14125.0,
+      "facing": 30,
+      "formation": "deployed",
+      "name": "第10機甲師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "us-101abn-div-rec",
+      "side": "us",
+      "toe": "us-ab-recon-plt-1944",
+      "x": 13625.0,
+      "y": 11875.0,
+      "facing": 90,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第101空挺師団 師団偵察小隊"
+    },
+    {
       "id": "de-2pz-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1944",
@@ -635,6 +656,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第2装甲師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-2pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 20625.0,
+      "y": 22125.0,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2装甲師団 混成高射砲大隊"
     },
     {
       "id": "de-lehr-div-eng",
@@ -659,6 +691,17 @@
       "name": "装甲教導師団 装甲偵察大隊"
     },
     {
+      "id": "de-lehr-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 21875.0,
+      "y": 13125.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "装甲教導師団 混成高射砲大隊"
+    },
+    {
       "id": "de-26vgd-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1944",
@@ -677,6 +720,16 @@
       "facing": 290,
       "formation": "column",
       "name": "第26国民擲弾兵師団 フュージリア大隊"
+    },
+    {
+      "id": "de-26vgd-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 24125.0,
+      "y": 11625.0,
+      "facing": 290,
+      "formation": "column",
+      "name": "第26国民擲弾兵師団 高射機関砲中隊"
     }
   ],
   "depots": [
@@ -714,7 +767,8 @@
         "us-705-td",
         "us-101-divarty",
         "us-326-aeb",
-        "us-81-aaat"
+        "us-81-aaat",
+        "us-101abn-div-rec"
       ]
     },
     "us-10ad-ccb": {
@@ -726,7 +780,8 @@
         "us-team-ohara",
         "us-420-afab",
         "us-10ad-ccb-div-eng",
-        "us-10ad-ccb-div-rec"
+        "us-10ad-ccb-div-rec",
+        "us-10ad-ccb-div-aa"
       ]
     },
     "us-viii-arty": {
@@ -757,7 +812,8 @@
         "de-2pz-kg-north",
         "de-2pz-pgr",
         "de-2pz-div-eng",
-        "de-2pz-div-rec"
+        "de-2pz-div-rec",
+        "de-2pz-div-aa"
       ]
     },
     "de-lehr": {
@@ -768,7 +824,8 @@
         "de-lehr-902",
         "de-lehr-130",
         "de-lehr-div-eng",
-        "de-lehr-div-rec"
+        "de-lehr-div-rec",
+        "de-lehr-div-aa"
       ]
     },
     "de-26vgd": {
@@ -779,7 +836,8 @@
         "de-26vgd-77",
         "de-26vgd-art",
         "de-26vgd-div-eng",
-        "de-26vgd-div-rec"
+        "de-26vgd-div-rec",
+        "de-26vgd-div-aa"
       ]
     }
   },
@@ -821,12 +879,17 @@
         "de-26vgd-art": "artillery_group",
         "us-10ad-ccb-div-eng": "engineer_battalion",
         "us-10ad-ccb-div-rec": "recon_squadron",
+        "us-10ad-ccb-div-aa": "aa_battalion",
+        "us-101abn-div-rec": "recon_squadron",
         "de-2pz-div-eng": "engineer_battalion",
         "de-2pz-div-rec": "recon_squadron",
+        "de-2pz-div-aa": "aa_battalion",
         "de-lehr-div-eng": "engineer_battalion",
         "de-lehr-div-rec": "recon_squadron",
+        "de-lehr-div-aa": "aa_battalion",
         "de-26vgd-div-eng": "engineer_battalion",
-        "de-26vgd-div-rec": "recon_squadron"
+        "de-26vgd-div-rec": "recon_squadron",
+        "de-26vgd-div-aa": "aa_battalion"
       }
     },
     "generic": {
@@ -856,12 +919,17 @@
         "de-26vgd-art": "artillery_group",
         "us-10ad-ccb-div-eng": "engineer_battalion",
         "us-10ad-ccb-div-rec": "recon_squadron",
+        "us-10ad-ccb-div-aa": "aa_battalion",
+        "us-101abn-div-rec": "recon_squadron",
         "de-2pz-div-eng": "engineer_battalion",
         "de-2pz-div-rec": "recon_squadron",
+        "de-2pz-div-aa": "aa_battalion",
         "de-lehr-div-eng": "engineer_battalion",
         "de-lehr-div-rec": "recon_squadron",
+        "de-lehr-div-aa": "aa_battalion",
         "de-26vgd-div-eng": "engineer_battalion",
-        "de-26vgd-div-rec": "recon_squadron"
+        "de-26vgd-div-rec": "recon_squadron",
+        "de-26vgd-div-aa": "aa_battalion"
       }
     }
   },

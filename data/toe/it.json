@@ -17,11 +17,11 @@
         {
           "name": "連隊本部・本部中隊",
           "count": 1,
-          "personnel": 150,
+          "personnel": 120,
           "equipment": [
             {
               "item": "it-carcano",
-              "count": 130
+              "count": 103
             }
           ],
           "group": "連隊本部"
@@ -111,6 +111,36 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊",
+          "count": 1,
+          "personnel": 35,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 32
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "偵察小隊(自転車)",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 27
+            },
+            {
+              "item": "it-breda30",
+              "count": 1
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "bicycle"
         }
       ],
       "symbol": {
@@ -434,6 +464,52 @@
       ],
       "symbol": {
         "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "it-aa-bty-1940": {
+      "name": "20mm 対空砲中隊(伊1940〜43)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 7.95,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 15
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "20mm 対空砲中隊",
+          "count": 2,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 30
+            },
+            {
+              "item": "it-breda20",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
         "modifiers": []
       }
     }

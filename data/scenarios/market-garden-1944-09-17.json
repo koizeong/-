@@ -1108,6 +1108,18 @@
       },
       {
         "side": "de",
+        "x": 125,
+        "y": 13375,
+        "facing": 90,
+        "turn": 9,
+        "id": "de-59id-div-aa",
+        "toe": "de-fla-kp-1940",
+        "formation": "column",
+        "name": "第59歩兵師団 高射機関砲中隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
         "x": 47875,
         "y": 60625,
         "facing": 240,
@@ -1128,6 +1140,18 @@
         "toe": "de-pz-aa-1944",
         "formation": "column",
         "name": "第10SS装甲師団 装甲偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "de",
+        "x": 47875,
+        "y": 60625,
+        "facing": 240,
+        "turn": 11,
+        "id": "de-10ss-div-aa",
+        "toe": "de-flak-abt-1944",
+        "formation": "column",
+        "name": "第10SS装甲師団 混成高射砲大隊",
         "training": "veteran"
       }
     ],
@@ -1287,11 +1311,27 @@
         "training": "elite"
       },
       {
+        "id": "al-101ab-div-rec",
+        "side": "al",
+        "toe": "us-ab-recon-plt-1944",
+        "availableFromTurn": 1,
+        "name": "第101空挺師団 師団偵察小隊",
+        "training": "elite"
+      },
+      {
         "id": "al-82ab-div-eng",
         "side": "al",
         "toe": "us-ab-eng-bn-1944",
         "availableFromTurn": 1,
         "name": "第82空挺師団 空挺工兵大隊",
+        "training": "elite"
+      },
+      {
+        "id": "al-82ab-div-rec",
+        "side": "al",
+        "toe": "us-ab-recon-plt-1944",
+        "availableFromTurn": 1,
+        "name": "第82空挺師団 師団偵察小隊",
         "training": "elite"
       },
       {
@@ -1562,6 +1602,17 @@
       "name": "第406師団 フュージリア大隊"
     },
     {
+      "id": "de-406-a-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 46375.0,
+      "y": 41125.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第406師団 高射機関砲中隊"
+    },
+    {
       "id": "de-9ss-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1944",
@@ -1571,6 +1622,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第9SS装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-9ss-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 39125.0,
+      "y": 68625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第9SS装甲師団 混成高射砲大隊"
     },
     {
       "id": "al-xxx-gdsarty-div-eng",
@@ -1591,6 +1653,16 @@
       "facing": 0,
       "formation": "column",
       "name": "近衛機甲師団 機甲車連隊"
+    },
+    {
+      "id": "al-xxx-gdsarty-div-aa",
+      "side": "al",
+      "toe": "uk-laa-regt-1944",
+      "x": 6875.0,
+      "y": 375.0,
+      "facing": 0,
+      "formation": "column",
+      "name": "近衛機甲師団 軽対空砲連隊"
     }
   ],
   "depots": [
@@ -1654,7 +1726,8 @@
         "al-101-327",
         "al-101-arty",
         "al-101-gfab",
-        "al-101ab-div-eng"
+        "al-101ab-div-eng",
+        "al-101ab-div-rec"
       ]
     },
     "al-82ab": {
@@ -1668,7 +1741,8 @@
         "al-82-376",
         "al-82-arty",
         "al-82-80aaat",
-        "al-82ab-div-eng"
+        "al-82ab-div-eng",
+        "al-82ab-div-rec"
       ]
     },
     "al-1ab": {
@@ -1701,7 +1775,8 @@
         "al-43-214",
         "al-43-130",
         "al-xxx-gdsarty-div-eng",
-        "al-xxx-gdsarty-div-rec"
+        "al-xxx-gdsarty-div-rec",
+        "al-xxx-gdsarty-div-aa"
       ]
     },
     "de-b": {
@@ -1730,7 +1805,8 @@
         "de-59-1035",
         "de-59-1036",
         "de-59id-div-eng",
-        "de-59id-div-rec"
+        "de-59id-div-rec",
+        "de-59id-div-aa"
       ]
     },
     "de-107pzb": {
@@ -1752,7 +1828,8 @@
         "de-feldt-arty",
         "de-feldt-fj",
         "de-406-a-div-eng",
-        "de-406-a-div-rec"
+        "de-406-a-div-rec",
+        "de-406-a-div-aa"
       ]
     },
     "de-iiss": {
@@ -1771,7 +1848,8 @@
         "de-10ss-pz",
         "de-10ss-arty",
         "de-10ss-div-eng",
-        "de-10ss-div-rec"
+        "de-10ss-div-rec",
+        "de-10ss-div-aa"
       ]
     },
     "de-nijmegen": {
@@ -1794,7 +1872,8 @@
         "de-9ss-arty",
         "de-9ss-harder",
         "de-280stug",
-        "de-9ss-div-eng"
+        "de-9ss-div-eng",
+        "de-9ss-div-aa"
       ]
     },
     "de-arnhem": {
@@ -2134,15 +2213,22 @@
         "al-1ab-4pb": "airborne_regiment",
         "de-406-a-div-eng": "engineer_battalion",
         "de-406-a-div-rec": "recon_squadron",
+        "de-406-a-div-aa": "aa_battalion",
         "de-9ss-div-eng": "engineer_battalion",
+        "de-9ss-div-aa": "aa_battalion",
         "al-xxx-gdsarty-div-eng": "engineer_battalion",
         "al-xxx-gdsarty-div-rec": "recon_squadron",
+        "al-xxx-gdsarty-div-aa": "aa_battalion",
         "de-59id-div-eng": "engineer_battalion",
         "de-59id-div-rec": "recon_squadron",
+        "de-59id-div-aa": "aa_battalion",
         "de-10ss-div-eng": "engineer_battalion",
         "de-10ss-div-rec": "recon_squadron",
+        "de-10ss-div-aa": "aa_battalion",
         "al-101ab-div-eng": "engineer_battalion",
+        "al-101ab-div-rec": "recon_squadron",
         "al-82ab-div-eng": "engineer_battalion",
+        "al-82ab-div-rec": "recon_squadron",
         "al-1ab-div-eng": "engineer_battalion"
       }
     }

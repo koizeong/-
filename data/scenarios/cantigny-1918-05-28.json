@@ -327,6 +327,16 @@
       "name": "第1師団 工兵連隊"
     },
     {
+      "id": "us-1id-div-rec",
+      "side": "us",
+      "toe": "us-mtd-recon-1918",
+      "x": 375.0,
+      "y": 4625.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第1師団 師団の騎乗偵察隊"
+    },
+    {
       "id": "de-82rd-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1918",
@@ -377,7 +387,8 @@
         "fr-5-btn-chars",
         "us-1-fa-a",
         "us-1-fa-b",
-        "us-1id-div-eng"
+        "us-1id-div-eng",
+        "us-1id-div-rec"
       ]
     },
     "de-82rd": {

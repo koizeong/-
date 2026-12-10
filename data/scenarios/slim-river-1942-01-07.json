@@ -516,6 +516,16 @@
       "name": "第11インド師団 師団騎兵・偵察連隊"
     },
     {
+      "id": "uk-11div-div-aa",
+      "side": "uk",
+      "toe": "uk-laa-regt-1941",
+      "x": 6875.0,
+      "y": 8125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第11インド師団 軽対空砲連隊"
+    },
+    {
       "id": "jp-5div-div-eng",
       "side": "jp",
       "toe": "jp-eng-regt-1941",
@@ -536,6 +546,17 @@
       "formation": "column",
       "training": "veteran",
       "name": "第5師団 捜索連隊"
+    },
+    {
+      "id": "jp-5div-div-aa",
+      "side": "jp",
+      "toe": "jp-aa-1941",
+      "x": 2625.0,
+      "y": 18625.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第5師団 野戦機関砲隊"
     }
   ],
   "depots": [
@@ -561,7 +582,8 @@
       "units": [
         "jp-arty",
         "jp-5div-div-eng",
-        "jp-5div-div-rec"
+        "jp-5div-div-rec",
+        "jp-5div-div-aa"
       ]
     },
     "jp-ando": {
@@ -581,7 +603,8 @@
         "uk-137-fd",
         "uk-155-fd",
         "uk-11div-div-eng",
-        "uk-11div-div-rec"
+        "uk-11div-div-rec",
+        "uk-11div-div-aa"
       ]
     },
     "uk-12bde": {
@@ -630,8 +653,10 @@
         "jp-arty": "artillery_battalion",
         "uk-11div-div-eng": "engineer_battalion",
         "uk-11div-div-rec": "recon_squadron",
+        "uk-11div-div-aa": "aa_battalion",
         "jp-5div-div-eng": "engineer_battalion",
-        "jp-5div-div-rec": "recon_squadron"
+        "jp-5div-div-rec": "recon_squadron",
+        "jp-5div-div-aa": "aa_battalion"
       }
     }
   },

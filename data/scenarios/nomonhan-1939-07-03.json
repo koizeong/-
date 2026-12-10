@@ -802,6 +802,17 @@
       "name": "第23師団 捜索連隊"
     },
     {
+      "id": "jp-kob-div-aa",
+      "side": "jp",
+      "toe": "jp-aa-1941",
+      "x": 16200.0,
+      "y": 24600.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第23師団 野戦機関砲隊"
+    },
+    {
       "id": "su-36d-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1941",
@@ -822,6 +833,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第36自動車化狙撃兵師団 偵察大隊"
+    },
+    {
+      "id": "su-36d-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 15800.0,
+      "y": 13000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第36自動車化狙撃兵師団 高射砲大隊"
     }
   ],
   "depots": [
@@ -867,7 +889,8 @@
         "jp-23d-72i",
         "jp-7d-26i",
         "jp-kob-div-eng",
-        "jp-kob-div-rec"
+        "jp-kob-div-rec",
+        "jp-kob-div-aa"
       ]
     },
     "jp-yas": {
@@ -898,7 +921,8 @@
         "su-36d-24",
         "su-36d-art",
         "su-36d-div-eng",
-        "su-36d-div-rec"
+        "su-36d-div-rec",
+        "su-36d-div-aa"
       ]
     },
     "su-11tb": {

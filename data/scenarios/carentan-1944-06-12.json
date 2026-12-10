@@ -372,6 +372,17 @@
         "name": "第17SS装甲擲弾兵師団 装甲偵察大隊"
       },
       {
+        "turn": 22,
+        "side": "de",
+        "x": 4625,
+        "y": 125,
+        "facing": 30,
+        "id": "de-17ss-div-aa",
+        "toe": "de-flak-abt-1944",
+        "formation": "column",
+        "name": "第17SS装甲擲弾兵師団 混成高射砲大隊"
+      },
+      {
         "turn": 31,
         "side": "us",
         "x": 15875,
@@ -393,6 +404,18 @@
         "toe": "us-cav-recon-sqdn-1944",
         "formation": "column",
         "name": "第2機甲師団 騎兵偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 31,
+        "side": "us",
+        "x": 15875,
+        "y": 6875,
+        "facing": 270,
+        "id": "us-2ad-div-aa",
+        "toe": "us-aaa-aw-bn-1944",
+        "formation": "column",
+        "name": "第2機甲師団 自動火器対空砲大隊",
         "training": "veteran"
       }
     ],
@@ -494,6 +517,16 @@
       "facing": 180,
       "formation": "deployed",
       "name": "第101空挺師団 空挺工兵大隊"
+    },
+    {
+      "id": "us-101abn-div-rec",
+      "side": "us",
+      "toe": "us-ab-recon-plt-1944",
+      "x": 8125.0,
+      "y": 9875.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第101空挺師団 師団偵察小隊"
     }
   ],
   "depots": [
@@ -546,10 +579,13 @@
         "de-17ss-stug": "assault_gun_battalion",
         "us-2ad-cca": "armor_combat_command",
         "us-101abn-div-eng": "engineer_battalion",
+        "us-101abn-div-rec": "recon_squadron",
         "de-17ss-div-eng": "engineer_battalion",
         "de-17ss-div-rec": "recon_squadron",
+        "de-17ss-div-aa": "aa_battalion",
         "us-2ad-div-eng": "engineer_battalion",
-        "us-2ad-div-rec": "recon_squadron"
+        "us-2ad-div-rec": "recon_squadron",
+        "us-2ad-div-aa": "aa_battalion"
       }
     },
     "generic": {
@@ -566,10 +602,13 @@
         "de-17ss-stug": "assault_gun_battalion",
         "us-2ad-cca": "armor_combat_command",
         "us-101abn-div-eng": "engineer_battalion",
+        "us-101abn-div-rec": "recon_squadron",
         "de-17ss-div-eng": "engineer_battalion",
         "de-17ss-div-rec": "recon_squadron",
+        "de-17ss-div-aa": "aa_battalion",
         "us-2ad-div-eng": "engineer_battalion",
-        "us-2ad-div-rec": "recon_squadron"
+        "us-2ad-div-rec": "recon_squadron",
+        "us-2ad-div-aa": "aa_battalion"
       }
     }
   },
@@ -588,7 +627,8 @@
         "us-501-pir",
         "us-327-gir",
         "us-101-divarty",
-        "us-101abn-div-eng"
+        "us-101abn-div-eng",
+        "us-101abn-div-rec"
       ]
     },
     "de-17ss": {
@@ -598,7 +638,8 @@
         "de-17ss-37",
         "de-17ss-stug",
         "de-17ss-div-eng",
-        "de-17ss-div-rec"
+        "de-17ss-div-rec",
+        "de-17ss-div-aa"
       ]
     },
     "de-lxxxiv": {
@@ -614,7 +655,8 @@
       "units": [
         "us-2ad-cca",
         "us-2ad-div-eng",
-        "us-2ad-div-rec"
+        "us-2ad-div-rec",
+        "us-2ad-div-aa"
       ]
     }
   },

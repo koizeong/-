@@ -938,6 +938,18 @@
       },
       {
         "side": "su",
+        "x": 25000,
+        "y": 57800,
+        "facing": 180,
+        "turn": 20,
+        "id": "su-31tc-a-div-aa",
+        "toe": "su-aa-regt-1943",
+        "formation": "column",
+        "name": "第31戦車軍団 高射砲連隊",
+        "training": "green"
+      },
+      {
+        "side": "su",
         "x": 41000,
         "y": 57800,
         "facing": 180,
@@ -962,6 +974,18 @@
       },
       {
         "side": "su",
+        "x": 41000,
+        "y": 57800,
+        "facing": 180,
+        "turn": 20,
+        "id": "su-5gtc-div-aa",
+        "toe": "su-aa-regt-1943",
+        "formation": "column",
+        "name": "第5親衛戦車軍団 高射砲連隊",
+        "training": "regular"
+      },
+      {
+        "side": "su",
         "x": 63800,
         "y": 19000,
         "facing": 270,
@@ -982,6 +1006,18 @@
         "toe": "su-recon-coy-1942",
         "formation": "column",
         "name": "第15親衛狙撃兵師団 偵察中隊",
+        "training": "regular"
+      },
+      {
+        "side": "su",
+        "x": 63800,
+        "y": 19000,
+        "facing": 270,
+        "turn": 24,
+        "id": "su-15g-div-aa",
+        "toe": "su-aa-bn-1941",
+        "formation": "column",
+        "name": "第15親衛狙撃兵師団 高射砲大隊",
         "training": "regular"
       }
     ],
@@ -2118,6 +2154,17 @@
       "name": "グロースドイッチュラント師団 偵察大隊"
     },
     {
+      "id": "de-gd-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 8600.0,
+      "y": 18600.0,
+      "facing": 15,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "グロースドイッチュラント師団 混成高射砲大隊"
+    },
+    {
       "id": "de-3pz-pz-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2138,6 +2185,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第3装甲師団 偵察大隊"
+    },
+    {
+      "id": "de-3pz-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 600.0,
+      "y": 20600.0,
+      "facing": 15,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第3装甲師団 混成高射砲大隊"
     },
     {
       "id": "de-11pz-pz-div-eng",
@@ -2162,6 +2220,17 @@
       "name": "第11装甲師団 偵察大隊"
     },
     {
+      "id": "de-11pz-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 15000.0,
+      "y": 17400.0,
+      "facing": 15,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第11装甲師団 混成高射砲大隊"
+    },
+    {
       "id": "de-lah-pz-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2182,6 +2251,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "ライプシュタンダルテ 偵察大隊"
+    },
+    {
+      "id": "de-lah-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 32200.0,
+      "y": 13400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 混成高射砲大隊"
     },
     {
       "id": "de-dr-pz-div-eng",
@@ -2206,6 +2286,17 @@
       "name": "ダス・ライヒ 偵察大隊"
     },
     {
+      "id": "de-dr-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 37000.0,
+      "y": 12200.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 混成高射砲大隊"
+    },
+    {
       "id": "de-tk-pz-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2226,6 +2317,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "トーテンコップ 偵察大隊"
+    },
+    {
+      "id": "de-tk-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 40600.0,
+      "y": 9400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "トーテンコップ 混成高射砲大隊"
     },
     {
       "id": "de-167-a-div-eng",
@@ -2250,6 +2352,17 @@
       "name": "第167歩兵師団 捜索大隊"
     },
     {
+      "id": "de-167-a-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 25800.0,
+      "y": 16600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第167歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "de-6pz-pz-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2270,6 +2383,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第6装甲師団 偵察大隊"
+    },
+    {
+      "id": "de-6pz-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 41400.0,
+      "y": 600.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第6装甲師団 混成高射砲大隊"
     },
     {
       "id": "de-19pz-pz-div-eng",
@@ -2294,6 +2418,17 @@
       "name": "第19装甲師団 偵察大隊"
     },
     {
+      "id": "de-19pz-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 45800.0,
+      "y": 600.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第19装甲師団 混成高射砲大隊"
+    },
+    {
       "id": "de-7pz-pz-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2314,6 +2449,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第7装甲師団 偵察大隊"
+    },
+    {
+      "id": "de-7pz-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 51800.0,
+      "y": 600.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第7装甲師団 混成高射砲大隊"
     },
     {
       "id": "de-168-div-eng",
@@ -2338,6 +2484,17 @@
       "name": "第168歩兵師団 捜索大隊"
     },
     {
+      "id": "de-168-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 43400.0,
+      "y": 2200.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第168歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "de-raus-106-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2358,6 +2515,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第106歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-raus-106-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 56200.0,
+      "y": 600.0,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第106歩兵師団 高射機関砲中隊"
     },
     {
       "id": "de-raus-320-div-eng",
@@ -2382,6 +2550,17 @@
       "name": "第320歩兵師団 捜索大隊"
     },
     {
+      "id": "de-raus-320-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 60600.0,
+      "y": 600.0,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第320歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "de-332-a-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -2402,6 +2581,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第332歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-332-a-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 600.0,
+      "y": 21000.0,
+      "facing": 30,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第332歩兵師団 高射機関砲中隊"
     },
     {
       "id": "de-255-div-eng",
@@ -2426,6 +2616,17 @@
       "name": "第255歩兵師団 捜索大隊"
     },
     {
+      "id": "de-255-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 600.0,
+      "y": 14600.0,
+      "facing": 30,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第255歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "su-71g-a-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2446,6 +2647,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第71親衛狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-71g-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 3000.0,
+      "y": 27000.0,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第71親衛狙撃兵師団 高射砲大隊"
     },
     {
       "id": "su-67g-a-div-eng",
@@ -2470,6 +2682,17 @@
       "name": "第67親衛狙撃兵師団 偵察中隊"
     },
     {
+      "id": "su-67g-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 12200.0,
+      "y": 24200.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第67親衛狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-90g-a-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2490,6 +2713,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第90親衛狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-90g-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 17800.0,
+      "y": 35800.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第90親衛狙撃兵師団 高射砲大隊"
     },
     {
       "id": "su-52g-a-div-eng",
@@ -2514,6 +2748,17 @@
       "name": "第52親衛狙撃兵師団 偵察中隊"
     },
     {
+      "id": "su-52g-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 35000.0,
+      "y": 20600.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第52親衛狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-375-a-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2534,6 +2779,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第375狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-375-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 44200.0,
+      "y": 12200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第375狙撃兵師団 高射砲大隊"
     },
     {
       "id": "su-51g-a-div-eng",
@@ -2558,6 +2814,17 @@
       "name": "第51親衛狙撃兵師団 偵察中隊"
     },
     {
+      "id": "su-51g-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 37000.0,
+      "y": 33000.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第51親衛狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-6tc-a-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2578,6 +2845,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第6戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-6tc-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-regt-1943",
+      "x": 16200.0,
+      "y": 41000.0,
+      "facing": 190,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第6戦車軍団 高射砲連隊"
     },
     {
       "id": "su-3mc-a-div-eng",
@@ -2602,6 +2880,17 @@
       "name": "第3機械化軍団 オートバイ大隊"
     },
     {
+      "id": "su-3mc-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-regt-1943",
+      "x": 31400.0,
+      "y": 38200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第3機械化軍団 高射砲連隊"
+    },
+    {
       "id": "su-81g-a-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2622,6 +2911,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第81親衛狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-81g-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 46600.0,
+      "y": 2600.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第81親衛狙撃兵師団 高射砲大隊"
     },
     {
       "id": "su-78g-div-eng",
@@ -2646,6 +2946,17 @@
       "name": "第78親衛狙撃兵師団 偵察中隊"
     },
     {
+      "id": "su-78g-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 52200.0,
+      "y": 1400.0,
+      "facing": 220,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第78親衛狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-73g-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2668,6 +2979,17 @@
       "name": "第73親衛狙撃兵師団 偵察中隊"
     },
     {
+      "id": "su-73g-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 58600.0,
+      "y": 1800.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第73親衛狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-2gtc-a-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -2688,6 +3010,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第2親衛戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-2gtc-a-div-aa",
+      "side": "su",
+      "toe": "su-aa-regt-1943",
+      "x": 55800.0,
+      "y": 29000.0,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第2親衛戦車軍団 高射砲連隊"
     }
   ],
   "depots": [
@@ -2785,10 +3118,13 @@
         "de-48-pz39",
         "de-gd-pz-div-eng",
         "de-gd-pz-div-rec",
+        "de-gd-pz-div-aa",
         "de-3pz-pz-div-eng",
         "de-3pz-pz-div-rec",
+        "de-3pz-pz-div-aa",
         "de-11pz-pz-div-eng",
-        "de-11pz-pz-div-rec"
+        "de-11pz-pz-div-rec",
+        "de-11pz-pz-div-aa"
       ]
     },
     "de-iissk": {
@@ -2809,12 +3145,16 @@
         "de-ss-nebelwerfer",
         "de-lah-pz-div-eng",
         "de-lah-pz-div-rec",
+        "de-lah-pz-div-aa",
         "de-dr-pz-div-eng",
         "de-dr-pz-div-rec",
+        "de-dr-pz-div-aa",
         "de-tk-pz-div-eng",
         "de-tk-pz-div-rec",
+        "de-tk-pz-div-aa",
         "de-167-a-div-eng",
-        "de-167-a-div-rec"
+        "de-167-a-div-rec",
+        "de-167-a-div-aa"
       ]
     },
     "de-52k": {
@@ -2828,8 +3168,10 @@
         "de-52-arty",
         "de-332-a-div-eng",
         "de-332-a-div-rec",
+        "de-332-a-div-aa",
         "de-255-div-eng",
-        "de-255-div-rec"
+        "de-255-div-rec",
+        "de-255-div-aa"
       ]
     },
     "de-kempf": {
@@ -2850,16 +3192,22 @@
         "de-kempf-arty",
         "de-6pz-pz-div-eng",
         "de-6pz-pz-div-rec",
+        "de-6pz-pz-div-aa",
         "de-19pz-pz-div-eng",
         "de-19pz-pz-div-rec",
+        "de-19pz-pz-div-aa",
         "de-7pz-pz-div-eng",
         "de-7pz-pz-div-rec",
+        "de-7pz-pz-div-aa",
         "de-168-div-eng",
         "de-168-div-rec",
+        "de-168-div-aa",
         "de-raus-106-div-eng",
         "de-raus-106-div-rec",
+        "de-raus-106-div-aa",
         "de-raus-320-div-eng",
-        "de-raus-320-div-rec"
+        "de-raus-320-div-rec",
+        "de-raus-320-div-aa"
       ]
     },
     "su-vf": {
@@ -2889,10 +3237,13 @@
         "su-6g-arty-w",
         "su-71g-a-div-eng",
         "su-71g-a-div-rec",
+        "su-71g-a-div-aa",
         "su-67g-a-div-eng",
         "su-67g-a-div-rec",
+        "su-67g-a-div-aa",
         "su-90g-a-div-eng",
-        "su-90g-a-div-rec"
+        "su-90g-a-div-rec",
+        "su-90g-a-div-aa"
       ]
     },
     "su-6g-c": {
@@ -2911,10 +3262,13 @@
         "su-6g-arty-c",
         "su-52g-a-div-eng",
         "su-52g-a-div-rec",
+        "su-52g-a-div-aa",
         "su-375-a-div-eng",
         "su-375-a-div-rec",
+        "su-375-a-div-aa",
         "su-51g-a-div-eng",
-        "su-51g-a-div-rec"
+        "su-51g-a-div-rec",
+        "su-51g-a-div-aa"
       ]
     },
     "su-1ta": {
@@ -2934,10 +3288,13 @@
         "su-31tc-c",
         "su-6tc-a-div-eng",
         "su-6tc-a-div-rec",
+        "su-6tc-a-div-aa",
         "su-3mc-a-div-eng",
         "su-3mc-a-div-rec",
+        "su-3mc-a-div-aa",
         "su-31tc-a-div-eng",
-        "su-31tc-a-div-rec"
+        "su-31tc-a-div-rec",
+        "su-31tc-a-div-aa"
       ]
     },
     "su-5gtc": {
@@ -2949,7 +3306,8 @@
         "su-5gtc-b",
         "su-5gtc-c",
         "su-5gtc-div-eng",
-        "su-5gtc-div-rec"
+        "su-5gtc-div-rec",
+        "su-5gtc-div-aa"
       ]
     },
     "su-7g": {
@@ -2967,12 +3325,16 @@
         "su-15g",
         "su-81g-a-div-eng",
         "su-81g-a-div-rec",
+        "su-81g-a-div-aa",
         "su-78g-div-eng",
         "su-78g-div-rec",
+        "su-78g-div-aa",
         "su-73g-div-eng",
         "su-73g-div-rec",
+        "su-73g-div-aa",
         "su-15g-div-eng",
-        "su-15g-div-rec"
+        "su-15g-div-rec",
+        "su-15g-div-aa"
       ]
     },
     "su-reserve": {
@@ -2984,7 +3346,8 @@
         "su-2gtc-b",
         "su-2gtc-c",
         "su-2gtc-a-div-eng",
-        "su-2gtc-a-div-rec"
+        "su-2gtc-a-div-rec",
+        "su-2gtc-a-div-aa"
       ]
     }
   },

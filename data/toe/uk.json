@@ -3074,6 +3074,114 @@
           "airborne"
         ]
       }
+    },
+    "uk-laa-regt-1941": {
+      "name": "軽対空砲連隊(ボフォース・英1940〜42)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 57.3,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 45
+            },
+            {
+              "item": "uk-truck",
+              "count": 8
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "軽対空砲中隊",
+          "count": 3,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 116
+            },
+            {
+              "item": "uk-bofors",
+              "count": 12
+            },
+            {
+              "item": "uk-truck",
+              "count": 18
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "uk-laa-regt-1944": {
+      "name": "軽対空砲連隊(ボフォース・英1943〜45)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 85.23,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 45
+            },
+            {
+              "item": "uk-truck",
+              "count": 8
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "軽対空砲中隊",
+          "count": 3,
+          "personnel": 220,
+          "equipment": [
+            {
+              "item": "uk-no4",
+              "count": 164
+            },
+            {
+              "item": "uk-bofors",
+              "count": 18
+            },
+            {
+              "item": "uk-truck",
+              "count": 24
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      }
     }
   }
 }

@@ -507,6 +507,27 @@
       "ammoPerMin": 0.02373199,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "jp-type98-20": {
+      "name": "九八式二十粍高射機関砲",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.24
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0012,
+      "suppression": 0.9,
+      "antiAir": 0.3
     }
   },
   "equipment": {
@@ -1161,6 +1182,25 @@
       "crew": 0,
       "hitPoints": 0.0,
       "description": "年・名前は TODO(要裏取り)"
+    },
+    "jp-type98-20": {
+      "name": "九八式二十粍高射機関砲",
+      "short": "九八式 20mm",
+      "nation": "jp",
+      "category": "aa_gun",
+      "years": {
+        "from": 1938,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "jp-type98-20",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "description": "師団・連隊の野戦機関砲隊の砲。地上の目標にも撃った"
     }
   }
 }

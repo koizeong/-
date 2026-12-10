@@ -1030,6 +1030,17 @@
       "name": "第7機甲師団 師団騎兵・偵察連隊"
     },
     {
+      "id": "br-7ad-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1941",
+      "x": 15000.0,
+      "y": 20600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第7機甲師団 軽対空砲連隊"
+    },
+    {
       "id": "ax-21pzd-div-eng",
       "side": "ax",
       "toe": "de-pi-bn-1940",
@@ -1041,6 +1052,17 @@
       "name": "第21装甲師団 工兵大隊"
     },
     {
+      "id": "ax-21pzd-div-aa",
+      "side": "ax",
+      "toe": "de-fla-kp-1940",
+      "x": 28200.0,
+      "y": 22600.0,
+      "facing": 300,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第21装甲師団 高射機関砲中隊"
+    },
+    {
       "id": "ax-15pzd-div-eng",
       "side": "ax",
       "toe": "de-pi-bn-1940",
@@ -1050,6 +1072,17 @@
       "formation": "column",
       "training": "veteran",
       "name": "第15装甲師団 工兵大隊"
+    },
+    {
+      "id": "ax-15pzd-div-aa",
+      "side": "ax",
+      "toe": "de-fla-kp-1940",
+      "x": 35400.0,
+      "y": 12600.0,
+      "facing": 300,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第15装甲師団 高射機関砲中隊"
     }
   ],
   "depots": [
@@ -1111,7 +1144,8 @@
         "de-21pz-sr104",
         "de-21pz-art",
         "de-21pz-aa3",
-        "ax-21pzd-div-eng"
+        "ax-21pzd-div-eng",
+        "ax-21pzd-div-aa"
       ]
     },
     "ax-15pzd": {
@@ -1124,7 +1158,8 @@
         "de-15pz-art",
         "de-15pz-pzjg33",
         "de-15pz-aa33",
-        "ax-15pzd-div-eng"
+        "ax-15pzd-div-eng",
+        "ax-15pzd-div-aa"
       ]
     },
     "ax-afd": {
@@ -1165,7 +1200,8 @@
       "units": [
         "uk-7sg-4rha",
         "br-7ad-div-eng",
-        "br-7ad-div-rec"
+        "br-7ad-div-rec",
+        "br-7ad-div-aa"
       ]
     },
     "br-7ab": {

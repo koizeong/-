@@ -894,6 +894,18 @@
         "training": "veteran"
       },
       {
+        "side": "br",
+        "x": 30200,
+        "y": 39400,
+        "facing": 180,
+        "turn": 9,
+        "id": "br-7ad-div-aa",
+        "toe": "uk-laa-regt-1944",
+        "formation": "column",
+        "name": "第7機甲師団 軽対空砲連隊",
+        "training": "veteran"
+      },
+      {
         "side": "de",
         "x": 59800,
         "y": 23800,
@@ -915,6 +927,18 @@
         "toe": "de-pz-aa-1944",
         "formation": "column",
         "name": "第12SS装甲師団 装甲偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "de",
+        "x": 59800,
+        "y": 23800,
+        "facing": 270,
+        "turn": 14,
+        "id": "de-12ss-kg-div-aa",
+        "toe": "de-flak-abt-1944",
+        "formation": "column",
+        "name": "第12SS装甲師団 混成高射砲大隊",
         "training": "veteran"
       }
     ],
@@ -1582,6 +1606,17 @@
       "name": "第11機甲師団 機甲車連隊"
     },
     {
+      "id": "br-11ad-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 34200.0,
+      "y": 35000.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第11機甲師団 軽対空砲連隊"
+    },
+    {
       "id": "br-gds-div-eng",
       "side": "br",
       "toe": "uk-re-fd-coys-1944",
@@ -1602,6 +1637,17 @@
       "formation": "column",
       "training": "green",
       "name": "近衛機甲師団 機甲車連隊"
+    },
+    {
+      "id": "br-gds-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 32200.0,
+      "y": 38200.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "green",
+      "name": "近衛機甲師団 軽対空砲連隊"
     },
     {
       "id": "br-3id-div-eng",
@@ -1626,6 +1672,17 @@
       "name": "第3歩兵師団 偵察連隊"
     },
     {
+      "id": "br-3id-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 33400.0,
+      "y": 33800.0,
+      "facing": 150,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第3歩兵師団 軽対空砲連隊"
+    },
+    {
       "id": "br-2cdn-4-div-eng",
       "side": "br",
       "toe": "uk-re-fd-coys-1944",
@@ -1646,6 +1703,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第2歩兵師団 偵察連隊"
+    },
+    {
+      "id": "br-2cdn-4-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 23000.0,
+      "y": 31400.0,
+      "facing": 160,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 軽対空砲連隊"
     },
     {
       "id": "de-21pzd-div-eng",
@@ -1670,6 +1738,17 @@
       "name": "第21装甲師団 装甲偵察大隊"
     },
     {
+      "id": "de-21pzd-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 33400.0,
+      "y": 25000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第21装甲師団 混成高射砲大隊"
+    },
+    {
       "id": "de-16lfd-a-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1944",
@@ -1690,6 +1769,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第16空軍野戦師団 フュージリア大隊"
+    },
+    {
+      "id": "de-16lfd-a-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 31800.0,
+      "y": 28200.0,
+      "facing": 20,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第16空軍野戦師団 高射機関砲中隊"
     },
     {
       "id": "de-346-a-div-eng",
@@ -1714,6 +1804,17 @@
       "name": "第346歩兵師団 フュージリア大隊"
     },
     {
+      "id": "de-346-a-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 39800.0,
+      "y": 29400.0,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第346歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "de-lah-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1944",
@@ -1736,6 +1837,17 @@
       "name": "第1SS装甲師団 装甲偵察大隊"
     },
     {
+      "id": "de-lah-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 29400.0,
+      "y": 19000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1SS装甲師団 混成高射砲大隊"
+    },
+    {
       "id": "de-272id-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1944",
@@ -1756,6 +1868,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第272歩兵師団 フュージリア大隊"
+    },
+    {
+      "id": "de-272id-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 24600.0,
+      "y": 23400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第272歩兵師団 高射機関砲中隊"
     }
   ],
   "depots": [
@@ -1823,7 +1946,8 @@
         "br-11ad-2ny",
         "br-11ad-at",
         "br-11ad-div-eng",
-        "br-11ad-div-rec"
+        "br-11ad-div-rec",
+        "br-11ad-div-aa"
       ]
     },
     "br-gds": {
@@ -1839,7 +1963,8 @@
         "br-gds-2wg",
         "br-gds-at",
         "br-gds-div-eng",
-        "br-gds-div-rec"
+        "br-gds-div-rec",
+        "br-gds-div-aa"
       ]
     },
     "br-7ad": {
@@ -1855,7 +1980,8 @@
         "br-7ad-8h",
         "br-7ad-at",
         "br-7ad-div-eng",
-        "br-7ad-div-rec"
+        "br-7ad-div-rec",
+        "br-7ad-div-aa"
       ]
     },
     "br-3id": {
@@ -1869,7 +1995,8 @@
         "br-51-153",
         "br-3id-arty",
         "br-3id-div-eng",
-        "br-3id-div-rec"
+        "br-3id-div-rec",
+        "br-3id-div-aa"
       ]
     },
     "br-cdn": {
@@ -1885,7 +2012,8 @@
         "br-2cab",
         "br-cdn-arty",
         "br-2cdn-4-div-eng",
-        "br-2cdn-4-div-rec"
+        "br-2cdn-4-div-rec",
+        "br-2cdn-4-div-aa"
       ]
     },
     "de-pgw": {
@@ -1911,7 +2039,8 @@
         "de-21-stug200",
         "de-21-arty",
         "de-21pzd-div-eng",
-        "de-21pzd-div-rec"
+        "de-21pzd-div-rec",
+        "de-21pzd-div-aa"
       ]
     },
     "de-lah": {
@@ -1926,7 +2055,8 @@
         "de-lah-stug",
         "de-ridge-flak",
         "de-lah-div-eng",
-        "de-lah-div-rec"
+        "de-lah-div-rec",
+        "de-lah-div-aa"
       ]
     },
     "de-272id": {
@@ -1939,7 +2069,8 @@
         "de-272-c",
         "de-1ssk-arty",
         "de-272id-div-eng",
-        "de-272id-div-rec"
+        "de-272id-div-rec",
+        "de-272id-div-aa"
       ]
     },
     "de-86k": {
@@ -1955,8 +2086,10 @@
         "de-86-arty",
         "de-16lfd-a-div-eng",
         "de-16lfd-a-div-rec",
+        "de-16lfd-a-div-aa",
         "de-346-a-div-eng",
-        "de-346-a-div-rec"
+        "de-346-a-div-rec",
+        "de-346-a-div-aa"
       ]
     },
     "de-ss-res": {
@@ -1968,7 +2101,8 @@
         "de-12ss-pz",
         "de-2ss-pz",
         "de-12ss-kg-div-eng",
-        "de-12ss-kg-div-rec"
+        "de-12ss-kg-div-rec",
+        "de-12ss-kg-div-aa"
       ]
     }
   },

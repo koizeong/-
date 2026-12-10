@@ -915,6 +915,18 @@
       },
       {
         "side": "su",
+        "x": 200,
+        "y": 9400,
+        "facing": 60,
+        "turn": 4,
+        "id": "su-15mc-div-aa",
+        "toe": "su-aa-bn-1941",
+        "formation": "column",
+        "name": "第10戦車師団 高射砲大隊",
+        "training": "green"
+      },
+      {
+        "side": "su",
         "x": 59800,
         "y": 49800,
         "facing": 240,
@@ -942,6 +954,18 @@
         "x": 59800,
         "y": 49800,
         "facing": 240,
+        "turn": 4,
+        "id": "su-19mc-div-aa",
+        "toe": "su-aa-bn-1941",
+        "formation": "column",
+        "name": "第43戦車師団 高射砲大隊",
+        "training": "green"
+      },
+      {
+        "side": "su",
+        "x": 59800,
+        "y": 49800,
+        "facing": 240,
         "turn": 20,
         "id": "su-9mc-div-eng",
         "toe": "su-sap-bn-1941",
@@ -959,6 +983,18 @@
         "toe": "su-moto-bn-1941",
         "formation": "column",
         "name": "第20戦車師団 オートバイ大隊",
+        "training": "green"
+      },
+      {
+        "side": "su",
+        "x": 59800,
+        "y": 49800,
+        "facing": 240,
+        "turn": 20,
+        "id": "su-9mc-div-aa",
+        "toe": "su-aa-bn-1941",
+        "formation": "column",
+        "name": "第20戦車師団 高射砲大隊",
         "training": "green"
       },
       {
@@ -983,6 +1019,18 @@
         "toe": "de-aa-1940",
         "formation": "column",
         "name": "第16自動車化歩兵師団 捜索大隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 200,
+        "y": 34600,
+        "facing": 90,
+        "turn": 7,
+        "id": "de-16mot-div-aa",
+        "toe": "de-fla-kp-1940",
+        "formation": "column",
+        "name": "第16自動車化歩兵師団 高射機関砲中隊",
         "training": "regular"
       },
       {
@@ -1014,6 +1062,18 @@
         "x": 17800,
         "y": 59800,
         "facing": 150,
+        "turn": 20,
+        "id": "de-14pz-div-aa",
+        "toe": "de-fla-kp-1940",
+        "formation": "column",
+        "name": "第14装甲師団 高射機関砲中隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 17800,
+        "y": 59800,
+        "facing": 150,
         "turn": 22,
         "id": "de-299id-div-eng",
         "toe": "de-pi-bn-1940",
@@ -1031,6 +1091,18 @@
         "toe": "de-aa-id-1940",
         "formation": "column",
         "name": "第299歩兵師団 捜索大隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 17800,
+        "y": 59800,
+        "facing": 150,
+        "turn": 22,
+        "id": "de-299id-div-aa",
+        "toe": "de-fla-kp-1940",
+        "formation": "column",
+        "name": "第299歩兵師団 高射機関砲中隊",
         "training": "regular"
       },
       {
@@ -1055,6 +1127,18 @@
         "toe": "de-aa-id-1940",
         "formation": "column",
         "name": "第57歩兵師団 捜索大隊",
+        "training": "regular"
+      },
+      {
+        "side": "de",
+        "x": 200,
+        "y": 34600,
+        "facing": 90,
+        "turn": 22,
+        "id": "de-57id-div-aa",
+        "toe": "de-fla-kp-1940",
+        "formation": "column",
+        "name": "第57歩兵師団 高射機関砲中隊",
         "training": "regular"
       }
     ],
@@ -1541,6 +1625,17 @@
       "name": "第11装甲師団 工兵大隊"
     },
     {
+      "id": "de-11pzd-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 50600.0,
+      "y": 40600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第11装甲師団 高射機関砲中隊"
+    },
+    {
       "id": "de-16pzd-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -1552,6 +1647,17 @@
       "name": "第16装甲師団 工兵大隊"
     },
     {
+      "id": "de-16pzd-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 21000.0,
+      "y": 31400.0,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第16装甲師団 高射機関砲中隊"
+    },
+    {
       "id": "de-13pz-arty-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -1560,6 +1666,16 @@
       "facing": 60,
       "formation": "deployed",
       "name": "第13装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-13pz-arty-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 39800.0,
+      "y": 55000.0,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "第13装甲師団 高射機関砲中隊"
     },
     {
       "id": "de-44id-div-eng",
@@ -1584,6 +1700,17 @@
       "name": "第44歩兵師団 捜索大隊"
     },
     {
+      "id": "de-44id-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 34600.0,
+      "y": 47800.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第44歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "de-111id-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -1604,6 +1731,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第111歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-111id-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 8600.0,
+      "y": 37000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第111歩兵師団 高射機関砲中隊"
     },
     {
       "id": "de-75id-div-eng",
@@ -1628,6 +1766,17 @@
       "name": "第75歩兵師団 捜索大隊"
     },
     {
+      "id": "de-75id-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 600.0,
+      "y": 16200.0,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第75歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "su-8mc-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1941",
@@ -1648,6 +1797,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第12戦車師団 オートバイ大隊"
+    },
+    {
+      "id": "su-8mc-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 9000.0,
+      "y": 600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第12戦車師団 高射砲大隊"
     },
     {
       "id": "su-140rd-div-eng",
@@ -1672,6 +1832,17 @@
       "name": "第140狙撃兵師団 偵察大隊"
     },
     {
+      "id": "su-140rd-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 56200.0,
+      "y": 29400.0,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第140狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-146rd-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1941",
@@ -1694,6 +1865,17 @@
       "name": "第146狙撃兵師団 偵察大隊"
     },
     {
+      "id": "su-146rd-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 51000.0,
+      "y": 20600.0,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第146狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-228rd-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1941",
@@ -1714,6 +1896,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第228狙撃兵師団 偵察大隊"
+    },
+    {
+      "id": "su-228rd-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 45800.0,
+      "y": 7400.0,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第228狙撃兵師団 高射砲大隊"
     }
   ],
   "depots": [
@@ -1791,7 +1984,8 @@
         "de-11pz-arty",
         "de-11pz-aa",
         "de-11pz-pzjg",
-        "de-11pzd-div-eng"
+        "de-11pzd-div-eng",
+        "de-11pzd-div-aa"
       ]
     },
     "de-16pzd": {
@@ -1805,7 +1999,8 @@
         "de-16pz-arty",
         "de-16pz-aa",
         "de-16pz-pzjg",
-        "de-16pzd-div-eng"
+        "de-16pzd-div-eng",
+        "de-16pzd-div-aa"
       ]
     },
     "de-16mot": {
@@ -1816,7 +2011,8 @@
         "de-16mot",
         "de-670pzj",
         "de-16mot-div-eng",
-        "de-16mot-div-rec"
+        "de-16mot-div-rec",
+        "de-16mot-div-aa"
       ]
     },
     "de-iiik": {
@@ -1833,8 +2029,10 @@
         "de-14pz",
         "de-iii-arty",
         "de-13pz-arty-div-eng",
+        "de-13pz-arty-div-aa",
         "de-14pz-div-eng",
-        "de-14pz-div-rec"
+        "de-14pz-div-rec",
+        "de-14pz-div-aa"
       ]
     },
     "de-inf": {
@@ -1850,14 +2048,19 @@
         "de-57id",
         "de-44id-div-eng",
         "de-44id-div-rec",
+        "de-44id-div-aa",
         "de-111id-div-eng",
         "de-111id-div-rec",
+        "de-111id-div-aa",
         "de-75id-div-eng",
         "de-75id-div-rec",
+        "de-75id-div-aa",
         "de-299id-div-eng",
         "de-299id-div-rec",
+        "de-299id-div-aa",
         "de-57id-div-eng",
-        "de-57id-div-rec"
+        "de-57id-div-rec",
+        "de-57id-div-aa"
       ]
     },
     "su-swf": {
@@ -1881,7 +2084,8 @@
         "su-8mc-arty",
         "su-8mc-res",
         "su-8mc-div-eng",
-        "su-8mc-div-rec"
+        "su-8mc-div-rec",
+        "su-8mc-div-aa"
       ]
     },
     "su-15mc": {
@@ -1896,7 +2100,8 @@
         "su-212md",
         "su-15mc-arty",
         "su-15mc-div-eng",
-        "su-15mc-div-rec"
+        "su-15mc-div-rec",
+        "su-15mc-div-aa"
       ]
     },
     "su-19mc": {
@@ -1909,7 +2114,8 @@
         "su-213md",
         "su-ne-arty",
         "su-19mc-div-eng",
-        "su-19mc-div-rec"
+        "su-19mc-div-rec",
+        "su-19mc-div-aa"
       ]
     },
     "su-9mc": {
@@ -1921,7 +2127,8 @@
         "su-35td",
         "su-131md",
         "su-9mc-div-eng",
-        "su-9mc-div-rec"
+        "su-9mc-div-rec",
+        "su-9mc-div-aa"
       ]
     },
     "su-36rc": {
@@ -1935,10 +2142,13 @@
         "su-36rc-arty",
         "su-140rd-div-eng",
         "su-140rd-div-rec",
+        "su-140rd-div-aa",
         "su-146rd-div-eng",
         "su-146rd-div-rec",
+        "su-146rd-div-aa",
         "su-228rd-div-eng",
-        "su-228rd-div-rec"
+        "su-228rd-div-rec",
+        "su-228rd-div-aa"
       ]
     }
   },

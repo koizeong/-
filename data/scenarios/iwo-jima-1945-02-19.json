@@ -11,6 +11,7 @@
       "ww2-1944-us-de",
       "ww2-pacific",
       "jp",
+      "uk",
       "us",
       "air-generic"
     ],
@@ -19,6 +20,7 @@
       "ww2-1944-us-de",
       "ww2-pacific",
       "jp",
+      "uk",
       "us",
       "air-generic"
     ]
@@ -1365,6 +1367,26 @@
       "facing": 0,
       "formation": "deployed",
       "name": "第109師団 工兵隊"
+    },
+    {
+      "id": "jp-109div-div-rec",
+      "side": "jp",
+      "toe": "jp-recon-1944",
+      "x": 4550.0,
+      "y": 6650.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第109師団 捜索隊"
+    },
+    {
+      "id": "jp-109div-div-aa",
+      "side": "jp",
+      "toe": "jp-aa-1944",
+      "x": 6250.0,
+      "y": 5550.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第109師団 野戦機関砲隊"
     }
   ],
   "depots": [
@@ -1548,7 +1570,9 @@
       "name": "第109師団(小笠原兵団)",
       "side": "jp",
       "units": [
-        "jp-109div-div-eng"
+        "jp-109div-div-eng",
+        "jp-109div-div-rec",
+        "jp-109div-div-aa"
       ]
     },
     "jp-suri": {
@@ -1843,6 +1867,8 @@
         "us-4mardiv-div-eng": "engineer_battalion",
         "us-4mardiv-div-rec": "recon_squadron",
         "jp-109div-div-eng": "engineer_battalion",
+        "jp-109div-div-rec": "recon_squadron",
+        "jp-109div-div-aa": "aa_battalion",
         "us-3mardiv-div-eng": "engineer_battalion",
         "us-3mardiv-div-rec": "recon_squadron"
       }

@@ -632,6 +632,17 @@
         "toe": "us-recon-coy-1950",
         "formation": "column",
         "name": "第1騎兵師団 偵察中隊"
+      },
+      {
+        "side": "un",
+        "x": 25800,
+        "y": 200,
+        "facing": 0,
+        "turn": 44,
+        "id": "un-1cd-fa-div-aa",
+        "toe": "us-aaa-aw-bn-1944",
+        "formation": "column",
+        "name": "第1騎兵師団 自動火器対空砲大隊"
       }
     ],
     "darkTurns": [
@@ -1241,6 +1252,17 @@
       "name": "第2歩兵師団 偵察中隊"
     },
     {
+      "id": "un-2id-div-aa",
+      "side": "un",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 27400.0,
+      "y": 26200.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 自動火器対空砲大隊"
+    },
+    {
       "id": "un-25id-div-eng",
       "side": "un",
       "toe": "us-ecb-1944",
@@ -1261,6 +1283,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第25歩兵師団 偵察中隊"
+    },
+    {
+      "id": "un-25id-div-aa",
+      "side": "un",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 11400.0,
+      "y": 31000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第25歩兵師団 自動火器対空砲大隊"
     },
     {
       "id": "un-rok7-a-div-eng",
@@ -1661,7 +1694,8 @@
         "un-2id-fa105",
         "un-2id-fa155",
         "un-2id-div-eng",
-        "un-2id-div-rec"
+        "un-2id-div-rec",
+        "un-2id-div-aa"
       ]
     },
     "un-25id": {
@@ -1676,7 +1710,8 @@
         "un-25id-fa105",
         "un-25id-fa155",
         "un-25id-div-eng",
-        "un-25id-div-rec"
+        "un-25id-div-rec",
+        "un-25id-div-aa"
       ]
     },
     "un-ixres": {
@@ -1691,7 +1726,8 @@
         "un-1cd-7",
         "un-1cd-fa",
         "un-1cd-fa-div-eng",
-        "un-1cd-fa-div-rec"
+        "un-1cd-fa-div-rec",
+        "un-1cd-fa-div-aa"
       ]
     },
     "un-rokii": {
@@ -1914,8 +1950,10 @@
         "un-turk": "infantry_regiment",
         "un-2id-div-eng": "engineer_battalion",
         "un-2id-div-rec": "recon_squadron",
+        "un-2id-div-aa": "aa_battalion",
         "un-25id-div-eng": "engineer_battalion",
         "un-25id-div-rec": "recon_squadron",
+        "un-25id-div-aa": "aa_battalion",
         "un-rok7-a-div-eng": "engineer_battalion",
         "un-rok7-a-div-rec": "recon_squadron",
         "un-rok8-a-div-eng": "engineer_battalion",
@@ -1947,7 +1985,8 @@
         "cn-42-126a-div-eng": "engineer_battalion",
         "cn-42-126a-div-rec": "recon_squadron",
         "un-1cd-fa-div-eng": "engineer_battalion",
-        "un-1cd-fa-div-rec": "recon_squadron"
+        "un-1cd-fa-div-rec": "recon_squadron",
+        "un-1cd-fa-div-aa": "aa_battalion"
       }
     }
   }

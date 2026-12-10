@@ -591,6 +591,16 @@
       "name": "第29戦車軍団 オートバイ大隊"
     },
     {
+      "id": "su-29tc-div-aa",
+      "side": "su",
+      "toe": "su-aa-regt-1943",
+      "x": 13375.0,
+      "y": 10875.0,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "第29戦車軍団 高射砲連隊"
+    },
+    {
       "id": "su-18tc-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -609,6 +619,16 @@
       "facing": 240,
       "formation": "deployed",
       "name": "第18戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-18tc-div-aa",
+      "side": "su",
+      "toe": "su-aa-regt-1943",
+      "x": 12125.0,
+      "y": 15125.0,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "第18戦車軍団 高射砲連隊"
     },
     {
       "id": "su-9gad-div-eng",
@@ -633,6 +653,17 @@
       "name": "第9親衛空挺師団 偵察中隊"
     },
     {
+      "id": "su-9gad-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 11875.0,
+      "y": 13375.0,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第9親衛空挺師団 高射砲大隊"
+    },
+    {
       "id": "de-lah-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -653,6 +684,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "ライプシュタンダルテ 偵察大隊"
+    },
+    {
+      "id": "de-lah-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 5375.0,
+      "y": 9625.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 混成高射砲大隊"
     },
     {
       "id": "de-dr-div-eng",
@@ -677,6 +719,17 @@
       "name": "ダス・ライヒ 偵察大隊"
     },
     {
+      "id": "de-dr-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 4375.0,
+      "y": 2875.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 混成高射砲大隊"
+    },
+    {
       "id": "de-tk-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -697,6 +750,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "トーテンコップ 偵察大隊"
+    },
+    {
+      "id": "de-tk-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 1625.0,
+      "y": 15625.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "トーテンコップ 混成高射砲大隊"
     }
   ],
   "depots": [
@@ -738,7 +802,8 @@
         "su-29tc-32",
         "su-29tc-1446",
         "su-29tc-div-eng",
-        "su-29tc-div-rec"
+        "su-29tc-div-rec",
+        "su-29tc-div-aa"
       ]
     },
     "su-18tc": {
@@ -750,7 +815,8 @@
         "su-18tc-170",
         "su-18tc-110",
         "su-18tc-div-eng",
-        "su-18tc-div-rec"
+        "su-18tc-div-rec",
+        "su-18tc-div-aa"
       ]
     },
     "su-9gad": {
@@ -760,7 +826,8 @@
         "su-9gad-26",
         "su-9gad-28",
         "su-9gad-div-eng",
-        "su-9gad-div-rec"
+        "su-9gad-div-rec",
+        "su-9gad-div-aa"
       ]
     },
     "de-iiss": {
@@ -780,7 +847,8 @@
         "de-lah-pgr2",
         "de-lah-stug",
         "de-lah-div-eng",
-        "de-lah-div-rec"
+        "de-lah-div-rec",
+        "de-lah-div-aa"
       ]
     },
     "de-dr": {
@@ -791,7 +859,8 @@
         "de-dr-pz",
         "de-dr-pgr",
         "de-dr-div-eng",
-        "de-dr-div-rec"
+        "de-dr-div-rec",
+        "de-dr-div-aa"
       ]
     },
     "de-tk": {
@@ -802,7 +871,8 @@
         "de-tk-pz",
         "de-tk-pgr",
         "de-tk-div-eng",
-        "de-tk-div-rec"
+        "de-tk-div-rec",
+        "de-tk-div-aa"
       ]
     }
   },

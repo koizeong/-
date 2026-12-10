@@ -726,6 +726,18 @@
         "training": "regular"
       },
       {
+        "side": "us",
+        "x": 200,
+        "y": 9800,
+        "facing": 90,
+        "turn": 20,
+        "id": "us-ccbf-div-aa",
+        "toe": "us-aaa-aw-bn-1944",
+        "formation": "column",
+        "name": "第1機甲師団 自動火器対空砲大隊",
+        "training": "regular"
+      },
+      {
         "side": "de",
         "x": 35800,
         "y": 5000,
@@ -747,6 +759,18 @@
         "toe": "de-aa-1942",
         "formation": "column",
         "name": "第10装甲師団 偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "side": "de",
+        "x": 35800,
+        "y": 5000,
+        "facing": 270,
+        "turn": 14,
+        "id": "de-10pzd-div-aa",
+        "toe": "de-flak-abt-1944",
+        "formation": "column",
+        "name": "第10装甲師団 混成高射砲大隊",
         "training": "veteran"
       }
     ],
@@ -980,6 +1004,17 @@
       "name": "第131機甲師団 捜索群"
     },
     {
+      "id": "it-cen-div-aa",
+      "side": "de",
+      "toe": "it-aa-bty-1940",
+      "x": 30200.0,
+      "y": 600.0,
+      "facing": 315,
+      "formation": "column",
+      "training": "regular",
+      "name": "第131機甲師団 20mm 対空砲中隊"
+    },
+    {
       "id": "us-stark-div-rec",
       "side": "us",
       "toe": "us-cav-recon-troop",
@@ -989,6 +1024,17 @@
       "formation": "deployed",
       "training": "green",
       "name": "第1歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-stark-div-aa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 19400.0,
+      "y": 11800.0,
+      "facing": 135,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第1歩兵師団 自動火器対空砲大隊"
     }
   ],
   "depots": [
@@ -1055,7 +1101,8 @@
         "it-cen-bers",
         "it-cen-art",
         "it-cen-div-eng",
-        "it-cen-div-rec"
+        "it-cen-div-rec",
+        "it-cen-div-aa"
       ]
     },
     "de-10pzd": {
@@ -1069,7 +1116,8 @@
         "de-10pz-k10",
         "de-10pz-art",
         "de-10pzd-div-eng",
-        "de-10pzd-div-rec"
+        "de-10pzd-div-rec",
+        "de-10pzd-div-aa"
       ]
     },
     "us-2c": {
@@ -1087,7 +1135,8 @@
         "us-3-6air",
         "us-33fab",
         "us-805td",
-        "us-stark-div-rec"
+        "us-stark-div-rec",
+        "us-stark-div-aa"
       ]
     },
     "us-ccbf": {
@@ -1102,7 +1151,8 @@
         "us-ccb-601td",
         "us-ccb-16ar",
         "us-ccbf-div-eng",
-        "us-ccbf-div-rec"
+        "us-ccbf-div-rec",
+        "us-ccbf-div-aa"
       ]
     },
     "us-9art": {

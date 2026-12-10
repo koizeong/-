@@ -1288,6 +1288,17 @@
       "name": "第15装甲師団 工兵大隊"
     },
     {
+      "id": "ax-15pz-div-aa",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 36250.0,
+      "y": 3250.0,
+      "facing": 30,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第15装甲師団 混成高射砲大隊"
+    },
+    {
       "id": "ax-21pz-div-eng",
       "side": "ax",
       "toe": "de-pi-bn-1940",
@@ -1297,6 +1308,17 @@
       "formation": "column",
       "training": "veteran",
       "name": "第21装甲師団 工兵大隊"
+    },
+    {
+      "id": "ax-21pz-div-aa",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 32250.0,
+      "y": 3250.0,
+      "facing": 20,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第21装甲師団 混成高射砲大隊"
     },
     {
       "id": "ax-ariete-div-eng",
@@ -1321,6 +1343,17 @@
       "name": "アリエテ装甲師団 捜索群"
     },
     {
+      "id": "ax-ariete-div-aa",
+      "side": "ax",
+      "toe": "it-aa-bty-1940",
+      "x": 26750.0,
+      "y": 3750.0,
+      "facing": 330,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "アリエテ装甲師団 20mm 対空砲中隊"
+    },
+    {
       "id": "ax-trieste-div-eng",
       "side": "ax",
       "toe": "it-genio-bn-1940",
@@ -1343,6 +1376,17 @@
       "name": "トリエステ自動車化師団 捜索群"
     },
     {
+      "id": "ax-trieste-div-aa",
+      "side": "ax",
+      "toe": "it-aa-bty-1940",
+      "x": 11250.0,
+      "y": 36750.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "トリエステ自動車化師団 20mm 対空砲中隊"
+    },
+    {
       "id": "ax-90ld-div-eng",
       "side": "ax",
       "toe": "de-pi-bn-1940",
@@ -1352,6 +1396,17 @@
       "formation": "column",
       "training": "veteran",
       "name": "第90軽師団 工兵大隊"
+    },
+    {
+      "id": "ax-90ld-div-aa",
+      "side": "ax",
+      "toe": "de-fla-kp-1940",
+      "x": 42750.0,
+      "y": 6750.0,
+      "facing": 30,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第90軽師団 高射機関砲中隊"
     },
     {
       "id": "br-1sa-div-eng",
@@ -1376,6 +1431,17 @@
       "name": "第1南アフリカ師団 師団騎兵・偵察連隊"
     },
     {
+      "id": "br-1sa-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1941",
+      "x": 11750.0,
+      "y": 62250.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1南アフリカ師団 軽対空砲連隊"
+    },
+    {
       "id": "br-50-north-div-eng",
       "side": "br",
       "toe": "uk-re-fd-coys-1941",
@@ -1396,6 +1462,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第50師団 師団騎兵・偵察連隊"
+    },
+    {
+      "id": "br-50-north-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1941",
+      "x": 17250.0,
+      "y": 49250.0,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第50師団 軽対空砲連隊"
     },
     {
       "id": "br-1ad-div-eng",
@@ -1420,6 +1497,17 @@
       "name": "第1機甲師団 師団騎兵・偵察連隊"
     },
     {
+      "id": "br-1ad-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1941",
+      "x": 41750.0,
+      "y": 50750.0,
+      "facing": 200,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1機甲師団 軽対空砲連隊"
+    },
+    {
       "id": "br-7ad-div-eng",
       "side": "br",
       "toe": "uk-re-fd-coys-1941",
@@ -1440,6 +1528,17 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第7機甲師団 師団騎兵・偵察連隊"
+    },
+    {
+      "id": "br-7ad-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1941",
+      "x": 45750.0,
+      "y": 14750.0,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第7機甲師団 軽対空砲連隊"
     }
   ],
   "depots": [
@@ -1503,7 +1602,8 @@
         "ax-15pz-arty",
         "ax-15pz-recon",
         "ax-15pz-pzjg33",
-        "ax-15pz-div-eng"
+        "ax-15pz-div-eng",
+        "ax-15pz-div-aa"
       ]
     },
     "ax-21pz": {
@@ -1516,7 +1616,8 @@
         "ax-21pz-arty",
         "ax-21pz-recon",
         "ax-21pz-pzjg39",
-        "ax-21pz-div-eng"
+        "ax-21pz-div-eng",
+        "ax-21pz-div-aa"
       ]
     },
     "ax-xx": {
@@ -1535,7 +1636,8 @@
         "ax-ariete-8b",
         "ax-ariete-arty",
         "ax-ariete-div-eng",
-        "ax-ariete-div-rec"
+        "ax-ariete-div-rec",
+        "ax-ariete-div-aa"
       ]
     },
     "ax-trieste": {
@@ -1548,7 +1650,8 @@
         "ax-trieste-tk",
         "ax-trieste-arty",
         "ax-trieste-div-eng",
-        "ax-trieste-div-rec"
+        "ax-trieste-div-rec",
+        "ax-trieste-div-aa"
       ]
     },
     "ax-90ld": {
@@ -1561,7 +1664,8 @@
         "ax-90-361",
         "ax-90-580",
         "ax-90-arty",
-        "ax-90ld-div-eng"
+        "ax-90ld-div-eng",
+        "ax-90ld-div-aa"
       ]
     },
     "ax-cruwell": {
@@ -1602,7 +1706,8 @@
         "br-1sa-3",
         "br-1sa-arty",
         "br-1sa-div-eng",
-        "br-1sa-div-rec"
+        "br-1sa-div-rec",
+        "br-1sa-div-aa"
       ]
     },
     "br-50-north": {
@@ -1614,7 +1719,8 @@
         "br-50-151",
         "br-50-arty",
         "br-50-north-div-eng",
-        "br-50-north-div-rec"
+        "br-50-north-div-rec",
+        "br-50-north-div-aa"
       ]
     },
     "br-150": {
@@ -1651,7 +1757,8 @@
         "br-1ad-201",
         "br-1ad-arty",
         "br-1ad-div-eng",
-        "br-1ad-div-rec"
+        "br-1ad-div-rec",
+        "br-1ad-div-aa"
       ]
     },
     "br-7ad": {
@@ -1664,7 +1771,8 @@
         "br-3imb",
         "br-7ad-arty",
         "br-7ad-div-eng",
-        "br-7ad-div-rec"
+        "br-7ad-div-rec",
+        "br-7ad-div-aa"
       ]
     },
     "br-south": {
@@ -1909,20 +2017,29 @@
         "br-10ib": "infantry_regiment",
         "br-2sa-6": "infantry_regiment",
         "ax-15pz-div-eng": "engineer_battalion",
+        "ax-15pz-div-aa": "aa_battalion",
         "ax-21pz-div-eng": "engineer_battalion",
+        "ax-21pz-div-aa": "aa_battalion",
         "ax-ariete-div-eng": "engineer_battalion",
         "ax-ariete-div-rec": "recon_squadron",
+        "ax-ariete-div-aa": "aa_battalion",
         "ax-trieste-div-eng": "engineer_battalion",
         "ax-trieste-div-rec": "recon_squadron",
+        "ax-trieste-div-aa": "aa_battalion",
         "ax-90ld-div-eng": "engineer_battalion",
+        "ax-90ld-div-aa": "aa_battalion",
         "br-1sa-div-eng": "engineer_battalion",
         "br-1sa-div-rec": "recon_squadron",
+        "br-1sa-div-aa": "aa_battalion",
         "br-50-north-div-eng": "engineer_battalion",
         "br-50-north-div-rec": "recon_squadron",
+        "br-50-north-div-aa": "aa_battalion",
         "br-1ad-div-eng": "engineer_battalion",
         "br-1ad-div-rec": "recon_squadron",
+        "br-1ad-div-aa": "aa_battalion",
         "br-7ad-div-eng": "engineer_battalion",
-        "br-7ad-div-rec": "recon_squadron"
+        "br-7ad-div-rec": "recon_squadron",
+        "br-7ad-div-aa": "aa_battalion"
       }
     }
   }

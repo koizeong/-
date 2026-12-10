@@ -606,6 +606,52 @@
         "echelon": "battalion",
         "modifiers": []
       }
+    },
+    "fr-aa-bty-1940": {
+      "name": "師団の対空砲中隊(25mm・仏1940)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 6.95,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 15
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "対空砲小隊",
+          "count": 2,
+          "personnel": 45,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 25
+            },
+            {
+              "item": "fr-25aa",
+              "count": 3
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      }
     }
   }
 }

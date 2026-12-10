@@ -664,6 +664,27 @@
       "ammoPerMin": 0.01523773,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "uk-bofors": {
+      "name": "40mm 機関砲(ボフォース)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.002,
+      "suppression": 0.9,
+      "antiAir": 0.5
     }
   },
   "equipment": {
@@ -1633,6 +1654,25 @@
       "weapons": [],
       "crew": 0,
       "hitPoints": 0.0
+    },
+    "uk-bofors": {
+      "name": "40mm 機関砲(ボフォース)",
+      "short": "ボフォース",
+      "nation": "uk",
+      "category": "aa_gun",
+      "years": {
+        "from": 1938,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "uk-bofors",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "description": "師団の軽対空砲連隊の砲。地上の目標にも撃った"
     }
   }
 }

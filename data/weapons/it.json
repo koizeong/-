@@ -250,6 +250,27 @@
       "ammoPerMin": 0.0172187,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "it-breda20": {
+      "name": "20/65 機関砲 mod.35(ブレダ)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.24
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0012,
+      "suppression": 0.9,
+      "antiAir": 0.3
     }
   },
   "equipment": {
@@ -475,6 +496,25 @@
         "弾数": 104
       },
       "description": "前面30・砲塔前面42・側面25(中:2件が一致)。後面・砲塔側面は**仮置き**"
+    },
+    "it-breda20": {
+      "name": "20/65 機関砲 mod.35(ブレダ)",
+      "short": "ブレダ 20mm",
+      "nation": "it",
+      "category": "aa_gun",
+      "years": {
+        "from": 1935,
+        "to": 1945
+      },
+      "weapons": [
+        {
+          "weapon": "it-breda20",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "description": "師団の砲兵連隊の対空砲中隊の砲。北アフリカでは地上の目標にも撃った"
     }
   }
 }

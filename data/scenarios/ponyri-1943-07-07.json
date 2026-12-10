@@ -363,6 +363,17 @@
         "name": "第3戦車軍団 オートバイ大隊"
       },
       {
+        "turn": 4,
+        "side": "su",
+        "x": 7125,
+        "y": 375,
+        "facing": 0,
+        "id": "su-3tc-div-aa",
+        "toe": "su-aa-regt-1943",
+        "formation": "column",
+        "name": "第3戦車軍団 高射砲連隊"
+      },
+      {
         "turn": 18,
         "side": "su",
         "x": 7625,
@@ -383,6 +394,17 @@
         "toe": "su-recon-coy-1942",
         "formation": "column",
         "name": "第6親衛狙撃兵師団 偵察中隊"
+      },
+      {
+        "turn": 18,
+        "side": "su",
+        "x": 7625,
+        "y": 625,
+        "facing": 0,
+        "id": "su-6gd-div-aa",
+        "toe": "su-aa-bn-1941",
+        "formation": "column",
+        "name": "第6親衛狙撃兵師団 高射砲大隊"
       }
     ],
     "airForces": [
@@ -689,6 +711,16 @@
       "name": "第292歩兵師団 捜索大隊"
     },
     {
+      "id": "de-292-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 8875.0,
+      "y": 12625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第292歩兵師団 高射機関砲中隊"
+    },
+    {
       "id": "de-86-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -707,6 +739,16 @@
       "facing": 200,
       "formation": "deployed",
       "name": "第86歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-86-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 13125.0,
+      "y": 11375.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "第86歩兵師団 高射機関砲中隊"
     },
     {
       "id": "de-18pz-div-eng",
@@ -729,6 +771,16 @@
       "name": "第18装甲師団 偵察大隊"
     },
     {
+      "id": "de-18pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 7875.0,
+      "y": 13625.0,
+      "facing": 180,
+      "formation": "column",
+      "name": "第18装甲師団 混成高射砲大隊"
+    },
+    {
       "id": "su-307-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -749,6 +801,16 @@
       "name": "第307狙撃兵師団 偵察中隊"
     },
     {
+      "id": "su-307-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 8375.0,
+      "y": 5625.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第307狙撃兵師団 高射砲大隊"
+    },
+    {
       "id": "su-81-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1942",
@@ -767,6 +829,16 @@
       "facing": 20,
       "formation": "deployed",
       "name": "第81狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-81-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 10125.0,
+      "y": 6875.0,
+      "facing": 20,
+      "formation": "deployed",
+      "name": "第81狙撃兵師団 高射砲大隊"
     }
   ],
   "depots": [
@@ -832,18 +904,25 @@
         "de-78-508": "infantry_regiment",
         "de-292-div-eng": "engineer_battalion",
         "de-292-div-rec": "recon_squadron",
+        "de-292-div-aa": "aa_battalion",
         "de-86-div-eng": "engineer_battalion",
         "de-86-div-rec": "recon_squadron",
+        "de-86-div-aa": "aa_battalion",
         "de-18pz-div-eng": "engineer_battalion",
         "de-18pz-div-rec": "recon_squadron",
+        "de-18pz-div-aa": "aa_battalion",
         "su-307-div-eng": "engineer_battalion",
         "su-307-div-rec": "recon_squadron",
+        "su-307-div-aa": "aa_battalion",
         "su-81-div-eng": "engineer_battalion",
         "su-81-div-rec": "recon_squadron",
+        "su-81-div-aa": "aa_battalion",
         "su-3tc-div-eng": "engineer_battalion",
         "su-3tc-div-rec": "recon_squadron",
+        "su-3tc-div-aa": "aa_battalion",
         "su-6gd-div-eng": "engineer_battalion",
-        "su-6gd-div-rec": "recon_squadron"
+        "su-6gd-div-rec": "recon_squadron",
+        "su-6gd-div-aa": "aa_battalion"
       }
     }
   },
@@ -865,7 +944,8 @@
         "de-292-508",
         "de-292-509",
         "de-292-div-eng",
-        "de-292-div-rec"
+        "de-292-div-rec",
+        "de-292-div-aa"
       ]
     },
     "de-86": {
@@ -876,7 +956,8 @@
         "de-86-a",
         "de-86-b",
         "de-86-div-eng",
-        "de-86-div-rec"
+        "de-86-div-rec",
+        "de-86-div-aa"
       ]
     },
     "de-18pz": {
@@ -887,7 +968,8 @@
         "de-18pz-pz",
         "de-18pz-pg",
         "de-18pz-div-eng",
-        "de-18pz-div-rec"
+        "de-18pz-div-rec",
+        "de-18pz-div-aa"
       ]
     },
     "su-307": {
@@ -898,7 +980,8 @@
         "su-307-1021",
         "su-307-1023",
         "su-307-div-eng",
-        "su-307-div-rec"
+        "su-307-div-rec",
+        "su-307-div-aa"
       ]
     },
     "su-81": {
@@ -908,7 +991,8 @@
         "su-81-rd",
         "su-81-rd-2",
         "su-81-div-eng",
-        "su-81-div-rec"
+        "su-81-div-rec",
+        "su-81-div-aa"
       ]
     },
     "su-3tc": {
@@ -918,7 +1002,8 @@
         "su-3tc-51",
         "su-3tc-103",
         "su-3tc-div-eng",
-        "su-3tc-div-rec"
+        "su-3tc-div-rec",
+        "su-3tc-div-aa"
       ]
     },
     "su-6gd": {
@@ -928,7 +1013,8 @@
         "su-6gd-a",
         "su-6gd-b",
         "su-6gd-div-eng",
-        "su-6gd-div-rec"
+        "su-6gd-div-rec",
+        "su-6gd-div-aa"
       ]
     }
   },

@@ -938,6 +938,17 @@
       "name": "第1モロッコ歩兵師団 師団偵察群"
     },
     {
+      "id": "fr-1dimd-div-aa",
+      "side": "fr",
+      "toe": "fr-aa-bty-1940",
+      "x": 6200.0,
+      "y": 16200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第1モロッコ歩兵師団 師団の対空砲中隊"
+    },
+    {
       "id": "fr-15dimd-div-eng",
       "side": "fr",
       "toe": "fr-genie-bn-1940",
@@ -958,6 +969,17 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第15自動車化歩兵師団 師団偵察群"
+    },
+    {
+      "id": "fr-15dimd-div-aa",
+      "side": "fr",
+      "toe": "fr-aa-bty-1940",
+      "x": 11000.0,
+      "y": 10600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第15自動車化歩兵師団 師団の対空砲中隊"
     },
     {
       "id": "de-3pzd-div-eng",
@@ -982,6 +1004,17 @@
       "name": "第3装甲師団 捜索大隊"
     },
     {
+      "id": "de-3pzd-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 27000.0,
+      "y": 19400.0,
+      "facing": 250,
+      "formation": "column",
+      "training": "regular",
+      "name": "第3装甲師団 高射機関砲中隊"
+    },
+    {
       "id": "de-4pzd-div-eng",
       "side": "de",
       "toe": "de-pi-bn-1940",
@@ -1002,6 +1035,17 @@
       "formation": "column",
       "training": "veteran",
       "name": "第4装甲師団 捜索大隊"
+    },
+    {
+      "id": "de-4pzd-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 26600.0,
+      "y": 13800.0,
+      "facing": 260,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第4装甲師団 高射機関砲中隊"
     }
   ],
   "depots": [
@@ -1057,7 +1101,8 @@
         "de-3pz-sr3",
         "de-3pz-art",
         "de-3pzd-div-eng",
-        "de-3pzd-div-rec"
+        "de-3pzd-div-rec",
+        "de-3pzd-div-aa"
       ]
     },
     "de-4pzd": {
@@ -1071,7 +1116,8 @@
         "de-4pz-sr33",
         "de-4pz-art",
         "de-4pzd-div-eng",
-        "de-4pzd-div-rec"
+        "de-4pzd-div-rec",
+        "de-4pzd-div-aa"
       ]
     },
     "de-35id": {
@@ -1112,7 +1158,8 @@
         "fr-1dim-art2",
         "fr-35bcc",
         "fr-1dimd-div-eng",
-        "fr-1dimd-div-rec"
+        "fr-1dimd-div-rec",
+        "fr-1dimd-div-aa"
       ]
     },
     "fr-15dimd": {
@@ -1125,7 +1172,8 @@
         "fr-15dim-134ri",
         "fr-15dim-art",
         "fr-15dimd-div-eng",
-        "fr-15dimd-div-rec"
+        "fr-15dimd-div-rec",
+        "fr-15dimd-div-aa"
       ]
     },
     "fr-cc": {

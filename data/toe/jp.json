@@ -17,11 +17,11 @@
         {
           "name": "連隊本部",
           "count": 1,
-          "personnel": 150,
+          "personnel": 120,
           "equipment": [
             {
               "item": "jp-type38",
-              "count": 120
+              "count": 92
             }
           ],
           "group": "連隊本部"
@@ -125,6 +125,32 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "作業小隊(工兵)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 36
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "乗馬小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 28
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
         }
       ],
       "symbol": {
@@ -235,11 +261,11 @@
         {
           "name": "連隊本部",
           "count": 1,
-          "personnel": 150,
+          "personnel": 120,
           "equipment": [
             {
               "item": "jp-type99",
-              "count": 120
+              "count": 92
             }
           ],
           "group": "連隊本部"
@@ -347,6 +373,32 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "作業小隊(工兵)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 36
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "乗馬小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 28
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
         }
       ],
       "symbol": {
@@ -1220,6 +1272,173 @@
       ],
       "symbol": {
         "echelon": "regiment",
+        "modifiers": []
+      }
+    },
+    "jp-recon-1944": {
+      "name": "捜索隊(日1944)",
+      "branch": "recon",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 6.85,
+        "fuelCapacityT": 8,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 25
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "乗馬中隊",
+          "count": 1,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 120
+            },
+            {
+              "item": "jp-type99-lmg",
+              "count": 6
+            }
+          ],
+          "group": "隊",
+          "recon": "horse"
+        },
+        {
+          "name": "徒歩中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 135
+            },
+            {
+              "item": "jp-type99-lmg",
+              "count": 6
+            },
+            {
+              "item": "jp-knee-mortar",
+              "count": 3
+            }
+          ],
+          "group": "隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
+    },
+    "jp-aa-1941": {
+      "name": "野戦機関砲隊(日1941〜42)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 8.3,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 20
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "機関砲中隊",
+          "count": 2,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "jp-type38",
+              "count": 40
+            },
+            {
+              "item": "jp-type98-20",
+              "count": 4
+            },
+            {
+              "item": "jp-truck",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      }
+    },
+    "jp-aa-1944": {
+      "name": "野戦機関砲隊(日1943〜45)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 8.3,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 20
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "機関砲中隊",
+          "count": 2,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 40
+            },
+            {
+              "item": "jp-type98-20",
+              "count": 4
+            },
+            {
+              "item": "jp-truck",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
         "modifiers": []
       }
     }
