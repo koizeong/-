@@ -361,6 +361,11 @@ P.support("su-rifle-regt-1942", trains="horse", recon="horse")
 for _t in ["su-rifle-regt-1941", "su-rifle-regt-1942"]:
     P.organic(_t, "工兵中隊", 1, 60, [("su-mosin", 55), ("su-ppsh" if _t.endswith("1942") else "su-ppd", 5)], "連隊直轄", engineer=True)
 P.organic("su-rifle-regt-1941", "乗馬偵察小隊", 1, 30, [("su-mosin", 26), ("su-ppd", 4)], "連隊本部", recon="horse", carve="連隊本部・本部中隊")
+# 1944年の連隊(ユーザー判断 2026-12-10:1942年の連隊にあった工兵中隊・乗馬偵察小隊が1944年までになくなったとは考えにくいので、推測で同じものを置く)。
+# 本部中隊の人員は1942年と同じ120で、乗馬偵察を含めて数えていたとみなし本部から分ける。工兵中隊は足す。
+# TODO(要裏取り):Шталь の1944年の狙撃兵連隊の表(04/551 の後継)
+P.organic("su-rifle-regt-1944", "工兵中隊", 1, 60, [("su-mosin", 55), ("su-ppsh", 5)], "連隊直轄", engineer=True)
+P.organic("su-rifle-regt-1944", "乗馬偵察小隊", 1, 30, [("su-mosin", 26), ("su-ppsh", 4)], "連隊本部", recon="horse", carve="連隊本部・本部中隊")
 
 
 # ---- 師団直轄の工兵大隊・捜索(騎兵)部隊(ユーザー判断 2026-12。全作戦の師団に置く tools/scenarios/divisional_troops.py)。

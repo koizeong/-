@@ -218,15 +218,15 @@
         {
           "name": "連隊本部・本部中隊",
           "count": 1,
-          "personnel": 120,
+          "personnel": 90,
           "equipment": [
             {
               "item": "su-mosin",
-              "count": 80
+              "count": 54
             },
             {
               "item": "su-ppsh",
-              "count": 30
+              "count": 26
             }
           ],
           "group": "連隊本部"
@@ -382,6 +382,40 @@
             }
           ],
           "group": "連隊直轄"
+        },
+        {
+          "name": "工兵中隊",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 55
+            },
+            {
+              "item": "su-ppsh",
+              "count": 5
+            }
+          ],
+          "engineer": true,
+          "group": "連隊直轄"
+        },
+        {
+          "name": "乗馬偵察小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su-mosin",
+              "count": 26
+            },
+            {
+              "item": "su-ppsh",
+              "count": 4
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
         }
       ],
       "symbol": {
