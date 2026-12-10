@@ -70,6 +70,22 @@ describe("潰走", () => {
     expect(b.pos.x).toBeLessThan(5000);
   });
 
+  it("期待挙動:潰走したまま弾薬が尽きても、撃たれず囲まれていなければ、ゆっくり立ち直る(outOfStockRecoveryMultiplier)", () => {
+    const s = state(inf("a", 5000, 5000, { formation: "column", ammo: 0 }), ger("far", 500, 500, { formation: "deployed" }));
+    const a0 = unitOf(s, "a");
+    a0.routed = true;
+    a0.morale = m.routBelow;
+    let st = s;
+    let rallied = false;
+    for (let t = 1; t <= 40 && !rallied; t++) {
+      st = resolveTurn(st, [], wideCtx).state;
+      const a = st.units.find((u) => u.id === "a");
+      expect(a).toBeDefined(); // 勝手に壊滅しない
+      rallied = !a!.routed;
+    }
+    expect(rallied).toBe(true);
+  });
+
   it("伏撃・死守の部隊も、潰走すれば姿勢が崩れて退却する(伏撃へ切替中に潰走しても、その場に縛られない)", () => {
     for (const setup of [(u: ReturnType<typeof unitOf>) => (u.stance = "ambush"), (u: ReturnType<typeof unitOf>) => (u.pendingStance = "ambush")]) {
       const s = brink();

@@ -28,7 +28,7 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
     case "overrun":
       return `${u} が取りつかれたまま崩れ、逃げ遅れ・捕虜を出した`;
     case "encircled":
-      return `${u} が包囲されている(士気 ${Math.round(e.morale * 100)}%)`;
+      return `${u} が${e.cause === "isolated" ? "孤立している(補給切れ・弾薬なし)" : e.cause === "trapped" ? "潰走して逃げ場を失った" : "包囲されている"}(士気 ${Math.round(e.morale * 100)}%)`;
     case "surrendered":
       return `${u} が包囲され投降した`;
     case "destroyed":

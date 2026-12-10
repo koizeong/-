@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createUnit, holdingZones, isEncircled, resolveTurn, type NewUnit } from "../src/index.js";
+import { createUnit, encirclementRays, holdingZones, isEncircled, resolveTurn, type NewUnit } from "../src/index.js";
 import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
 
 const C = { x: 5000, y: 2500 };
@@ -30,6 +30,26 @@ describe("包囲", () => {
 
   it("四方を突破できない阻止圏に囲まれていれば包囲", () => {
     expect(encircled(target(), ring([0, 90, 180, 270]))).toBe(true);
+  });
+
+  it("逃げ道の線:ふさがれた向きは敵の阻止圏の距離で止まり、開いた向きは null(画面の線)", () => {
+    const t = createUnit(target());
+    const all = [t, ...ring([0, 90, 180]).map((e) => createUnit(e))];
+    const rays = encirclementRays(t, holdingZones(all, wideCtx), wideCtx);
+    expect(rays).toHaveLength(rules.encirclement.directions);
+    const at = (deg: number) => rays.find((r) => r.bearing === deg)!;
+    expect(at(0).by).toBe("enemy");
+    expect(at(0).blockedAtM).toBeLessThan(600);
+    expect(at(270).blockedAtM).toBeNull();
+  });
+
+  it("包囲された部隊は理由(全方向がふさがれた)と逃げ道の線を持つ", () => {
+    const s0 = state(inf("t", C.x, C.y, { formation: "deployed", branch: "recon" }), ...ring([0, 45, 90, 135, 180, 225, 270, 315], { branch: "artillery" }, 700));
+    const r = resolveTurn(s0, [], wideCtx);
+    const t = r.state.units.find((u) => u.id === "t")!;
+    expect(t.encircle?.cause).toBe("ring");
+    expect(t.encircle?.rays?.every((x) => x.blockedAtM !== null)).toBe(true);
+    expect(r.events.find((e) => e.unitId === "t" && e.type === "encircled")).toMatchObject({ cause: "ring" });
   });
 
   it("一方でも抜け道があれば包囲ではない", () => {
@@ -217,18 +237,23 @@ describe("潰走した部隊の逃げ場", () => {
 });
 
 describe("孤立して弾も尽きた部隊", () => {
-  it("補給路から切れ、弾薬も尽きた部隊は、囲まれていなくても士気を失い、数ターンで投降する(居座り続けない)", () => {
-    // 集積所のない状態(補給が届かない)で、弾薬の尽きた部隊を、敵のいない場所に置く
-    let s = state(ger("g", 5000, 5000, { formation: "deployed", ammo: 0 }), inf("far", 500, 500, { formation: "deployed" }));
-    let gone: number | null = null;
+  // 集積所のない状態(補給が届かない)で、弾薬の尽きた部隊 g を置き、敵を遠く(dx)に置く。投降して消えたターン(残れば null)
+  const turnsUntilGone = (enemyAt: { x: number; y: number }) => {
+    let s = state(ger("g", 5000, 5000, { formation: "deployed", ammo: 0 }), inf("e", enemyAt.x, enemyAt.y, { formation: "deployed" }));
     for (let t = 1; t <= 12; t++) {
       s = resolveTurn(s, [], wideCtx).state;
-      if (!s.units.some((u) => u.id === "g")) {
-        gone = t;
-        break;
-      }
+      if (!s.units.some((u) => u.id === "g")) return t;
     }
+    return null;
+  };
+
+  it("補給路から切れ、弾薬も尽きた部隊は、近くに敵がいれば囲まれていなくても士気を失い、数ターンで投降する(居座り続けない)", () => {
+    const gone = turnsUntilGone({ x: 5000, y: 5000 + rules.encirclement.escapeDistanceM * 0.75 });
     expect(gone).not.toBeNull();
     expect(gone!).toBeLessThanOrEqual(rules.encirclement.surrenderAfterTurns + 1);
+  });
+
+  it("期待挙動:近くに敵のいない所で補給路から外れただけの部隊は、勝手に投降しない(ユーザー判断 2026-12)", () => {
+    expect(turnsUntilGone({ x: 500, y: 500 })).toBeNull();
   });
 });

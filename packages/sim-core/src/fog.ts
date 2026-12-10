@@ -350,6 +350,8 @@ export interface SideReplay {
   shots: ReplayShot[];
   /** 見えていた敵の艦の被雷・誘爆・沈没 */
   seaSights?: ReplaySeaSight[];
+  /** このターンに沈んだ自軍の艦の ID(陸の部隊の壊滅を「沈没」と描かないように) */
+  ownSunk?: string[];
   /** 命中・撃破などの印(艦のほか。演出用) */
   hitMarks?: ReplayHitMark[];
   /** 砲撃・空襲の着弾(見えたものだけ) */
@@ -422,6 +424,7 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
     const p = track[i]!;
     seaSights.push({ t: e.t, contactId, x: p.x, y: p.y, kind });
   }
+  const ownSunk = result.events.filter((e) => e.type === "destroyed" && ownIds.has(e.unitId) && allUnits.get(e.unitId)?.hull).map((e) => e.unitId);
   // 命中の印:艦でない部隊の損害を窓ごとにまとめる(自軍は全部、敵は見えていた刻みだけ)
   const hitMarks: ReplayHitMark[] = [];
   const markAt = (unitId: string, t: number): { x: number; y: number } | undefined => {
@@ -517,6 +520,7 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
     hqEvents: result.hqEvents.filter((e) => e.side === side),
     shots,
     ...(seaSights.length ? { seaSights } : {}),
+    ...(ownSunk.length ? { ownSunk } : {}),
     ...(hitMarks.length ? { hitMarks } : {}),
     impacts,
   };

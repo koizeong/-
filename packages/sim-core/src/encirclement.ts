@@ -15,12 +15,33 @@ export function isEncircled(u: Unit, zones: readonly HoldingZone[], ctx: SimCont
   const e = ctx.rules.encirclement;
   for (let k = 0; k < e.directions; k++) {
     const rad = (2 * Math.PI * k) / e.directions;
-    if (canEscape(u, { x: Math.sin(rad), y: Math.cos(rad) }, zones, ctx)) return false;
+    if (escapeRay(u, { x: Math.sin(rad), y: Math.cos(rad) }, zones, ctx) === null) return false;
   }
   return true;
 }
 
-function canEscape(u: Unit, dir: Vec2, zones: readonly HoldingZone[], ctx: SimContext): boolean {
+/** 包囲の判定の1方向:逃げ道が開いていれば null、ふさがれていればその距離(m)とふさいだもの(画面に描く用) */
+export interface EncircleRay {
+  /** 向き(度)。x = sin・y = cos の向きにたどる */
+  bearing: number;
+  blockedAtM: number | null;
+  by?: "enemy" | "terrain";
+}
+
+/** 全方向の逃げ道(isEncircled と同じたどり方。画面の「逃げ道」の線に使う) */
+export function encirclementRays(u: Unit, zones: readonly HoldingZone[], ctx: SimContext): EncircleRay[] {
+  const e = ctx.rules.encirclement;
+  const out: EncircleRay[] = [];
+  for (let k = 0; k < e.directions; k++) {
+    const rad = (2 * Math.PI * k) / e.directions;
+    const hit = escapeRay(u, { x: Math.sin(rad), y: Math.cos(rad) }, zones, ctx);
+    out.push({ bearing: (360 * k) / e.directions, blockedAtM: hit ? Math.round(hit.atM) : null, ...(hit ? { by: hit.by } : {}) });
+  }
+  return out;
+}
+
+/** 1方向の脱出路をたどる。抜けられれば null、止まればその距離と理由 */
+function escapeRay(u: Unit, dir: Vec2, zones: readonly HoldingZone[], ctx: SimContext): { atM: number; by: "enemy" | "terrain" } | null {
   const e = ctx.rules.encirclement;
   const r = ctx.rules.breakthrough.zoneRadiusM;
   const stepM = r / 10;
@@ -29,14 +50,14 @@ function canEscape(u: Unit, dir: Vec2, zones: readonly HoldingZone[], ctx: SimCo
   for (let d = stepM; d <= e.escapeDistanceM + 1e-9; d += stepM) {
     const next = { x: u.pos.x + dir.x * d, y: u.pos.y + dir.y * d };
     // マップの外へ出られれば脱出できたとみなす(マップの端は壁ではない)
-    if (next.x < 0 || next.y < 0 || next.x > ctx.terrain.widthM || next.y > ctx.terrain.heightM) return true;
-    if (terrainSpeed(ctx.terrain.terrainAt(next), mobility, ctx) <= 0 && ctx.roads.distanceToRoad(next) > stepM) return false;
+    if (next.x < 0 || next.y < 0 || next.x > ctx.terrain.widthM || next.y > ctx.terrain.heightM) return null;
+    if (terrainSpeed(ctx.terrain.terrainAt(next), mobility, ctx) <= 0 && ctx.roads.distanceToRoad(next) > stepM) return { atM: d, by: "terrain" };
     for (const z of zones) {
       if (z.unit.side === u.side || z.unit.strength <= 0) continue;
       const dTo = zoneDistance(z, next);
-      if (dTo < r - ZONE_EPSILON_M && dTo < zoneDistance(z, cur) - ZONE_EPSILON_M && !canBreakThrough(u, z, ctx, cur)) return false;
+      if (dTo < r - ZONE_EPSILON_M && dTo < zoneDistance(z, cur) - ZONE_EPSILON_M && !canBreakThrough(u, z, ctx, cur)) return { atM: d, by: "enemy" };
     }
     cur = next;
   }
-  return true;
+  return null;
 }

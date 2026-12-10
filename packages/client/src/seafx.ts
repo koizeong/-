@@ -146,8 +146,10 @@ export function bigSeaEvents(rp: SideReplay): Big[] {
     if (!tr?.length) return undefined;
     return tr.find((p) => p.t >= e.t) ?? tr[tr.length - 1];
   };
+  const sunk = new Set(rp.ownSunk ?? []);
   for (const e of rp.events) {
-    const kind = e.type === "torpedoHit" ? "torpedoHit" : e.type === "shipDamage" && e.kind === "magazine" ? "magazine" : e.type === "destroyed" && rp.own[e.unitId] ? "sunk" : undefined;
+    // 沈没は自軍の艦だけ(陸の部隊の壊滅は命中の印の「撃破」で出す)
+    const kind = e.type === "torpedoHit" ? "torpedoHit" : e.type === "shipDamage" && e.kind === "magazine" ? "magazine" : e.type === "destroyed" && sunk.has(e.unitId) ? "sunk" : undefined;
     if (!kind) continue;
     // 陸の部隊の壊滅は、ここでは扱わない(艦の軌跡だけを持つ海戦の再生で使う)
     const at = ownAt(e);

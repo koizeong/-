@@ -406,6 +406,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
       patrolRangeM: rules.patrol.maxRangeM,
       patrolHalfAngleDeg: rules.patrol.halfAngleDeg,
       interdictionRadiusM: rules.air.interdiction.radiusM,
+      encirclementEscapeM: rules.encirclement.escapeDistanceM,
     },
     frontage: {
       byToe: Object.fromEntries(Object.entries(ctx.toes.toes).map(([id, t]) => [id, t.frontageM])),

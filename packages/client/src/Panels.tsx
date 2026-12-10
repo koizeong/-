@@ -21,6 +21,12 @@ import { unitLabel } from "./names.js";
 import { describe } from "./eventText.js";
 import { FIGHTER_USE_NAME } from "./AirOps.js";
 
+const ENCIRCLE_CAUSE: Record<"ring" | "trapped" | "isolated", string> = {
+  ring: "全方向の逃げ道が、突破できない敵の阻止圏か通れない地形でふさがれています。",
+  trapped: "潰走して逃げようとしたが、逃げ道をふさがれて動けませんでした。",
+  isolated: "補給路から切れて弾薬が尽き、近くに敵がいます(囲まれていなくても孤立とみなします)。",
+};
+
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 /** 段列の足・中の偵察の要素(docs/research/organic-recon-trains.md) */
 const TRAINS_NAME: Record<"motor" | "horse" | "porter", string> = { motor: "自動車", horse: "馬", porter: "駄馬・人力" };
@@ -619,9 +625,18 @@ export function UnitPanel({ game }: { game: Game }) {
               味方と重なり合っています({Math.round(u.crowding.sec / 60)}分)。前衛と後衛の入れ替えのような短い重なりは構いませんが、居座ると砲撃・空襲の的になり、射撃と移動が落ち、混乱で士気が下がります。横へ離してください。
             </p>
           )}
-          {u.encircledTurns > 0 && (
-            <p className="note">包囲されています({u.encircledTurns}ターン目)。士気が回復せず、士気か弾薬が尽きると死守していても投降します。</p>
-          )}
+          {u.encircle?.cause ? (
+            <p className="note">
+              包囲されています({u.encircledTurns}ターン目):{ENCIRCLE_CAUSE[u.encircle.cause]}
+              士気が回復せず、士気か弾薬が尽きるか、包囲が続くと死守していても投降します。地図の線は逃げ道の判定(緑=開いている・赤=敵の阻止圏・茶=通れない地形)です。
+            </p>
+          ) : u.encircledTurns > 0 ? (
+            <p className="note">
+              包囲は解けました。数え({u.encircledTurns})が1ターンに1つずつ減り、0になるまで士気は回復しません。もう一度包囲されると、残った数えから重なります。
+            </p>
+          ) : u.encircle?.rays ? (
+            <p className="note">逃げ道の一部がふさがれています(地図の赤・茶の線)。全方向がふさがれると包囲です。</p>
+          ) : null}
         </>
       )}
       {planning && !u.routed && !isShip(u) && !isAir(u) && (

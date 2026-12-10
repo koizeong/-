@@ -294,6 +294,8 @@
   "supply": {
     "outOfAmmoFirepowerMultiplier": 0.2,
     "outOfStockMoraleLossPerMin": 0.002,
+    "outOfStockMoraleFloor": 0.35,
+    "outOfStockMoraleFloorNotes": "ユーザー判断 2026-12:弾切れ・燃料切れの士気低下は潰走の少し上で止まり、潰走中の部隊は下がらない(固まったまま勝手に投降しない)。仮置き",
     "combatMoveFuelMultiplier": 1.5,
     "combatMoveAmmoMultiplier": 1.3,
     "controlRangeM": 1000,
@@ -310,6 +312,8 @@
     "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、近くの、自分より敵から遠い最寄りの味方(第2線)の後ろまで下がる。距離は仮置き",
     "routedSpeedMultiplier": 0.6,
     "recoveryPerMin": 0.002,
+    "outOfStockRecoveryMultiplier": 0.3,
+    "outOfStockRecoveryNotes": "ユーザー判断 2026-12:弾薬・燃料が尽きても士気は 0.3 倍でゆっくり戻る(潰走したまま補給が切れて固まらないように。仮置き)",
     "entrenchmentRecoveryBonusPerLevel": 0.5,
     "depthRangeM": 2000,
     "depthRecoveryBonus": 0.5,

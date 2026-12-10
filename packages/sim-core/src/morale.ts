@@ -43,8 +43,10 @@ export function updateMorale(
   for (const u of units) {
     if (u.strength <= 0) continue;
 
-    // 撃たれている・備蓄が尽きた・包囲されている間は、士気が回復しない
-    if (!hit.has(u.id) && !isOutOfStock(u, ctx) && u.encircledTurns === 0) {
+    // 撃たれている・包囲されている間は、士気が回復しない。備蓄が尽きた部隊は outOfStockRecoveryMultiplier 倍でしか回復しない
+    // (省略は0=回復しない。潰走したまま補給が切れると二度と立ち直れず固まってしまうので、ゆっくりでも戻す)
+    const stock = isOutOfStock(u, ctx) ? (m.outOfStockRecoveryMultiplier ?? 0) : 1;
+    if (!hit.has(u.id) && stock > 0 && u.encircledTurns === 0) {
       const depth = units.some(
         (f) =>
           f !== u &&
@@ -59,7 +61,7 @@ export function updateMorale(
       const stanceRecovery = stanceOf(u, ctx.rules).moraleRecoveryMultiplier;
       // 損耗による上限:失った戦力の分だけ、戻れる士気が下がる(上限より高ければ下げはしない)
       const ceiling = Math.max(u.morale, moraleCeiling(u, ctx));
-      u.morale = Math.min(ceiling, u.morale + m.recoveryPerMin * minutes * bonus * recoveryMultiplier(u.side) * stanceRecovery * commanderEffect(u, "moraleRecovery", ctx) * (1 - crowdingSeverity(u, ctx)));
+      u.morale = Math.min(ceiling, u.morale + m.recoveryPerMin * minutes * bonus * stock * recoveryMultiplier(u.side) * stanceRecovery * commanderEffect(u, "moraleRecovery", ctx) * (1 - crowdingSeverity(u, ctx)));
     }
 
     // 航空隊は潰走しない(士気が落ちても、攻撃を切り上げて帰るのは往復の決まりで扱う)

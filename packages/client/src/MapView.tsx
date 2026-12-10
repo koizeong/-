@@ -1463,6 +1463,32 @@ export function MapView({ game }: { game: Game }) {
         g.fillStyle = myColor;
         g.fillText("阻止圏", p.x - 16, Math.min(a.y, b.y) - zr - 4);
       }
+      // 包囲の判定の逃げ道:16方向に伸ばした線。開いた向きは緑、敵の阻止圏・通れない地形でふさがれた向きは赤
+      if (sel.encircle?.rays && !isShip(sel) && !isAir(sel)) {
+        const reach = info.ranges.encirclementEscapeM;
+        g.lineWidth = 2;
+        for (const r of sel.encircle.rays) {
+          const rad = (r.bearing * Math.PI) / 180;
+          const len = r.blockedAtM ?? reach;
+          const q = S({ x: sel.pos.x + Math.sin(rad) * len, y: sel.pos.y + Math.cos(rad) * len });
+          g.strokeStyle = r.blockedAtM === null ? "#2e8b57cc" : r.by === "terrain" ? "#8a5a2bcc" : "#c0392bcc";
+          g.setLineDash(r.blockedAtM === null ? [6, 4] : []);
+          g.beginPath();
+          g.moveTo(p.x, p.y);
+          g.lineTo(q.x, q.y);
+          g.stroke();
+          if (r.blockedAtM !== null) {
+            g.fillStyle = g.strokeStyle;
+            g.beginPath();
+            g.arc(q.x, q.y, 3, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+        g.setLineDash([]);
+        const open = sel.encircle.rays.filter((r) => r.blockedAtM === null).length;
+        g.fillStyle = open ? "#2e8b57" : "#c0392b";
+        g.fillText(open ? `逃げ道 ${open}/${sel.encircle.rays.length}方向` : "逃げ道なし(包囲)", p.x + 10, p.y + 24);
+      }
     }
 
     // 自軍部隊。名前と戦力の文字は、先に描いた記号・文字と重なるなら出さない(選んだ部隊は必ず出す)

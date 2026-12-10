@@ -80,7 +80,8 @@ describe("備蓄切れと士気", () => {
   // 備蓄切れによる士気の低下だけを見る(補給路から切れて弾も尽きた「孤立」の士気の低下は除く)
   const onlyStock = { ...wideCtx, rules: { ...wideCtx.rules, encirclement: { ...wideCtx.rules.encirclement, moraleLoss: 0 } } };
   const morale = (extra: object) => unitOf(resolveTurn(state(inf("u", 1000, 1000, extra)), [], onlyStock).state, "u").morale;
-  const loss = rules.supply.outOfStockMoraleLossPerMin * 30;
+  // 備蓄切れの部隊も outOfStockRecoveryMultiplier 倍でゆっくり回復するので、差し引いた分だけ下がる
+  const loss = (rules.supply.outOfStockMoraleLossPerMin - rules.morale.recoveryPerMin * (rules.morale.outOfStockRecoveryMultiplier ?? 0)) * 30;
 
   it("弾薬が切れている間は士気が下がる", () => {
     expect(morale({ ammo: 0 })).toBeCloseTo(1 - loss);
@@ -88,6 +89,14 @@ describe("備蓄切れと士気", () => {
 
   it("燃料を使う部隊は、燃料切れでも士気が下がる", () => {
     expect(morale({ branch: "armor", fuel: 0 })).toBeCloseTo(1 - loss);
+  });
+
+  it("期待挙動:備蓄切れだけでは outOfStockMoraleFloor より下がらず、潰走しない(ユーザー判断 2026-12)", () => {
+    let st = state(inf("u", 1000, 1000, { ammo: 0 }));
+    for (let t = 0; t < 30; t++) st = resolveTurn(st, [], onlyStock).state;
+    const u = unitOf(st, "u");
+    expect(u.morale).toBeCloseTo(rules.supply.outOfStockMoraleFloor!, 2);
+    expect(u.routed).toBe(false);
   });
 
   it("備蓄が残っていれば下がらない(徒歩の歩兵は燃料0でも下がらない)", () => {

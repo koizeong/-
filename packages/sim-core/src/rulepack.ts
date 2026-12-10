@@ -256,6 +256,11 @@ export const SupplyRulesSchema = z.object({
   outOfAmmoFirepowerMultiplier: z.number().min(0).max(1),
   /** 携行備蓄(弾薬、または燃料を使う部隊の燃料)が切れている間の士気低下(1分あたり) */
   outOfStockMoraleLossPerMin: z.number().min(0),
+  /**
+   * 備蓄切れの士気低下はこの値で止まる(省略は0)。潰走中の部隊は下がらない。ユーザー判断 2026-12:
+   * 弾切れ・燃料切れだけでは潰走まで落ちず、潰走した部隊は備蓄がなくても立ち直れる(固まったまま投降しない)
+   */
+  outOfStockMoraleFloor: z.number().min(0).max(1).optional(),
   /** 戦闘移動の燃料消費の倍率(行軍に対して) */
   combatMoveFuelMultiplier: z.number().min(0),
   /** 戦闘移動しながら撃つときの弾薬消費の倍率 */
@@ -639,6 +644,11 @@ export const MoraleRulesSchema = z
     routedSpeedMultiplier: z.number().positive(),
     /** 撃たれておらず、携行備蓄があるときの士気の回復(1分あたり) */
     recoveryPerMin: z.number().min(0),
+    /**
+     * 携行備蓄(弾薬・燃料)が尽きた部隊の士気の回復の倍率(省略は0=回復しない)。ユーザー判断 2026-12:
+     * 潰走したまま補給が切れた部隊が永遠に立ち直れず固まらないよう、ゆっくりでも戻す(立ち直っても弾がなければ撃てない)
+     */
+    outOfStockRecoveryMultiplier: z.number().min(0).max(1).optional(),
     /**
      * 支援(省略はなし)。後ろ rearM の内に、潰走していない味方の部隊(第2線)がいる部隊は、受ける士気の打撃が moraleDamageMultiplier 倍になる
      * (ナポレオン戦争の第2線は100〜400歩後ろ)

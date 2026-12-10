@@ -23,6 +23,8 @@ BASE = json.loads((ROOT / "data/rulepacks/ww1-korea.json").read_text())
 # 弾薬と馬の段列の扱いは別に調べる(TODO(要裏取り))ので持ち込まない(前の決まりのまま)
 BASE["supply"].pop("shells", None)
 BASE["supply"].pop("resupply", None)
+# 備蓄切れの士気低下の止まる所(潰走 0.3 の少し上。ユーザー判断 2026-12)
+BASE["supply"]["outOfStockMoraleFloor"] = 0.35
 
 STANCE_KEYS = ["name", "entrenchmentCapModifier", "visionMultiplier", "signatureMultiplier", "estimateErrorMultiplier", "firepowerMultiplier", "damageTakenMultiplier", "ammoConsumptionMultiplier"]
 

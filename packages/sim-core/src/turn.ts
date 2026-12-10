@@ -28,7 +28,7 @@ import { resolveAssaults } from "./assault.js";
 import { enemyLossRatio, forceNow, ownLossRatio } from "./attrition.js";
 import { toeHitPoints } from "./toe.js";
 import { checkZones, holdingZones, type HoldingZone } from "./breakthrough.js";
-import { isEncircled } from "./encirclement.js";
+import { encirclementRays, isEncircled } from "./encirclement.js";
 import { updateBattleStations, updateIdentification, updateIllumination } from "./identify.js";
 import { applyFire, computeFire, targetsInRange, type Factor, type FireResult, type GaugeChange } from "./combat.js";
 import type { Aspect } from "./facing.js";
@@ -328,7 +328,7 @@ export type TurnEvent =
   /** 陣地に肉薄された。success なら陣地を追い出された */
   | { t: number; unitId: string; type: "stormed"; success: boolean }
   /** 敵の阻止圏に包囲されている(ターン終了時。士気を失う) */
-  | { t: number; unitId: string; type: "encircled"; morale: number }
+  | { t: number; unitId: string; type: "encircled"; morale: number; cause?: "ring" | "trapped" | "isolated" }
   /** 潰走中に包囲され、投降した(ターン終了時。このあと除去される) */
   | { t: number; unitId: string; type: "surrendered" }
   /** 戦力0で除去された(ターン終了時) */
@@ -585,6 +585,11 @@ export function startScenario(units: readonly Unit[], seed: number, ctx: SimCont
 
 /** 潰走して下がろうとしたのに、ターンの間にこの距離しか動けなかったら、逃げ場を失ったとみなす */
 const TRAPPED_WITHIN_M = 50;
+
+/** d の内に敵の陸の部隊(艦・航空隊でない、戦力の残る)がいるか */
+function enemyGroundWithin(u: Unit, units: readonly Unit[], d: number, ctx: SimContext): boolean {
+  return units.some((e) => e.side !== u.side && e.strength > 0 && !isNaval(e, ctx) && !isAirGroup(e, ctx) && distance(e.pos, u.pos) <= d);
+}
 
 export function isGameOver(state: GameState, ctx: SimContext): boolean {
   return !!state.ended || state.turn > ctx.scenario.maxTurns;
@@ -1700,9 +1705,13 @@ export function resolveTurn(
     // 制圧は、このステップに撃たれなかった部隊だけが回復する
     const recovery = ctx.rules.combat.suppressionRecoveryPerMin * (ctx.stepSeconds / 60);
     for (const u of units) if (!hits.has(u.id)) u.suppression = Math.max(0, u.suppression - recovery);
-    // 携行備蓄が切れている間は士気が下がる
+    // 携行備蓄が切れている間は士気が下がる(outOfStockMoraleFloor まで。潰走中の部隊は下げない=立ち直れなくなるので)
     const moraleLoss = ctx.rules.supply.outOfStockMoraleLossPerMin * (ctx.stepSeconds / 60);
-    for (const u of units) if (isOutOfStock(u, ctx)) u.morale = Math.max(0, u.morale - moraleLoss);
+    const stockFloor = ctx.rules.supply.outOfStockMoraleFloor ?? 0;
+    for (const u of units) {
+      if (!isOutOfStock(u, ctx) || (stockFloor > 0 && u.routed) || u.morale <= stockFloor) continue;
+      u.morale = Math.max(stockFloor, u.morale - moraleLoss);
+    }
     // 肉薄:突撃の姿勢の部隊が、弱った敵に取りついたら陣地を奪い合う(崩れた守り手は、このあとの士気の結果で潰走する)
     const volleyHooks = ctx.rules.combat.volley ? { loaded: (u: Unit) => volleyLoaded(u, t, ctx), fire: (u: Unit) => markVolley(u, t, ctx) } : undefined;
     for (const r of resolveAssaults(units, assaultDone, ctx, rng, volleyHooks)) {
@@ -2405,20 +2414,31 @@ export function resolveTurn(
   // 籠城の限界:潰走していなくても(死守していても)、士気か弾薬が尽きれば投降する
   const enc = ctx.rules.encirclement;
   const endZones = holdingZones(units, ctx, true);
-  const encircled = new Set(units.filter((u) => u.strength > 0 && isEncircled(u, endZones, ctx)).map((u) => u.id));
+  // 包囲と数える理由(ring=全方向がふさがれた・trapped=潰走して逃げ道をふさがれた・isolated=孤立して弾も尽きた)
+  const encircled = new Map<string, "ring" | "trapped" | "isolated">(units.filter((u) => u.strength > 0 && isEncircled(u, endZones, ctx)).map((u) => [u.id, "ring"]));
   // 逃げ場を失った潰走:潰走して下がろうとしたが、敵の阻止圏に阻まれて一歩も動けなかった。
   // 囲みに隙間があっても、退路をふさがれて撃たれ続けているので、包囲と同じく投降までのターンを数える
   for (const u of boundary ? units : []) {
     const from = startPos.get(u.id);
-    if (u.strength > 0 && u.routed && blockedReported.has(u.id) && from && distance(from, u.pos) < TRAPPED_WITHIN_M) encircled.add(u.id);
+    if (u.strength > 0 && u.routed && blockedReported.has(u.id) && from && distance(from, u.pos) < TRAPPED_WITHIN_M && !encircled.has(u.id)) encircled.set(u.id, "trapped");
     // 孤立して弾も尽きた:補給路から切れ、弾薬も尽きた部隊は、囲まれていなくても戦い続けられない。
     // 包囲と同じく士気を失い、投降までのターンを数える(弾薬が尽きているので、数え終われば投降する)
-    if (u.strength > 0 && !u.supplied && u.ammo <= enc.surrenderAmmoBelow) encircled.add(u.id);
+    // ただし近く(escapeDistanceM の内)に敵の陸の部隊がいるときだけ(敵のいない所で補給路から外れただけの部隊は、投降する相手もいない)
+    if (u.strength > 0 && !u.supplied && u.ammo <= enc.surrenderAmmoBelow && enemyGroundWithin(u, units, enc.escapeDistanceM, ctx) && !encircled.has(u.id)) encircled.set(u.id, "isolated");
   }
   const noSurrender = new Set(ctx.scenario.noSurrender);
   const beforeSurrender = new Map(units.map((u) => [u.id, u.strength]));
   for (const u of boundary ? units : []) {
     if (u.strength <= 0) continue;
+    // 画面用の包囲の様子:近くに敵の陸の部隊がいれば逃げ道の各方向を、包囲と数えたなら理由を残す
+    if (boundary && !isNaval(u, ctx) && !isAirGroup(u, ctx)) {
+      const cause = encircled.get(u.id);
+      const near = enemyGroundWithin(u, units, enc.escapeDistanceM + ctx.rules.breakthrough.zoneRadiusM, ctx);
+      const rays = near ? encirclementRays(u, endZones, ctx) : [];
+      const anyBlocked = rays.some((r) => r.blockedAtM !== null);
+      if (cause || anyBlocked) u.encircle = { ...(cause ? { cause } : {}), ...(anyBlocked ? { rays } : {}) };
+      else delete u.encircle;
+    }
     // 艦艇の戦隊・航空隊は包囲されず、投降もしない(海の上には退路をふさぐ阻止圏がない)
     if (!encircled.has(u.id) || noSurrender.has(u.side) || isNaval(u, ctx) || isAirGroup(u, ctx)) {
       // 囲みが途切れても、すぐには数え直さない(1ターン隙間が開いただけで投降が遠のかないように)
@@ -2434,7 +2454,7 @@ export function resolveTurn(
     }
     const before = u.morale;
     u.morale = Math.max(0, u.morale - enc.moraleLoss * stanceOf(u, ctx.rules).encirclementMoraleMultiplier);
-    events.push({ t: tTurnEnd, unitId: u.id, type: "encircled", morale: u.morale - before });
+    events.push({ t: tTurnEnd, unitId: u.id, type: "encircled", morale: u.morale - before, cause: encircled.get(u.id)! });
     if (longEnough && (u.morale <= enc.surrenderMoraleBelow || u.ammo <= enc.surrenderAmmoBelow)) {
       u.strength = 0;
       events.push({ t: tTurnEnd, unitId: u.id, type: "surrendered" });

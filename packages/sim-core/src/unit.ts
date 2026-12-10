@@ -58,6 +58,12 @@ export interface Unit {
   firingSinceSec?: number;
   /** 続けて包囲されているターン数(包囲が解ければ0)。包囲されている間は士気が回復しない */
   encircledTurns: number;
+  /**
+   * 包囲の様子(画面用。ターンの終わりに決める)。cause=このターンに包囲と数えた理由
+   * (ring=全方向がふさがれた・trapped=潰走して逃げ道をふさがれた・isolated=補給路から切れ弾も尽き、近くに敵)。
+   * rays=逃げ道の各方向(近くに敵の陸の部隊がいて、どこか1方向でもふさがれているときだけ)
+   */
+  encircle?: { cause?: "ring" | "trapped" | "isolated"; rays?: { bearing: number; blockedAtM: number | null; by?: "enemy" | "terrain" }[] };
   /** 潰走した回数(潰走を重ねた部隊は、立ち直れる士気の上限が下がる。morale.routCeilingLoss) */
   routs?: number;
   /** 練度(ルールパックの training.levels のキー)。省略はルールパックの既定 */
@@ -295,6 +301,7 @@ export function cloneUnit(u: Unit): Unit {
     route: u.route.map((p) => ({ ...p })),
     conditional: u.conditional === null ? null : structuredClone(u.conditional),
     inContactWith: [...u.inContactWith],
+    ...(u.encircle ? { encircle: structuredClone(u.encircle) } : {}),
     ...(u.navalChange ? { navalChange: { ...u.navalChange } } : {}),
     ...(u.air ? { air: structuredClone(u.air) } : {}),
     ...(u.shipDamage ? { shipDamage: { ...u.shipDamage } } : {}),
