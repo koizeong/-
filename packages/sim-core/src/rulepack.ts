@@ -621,6 +621,20 @@ export const MoraleRulesSchema = z
     rallyAbove: z.number().min(0).max(1),
     /** 潰走したときに下がる距離(m) */
     routRetreatDistanceM: z.number().positive(),
+    /**
+     * 潰走したら味方のもとへ(省略は前の決まり=敵から routRetreatDistanceM 離れるだけ)。ユーザー判断 2026-12:
+     * 散り散りに逃げると敵中に孤立した部隊が残ってしまうので、searchM の内の潰走していない陸の味方のうち、
+     * 自分より behindM 以上敵から遠く(敵の側へ逃げ込まない)、見えている敵の阻止圏をかすめずに行ける最寄りの部隊の
+     * standoffM 後ろ(敵から離れる側)まで下がる。行ける味方がいなければ前の決まりで下がる。
+     * 見えている敵がいなくても、最寄りの味方が standoffM より遠ければそこへ寄る
+     */
+    routToFriends: z
+      .object({
+        searchM: z.number().positive(),
+        behindM: z.number().min(0),
+        standoffM: z.number().min(0),
+      })
+      .optional(),
     /** 潰走中の移動速度の倍率(統制を失い散り散りになるので足が鈍る) */
     routedSpeedMultiplier: z.number().positive(),
     /** 撃たれておらず、携行備蓄があるときの士気の回復(1分あたり) */

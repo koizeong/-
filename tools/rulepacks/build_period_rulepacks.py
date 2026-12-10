@@ -82,7 +82,7 @@ nap["combat"]["skirmishScreen"] = {"stances": ["standard", "attack", "defense", 
 nap["combat"]["pursuitByBranch"] = {"cavalry": 2.5, "light_cavalry": 3.0}
 # 縦隊は砲の的(密集した縦深)。潰走した部隊は散り散り
 nap["combat"]["formationDamageTaken"] = {"column": 1.6, "deploying": 1.3, "deployed": 1.0}
-nap["morale"] = {**nap["morale"], "routRetreatDistanceM": 2000, "shakenBelow": 0.55, "routBelow": 0.3, "rallyAbove": 0.5}
+nap["morale"] = {**nap["morale"], "routRetreatDistanceM": 2000, "routToFriends": {"searchM": 4000, "behindM": 200, "standoffM": 300}, "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、近くの、自分より敵から遠い最寄りの味方(第2線)の後ろまで下がる。距離は仮置き", "shakenBelow": 0.55, "routBelow": 0.3, "rallyAbove": 0.5}
 # 隊形(ユーザー判断 2026-11。docs/research/napoleonic-vs-ww2-infantry.md):姿勢を隊形として使い、切替はターンの途中で分単位(changeMinutes)。
 # 切替の間は既定の姿勢(横隊)として扱う。密度 density・縦の深さ depth は、撃つ武器の densityEffect・depthEffect の割合だけ受ける損害に掛かる
 # (ぶどう弾は方陣・縦隊に、実体弾は縦隊に多く当たる。散開した散兵には効きにくい)。数値は仮置き
@@ -191,7 +191,7 @@ med["combat"]["pursuitByBranch"] = {"knights": 2.5, "light_horse": 3.0}
 med["combat"]["formationDamageTaken"] = {"column": 1.4, "deploying": 1.2, "deployed": 1.0}
 # 甲冑の時代:殺された者より、崩れて逃げる・捕虜になる者が多い(士気の比重をさらに上げる)
 med["combat"]["gaugeWeights"] = {"strength": 0.1, "suppression": 2.0, "morale": 3.0}
-med["morale"] = {**med["morale"], "routRetreatDistanceM": 1500, "shakenBelow": 0.55, "routBelow": 0.3, "rallyAbove": 0.55, "overrunStrengthLoss": 0.25}
+med["morale"] = {**med["morale"], "routRetreatDistanceM": 1500, "routToFriends": {"searchM": 4000, "behindM": 200, "standoffM": 300}, "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、近くの、自分より敵から遠い最寄りの味方(第2線)の後ろまで下がる。距離は仮置き", "shakenBelow": 0.55, "routBelow": 0.3, "rallyAbove": 0.55, "overrunStrengthLoss": 0.25}
 med["stances"] = {
     "standard": stance("標準"),
     "attack": {**BASE["stances"]["attack"], "name": "突撃"},

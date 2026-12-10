@@ -43,6 +43,33 @@ describe("潰走", () => {
     expect(r2.rejectedOrders).toEqual([{ unitId: "a", reason: "潰走中のため命令を受け付けません" }]);
   });
 
+  it("期待挙動:潰走した部隊は散り散りに逃げず、行ける最寄りの味方の後ろへ下がる(routToFriends)", () => {
+    // 味方 f は a の南西 2km(敵 g から遠い)。前の決まりなら真西へ 3km 下がる
+    const s = state(
+      inf("a", 5000, 5000, { formation: "deployed", facing: 90 }),
+      ger("g", 5500, 5000, { formation: "deployed", facing: 270 }),
+      inf("f", 3600, 3600, { formation: "deployed", facing: 90 }),
+    );
+    unitOf(s, "a").morale = m.routBelow + 0.001;
+    const r1 = resolveTurn(s, [], wideCtx);
+    const a = unitOf(r1.state, "a");
+    expect(a.routed).toBe(true);
+    const goal = a.route.at(-1) ?? a.pos;
+    const f = unitOf(r1.state, "f").pos;
+    // 下がる先は味方のそば(standoffM の後ろ)で、真西の 3km 先ではない
+    expect(Math.hypot(goal.x - f.x, goal.y - f.y)).toBeLessThan(rules.morale.routToFriends!.standoffM + 100);
+    // 敵の側にいる味方へは逃げ込まない:味方が敵の向こう(東)にしかいなければ、前のとおり西へ下がる
+    const s2 = state(
+      inf("a", 5000, 5000, { formation: "deployed", facing: 90 }),
+      ger("g", 5500, 5000, { formation: "deployed", facing: 270 }),
+      inf("f", 7000, 5000, { formation: "deployed", facing: 270 }),
+    );
+    unitOf(s2, "a").morale = m.routBelow + 0.001;
+    const b = unitOf(resolveTurn(s2, [], wideCtx).state, "a");
+    expect(b.routed).toBe(true);
+    expect(b.pos.x).toBeLessThan(5000);
+  });
+
   it("伏撃・死守の部隊も、潰走すれば姿勢が崩れて退却する(伏撃へ切替中に潰走しても、その場に縛られない)", () => {
     for (const setup of [(u: ReturnType<typeof unitOf>) => (u.stance = "ambush"), (u: ReturnType<typeof unitOf>) => (u.pendingStance = "ambush")]) {
       const s = brink();

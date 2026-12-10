@@ -262,6 +262,8 @@
     "routBelow": 0.25,
     "rallyAbove": 0.45,
     "routRetreatDistanceM": 3000,
+    "routToFriends": { "searchM": 8000, "behindM": 300, "standoffM": 500 },
+    "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、8km の内の、自分より 300m 以上敵から遠い最寄りの味方の 500m 後ろまで下がる(行ける味方がいなければ敵から 3km 離れる)。距離は仮置き",
     "routedSpeedMultiplier": 0.6,
     "recoveryPerMin": 0.002,
     "entrenchmentRecoveryBonusPerLevel": 0.5,

@@ -306,6 +306,8 @@
     "routBelow": 0.3,
     "rallyAbove": 0.5,
     "routRetreatDistanceM": 2000,
+    "routToFriends": { "searchM": 4000, "behindM": 200, "standoffM": 300 },
+    "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、近くの、自分より敵から遠い最寄りの味方(第2線)の後ろまで下がる。距離は仮置き",
     "routedSpeedMultiplier": 0.6,
     "recoveryPerMin": 0.002,
     "entrenchmentRecoveryBonusPerLevel": 0.5,

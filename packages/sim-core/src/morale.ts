@@ -118,14 +118,27 @@ function enemySeenWithin(u: Unit, units: readonly Unit[], intel: IntelState, d: 
   return units.some((e) => e.side !== u.side && e.strength > 0 && (seen[e.id]?.currentLevel ?? 0) > 0 && unitDistance(e, u, ctx) <= d);
 }
 
-/** 自陣営が今見ている最寄りの敵から、routRetreatDistanceM 離れる地点(マップ内に収める)。見えている敵がいなければ null */
+/**
+ * 潰走した部隊の下がる先。ルールパックの morale.routToFriends があれば、行ける最寄りの味方の後ろ(friendRetreatPoint)、
+ * なければ(または行ける味方がいなければ)見えている最寄りの敵から routRetreatDistanceM 離れる地点(マップ内に収める)。
+ * 見えている敵がいなければ、味方のもとへ寄るか null
+ */
 function retreatPoint(u: Unit, units: readonly Unit[], intel: IntelState, ctx: SimContext): Vec2 | null {
   const seen = intel[u.side]?.entries ?? {};
   const enemies = units.filter((e) => e.side !== u.side && e.strength > 0 && (seen[e.id]?.currentLevel ?? 0) > 0);
-  if (enemies.length === 0) return null;
   // 敵との距離・方向は、敵の帯の上でいちばん近い点から測る(正面幅)
   const fronts = new Map(enemies.map((e) => [e.id, frontOf(e, ctx)]));
   const toFront = (p: Vec2, e: Unit) => distanceToFront(fronts.get(e.id)!, p);
+  const zone = ctx.rules.breakthrough.zoneRadiusM;
+  // 線分 from → to と敵の帯との最短距離
+  const passesFrom = (from: Vec2, to: Vec2, e: Unit) => {
+    const [b0, b1] = frontEnds(fronts.get(e.id)!);
+    const [p, q] = closestSegmentPoints(from, to, b0, b1);
+    return distance(p, q);
+  };
+  const friend = friendRetreatPoint(u, units, enemies, toFront, (to, e) => passesFrom(u.pos, to, e), ctx);
+  if (friend) return friend;
+  if (enemies.length === 0) return null;
   const nearest = enemies.reduce((m, e) => (toFront(u.pos, e) < toFront(u.pos, m) ? e : m));
   const np = nearestOnFront(fronts.get(nearest.id)!, u.pos);
   const dx = u.pos.x - np.x;
@@ -139,13 +152,7 @@ function retreatPoint(u: Unit, units: readonly Unit[], intel: IntelState, ctx: S
   // 退路の候補:いちばん近い敵の反対方向を基準に、16方向。見えている敵の阻止圏をかすめずに抜けられ、
   // 下がった先が敵からいちばん遠いものを選ぶ(囲まれかけているときに、別の敵の阻止圏へ突っ込まない)。
   // 同じ点なら基準の方向に近いもの(左右を入れ替えても同じ選び方になる)
-  const zone = ctx.rules.breakthrough.zoneRadiusM;
-  const passes = (to: Vec2, e: Unit) => {
-    // 線分 u.pos → to と敵の帯との最短距離
-    const [b0, b1] = frontEnds(fronts.get(e.id)!);
-    const [p, q] = closestSegmentPoints(u.pos, to, b0, b1);
-    return distance(p, q);
-  };
+  const passes = (to: Vec2, e: Unit) => passesFrom(u.pos, to, e);
   let best: { p: Vec2; score: number; dev: number } | null = null;
   const base = Math.atan2(ux, uy);
   for (let i = 0; i < 16; i++) {
@@ -159,4 +166,52 @@ function retreatPoint(u: Unit, units: readonly Unit[], intel: IntelState, ctx: S
     if (!best || score > best.score + 1e-6 || (Math.abs(score - best.score) <= 1e-6 && dev < best.dev)) best = { p, score, dev };
   }
   return best!.p;
+}
+
+/**
+ * 味方のもとへの退き先(ルールパックの morale.routToFriends)。searchM の内の潰走していない陸の味方のうち、
+ * 見えている敵があれば自分より behindM 以上敵から遠い部隊だけ(敵の側へ逃げ込まない)、
+ * 見えている敵の阻止圏をかすめずに行ける最寄りの部隊を選び、その standoffM 後ろ(敵から離れる側。敵がいなければ自分の側)を返す。
+ * 選べる味方がいない・もう味方のそばにいる(見えている敵がいない)ときは null
+ */
+function friendRetreatPoint(
+  u: Unit,
+  units: readonly Unit[],
+  enemies: readonly Unit[],
+  toFront: (p: Vec2, e: Unit) => number,
+  passes: (to: Vec2, e: Unit) => number,
+  ctx: SimContext,
+): Vec2 | null {
+  const rf = ctx.rules.morale.routToFriends;
+  if (!rf) return null;
+  const zone = ctx.rules.breakthrough.zoneRadiusM;
+  const enemyDist = (p: Vec2) => (enemies.length ? Math.min(...enemies.map((e) => toFront(p, e))) : Infinity);
+  const mine = enemyDist(u.pos);
+  const clamp = (p: Vec2) => ({ x: Math.min(ctx.terrain.widthM, Math.max(0, p.x)), y: Math.min(ctx.terrain.heightM, Math.max(0, p.y)) });
+  let best: { p: Vec2; d: number; id: string } | null = null;
+  for (const f of units) {
+    if (f === u || f.side !== u.side || f.strength <= 0 || f.routed) continue;
+    const toe = ctx.toes.toes[f.toe];
+    if (toe?.air || toe?.naval || toe?.ship) continue;
+    const d = distance(u.pos, f.pos);
+    if (d > rf.searchM) continue;
+    if (enemies.length && enemyDist(f.pos) < mine + rf.behindM) continue;
+    // 敵から離れる側(敵が見えていなければ、味方から自分の側)へ standoffM 下がった点
+    let away: Vec2;
+    if (enemies.length) {
+      const nearest = enemies.reduce((m, e) => (toFront(f.pos, e) < toFront(f.pos, m) ? e : m));
+      const np = nearestOnFront(frontOf(nearest, ctx), f.pos);
+      const len = Math.hypot(f.pos.x - np.x, f.pos.y - np.y);
+      away = len >= 1 ? { x: (f.pos.x - np.x) / len, y: (f.pos.y - np.y) / len } : { x: 0, y: 0 };
+    } else {
+      if (d <= rf.standoffM) continue;
+      away = { x: (u.pos.x - f.pos.x) / d, y: (u.pos.y - f.pos.y) / d };
+    }
+    const p = clamp({ x: f.pos.x + away.x * rf.standoffM, y: f.pos.y + away.y * rf.standoffM });
+    // 見えている敵の阻止圏をかすめる道は選ばない(すでに阻止圏の内にいる敵は、離れる動きなので数えない)
+    if (enemies.some((e) => e.formation === "deployed" && !e.routed && toFront(u.pos, e) >= zone && passes(p, e) < zone)) continue;
+    // 同じ距離なら ID の小さいほう(処理順で結果が変わらないように)
+    if (!best || d < best.d - 1e-6 || (Math.abs(d - best.d) <= 1e-6 && f.id < best.id)) best = { p, d, id: f.id };
+  }
+  return best?.p ?? null;
 }

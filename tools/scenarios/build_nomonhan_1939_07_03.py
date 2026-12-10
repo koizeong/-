@@ -35,8 +35,8 @@ PACKS = L(
     [
         ("rules", "ww1-korea"),
         ("branches", "ww1-korea"),
-        ("weapons", ["ww1-korea-generic", "jp", "su"]),
-        ("toe", ["ww1-korea-generic", "jp", "su"]),
+        ("weapons", ["ww1-korea-generic", "ww2-1942-de-su", "jp", "su"]),
+        ("toe", ["ww1-korea-generic", "ww2-1942-de-su", "jp", "su"]),
     ]
 )
 
@@ -93,21 +93,27 @@ for a, b in [
     ("w_tamsag", "west_heights"), ("west_heights", "kawamata"), ("west_heights", "bain_tsagan"), ("nw_mongol", "bain_tsagan"),
     ("sw_mongol", "west_heights"), ("bain_tsagan", "jp_bridge"),
     # 日本軍の舟橋(ハルハ河を渡る区間が橋になる)と川又の橋
-    ("jp_bridge", "fui"), ("west_heights", "kawamata"), ("kawamata", "hill733"),
+    ("west_heights", "kawamata"), ("kawamata", "hill733"),
     # 東岸
     ("fui", "ne_jp"), ("fui", "east_dunes"), ("hill733", "east_dunes"), ("east_dunes", "e_nomonhan"), ("fui", "hill733"),
 ]:
     S.road(a, b)
+# 日本軍の舟橋(バインツァガン)。渡河点はこの1本だけで、軽い舟橋はトラックを通せず、西岸への弾薬は細々としか届かなかった
+# (小林支隊の補給の細さ)。運べる量は仮置き。TODO(要裏取り):舟橋の構造と1日に渡せた量。出典候補 Coox・Drea
+S.road("jp_bridge", "fui", cap=4)
 
 # 時間:3日 05:00〜4日 20:00。昼は 05:00〜20:00 の15ターン、夜は9時間を1ターン
 D = Days("1939-07-03", 5, 5, 20, 2)
 
+# 小林支隊は舟橋1本で渡り、持って渡れた分の弾薬しかない(仮置き。TODO(要裏取り):渡河時の携行弾薬。出典候補 Drea・『戦史叢書 関東軍(1)』)
+KOB_LOAD = {"ammo": 0.6, "indirectAmmo": 0.5}
+
 JP = [
     # ======== 小林支隊(第23師団歩兵団長 小林少将)。2〜3日の夜に渡河し、バインツァガン山の上(TODO(要裏取り):各連隊の位置) ========
-    unit("jp-23d-71i", "jp", "jp-inf-regt-1941", at(47.848, 118.525), 200, training="regular", name="歩兵第71連隊(第23師団)"),
-    unit("jp-23d-72i", "jp", "jp-inf-regt-1941", at(47.838, 118.540), 200, training="regular", name="歩兵第72連隊(第23師団)"),
-    unit("jp-7d-26i", "jp", "jp-inf-regt-1941", at(47.862, 118.540), 220, "column", training="veteran", name="歩兵第26連隊(第7師団。須見連隊)", strength=0.8),
-    unit("jp-23d-art", "jp", "jp-field-art-bn-1941", at(47.852, 118.548), 200, name="野砲兵第13連隊の一部(第23師団)"),
+    unit("jp-23d-71i", "jp", "jp-inf-regt-1941", at(47.848, 118.525), 200, training="regular", name="歩兵第71連隊(第23師団)", **KOB_LOAD),
+    unit("jp-23d-72i", "jp", "jp-inf-regt-1941", at(47.838, 118.540), 200, training="regular", name="歩兵第72連隊(第23師団)", **KOB_LOAD),
+    unit("jp-7d-26i", "jp", "jp-inf-regt-1941", at(47.862, 118.540), 220, "column", training="veteran", name="歩兵第26連隊(第7師団。須見連隊)", strength=0.8, **KOB_LOAD),
+    unit("jp-23d-art", "jp", "jp-field-art-bn-1941", at(47.852, 118.548), 200, name="野砲兵第13連隊の一部(第23師団)", **KOB_LOAD),
     # ======== 安岡支隊(第1戦車団長 安岡中将。東岸) ========
     unit("jp-yas-3tk", "jp", "jp-tank-regt-3-1939", at(47.760, 118.745), 270, "column", training="regular", name="戦車第3連隊(安岡支隊)"),
     unit("jp-yas-4tk", "jp", "jp-tank-regt-4-1939", at(47.745, 118.760), 270, "column", training="regular", name="戦車第4連隊(安岡支隊)"),
@@ -118,12 +124,16 @@ units = list(JP)
 
 SU = [
     # ======== ソ蒙軍の東岸の橋頭堡(第36自動車化狙撃兵師団の第149連隊・第9自動車化装甲旅団) ========
-    unit("su-36d-149", "su", "su-rifle-regt-1941", at(47.738, 118.660), 90, training="regular", name="第149自動車化狙撃兵連隊(第36自動車化狙撃兵師団)", entrenchment=2, strength=0.8),
+    unit("su-36d-149", "su", "su-rifle-regt-1941", at(47.722, 118.662), 90, training="regular", name="第149自動車化狙撃兵連隊(第36自動車化狙撃兵師団)", entrenchment=2),
+    # 橋頭堡の対戦車砲(45mm)。安岡支隊の戦車の多くは 45mm 砲に撃たれた。数は仮置き。TODO(要裏取り):第36自動車化狙撃兵師団の独立対戦車大隊の位置と門数
+    unit("su-36d-at", "su", "su_antitank_regiment_1942", at(47.728, 118.680), 90, training="regular", name="独立対戦車大隊(45mm。第36自動車化狙撃兵師団)", entrenchment=2),
     unit("su-9mab-1", "su", "su-armd-car-bn-1939", at(47.725, 118.645), 60, training="regular", name="第9自動車化装甲旅団の装甲車大隊"),
-    unit("su-9mab-2", "su", "su-armd-car-bn-1939", at(47.750, 118.640), 60, training="regular", name="第9自動車化装甲旅団の装甲車大隊(第2)"),
+    unit("su-9mab-2", "su", "su-armd-car-bn-1939", at(47.733, 118.625), 60, training="regular", name="第9自動車化装甲旅団の装甲車大隊(第2)"),
     # ======== 西岸の砲兵(東岸より高い西岸から撃つ。TODO(要裏取り):連隊・門数。ZiS-3 で 76mm の F-22・1902/30年型を代えた) ========
     unit("su-36d-art", "su", "su-art-bn-zis3", at(47.752, 118.565), 80, name="第175砲兵連隊(第36自動車化狙撃兵師団)"),
     unit("su-185-art", "su", "su-art-bn-m30", at(47.760, 118.550), 80, name="第185重砲兵連隊の大隊(第1軍集団)"),
+    # 東岸の橋頭堡を支えた西岸の砲兵の厚み(TODO(要裏取り):第175砲兵連隊の大隊の数)
+    unit("su-36d-art2", "su", "su-art-bn-zis3", at(47.745, 118.570), 80, name="第175砲兵連隊(第36自動車化狙撃兵師団。第2大隊)"),
 ]
 units += SU
 
@@ -168,6 +178,8 @@ victory = L(
                 HOLDS + [loss_ratio(2)],
                 (10, ["hold:bain_tsagan", "hold:kawamata", "hold:hill733"]),
                 (4, ["hold:kawamata"]),
+                # 史実のジューコフは歩兵を待たずに戦車を西岸の日本軍へぶつけた。AI もバインツァガン山へ攻めかかるように急ぎ度を付ける
+                urgency=0.8,
             ),
         ),
     ]
@@ -186,7 +198,7 @@ FORMATIONS = [
     ("jp-kob", "小林支隊(第23師団歩兵団)", "jp", "jp-23d", ["jp-23d-71i", "jp-23d-72i", "jp-7d-26i"]),
     ("jp-yas", "安岡支隊(第1戦車団)", "jp", "jp-kwantung", ["jp-yas-3tk", "jp-yas-4tk", "jp-23d-64i", "jp-yas-art"]),
     ("su-1ag", "第1軍集団(ジューコフ)", "su", None, ["su-185-art", "su-185-art2"]),
-    ("su-36d", "第36自動車化狙撃兵師団", "su", "su-1ag", ["su-36d-149", "su-36d-24", "su-36d-art"]),
+    ("su-36d", "第36自動車化狙撃兵師団", "su", "su-1ag", ["su-36d-149", "su-36d-24", "su-36d-art", "su-36d-art2", "su-36d-at"]),
     ("su-11tb", "第11戦車旅団", "su", "su-1ag", ["su-11tb-1", "su-11tb-2", "su-11tb-3", "su-11tb-4"]),
     ("su-7mab", "第7自動車化装甲旅団", "su", "su-1ag", ["su-7mab-1", "su-7mab-2"]),
     ("su-9mab", "第9自動車化装甲旅団", "su", "su-1ag", ["su-9mab-1", "su-9mab-2"]),

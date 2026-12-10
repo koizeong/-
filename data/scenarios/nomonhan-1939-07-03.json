@@ -8,12 +8,14 @@
     "branches": "ww1-korea",
     "weapons": [
       "ww1-korea-generic",
+      "ww2-1942-de-su",
       "jp",
       "su",
       "air-generic"
     ],
     "toe": [
       "ww1-korea-generic",
+      "ww2-1942-de-su",
       "jp",
       "su",
       "air-generic"
@@ -221,11 +223,6 @@
         "capacityTPerHour": 100
       },
       {
-        "from": "jp_bridge",
-        "to": "fui",
-        "capacityTPerHour": 100
-      },
-      {
         "from": "west_heights",
         "to": "kawamata",
         "capacityTPerHour": 100
@@ -259,6 +256,11 @@
         "from": "fui",
         "to": "hill733",
         "capacityTPerHour": 100
+      },
+      {
+        "from": "jp_bridge",
+        "to": "fui",
+        "capacityTPerHour": 4
       }
     ]
   },
@@ -421,7 +423,8 @@
           "requires": [
             "hold:kawamata"
           ]
-        }
+        },
+        "urgency": 0.8
       }
     },
     "commandPoints": {
@@ -646,7 +649,9 @@
       "facing": 200,
       "formation": "deployed",
       "training": "regular",
-      "name": "歩兵第71連隊(第23師団)"
+      "name": "歩兵第71連隊(第23師団)",
+      "ammo": 0.6,
+      "indirectAmmo": 0.5
     },
     {
       "id": "jp-23d-72i",
@@ -657,7 +662,9 @@
       "facing": 200,
       "formation": "deployed",
       "training": "regular",
-      "name": "歩兵第72連隊(第23師団)"
+      "name": "歩兵第72連隊(第23師団)",
+      "ammo": 0.6,
+      "indirectAmmo": 0.5
     },
     {
       "id": "jp-7d-26i",
@@ -669,7 +676,9 @@
       "formation": "column",
       "training": "veteran",
       "name": "歩兵第26連隊(第7師団。須見連隊)",
-      "strength": 0.8
+      "strength": 0.8,
+      "ammo": 0.6,
+      "indirectAmmo": 0.5
     },
     {
       "id": "jp-23d-art",
@@ -679,7 +688,9 @@
       "y": 25800,
       "facing": 200,
       "formation": "deployed",
-      "name": "野砲兵第13連隊の一部(第23師団)"
+      "name": "野砲兵第13連隊の一部(第23師団)",
+      "ammo": 0.6,
+      "indirectAmmo": 0.5
     },
     {
       "id": "jp-yas-3tk",
@@ -729,13 +740,24 @@
       "side": "su",
       "toe": "su-rifle-regt-1941",
       "x": 21000,
-      "y": 13400,
+      "y": 11400,
       "facing": 90,
       "formation": "deployed",
       "training": "regular",
       "name": "第149自動車化狙撃兵連隊(第36自動車化狙撃兵師団)",
-      "entrenchment": 2,
-      "strength": 0.8
+      "entrenchment": 2
+    },
+    {
+      "id": "su-36d-at",
+      "side": "su",
+      "toe": "su_antitank_regiment_1942",
+      "x": 22600,
+      "y": 12200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "独立対戦車大隊(45mm。第36自動車化狙撃兵師団)",
+      "entrenchment": 2
     },
     {
       "id": "su-9mab-1",
@@ -752,8 +774,8 @@
       "id": "su-9mab-2",
       "side": "su",
       "toe": "su-armd-car-bn-1939",
-      "x": 19400,
-      "y": 14600,
+      "x": 18200,
+      "y": 13000,
       "facing": 60,
       "formation": "deployed",
       "training": "regular",
@@ -778,6 +800,16 @@
       "facing": 80,
       "formation": "deployed",
       "name": "第185重砲兵連隊の大隊(第1軍集団)"
+    },
+    {
+      "id": "su-36d-art2",
+      "side": "su",
+      "toe": "su-art-bn-zis3",
+      "x": 14200,
+      "y": 14200,
+      "facing": 80,
+      "formation": "deployed",
+      "name": "第175砲兵連隊(第36自動車化狙撃兵師団。第2大隊)"
     },
     {
       "id": "jp-kob-div-eng",
@@ -816,8 +848,8 @@
       "id": "su-36d-div-eng",
       "side": "su",
       "toe": "su-sap-bn-1941",
-      "x": 17000.0,
-      "y": 13000.0,
+      "x": 17400.0,
+      "y": 11800.0,
       "facing": 90,
       "formation": "deployed",
       "training": "regular",
@@ -827,8 +859,8 @@
       "id": "su-36d-div-rec",
       "side": "su",
       "toe": "su-recon-bn-1941",
-      "x": 17800.0,
-      "y": 12200.0,
+      "x": 18600.0,
+      "y": 11400.0,
       "facing": 90,
       "formation": "deployed",
       "training": "regular",
@@ -838,8 +870,8 @@
       "id": "su-36d-div-aa",
       "side": "su",
       "toe": "su-aa-bn-1941",
-      "x": 15800.0,
-      "y": 13000.0,
+      "x": 16200.0,
+      "y": 12200.0,
       "facing": 90,
       "formation": "deployed",
       "training": "regular",
@@ -859,8 +891,8 @@
       "id": "su-corps-haa-1",
       "side": "su",
       "toe": "su-aa85-bn-1941",
-      "x": 16200.0,
-      "y": 11400.0,
+      "x": 17000.0,
+      "y": 10200.0,
       "facing": 90,
       "formation": "deployed",
       "name": "軍団の高射砲大隊"
@@ -942,6 +974,8 @@
         "su-36d-149",
         "su-36d-24",
         "su-36d-art",
+        "su-36d-art2",
+        "su-36d-at",
         "su-36d-div-eng",
         "su-36d-div-rec",
         "su-36d-div-aa"
