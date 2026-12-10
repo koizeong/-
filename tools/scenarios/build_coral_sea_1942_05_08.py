@@ -142,6 +142,9 @@ scenario = {
         "shadowed": [{"side": "jp", "unitId": c} for c in carriers["us"]] + [{"side": "us", "unitId": "jp-shokaku"}],
         # 瑞鶴を隠したスコール(前線の雲)。大きさは仮置き
         "squalls": [{"x": ZUI[0], "y": ZUI[1], "radiusM": 12000}],
+        # 前線の雲:日本の空母は雲の下、米の任務部隊は晴れた空の下にいた(米の急降下爆撃は雲の切れ間から。レキシントンの VB-2 は見つけられなかった)。
+        # 日本の空母の始めの位置を中心に、両軍の間の半分ほどまで。大きさは仮置き TODO(要裏取り)
+        "clouds": [{"x": (SHO[0] + ZUI[0]) // 2, "y": (SHO[1] + ZUI[1]) // 2, "radiusM": 120000}],
     },
     "units": units,
     "depots": [],

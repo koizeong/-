@@ -1286,7 +1286,9 @@
       "armedDeckFireStep": 0.15,
       "convertingDeckFireMultiplier": 2,
       "convertingNotes": "兵装を積み替えている隊の誘爆の重み(兵装中の隊1つを1として)。外した爆弾・魚雷が格納庫に並ぶため(ミッドウェーの赤城・加賀)。2 は仮置き TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各艦の被害の章",
-      "torpedoFloodStep": 0.3
+      "torpedoFloodStep": 0.3,
+      "cover": {"cloud": {"bomb": 0.55, "torpedo": 0.9}, "squall": {"bomb": 0.3, "torpedo": 0.6}},
+      "coverNotes": "2026-12-10(ユーザー判断:珊瑚海の米の急降下爆撃が当たりすぎる)。雲・スコールの下の艦への命中の倍率(シナリオの clouds・squalls)。急降下爆撃は雲で目標を見失い、雲の切れ間から突っ込むので照準の時間が短い。低く寄る雷撃はあまり変わらない。前線の雲の爆弾 0.55 は、珊瑚海の5月8日の米の急降下爆撃(ヨークタウンの SBD 24機で翔鶴に2発、レキシントンの VB-2 は雲で日本の空母を見つけられなかった=命中は約8%)を雲のないミッドウェーの約15%と比べた値。雷撃 0.9・スコールは仮置き。TODO(要裏取り):出典候補は Lundstrom『The First Team』の5月8日の章、Morison 第4巻"
     }
   },
   "naval": {

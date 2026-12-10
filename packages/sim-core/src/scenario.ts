@@ -303,6 +303,11 @@ const ScenarioRulesObject = z
     navalSignals: z.record(z.string(), z.object({ radio: z.boolean().default(false), mixed: z.boolean().default(false) })).default({}),
     /** 海の局地のスコール(目で見るのをさえぎる雲。ルールパックの naval.smoke.squallVisualMultiplier)。サマール沖の護衛空母が逃げ込んだ雨 */
     squalls: z.array(z.object({ x: z.number(), y: z.number(), radiusM: z.number().positive() })).default([]),
+    /**
+     * 低い雲(前線の雲)の下の海:目で見るのはさえぎらないが、下にいる艦への急降下爆撃は目標を見失いやすい
+     * (ルールパックの airGroups.ordnance.cover.cloud)。珊瑚海の5月8日、日本の空母は前線の雲の下にいた
+     */
+    clouds: z.array(z.object({ x: z.number(), y: z.number(), radiusM: z.number().positive() })).default([]),
     /** 増援:turn のターンの始めに、指定の位置に現れる */
     reinforcements: z
       .array(
@@ -424,6 +429,7 @@ export function emptyScenario(maxTurns = 999): ScenarioRules {
     shadowed: [],
     navalSignals: {},
     squalls: [],
+    clouds: [],
     airborne: [],
     destroyedBridges: [],
     obstacles: [],

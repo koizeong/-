@@ -513,6 +513,18 @@ export function launchEvents(before: ReadonlyMap<string, AirState["status"]>, un
   return units.filter((u) => u.air && before.get(u.id) === "ready" && isAirborne(u)).map((u) => ({ t, unitId: u.id, type: "airLaunched" as const }));
 }
 
+/** 雲・スコールの下の艦への命中の倍率(airGroups.ordnance.cover。目標が円の内にいれば。重なれば小さいほう) */
+export function coverMultiplier(target: Unit, kind: "bomb" | "torpedo", ctx: SimContext): number {
+  const cover = ctx.rules.airGroups?.ordnance?.cover;
+  if (!cover) return 1;
+  const inside = (areas: readonly { x: number; y: number; radiusM: number }[]) =>
+    areas.some((a) => distance(target.pos, { x: a.x, y: a.y }) <= a.radiusM);
+  let m = 1;
+  if (cover.cloud && inside(ctx.scenario.clouds ?? [])) m = Math.min(m, cover.cloud[kind]);
+  if (cover.squall && inside(ctx.scenario.squalls ?? [])) m = Math.min(m, cover.squall[kind]);
+  return m;
+}
+
 /**
  * 1隻ずつの艦への爆弾・魚雷(airGroups.ordnance)。機数は編制表の機数 × 戦力。1機ずつ命中を決め、爆弾は甲板を抜けるか、魚雷は爆発するかを見る。
  * aa はまわりの対空の力(照準を乱す)
@@ -535,7 +547,7 @@ export function dropOrdnance(g: Unit, target: Unit, aa: number, units: readonly 
       const ord = w.airOrdnance;
       if (!ord) continue;
       const planes = Math.round(e.count * ref.count * g.strength);
-      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt);
+      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx));
       for (let i = 0; i < planes; i++) {
         if (rng.next() >= p) continue;
         if (ord.kind === "torpedo") {
@@ -581,7 +593,7 @@ function dropOrdnanceSea(g: Unit, target: Unit, aa: number, units: readonly Unit
       const ord = w.airOrdnance;
       if (!ord) continue;
       const planes = Math.round(e.count * ref.count * g.strength);
-      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt);
+      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx));
       for (let i = 0; i < planes && target.strength > 0; i++) {
         if (rng.next() >= p) continue;
         if (ord.kind === "torpedo") {

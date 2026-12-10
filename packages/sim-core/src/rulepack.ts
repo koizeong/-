@@ -1690,6 +1690,16 @@ export const AirGroupRulesSchema = z.object({
       /** 兵装を積み替えている隊の誘爆の重み(兵装中の隊1つを1として。外した爆弾・魚雷が格納庫に並ぶ) */
       convertingDeckFireMultiplier: z.number().min(0).default(1),
       torpedoFloodStep: z.number().min(0).max(1),
+      /**
+       * 雲・スコールの下の艦への命中の倍率(爆弾・魚雷ごと)。目標がシナリオの clouds・squalls の円の内にいれば掛ける(重なれば小さいほう)。
+       * 急降下爆撃は雲で目標を見失い・照準の時間が短くなる。低く寄る雷撃はあまり変わらない
+       */
+      cover: z
+        .object({
+          cloud: z.object({ bomb: z.number().min(0).max(1), torpedo: z.number().min(0).max(1) }).optional(),
+          squall: z.object({ bomb: z.number().min(0).max(1), torpedo: z.number().min(0).max(1) }).optional(),
+        })
+        .optional(),
     })
     .optional(),
 });
