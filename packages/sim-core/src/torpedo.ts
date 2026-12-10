@@ -235,7 +235,9 @@ export function advanceTorpedoes(salvos: TorpedoSalvo[], units: readonly Unit[],
       s.passed.push(e.id);
       // 回避運動の艦は魚雷をかわしやすい
       const evade = (evading ? evading(e) : (stanceOf(e, ctx.rules).naval?.torpedoHitMultiplier ?? 1)) * (e.combing?.salvoId === s.id ? (r.evasion?.hitMultiplier ?? 1) : 1);
-      const p = Math.min(1, (2 * shipHalf) / (2 * half + 2 * shipHalf)) * r.aimChance * evade;
+      const sh = r.speedHit;
+      const fast = sh ? Math.pow((s.speedMpm * 60) / 1852 / sh.referenceKn, sh.exponent) : 1;
+      const p = Math.min(1, Math.min(1, (2 * shipHalf) / (2 * half + 2 * shipHalf)) * r.aimChance * evade * fast);
       let hits = 0;
       let duds = 0;
       for (let i = 0; i < s.count; i++) {

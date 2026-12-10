@@ -501,6 +501,21 @@ describe("雷跡を見て避ける", () => {
     };
     expect(hits(true)).toBeLessThan(hits(false) * 0.6);
   });
+
+  it("期待挙動:速い魚雷は、同じ所を通る遅い魚雷より当たりやすい(naval.torpedoes.speedHit)", async () => {
+    const { advanceTorpedoes } = await import("../src/index.js");
+    const hits = (kn: number) => {
+      let n = 0;
+      for (let seed = 1; seed <= 200; seed++) {
+        const st = s.start(1);
+        const sv = [{ ...salvo("us_mk15", 19500), speedMpm: (kn * 1852) / 60 }];
+        // 1ステップで艦の前を通り過ぎるよう、近くから
+        for (let k = 0; k < 5 && sv.length; k++) for (const h of advanceTorpedoes(sv, st.units, s.ctx, Rng.fromSeed(seed * 10 + k))) n += h.hits;
+      }
+      return n;
+    };
+    expect(hits(48)).toBeGreaterThan(hits(27) * 1.3);
+  });
 });
 
 describe("艦種の取り違え", () => {

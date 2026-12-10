@@ -79,6 +79,10 @@ export const WeaponSchema = z
         reliability: z.number().min(0).max(1).default(1),
         /** 命中の確率の倍率(急降下爆撃・雷撃は1、水平爆撃は小さい) */
         accuracy: z.number().min(0).default(1),
+        /** 魚雷の雷速(ノット)。ルールパックの airGroups.ordnance.torpedoSpeed で命中に効く(遅い魚雷は艦にかわされる) */
+        speedKn: z.number().positive().optional(),
+        /** 投下できる速さの上限(ノット。実際に寄る速さ)。airGroups.ordnance.torpedoRelease で対空砲火に撃たれる時間に効く(遅く低く寄る間に撃たれる) */
+        releaseKn: z.number().positive().optional(),
       })
       .optional(),
     torpedoRun: z

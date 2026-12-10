@@ -46,10 +46,10 @@ WEAPONS = {
 # 艦への爆弾・魚雷(1機1発。ルールパックの airGroups.ordnance で命中を数える)
 # 水平爆撃は急降下より当たらない(マレー沖の美幌空の水平爆撃は、レパルスに 250kg 1発という要約から。accuracy は仮置き)
 ORDNANCE = {
-    "lb_type91_torpedo": {"kind": "torpedo", "kg": 205, "reliability": 0.9},
+    "lb_type91_torpedo": {"kind": "torpedo", "kg": 205, "reliability": 0.9, "speedKn": 42, "releaseKn": 160},  # 九一式改2(仮置き TODO(要裏取り))
     "lb_jp_250kg_level": {"kind": "bomb", "kg": 250, "deckPenetrationMm": 40, "accuracy": 0.25},
     "lb_jp_500kg_level": {"kind": "bomb", "kg": 500, "deckPenetrationMm": 60, "accuracy": 0.25},
-    "lb_uk_18in_torpedo": {"kind": "torpedo", "kg": 176, "reliability": 0.7},
+    "lb_uk_18in_torpedo": {"kind": "torpedo", "kg": 176, "reliability": 0.7, "speedKn": 40, "releaseKn": 140},  # 18インチ Mk XII(仮置き TODO(要裏取り))
     "lb_hudson_bombs": {"kind": "bomb", "kg": 113, "deckPenetrationMm": 20, "accuracy": 0.2},
     "lb_sbd_bomb": {"kind": "bomb", "kg": 454, "deckPenetrationMm": 75},
     "lb_b17_bombs": {"kind": "bomb", "kg": 227, "deckPenetrationMm": 40, "accuracy": 0.05},

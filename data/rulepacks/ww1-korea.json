@@ -1288,6 +1288,9 @@
       "convertingDeckFireMultiplier": 2,
       "convertingNotes": "兵装を積み替えている隊の誘爆の重み(兵装中の隊1つを1として)。外した爆弾・魚雷が格納庫に並ぶため(ミッドウェーの赤城・加賀)。2 は仮置き TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各艦の被害の章",
       "torpedoFloodStep": 0.3,
+      "torpedoSpeed": {"referenceKn": 40, "exponent": 2},
+      "torpedoRelease": {"referenceKn": 150, "exponent": 1},
+      "torpedoSpeedNotes": "2026-12-10(ユーザー判断:雷速で命中を、投下の速さで損害を)。航空魚雷の命中に (雷速 ÷ 40ノット)^2 を掛ける(九一式 42ノット 1.10、Mk 13 33.5ノット 0.70。遅い魚雷は走る間に艦が回ってかわす)。雷撃の隊が対空砲火に撃たれる時間に (150ノット ÷ 投下の速さの上限) を掛ける(Mk 13 の1942年の投下は約110ノット・高さ約15mで 1.36倍=遅く低く長く寄る間に撃たれる。九一式改2 は約160ノットで 0.94倍)。数値は仮置き TODO(要裏取り):出典候補は NavWeaps の Mk 13、Lundstrom『The First Team』、Parshall & Tully『Shattered Sword』の九一式の改良",
       "cover": {"cloud": {"bomb": 0.55, "torpedo": 0.9}, "squall": {"bomb": 0.3, "torpedo": 0.6}},
       "coverNotes": "2026-12-10(ユーザー判断:珊瑚海の米の急降下爆撃が当たりすぎる)。雲・スコールの下の艦への命中の倍率(シナリオの clouds・squalls)。急降下爆撃は雲で目標を見失い、雲の切れ間から突っ込むので照準の時間が短い。低く寄る雷撃はあまり変わらない。前線の雲の爆弾 0.55 は、珊瑚海の5月8日の米の急降下爆撃(ヨークタウンの SBD 24機で翔鶴に2発、レキシントンの VB-2 は雲で日本の空母を見つけられなかった=命中は約8%)を雲のないミッドウェーの約15%と比べた値。雷撃 0.9・スコールは仮置き。TODO(要裏取り):出典候補は Lundstrom『The First Team』の5月8日の章、Morison 第4巻"
     }
@@ -1355,7 +1358,7 @@
       "conningTowerMinutes": 8,
       "rudderJam": {"chance": 0.12, "minMinutes": 5, "maxMinutes": 30},
       "bowDamagePerHit": 0.12,
-      "fire": {"penetrating": 0.25, "nonPenetrating": 0.08, "superstructure": 0.35, "heMultiplier": 2, "step": 0.15, "structurePerMin": 0.003, "runawayAbove": 0.6, "runawayGrowthPerMin": 0.004, "carrierMultiplier": 3, "carrierHitMultiplier": 2}, "avgas": {"torpedoChance": 0.2, "bombChance": 0.03, "minMinutes": 30, "maxMinutes": 300, "fire": 0.7, "structure": 0.15}, "flightDeck": {"perHit": 0.35, "referenceKg": 250, "exponent": 0.5, "opsMax": 0.25, "repairPerMin": 0.004},
+      "fire": {"penetrating": 0.25, "nonPenetrating": 0.08, "superstructure": 0.35, "heMultiplier": 2, "step": 0.15, "structurePerMin": 0.003, "runawayAbove": 0.6, "runawayGrowthPerMin": 0.004, "carrierMultiplier": 3, "carrierHitMultiplier": 2}, "avgas": {"torpedoChance": 0.2, "bombChance": 0.03, "minMinutes": 30, "maxMinutes": 300, "fire": 0.7, "structure": 0.15}, "flightDeck": {"perHit": 0.35, "referenceKg": 250, "exponent": 0.2, "opsMax": 0.25, "repairPerMin": 0.004, "zones": [{"name": "elevator", "share": 0.3, "multiplier": 2}, {"name": "amidships", "share": 0.45, "multiplier": 1}, {"name": "ends", "share": 0.25, "multiplier": 0.4}], "endsMultiplier": 0.4, "zoneNotes": "2026-12-10(ユーザー判断:発着艦できなくなるかは重さより当たった場所で決まる)。重さの効きを 0.5 乗から 0.2 乗へ(1000ポンド爆弾は 250kg の 1.13 倍)。甲板に当たった弾は昇降機 3割(2倍。格納庫から機を上げられない。ミッドウェーの赤城・蒼龍)・中央 4割5分(1倍)・端 2割5分(0.4倍。板を渡せば使える)、艦首・艦尾は 0.4 倍。250kg 1発で昇降機なら約110分・中央なら約25分発着艦できず、端の1発では止まらない。翔鶴(5月8日。1000ポンド3発で前部の甲板が使えず、着艦できなかった)とヨークタウン(5月8日。250kg 1発は中央を抜けたが発着艦は続けた)から。割合と倍率は仮置き TODO(要裏取り):出典候補は米海軍の War Damage Report、Parshall & Tully『Shattered Sword』"},
       "leak": {"perShell": 0.003, "perTorpedo": 0.008, "bowMultiplier": 1.5, "sternMultiplier": 1, "sizeExponent": 0.7, "referenceT": 10000},
       "damageControl": {"fireOutPerMin": 0.012, "leakSealPerMin": 0.08, "counterfloodPerMin": 0.004},
       "listPerFlood": 60,
@@ -1469,7 +1472,7 @@
       "targetSizeExponent": 0.5,
       "spreadDegPerTorpedo": 1.5,
       "hitHalfWidthM": 100,
-      "aimChance": 0.6,
+      "aimChance": 0.6, "speedHit": {"referenceKn": 38, "exponent": 1, "notes": "2026-12-10(ユーザー判断)。走る魚雷の当たりに (雷速 ÷ 38ノット) を掛ける(九三式 48ノット 1.26、Mk 15 33.5ノット 0.88、Mk 8 27ノット 0.71。遅い魚雷は走る間の目標の動きの読みがずれ、かわされやすい。速さは斉射の位置の動きにも入っているので、この倍率はそれに足す見積もりの誤りの分)。仮置き TODO(要裏取り):出典候補は Evans & Peattie『Kaigun』、NavWeaps の各魚雷"},
       "reloadMinutes": 20,
       "reloadWhenQuiet": true,
       "reloadQuietRangeM": 15000,

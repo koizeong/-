@@ -203,7 +203,9 @@ export function applyShell(target: Unit, hit: ShellHit, ctx: SimContext, rng: Rn
   // 空母の飛行甲板:甲板・艦首・艦尾に落ちた弾は穴を開ける(装甲した飛行甲板を抜けなければ開けない)
   const fd = r.flightDeck;
   if (fd && toe.carrier && onDeck && (location === "deck" || location === "bow" || location === "stern") && hit.deckPenMm >= (toe.ship?.flightDeckMm ?? 0)) {
-    h.flightDeck = Math.min(1, (h.flightDeck ?? 0) + fd.perHit * Math.pow(hit.shellKg / fd.referenceKg, fd.exponent));
+    const zone = location === "deck" ? (fd.zones?.length ? pick(Object.fromEntries(fd.zones.map((z) => [z.name, z.share])), rng) : undefined) : undefined;
+    const where = location === "deck" ? (fd.zones?.find((z) => z.name === zone)?.multiplier ?? 1) : (fd.endsMultiplier ?? 1);
+    h.flightDeck = Math.min(1, (h.flightDeck ?? 0) + fd.perHit * where * Math.pow(hit.shellKg / fd.referenceKg, fd.exponent));
     events.push({ kind: "flightDeck" });
   }
   const addFire = (chance: number) => {

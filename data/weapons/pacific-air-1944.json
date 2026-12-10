@@ -146,7 +146,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 270,
-        "reliability": 0.85
+        "reliability": 0.85,
+        "speedKn": 33.5,
+        "releaseKn": 260
       }
     },
     "pa44_d4y_bomb": {
@@ -191,7 +193,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 205,
-        "reliability": 0.9
+        "reliability": 0.9,
+        "speedKn": 42,
+        "releaseKn": 200
       }
     },
     "pa44_b25_bombs": {

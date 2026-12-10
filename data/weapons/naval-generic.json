@@ -192,7 +192,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 200,
-        "reliability": 0.9
+        "reliability": 0.9,
+        "speedKn": 40,
+        "releaseKn": 150
       }
     },
     "aircraft_level_bomb": {

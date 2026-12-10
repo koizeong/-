@@ -22,7 +22,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 205,
-        "reliability": 0.9
+        "reliability": 0.9,
+        "speedKn": 42,
+        "releaseKn": 160
       }
     },
     "lb_jp_250kg_level": {
@@ -91,7 +93,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 176,
-        "reliability": 0.7
+        "reliability": 0.7,
+        "speedKn": 40,
+        "releaseKn": 140
       }
     },
     "lb_hudson_bombs": {

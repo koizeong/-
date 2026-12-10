@@ -51,7 +51,20 @@ export const SeaDamageSchema = z.object({
     .object({ torpedoChance: z.number().min(0).max(1), bombChance: z.number().min(0).max(1), minMinutes: z.number().min(0), maxMinutes: z.number().min(0), fire: z.number().min(0).max(1), structure: z.number().min(0).max(1) })
     .optional(),
   flightDeck: z
-    .object({ perHit: z.number().min(0), referenceKg: z.number().positive(), exponent: z.number().min(0), opsMax: z.number().min(0).max(1), repairPerMin: z.number().min(0) })
+    .object({
+      perHit: z.number().min(0),
+      referenceKg: z.number().positive(),
+      exponent: z.number().min(0),
+      opsMax: z.number().min(0).max(1),
+      repairPerMin: z.number().min(0),
+      /**
+       * 当たり所(ユーザー判断 2026-12-10:発着艦できなくなるかは重さより当たった場所で決まる)。甲板(deck)に当たった弾は zones から
+       * share の重みで場所を引き、損傷に multiplier を掛ける(昇降機を壊せば格納庫から上げられない、中央は甲板の継ぎ目と格納庫の天井)。
+       * 艦首・艦尾(bow・stern)に当たった弾は endsMultiplier(甲板の端は板を渡せば使える)。省略は場所によらず1
+       */
+      zones: z.array(z.object({ name: z.string().min(1), share: z.number().min(0), multiplier: z.number().min(0) })).optional(),
+      endsMultiplier: z.number().min(0).optional(),
+    })
     .optional(),
   /** 浸水:1つの穴の毎分の流入 = 弾は perShell × (弾の重さ ÷ 100kg)^0.5、魚雷は perTorpedo × (炸薬 ÷ 200kg) に、(基準排水量 ÷ 艦の排水量)^sizeExponent を掛ける */
   leak: z.object({ perShell: z.number().min(0), perTorpedo: z.number().min(0), bowMultiplier: z.number().min(0), sternMultiplier: z.number().min(0), sizeExponent: z.number().min(0), referenceT: z.number().positive() }),

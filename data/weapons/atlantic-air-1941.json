@@ -163,7 +163,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 176,
-        "reliability": 0.8
+        "reliability": 0.8,
+        "speedKn": 40,
+        "releaseKn": 90
       }
     },
     "at_swordfish_bombs": {

@@ -44,8 +44,8 @@ WEAPONS = {
 ORDNANCE = {
     "d3a_bomb": {"kind": "bomb", "kg": 250, "deckPenetrationMm": 50},
     "sbd_bomb": {"kind": "bomb", "kg": 454, "deckPenetrationMm": 75},
-    "b5n_torpedo": {"kind": "torpedo", "kg": 205, "reliability": 0.9},
-    "us_torpedo": {"kind": "torpedo", "kg": 182, "reliability": 0.4},
+    "b5n_torpedo": {"kind": "torpedo", "kg": 205, "reliability": 0.9, "speedKn": 42, "releaseKn": 160},  # 九一式改2。雷速42ノット、投下は約160ノット・高さ20m(仮置き TODO(要裏取り))
+    "us_torpedo": {"kind": "torpedo", "kg": 182, "reliability": 0.4, "speedKn": 33.5, "releaseKn": 110},  # Mk 13(1942)。33.5ノット、投下は110ノット・高さ約15mまで(NavWeaps・Wikipedia の要約)
     "b17_bombs": {"kind": "bomb", "kg": 227, "deckPenetrationMm": 40, "accuracy": 0.05},
     "b5n_land_bombs": {"kind": "bomb", "kg": 800, "deckPenetrationMm": 20, "accuracy": 0.4},
     "d3a_land_bomb": {"kind": "bomb", "kg": 250, "deckPenetrationMm": 20},

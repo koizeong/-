@@ -49,9 +49,9 @@ WEAPONS = {
 # 艦への爆弾・魚雷(1機1発)。B-25 の反跳爆撃は低空から当てるので水平爆撃より当たる(accuracy は仮置き)
 ORDNANCE = {
     "pa44_sb2c_bomb": {"kind": "bomb", "kg": 454, "deckPenetrationMm": 75},
-    "pa44_tbm_torpedo": {"kind": "torpedo", "kg": 270, "reliability": 0.85},
+    "pa44_tbm_torpedo": {"kind": "torpedo", "kg": 270, "reliability": 0.85, "speedKn": 33.5, "releaseKn": 260},  # 頭の輪のついた1944年の Mk 13。投下は約260ノットまで(仮置き TODO(要裏取り))
     "pa44_d4y_bomb": {"kind": "bomb", "kg": 500, "deckPenetrationMm": 70},
-    "pa44_b6n_torpedo": {"kind": "torpedo", "kg": 205, "reliability": 0.9},
+    "pa44_b6n_torpedo": {"kind": "torpedo", "kg": 205, "reliability": 0.9, "speedKn": 42, "releaseKn": 200},  # 九一式改3以降(仮置き TODO(要裏取り))
     "pa44_b25_bombs": {"kind": "bomb", "kg": 227, "deckPenetrationMm": 30, "accuracy": 0.35},
     "pa44_b24_bombs": {"kind": "bomb", "kg": 227, "deckPenetrationMm": 40, "accuracy": 0.05},
     "pa44_tbm_bombs": {"kind": "bomb", "kg": 227, "deckPenetrationMm": 40, "accuracy": 0.4},

@@ -513,6 +513,24 @@ export function launchEvents(before: ReadonlyMap<string, AirState["status"]>, un
   return units.filter((u) => u.air && before.get(u.id) === "ready" && isAirborne(u)).map((u) => ({ t, unitId: u.id, type: "airLaunched" as const }));
 }
 
+/** 航空魚雷の雷速の命中の倍率(airGroups.ordnance.torpedoSpeed。爆弾・雷速のない魚雷は1) */
+export function torpedoSpeedMultiplier(ord: { kind: "bomb" | "torpedo"; speedKn?: number | undefined }, ctx: SimContext): number {
+  const ts = ctx.rules.airGroups?.ordnance?.torpedoSpeed;
+  if (ord.kind !== "torpedo" || !ts || ord.speedKn === undefined) return 1;
+  return Math.pow(ord.speedKn / ts.referenceKn, ts.exponent);
+}
+
+/** 雷撃の隊が対空砲火に撃たれる時間の倍率(airGroups.ordnance.torpedoRelease。投下の速さの上限が低いほど長い) */
+export function torpedoExposureMultiplier(g: Unit, ctx: SimContext): number {
+  const tr = ctx.rules.airGroups?.ordnance?.torpedoRelease;
+  if (!tr) return 1;
+  for (const e of ctx.toes.toes[g.toe]?.elements ?? []) for (const w of e.weapons) {
+    const o = ctx.weapons.weapons[w.weapon]?.airOrdnance;
+    if (o?.kind === "torpedo" && o.releaseKn !== undefined) return Math.pow(tr.referenceKn / o.releaseKn, tr.exponent);
+  }
+  return 1;
+}
+
 /** スコールの中の母艦の発艦・着艦の時間の倍率(airGroups.deck.squallMultiplier) */
 export function deckSquallMultiplier(carrier: Unit, ctx: SimContext | undefined): number {
   const m = ctx?.rules.airGroups?.deck?.squallMultiplier;
@@ -554,7 +572,7 @@ export function dropOrdnance(g: Unit, target: Unit, aa: number, units: readonly 
       const ord = w.airOrdnance;
       if (!ord) continue;
       const planes = Math.round(e.count * ref.count * g.strength);
-      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx));
+      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx) * torpedoSpeedMultiplier(ord, ctx));
       for (let i = 0; i < planes; i++) {
         if (rng.next() >= p) continue;
         if (ord.kind === "torpedo") {
@@ -600,7 +618,7 @@ function dropOrdnanceSea(g: Unit, target: Unit, aa: number, units: readonly Unit
       const ord = w.airOrdnance;
       if (!ord) continue;
       const planes = Math.round(e.count * ref.count * g.strength);
-      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx));
+      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx) * torpedoSpeedMultiplier(ord, ctx));
       for (let i = 0; i < planes && target.strength > 0; i++) {
         if (rng.next() >= p) continue;
         if (ord.kind === "torpedo") {
@@ -648,7 +666,7 @@ function antiAirShares(attacking: readonly Unit[], units: readonly Unit[], ctx: 
     if (spared(g)) return false;
     if (r.antiAirExposureMinutes === undefined) return true;
     const elapsed = r.strikeMinutes * 60 - (g.air!.attackLeftSec ?? r.strikeMinutes * 60);
-    return elapsed < r.antiAirExposureMinutes * 60;
+    return elapsed < r.antiAirExposureMinutes * 60 * torpedoExposureMultiplier(g, ctx);
   };
   const gunnersOf = new Map(attacking.map((g) => [g.id, inRange(g)]));
   // 飽和:撃っている艦・部隊ごとに、分け合う隊(今撃たれている隊と、少し前に同じ所を攻めた隊)

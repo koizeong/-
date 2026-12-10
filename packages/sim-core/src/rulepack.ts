@@ -1391,6 +1391,8 @@ export const NavalRulesSchema = z
         spreadDegPerTorpedo: z.number().positive(),
         hitHalfWidthM: z.number().positive(),
         aimChance: z.number().min(0).max(1),
+        /** 雷速と命中:(雷速 ÷ referenceKn)^exponent を当たりに掛ける(遅い魚雷は走る間に目標の動きの読みがずれ、かわされやすい)。省略は1 */
+        speedHit: z.object({ referenceKn: z.number().positive(), exponent: z.number().min(0) }).optional(),
         reloadMinutes: z.number().min(0),
         damage: z.object({ coefficient: z.number().positive(), exponent: z.number().positive() }),
         floodPerHit: z.number().min(0).max(1),
@@ -1714,6 +1716,13 @@ export const AirGroupRulesSchema = z.object({
           squall: z.object({ bomb: z.number().min(0).max(1), torpedo: z.number().min(0).max(1) }).optional(),
         })
         .optional(),
+      /** 航空魚雷の雷速と命中:(武器の speedKn ÷ referenceKn)^exponent を命中に掛ける(遅い魚雷は走る間に艦にかわされる)。speedKn のない魚雷は1 */
+      torpedoSpeed: z.object({ referenceKn: z.number().positive(), exponent: z.number().min(0) }).optional(),
+      /**
+       * 雷撃の投下の速さと対空砲火:雷撃の隊が撃たれる時間(antiAirExposureMinutes)に (referenceKn ÷ 武器の releaseKn)^exponent を掛ける
+       * (投下の速さの上限が低い魚雷は、遅く低く長く寄る間に撃たれる)。releaseKn のない魚雷は1
+       */
+      torpedoRelease: z.object({ referenceKn: z.number().positive(), exponent: z.number().min(0) }).optional(),
     })
     .optional(),
 });

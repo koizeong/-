@@ -52,7 +52,7 @@ ORDNANCE = {
     "at_he111_bombs": {"kind": "bomb", "kg": 250, "deckPenetrationMm": 40, "accuracy": 0.2},
     "at_ju88_bombs": {"kind": "bomb", "kg": 500, "deckPenetrationMm": 60, "accuracy": 0.45},
     "at_skua_bomb": {"kind": "bomb", "kg": 227, "deckPenetrationMm": 40},
-    "at_swordfish_torpedo": {"kind": "torpedo", "kg": 176, "reliability": 0.8},
+    "at_swordfish_torpedo": {"kind": "torpedo", "kg": 176, "reliability": 0.8, "speedKn": 40, "releaseKn": 90},  # 18インチ Mk XII。寄る速さはソードフィッシュの遅さで約90ノット(仮置き TODO(要裏取り))
     "at_swordfish_bombs": {"kind": "bomb", "kg": 113, "deckPenetrationMm": 20, "accuracy": 0.6},
     "at_blenheim_bombs": {"kind": "bomb", "kg": 113, "deckPenetrationMm": 20, "accuracy": 0.2},
 }

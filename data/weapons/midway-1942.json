@@ -117,7 +117,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 205,
-        "reliability": 0.9
+        "reliability": 0.9,
+        "speedKn": 42,
+        "releaseKn": 160
       }
     },
     "us_torpedo": {
@@ -140,7 +142,9 @@
       "airOrdnance": {
         "kind": "torpedo",
         "kg": 182,
-        "reliability": 0.4
+        "reliability": 0.4,
+        "speedKn": 33.5,
+        "releaseKn": 110
       }
     },
     "b17_bombs": {

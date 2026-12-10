@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyBomb, applyTorpedo, buildScenario, deckClosed, Rng, stepHull, type SimContext } from "../src/index.js";
+import { torpedoExposureMultiplier, torpedoSpeedMultiplier } from "../src/air-groups.js";
 import { loadPacks, loadScenarioJson, unwrap } from "./helpers.js";
 
 /** 空母の飛行甲板の穴と航空ガソリンの気化(naval.damage.flightDeck・avgas。ユーザー判断 2026-12-10) */
@@ -57,5 +58,54 @@ describe("空母の損害", () => {
     expect(exploded).toBe(true);
     expect(u.hull!.fire).toBeGreaterThan(fireBefore + 0.5);
     expect(deckClosed(u, ctx)).toBe(true);
+  });
+});
+
+/** 飛行甲板の当たり所と、航空魚雷の雷速・投下の速さ(ユーザー判断 2026-12-10) */
+describe("当たり所と航空魚雷", () => {
+  const sc = unwrap(buildScenario(loadScenarioJson("coral-sea-1942-05-08"), loadPacks()));
+  const carrier = () => structuredClone(sc.start(1).units.find((u) => u.id === "us-lexington")!);
+  const closedAfterOneBomb = (kg: number, ctx: SimContext, seeds = 300) => {
+    let total = 0;
+    for (let k = 0; k < seeds; k++) {
+      const u = carrier();
+      const rng = Rng.fromSeed(500 + k);
+      // 甲板に当たるまで(上部構造・砲に当たった弾は数えない)
+      for (let i = 0; i < 30 && !u.hull?.flightDeck; i++) applyBomb(u, kg, 100, 0, ctx, rng);
+      for (let m = 0; m < 400 && deckClosed(u, ctx); m++) {
+        total++;
+        stepHull(u, 1, ctx);
+      }
+    }
+    return total / seeds;
+  };
+  const onlyZone = (name: string): SimContext => {
+    const d = sc.ctx.rules.naval!.damage!;
+    const fd = d.flightDeck!;
+    return { ...sc.ctx, rules: { ...sc.ctx.rules, naval: { ...sc.ctx.rules.naval!, damage: { ...d, flightDeck: { ...fd, zones: fd.zones!.map((z) => ({ ...z, share: z.name === name ? 1 : 0 })), endsMultiplier: fd.zones!.find((z) => z.name === name)!.multiplier } } } } };
+  };
+
+  it("期待挙動:発着艦できなくなる時間は、爆弾の重さより当たった場所で大きく変わる", () => {
+    const light = closedAfterOneBomb(250, sc.ctx);
+    const heavy = closedAfterOneBomb(454, sc.ctx);
+    // 重さ(1.8倍)の差は小さい
+    expect(heavy).toBeLessThan(light * 1.4);
+    // 昇降機と甲板の端の差は大きい
+    const elevator = closedAfterOneBomb(250, onlyZone("elevator"), 60);
+    const ends = closedAfterOneBomb(250, onlyZone("ends"), 60);
+    expect(elevator).toBeGreaterThan(60);
+    // 甲板の端の1発では穴で止まらない(火災で止まることはまれにある)
+    expect(ends).toBeLessThan(5);
+  });
+
+  it("期待挙動:遅い Mk 13 は九一式より当たりにくく、投下の遅い分だけ長く対空砲火に撃たれる", () => {
+    const w = sc.ctx.weapons.weapons;
+    const t91 = w["b5n_torpedo"]!.airOrdnance!;
+    const mk13 = w["us_torpedo"]!.airOrdnance!;
+    expect(torpedoSpeedMultiplier(mk13, sc.ctx)).toBeLessThan(torpedoSpeedMultiplier(t91, sc.ctx) * 0.75);
+    const units = sc.start(1).units;
+    const vt = units.find((u) => u.id === "us-lexington-vt2")!;
+    const jvt = units.find((u) => u.id === "jp-shokaku-vt")!;
+    expect(torpedoExposureMultiplier(vt, sc.ctx)).toBeGreaterThan(torpedoExposureMultiplier(jvt, sc.ctx) * 1.3);
   });
 });

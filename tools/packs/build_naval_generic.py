@@ -55,7 +55,7 @@ WEAPONS["gun_6in"]["naval"] = gun(5.0, 50, [(5, 150), (10, 100), (15, 70), (20, 
 WEAPONS["gun_5in"]["naval"] = gun(5.0, 25, [(5, 75), (10, 45), (15, 28)], [(5, 5), (10, 10), (15, 17)])
 
 WEAPONS["aircraft_bomb"]["airOrdnance"] = {"kind": "bomb", "kg": 250, "deckPenetrationMm": 50}
-WEAPONS["aerial_torpedo"]["airOrdnance"] = {"kind": "torpedo", "kg": 200, "reliability": 0.9}
+WEAPONS["aerial_torpedo"]["airOrdnance"] = {"kind": "torpedo", "kg": 200, "reliability": 0.9, "speedKn": 40, "releaseKn": 150}
 WEAPONS["aircraft_level_bomb"]["airOrdnance"] = {"kind": "bomb", "kg": 500, "deckPenetrationMm": 40, "accuracy": 0.4}
 WEAPONS["torpedo_tube"]["torpedoRun"] = {"speedMpm": round(40 * 30.87), "rangeM": 10000, "warheadKg": 300, "reliability": 0.85}
 
