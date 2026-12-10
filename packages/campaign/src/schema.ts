@@ -306,6 +306,12 @@ export const CampaignDefSchema = z
           .record(id, z.number().int().positive())
           .default({ "western-farmland": 8, steppe: 10, desert: 10, "ardennes-winter": 6, jungle: 4, mountains: 3 }),
         reserveWaveTurns: z.number().int().positive().default(2),
+        /**
+         * 鉄道の輸送(ユーザー判断):自陣営が押さえていて敵のいない地域どうしを鉄道(kind "rail")の線でたどれば、1段階にこの数の地域まで進める。
+         * 段階の始めの持ち主と敵の位置で決め、出る地域・通る地域・着く地域のどれも自陣営で敵がいないこと。0 で使わない(隣の地域へ1つだけ)。
+         * 数はゲームの手触りのための仮置き(1段階の日数によらない)
+         */
+        railHops: z.number().int().min(0).default(3),
         /** 決定的に負けた側の部隊が、さらに失う戦力の割合(潰走・落伍) */
         decisiveExtraLoss: z.number().min(0).max(1).default(0.1),
         /**

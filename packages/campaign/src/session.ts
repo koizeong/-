@@ -2,6 +2,7 @@ import { buildScenario, contentHash, type LoadedScenario } from "@brigade/sim-co
 import { campaignAirOrders, campaignOrders } from "./ai.js";
 import { assignAir, checkAirOrders, distanceKm, wingDef, type CampaignAirOrder } from "./air.js";
 import {
+  railMoves,
   battleScenarioFile,
   campaignToes,
   checkOrders,
@@ -217,6 +218,8 @@ export interface FormationView {
   supplied: boolean;
   /** 自陣営の予定の撤退(この段階から、出口の地域にいれば戦場を去る) */
   withdraw?: { stage: number; date: string; from: string[] };
+  /** 自陣営の師団・旅団だけ:鉄道で行ける離れた地域(自陣営の地域どうしを鉄道でつなぐ所。隣の地域は含まない) */
+  rail?: string[];
   units: { id: string; toe: string; toeName: string; strength: number; morale: number; ammo: number; fuel: number; training: string; xp: number }[];
   /** 敵の師団・旅団だけ:報告の確からしさ(今見えているか・古い情報か、戦力・火力の幅)。power・firepower は報告の値 */
   intel?: IntelReport;
@@ -333,6 +336,7 @@ export function campaignView(def: CampaignDef, env: CampaignEnv, snap: CampaignS
         power: Math.round(power(f.id)),
         ...(firepower(f.id) !== undefined ? { firepower: firepower(f.id)! } : {}),
         supplied: supplied[f.side]!.includes(region),
+        ...(f.side === snap.side && railMoves(def, state, f.side, region).length > 0 ? { rail: railMoves(def, state, f.side, region) } : {}),
         ...(f.withdraw && f.side === snap.side ? { withdraw: { stage: f.withdraw.stage, date: stageDate(def, f.withdraw.stage), from: f.withdraw.from } } : {}),
         units: unitsOf(f.id).map(([id, u]) => ({ id, toe: u.toe, toeName: toes[u.toe]?.name ?? u.toe, strength: u.strength, morale: u.morale, ammo: u.ammo, fuel: u.fuel, training: u.training, xp: u.xp })),
       };

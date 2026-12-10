@@ -1,5 +1,5 @@
 import { distanceKm, inRange, wingDef, type CampaignAirOrder } from "./air.js";
-import { bombardable, campaignToes, campaignWeapons, inPort, isSea, moves, suppliedRegions, unitPower, stageRng, type CampaignEnv, type CampaignOrder, type CampaignState, type StagePlan } from "./campaign.js";
+import { bombardable, campaignToes, campaignWeapons, inPort, isSea, moves, railMoves, suppliedRegions, unitPower, stageRng, type CampaignEnv, type CampaignOrder, type CampaignState, type StagePlan } from "./campaign.js";
 import type { CampaignDef } from "./schema.js";
 
 /** 攻めに出るのに要る、攻める戦力 ÷ 相手の地域の戦力(始め)。終わりに近づくほど下がり、最後は ATTACK_RATIO_LATE */
@@ -201,18 +201,25 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
 /** 予定の撤退の何段階前から出口へ向かうか */
 const WITHDRAW_LEAD = 2;
 
-/** 自陣営の地域(敵のいない所)をたどって、出口の地域へ向かう最初の一歩。なければ null */
+/**
+ * たどった道(prev)の上で、この段階に行けるいちばん先の地域:隣の地域か、鉄道で行ける地域(自陣営の地域どうしを鉄道でつなぐ所)
+ */
+function farthestStep(def: CampaignDef, state: CampaignState, side: string, from: string, prev: Map<string, string>, to: string): string {
+  const path: string[] = [];
+  for (let r = to; r !== from; r = prev.get(r)!) path.unshift(r);
+  const rail = new Set(railMoves(def, state, side, from));
+  for (let i = path.length - 1; i > 0; i--) if (rail.has(path[i]!)) return path[i]!;
+  return path[0]!;
+}
+
+/** 自陣営の地域(敵のいない所)をたどって、出口の地域へ向かう最初の一歩(鉄道で行ければその先まで)。なければ null */
 function towardExit(def: CampaignDef, state: CampaignState, side: string, from: string, exits: Set<string>): string | null {
   const enemyIn = (r: string) => Object.values(state.formations).some((f) => f.region === r && f.side !== side);
   const prev = new Map<string, string>([[from, from]]);
   const queue = [from];
   while (queue.length) {
     const r = queue.shift()!;
-    if (exits.has(r) && r !== from) {
-      let step = r;
-      while (prev.get(step) !== from) step = prev.get(step)!;
-      return step;
-    }
+    if (exits.has(r) && r !== from) return farthestStep(def, state, side, from, prev, r);
     for (const n of moves(def, r).sort()) {
       if (prev.has(n) || isSea(def, n) || state.control[n] !== side || enemyIn(n)) continue;
       prev.set(n, r);
@@ -246,17 +253,13 @@ function towardPort(def: CampaignDef, state: CampaignState, side: string, from: 
   return null;
 }
 
-/** 自陣営の地域をたどって、いちばん近い前線の地域へ向かう最初の一歩 */
+/** 自陣営の地域をたどって、いちばん近い前線の地域へ向かう最初の一歩(鉄道で行ければその先まで) */
 function towardFront(def: CampaignDef, state: CampaignState, side: string, from: string, front: Set<string>): string | null {
   const prev = new Map<string, string>([[from, from]]);
   const queue = [from];
   while (queue.length) {
     const r = queue.shift()!;
-    if (front.has(r) && r !== from) {
-      let step = r;
-      while (prev.get(step) !== from) step = prev.get(step)!;
-      return step;
-    }
+    if (front.has(r) && r !== from) return farthestStep(def, state, side, from, prev, r);
     for (const n of moves(def, r).sort()) {
       if (prev.has(n) || (isSea(def, n) ? state.control[n] != null && state.control[n] !== side : state.control[n] !== side)) continue;
       prev.set(n, r);

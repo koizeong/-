@@ -403,6 +403,39 @@ export function moves(def: CampaignDef, region: string): string[] {
   return neighbors(def, region).filter((r) => isSea(def, r) === isSea(def, region));
 }
 
+/**
+ * 鉄道で1段階に行ける地域(隣の地域を除く):自陣営が押さえていて敵の師団・旅団のいない地域どうしを、鉄道の線で rules.railHops までたどる。
+ * 出る地域も自陣営で敵のいないこと(段階の始めの様子で決める)
+ */
+export function railMoves(def: CampaignDef, state: CampaignState, side: string, from: string): string[] {
+  const hops = def.rules.railHops;
+  const ok = (r: string) => !isSea(def, r) && state.control[r] === side && !Object.values(state.formations).some((f) => f.region === r && f.side !== side);
+  if (hops < 2 || !ok(from)) return [];
+  const depth = new Map<string, number>([[from, 0]]);
+  const queue = [from];
+  while (queue.length) {
+    const r = queue.shift()!;
+    const d = depth.get(r)!;
+    if (d >= hops) continue;
+    for (const l of def.links) {
+      if (l.kind !== "rail" || (l.a !== r && l.b !== r)) continue;
+      const n = l.a === r ? l.b : l.a;
+      if (depth.has(n) || !ok(n)) continue;
+      depth.set(n, d + 1);
+      queue.push(n);
+    }
+  }
+  const near = new Set(moves(def, from));
+  return [...depth.keys()].filter((r) => r !== from && !near.has(r)).sort();
+}
+
+/** 師団・旅団が動ける先(隣の地域と、鉄道で行ける地域) */
+export function destinations(def: CampaignDef, state: CampaignState, formation: string): string[] {
+  const f = state.formations[formation];
+  if (!f) return [];
+  return [...moves(def, f.region), ...railMoves(def, state, f.side, f.region)];
+}
+
 /** 段階の日付(YYYY-MM-DD) */
 export function stageDate(def: CampaignDef, stage: number): string {
   const d = new Date(`${def.calendar.startDate}T00:00:00Z`);
@@ -412,15 +445,17 @@ export function stageDate(def: CampaignDef, stage: number): string {
 
 const formationUnits = (state: CampaignState, f: string) => Object.entries(state.units).filter(([, u]) => u.formation === f).map(([id]) => id);
 
-/** 命令を確かめる(自陣営の師団・旅団で、動く先が今の地域かつながった地域)。誤りの文を返す */
+/** 命令を確かめる(自陣営の師団・旅団で、動く先が今の地域かつながった地域か鉄道で行ける地域)。誤りの文を返す */
 export function checkOrders(def: CampaignDef, state: CampaignState, side: string, orders: readonly CampaignOrder[]): string[] {
   const errors: string[] = [];
   for (const o of orders) {
     const f = state.formations[o.formation];
     if (!f) errors.push(`師団・旅団 "${o.formation}" がありません`);
     else if (f.side !== side) errors.push(`"${o.formation}" は自陣営の師団・旅団ではありません`);
-    else if (o.to !== f.region && !moves(def, f.region).includes(o.to))
-      errors.push(`"${o.formation}" は ${o.to} へ動けません(${neighbors(def, f.region).includes(o.to) ? "陸の部隊は海域へ、艦隊は陸へ入れない" : "つながっていない"})`);
+    else if (o.to !== f.region && !destinations(def, state, o.formation).includes(o.to))
+      errors.push(
+        `"${o.formation}" は ${o.to} へ動けません(${neighbors(def, f.region).includes(o.to) ? "陸の部隊は海域へ、艦隊は陸へ入れない" : "つながっていない。離れた地域へは、自陣営の地域どうしを鉄道でつなぐときだけ"})`,
+      );
     else if (o.bombard !== undefined && !bombardable(def, state, side, o.to).includes(o.bombard))
       errors.push(`"${o.formation}" は ${def.regions[o.bombard]?.name ?? o.bombard} を艦砲射撃できません(艦隊が入る海域に面した敵の飛行場だけ)`);
   }

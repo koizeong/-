@@ -449,7 +449,7 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
   const clickRegion = (r: string) => {
     if (committed || !selected) return;
     const f = view.formations.find((x) => x.id === selected);
-    if (!f || (r !== f.region && !neighbors(f.region).includes(r))) return;
+    if (!f || (r !== f.region && !neighbors(f.region).includes(r) && !(f.rail ?? []).includes(r))) return;
     setDrafts((d) => {
       const n = { ...d };
       if (r === f.region) delete n[selected];
@@ -700,6 +700,11 @@ function CampaignPlay({ game, save, onClose }: { game: Game; save: CampaignSave;
                         <option key={r} value={r}>
                           → {regionName(r)}
                           {view.formations.some((x) => x.region === r && x.side !== me) ? "(敵)" : ""}
+                        </option>
+                      ))}
+                      {(f.rail ?? []).map((r) => (
+                        <option key={r} value={r}>
+                          🚂 {regionName(r)}(鉄道)
                         </option>
                       ))}
                     </select>
@@ -1071,6 +1076,8 @@ function OpMap({
   const at = selected ? view.formations.find((f) => f.id === selected)?.region : undefined;
   const sea = (r: string) => !!detail.regions[r]?.sea;
   const reachable = at ? new Set([at, ...detail.links.flatMap((l) => (l.a === at ? [l.b] : l.b === at ? [l.a] : [])).filter((r) => sea(r) === sea(at))]) : null;
+  // 鉄道で行ける離れた地域(自陣営の地域どうしを鉄道でつなぐ所)
+  const railReach = new Set(selected ? (view.formations.find((f) => f.id === selected)?.rail ?? []) : []);
   // 航空の命令(確定する前は自陣営の下書き、確定した後は両陣営):基地から任務の地域への動く点線と、任務の札
   const airOrders: Record<string, { wing: string; mission: AirMission; region?: string }[]> = view.plan
     ? view.plan.air
@@ -1170,7 +1177,7 @@ function OpMap({
         const p = pos(id);
         const owner = control[id];
         const i = owner ? sideIndex(owner) : -1;
-        const target = reachable?.has(id);
+        const target = reachable?.has(id) || railReach.has(id);
         // 海域は波の色の角の丸い四角(持ち主=制海権の色の縁)、陸の地域は丸
         return (
           <g key={id} className={`region${target ? " target" : ""}`} onClick={() => onRegion(id)} data-testid={`campaign-region-${id}`}>
@@ -1188,6 +1195,11 @@ function OpMap({
             {r.airbase && (
               <text x={p.x - 26} y={p.y + 5} fontSize={14}>
                 ✈<title>航空基地</title>
+              </text>
+            )}
+            {railReach.has(id) && (
+              <text x={p.x + 14} y={p.y - 14} fontSize={15} data-testid={`campaign-rail-${id}`}>
+                🚂<title>鉄道で行ける(自陣営の地域どうしを鉄道でつなぐので、1段階に何地域か先まで進める)</title>
               </text>
             )}
             {battles.has(id) && (
