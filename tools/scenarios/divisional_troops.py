@@ -3,7 +3,7 @@
 
 - 師団の見分け:部隊の名前の「第N…師団」「第N戦車軍団」など、なければいちばん近い上級部隊の名前。名前のない有名な師団(GD・LAH ほか)は KNOWN
 - 師団の中(上級部隊の木の下と、名前で同じ師団の部隊)に工兵の兵科・捜索の兵科の部隊があれば足さない
-- 編制表は国・師団の種類・年で選ぶ(choose)。史実にない組み合わせ(米の空挺師団・1918年の米の師団の捜索、日本の1944年の師団の捜索など)は置かない
+- 編制表は国・師団の種類・年で選ぶ(choose)。列強の師団にはみな工兵と捜索を置く(ユーザー判断 2026-12-10。定数になかった米の空挺・1918年の師団、日本の1944年の師団、降下猟兵師団、仏の予備機甲師団も推測で置く)。置かないのは、それ自体が騎兵の師団(仏の軽騎兵師団)だけ
 - 置き場所は、その師団の始めからいる部隊の真ん中から、敵の真ん中と反対の向きへ 1.5km(後方)。陸でない升目は避ける。
   師団の部隊がみな増援なら同じ入口から1ターン後の増援、みな空挺降下なら同じターンの空挺降下にする
 - 位置・名前(部隊番号)は史実を確かめていない(TODO(要裏取り))。各調査メモの戦闘序列で確かめたら build スクリプトで上書きする
@@ -84,11 +84,11 @@ def choose(nation: str, kind: str, year: int) -> tuple[str | None, str | None]:
     """(工兵, 捜索) の編制表。None は置かない(史実にない・確かめていない)"""
     if nation in ("us", "usmc", "rok"):
         if year <= 1918:
-            return "us-eng-regt-1918", None  # AEF の師団には師団の騎兵がない
+            return "us-eng-regt-1918", "us-mtd-recon-1918"  # AEF の師団の定数に騎兵はない。ユーザー判断で推測の騎乗偵察隊を置く
         if kind == "marine" or nation == "usmc":
             return "usmc-eng-bn-1944", "usmc-recon-coy-1944"
         if kind == "airborne":
-            return "us-ab-eng-bn-1944", None  # 米の空挺師団の定数に捜索の部隊はない
+            return "us-ab-eng-bn-1944", "us-ab-recon-plt-1944"  # 師団本部中隊の偵察小隊(推測。ユーザー判断)
         if kind == "armored":
             return "us-aeb-1944", "us-cav-recon-sqdn-1944"
         return "us-ecb-1944", ("us-recon-coy-1950" if year >= 1950 else "us-cav-recon-troop")
@@ -97,7 +97,7 @@ def choose(nation: str, kind: str, year: int) -> tuple[str | None, str | None]:
             return "de-pi-bn-1918", "de-kav-esk-1918"
         eng = "de-pi-bn-1940" if year <= 1943 else "de-pi-bn-1944"
         if kind == "airborne":
-            return eng, None  # 降下猟兵師団の捜索は TODO(要裏取り)
+            return eng, "de-fus-bn-1944"  # 降下猟兵師団の捜索は推測でフュージリア大隊(ユーザー判断。TODO(要裏取り))
         if kind in ("armored", "motorized"):
             return eng, "de-aa-1940" if year <= 1941 else "de-aa-1942" if year <= 1943 else "de-pz-aa-1944"
         return eng, "de-aa-id-1940" if year <= 1943 else "de-fus-bn-1944"
@@ -114,7 +114,7 @@ def choose(nation: str, kind: str, year: int) -> tuple[str | None, str | None]:
             return f"su-sap-bn-{y}", f"su-moto-bn-{y}"
         return f"su-sap-bn-{y}", "su-recon-bn-1941" if year <= 1941 else "su-recon-coy-1942"
     if nation == "jp":
-        return ("jp-eng-regt-1941", "jp-recon-regt-1941") if year <= 1942 else ("jp-eng-bn-1944", None)
+        return ("jp-eng-regt-1941", "jp-recon-regt-1941") if year <= 1942 else ("jp-eng-bn-1944", "jp-recon-1944")
     if nation == "fr":
         return "fr-genie-bn-1940", "fr-grdi-1940" if year >= 1939 else None
     if nation == "it":
@@ -263,8 +263,6 @@ def apply(scenario):
             continue
         kind = _kind(key, nation)
         eng, rec = choose(nation, kind, year)
-        if nation == "fr" and kind == "armored" and "予備機甲" in key:
-            rec = None  # 予備機甲師団(DCR)には捜索の部隊がない
         if nation == "fr" and "騎兵師団" in key:
             rec = None  # 軽騎兵師団(DLC)はそれ自体が騎兵
         want = []

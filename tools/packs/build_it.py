@@ -126,4 +126,9 @@ toe("it-recon-1942", "捜索群(ベルサリエリのオートバイ・伊1942)"
     {**el("オートバイ中隊", 2, 120, [("it-carcano", 100), ("it-breda30", 9), ("it-47-32", 2)], "群"), "recon": "motor"},
 ])
 
+# 歩兵連隊の中の偵察(エスプロラトーリ)小隊・工兵(ピオニエーリ)小隊(ユーザー判断 2026-12-10:推測。偵察小隊は連隊本部に数えていたとみなして分け、工兵小隊は足す。
+# TODO(要裏取り):Jowett『The Italian Army 1940–45』)
+P.organic("it-ir-1940", "工兵小隊", 1, 35, [("it-carcano", 32)], "連隊本部", engineer=True)
+P.organic("it-ir-1940", "偵察小隊(自転車)", 1, 30, [("it-carcano", 27), ("it-breda30", 1)], "連隊本部", recon="bicycle", carve="連隊本部・本部中隊")
+
 P.write(W_NOTES, T_NOTES)

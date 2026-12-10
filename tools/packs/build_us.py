@@ -641,5 +641,16 @@ toe("usmc-recon-coy-1944", "海兵師団の偵察中隊(米1942〜50)", "recon_s
     el("中隊本部", 1, 20, [("us-carbine", 15), ("us-jeep", 3)], "中隊本部"),
     {**el("偵察小隊", 3, 30, [("us-m1", 15), ("us-carbine", 10), ("us-thompson", 3), ("us-bar", 2), ("us-jeep", 2)], "中隊"), "recon": "motor"},
 ], echelon="company", amphibious=True)
+# 定数になかった師団の捜索(ユーザー判断 2026-12-10:列強の師団にはみな置く。推測で TODO(要裏取り))。
+# 空挺師団:師団本部中隊の偵察小隊(第101空挺師団の偵察小隊の名が残る。人員・装備は推測)
+toe("us-ab-recon-plt-1944", "師団偵察小隊(空挺・米1944)", "recon_squadron", [
+    el("小隊本部", 1, 8, [("us-carbine", 6), ("us-jeep", 2)], "小隊本部"),
+    {**el("偵察分隊", 3, 12, [("us-m1", 6), ("us-carbine", 3), ("us-thompson", 2), ("us-m1919a4", 1), ("us-jeep", 2)], "小隊"), "recon": "motor"},
+], echelon="company", modifiers=["airborne"])
+# 1918年の師団:定数に騎兵はない(AEF)。騎乗の伝令・偵察の隊を推測で置く
+toe("us-mtd-recon-1918", "師団の騎乗偵察隊(米1918)", "recon_squadron", [
+    el("隊本部", 1, 15, [("us-m1917", 12)], "隊本部"),
+    {**el("騎乗偵察小隊", 3, 30, [("us-m1917", 28)], "隊"), "recon": "horse"},
+], echelon="company")
 
 P.write(W_NOTES, T_NOTES)

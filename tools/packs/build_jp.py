@@ -305,4 +305,15 @@ toe("jp-recon-regt-1941", "捜索連隊(日1941)", "recon_squadron", [
     {**el("自動車化歩兵中隊", 1, 150, [("jp-type38", 130), ("jp-type96-lmg", 6), ("jp-truck", 10)], "連隊"), "recon": "motor"},
 ], echelon="regiment")
 
+# 1944年の師団の捜索隊(ユーザー判断 2026-12-10:列強の師団にはみな置く。1944年には捜索連隊を廃した師団が多いが、推測で小さな捜索隊を置く。TODO(要裏取り))
+toe("jp-recon-1944", "捜索隊(日1944)", "recon_squadron", [
+    el("本部", 1, 30, [("jp-type99", 25)], "本部"),
+    {**el("乗馬中隊", 1, 130, [("jp-type99", 120), ("jp-type99-lmg", 6)], "隊"), "recon": "horse"},
+    el("徒歩中隊", 1, 150, [("jp-type99", 135), ("jp-type99-lmg", 6), ("jp-knee-mortar", 3)], "隊"),
+])
+# 歩兵連隊の中の作業(工兵)小隊・乗馬小隊(ユーザー判断 2026-12-10:推測。乗馬小隊は連隊本部に数えていたとみなして分け、作業小隊は足す。TODO(要裏取り):TM-E 30-480)
+for _t, _r in [("jp-inf-regt-1941", "jp-type38"), ("jp-inf-regt-1944", "jp-type99")]:
+    P.organic(_t, "作業小隊(工兵)", 1, 40, [(_r, 36)], "連隊本部", engineer=True)
+    P.organic(_t, "乗馬小隊", 1, 30, [(_r, 28)], "連隊本部", recon="horse", carve="連隊本部")
+
 P.write(W_NOTES, T_NOTES)
