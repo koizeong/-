@@ -61,6 +61,11 @@ export const AirOpsRulesSchema = z.object({
       strikeRadiusM: z.number().positive(),
       flakRadiusM: z.number().positive(),
       flakScale: z.number().min(0),
+      /**
+       * 対空砲火の飽和(ユーザー判断 2026-12-10)。書けば、まわりの対空の力の合計 F を S × (1 − e^(−F/S)) に直して撃つ:
+       * 少ないうちはほぼ比例、厚い所では S に近づく(撃てる砲は限られ、編隊は避けて飛ぶ)。書かなければ比例のまま
+       */
+      flakSaturation: z.number().positive().optional(),
       abortChance: z.number().min(0).max(1),
       /** 1回の出撃で空戦できる分(弾と燃料の限り) */
       combatMinutes: z.number().positive().default(5),

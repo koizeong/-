@@ -75,6 +75,11 @@ export type FlightEvent =
   /** 敵の編隊を迎え撃つ戦闘機が飛び立った */
   | { side: string; type: "airScramble"; flight: string; chase: string };
 
+/** 対空砲火の飽和(ルールパックの airOps.flight.flakSaturation。docs/research/divisional-troops.md の2.3) */
+export function saturatedFlak(sum: number, saturation?: number): number {
+  return saturation ? saturation * (1 - Math.exp(-sum / saturation)) : sum;
+}
+
 const STRIKE: readonly AirMissionKind[] = ["support", "armedRecon"];
 const FIGHTER_WORK: readonly AirMissionKind[] = ["escort", "intercept", "patrol"];
 /** 戦闘機が迎え撃つ敵の任務 */
@@ -477,7 +482,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     }
     if (t - f.strikeFromSec >= r.strikeMinutes * 60) continue;
     // 対空砲:攻撃している間、まわりの敵の対空の力に撃たれる
-    const flak = units.filter((u) => u.side !== f.side && u.strength > 0 && distance(u.pos, f.station) <= r.flakRadiusM).reduce((s, u) => s + antiAirOf(u, ctx), 0);
+    const flakSum = units.filter((u) => u.side !== f.side && u.strength > 0 && distance(u.pos, f.station) <= r.flakRadiusM).reduce((s, u) => s + antiAirOf(u, ctx), 0);
+    const flak = saturatedFlak(flakSum, r.flakSaturation);
     if (flak > 0) losses.set(f.id, (losses.get(f.id) ?? 0) + (flak * r.flakScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe));
     // 攻撃:範囲の敵の部隊(味方撃ちは表さない。ユーザー判断)
     const fire = flightStrike(f, toe, units, ctx, rng, force, minutes);
