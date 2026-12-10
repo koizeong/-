@@ -512,6 +512,52 @@
         "echelon": "company",
         "modifiers": []
       }
+    },
+    "it-aa75-grp-1940": {
+      "name": "高射砲大隊(75mm・伊1940〜43)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 6.18,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "本部",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 20
+            }
+          ],
+          "group": "本部"
+        },
+        {
+          "name": "高射砲中隊",
+          "count": 2,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "it-carcano",
+              "count": 40
+            },
+            {
+              "item": "it-75-46",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      }
     }
   }
 }

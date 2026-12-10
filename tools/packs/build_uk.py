@@ -66,6 +66,7 @@ W["uk-stokes"] = c.mortar("ストークス 3インチ迫撃砲", 4.84, 732)
 W["uk-75-pack"] = c.howitzer("75mm 榴弾砲 M1A1(パック・米国製)", 6.24, 8790)
 W["uk-25pdr"] = c.howitzer("25ポンド砲", 11.3, 12253)
 W["uk-bofors"] = c.piece("aa_gun", 1.0, "40mm 機関砲(ボフォース)")
+W["uk-37in"] = c.at_gun("3.7インチ高射砲", 94, [(500, 125), (1000, 117), (1500, 108), (2000, 100)], far, "uk-37in", antiAir=1.0)
 
 # ---------------------------------------------------------------- 装備品
 item = P.item
@@ -114,6 +115,7 @@ item("uk-vickers-k", "ヴィッカース K 機関銃(ジープ載せ)", "lmg", Y
 item("uk-75-pack", "75mm パック榴弾砲 M1A1(米国製)", "howitzer", Y(1942, 1953), [("uk-75-pack", 1)], crew=6, specs={"弾 kg": "6.24(TODO)", "最大射程 m": 8790}, desc="米国から受け取り、グライダーで運んだ", short="75mm 山砲")
 item("uk-truck", "トラック(3トン)", "truck", Y(1939, 1953), short="トラック")
 item("uk-bofors", "40mm 機関砲(ボフォース)", "aa_gun", Y(1938, 1953), [("uk-bofors", 1)], crew=8, desc="師団の軽対空砲連隊の砲。地上の目標にも撃った", short="ボフォース")
+item("uk-37in", "3.7インチ高射砲 Mk 3", "aa_gun", Y(1938, 1953), [("uk-37in", 1)], crew=10, desc="英の重高射砲。対戦車にはあまり使われなかった", short="3.7インチ")
 
 # ---------------------------------------------------------------- 編制表
 el = P.el
@@ -555,5 +557,11 @@ for _tid, _y, _n, _r in [("uk-laa-regt-1941", "1940〜42", 12, "uk-smle"), ("uk-
         el("連隊本部", 1, 60, [(_r, 45), ("uk-truck", 8)], "連隊本部"),
         el("軽対空砲中隊", 3, 10 * _n + 40, [(_r, 8 * _n + 20), ("uk-bofors", _n), ("uk-truck", _n + 6)], "中隊"),
     ], echelon="regiment")
+
+# 野戦の重高射砲(ユーザー判断 2026-12-10:推測。対空の力は1門 1.0、地上の目標・戦車にも撃てる。貫通力・門数・人員は TODO(要裏取り)。docs/research/divisional-troops.md の2.2)
+toe("uk-haa-regt-1941", "重対空砲連隊(3.7インチ・英1940〜45)", "aa_battalion", [
+    el("本部", 1, 60, [("uk-smle", 40)], "本部"),
+    el("重対空砲中隊", 3, 160, [("uk-smle", 80), ("uk-37in", 8)] + ([("uk-truck", 11)] if "uk-truck" else []), "中隊"),
+], echelon="regiment")
 
 P.write(W_NOTES, T_NOTES)

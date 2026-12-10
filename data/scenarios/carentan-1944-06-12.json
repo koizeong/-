@@ -527,6 +527,16 @@
       "facing": 180,
       "formation": "deployed",
       "name": "第101空挺師団 師団偵察小隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 9625.0,
+      "y": 10875.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -585,7 +595,8 @@
         "de-17ss-div-aa": "aa_battalion",
         "us-2ad-div-eng": "engineer_battalion",
         "us-2ad-div-rec": "recon_squadron",
-        "us-2ad-div-aa": "aa_battalion"
+        "us-2ad-div-aa": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     },
     "generic": {
@@ -608,7 +619,8 @@
         "de-17ss-div-aa": "aa_battalion",
         "us-2ad-div-eng": "engineer_battalion",
         "us-2ad-div-rec": "recon_squadron",
-        "us-2ad-div-aa": "aa_battalion"
+        "us-2ad-div-aa": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     }
   },

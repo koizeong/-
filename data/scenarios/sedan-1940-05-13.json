@@ -1713,6 +1713,16 @@
       "formation": "deployed",
       "training": "green",
       "name": "第71歩兵師団 師団の対空砲中隊"
+    },
+    {
+      "id": "fr-corps-haa-1",
+      "side": "fr",
+      "toe": "fr-aa75-grp-1940",
+      "x": 30600.0,
+      "y": 29000.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -1841,7 +1851,9 @@
       "name": "第10軍団",
       "side": "fr",
       "parent": "fr-2a",
-      "units": []
+      "units": [
+        "fr-corps-haa-1"
+      ]
     },
     "fr-55di": {
       "name": "第55歩兵師団",

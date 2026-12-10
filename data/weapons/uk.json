@@ -685,6 +685,34 @@
       "ammoPerMin": 0.002,
       "suppression": 0.9,
       "antiAir": 0.5
+    },
+    "uk-37in": {
+      "name": "3.7インチ高射砲",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.5,
+          "penetrationMm": 125
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.333333,
+          "penetrationMm": 117
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.166667,
+          "penetrationMm": 108
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.3,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00083333,
+      "suppression": 0.45,
+      "antiAir": 1.0
     }
   },
   "equipment": {
@@ -1673,6 +1701,25 @@
       "crew": 8,
       "hitPoints": 0.0,
       "description": "師団の軽対空砲連隊の砲。地上の目標にも撃った"
+    },
+    "uk-37in": {
+      "name": "3.7インチ高射砲 Mk 3",
+      "short": "3.7インチ",
+      "nation": "uk",
+      "category": "aa_gun",
+      "years": {
+        "from": 1938,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "uk-37in",
+          "count": 1
+        }
+      ],
+      "crew": 10,
+      "hitPoints": 0.0,
+      "description": "英の重高射砲。対戦車にはあまり使われなかった"
     }
   }
 }

@@ -643,6 +643,16 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第4機甲師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 7875.0,
+      "y": 15625.0,
+      "facing": 120,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -701,7 +711,8 @@
         "us-4ad-cca-div-aa": "aa_battalion",
         "de-11pz-div-eng": "engineer_battalion",
         "de-11pz-div-rec": "recon_squadron",
-        "de-11pz-div-aa": "aa_battalion"
+        "de-11pz-div-aa": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     },
     "generic": {
@@ -724,7 +735,8 @@
         "us-4ad-cca-div-aa": "aa_battalion",
         "de-11pz-div-eng": "engineer_battalion",
         "de-11pz-div-rec": "recon_squadron",
-        "de-11pz-div-aa": "aa_battalion"
+        "de-11pz-div-aa": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     }
   },
@@ -738,7 +750,8 @@
       "name": "第4機甲師団",
       "side": "us",
       "units": [
-        "us-25-cav"
+        "us-25-cav",
+        "us-corps-haa-1"
       ]
     },
     "us-4ad-cca": {

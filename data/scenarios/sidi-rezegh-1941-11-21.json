@@ -1083,6 +1083,16 @@
       "formation": "column",
       "training": "veteran",
       "name": "第15装甲師団 高射機関砲中隊"
+    },
+    {
+      "id": "br-corps-haa-1",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 13400.0,
+      "y": 19800.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
     }
   ],
   "depots": [
@@ -1191,7 +1201,9 @@
       "name": "第30軍団",
       "side": "br",
       "parent": "br-8a",
-      "units": []
+      "units": [
+        "br-corps-haa-1"
+      ]
     },
     "br-7ad": {
       "name": "第7機甲師団",

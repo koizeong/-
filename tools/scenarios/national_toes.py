@@ -337,6 +337,18 @@ def _apply(scenario):
 def revert(scenario):
     """apply の逆:部隊の編制表を presets.generic の汎用のものに戻す(ほかのシナリオを元に組み立てる build スクリプトのため)"""
     gen = scenario.get("presets", {}).get("generic", {}).get("units", {})
+    # 師団直轄・軍団の自動で足した部隊は除く(組み立てた後の apply で置き直す)
+    auto = __import__("re").compile(r"-div-(eng|rec|aa)$|-corps-haa-\d+$")
+    rules = scenario["rules"]
+    scenario["units"] = [u for u in scenario["units"] if not auto.search(u["id"])]
+    for k in ("reinforcements", "airborne"):
+        if k in rules:
+            rules[k] = [u for u in rules[k] if not auto.search(u["id"])]
+    for f in (scenario.get("formations") or {}).values():
+        f["units"] = [x for x in f["units"] if not auto.search(x)]
+    for pr in (scenario.get("presets") or {}).values():
+        for k in [k for k in pr.get("units", {}) if auto.search(k)]:
+            del pr["units"][k]
     for u in list(scenario["units"]) + list(scenario["rules"].get("reinforcements", [])) + list(scenario["rules"].get("airborne", [])):
         if u["id"] in gen:
             u["toe"] = gen[u["id"]]

@@ -600,6 +600,34 @@
       "suppression": 0.45,
       "entrenchmentPierce": 0.5,
       "antiAir": 0
+    },
+    "su-52k": {
+      "name": "85mm 高射砲 52-K",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.575,
+          "penetrationMm": 111
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.383333,
+          "penetrationMm": 102
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.191667,
+          "penetrationMm": 93
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.3,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00095833,
+      "suppression": 0.45,
+      "antiAir": 1.0
     }
   },
   "equipment": {
@@ -1329,6 +1357,25 @@
       "weapons": [],
       "crew": 0,
       "hitPoints": 0.0
+    },
+    "su-52k": {
+      "name": "85mm 高射砲 52-K",
+      "short": "52-K",
+      "nation": "su",
+      "category": "aa_gun",
+      "years": {
+        "from": 1939,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "su-52k",
+          "count": 1
+        }
+      ],
+      "crew": 9,
+      "hitPoints": 0.0,
+      "description": "1941〜42年には対戦車にも使われた"
     }
   }
 }

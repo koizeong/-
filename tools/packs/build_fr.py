@@ -40,6 +40,7 @@ W["fr-75-short"] = c.mortar("75mm 短砲身(シュナイダー CA1)", 5.3, 600)
 # 75mm 野砲 Mle 1897:榴弾 5.3〜5.4kg・有効 8,500m(中:Wikipedia)
 W["fr-75-1897"] = c.howitzer("75mm 野砲 Mle 1897", 5.3, 8500)
 W["fr-25aa"] = c.piece("aa_gun", 0.7, "25mm 高射機関砲 オチキス Mle 1938")
+W["fr-75ca"] = c.at_gun("75mm 高射砲 Mle 1932", 75, [(500, 70), (1000, 60)], far, "fr-75ca", antiAir=1.0)
 
 item = P.item
 Y = c.years
@@ -63,6 +64,7 @@ item("fr-fcm36", "FCM 36 軽戦車", "tank", Y(1938, 1940), [("fr-37-sa18", 1), 
 # H35:H39 の前の型。37mm 短砲身・装甲 34mm(砲塔 40)は**仮置き**(TODO(要裏取り):Zaloga『French Tanks of World War II』)
 item("fr-h35", "オチキス H35 軽戦車", "tank", Y(1936, 1940), [("fr-37-sa18", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 34, "side": 34, "rear": 34, "turretFront": 40, "turretSide": 40}, short="H35")
 item("fr-25aa", "25mm 高射機関砲 オチキス Mle 1938", "aa_gun", Y(1938, 1940), [("fr-25aa", 1)], crew=6, desc="師団の対空砲中隊(BDAC)の砲。1940年には数が足りなかった", short="25mm 高射")
+item("fr-75ca", "75mm 高射砲 Mle 1932", "aa_gun", Y(1932, 1940), [("fr-75ca", 1)], crew=8, short="75mm 高射")
 
 el = P.el
 toe = P.toe
@@ -191,5 +193,11 @@ toe("fr-aa-bty-1940", "師団の対空砲中隊(25mm・仏1940)", "aa_battalion"
     el("本部", 1, 20, [("fr-lebel", 15)], "本部"),
     el("対空砲小隊", 2, 45, [("fr-lebel", 25), ("fr-25aa", 3)], "中隊"),
 ], echelon="company")
+
+# 野戦の重高射砲(ユーザー判断 2026-12-10:推測。対空の力は1門 1.0、地上の目標・戦車にも撃てる。貫通力・門数・人員は TODO(要裏取り)。docs/research/divisional-troops.md の2.2)
+toe("fr-aa75-grp-1940", "高射砲大隊(75mm・仏1940)", "aa_battalion", [
+    el("本部", 1, 30, [("fr-lebel", 20)], "本部"),
+    el("高射砲中隊", 2, 80, [("fr-lebel", 40), ("fr-75ca", 4)] + ([("", 7)] if "" else []), "中隊"),
+], echelon="battalion")
 
 P.write(W_NOTES, T_NOTES)

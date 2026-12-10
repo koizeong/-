@@ -501,6 +501,16 @@
       "facing": 0,
       "formation": "deployed",
       "name": "第109師団 野戦機関砲隊"
+    },
+    {
+      "id": "jp-corps-haa-1",
+      "side": "jp",
+      "toe": "jp-field-aa-bn-1941",
+      "x": 1625.0,
+      "y": 1125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の野戦高射砲大隊"
     }
   ],
   "depots": [
@@ -655,7 +665,8 @@
         "us-5mardiv-div-rec": "recon_squadron",
         "jp-109div-div-eng": "engineer_battalion",
         "jp-109div-div-rec": "recon_squadron",
-        "jp-109div-div-aa": "aa_battalion"
+        "jp-109div-div-aa": "aa_battalion",
+        "jp-corps-haa-1": "aa_battalion"
       }
     }
   }

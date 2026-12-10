@@ -956,6 +956,34 @@
       "ammoPerMin": 0.04151575,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "us-aa90": {
+      "name": "90mm 高射砲 M1",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6,
+          "penetrationMm": 129
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.4,
+          "penetrationMm": 122
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.2,
+          "penetrationMm": 114
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.3,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.001,
+      "suppression": 0.45,
+      "antiAir": 1.0
     }
   },
   "equipment": {
@@ -2109,6 +2137,25 @@
       "weapons": [],
       "crew": 0,
       "hitPoints": 0.0
+    },
+    "us-aa90": {
+      "name": "90mm 高射砲 M1/M2",
+      "short": "90mm 高射砲",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1941,
+        "to": 1953
+      },
+      "weapons": [
+        {
+          "weapon": "us-aa90",
+          "count": 1
+        }
+      ],
+      "crew": 10,
+      "hitPoints": 0.0,
+      "description": "バルジでは地上の目標にも撃った"
     }
   }
 }

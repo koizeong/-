@@ -613,6 +613,26 @@
       "facing": 250,
       "formation": "deployed",
       "name": "第277国民擲弾兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 15625.0,
+      "y": 2375.0,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 5875.0,
+      "y": 8875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -670,7 +690,8 @@
       "name": "第1SS装甲軍団",
       "side": "de",
       "units": [
-        "de-arty"
+        "de-arty",
+        "de-corps-haa-1"
       ]
     },
     "de-12ss": {
@@ -744,7 +765,9 @@
         "de-12ss-div-aa": "aa_battalion",
         "de-277vgd-div-eng": "engineer_battalion",
         "de-277vgd-div-rec": "recon_squadron",
-        "de-277vgd-div-aa": "aa_battalion"
+        "de-277vgd-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     },
     "generic": {
@@ -779,7 +802,9 @@
         "de-12ss-div-aa": "aa_battalion",
         "de-277vgd-div-eng": "engineer_battalion",
         "de-277vgd-div-rec": "recon_squadron",
-        "de-277vgd-div-aa": "aa_battalion"
+        "de-277vgd-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     }
   },

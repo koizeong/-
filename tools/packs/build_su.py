@@ -71,6 +71,7 @@ W["su-zis3-sp"]["entrenchmentPierce"] = 0.3
 W["su-m30s"] = c.tank_gun("122mm M-30S(SU-122)", 122, [(500, 100), (1500, 100)], far, "su-m30s")
 W["su-m30s"]["effectiveness"] = {"soft": 1.0, "armored": 0.6}
 W["su-m30s"]["entrenchmentPierce"] = 0.5
+W["su-52k"] = c.at_gun("85mm 高射砲 52-K", 85, [(500, 111), (1000, 102), (1500, 93), (2000, 85)], far, "su-52k", antiAir=1.0)
 
 # ---------------------------------------------------------------- 装備品
 item = P.item
@@ -110,6 +111,7 @@ item("su-su76m", "SU-76M 自走砲", "assault_gun", Y(1943, 1953), [("su-zis3-sp
 item("su-su122", "SU-122 突撃砲", "assault_gun", Y(1942, 1944), [("su-m30s", 1)], crew=5, hp=HP["assault_gun"], armor={"front": 45, "side": 45, "rear": 40}, desc="T-34 の車体に 122mm 榴弾砲。歩兵・戦車の攻撃を支える突撃砲。装甲は T-34 の車体と同じとみなした(TODO(要裏取り))", short="SU-122")
 item("su-su85", "SU-85 駆逐戦車", "tank_destroyer", Y(1943, 1945), [("su-d5s", 1)], crew=4, hp=HP["tank_destroyer"], armor={"front": 90, "side": 53, "rear": 40}, desc="T-34 の車体に固定の戦闘室。装甲は T-34 の車体と同じとみなした(TODO(要裏取り))", short="SU-85")
 item("su-truck", "トラック(ZiS-5・スチュードベーカー)", "truck", Y(1934, 1953), short="トラック")
+item("su-52k", "85mm 高射砲 52-K", "aa_gun", Y(1939, 1953), [("su-52k", 1)], crew=9, desc="1941〜42年には対戦車にも使われた", short="52-K")
 
 # ---------------------------------------------------------------- 編制表
 el = P.el
@@ -397,6 +399,12 @@ toe("su-recon-bn-1941", "偵察大隊(狙撃兵師団・ソ1941)", "recon_squadr
 toe("su-aa-bn-1941", "高射砲大隊(37mm・ソ1941〜45)", "aa_battalion", [
     el("大隊本部", 1, 30, [("su-mosin", 25)], "大隊本部"),
     el("高射砲中隊", 3, 60, [("su-mosin", 45), ("su-61k", 4), ("su-truck", 5)], "中隊"),
+], echelon="battalion")
+
+# 野戦の重高射砲(ユーザー判断 2026-12-10:推測。対空の力は1門 1.0、地上の目標・戦車にも撃てる。貫通力・門数・人員は TODO(要裏取り)。docs/research/divisional-troops.md の2.2)
+toe("su-aa85-bn-1941", "高射砲大隊(85mm・ソ1941〜45)", "aa_battalion", [
+    el("本部", 1, 30, [("su-mosin", 20)], "本部"),
+    el("高射砲中隊", 3, 80, [("su-mosin", 40), ("su-52k", 4)] + ([("su-truck", 7)] if "su-truck" else []), "中隊"),
 ], echelon="battalion")
 
 P.write(W_NOTES, T_NOTES)

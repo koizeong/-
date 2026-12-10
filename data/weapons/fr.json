@@ -1,6 +1,6 @@
 {
   "id": "fr",
-  "notes": "フランス軍の武器(1丁・1門・1両あたり)と装備品の一覧(1918年・1940年)。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、根拠は docs/research/equipment-fr.md(仮置きが多い)。TODO(要裏取り):表より遠い帯は表の最後の値(fr-25mm、fr-47-sa35、fr-37-sa38、fr-37-sa18)。作り直しは tools/packs/build_fr.py",
+  "notes": "フランス軍の武器(1丁・1門・1両あたり)と装備品の一覧(1918年・1940年)。汎用のパックの後ろに重ねて使う。威力の物差しは docs/research/equipment-calibration.md、根拠は docs/research/equipment-fr.md(仮置きが多い)。TODO(要裏取り):表より遠い帯は表の最後の値(fr-25mm、fr-47-sa35、fr-37-sa38、fr-37-sa18、fr-75ca)。作り直しは tools/packs/build_fr.py",
   "personnelHitPoints": 0.5,
   "weapons": {
     "fr-rifle": {
@@ -340,6 +340,34 @@
       "ammoPerMin": 0.0014,
       "suppression": 0.9,
       "antiAir": 0.35
+    },
+    "fr-75ca": {
+      "name": "75mm 高射砲 Mle 1932",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.5,
+          "penetrationMm": 70
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.333333,
+          "penetrationMm": 60
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.166667,
+          "penetrationMm": 60
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.3,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00083333,
+      "suppression": 0.45,
+      "antiAir": 1.0
     }
   },
   "equipment": {
@@ -735,6 +763,24 @@
       "crew": 6,
       "hitPoints": 0.0,
       "description": "師団の対空砲中隊(BDAC)の砲。1940年には数が足りなかった"
+    },
+    "fr-75ca": {
+      "name": "75mm 高射砲 Mle 1932",
+      "short": "75mm 高射",
+      "nation": "fr",
+      "category": "aa_gun",
+      "years": {
+        "from": 1932,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "fr-75ca",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0
     }
   }
 }

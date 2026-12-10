@@ -1879,6 +1879,26 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第272歩兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "br-corps-haa-1",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 33400.0,
+      "y": 36600.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
+    },
+    {
+      "id": "br-corps-haa-2",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 31000.0,
+      "y": 39400.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
     }
   ],
   "depots": [
@@ -1929,7 +1949,9 @@
       "side": "br",
       "parent": "br-2a",
       "units": [
-        "br-viii-arty"
+        "br-viii-arty",
+        "br-corps-haa-1",
+        "br-corps-haa-2"
       ]
     },
     "br-11ad": {

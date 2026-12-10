@@ -1083,7 +1083,7 @@
       "antiAir": 0
     },
     "de-flak18": {
-      "name": "8.8cm 高射砲 Flak 18(対戦車)",
+      "name": "8.8cm 高射砲 Flak 18",
       "bands": [
         {
           "maxRangeM": 100,
@@ -1113,7 +1113,7 @@
       "indirect": false,
       "ammoPerMin": 0.001,
       "suppression": 0.45,
-      "antiAir": 0
+      "antiAir": 1.0
     },
     "de-fk16": {
       "name": "7.7cm 野砲 FK 16",

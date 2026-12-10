@@ -1663,6 +1663,16 @@
       "facing": 0,
       "formation": "column",
       "name": "近衛機甲師団 軽対空砲連隊"
+    },
+    {
+      "id": "al-corps-haa-1",
+      "side": "al",
+      "toe": "uk-haa-regt-1941",
+      "x": 7125.0,
+      "y": 375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
     }
   ],
   "depots": [
@@ -2229,7 +2239,8 @@
         "al-101ab-div-rec": "recon_squadron",
         "al-82ab-div-eng": "engineer_battalion",
         "al-82ab-div-rec": "recon_squadron",
-        "al-1ab-div-eng": "engineer_battalion"
+        "al-1ab-div-eng": "engineer_battalion",
+        "al-corps-haa-1": "aa_battalion"
       }
     }
   }

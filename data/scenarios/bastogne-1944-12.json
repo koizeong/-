@@ -845,7 +845,7 @@
     {
       "id": "us-10ad-ccb-div-eng",
       "side": "us",
-      "toe": "us-ecb-1944",
+      "toe": "us-aeb-1944",
       "x": 16125.0,
       "y": 13125.0,
       "facing": 30,
@@ -865,7 +865,7 @@
     {
       "id": "us-10ad-ccb-div-aa",
       "side": "us",
-      "toe": "aa_battalion",
+      "toe": "us-aaa-aw-bn-1944",
       "x": 15625.0,
       "y": 14125.0,
       "facing": 30,
@@ -875,7 +875,7 @@
     {
       "id": "us-101abn-div-rec",
       "side": "us",
-      "toe": "us-cav-recon-sqdn-1944",
+      "toe": "us-ab-recon-plt-1944",
       "x": 13625.0,
       "y": 11875.0,
       "facing": 90,
@@ -886,7 +886,7 @@
     {
       "id": "de-2pz-div-eng",
       "side": "de",
-      "toe": "engineer_battalion",
+      "toe": "de-pi-bn-1944",
       "x": 19625.0,
       "y": 22375.0,
       "facing": 210,
@@ -919,7 +919,7 @@
     {
       "id": "de-lehr-div-eng",
       "side": "de",
-      "toe": "engineer_battalion",
+      "toe": "de-pi-bn-1944",
       "x": 21625.0,
       "y": 14125.0,
       "facing": 270,
@@ -952,7 +952,7 @@
     {
       "id": "de-26vgd-div-eng",
       "side": "de",
-      "toe": "engineer_battalion",
+      "toe": "de-pi-bn-1944",
       "x": 24125.0,
       "y": 12625.0,
       "facing": 290,
@@ -962,7 +962,7 @@
     {
       "id": "de-26vgd-div-rec",
       "side": "de",
-      "toe": "de-pz-aa-1944",
+      "toe": "de-fus-bn-1944",
       "x": 24125.0,
       "y": 13625.0,
       "facing": 290,
@@ -972,12 +972,32 @@
     {
       "id": "de-26vgd-div-aa",
       "side": "de",
-      "toe": "de-flak-abt-1944",
+      "toe": "de-fla-kp-1940",
       "x": 24125.0,
       "y": 11625.0,
       "facing": 290,
       "formation": "column",
       "name": "第26国民擲弾兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 25625.0,
+      "y": 12375.0,
+      "facing": 290,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 12125.0,
+      "y": 11125.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -1015,7 +1035,8 @@
         "us-705-td",
         "us-101-divarty",
         "us-326-aeb",
-        "us-81-aaat"
+        "us-81-aaat",
+        "us-101abn-div-rec"
       ]
     },
     "us-10ad-ccb": {
@@ -1025,7 +1046,10 @@
         "us-team-desobry",
         "us-team-cherry",
         "us-team-ohara",
-        "us-420-afab"
+        "us-420-afab",
+        "us-10ad-ccb-div-eng",
+        "us-10ad-ccb-div-rec",
+        "us-10ad-ccb-div-aa"
       ]
     },
     "us-viii-arty": {
@@ -1056,7 +1080,9 @@
     "de-xlvii": {
       "name": "第47装甲軍団",
       "side": "de",
-      "units": []
+      "units": [
+        "de-corps-haa-1"
+      ]
     },
     "de-2pz": {
       "name": "第2装甲師団",
@@ -1064,7 +1090,10 @@
       "parent": "de-xlvii",
       "units": [
         "de-2pz-kg-north",
-        "de-2pz-pgr"
+        "de-2pz-pgr",
+        "de-2pz-div-eng",
+        "de-2pz-div-rec",
+        "de-2pz-div-aa"
       ]
     },
     "de-lehr": {
@@ -1073,7 +1102,10 @@
       "parent": "de-xlvii",
       "units": [
         "de-lehr-902",
-        "de-lehr-130"
+        "de-lehr-130",
+        "de-lehr-div-eng",
+        "de-lehr-div-rec",
+        "de-lehr-div-aa"
       ]
     },
     "de-26vgd": {
@@ -1085,7 +1117,10 @@
         "de-26vgd-78",
         "de-26vgd-39",
         "de-26vgd-kg-kunkel",
-        "de-26vgd-art"
+        "de-26vgd-art",
+        "de-26vgd-div-eng",
+        "de-26vgd-div-rec",
+        "de-26vgd-div-aa"
       ]
     },
     "de-5fj": {
@@ -1150,18 +1185,22 @@
         "us-755-fab": "artillery_battalion",
         "us-969-fab": "artillery_battalion",
         "de-26vgd-art": "artillery_group",
-        "us-10ad-ccb-div-eng": "engineer_battalion",
-        "us-10ad-ccb-div-rec": "recon_squadron",
-        "us-101abn-div-rec": "recon_squadron",
-        "de-2pz-div-rec": "recon_squadron",
-        "de-2pz-div-aa": "aa_battalion",
-        "de-lehr-div-rec": "recon_squadron",
-        "de-lehr-div-aa": "aa_battalion",
-        "de-26vgd-div-rec": "recon_squadron",
-        "de-26vgd-div-aa": "aa_battalion",
         "de-26vgd-kg-kunkel": "recon_squadron",
         "de-5fj-14": "volksgrenadier_regiment",
         "us-4ad-ccr": "armor_combat_command",
+        "us-10ad-ccb-div-eng": "engineer_battalion",
+        "us-10ad-ccb-div-rec": "recon_squadron",
+        "us-10ad-ccb-div-aa": "aa_battalion",
+        "us-101abn-div-rec": "recon_squadron",
+        "de-2pz-div-eng": "engineer_battalion",
+        "de-2pz-div-rec": "recon_squadron",
+        "de-2pz-div-aa": "aa_battalion",
+        "de-lehr-div-eng": "engineer_battalion",
+        "de-lehr-div-rec": "recon_squadron",
+        "de-lehr-div-aa": "aa_battalion",
+        "de-26vgd-div-eng": "engineer_battalion",
+        "de-26vgd-div-rec": "recon_squadron",
+        "de-26vgd-div-aa": "aa_battalion",
         "de-5fj-div-eng": "engineer_battalion",
         "de-5fj-div-rec": "recon_squadron",
         "de-5fj-div-aa": "aa_battalion",
@@ -1170,7 +1209,9 @@
         "de-15pzg-div-aa": "aa_battalion",
         "us-4ad-div-eng": "engineer_battalion",
         "us-4ad-div-rec": "recon_squadron",
-        "us-4ad-div-aa": "aa_battalion"
+        "us-4ad-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     },
     "generic": {
@@ -1198,21 +1239,25 @@
         "de-lehr-130": "panzer_regiment",
         "de-26vgd-77": "volksgrenadier_regiment",
         "de-26vgd-art": "artillery_group",
-        "us-10ad-ccb-div-eng": "engineer_battalion",
-        "us-10ad-ccb-div-rec": "recon_squadron",
-        "us-101abn-div-rec": "recon_squadron",
-        "de-2pz-div-rec": "recon_squadron",
-        "de-2pz-div-aa": "aa_battalion",
-        "de-lehr-div-rec": "recon_squadron",
-        "de-lehr-div-aa": "aa_battalion",
-        "de-26vgd-div-rec": "recon_squadron",
-        "de-26vgd-div-aa": "aa_battalion",
         "de-26vgd-78": "volksgrenadier_regiment",
         "de-26vgd-39": "volksgrenadier_regiment",
         "de-26vgd-kg-kunkel": "recon_squadron",
         "de-5fj-14": "volksgrenadier_regiment",
         "de-15pzg-115": "panzergrenadier_regiment",
         "us-4ad-ccr": "armor_combat_command",
+        "us-10ad-ccb-div-eng": "engineer_battalion",
+        "us-10ad-ccb-div-rec": "recon_squadron",
+        "us-10ad-ccb-div-aa": "aa_battalion",
+        "us-101abn-div-rec": "recon_squadron",
+        "de-2pz-div-eng": "engineer_battalion",
+        "de-2pz-div-rec": "recon_squadron",
+        "de-2pz-div-aa": "aa_battalion",
+        "de-lehr-div-eng": "engineer_battalion",
+        "de-lehr-div-rec": "recon_squadron",
+        "de-lehr-div-aa": "aa_battalion",
+        "de-26vgd-div-eng": "engineer_battalion",
+        "de-26vgd-div-rec": "recon_squadron",
+        "de-26vgd-div-aa": "aa_battalion",
         "de-5fj-div-eng": "engineer_battalion",
         "de-5fj-div-rec": "recon_squadron",
         "de-5fj-div-aa": "aa_battalion",
@@ -1221,7 +1266,9 @@
         "de-15pzg-div-aa": "aa_battalion",
         "us-4ad-div-eng": "engineer_battalion",
         "us-4ad-div-rec": "recon_squadron",
-        "us-4ad-div-aa": "aa_battalion"
+        "us-4ad-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     }
   },

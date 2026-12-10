@@ -147,6 +147,25 @@ def choose_aa(nation: str, kind: str, year: int) -> str | None:
     return None  # 海兵・韓国・志願軍・朝鮮人民軍などは置かない
 
 
+def choose_haa(nation: str, year: int) -> str | None:
+    """軍団・軍の野戦の重高射砲(ユーザー判断 2026-12-10:推測。師団3つにつき1つ)。None は置かない"""
+    if year < 1939 and nation != "jp":
+        return None
+    return {
+        "de": "de-flak-abt-1944",
+        "us": "us-aaa-gun-bn-1944" if year >= 1942 else None,
+        "uk": "uk-haa-regt-1941",
+        "su": "su-aa85-bn-1941",
+        "jp": "jp-field-aa-bn-1941",
+        "it": "it-aa75-grp-1940",
+        "fr": "fr-aa75-grp-1940",
+    }.get(nation)
+
+
+# 重高射砲を持つ編制表(もうあれば、その数だけ軍団の重高射砲を減らす)
+HEAVY_AA_TOES = {"de-flak-abt-1944", "de-flak88-bty-1940", "usmc-def-aa-1942", "uk-haa-regt-1941", "su-aa85-bn-1941", "us-aaa-gun-bn-1944", "jp-field-aa-bn-1941", "it-aa75-grp-1940", "fr-aa75-grp-1940"}
+HAA_PER_DIVISIONS = 3
+
 # 対空の部隊とみなす編制表(兵科が対空でないもの)
 AA_TOES = {"us-ab-aaat-bn-1944"}
 
@@ -278,6 +297,7 @@ def apply(scenario):
         return (sum(u["x"] for u in us) / len(us), sum(u["y"] for u in us) / len(us))
 
     added = []
+    divs = []
     for key, g in groups.items():
         us = g["units"]
         side = us[0]["side"]
@@ -289,6 +309,7 @@ def apply(scenario):
         if not nation:
             continue
         kind = _kind(key, nation)
+        divs.append((key, side, nation, g))
         eng, rec = choose(nation, kind, year)
         if nation == "fr" and "騎兵師団" in key:
             rec = None  # 軽騎兵師団(DLC)はそれ自体が騎兵
@@ -343,6 +364,38 @@ def apply(scenario):
             if fid:
                 forms[fid]["units"].append(uid)
             added.append((uid, tag, toe_id))
+    # 軍団の重高射砲:陣営ごとに師団3つにつき1つ。始めからいる部隊の多い師団の後ろ 3km に置く
+    for side in sorted({d[1] for d in divs}):
+        sd = [d for d in divs if d[1] == side and [u for u in d[3]["units"] if u in start]]
+        nats = [d[2] for d in sd]
+        if not nats:
+            continue
+        nation = max(set(nats), key=nats.count)
+        toe_id = choose_haa(nation, year)
+        if not toe_id or toe_id not in toes:
+            continue
+        have = sum(1 for u in every if u["side"] == side and u["toe"] in HEAVY_AA_TOES)
+        need = -(-len(sd) // HAA_PER_DIVISIONS) - have
+        sd.sort(key=lambda d: -len(d[3]["units"]))
+        enemy = centroid([u for u in start if u["side"] != side and _land(u["toe"])])
+        for i, (key, _, _, g) in enumerate(sd[: max(0, need)]):
+            uid = f"{side}-corps-haa-{i + 1}"
+            if uid in ids:
+                continue
+            g_start = [u for u in g["units"] if u in start]
+            own = centroid(g_start)
+            dx, dy = (own[0] - enemy[0], own[1] - enemy[1]) if enemy else (0, 0)
+            d = math.hypot(dx, dy) or 1
+            p = terrain.place(own[0] + dx / d * 3000, own[1] + dy / d * 3000, taken)
+            if not p:
+                continue
+            u = {"id": uid, "side": side, "toe": toe_id, "x": p[0], "y": p[1], "facing": g_start[0]["facing"], "formation": "deployed", "name": f"軍団の{_short(toe_id)}"}
+            scenario["units"].append(u)
+            ids.add(uid)
+            fid = g["form"] and parent.get(g["form"])
+            if fid:
+                forms[fid]["units"].append(uid)
+            added.append((uid, "aa", toe_id))
     if added:
         nt = __import__("national_toes")
         pack_of = nt._toe_pack()

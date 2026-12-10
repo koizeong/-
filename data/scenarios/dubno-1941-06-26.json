@@ -1907,6 +1907,56 @@
       "formation": "deployed",
       "training": "green",
       "name": "第228狙撃兵師団 高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 52200.0,
+      "y": 41000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-2",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 21800.0,
+      "y": 33000.0,
+      "facing": 135,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 11400.0,
+      "y": 600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-2",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 9400.0,
+      "y": 600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-3",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 18200.0,
+      "y": 600.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -1970,7 +2020,10 @@
       "name": "第48自動車化軍団",
       "side": "de",
       "parent": "de-pg1",
-      "units": []
+      "units": [
+        "de-corps-haa-1",
+        "de-corps-haa-2"
+      ]
     },
     "de-11pzd": {
       "name": "第11装甲師団",
@@ -2066,7 +2119,11 @@
     "su-swf": {
       "name": "南西方面軍",
       "side": "su",
-      "units": []
+      "units": [
+        "su-corps-haa-1",
+        "su-corps-haa-2",
+        "su-corps-haa-3"
+      ]
     },
     "su-8mc": {
       "name": "第8機械化軍団",

@@ -557,6 +557,26 @@
       "formation": "column",
       "training": "veteran",
       "name": "第5師団 野戦機関砲隊"
+    },
+    {
+      "id": "jp-corps-haa-1",
+      "side": "jp",
+      "toe": "jp-field-aa-bn-1941",
+      "x": 1125.0,
+      "y": 18625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の野戦高射砲大隊"
+    },
+    {
+      "id": "uk-corps-haa-1",
+      "side": "uk",
+      "toe": "uk-haa-regt-1941",
+      "x": 8625.0,
+      "y": 7375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
     }
   ],
   "depots": [
@@ -656,7 +676,9 @@
         "uk-11div-div-aa": "aa_battalion",
         "jp-5div-div-eng": "engineer_battalion",
         "jp-5div-div-rec": "recon_squadron",
-        "jp-5div-div-aa": "aa_battalion"
+        "jp-5div-div-aa": "aa_battalion",
+        "jp-corps-haa-1": "aa_battalion",
+        "uk-corps-haa-1": "aa_battalion"
       }
     }
   },

@@ -587,6 +587,26 @@
       "formation": "column",
       "training": "veteran",
       "name": "第4装甲師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 17375.0,
+      "y": 5625.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "fr-corps-haa-1",
+      "side": "fr",
+      "toe": "fr-aa75-grp-1940",
+      "x": 6125.0,
+      "y": 5875.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -614,7 +634,9 @@
     "fr-cc": {
       "name": "騎兵軍団(プリウー)",
       "side": "fr",
-      "units": []
+      "units": [
+        "fr-corps-haa-1"
+      ]
     },
     "fr-3dlm": {
       "name": "第3軽機械化師団",
@@ -636,7 +658,9 @@
     "de-xvi": {
       "name": "第16自動車化軍団(ヘプナー)",
       "side": "de",
-      "units": []
+      "units": [
+        "de-corps-haa-1"
+      ]
     },
     "de-4pz": {
       "name": "第4装甲師団",

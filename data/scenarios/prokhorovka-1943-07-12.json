@@ -761,6 +761,26 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "トーテンコップ 混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 4875.0,
+      "y": 8125.0,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 14375.0,
+      "y": 12375.0,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -789,7 +809,8 @@
       "name": "第5親衛戦車軍",
       "side": "su",
       "units": [
-        "su-arty"
+        "su-arty",
+        "su-corps-haa-1"
       ]
     },
     "su-29tc": {
@@ -834,7 +855,8 @@
       "name": "SS第2装甲軍団",
       "side": "de",
       "units": [
-        "de-arty"
+        "de-arty",
+        "de-corps-haa-1"
       ]
     },
     "de-lah": {

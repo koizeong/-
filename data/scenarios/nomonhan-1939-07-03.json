@@ -844,6 +844,26 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第36自動車化狙撃兵師団 高射砲大隊"
+    },
+    {
+      "id": "jp-corps-haa-1",
+      "side": "jp",
+      "toe": "jp-field-aa-bn-1941",
+      "x": 14600.0,
+      "y": 25800.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "軍団の野戦高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 16200.0,
+      "y": 11400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -877,7 +897,8 @@
       "side": "jp",
       "parent": "jp-kwantung",
       "units": [
-        "jp-23d-art"
+        "jp-23d-art",
+        "jp-corps-haa-1"
       ]
     },
     "jp-kob": {
@@ -909,7 +930,8 @@
       "side": "su",
       "units": [
         "su-185-art",
-        "su-185-art2"
+        "su-185-art2",
+        "su-corps-haa-1"
       ]
     },
     "su-36d": {

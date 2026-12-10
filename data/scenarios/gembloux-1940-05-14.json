@@ -1046,6 +1046,26 @@
       "formation": "column",
       "training": "veteran",
       "name": "第4装甲師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 27800.0,
+      "y": 15000.0,
+      "facing": 260,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "fr-corps-haa-1",
+      "side": "fr",
+      "toe": "fr-aa75-grp-1940",
+      "x": 5000.0,
+      "y": 15000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -1088,7 +1108,8 @@
       "side": "de",
       "parent": "de-6a",
       "units": [
-        "de-16k-art"
+        "de-16k-art",
+        "de-corps-haa-1"
       ]
     },
     "de-3pzd": {
@@ -1143,7 +1164,8 @@
       "side": "fr",
       "parent": "fr-1a",
       "units": [
-        "fr-4c-art"
+        "fr-4c-art",
+        "fr-corps-haa-1"
       ]
     },
     "fr-1dimd": {

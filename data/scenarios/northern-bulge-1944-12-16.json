@@ -2318,6 +2318,46 @@
       "formation": "column",
       "training": "veteran",
       "name": "第12SS装甲師団 混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 57125.0,
+      "y": 21625.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-2",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 57125.0,
+      "y": 33125.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 37125.0,
+      "y": 36875.0,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-2",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 35375.0,
+      "y": 10625.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -2390,7 +2430,8 @@
       "name": "第5軍団",
       "side": "us",
       "units": [
-        "us-v-arty"
+        "us-v-arty",
+        "us-corps-haa-1"
       ]
     },
     "us-2id": {
@@ -2509,7 +2550,9 @@
     "us-viii-corps": {
       "name": "第8軍団",
       "side": "us",
-      "units": []
+      "units": [
+        "us-corps-haa-2"
+      ]
     },
     "us-106id": {
       "name": "第106歩兵師団",
@@ -2568,7 +2611,10 @@
       "name": "第1SS装甲軍団",
       "side": "de",
       "parent": "de-6pzarmee",
-      "units": []
+      "units": [
+        "de-corps-haa-1",
+        "de-corps-haa-2"
+      ]
     },
     "de-277vgd": {
       "name": "第277国民擲弾兵師団",
@@ -2866,7 +2912,11 @@
         "us-3ad-ccb-div-rec": "recon_squadron",
         "us-3ad-ccb-div-aa": "aa_battalion",
         "us-82ab-div-eng": "engineer_battalion",
-        "us-82ab-div-rec": "recon_squadron"
+        "us-82ab-div-rec": "recon_squadron",
+        "de-corps-haa-1": "aa_battalion",
+        "de-corps-haa-2": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion",
+        "us-corps-haa-2": "aa_battalion"
       }
     },
     "generic": {
@@ -2980,7 +3030,11 @@
         "us-3ad-ccb-div-rec": "recon_squadron",
         "us-3ad-ccb-div-aa": "aa_battalion",
         "us-82ab-div-eng": "engineer_battalion",
-        "us-82ab-div-rec": "recon_squadron"
+        "us-82ab-div-rec": "recon_squadron",
+        "de-corps-haa-1": "aa_battalion",
+        "de-corps-haa-2": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion",
+        "us-corps-haa-2": "aa_battalion"
       }
     }
   },

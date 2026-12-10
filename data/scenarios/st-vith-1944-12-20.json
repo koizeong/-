@@ -761,6 +761,36 @@
       "facing": 270,
       "formation": "deployed",
       "name": "第62国民擲弾兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 15625.0,
+      "y": 9625.0,
+      "facing": 230,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 3625.0,
+      "y": 10375.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-2",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 5875.0,
+      "y": 4125.0,
+      "facing": 110,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -804,7 +834,9 @@
     "us-7ad": {
       "name": "第7機甲師団",
       "side": "us",
-      "units": []
+      "units": [
+        "us-corps-haa-1"
+      ]
     },
     "us-7ad-ccb": {
       "name": "第7機甲師団B戦闘団",
@@ -874,7 +906,9 @@
     "de-lxvi": {
       "name": "第66軍団",
       "side": "de",
-      "units": []
+      "units": [
+        "de-corps-haa-1"
+      ]
     },
     "de-18vgd": {
       "name": "第18国民擲弾兵師団",
@@ -1022,7 +1056,10 @@
         "de-18vgd-div-aa": "aa_battalion",
         "de-62vgd-div-eng": "engineer_battalion",
         "de-62vgd-div-rec": "recon_squadron",
-        "de-62vgd-div-aa": "aa_battalion"
+        "de-62vgd-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion",
+        "us-corps-haa-2": "aa_battalion"
       }
     },
     "generic": {
@@ -1063,7 +1100,10 @@
         "de-18vgd-div-aa": "aa_battalion",
         "de-62vgd-div-eng": "engineer_battalion",
         "de-62vgd-div-rec": "recon_squadron",
-        "de-62vgd-div-aa": "aa_battalion"
+        "de-62vgd-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion",
+        "us-corps-haa-2": "aa_battalion"
       }
     }
   },

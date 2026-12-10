@@ -38,6 +38,7 @@ W["it-65-17"] = c.mortar("65/17 歩兵砲 mod.13", 4.2, 6800)
 W["it-75-27"] = c.howitzer("75/27 野砲", 6.35, 10240)
 W["it-100-17"] = c.howitzer("100/17 榴弾砲 mod.14", 13.3, 9280)
 W["it-breda20"] = c.piece("aa_gun", 0.6, "20/65 機関砲 mod.35(ブレダ)")
+W["it-75-46"] = c.at_gun("75/46 高射砲 mod.34", 75, [(500, 90), (1000, 80), (1500, 70)], far, "it-75-46", antiAir=1.0)
 
 item = P.item
 Y = c.years
@@ -54,6 +55,7 @@ item("it-75-27", "75/27 野砲", "field_gun", Y(1906, 1945), [("it-75-27", 1)], 
 item("it-100-17", "100/17 榴弾砲 mod.14", "howitzer", Y(1914, 1945), [("it-100-17", 1)], crew=8, specs={"弾 kg": 13.3, "最大射程 m": 9280}, desc="オーストリア=ハンガリーのシュコダの榴弾砲を戦利品として使った(中)", short="100/17")
 item("it-m13", "M13/40 中戦車", "tank", Y(1940, 1942), [("it-47-32-tank", 1), ("it-mg-vehicle", 3)], crew=4, hp=HP["medium_tank"], armor={"front": 30, "side": 25, "rear": 25, "turretFront": 42, "turretSide": 25}, specs={"重量 t": "13〜14", "弾数": 104}, desc="前面30・砲塔前面42・側面25(中:2件が一致)。後面・砲塔側面は**仮置き**", short="M13/40")
 item("it-breda20", "20/65 機関砲 mod.35(ブレダ)", "aa_gun", Y(1935, 1945), [("it-breda20", 1)], crew=6, desc="師団の砲兵連隊の対空砲中隊の砲。北アフリカでは地上の目標にも撃った", short="ブレダ 20mm")
+item("it-75-46", "75/46 高射砲 mod.34", "aa_gun", Y(1934, 1945), [("it-75-46", 1)], crew=8, short="75/46")
 
 el = P.el
 toe = P.toe
@@ -139,5 +141,11 @@ toe("it-aa-bty-1940", "20mm 対空砲中隊(伊1940〜43)", "aa_battalion", [
     el("本部", 1, 20, [("it-carcano", 15)], "本部"),
     el("20mm 対空砲中隊", 2, 50, [("it-carcano", 30), ("it-breda20", 4)], "中隊"),
 ], echelon="company")
+
+# 野戦の重高射砲(ユーザー判断 2026-12-10:推測。対空の力は1門 1.0、地上の目標・戦車にも撃てる。貫通力・門数・人員は TODO(要裏取り)。docs/research/divisional-troops.md の2.2)
+toe("it-aa75-grp-1940", "高射砲大隊(75mm・伊1940〜43)", "aa_battalion", [
+    el("本部", 1, 30, [("it-carcano", 20)], "本部"),
+    el("高射砲中隊", 2, 80, [("it-carcano", 40), ("it-75-46", 4)] + ([("", 7)] if "" else []), "中隊"),
+], echelon="battalion")
 
 P.write(W_NOTES, T_NOTES)

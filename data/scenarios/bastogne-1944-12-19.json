@@ -730,6 +730,26 @@
       "facing": 290,
       "formation": "column",
       "name": "第26国民擲弾兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 20375.0,
+      "y": 23875.0,
+      "facing": 210,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 12125.0,
+      "y": 11125.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -802,7 +822,9 @@
     "de-xlvii": {
       "name": "第47装甲軍団",
       "side": "de",
-      "units": []
+      "units": [
+        "de-corps-haa-1"
+      ]
     },
     "de-2pz": {
       "name": "第2装甲師団",
@@ -889,7 +911,9 @@
         "de-lehr-div-aa": "aa_battalion",
         "de-26vgd-div-eng": "engineer_battalion",
         "de-26vgd-div-rec": "recon_squadron",
-        "de-26vgd-div-aa": "aa_battalion"
+        "de-26vgd-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     },
     "generic": {
@@ -929,7 +953,9 @@
         "de-lehr-div-aa": "aa_battalion",
         "de-26vgd-div-eng": "engineer_battalion",
         "de-26vgd-div-rec": "recon_squadron",
-        "de-26vgd-div-aa": "aa_battalion"
+        "de-26vgd-div-aa": "aa_battalion",
+        "de-corps-haa-1": "aa_battalion",
+        "us-corps-haa-1": "aa_battalion"
       }
     }
   },

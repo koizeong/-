@@ -1539,6 +1539,36 @@
       "formation": "deployed",
       "training": "veteran",
       "name": "第7機甲師団 軽対空砲連隊"
+    },
+    {
+      "id": "ax-corps-haa-1",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 35250.0,
+      "y": 1750.0,
+      "facing": 30,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "br-corps-haa-1",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 10250.0,
+      "y": 63250.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
+    },
+    {
+      "id": "br-corps-haa-2",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 41750.0,
+      "y": 52750.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
     }
   ],
   "depots": [
@@ -1589,7 +1619,8 @@
       "side": "ax",
       "parent": "ax-pzarmee",
       "units": [
-        "ax-dak-flak135"
+        "ax-dak-flak135",
+        "ax-corps-haa-1"
       ]
     },
     "ax-15pz": {
@@ -1694,7 +1725,9 @@
       "name": "第13軍団",
       "side": "br",
       "parent": "br-8army",
-      "units": []
+      "units": [
+        "br-corps-haa-1"
+      ]
     },
     "br-1sa": {
       "name": "第1南アフリカ師団",
@@ -1745,7 +1778,9 @@
       "name": "第30軍団",
       "side": "br",
       "parent": "br-8army",
-      "units": []
+      "units": [
+        "br-corps-haa-2"
+      ]
     },
     "br-1ad": {
       "name": "第1機甲師団",
@@ -2039,7 +2074,10 @@
         "br-1ad-div-aa": "aa_battalion",
         "br-7ad-div-eng": "engineer_battalion",
         "br-7ad-div-rec": "recon_squadron",
-        "br-7ad-div-aa": "aa_battalion"
+        "br-7ad-div-aa": "aa_battalion",
+        "ax-corps-haa-1": "aa_battalion",
+        "br-corps-haa-1": "aa_battalion",
+        "br-corps-haa-2": "aa_battalion"
       }
     }
   }

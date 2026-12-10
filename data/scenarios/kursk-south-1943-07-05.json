@@ -3021,6 +3021,96 @@
       "formation": "deployed",
       "training": "regular",
       "name": "第2親衛戦車軍団 高射砲連隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 7400.0,
+      "y": 17000.0,
+      "facing": 15,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-2",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 33400.0,
+      "y": 11800.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-3",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 600.0,
+      "y": 19400.0,
+      "facing": 15,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-4",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 14200.0,
+      "y": 15800.0,
+      "facing": 15,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-5",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 38600.0,
+      "y": 11400.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 10200.0,
+      "y": 24200.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-2",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 35000.0,
+      "y": 22200.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-3",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 14600.0,
+      "y": 41800.0,
+      "facing": 190,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-4",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 30600.0,
+      "y": 39800.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [

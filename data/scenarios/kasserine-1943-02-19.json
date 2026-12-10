@@ -1035,6 +1035,26 @@
       "formation": "deployed",
       "training": "green",
       "name": "第1歩兵師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "it-aa75-grp-1940",
+      "x": 32200.0,
+      "y": 600.0,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 19400.0,
+      "y": 13400.0,
+      "facing": 135,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -1079,7 +1099,9 @@
     "de-ag": {
       "name": "アフリカ軍集団(ロンメルの攻撃隊)",
       "side": "de",
-      "units": []
+      "units": [
+        "de-corps-haa-1"
+      ]
     },
     "de-dakf": {
       "name": "DAK 突撃隊",
@@ -1123,7 +1145,9 @@
     "us-2c": {
       "name": "米第2軍団",
       "side": "us",
-      "units": []
+      "units": [
+        "us-corps-haa-1"
+      ]
     },
     "us-stark": {
       "name": "スターク部隊(第1歩兵師団 第26歩兵連隊ほか)",

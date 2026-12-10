@@ -89,6 +89,7 @@ W["us-aa50q"] = c.piece("aa_gun", 0.8, "12.7mm 4連装機関銃 M45")
 W["us-aa20"] = c.piece("aa_gun", 0.6, "20mm 機関砲(エリコン)")
 W["us-aa3in"] = c.piece("aa_gun", 1.5, "3インチ高射砲 M3", bands=[{"maxRangeM": 1500, "power": 0.6}, {"maxRangeM": 3000, "power": 0.3}], antiAir=1.0)
 W["us-155-gpf"] = c.howitzer("155mm 砲 M1918(GPF)", 43.0, 18400)
+W["us-aa90"] = c.at_gun("90mm 高射砲 M1", 90, [(500, 129), (1000, 122), (1500, 114), (2000, 106)], far, "us-aa90", antiAir=1.0)
 
 # ---------------------------------------------------------------- 装備品
 item = P.item
@@ -148,6 +149,7 @@ item("us-aa3in", "3インチ高射砲 M3", "aa_gun", Y(1930, 1945), [("us-aa3in"
 item("us-m3ht", "M3 半装軌車", "halftrack", Y(1941, 1953), [("us-mg-vehicle", 1)], crew=2, hp=0.5, desc="薄い装甲として装甲の要素にしない", short="M3 半装軌")
 item("us-truck", "2½トン・トラック", "truck", Y(1941, 1953), short="トラック")
 item("us-jeep", "¼トン・トラック(ジープ)", "truck", Y(1941, 1953), short="ジープ")
+item("us-aa90", "90mm 高射砲 M1/M2", "aa_gun", Y(1941, 1953), [("us-aa90", 1)], crew=10, desc="バルジでは地上の目標にも撃った", short="90mm 高射砲")
 
 # ---------------------------------------------------------------- 編制表
 el = P.el
@@ -658,6 +660,12 @@ toe("us-mtd-recon-1918", "師団の騎乗偵察隊(米1918)", "recon_squadron", 
 toe("us-aaa-aw-bn-1944", "自動火器対空砲大隊(40mm・M16・米1942〜50)", "aa_battalion", [
     el("大隊本部", 1, 60, [("us-carbine", 40), ("us-jeep", 6)], "大隊本部"),
     el("対空砲中隊", 4, 180, [("us-carbine", 120), ("us-m1-40mm", 8), ("us-m16", 8), ("us-truck", 10)], "中隊"),
+], echelon="battalion")
+
+# 野戦の重高射砲(ユーザー判断 2026-12-10:推測。対空の力は1門 1.0、地上の目標・戦車にも撃てる。貫通力・門数・人員は TODO(要裏取り)。docs/research/divisional-troops.md の2.2)
+toe("us-aaa-gun-bn-1944", "高射砲大隊(90mm・米1942〜50)", "aa_battalion", [
+    el("本部", 1, 60, [("us-carbine", 40)], "本部"),
+    el("高射砲中隊", 4, 130, [("us-carbine", 65), ("us-aa90", 4)] + ([("us-truck", 7)] if "us-truck" else []), "中隊"),
 ], echelon="battalion")
 
 P.write(W_NOTES, T_NOTES)

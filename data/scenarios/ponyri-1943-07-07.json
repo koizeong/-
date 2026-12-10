@@ -839,6 +839,16 @@
       "facing": 20,
       "formation": "deployed",
       "name": "第81狙撃兵師団 高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 9375.0,
+      "y": 4125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
     }
   ],
   "depots": [
@@ -922,7 +932,8 @@
         "su-3tc-div-aa": "aa_battalion",
         "su-6gd-div-eng": "engineer_battalion",
         "su-6gd-div-rec": "recon_squadron",
-        "su-6gd-div-aa": "aa_battalion"
+        "su-6gd-div-aa": "aa_battalion",
+        "su-corps-haa-1": "aa_battalion"
       }
     }
   },
