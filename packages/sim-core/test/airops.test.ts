@@ -209,8 +209,15 @@ describe("盤上の飛行", () => {
   });
 
   it("期待挙動:敵の戦闘機は見えた攻撃の編隊を自動で迎え撃ち、攻撃の編隊は機を失う。失った機は飛行隊から減る", () => {
-    const quiet = run(strikeVsFighters(0), 4);
-    const hot = run(strikeVsFighters(16), 4);
+    // 空戦の物差しは試験の値(ルールパックの値は小さく、16機の迎撃でも落ちる機が確率で0になる。対空砲火の物差しを下げた 2026-12-10 から)
+    const hard = (sc: LoadedScenario) => {
+      const air = sc.ctx.rules.airOps!;
+      return { ...sc.ctx, rules: { ...sc.ctx.rules, airOps: { ...air, flight: { ...air.flight, airCombatScale: air.flight.airCombatScale * 10 } } } };
+    };
+    const q = strikeVsFighters(0);
+    const h = strikeVsFighters(16);
+    const quiet = run(q, 4, hard(q));
+    const hot = run(h, 4, hard(h));
     const [, b] = strikeVsFighters(0).def.sides.map((x) => x.id);
     expect(hot.events.some((e) => e.side === b && e.type === "airScramble")).toBe(true);
     expect(quiet.events.some((e) => e.type === "airScramble")).toBe(false);
