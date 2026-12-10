@@ -1434,7 +1434,14 @@ export const NavalRulesSchema = z
      * スコールはシナリオの squalls に書き、visualMultiplier は squallVisualMultiplier
      */
     smoke: z
-      .object({ radiusM: z.number().positive(), leftMinutes: z.number().positive(), visualMultiplier: z.number().min(0).max(1), squallVisualMultiplier: z.number().min(0).max(1) })
+      .object({
+        radiusM: z.number().positive(),
+        leftMinutes: z.number().positive(),
+        visualMultiplier: z.number().min(0).max(1),
+        squallVisualMultiplier: z.number().min(0).max(1),
+        /** スコールを通す・スコールの中の目標への電探の届く距離の倍率(雨の反射でかすむ)。省略は1(電探は雨を通す) */
+        squallRadarMultiplier: z.number().min(0).max(1).optional(),
+      })
       .optional(),
     /**
      * 艦種の取り違え:兵種まで見えた(規模はまだ)敵の艦を、chance の確率で as の艦種と報告する(利根4号機の「巡洋艦5・駆逐艦5」、サマール沖の
@@ -1665,7 +1672,14 @@ export const AirGroupRulesSchema = z.object({
    * 飛行甲板:空母は1度に1隊ずつ発艦・着艦する。launchMinutes・recoverMinutes は1隊あたりの時間(甲板に並べて飛ばす・降ろして格納する)。
    * 命令を受けた隊は、甲板が空くまで発艦の準備(spotting)で待つ。省略すると、すぐに飛び立ち・降りる
    */
-  deck: z.object({ launchMinutes: z.number().min(0), recoverMinutes: z.number().min(0) }).optional(),
+  deck: z
+    .object({
+      launchMinutes: z.number().min(0),
+      recoverMinutes: z.number().min(0),
+      /** スコール(シナリオの squalls)の中の母艦は、発艦・着艦に squallMultiplier 倍かかる(雨で視界が悪く、風が乱れる)。省略は1 */
+      squallMultiplier: z.number().min(1).optional(),
+    })
+    .optional(),
   /**
    * 艦への爆弾・魚雷(武器の airOrdnance)。1隻ずつの艦を攻撃する隊は、着いた最初のステップに1機1発を落とす。
    * 1機の命中の確率 = hitChance(爆弾・魚雷)×(目標の排水量 ÷ 1万トン)^sizeExponent × 練度の火力の倍率 × 陣形の航空攻撃の倍率

@@ -232,7 +232,7 @@ export function applyAirOrder(u0: Unit, o: AirOrder, intel: IntelState, units?: 
   const deck = ctx?.rules.airGroups?.deck;
   const carrier = a.baseId !== undefined ? units?.get(a.baseId) : undefined;
   if (deck && carrier && a.status === "ready") {
-    const wait = (carrier.deckBusySec ?? 0) + deck.launchMinutes * 60;
+    const wait = (carrier.deckBusySec ?? 0) + deck.launchMinutes * 60 * deckSquallMultiplier(carrier, ctx);
     carrier.deckBusySec = wait;
     a.status = "spotting";
     a.launchInSec = wait;
@@ -394,7 +394,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         a.status = "rearming";
         // 着艦も1隊ずつ甲板を使う(後の発艦が待たされる)
         const carrier = a.baseId !== undefined ? units.find((x) => x.id === a.baseId) : undefined;
-        if (r.deck && carrier) carrier.deckBusySec = (carrier.deckBusySec ?? 0) + r.deck.recoverMinutes * 60;
+        if (r.deck && carrier) carrier.deckBusySec = (carrier.deckBusySec ?? 0) + r.deck.recoverMinutes * 60 * deckSquallMultiplier(carrier, ctx);
         delete a.delivered;
         delete a.holdSec;
         delete a.struck;
@@ -511,6 +511,13 @@ function opportunityTarget(u: Unit, base: Vec2, units: readonly Unit[], ctx: Sim
 /** 発進:発進待ちから飛び立った航空隊の出来事(命令を受けたターンの始めに) */
 export function launchEvents(before: ReadonlyMap<string, AirState["status"]>, units: readonly Unit[], t: number): AirEvent[] {
   return units.filter((u) => u.air && before.get(u.id) === "ready" && isAirborne(u)).map((u) => ({ t, unitId: u.id, type: "airLaunched" as const }));
+}
+
+/** スコールの中の母艦の発艦・着艦の時間の倍率(airGroups.deck.squallMultiplier) */
+export function deckSquallMultiplier(carrier: Unit, ctx: SimContext | undefined): number {
+  const m = ctx?.rules.airGroups?.deck?.squallMultiplier;
+  if (!ctx || m === undefined) return 1;
+  return ctx.scenario.squalls.some((q) => distance(carrier.pos, { x: q.x, y: q.y }) <= q.radiusM) ? m : 1;
 }
 
 /** 雲・スコールの下の艦への命中の倍率(airGroups.ordnance.cover。目標が円の内にいれば。重なれば小さいほう) */

@@ -80,6 +80,13 @@ function shipSighting(observer: Unit, target: Unit, ctx: SimContext, fromAir: bo
   return k;
 }
 
+/** 電探がスコールを通す・スコールの中の目標を捉えるときの倍率(naval.smoke.squallRadarMultiplier。雨の反射でかすむ) */
+function squallRadar(from: { x: number; y: number }, to: { x: number; y: number }, ctx: SimContext): number {
+  const m = ctx.rules.naval?.smoke?.squallRadarMultiplier;
+  if (m === undefined || !ctx.scenario.squalls.length) return 1;
+  return throughObscurants(from, to, ctx.scenario.squalls.map((q) => ({ pos: { x: q.x, y: q.y }, radiusM: q.radiusM, multiplier: m }))) ;
+}
+
 /** 線分 from→to が通る雲の倍率の積(同じ倍率の雲が重なっても1つと数える) */
 function throughObscurants(from: { x: number; y: number }, to: { x: number; y: number }, clouds: NonNullable<SimContext["obscurants"]>): number {
   const hit = new Set<number>();
@@ -169,7 +176,8 @@ export function detectionLevel(observer: Unit, target: Unit, ctx: SimContext): D
   if (eyes === 0 && radar !== undefined && (isNaval(target, ctx) || tAir)) {
     const [from, to] = unitClosestPoints(observer, target, ctx);
     const d = distance(from, to);
-    if (d <= radar && (isAirGroup(target, ctx) || d <= radarReach(observer, target, from, to, radar, ctx))) return 1;
+    const reach = radar * squallRadar(from, to, ctx);
+    if (d <= reach && (isAirGroup(target, ctx) || d <= radarReach(observer, target, from, to, reach, ctx))) return 1;
   }
   return eyes;
 }

@@ -1272,7 +1272,8 @@
     "carrierOpsMaxFire": 0.5,
     "deckClosedHoldMinutes": 30,
     "deckClosedNotes": "2026-12-10(ユーザー判断):爆弾で空母が戦えなくならず、米が2波・3波を重ねて翔鶴を沈めていた(珊瑚海で日本の攻撃隊は1戦に7発ほど当てても米の空母は飛ばし続けた)。飛行甲板の穴 naval.damage.flightDeck(250kg 1発 0.35、0.25 を超えると発着艦できない、標準の応急で毎分 0.004 ふさぐ:1発で約25分・2発で約2時間・3発で約3時間止まる)と、空母に当たった弾の火災の見込み2倍 fire.carrierHitMultiplier、航空ガソリンの気化 naval.damage.avgas(魚雷1本で20%・甲板を抜けた爆弾で3%、30分〜5時間後に爆発して火災0.7・構造0.15。レキシントン・大鳳・翔鶴・飛鷹)を入れた。帰ってきた隊は甲板が空くまで30分上で待ち、過ぎれば不時着水。数値は仮置き TODO(要裏取り):翔鶴は爆弾3発で着艦できず、ヨークタウン(ミッドウェー)・エンタープライズ(第二次ソロモン)は爆弾3発から約1時間で発着艦を戻した。出典候補は米海軍の War Damage Report(No.16 レキシントン・No.25 ヨークタウン)、Lundstrom『The First Team』",
-    "deck": { "launchMinutes": 10, "recoverMinutes": 10 },
+    "deck": { "launchMinutes": 10, "recoverMinutes": 10, "squallMultiplier": 1.5 },
+    "deckSquallNotes": "2026-12-10(ユーザー判断)。スコールの中の母艦は発艦・着艦に1.5倍かかる(雨で視界が悪く、突風で風向きが乱れる。着艦のやり直しが増える)。発着艦はできる(サマール沖の護衛空母はスコールの近くで発艦を続けた)。1.5 は仮置き TODO(要裏取り):出典候補は米海軍の空母の戦闘報告(Taffy 3)、Lundstrom『The First Team』の5月8日の瑞鶴",
     "ordnance": {
       "notes": "艦への爆弾・魚雷(1機1発)。数値は仮置き(TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各攻撃の機数と命中、Lundstrom『The First Team』)。急降下爆撃・雷撃の命中は、対空砲火のない1万トンの艦に15%(ミッドウェーの米の急降下爆撃は、加賀に約30機で4〜5発、蒼龍に17機で3発ほどという要約から)。対空の力1につき照準の乱れ exp(−0.01)。爆弾の損害は 0.9 × 重さ(kg)^0.8 の浮力(250kg で約75、1000ポンドで約120)と火災 0.25。兵装中・発艦待ちの隊を載せた空母は、隊1つにつき火災が 0.15 増える(誘爆)。火災が 0.5 を超えた母艦は発着艦できない。飛行甲板は1隊ずつ、発艦・着艦に10分",
       "hitChance": { "bomb": 0.2, "torpedo": 0.2 },
@@ -1492,7 +1493,9 @@
       "radiusM": 600,
       "leftMinutes": 20,
       "visualMultiplier": 0,
-      "squallVisualMultiplier": 0.25
+      "squallVisualMultiplier": 0.25,
+      "squallRadarMultiplier": 0.6,
+      "squallRadarNotes": "2026-12-10(ユーザー判断)。スコールを通す・スコールの中の目標への電探の届く距離を 0.6 倍(雨の反射=雨のクラッターで反応がかすむ。1942〜44年の SC・SG・二号二型の波長はセンチ波ほど雨に弱くないものも混ざる)。0.6 は仮置き TODO(要裏取り):出典候補は米海軍の Radar Bulletin、サマール沖の戦闘報告"
     },
     "misidentification": {
       "notes": "艦種の取り違え:兵種まで見えた(規模はまだ)敵の艦を3割の確率で別の艦種と報告し、規模まで見えると本当の艦種になる。空母を重巡と、駆逐艦を軽巡と、重巡を戦艦と見るなど。ミッドウェーの利根4号機の最初の報告(空母がなく「巡洋艦5・駆逐艦5」)、サマール沖で栗田が護衛空母と駆逐艦を正規空母と巡洋艦と見たことから。数値は仮置き TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』、Hornfischer『The Last Stand of the Tin Can Sailors』",

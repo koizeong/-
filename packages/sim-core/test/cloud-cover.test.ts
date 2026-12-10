@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario, Rng } from "../src/index.js";
-import { coverMultiplier, dropOrdnance } from "../src/air-groups.js";
+import { coverMultiplier, deckSquallMultiplier, dropOrdnance } from "../src/air-groups.js";
+import { detectionLevel } from "../src/detection.js";
 import { loadPacks, loadScenarioJson, unwrap } from "./helpers.js";
 
 /** 雲・スコールの下の艦への命中(airGroups.ordnance.cover・シナリオの clouds。ユーザー判断 2026-12-10) */
@@ -33,5 +34,31 @@ describe("雲の下の艦への航空攻撃", () => {
   it("期待挙動:晴れた空の下の米の空母には雲の倍率がかからない", () => {
     const lex = units.find((u) => u.id === "us-lexington")!;
     expect(coverMultiplier(lex, "bomb", sc.ctx)).toBe(1);
+  });
+});
+
+/** スコールの中の発着艦と電探(airGroups.deck.squallMultiplier・naval.smoke.squallRadarMultiplier。ユーザー判断 2026-12-10) */
+describe("スコールの中の母艦と電探", () => {
+  const sc = unwrap(buildScenario(loadScenarioJson("coral-sea-1942-05-08"), loadPacks()));
+  const units = sc.start(1).units;
+
+  it("期待挙動:スコールの中の母艦は、外の母艦より発艦・着艦に時間がかかる", () => {
+    const zui = units.find((u) => u.id === "jp-zuikaku")!;
+    const sho = units.find((u) => u.id === "jp-shokaku")!;
+    expect(deckSquallMultiplier(zui, sc.ctx)).toBeGreaterThan(1);
+    expect(deckSquallMultiplier(sho, sc.ctx)).toBe(1);
+  });
+
+  it("期待挙動:スコールの中の艦は、電探でも外より近くでないと捉えられない", () => {
+    const radarShip = structuredClone(units.find((u) => u.side === "us" && (sc.ctx.toes.toes[u.toe]?.radarRangeM ?? 0) > 0 && !sc.ctx.toes.toes[u.toe]?.air)!);
+    const radar = sc.ctx.toes.toes[radarShip.toe]!.radarRangeM!;
+    const zui = units.find((u) => u.id === "jp-zuikaku")!;
+    const sho = structuredClone(units.find((u) => u.id === "jp-shokaku")!);
+    // スコールの外の翔鶴と、スコールの中の瑞鶴に、同じ距離(電探の届く距離の 0.8 倍)から。目では見えない夜にして電探だけで見る
+    const ctx = { ...sc.ctx, visibilityMultiplier: 0 };
+    const place = (t: { pos: { x: number; y: number } }, dx: number) => ({ ...radarShip, pos: { x: t.pos.x + dx, y: t.pos.y } });
+    sho.pos = { x: zui.pos.x - 60000, y: zui.pos.y - 60000 };
+    expect(detectionLevel(place(sho, -radar * 0.8), sho, ctx)).toBe(1);
+    expect(detectionLevel(place(zui, -radar * 0.8), zui, ctx)).toBe(0);
   });
 });
