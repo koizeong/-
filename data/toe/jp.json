@@ -1491,6 +1491,170 @@
         "echelon": "battalion",
         "modifiers": []
       }
+    },
+    "jp-snlf-regt-1944": {
+      "name": "陸戦隊(連隊規模・日本海軍1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 2000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 131.05,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "連隊本部",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 92
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "大隊本部",
+          "count": 3,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 45
+            },
+            {
+              "item": "jp-type97-atr",
+              "count": 2
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "歩兵中隊",
+          "count": 12,
+          "personnel": 181,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 139
+            },
+            {
+              "item": "jp-type99-lmg",
+              "count": 9
+            },
+            {
+              "item": "jp-knee-mortar",
+              "count": 9
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "機関銃中隊",
+          "count": 3,
+          "personnel": 230,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 150
+            },
+            {
+              "item": "jp-type92-hmg",
+              "count": 12
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "大隊砲小隊",
+          "count": 3,
+          "personnel": 55,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 40
+            },
+            {
+              "item": "jp-type92-bn-gun",
+              "count": 2
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "連隊砲中隊",
+          "count": 1,
+          "personnel": 122,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 90
+            },
+            {
+              "item": "jp-type41-mtn",
+              "count": 4
+            }
+          ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "速射砲中隊",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 70
+            },
+            {
+              "item": "jp-type1-47",
+              "count": 6
+            }
+          ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "作業小隊(工兵)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 36
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        },
+        {
+          "name": "乗馬小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "jp-type99",
+              "count": 28
+            }
+          ],
+          "group": "連隊本部",
+          "recon": "horse"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      },
+      "trains": "porter",
+      "specialties": [
+        "marine"
+      ]
     }
   }
 }

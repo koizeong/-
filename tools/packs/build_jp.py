@@ -12,6 +12,7 @@
 ID は「jp-」で始める(太平洋のパックの jp_ と重ならないように)。
 """
 
+import copy
 import sys
 from pathlib import Path
 
@@ -333,5 +334,10 @@ toe("jp-field-aa-bn-1941", "野戦高射砲大隊(日1939〜45)", "aa_battalion"
     el("本部", 1, 40, [("jp-type38", 26)], "本部"),
     el("高射砲中隊", 3, 110, [("jp-type38", 55), ("jp-type88-75", 4)] + ([("jp-truck", 7)] if "jp-truck" else []), "中隊"),
 ], echelon="battalion")
+
+# 海軍の陸戦隊(根拠地隊・特別陸戦隊の陸上部隊)の連隊規模:1944年の歩兵連隊の写しに特技の海兵(水ぎわ)。沖縄の大田少将の沖縄方面根拠地隊など。
+# 実際は艦艇の乗員・設営隊を集めた部隊で、火器は陸軍より乏しかった。人員・火器の内訳は TODO(要裏取り):
+# 出典候補は『戦史叢書 沖縄方面海軍作戦』、Rottman『Japanese Special Naval Landing Forces』
+P.T["jp-snlf-regt-1944"] = {**copy.deepcopy(P.T["jp-inf-regt-1944"]), "name": "陸戦隊(連隊規模・日本海軍1944)", "specialties": ["marine"]}
 
 P.write(W_NOTES, T_NOTES)

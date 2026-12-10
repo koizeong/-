@@ -201,6 +201,9 @@ toes = {
     ),
     "de_panzergrenadier_regiment_1944": swap("panzergrenadier_regiment", DE, "装甲擲弾兵連隊(独1944)"),
     "de_volksgrenadier_regiment_1944": swap("volksgrenadier_regiment", DE, "国民擲弾兵連隊(独1944)"),
+    # 山岳猟兵連隊(1944年。イタリアの第5山岳師団):特技の山岳(山地を速く動き、疲れにくい)。国民擲弾兵連隊の写しで、人員・火器は TODO(要裏取り):
+    # 出典候補は Nafziger『German Order of Battle: Infantry』の山岳師団の項、Lucas『Hitler's Mountain Troops』
+    "de_mountain_regiment_1944": {**swap("volksgrenadier_regiment", DE, "山岳猟兵連隊(独1944)"), "specialties": ["mountain"]},
     # 突撃砲旅団(大隊):1944年は14両の中隊3個(III号突撃砲10+突撃榴弾砲4)+本部3=45両(K.St.N.446b、第341旅団の定数)。
     # 汎用の駆逐大隊の形(中隊3)を写し、主砲を StuK40 に。突撃榴弾砲(10.5cm)は入れていない(TODO(要裏取り))。
     # 軍・軍団の直轄で、歩兵師団に中隊単位で配属された(装備編成の配属で、歩兵連隊に中隊を付けられる)

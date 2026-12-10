@@ -167,8 +167,8 @@ units = [
     # 日本軍・摺鉢山地区(厚地兼彦大佐):陸海軍あわせて約2,000(中)。独立歩兵第312大隊、海軍の砲台と部隊、独立速射砲第10大隊。
     # 内訳と人数は TODO(要裏取り:『戦史叢書 中部太平洋陸軍作戦(2)』、Hyperwar の日本軍戦闘序列)
     unit("jp-312", "jp", "jp_infantry_battalion_1944", P["base_n"], 0, entrenchment=5, stance="defense"),
-    unit("jp-navy", "jp", "jp_infantry_battalion_1944", S.offset(P["summit"], 0, 250), 0, entrenchment=5, strength=0.6, stance="defense", training="green"),
-    unit("jp-navy-w", "jp", "jp_infantry_battalion_1944", S.offset(P["summit"], -250, 0), 315, entrenchment=5, strength=0.6, stance="defense", training="green"),
+    unit("jp-navy", "jp", "jp_snlf_battalion_1944", S.offset(P["summit"], 0, 250), 0, entrenchment=5, strength=0.6, stance="defense", training="green"),
+    unit("jp-navy-w", "jp", "jp_snlf_battalion_1944", S.offset(P["summit"], -250, 0), 315, entrenchment=5, strength=0.6, stance="defense", training="green"),
     unit("jp-10at", "jp", "jp_antitank_battalion_1944", S.offset(P["base_n"], 250, -250), 45, entrenchment=5),
     # 山の砲・迫撃砲:上陸前の艦砲射撃で、14cm 平射砲を含む13門が壊れた。残りの数は TODO(要裏取り)
     unit("jp-guns", "jp", "artillery_battalion", P["summit"], 45, entrenchment=5, strength=0.4),

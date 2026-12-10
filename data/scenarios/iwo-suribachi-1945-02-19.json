@@ -396,7 +396,7 @@
     {
       "id": "jp-navy",
       "side": "jp",
-      "toe": "jp_infantry_battalion_1944",
+      "toe": "jp_snlf_battalion_1944",
       "x": 2125,
       "y": 1375,
       "facing": 0,
@@ -409,7 +409,7 @@
     {
       "id": "jp-navy-w",
       "side": "jp",
-      "toe": "jp_infantry_battalion_1944",
+      "toe": "jp_snlf_battalion_1944",
       "x": 1875,
       "y": 1125,
       "facing": 315,

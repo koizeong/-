@@ -1060,7 +1060,7 @@
     {
       "id": "jp-suri-navy",
       "side": "jp",
-      "toe": "jp_infantry_battalion_1944",
+      "toe": "jp_snlf_battalion_1944",
       "x": 1650,
       "y": 1650,
       "facing": 0,
@@ -1254,7 +1254,7 @@
     {
       "id": "jp-navy-a",
       "side": "jp",
-      "toe": "jp_infantry_battalion_1944",
+      "toe": "jp_snlf_battalion_1944",
       "x": 5550,
       "y": 6950,
       "facing": 180,
@@ -1267,7 +1267,7 @@
     {
       "id": "jp-navy-b",
       "side": "jp",
-      "toe": "jp_infantry_battalion_1944",
+      "toe": "jp_snlf_battalion_1944",
       "x": 5150,
       "y": 7250,
       "facing": 180,

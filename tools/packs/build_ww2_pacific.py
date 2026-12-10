@@ -179,7 +179,7 @@ ARMOR = {
 }
 
 
-def swap(toe, mapping, name, extra=None, armor=None):
+def swap(toe, mapping, name, extra=None, armor=None, specialties=None):
     t = json.loads(json.dumps(GEN_T[toe]))
     t["name"] = name
     for e in t["elements"]:
@@ -189,6 +189,8 @@ def swap(toe, mapping, name, extra=None, armor=None):
             e["armorMm"] = ARMOR[armor]
     for e in extra or []:
         t["elements"].append(e)
+    if specialties:
+        t["specialties"] = list(specialties)
     return t
 
 
@@ -215,6 +217,11 @@ toes = {
     # 1944〜45年の大隊(硫黄島):速射砲を一式47mmに。刺突爆雷は入れていない(効き目の値が不明)。守備隊の正確な編成は TODO(要裏取り)
     "jp_infantry_battalion_1944": swap("infantry_battalion", {**JP, "at_gun": "jp_type1_47mm"}, "歩兵大隊(日本1944)",
                                        extra=[BN_GUN(1), {"name": "速射砲小隊", "count": 1, "hitPoints": 40, "weapons": [{"weapon": "jp_type1_47mm", "count": 1}]}]),
+    # 海軍の陸戦隊(特別陸戦隊・警備隊の陸上部隊)の大隊:装備は陸軍の1944年の大隊と同じとし、特技の海兵(水ぎわ)を付ける。
+    # 人員・火器の内訳は TODO(要裏取り):出典候補は『戦史叢書 中部太平洋方面海軍作戦』、米陸軍 TM-E 30-480 の海軍陸戦隊の項、Rottman『Japanese Special Naval Landing Forces』
+    "jp_snlf_battalion_1944": swap("infantry_battalion", {**JP, "at_gun": "jp_type1_47mm"}, "陸戦隊の大隊(日本海軍1944)",
+                                   extra=[BN_GUN(1), {"name": "速射砲小隊", "count": 1, "hitPoints": 40, "weapons": [{"weapon": "jp_type1_47mm", "count": 1}]}],
+                                   specialties=["marine"]),
     # 独立速射砲大隊(一式47mm):牽引砲の中隊の形(要素3、47mm 各1)。硫黄島の独立速射砲第10大隊など。中隊・門数は TODO(要裏取り:『戦史叢書』、Hyperwar の日本軍戦闘序列)
     "jp_antitank_battalion_1944": {
         "name": "独立速射砲大隊(一式47mm・日本1944)",
@@ -245,10 +252,10 @@ toes = {
     # 野砲大隊(25ポンド砲):汎用の砲兵大隊の榴弾砲を25ポンド砲に
     "uk_field_regiment_1941": swap("artillery_battalion", {"howitzer": "uk_25pdr"}, "野砲大隊(25ポンド砲・英連邦1941)"),
     # 米海兵隊 D編制(1942年)の大隊:バズーカはまだない。中隊に60mm迫撃砲、武器中隊に81mm迫撃砲(D編制、battleorder・HyperWar 付録I、信頼度 中〜高)
-    "usmc_infantry_battalion_1942": swap("infantry_battalion", {"rocket_launcher": "us_60mm_mortar"}, "海兵大隊(D編制1942)",
+    "usmc_infantry_battalion_1942": swap("infantry_battalion", {"rocket_launcher": "us_60mm_mortar"}, "海兵大隊(D編制1942)", specialties=["marine"],
                                          extra=[{"name": "81mm迫撃砲小隊", "count": 1, "hitPoints": 40, "weapons": [{"weapon": "us_81mm_mortar", "count": 1}]}]),
     # 米海兵隊 F編制(1944年)の大隊:火炎放射器27/大隊・BAR 81/大隊(HyperWar の F編制の表、信頼度 高)。中隊の本部が火炎放射器・ロケット発射器を持つ
-    "usmc_infantry_battalion_1944": swap("infantry_battalion", {"rocket_launcher": "usmc_bazooka"}, "海兵大隊(F編制1944)",
+    "usmc_infantry_battalion_1944": swap("infantry_battalion", {"rocket_launcher": "usmc_bazooka"}, "海兵大隊(F編制1944)", specialties=["marine"],
                                          extra=[{"name": "火炎放射・爆破班", "count": 3, "hitPoints": 20, "weapons": [{"weapon": "usmc_m2_flamethrower", "count": 3}]},
                                                 {"name": "81mm迫撃砲小隊", "count": 1, "hitPoints": 40, "weapons": [{"weapon": "us_81mm_mortar", "count": 1}]}]),
     # 米海兵の戦車中隊(F編制、M4 15両):汎用の機甲任務部隊の戦車中隊を写す(戦車中隊1、随伴の機甲歩兵はない)

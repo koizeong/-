@@ -2943,7 +2943,10 @@
         "modifiers": [
           "amphibious"
         ]
-      }
+      },
+      "specialties": [
+        "marine"
+      ]
     },
     "usmc-bn-1950": {
       "name": "海兵大隊(水陸両用・海兵隊1950)",
@@ -3059,7 +3062,10 @@
         "modifiers": [
           "amphibious"
         ]
-      }
+      },
+      "specialties": [
+        "marine"
+      ]
     },
     "usmc-art-regt-1950": {
       "name": "海兵砲兵連隊(105mm 3個大隊・155mm 1個大隊・海兵隊1950)",

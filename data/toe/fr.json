@@ -698,6 +698,131 @@
         "echelon": "battalion",
         "modifiers": []
       }
+    },
+    "fr-dbca-1940": {
+      "name": "山岳猟兵半旅団(仏1940)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 2000,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 87.4,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "連隊本部・本部中隊",
+          "count": 1,
+          "personnel": 210,
+          "equipment": [
+            {
+              "item": "fr-mas36",
+              "count": 100
+            },
+            {
+              "item": "fr-lebel",
+              "count": 80
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "小銃中隊",
+          "count": 9,
+          "personnel": 190,
+          "equipment": [
+            {
+              "item": "fr-mas36",
+              "count": 70
+            },
+            {
+              "item": "fr-lebel",
+              "count": 100
+            },
+            {
+              "item": "fr-fm2429",
+              "count": 9
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "支援中隊",
+          "count": 3,
+          "personnel": 230,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 180
+            },
+            {
+              "item": "fr-fm2429",
+              "count": 8
+            },
+            {
+              "item": "fr-hotchkiss",
+              "count": 16
+            },
+            {
+              "item": "fr-25mm",
+              "count": 2
+            },
+            {
+              "item": "fr-mortar60",
+              "count": 3
+            },
+            {
+              "item": "fr-mortar81",
+              "count": 2
+            }
+          ],
+          "group": "大隊",
+          "groupCount": 3
+        },
+        {
+          "name": "重火器中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 120
+            },
+            {
+              "item": "fr-25mm",
+              "count": 6
+            },
+            {
+              "item": "fr-mortar81",
+              "count": 2
+            }
+          ],
+          "group": "連隊直轄"
+        },
+        {
+          "name": "工兵小隊(本部中隊)",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "fr-lebel",
+              "count": 40
+            }
+          ],
+          "engineer": true,
+          "group": "連隊本部"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      },
+      "trains": "porter",
+      "specialties": [
+        "mountain"
+      ]
     }
   }
 }

@@ -178,7 +178,7 @@ FORMATIONS = [
     # 第10軍(フィーティングホフ)の第14装甲軍団(グスタフ線の南半分)・第51山岳軍団(北の山)。師団の数・名前の割り振りは TODO(要裏取り)
     formation("de-14pzk", "de", "第14装甲軍団(第15装甲擲弾兵・第94歩兵・第44歩兵)", "garigliano", de_inf("94", "44") + [("15pzg", PZG)], training="veteran", strength=0.8),
     formation("de-cassino", "de", "カッシーノの守備(第44歩兵の一部・第1降下猟兵)", "cassino", de_inf("1fj", "44b"), training="veteran"),
-    formation("de-51mtn", "de", "第51山岳軍団(第5山岳・第305歩兵ほか)", "belmonte", de_inf("5geb", "305"), training="regular", strength=0.8),
+    formation("de-51mtn", "de", "第51山岳軍団(第5山岳・第305歩兵ほか)", "belmonte", [("5geb", "de_mountain_regiment_1944")] + de_inf("305"), training="regular", strength=0.8),
     formation("de-rapido", "de", "ラピド川の守備(第15装甲擲弾兵師団の一部)", "rapido", [("15pzgb", PZG)], training="veteran", strength=0.8),
     formation("de-76pzk", "de", "第76装甲軍団(アドリア海側。第1降下猟兵の一部・第65・第334歩兵)", "pescara", de_inf("65", "334"), training="regular", strength=0.8),
     # 予備:第29装甲擲弾兵師団・第90装甲擲弾兵師団(1月にグスタフ線の後ろ)、ヘルマン・ゲーリング師団(ローマの近く)

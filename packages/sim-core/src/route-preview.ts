@@ -1,4 +1,5 @@
 import { deploySecondsOf } from "./branch.js";
+import { specialtySpeedMultiplier } from "./specialty.js";
 import { crowdingSpeed } from "./crowding.js";
 import { commanderEffect } from "./commanders.js";
 import { floodingSpeedMultiplier } from "./gunnery.js";
@@ -38,7 +39,8 @@ export function moveSpeedMps(u: Unit, toward: RoutePoint, ctx: SimContext): numb
   const modeRatio = u.moveMode === "combat" ? ctx.rules.combatMoveSpeedRatio : 1;
   // 入れない地形(大河)の上にいるのは橋の上だけ:道路の速さ(行軍)か、ふつうの足(戦闘移動)で橋を降りる
   const here = terrainSpeed(ctx.terrain.terrainAt(u.pos), mobilityOf(u, ctx), ctx);
-  const ground = toward.onRoad && u.moveMode === "march" ? ctx.rules.roadSpeedMultiplier : here > 0 ? here : 1;
+  // 特技(山岳部隊は山地、海兵は干潟を速く)。道路の上は変わらない
+  const ground = toward.onRoad && u.moveMode === "march" ? ctx.rules.roadSpeedMultiplier : here > 0 ? here * specialtySpeedMultiplier(u, ctx.terrain.terrainAt(u.pos), ctx) : 1;
   const infiltration = ctx.phase === "night" && u.moveMode === "march" ? ctx.rules.night.infiltration.speedMultiplier : 1;
   // 潰走中は統制を失い、足が鈍る
   const routed = u.routed ? ctx.rules.morale.routedSpeedMultiplier : 1;

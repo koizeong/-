@@ -1,5 +1,6 @@
 import type { SimContext } from "./context.js";
 import { effectiveStance, stanceOf } from "./stance.js";
+import { terrainFatigueMultiplier } from "./specialty.js";
 import type { Unit } from "./unit.js";
 
 /** 疲れているほど遅くなる(速度への倍率) */
@@ -36,7 +37,8 @@ export function updateFatigue(
     const fired = activity.fired.has(u.id);
     const hit = activity.hit.has(u.id);
     let delta = 0;
-    if (moved) delta += u.moveMode === "combat" ? f.combatMovePerHour : f.marchPerHour;
+    // 地形(高地・山腹は疲れる)と特技(山岳部隊は山地で疲れにくい)
+    if (moved) delta += (u.moveMode === "combat" ? f.combatMovePerHour : f.marchPerHour) * terrainFatigueMultiplier(u, ctx);
     if (fired) delta += f.firingPerHour;
     if (hit) delta += f.underFirePerHour;
     if ((moved || fired) && activity.nightActors?.has(u.id)) delta += f.nightActionPerHour;

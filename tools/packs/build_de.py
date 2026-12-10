@@ -13,6 +13,7 @@
 ID は「de-」で始める(米独1944年・独ソ1942年のパックの de_ と重ならないように)。
 """
 
+import copy
 import sys
 from pathlib import Path
 
@@ -972,5 +973,11 @@ toe("de-fla-kp-1940", "高射機関砲中隊(2cm・独1940〜45)", "aa_battalion
     el("中隊本部", 1, 30, [("de-kar98k", 25), ("de-truck", 3)], "本部"),
     el("高射機関砲小隊", 3, 55, [("de-kar98k", 40), ("de-flak38", 4), ("de-truck", 5)], "中隊"),
 ], echelon="company")
+
+# 山岳猟兵連隊(1939〜41年。ノルウェー・クレタ島):特技の山岳(山地を速く動き、疲れにくい。ルールパックの specialties)。
+# 編成は1939年の歩兵連隊の写しとし、段列は駄馬(porter)。実際は大隊ごとに重中隊(山砲 7.5cm GebG 36 ほか)を持ち、連隊の歩兵砲中隊はない。
+# 人員・火器の内訳は TODO(要裏取り):出典候補は Tessin『Verbände und Truppen』の Gebirgsjäger-Regiment の KStN、Lucas『Hitler's Mountain Troops』、
+# Nafziger『German Order of Battle: Infantry』の山岳師団の項
+P.T["de-geb-jr-1939"] = {**copy.deepcopy(P.T["de-ir-1939"]), "name": "山岳猟兵連隊(独1939〜41)", "trains": "porter", "specialties": ["mountain"]}
 
 P.write(W_NOTES, T_NOTES)

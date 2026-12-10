@@ -8,6 +8,7 @@
 根拠と信頼度は docs/research/equipment-fr.md。この環境では資料のページを直接読めず、検索結果の要約だけで組み立てた。**仮置き**の値が多い。
 """
 
+import copy
 import sys
 from pathlib import Path
 
@@ -199,5 +200,9 @@ toe("fr-aa75-grp-1940", "高射砲大隊(75mm・仏1940)", "aa_battalion", [
     el("本部", 1, 30, [("fr-lebel", 20)], "本部"),
     el("高射砲中隊", 2, 80, [("fr-lebel", 40), ("fr-75ca", 4)] + ([("", 7)] if "" else []), "中隊"),
 ], echelon="battalion")
+
+# 山岳猟兵の半旅団(1940年。ノルウェーのナムソス・ナルヴィク):特技の山岳。1940年の歩兵連隊の写し(半旅団は大隊3の連隊の規模)、段列は駄馬(porter)。
+# 人員・火器の内訳は TODO(要裏取り):出典候補は Lehmann『1939-1940 French Armament』、Kersaudy『Norway 1940』、仏陸軍の chasseurs alpins の編制表
+P.T["fr-dbca-1940"] = {**copy.deepcopy(P.T["fr-ir-1940"]), "name": "山岳猟兵半旅団(仏1940)", "trains": "porter", "specialties": ["mountain"]}
 
 P.write(W_NOTES, T_NOTES)

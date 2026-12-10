@@ -513,6 +513,56 @@
         "modifiers": []
       }
     },
+    "de_mountain_regiment_1944": {
+      "name": "山岳猟兵連隊(独1944)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 1500,
+      "supply": {
+        "ammoCapacityT": 45,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "擲弾兵中隊",
+          "count": 6,
+          "hitPoints": 90,
+          "weapons": [
+            {
+              "weapon": "small_arms",
+              "count": 4
+            },
+            {
+              "weapon": "machine_gun",
+              "count": 1
+            },
+            {
+              "weapon": "de_infantry_at",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "重火器中隊",
+          "count": 2,
+          "hitPoints": 60,
+          "weapons": [
+            {
+              "weapon": "machine_gun",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      },
+      "specialties": [
+        "mountain"
+      ]
+    },
     "de_assault_gun_brigade_1944": {
       "name": "突撃砲旅団(III号突撃砲G・独1944)",
       "branch": "assault_gun",

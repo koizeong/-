@@ -60,6 +60,7 @@ toe(
         el("武器中隊", 1, 140, [("us-m1", 70), ("us-carbine", 60), ("us-m1917a1", 6), ("us-mortar81", 4)], "中隊"),
     ],
     amphibious=True,
+    specialties=["marine"],
 )
 
 T_NOTES = (

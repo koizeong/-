@@ -546,6 +546,7 @@ toe(
         el("対戦車中隊", 1, 110, [("us-carbine", 60), ("us-m20rr", 4), ("us-m26", 5)], "連隊直轄"),
     ],
     amphibious=True,
+    specialties=["marine"],
 )
 _mr = P.T["usmc-regt-1950"]["elements"]
 toe(
@@ -554,6 +555,7 @@ toe(
     "amphibious_infantry_battalion",
     [{**e, "count": e["count"] // 3, "group": "大隊", "groupCount": 1} for e in _mr if e.get("group") == "大隊"],
     amphibious=True,
+    specialties=["marine"],
 )
 # 1950年の海兵砲兵連隊(第11海兵連隊):105mm の大隊3と 155mm の大隊1(中)。中隊の門数(4か6か)は TODO(要裏取り)。陸軍と同じ4門で置いた
 toe(

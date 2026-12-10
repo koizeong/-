@@ -52,6 +52,18 @@ export function parseBranchPack(input: unknown): ParseResult<BranchPack> {
 }
 
 /** 縦隊から展開しきるまでの秒(1ターン × 兵科の deployMultiplier。試験では ctx.deploySeconds で上書きできる) */
-export function deploySecondsOf(u: { branch: string }, ctx: { deploySeconds?: number; turnSeconds: number; branches: BranchPack; rules?: { time?: { deploySeconds?: number | undefined } | undefined } }): number {
-  return (ctx.deploySeconds ?? ctx.rules?.time?.deploySeconds ?? ctx.turnSeconds) * (ctx.branches.branches[u.branch]?.deployMultiplier ?? 1);
+export function deploySecondsOf(
+  u: { branch: string; toe?: string; landingSec?: number },
+  ctx: {
+    deploySeconds?: number;
+    turnSeconds: number;
+    branches: BranchPack;
+    toes?: { toes: Record<string, { specialties?: string[] | undefined }> };
+    rules?: { time?: { deploySeconds?: number | undefined } | undefined; specialties?: Record<string, { landingDeployMultiplier: number }> | undefined };
+  },
+): number {
+  // 上陸から1ターンの間は、特技(海兵・陸戦隊)で展開が速い
+  let landing = 1;
+  if (u.landingSec && u.toe) for (const n of ctx.toes?.toes[u.toe]?.specialties ?? []) landing *= ctx.rules?.specialties?.[n]?.landingDeployMultiplier ?? 1;
+  return (ctx.deploySeconds ?? ctx.rules?.time?.deploySeconds ?? ctx.turnSeconds) * (ctx.branches.branches[u.branch]?.deployMultiplier ?? 1) * landing;
 }

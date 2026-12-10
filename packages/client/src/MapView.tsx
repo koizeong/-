@@ -151,6 +151,7 @@ const EVENT_POPUPS: Partial<Record<string, string>> = {
   assault: "肉薄",
   stormed: "肉薄された",
   encircled: "包囲",
+  landed: "上陸",
   surrendered: "投降",
   routed: "潰走",
   rallied: "立ち直り",

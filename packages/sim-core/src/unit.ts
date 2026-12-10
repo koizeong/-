@@ -19,6 +19,8 @@ export interface Unit {
   toe: string;
   /** 空襲の足止めの残り(秒)。この間は移動の速さがルールパックの airOps.effects.pin.speedMultiplier 倍 */
   airPinnedSec?: number;
+  /** 上陸してからの残りの秒(上陸から1ターン。特技の landingDeployMultiplier が効く間) */
+  landingSec?: number;
   /** 障害物(地雷原・鉄条網・対戦車壕)で止まっている残り(秒)。この間は動けない(engineering.ts) */
   obstacleHaltSec?: number;
   /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */

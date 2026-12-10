@@ -29,6 +29,7 @@ import { enemyLossRatio, forceNow, ownLossRatio } from "./attrition.js";
 import { toeHitPoints } from "./toe.js";
 import { checkZones, holdingZones, type HoldingZone } from "./breakthrough.js";
 import { encirclementRays, isEncircled } from "./encirclement.js";
+import { isLandingWater, landingShockMultiplier } from "./specialty.js";
 import { updateBattleStations, updateIdentification, updateIllumination } from "./identify.js";
 import { applyFire, computeFire, targetsInRange, type Factor, type FireResult, type GaugeChange } from "./combat.js";
 import type { Aspect } from "./facing.js";
@@ -328,6 +329,7 @@ export type TurnEvent =
   /** 陣地に肉薄された。success なら陣地を追い出された */
   | { t: number; unitId: string; type: "stormed"; success: boolean }
   /** 敵の阻止圏に包囲されている(ターン終了時。士気を失う) */
+  | { t: number; unitId: string; type: "landed" }
   | { t: number; unitId: string; type: "encircled"; morale: number; cause?: "ring" | "trapped" | "isolated" }
   /** 潰走中に包囲され、投降した(ターン終了時。このあと除去される) */
   | { t: number; unitId: string; type: "surrendered" }
@@ -659,6 +661,7 @@ export function validatePacks(ctx: SimContext): string[] {
   const errors: string[] = [];
   for (const [id, toe] of Object.entries(ctx.toes.toes)) {
     if (!(toe.branch in ctx.branches.branches)) errors.push(`編制表 ${id}: 兵科 "${toe.branch}" が兵科パックにありません`);
+    for (const sp of toe.specialties ?? []) if (!ctx.rules.specialties?.[sp]) errors.push(`編制表 ${id}: 特技 "${sp}" がルールパックにありません`);
     for (const e of toe.elements) {
       for (const ref of e.weapons) {
         if (!(ref.weapon in ctx.weapons.weapons)) errors.push(`編制表 ${id} / ${e.name}: 武器 "${ref.weapon}" が武器パックにありません`);
@@ -1924,7 +1927,29 @@ export function resolveTurn(
     if (ctx.rules.stances[u.stance]!.immobile && !u.routed) u.route = [];
   }
 
+  /** 1小ステップ動かし、水から陸へ上がったら上陸の混乱をかける */
   function stepUnit(u: Unit, tEnd: number) {
+    const ground = !isNaval(u, ctx) && !isAirGroup(u, ctx);
+    const before = ground ? ctx.terrain.terrainAt(u.pos) : undefined;
+    stepUnitMove(u, tEnd);
+    if (!ground) return;
+    if (u.landingSec !== undefined) {
+      u.landingSec -= ctx.stepSeconds;
+      if (u.landingSec <= 0) delete u.landingSec;
+    }
+    if (before !== undefined && isLandingWater(before, ctx) && !isLandingWater(ctx.terrain.terrainAt(u.pos), ctx)) {
+      u.landingSec = ctx.turnSeconds;
+      const l = ctx.rules.landing;
+      if (l) {
+        const k = landingShockMultiplier(u, ctx);
+        u.suppression = Math.min(1, u.suppression + l.suppression * k);
+        u.morale = Math.max(0, u.morale - l.moraleLoss * k);
+      }
+      events.push({ t: tEnd, unitId: u.id, type: "landed" });
+    }
+  }
+
+  function stepUnitMove(u: Unit, tEnd: number) {
     tChangeFront = tEnd;
     const dt = ctx.stepSeconds;
     // 艦艇は夜も昼と同じに動く(夜の海戦。夜間行動命令の決まりは陸のもの)

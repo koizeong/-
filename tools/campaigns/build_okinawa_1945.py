@@ -133,8 +133,8 @@ def division(fid, name, region, regiments, training, arrive=None, tanks=1, art=2
     return formation(fid, "us", name, region, us, arrive, **extra)
 
 
-def jp(fid, name, region, n, training="regular", strength=None, extra=()):
-    us = [unit(f"{fid}-{i + 1}", JP_INF, training, strength) for i in range(n)] + [unit(f"{fid}-{k}", t, training, s) for k, t, s in extra]
+def jp(fid, name, region, n, training="regular", strength=None, extra=(), toe=JP_INF):
+    us = [unit(f"{fid}-{i + 1}", toe, training, strength) for i in range(n)] + [unit(f"{fid}-{k}", t, training, s) for k, t, s in extra]
     return formation(fid, "jp", name, region, us)
 
 
@@ -172,7 +172,7 @@ FORMATIONS = [
     jp("jp-32a-hq", "第32軍の司令部と砲兵(首里)", "shuri", 1, "regular", 0.8, [("art1", JP_ART, None), ("art2", JP_ART, None), ("art3", JP_FIELD, None)]),
     jp("jp-24d", "第24師団", "kiyan", 3, "regular", 0.7),
     jp("jp-44imb", "独立混成第44旅団", "chinen", 2, "regular", 0.7, [("tk", JP_TK, 0.6)]),
-    jp("jp-naval", "海軍の沖縄方面根拠地隊(大田)", "oroku", 2, "green", 0.6),
+    jp("jp-naval", "海軍の沖縄方面根拠地隊(大田)", "oroku", 2, "green", 0.6, toe="jp-snlf-regt-1944"),  # 陸戦隊(特技の海兵)
     jp("jp-naha", "那覇の守備(船舶工兵・特設の部隊)", "naha", 1, "green", 0.5),
     jp("jp-yonabaru", "与那原の守備", "yonabaru", 1, "regular", 0.6),
     jp("jp-udo", "国頭支隊(宇土。本部半島・八重岳)", "motobu", 1, "regular", 0.8),

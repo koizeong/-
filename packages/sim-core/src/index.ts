@@ -4,6 +4,7 @@ export * from "./rulepack.js";
 export * from "./attrition.js";
 export * from "./breakthrough.js";
 export * from "./encirclement.js";
+export * from "./specialty.js";
 export * from "./facing.js";
 export * from "./frontage.js";
 export * from "./branch.js";

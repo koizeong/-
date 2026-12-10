@@ -634,6 +634,7 @@
     },
     "amphibious_infantry_regiment": {
       "name": "水陸両用歩兵連隊(汎用)",
+      "specialties": ["marine"],
       "branch": "infantry",
       "armorRatio": 0.1,
       "frontageM": 2000,
@@ -792,6 +793,7 @@
     },
     "amphibious_infantry_battalion": {
       "name": "水陸両用歩兵大隊(汎用)",
+      "specialties": ["marine"],
       "branch": "infantry",
       "armorRatio": 0,
       "frontageM": 700,

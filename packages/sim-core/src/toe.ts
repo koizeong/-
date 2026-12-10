@@ -100,6 +100,8 @@ export const ToeSchema = z.object({
    * 省略は0(点として扱う)
    */
   frontageM: z.number().min(0).default(0),
+  /** 特技(ルールパックの specialties の名前。海兵・陸戦隊 marine=水ぎわ、山岳部隊 mountain=山地。省略はなし) */
+  specialties: z.array(z.string().min(1)).optional(),
   /** 揚陸能力(川・海のセルを渡れる。陸上は車両と同じ扱い。省略は false) */
   amphibious: z.boolean().default(false),
   /**

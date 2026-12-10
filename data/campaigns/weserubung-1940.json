@@ -616,7 +616,7 @@
       "units": [
         {
           "id": "de-138-ir1",
-          "toe": "de-ir-1939",
+          "toe": "de-geb-jr-1939",
           "training": "veteran",
           "strength": 0.6
         }
@@ -630,7 +630,7 @@
       "units": [
         {
           "id": "de-dietl-ir1",
-          "toe": "de-ir-1939",
+          "toe": "de-geb-jr-1939",
           "training": "veteran",
           "strength": 0.7
         }
@@ -748,12 +748,12 @@
       "units": [
         {
           "id": "de-2geb-ir1",
-          "toe": "de-ir-1939",
+          "toe": "de-geb-jr-1939",
           "training": "veteran"
         },
         {
           "id": "de-2geb-ir2",
-          "toe": "de-ir-1939",
+          "toe": "de-geb-jr-1939",
           "training": "veteran"
         },
         {
@@ -1136,7 +1136,7 @@
       "units": [
         {
           "id": "fr-5dbca-1",
-          "toe": "fr-ir-1940",
+          "toe": "fr-dbca-1940",
           "training": "regular",
           "strength": 1.0
         }
@@ -1159,7 +1159,7 @@
       "units": [
         {
           "id": "fr-27dbca-1",
-          "toe": "fr-ir-1940",
+          "toe": "fr-dbca-1940",
           "training": "regular",
           "strength": 1.0
         }
@@ -1205,7 +1205,7 @@
       "units": [
         {
           "id": "pl-podhale-1",
-          "toe": "fr-ir-1940",
+          "toe": "fr-dbca-1940",
           "training": "regular",
           "strength": 1.0
         }

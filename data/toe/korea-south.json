@@ -430,7 +430,10 @@
         "modifiers": [
           "amphibious"
         ]
-      }
+      },
+      "specialties": [
+        "marine"
+      ]
     }
   }
 }

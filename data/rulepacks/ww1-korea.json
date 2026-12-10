@@ -232,6 +232,26 @@
       "durationMinutes": 15
     }
   },
+  "landing": {
+    "notes": "上陸の混乱(ユーザー判断 2026-12):海・大河・干潟から陸へ上がった部隊は制圧0.25・士気−0.03(仮置き。舟艇・装軌車から降りて隊を立て直す間の混乱。TODO(要裏取り):出典候補 FMFM の上陸の教範・タラワの戦闘報告)",
+    "suppression": 0.25,
+    "moraleLoss": 0.03
+  },
+  "specialties": {
+    "marine": {
+      "name": "海兵・陸戦隊",
+      "notes": "水ぎわに強い(ユーザー判断 2026-12):上陸の混乱0.4倍、上陸から1ターンの展開の時間0.5倍、干潟の速さ2倍。すべて仮置き TODO(要裏取り):出典候補 FMFM・海軍陸戦隊の教範",
+      "terrainSpeedMultiplier": { "tidal_flat": 2 },
+      "landingShockMultiplier": 0.4,
+      "landingDeployMultiplier": 0.5
+    },
+    "mountain": {
+      "name": "山岳部隊",
+      "notes": "山地に強い(ユーザー判断 2026-12):高地・山腹の速さ1.3倍、そこを動いたときの疲れ0.5倍(地形そのものの1.5倍と合わせて平地並み)。すべて仮置き TODO(要裏取り):出典候補 独の山岳猟兵の教範・米第10山岳師団の記録",
+      "terrainSpeedMultiplier": { "hill": 1.3, "fortified_slope": 1.3 },
+      "terrainFatigueMultiplier": { "hill": 0.5, "fortified_slope": 0.5 }
+    }
+  },
   "supply": {
     "outOfAmmoFirepowerMultiplier": 0.2,
     "outOfStockMoraleLossPerMin": 0.002,
@@ -350,6 +370,7 @@
       "entrenchmentCap": 2,
       "speedMultiplier": 0.7,
       "vehicleSpeedMultiplier": 0.5,
+      "moveFatigueMultiplier": 1.5,
       "concealment": 0.9,
       "ambushCover": 0.8,
       "elevationM": 40,
@@ -386,6 +407,7 @@
       "entrenchmentCap": 3,
       "speedMultiplier": 0.4,
       "vehicleSpeedMultiplier": 0.1,
+      "moveFatigueMultiplier": 1.5,
       "concealment": 0.4,
       "ambushCover": 0.5,
       "elevationM": 40,

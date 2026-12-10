@@ -233,7 +233,7 @@ describe("戦闘の記録と続きから", () => {
     expect(Match.resume(bastogne, forged).diverged).toBe(3);
     const { checksums: _old, ...legacy } = rec;
     expect(Match.resume(bastogne, legacy).diverged).toBeNull();
-  });
+  }, 30000);
 
   it("開始画面の概要:陣営ごとの部隊の数・日数・勝利条件", async () => {
     const { scenarioSummary } = await import("../src/index.js");

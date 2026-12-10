@@ -47,6 +47,8 @@ export const TerrainRulesSchema = z.object({
   vehicleSpeedMultiplier: z.number().min(0).optional(),
   /** 揚陸能力のある編成の移動速度への倍率(川・海を渡る)。省略は車両と同じ */
   amphibiousSpeedMultiplier: z.number().min(0).optional(),
+  /** この地形を動いたときの疲れのたまり方の倍率(省略は1。高地・山腹は大きい) */
+  moveFatigueMultiplier: z.number().positive().default(1),
   /** 艦船が入れる(海)。艦砲射撃は、この地形から一定距離以内に届く(省略は false) */
   navigable: z.boolean().default(false),
   /** 艦艇(編制表の naval)の移動速度への倍率。省略は navigable なら1・そうでなければ0(艦艇は入れない) */
@@ -1794,6 +1796,27 @@ export const RulePackSchema = z
         damageTakenIncrease: z.number().min(0),
       })
       .optional(),
+    /**
+     * 上陸の混乱(省略はなし)。徒歩では入れない水(海・大河・干潟)から陸へ上がった部隊は、制圧 suppression を受け、士気を moraleLoss 失う
+     */
+    landing: z.object({ suppression: z.number().min(0).max(1), moraleLoss: z.number().min(0).max(1) }).optional(),
+    /**
+     * 部隊の特技(編制表の specialties。ユーザー判断 2026-12):terrainSpeedMultiplier=その地形での速さの倍率、
+     * terrainFatigueMultiplier=その地形を動いたときの疲れの倍率、landingShockMultiplier=上陸の混乱の倍率、
+     * landingDeployMultiplier=上陸から1ターンの間の展開の時間の倍率
+     */
+    specialties: z
+      .record(
+        z.string(),
+        z.object({
+          name: z.string().min(1),
+          terrainSpeedMultiplier: z.record(z.string(), z.number().positive()).default({}),
+          terrainFatigueMultiplier: z.record(z.string(), z.number().positive()).default({}),
+          landingShockMultiplier: z.number().min(0).default(1),
+          landingDeployMultiplier: z.number().positive().max(1).default(1),
+        }),
+      )
+      .default({}),
     supply: SupplyRulesSchema,
     morale: MoraleRulesSchema,
     weather: WeatherRulesSchema,

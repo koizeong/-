@@ -775,13 +775,13 @@
       "units": [
         {
           "id": "jp-naval-1",
-          "toe": "jp-inf-regt-1944",
+          "toe": "jp-snlf-regt-1944",
           "training": "green",
           "strength": 0.6
         },
         {
           "id": "jp-naval-2",
-          "toe": "jp-inf-regt-1944",
+          "toe": "jp-snlf-regt-1944",
           "training": "green",
           "strength": 0.6
         }

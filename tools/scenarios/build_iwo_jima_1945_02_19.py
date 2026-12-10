@@ -203,7 +203,7 @@ units = [
 JP = [
     # ======== 日本 摺鉢山地区隊(厚地大佐):独立歩兵第312大隊・海軍部隊・独立速射砲第10大隊・砲台(摺鉢山のシナリオと同じ) ========
     unit("jp-312", "jp", "jp_infantry_battalion_1944", P["base_n"], 0, stance="defense", name="独立歩兵第312大隊"),
-    unit("jp-suri-navy", "jp", "jp_infantry_battalion_1944", S.offset(P["summit"], 0, 200), 0, strength=0.6, stance="defense", training="green", name="摺鉢山の海軍部隊"),
+    unit("jp-suri-navy", "jp", "jp_snlf_battalion_1944", S.offset(P["summit"], 0, 200), 0, strength=0.6, stance="defense", training="green", name="摺鉢山の海軍部隊"),
     unit("jp-10at", "jp", "jp_antitank_battalion_1944", S.offset(P["base_n"], 200, -150), 45, name="独立速射砲第10大隊"),
     unit("jp-suri-guns", "jp", "artillery_battalion", P["summit"], 45, strength=0.4, name="摺鉢山の砲台(艦砲射撃の後の残り)"),
     # ======== 日本 混成第2旅団(千田少将):独立歩兵第309〜311大隊ほか。南の飛行場の周り〜東の岸(第4海兵師団の正面)。受け持ちは TODO(要裏取り) ========
@@ -222,8 +222,8 @@ JP = [
     # ======== 日本 師団の直轄と海軍(栗林中将・市丸少将):砲兵・迫撃砲・噴進砲・海軍の陸戦隊。北部の洞窟 ========
     unit("jp-109-arty", "jp", "artillery_battalion", S.offset(P["motoyama"], 0, 300), 180, name="第109師団砲兵"),
     unit("jp-109-mortar", "jp", "artillery_battalion", S.offset(P["hill382"], -300, 400), 200, strength=0.7, name="迫撃砲大隊(師団直轄)"),
-    unit("jp-navy-a", "jp", "jp_infantry_battalion_1944", S.offset(P["airfield3"], 200, 300), 180, training="green", strength=0.8, name="海軍 南方空・警備隊(元山)"),
-    unit("jp-navy-b", "jp", "jp_infantry_battalion_1944", S.offset(P["kitano"], 0, -300), 180, training="green", strength=0.8, name="海軍 陸戦隊(北部)"),
+    unit("jp-navy-a", "jp", "jp_snlf_battalion_1944", S.offset(P["airfield3"], 200, 300), 180, training="green", strength=0.8, name="海軍 南方空・警備隊(元山)"),
+    unit("jp-navy-b", "jp", "jp_snlf_battalion_1944", S.offset(P["kitano"], 0, -300), 180, training="green", strength=0.8, name="海軍 陸戦隊(北部)"),
     unit("jp-109-at", "jp", "jp_antitank_battalion_1944", S.offset(P["airfield3"], 300, -200), 180, name="独立速射砲大隊(師団直轄)"),
     unit("jp-109-rocket", "jp", "artillery_battalion", S.offset(P["airfield3"], -200, 0), 180, strength=0.5, name="噴進砲中隊"),
     unit("jp-navy-guns", "jp", "artillery_battalion", S.offset(P["higashi"], 0, -200), 200, strength=0.5, name="海軍の砲台(東)"),

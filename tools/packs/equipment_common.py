@@ -251,7 +251,7 @@ class Pack:
         t = GEN_T[toe_id]
         return sum(e["count"] * r["count"] * GEN_W[r["weapon"]]["ammoPerMin"] for e in t["elements"] for r in e["weapons"] if not GEN_W[r["weapon"]]["indirect"])
 
-    def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None, amphibious=False):
+    def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None, amphibious=False, specialties=None):
         """汎用の編制表(base)の兵科・正面幅・燃料を写し、弾薬の積載は直接射撃の弾薬の消費の比で合わせる(撃ち続けられる時間をそろえる)"""
         g = GEN_T[base]
         sup = dict(g["supply"])
@@ -267,6 +267,9 @@ class Pack:
         t["symbol"] = sym
         if attachable is not None:
             t["attachable"] = attachable
+        if specialties:
+            # 特技(ルールパックの specialties。海兵・陸戦隊 marine、山岳部隊 mountain)
+            t["specialties"] = list(specialties)
         self.T[tid] = t
 
     def support(self, tid, trains=None, recon=None):

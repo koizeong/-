@@ -20,7 +20,7 @@ Derry『The Campaign in Norway』(英公刊戦史)、Hovland『Norges forsvar 19
 
 1段階は4日(4月9日を1日目として16段階で6月10日まで)。部隊の単位は、独軍は連隊、連合軍は大隊(仏・ポーランドは半旅団・旅団を連隊1つ)。
 陣営は独軍(de)と連合軍(al。ノルウェー・英・仏・ポーランド)。編制表は国ごとの実数の編制表(de・uk・fr・no)。
-山岳猟兵連隊の編制表はないので、1939年の歩兵連隊で代える(TODO(要裏取り):山岳猟兵連隊の編成)。
+山岳猟兵連隊は山岳猟兵連隊の編制表(1939年の歩兵連隊の写しに特技の山岳。TODO(要裏取り):山岳猟兵連隊の編成)。仏の山岳猟兵半旅団・ポトハレ山岳旅団も山岳猟兵半旅団の編制表。
 """
 
 import json
@@ -170,9 +170,9 @@ def formation(fid: str, side: str, name: str, region: str, units: list, arrive: 
     return f
 
 
-def german(fid, name, region, regiments, artillery=1, tanks=0, arrive=None, training=None, strength=None, **extra):
-    """独軍の師団・戦闘団:歩兵連隊(山岳猟兵連隊も1939年の歩兵連隊で代える)・砲兵大隊・戦車大隊"""
-    us = [unit(f"{fid}-ir{i + 1}", "de-ir-1939", training, strength) for i in range(regiments)]
+def german(fid, name, region, regiments, artillery=1, tanks=0, arrive=None, training=None, strength=None, mountain=False, **extra):
+    """独軍の師団・戦闘団:歩兵連隊(mountain なら山岳猟兵連隊=特技の山岳)・砲兵大隊・戦車大隊"""
+    us = [unit(f"{fid}-ir{i + 1}", "de-geb-jr-1939" if mountain else "de-ir-1939", training, strength) for i in range(regiments)]
     us += [unit(f"{fid}-art{i + 1}", "de-art-abt-lefh18", training) for i in range(artillery)]
     us += [unit(f"{fid}-pz{i + 1}", "de-pz-abt-1940", training, 0.5) for i in range(tanks)]
     return formation(fid, "de", name, region, us, arrive, **extra)
@@ -197,9 +197,9 @@ def british(fid, name, region, battalions, arrive, via, training=None, landing=F
     return formation(fid, "al", name, region, us, arrive, via=via, **({"landing": True} if landing else {}), **({"withdraw": withdraw} if withdraw else {}))
 
 
-def french(fid, name, region, strength, arrive, via, training=None, withdraw=None):
-    """仏・ポーランドの半旅団・旅団:1940年の歩兵連隊1つ(大隊の数を戦力で合わせる)"""
-    return formation(fid, "al", name, region, [unit(f"{fid}-1", "fr-ir-1940", training, strength)], arrive, via=via, **({"withdraw": withdraw} if withdraw else {}))
+def french(fid, name, region, strength, arrive, via, training=None, withdraw=None, mountain=False):
+    """仏・ポーランドの半旅団・旅団:1940年の歩兵連隊1つ(大隊の数を戦力で合わせる。mountain なら山岳猟兵半旅団=特技の山岳)"""
+    return formation(fid, "al", name, region, [unit(f"{fid}-1", "fr-dbca-1940" if mountain else "fr-ir-1940", training, strength)], arrive, via=via, **({"withdraw": withdraw} if withdraw else {}))
 
 
 def fleet(fid, side, name, region, ships, air=None, arrive=None, training=None):
@@ -221,9 +221,9 @@ FORMATIONS = [
     # 第69歩兵師団の第159歩兵連隊:ベルゲン(ケルン・ケーニヒスベルクで運ばれた)
     german("de-69", "第69歩兵師団(ベルゲン)", "bergen", 1, artillery=0, strength=0.8),
     # 第3山岳師団の第138山岳猟兵連隊:トロンハイム(ヒッパーと駆逐艦4で運ばれた。約1,700人)
-    german("de-138", "第138山岳猟兵連隊(トロンハイム)", "trondheim", 1, artillery=0, training="veteran", strength=0.6),
+    german("de-138", "第138山岳猟兵連隊(トロンハイム)", "trondheim", 1, artillery=0, mountain=True, training="veteran", strength=0.6),
     # 第3山岳師団の第139山岳猟兵連隊(ディートル):ナルヴィク(駆逐艦10で約2,000人)。のちに沈んだ駆逐艦の乗員約2,600人が加わった
-    german("de-dietl", "ディートル部隊(第139山岳猟兵連隊)", "narvik", 1, artillery=0, training="veteran", strength=0.7),
+    german("de-dietl", "ディートル部隊(第139山岳猟兵連隊)", "narvik", 1, artillery=0, mountain=True, training="veteran", strength=0.7),
     formation("de-navy", "de", "駆逐艦の乗員の大隊(ナルヴィク)", "bjornfjell", [unit("de-navy-1", "de-ir-bn-1939", "green", 0.8)]),
     # 後から来た師団(海と空で):第196歩兵師団 4月中旬、第181歩兵師団 4月下旬(トロンハイムへ空輸も)、第214歩兵師団(南西)、
     # 第2山岳師団 5月初め(トロンハイムからナルヴィクの救援へ北上)、第40特別戦車大隊(I号・II号・NbFz。4月中旬)
@@ -232,7 +232,7 @@ FORMATIONS = [
     german("de-181", "第181歩兵師団", "oslo", 2, arrive=date(1940, 4, 21)),
     german("de-214", "第214歩兵師団", "kristiansand", 2, arrive=date(1940, 4, 17), via="sea-skagerrak"),
     german("de-pz40", "第40特別戦車大隊", "oslo", 0, artillery=0, tanks=1, arrive=date(1940, 4, 17)),
-    german("de-2geb", "第2山岳師団", "oslo", 2, arrive=date(1940, 5, 1), training="veteran"),
+    german("de-2geb", "第2山岳師団", "oslo", 2, mountain=True, arrive=date(1940, 5, 1), training="veteran"),
     # ===== 連合軍(陸)=====
     # ノルウェー軍:6個師団。4月9日に動員を始めたが、多くの動員所を独軍に押さえられ、大隊は定数に届かなかった。
     # 大隊の数・置き場所は TODO(要裏取り:Hovland)。第6師団(フライシャー。北ノルウェー)は冬の訓練を積み、比べてよく戦った
@@ -252,10 +252,10 @@ FORMATIONS = [
     british("uk-15", "第15旅団", "andalsnes", ["a", "b", "c"], date(1940, 4, 23), "sea-norwegian", training="regular", withdraw=SOUTH_EXIT),
     # 仏:第5山岳猟兵半旅団(ナムソス 4月19日)、第27山岳猟兵半旅団(ハーシュタ 4月28日)、第13外人部隊半旅団(5月6日)、
     # ポーランド:独立ポトハレ山岳旅団(5月9日)。戦力は連隊1つに対する大隊の数の比(仮置き)
-    french("fr-5dbca", "第5山岳猟兵半旅団", "namsos", 1.0, date(1940, 4, 19), "sea-norwegian", training="regular", withdraw=SOUTH_EXIT),
-    french("fr-27dbca", "第27山岳猟兵半旅団", "harstad", 1.0, date(1940, 4, 28), "sea-andfjord", training="regular", withdraw=NORTH_EXIT),
+    french("fr-5dbca", "第5山岳猟兵半旅団", "namsos", 1.0, date(1940, 4, 19), "sea-norwegian", training="regular", withdraw=SOUTH_EXIT, mountain=True),
+    french("fr-27dbca", "第27山岳猟兵半旅団", "harstad", 1.0, date(1940, 4, 28), "sea-andfjord", training="regular", withdraw=NORTH_EXIT, mountain=True),
     french("fr-13dble", "第13外人部隊半旅団", "harstad", 0.67, date(1940, 5, 6), "sea-andfjord", training="veteran", withdraw=NORTH_EXIT),
-    french("pl-podhale", "独立ポトハレ山岳旅団(ポーランド)", "harstad", 1.0, date(1940, 5, 9), "sea-andfjord", training="regular", withdraw=NORTH_EXIT),
+    french("pl-podhale", "独立ポトハレ山岳旅団(ポーランド)", "harstad", 1.0, date(1940, 5, 9), "sea-andfjord", training="regular", withdraw=NORTH_EXIT, mountain=True),
     # ===== 艦隊 =====
     # 独:第1群(ナルヴィク):駆逐艦10(ボンテ代将)。1936型5(Z17〜Z19・Z21・Z22)と1934A型5(Z2・Z9・Z11〜Z13)。
     # 4月10日の第一次ナルヴィク海戦で2隻を失い、残りは13日の第二次海戦で全滅した。燃料の補給が遅れて港に留まった
