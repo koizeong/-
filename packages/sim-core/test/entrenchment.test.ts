@@ -48,6 +48,18 @@ describe("陣地構築", () => {
     expect(unitOf(forest, "a").entrenchment).toBe(2);
   });
 
+  it("工兵は陣地を速く築き、上限が1高い(森林で3。野戦の上限3は超えない)", () => {
+    const H = rules.entrenchment.hoursToLevel!;
+    const turnsFor = (h: number) => Math.ceil((h * 3600) / ctx.turnSeconds);
+    const levelAfter = (branch: string, turns: number, at = FOREST) => unitOf(run(state(inf("a", at.x, at.y, { formation: "deployed", branch, ...(branch === "engineer" ? { toe: "engineer_battalion" } : {}) })), turns), "a").entrenchment;
+    // 2段目に要る時間の半分で、工兵は2段に届き、歩兵は届かない
+    const half = Math.ceil(turnsFor(H[1]!) / 2);
+    expect(levelAfter("engineer", half)).toBe(2);
+    expect(levelAfter("infantry", half)).toBeLessThan(2);
+    expect(levelAfter("engineer", FULL)).toBe(3);
+    expect(levelAfter("engineer", FULL, TOWN)).toBe(3);
+  });
+
   it("機甲・戦車駆逐は上限が1低い", () => {
     for (const branch of ["armor", "tank_destroyer"]) {
       const s = run(state(inf("t", TOWN.x, TOWN.y, { formation: "deployed", branch })), FULL);

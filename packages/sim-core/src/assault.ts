@@ -55,7 +55,9 @@ export function resolveAssaults(
     const hold = holdingPower(zone, u.pos, ctx, u);
     // 固い陣地ほど、追い出すのに要る力の比が上がる
     const dugK = a.entrenchmentRatioMultiplier?.[target.entrenchment - ctx.rules.entrenchment.minLevel] ?? 1;
-    const ratio = hold <= 0 ? Infinity : breakthroughPower(u, ctx) / hold;
+    // 陣地にいる相手には、陣地を崩す技能のある兵科(工兵)の力が上がる
+    const sapper = target.entrenchment > ctx.rules.entrenchment.minLevel ? (ctx.branches.branches[u.branch]?.fortifiedAssaultMultiplier ?? 1) : 1;
+    const ratio = hold <= 0 ? Infinity : (breakthroughPower(u, ctx) * sapper) / hold;
     let standChance: number | undefined;
     let success: boolean;
     if (a.shock && rng) {

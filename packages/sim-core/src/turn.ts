@@ -2393,7 +2393,7 @@ export function resolveTurn(
     // 並行移動・小さな向きの直しだけなら、陣地はそのまま(このターンは築き進めない)
     const held = u.formation === "deployed" && startedDeployed.get(u.id) === true && !moved.has(u.id) && !shifted.has(u.id);
     const ent = ctx.rules.entrenchment;
-    if (held) u.dugInSeconds += ctx.turnSeconds;
+    if (held) u.dugInSeconds += ctx.turnSeconds * (ctx.branches.branches[u.branch]?.entrenchmentRateMultiplier ?? 1);
     else if (moved.has(u.id) || u.formation !== "deployed") u.dugInSeconds = 0;
     const byTime = ent.hoursToLevel ? ent.minLevel + ent.hoursToLevel.filter((h) => u.dugInSeconds >= h * 3600).length : u.entrenchment + 1;
     // 開始時から築いてあった陣地は、動かない限り保つ

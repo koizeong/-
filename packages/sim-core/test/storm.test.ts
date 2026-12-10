@@ -87,6 +87,25 @@ describe("肉薄(陣地の奪い合い)", () => {
     expect(run(hard, 3)).toBe(false);
   });
 
+  it("工兵は陣地にいる敵への肉薄で力の比が上がる(兵科の fortifiedAssaultMultiplier)。陣地のない敵には変わらない", () => {
+    const eng = wideCtx.branches.branches["engineer"]!;
+    expect(eng.fortifiedAssaultMultiplier).toBeGreaterThan(1);
+    // 陣地3には力の比100倍が要るルールで、工兵の倍率だけを大きくして差を確かめる
+    const base = { ...ctx.rules.combat, assault: { ...ASSAULT, entrenchmentRatioMultiplier: [1, 1, 1, 100] } };
+    const c: SimContext = { ...ctx, rules: { ...ctx.rules, combat: base }, branches: { ...ctx.branches, branches: { ...ctx.branches.branches, engineer: { ...eng, fortifiedAssaultMultiplier: 1000 } } } };
+    const run = (branch: string, dEntrench: number) => {
+      const s = state(
+        inf("d", 3000, 3000, { toe: "infantry_battalion", formation: "deployed", facing: 90, entrenchment: dEntrench }),
+        ger("a", 3150, 3000, { toe: branch === "engineer" ? "engineer_battalion" : "infantry_battalion", branch, formation: "deployed", facing: 270, stance: "attack" }),
+      );
+      unitOf(s, "d").suppression = 1;
+      const r = resolveTurn(s, [], c);
+      return (r.events.find((e) => e.unitId === "a" && e.type === "assault") as { success?: boolean } | undefined)?.success;
+    };
+    expect(run("infantry", 3)).toBe(false);
+    expect(run("engineer", 3)).toBe(true);
+  });
+
   it("1ターンに1部隊1回だけ", () => {
     const x = storm({ aStrength: 0.15, dSuppression: 0.6, dEntrench: 3 });
     expect(x.r.events.filter((e) => e.unitId === "a" && e.type === "assault")).toHaveLength(1);

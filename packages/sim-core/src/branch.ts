@@ -28,6 +28,10 @@ export const BranchSchema = z.object({
    * 縦隊から展開しきるまでの時間の、ルールパックの長さ(1ターン)への倍率(省略は1)。自走砲兵のように、車上の砲をすぐ撃てる兵科は小さくする
    */
   deployMultiplier: z.number().positive().max(1).default(1),
+  /** 陣地を築く速さの倍率(省略は1。工兵は道具と技能で速い。動かずにいた時間にこれを掛けて段を決める) */
+  entrenchmentRateMultiplier: z.number().positive().default(1),
+  /** 陣地(1段以上)にいる敵への肉薄で、力の比に掛ける倍率(省略は1。工兵は爆薬・火炎放射器で陣地を崩す) */
+  fortifiedAssaultMultiplier: z.number().positive().default(1),
   /** 弾着観測をするときの試射の長さの倍率(省略は1。偵察は速い。docs/research/observed-fire.md) */
   fireObserverMultiplier: z.number().positive().default(1),
   /** 地図に描く兵科記号(NATO式の枠の中の印)。省略は infantry */
