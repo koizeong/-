@@ -139,6 +139,9 @@ function burst(g: CanvasRenderingContext2D, x: number, y: number, r: number, see
   }
 }
 
+/** 命中の印(hitfx.ts)が大きな文字で出す出来事 */
+const BIG_MARKED = new Set(["destroyed", "routed", "surrendered", "overrun"]);
+
 /** 地図に重ねて出す出来事の短い文字(再生中) */
 const EVENT_POPUPS: Partial<Record<string, string>> = {
   contact: "接敵",
@@ -1827,7 +1830,8 @@ export function MapView({ game }: { game: Game }) {
           g.strokeRect(p.x - bw / 2 - 4, p.y - bh / 2 - 4, bw + 8, bh + 8);
         }
         // 出来事を短い文字で浮かべる(ゲーム内で10分間)
-        const ev = [...rp.events].reverse().find((e) => e.unitId === u.id && EVENT_POPUPS[e.type] && replayT - e.t >= 0 && replayT - e.t < 600);
+        // 壊滅・潰走・投降・蹂躙は命中の印の大きな文字(hitfx.ts)で出すので、ここでは出さない
+        const ev = [...rp.events].reverse().find((e) => e.unitId === u.id && EVENT_POPUPS[e.type] && !BIG_MARKED.has(e.type) && replayT - e.t >= 0 && replayT - e.t < 600);
         if (ev) {
           const label = EVENT_POPUPS[ev.type]!;
           const rise = ((replayT - ev.t) / 600) * 14;

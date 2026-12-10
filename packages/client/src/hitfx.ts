@@ -5,7 +5,7 @@ import { bombMs, h01, type AirShow, type DrawCtx } from "./flavor.js";
  * 陸・空の戦いの命中の演出(海戦の「命中」と同じ見せ方。ルールには関わらない)。
  * 霧を通した再生の命中の印 `SideReplay.hitMarks` から:
  * - 敵に当たった(自軍の戦果):橙の炸裂と黄の文字「命中!」「有効弾!」「大損害!」、撃破・潰走・投降・蹂躙は大きな文字と爆発
- * - 自軍が受けた:赤い炸裂と「被弾 −n%」(撃破などの文字は部隊の上の札が出すので、ここでは炸裂だけ)
+ * - 自軍が受けた:赤い炸裂と「被弾 −n%」、壊滅・潰走・投降・蹂躙は赤い大きな文字と爆発
  * 長さはターンの長さに合わせる(陸の1時間のターンも、ナポレオン戦争の15分のターンも、再生の画面では同じくらいの間だけ見える)
  */
 
@@ -20,6 +20,13 @@ const BIG_OUT: Record<Exclude<ReplayHitMark["kind"], "hit">, string> = {
   overrun: "蹂躙!",
 };
 
+const BIG_IN: Record<Exclude<ReplayHitMark["kind"], "hit">, string> = {
+  destroyed: "壊滅!",
+  routed: "潰走!",
+  surrendered: "投降!",
+  overrun: "蹂躙された!",
+};
+
 /** 敵に与えた損害の文字(戦力の割合で3段階) */
 export function hitLabel(m: ReplayHitMark): string {
   // 盤上の航空隊:撃ち落とした・落とされた
@@ -27,6 +34,7 @@ export function hitLabel(m: ReplayHitMark): string {
     if (m.dir === "in") return m.kind === "hit" ? `被撃墜 −${Math.max(1, Math.round((m.loss ?? 0) * 100))}%` : "全機喪失";
     return m.kind === "hit" ? "撃墜!" : "全機撃墜!";
   }
+  if (m.dir === "in" && m.kind !== "hit") return BIG_IN[m.kind];
   if (m.dir === "in") return `被弾 −${Math.max(1, Math.round((m.loss ?? 0) * 100))}%`;
   if (m.kind !== "hit") return BIG_OUT[m.kind];
   const loss = m.loss ?? 0;
@@ -89,7 +97,7 @@ export function drawHitMark(d: DrawCtx, m: ReplayHitMark, k: number, n: number) 
       g.beginPath();
       g.arc(x, y, 8 + 34 * k, 0, Math.PI * 2);
       g.stroke();
-      if ((out || m.air) && k < 0.85) outline(g, hitLabel(m), x + 12, y - 26 - 18 * k, 20, out ? "#ffe066" : "#ff6b6b");
+      if (k < 0.85) outline(g, hitLabel(m), x + 12, y - 26 - 18 * k, 20, out ? "#ffe066" : "#ff6b6b");
       return;
     }
     // 命中:炸裂(損害が大きいほど大きく)と、浮かぶ文字
