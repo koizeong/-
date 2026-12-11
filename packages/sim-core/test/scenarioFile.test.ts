@@ -19,7 +19,8 @@ describe("シナリオファイル", () => {
       expect(s.units.length).toBeGreaterThan(0);
       expect(() => resolveTurn(s, [], r.value.ctx)).not.toThrow();
     }
-  }, 30000);
+    // 同梱のシナリオが増えて1人で約26秒かかる。全パッケージを並べて走らせると30秒を超えるので余裕を取る
+  }, 120000);
 
   it("兵科は編制表から決まり、姿勢は既定値になる", () => {
     const r = buildScenario(base(), packs);

@@ -228,6 +228,16 @@ PROKHOROVKA = [
     c("bakharov", "バハロフ", "su", ["aggressive"], formation="su-18tc", note="第18戦車軍団長。プショール川沿いの北半分を進んだ"),
     c("hausser", "パウル・ハウサー", "de", ["aggressive", "tenacious"], formation="de-iiss", note="第2SS装甲軍団長"),
 ]
+KHARKOV43 = [
+    c("hausser", "パウル・ハウサー", "de", ["aggressive", "tenacious"], formation="de-ssk", note="SS装甲軍団長。ヒトラーの死守の命令に反して2月にハリコフを捨て、3月に取り返した"),
+    c("dietrich", "ヨーゼフ・ディートリヒ", "de", ["aggressive", "inspiring"], formation="de-lah", note="ライプシュタンダルテの師団長"),
+    c("rybalko", "パーヴェル・ルイバルコ", "su", ["tenacious", "mobile"], formation="su-3ta", note="第3戦車軍司令官"),
+]
+KORSUN = [
+    c("stemmermann", "ヴィルヘルム・シュテンマーマン", "de", ["tenacious", "inspiring"], formation="de-stemmermann", note="包囲された集団の長。脱出の後衛とともに戦死した"),
+    c("breith", "ヘルマン・ブライト", "de", ["aggressive", "mobile"], formation="de-iiipk", note="第3装甲軍団長。救援の攻撃を率いた"),
+    c("rotmistrov", "パーヴェル・ロトミストロフ", "su", ["aggressive", "reckless"], formation="su-5gta", note="第5親衛戦車軍司令官"),
+]
 PONYRI = [
     c("harpe", "ヨーゼフ・ハルペ", "de", ["methodical", "aggressive"], formation="de-xli", note="第41装甲軍団長。ポヌイリへ攻め寄せた"),
     c("yenshin", "ミハイル・エンシン", "su", ["tenacious", "inspiring"], rank="少将", formation="su-307", note="第307狙撃兵師団長。ポヌイリを守り抜いた"),
@@ -383,6 +393,8 @@ TABLE = {
     "kursk-south-1943-07-05": KURSK_SOUTH,
     "prokhorovka-1943-07-12": PROKHOROVKA,
     "ponyri-1943-07-07": PONYRI,
+    "kharkov-1943-03-11": KHARKOV43,
+    "korsun-1944-02-16": KORSUN,
     "dubno-1941-06-26": DUBNO,
     "sedan-1940-05-13": SEDAN,
     "gazala-1942-05-27": GAZALA,

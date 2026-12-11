@@ -1,0 +1,833 @@
+{
+  "id": "kharkov-1943-03-11",
+  "name": "第三次ハリコフ 市街戦 1943年3月11〜13日(v0・概略図)",
+  "description": "マンシュタインの反撃の終わり。SS装甲軍団のライプシュタンダルテが北から、ダス・ライヒが西からハリコフの市街へ入り、第3戦車軍の残りと市の守備隊が街区ごとに守る。独軍はジェルジンスキー広場と南駅を取れば勝ち、ソ連軍は市の中心を3日守れば勝ち。",
+  "notes": "v0。市街の広がり・道路・高地・森は概略で、史実の地形ではない(ロパン川・ハリコフ川は入れていない)。部隊は国ごとの実数の編制表(定数)に戦力の割合を掛けた仮置き。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/kharkov-1943-03.md。作り直しは tools/scenarios/build_kharkov_1943_03_11.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "de",
+      "su"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "de",
+      "su"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    },
+    {
+      "id": "su",
+      "name": "ソ連軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1943-03-11"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "H": "hill",
+      "F": "forest"
+    },
+    "rows": [
+      "HHH........HHHH...........................................TTTTTTTTTTTTTTTTTTTTTT",
+      "HHF.......HHHHH...........................................TTTTTTTTTTTTTTTTTTTTTT",
+      "FFFF......HHHHH...........................................TTTTTTTTTTTTTTTTTTTTTT",
+      "FFFF......HHHHH...........................................TTTTTTTTTTTTTTTTTTTTTT",
+      "FFF.......HHHHH...........................................TTTTTTTTTTTTTTTTTTTTTT",
+      "FF........HHHHH...........................................TTTTTTTTTTTTTTTTTTTTTT",
+      "..........HHHH............................................TTTTTTTTTTTTTTTTTTTTTT",
+      "...........HHH......................H.....................TTTTTTTTTTTTTTTTTTTTTT",
+      "...........HHH....................HHHH....................TTTTTTTTTTTTTTTTTTTTTT",
+      "...........HHH....................HHHH....................TTTTTTTTTTTTTTTTTTTTTT",
+      "...........HH......................HHH....................TTTTTTTTTTTTTTTTTTTTTT",
+      "............H.............................................TTTTTTTTTTTTTTTTTTTTTT",
+      "..........................................................TTTTTTTTTTTTTTTTTTTTTT",
+      "................................................FFF.......TTTTTTTTTTTTTTTTTTTTTT",
+      "................................................FFFF......TTTTTTTTTTTTTTTTTTTTTT",
+      "..............................................FFFFFF......TTTTTTTTTTTTTTTTTTTTTT",
+      "..............................................FFFFFF......TTTTTTTTTTTTTTTTTTTTTT",
+      "...............................................FFFFF......TTTTTTTTTTTTTTTTTTTTTT",
+      "...............................................FFFF.............................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "...................................FFF..........................................",
+      "...................................FFF..........................................",
+      "...................................FFF..........................................",
+      "...................................FFF..........................................",
+      "..................................FFFF......................F..HH...............",
+      "..................................FFFF......................F..HHHH.............",
+      "..................................FFFF......................F...HHHH............",
+      "..................................FFFF..........................HHHHHHHHHH......",
+      "..................................FFFF............................HHHHHHHHH.....",
+      "H..................................FF...............................HHHHHHH.....",
+      "HH...................................................................HHHHHH.....",
+      "HHH.............HHH................HH................................HHHHHHH....",
+      "HHHF...........HHHHHH.............HHHH...............................HHHHHHH....",
+      "HHHF...........HHHHHHH............HHHHH..............................HHHHHHH....",
+      "HHHF...........HHHHHH.............HHHH...............................HHHHHH.....",
+      "HHF.............HHHH...............HHH...............................HHHHHH.....",
+      "FF.................................FF.................................HHHHH.....",
+      "......HH...........................FFF................................HHHH......",
+      "......HH...........................FFF..................................H.......",
+      "......H............................FFF..........................................",
+      "................................................................................",
+      "................................................................................",
+      "....................................................HHH.........................",
+      "..............................................HHHHHHHHHHH.......................",
+      ".............................................HHHHHHHHHHHH.......................",
+      ".............................................HHHHHHHHHHHH.......................",
+      ".............................................HHHHHHHHHHHH.......................",
+      "..............................................HHHHHHHHHHH.......................",
+      "...............................................FFF.HHHHHH.......................",
+      ".....................................................HHH........................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "..................................FFFFF.........................................",
+      "................................FFFFFFFFF.......................................",
+      "...............................FFFFFFFFFFF......................................",
+      "...............................FFFFFFFFFFF......................................"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "center": {
+        "x": 19625,
+        "y": 15125
+      },
+      "station": {
+        "x": 17625,
+        "y": 14625
+      },
+      "tractor": {
+        "x": 19875,
+        "y": 11625
+      },
+      "north": {
+        "x": 19875,
+        "y": 15875
+      },
+      "west": {
+        "x": 13625,
+        "y": 14125
+      },
+      "n_edge": {
+        "x": 19875,
+        "y": 15875
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 14125
+      },
+      "e_edge": {
+        "x": 19875,
+        "y": 13625
+      },
+      "se_edge": {
+        "x": 19875,
+        "y": 125
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "north",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "north",
+        "to": "center",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "w_edge",
+        "to": "west",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "west",
+        "to": "station",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "station",
+        "to": "center",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "center",
+        "to": "tractor",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tractor",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "station",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "west",
+        "to": "north",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 35,
+    "objectives": [
+      {
+        "id": "center",
+        "name": "ジェルジンスキー広場",
+        "x": 19625,
+        "y": 15125,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "su"
+      },
+      {
+        "id": "station",
+        "name": "南駅",
+        "x": 17625,
+        "y": 14625,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "su"
+      },
+      {
+        "id": "tractor",
+        "name": "トラクター工場",
+        "x": 19875,
+        "y": 11625,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "su"
+      },
+      {
+        "id": "north",
+        "name": "北の郊外",
+        "x": 19875,
+        "y": 15875,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "su"
+      },
+      {
+        "id": "west",
+        "name": "西の郊外",
+        "x": 13625,
+        "y": 14125,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "su"
+      }
+    ],
+    "victory": {
+      "de": {
+        "decisive": {
+          "required": [
+            "center",
+            "station",
+            "tractor"
+          ]
+        },
+        "limited": {
+          "required": [
+            "center"
+          ],
+          "minWeight": 5
+        },
+        "urgency": 0.7
+      },
+      "su": {
+        "decisive": {
+          "required": [
+            "center",
+            "station"
+          ],
+          "minWeight": 7
+        },
+        "limited": {
+          "required": [
+            "center"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 5,
+      "su": 4
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast",
+        "snow"
+      ]
+    },
+    "night": {
+      "turn": 12,
+      "hours": 13,
+      "everyTurns": 12
+    },
+    "reinforcements": [
+      {
+        "turn": 13,
+        "id": "de-tk-pgr",
+        "side": "de",
+        "toe": "de-pzgr-regt-1943",
+        "x": 19875,
+        "y": 15875,
+        "facing": 200,
+        "training": "veteran",
+        "strength": 0.7,
+        "name": "トーテンコップ 擲弾兵連隊"
+      },
+      {
+        "turn": 13,
+        "id": "su-reinf",
+        "side": "su",
+        "toe": "su-rifle-regt-1942",
+        "x": 19625,
+        "y": 11625,
+        "facing": 270,
+        "strength": 0.6,
+        "name": "東からの狙撃兵連隊"
+      },
+      {
+        "turn": 14,
+        "side": "de",
+        "x": 19875,
+        "y": 15875,
+        "facing": 200,
+        "id": "de-tk-div-eng",
+        "toe": "de-pi-bn-1940",
+        "formation": "column",
+        "name": "トーテンコップ 工兵大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 14,
+        "side": "de",
+        "x": 19875,
+        "y": 15875,
+        "facing": 200,
+        "id": "de-tk-div-rec",
+        "toe": "de-aa-1942",
+        "formation": "column",
+        "name": "トーテンコップ 偵察大隊",
+        "training": "veteran"
+      },
+      {
+        "turn": 14,
+        "side": "de",
+        "x": 19875,
+        "y": 15875,
+        "facing": 200,
+        "id": "de-tk-div-aa",
+        "toe": "de-flak-abt-1944",
+        "formation": "column",
+        "name": "トーテンコップ 混成高射砲大隊",
+        "training": "veteran"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "de-lah-pz",
+      "side": "de",
+      "toe": "de-ss-pz-regt-1943",
+      "x": 19875,
+      "y": 15875,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.4,
+      "name": "LSSAH 戦車連隊"
+    },
+    {
+      "id": "de-lah-pgr1",
+      "side": "de",
+      "toe": "de-pzgr-regt-1943",
+      "x": 18375,
+      "y": 15875,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.7,
+      "name": "LSSAH 第1擲弾兵連隊"
+    },
+    {
+      "id": "de-lah-pgr2",
+      "side": "de",
+      "toe": "de-pzgr-regt-1943",
+      "x": 19875,
+      "y": 15875,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.7,
+      "name": "LSSAH 第2擲弾兵連隊"
+    },
+    {
+      "id": "de-lah-stug",
+      "side": "de",
+      "toe": "de-stug-abt-1942",
+      "x": 19875,
+      "y": 15875,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.5,
+      "name": "LSSAH 突撃砲大隊"
+    },
+    {
+      "id": "de-dr-pz",
+      "side": "de",
+      "toe": "de-ss-pz-regt-1943",
+      "x": 10625,
+      "y": 14125,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.4,
+      "name": "ダス・ライヒ 戦車連隊"
+    },
+    {
+      "id": "de-dr-pgr1",
+      "side": "de",
+      "toe": "de-pzgr-regt-1943",
+      "x": 11625,
+      "y": 15625,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.7,
+      "name": "ダス・ライヒ「ドイッチュラント」連隊"
+    },
+    {
+      "id": "de-dr-pgr2",
+      "side": "de",
+      "toe": "de-pzgr-regt-1943",
+      "x": 11625,
+      "y": 12625,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.7,
+      "name": "ダス・ライヒ「デア・フューラー」連隊"
+    },
+    {
+      "id": "de-art",
+      "side": "de",
+      "toe": "de-pz-art-regt-1942",
+      "x": 17375,
+      "y": 15875,
+      "facing": 180,
+      "formation": "deployed",
+      "strength": 0.8,
+      "name": "軍団の砲兵"
+    },
+    {
+      "id": "su-62g-1",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 19875,
+      "y": 15375,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.6,
+      "entrenchment": 2,
+      "name": "第62親衛狙撃兵師団の連隊 甲"
+    },
+    {
+      "id": "su-62g-2",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 19625,
+      "y": 15875,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.6,
+      "entrenchment": 2,
+      "name": "第62親衛狙撃兵師団の連隊 乙"
+    },
+    {
+      "id": "su-62g-3",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 15125,
+      "y": 14125,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.5,
+      "entrenchment": 2,
+      "name": "第62親衛狙撃兵師団の連隊 丙"
+    },
+    {
+      "id": "su-nkvd-17",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 19625,
+      "y": 15125,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.7,
+      "entrenchment": 2,
+      "training": "veteran",
+      "name": "NKVD 第17狙撃兵旅団"
+    },
+    {
+      "id": "su-garrison",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17625,
+      "y": 14625,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.5,
+      "entrenchment": 2,
+      "training": "green",
+      "name": "市の守備隊"
+    },
+    {
+      "id": "su-east",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 19875,
+      "y": 11625,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.5,
+      "entrenchment": 2,
+      "name": "東の狙撃兵連隊"
+    },
+    {
+      "id": "su-tank",
+      "side": "su",
+      "toe": "su-tank-bde-1942",
+      "x": 19875,
+      "y": 14625,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.3,
+      "name": "戦車旅団(残り)"
+    },
+    {
+      "id": "su-atk",
+      "side": "su",
+      "toe": "su-atk-regt-1943",
+      "x": 19875,
+      "y": 15875,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.6,
+      "entrenchment": 1,
+      "name": "対戦車連隊"
+    },
+    {
+      "id": "su-art",
+      "side": "su",
+      "toe": "su-art-regt-1943",
+      "x": 19875,
+      "y": 12625,
+      "facing": 315,
+      "formation": "deployed",
+      "strength": 0.6,
+      "name": "軍の砲兵"
+    },
+    {
+      "id": "de-lah-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 19625.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 工兵大隊"
+    },
+    {
+      "id": "de-lah-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 19125.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 偵察大隊"
+    },
+    {
+      "id": "de-lah-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 19375.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ライプシュタンダルテ 混成高射砲大隊"
+    },
+    {
+      "id": "de-dr-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 9875.0,
+      "y": 14125.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 工兵大隊"
+    },
+    {
+      "id": "de-dr-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 9875.0,
+      "y": 13125.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 偵察大隊"
+    },
+    {
+      "id": "de-dr-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 9875.0,
+      "y": 15125.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 混成高射砲大隊"
+    },
+    {
+      "id": "su-62g-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 19375.0,
+      "y": 15125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第62親衛狙撃兵師団 工兵大隊"
+    },
+    {
+      "id": "su-62g-div-rec",
+      "side": "su",
+      "toe": "su-recon-coy-1942",
+      "x": 19625.0,
+      "y": 15375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第62親衛狙撃兵師団 偵察中隊"
+    },
+    {
+      "id": "su-62g-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 19625.0,
+      "y": 14125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第62親衛狙撃兵師団 高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 19875.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 19625.0,
+      "y": 14875.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-n",
+      "side": "de",
+      "nodeId": "n_edge",
+      "ammoT": 250,
+      "fuelT": 150,
+      "ammoPerDayT": 60,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "de-w",
+      "side": "de",
+      "nodeId": "w_edge",
+      "ammoT": 200,
+      "fuelT": 120,
+      "ammoPerDayT": 50,
+      "fuelPerDayT": 30
+    },
+    {
+      "id": "su-e",
+      "side": "su",
+      "nodeId": "e_edge",
+      "ammoT": 250,
+      "fuelT": 80,
+      "ammoPerDayT": 40,
+      "fuelPerDayT": 10
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "ライプシュタンダルテは12日にジェルジンスキー広場へ進み、14日に市の大半を取った。トラクター工場のまわりの戦いは15日まで続いた。"
+  },
+  "formations": {
+    "de-ssk": {
+      "name": "SS装甲軍団",
+      "side": "de",
+      "units": [
+        "de-art",
+        "de-corps-haa-1"
+      ]
+    },
+    "de-lah": {
+      "name": "ライプシュタンダルテ",
+      "side": "de",
+      "parent": "de-ssk",
+      "units": [
+        "de-lah-pz",
+        "de-lah-pgr1",
+        "de-lah-pgr2",
+        "de-lah-stug",
+        "de-lah-div-eng",
+        "de-lah-div-rec",
+        "de-lah-div-aa"
+      ]
+    },
+    "de-dr": {
+      "name": "ダス・ライヒ",
+      "side": "de",
+      "parent": "de-ssk",
+      "units": [
+        "de-dr-pz",
+        "de-dr-pgr1",
+        "de-dr-pgr2",
+        "de-dr-div-eng",
+        "de-dr-div-rec",
+        "de-dr-div-aa"
+      ]
+    },
+    "de-tk": {
+      "name": "トーテンコップ",
+      "side": "de",
+      "parent": "de-ssk",
+      "units": [
+        "de-tk-pgr",
+        "de-tk-div-eng",
+        "de-tk-div-rec",
+        "de-tk-div-aa"
+      ]
+    },
+    "su-3ta": {
+      "name": "第3戦車軍",
+      "side": "su",
+      "units": [
+        "su-tank",
+        "su-atk",
+        "su-art",
+        "su-east",
+        "su-reinf",
+        "su-corps-haa-1"
+      ]
+    },
+    "su-62g": {
+      "name": "第62親衛狙撃兵師団",
+      "side": "su",
+      "parent": "su-3ta",
+      "units": [
+        "su-62g-1",
+        "su-62g-2",
+        "su-62g-3",
+        "su-62g-div-eng",
+        "su-62g-div-rec",
+        "su-62g-div-aa"
+      ]
+    },
+    "su-city": {
+      "name": "ハリコフの守備隊",
+      "side": "su",
+      "parent": "su-3ta",
+      "units": [
+        "su-nkvd-17",
+        "su-garrison"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "hausser",
+      "name": "パウル・ハウサー",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "tenacious"
+      ],
+      "formationId": "de-ssk",
+      "note": "SS装甲軍団長。ヒトラーの死守の命令に反して2月にハリコフを捨て、3月に取り返した"
+    },
+    {
+      "id": "dietrich",
+      "name": "ヨーゼフ・ディートリヒ",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "formationId": "de-lah",
+      "note": "ライプシュタンダルテの師団長"
+    },
+    {
+      "id": "rybalko",
+      "name": "パーヴェル・ルイバルコ",
+      "side": "su",
+      "traits": [
+        "tenacious",
+        "mobile"
+      ],
+      "formationId": "su-3ta",
+      "note": "第3戦車軍司令官"
+    }
+  ]
+}
