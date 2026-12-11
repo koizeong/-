@@ -1763,6 +1763,11 @@ export const RulePackSchema = z
     notes: z.string().optional(),
     /** 調整中の時代ルール(ユーザー判断 2026-12):画面にこの一言を「調整中」の札で出す。調整が済んだら消す */
     tuning: z.string().optional(),
+    /**
+     * 戦役の作戦の層の決まり(省略は既定)。attackRatioMultiplier:作戦の AI が攻めに出るのに要る戦力比の倍率
+     * (第一次大戦の陣地は守りが固く、二次大戦と同じ戦力比で攻めると負け続ける。ユーザー判断 2026-12)
+     */
+    campaign: z.object({ attackRatioMultiplier: z.number().positive().optional() }).optional(),
     facing: FacingRulesSchema,
     /** 戦闘移動の速度(行軍速度に対する比) */
     combatMoveSpeedRatio: z.number().positive(),

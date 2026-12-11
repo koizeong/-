@@ -1,0 +1,1388 @@
+{
+  "id": "michael-1918",
+  "name": "独の春季攻勢 ミヒャエル作戦(1918年3〜4月)",
+  "description": "独の3つの軍が霧と嵐の砲撃で英第3軍・第5軍を攻め、1916年のソンムの戦場を越えて鉄道の要アミアンを目指す。英第5軍の薄い前線は持ちこたえられるか。仏の予備と豪・ニュージーランドの師団が着くまで、ソンム川とアンクル川の線で時を稼げ。第一次大戦のルール(深い掩蔽壕・遅く故障する戦車)。1段階は2日、8段階。v0・概略図(師団の数・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/michael-1918-campaign.md。作り直しは tools/campaigns/build_michael_1918.py。部隊1つ≒2個師団。戦術の戦闘は生成器の編成「1918年の西部戦線」(ルールパック ww1)。独の出撃の線とアラスは塹壕線",
+  "era": "1918-west",
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    },
+    {
+      "id": "al",
+      "name": "英仏軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1918-03-21",
+    "daysPerStage": 2,
+    "stages": 8
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "fog"
+    },
+    {
+      "stage": 2,
+      "weather": "clear"
+    },
+    {
+      "stage": 6,
+      "weather": "rain"
+    }
+  ],
+  "regions": {
+    "cambrai": {
+      "name": "カンブレー(第17軍・第2軍)",
+      "x": 67.3,
+      "y": 86.1,
+      "biome": "western-farmland",
+      "supply": "de",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      }
+    },
+    "stquentin": {
+      "name": "サン=カンタン(第18軍)",
+      "x": 71.1,
+      "y": 49.6,
+      "biome": "western-farmland",
+      "supply": "de",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      }
+    },
+    "lafere": {
+      "name": "ラ・フェール",
+      "x": 76.8,
+      "y": 29.2,
+      "biome": "western-farmland",
+      "supply": "de"
+    },
+    "croisilles": {
+      "name": "クロワジーユ〜ビュルクール(英第3軍の左)",
+      "x": 41.8,
+      "y": 88.8,
+      "biome": "western-farmland"
+    },
+    "flesquieres": {
+      "name": "フレスキエールの突出部",
+      "x": 59.0,
+      "y": 79.9,
+      "biome": "western-farmland"
+    },
+    "epehy": {
+      "name": "エペイ(英第5軍の左)",
+      "x": 59.8,
+      "y": 66.6,
+      "biome": "western-farmland"
+    },
+    "savy": {
+      "name": "サヴィ・マンチェスター・ヒル(英第5軍の中央)",
+      "x": 64.1,
+      "y": 47.7,
+      "biome": "western-farmland"
+    },
+    "tergnier": {
+      "name": "テルニエ・クロザ運河(英第5軍の右)",
+      "x": 72.0,
+      "y": 28.9,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.45,
+          "name": "クロザ運河"
+        }
+      ]
+    },
+    "arras": {
+      "name": "アラス",
+      "x": 34.4,
+      "y": 98.9,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "al"
+      }
+    },
+    "bapaume": {
+      "name": "バポーム",
+      "x": 39.6,
+      "y": 78.1,
+      "biome": "western-farmland"
+    },
+    "peronne": {
+      "name": "ペロンヌ(ソンム川)",
+      "x": 45.6,
+      "y": 59.1,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "ソンム川"
+        },
+        {
+          "kind": "city",
+          "at": 0.7,
+          "name": "ペロンヌ"
+        }
+      ]
+    },
+    "ham": {
+      "name": "ハム(ソンム川・クロザ運河)",
+      "x": 55.7,
+      "y": 38.6,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "ソンム川"
+        }
+      ]
+    },
+    "noyon": {
+      "name": "ノワイヨン",
+      "x": 50.3,
+      "y": 20.1,
+      "biome": "western-farmland"
+    },
+    "albert": {
+      "name": "アルベール(アンクル川)",
+      "x": 25.3,
+      "y": 66.8,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "アンクル川"
+        },
+        {
+          "kind": "city",
+          "at": 0.7,
+          "name": "アルベール"
+        }
+      ]
+    },
+    "roye": {
+      "name": "ロワ",
+      "x": 35.4,
+      "y": 33.3,
+      "biome": "western-farmland"
+    },
+    "montdidier": {
+      "name": "モンディディエ",
+      "x": 19.4,
+      "y": 27.5,
+      "biome": "western-farmland"
+    },
+    "villers": {
+      "name": "ヴィレール=ブルトンヌー",
+      "x": 15.8,
+      "y": 51.8,
+      "biome": "western-farmland"
+    },
+    "moreuil": {
+      "name": "モルイユ(アヴル川)",
+      "x": 13.2,
+      "y": 41.5,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "アヴル川"
+        },
+        {
+          "kind": "forest",
+          "name": "モルイユの森"
+        }
+      ]
+    },
+    "amiens": {
+      "name": "アミアン(鉄道の要)",
+      "x": -0.3,
+      "y": 54.8,
+      "biome": "western-farmland",
+      "supply": "al",
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.75,
+          "size": 2,
+          "name": "アミアン"
+        }
+      ]
+    },
+    "doullens": {
+      "name": "ドゥラン(英の後方)",
+      "x": 3.0,
+      "y": 84.0,
+      "biome": "western-farmland",
+      "supply": "al"
+    },
+    "compiegne": {
+      "name": "コンピエーニュ(仏の予備)",
+      "x": 37.9,
+      "y": 2.0,
+      "biome": "western-farmland",
+      "supply": "al"
+    }
+  },
+  "links": [
+    {
+      "a": "cambrai",
+      "b": "stquentin",
+      "kind": "rail"
+    },
+    {
+      "a": "stquentin",
+      "b": "lafere",
+      "kind": "rail"
+    },
+    {
+      "a": "cambrai",
+      "b": "croisilles",
+      "kind": "road"
+    },
+    {
+      "a": "cambrai",
+      "b": "flesquieres",
+      "kind": "road"
+    },
+    {
+      "a": "cambrai",
+      "b": "epehy",
+      "kind": "road"
+    },
+    {
+      "a": "stquentin",
+      "b": "epehy",
+      "kind": "road"
+    },
+    {
+      "a": "stquentin",
+      "b": "savy",
+      "kind": "road"
+    },
+    {
+      "a": "lafere",
+      "b": "tergnier",
+      "kind": "road"
+    },
+    {
+      "a": "stquentin",
+      "b": "tergnier",
+      "kind": "road"
+    },
+    {
+      "a": "croisilles",
+      "b": "flesquieres",
+      "kind": "road"
+    },
+    {
+      "a": "flesquieres",
+      "b": "epehy",
+      "kind": "road"
+    },
+    {
+      "a": "epehy",
+      "b": "savy",
+      "kind": "road"
+    },
+    {
+      "a": "savy",
+      "b": "tergnier",
+      "kind": "road"
+    },
+    {
+      "a": "croisilles",
+      "b": "arras",
+      "kind": "road"
+    },
+    {
+      "a": "croisilles",
+      "b": "bapaume",
+      "kind": "road"
+    },
+    {
+      "a": "flesquieres",
+      "b": "bapaume",
+      "kind": "road"
+    },
+    {
+      "a": "epehy",
+      "b": "peronne",
+      "kind": "road"
+    },
+    {
+      "a": "savy",
+      "b": "ham",
+      "kind": "road"
+    },
+    {
+      "a": "tergnier",
+      "b": "ham",
+      "kind": "road"
+    },
+    {
+      "a": "tergnier",
+      "b": "noyon",
+      "kind": "road"
+    },
+    {
+      "a": "arras",
+      "b": "bapaume",
+      "kind": "road"
+    },
+    {
+      "a": "arras",
+      "b": "doullens",
+      "kind": "rail"
+    },
+    {
+      "a": "bapaume",
+      "b": "albert",
+      "kind": "rail"
+    },
+    {
+      "a": "bapaume",
+      "b": "peronne",
+      "kind": "road"
+    },
+    {
+      "a": "peronne",
+      "b": "ham",
+      "kind": "road"
+    },
+    {
+      "a": "peronne",
+      "b": "albert",
+      "kind": "road"
+    },
+    {
+      "a": "peronne",
+      "b": "villers",
+      "kind": "rail"
+    },
+    {
+      "a": "ham",
+      "b": "roye",
+      "kind": "road"
+    },
+    {
+      "a": "ham",
+      "b": "noyon",
+      "kind": "road"
+    },
+    {
+      "a": "noyon",
+      "b": "roye",
+      "kind": "road"
+    },
+    {
+      "a": "noyon",
+      "b": "compiegne",
+      "kind": "rail"
+    },
+    {
+      "a": "roye",
+      "b": "montdidier",
+      "kind": "road"
+    },
+    {
+      "a": "roye",
+      "b": "villers",
+      "kind": "road"
+    },
+    {
+      "a": "albert",
+      "b": "amiens",
+      "kind": "rail"
+    },
+    {
+      "a": "albert",
+      "b": "doullens",
+      "kind": "road"
+    },
+    {
+      "a": "albert",
+      "b": "villers",
+      "kind": "road"
+    },
+    {
+      "a": "villers",
+      "b": "amiens",
+      "kind": "rail"
+    },
+    {
+      "a": "villers",
+      "b": "moreuil",
+      "kind": "road"
+    },
+    {
+      "a": "montdidier",
+      "b": "moreuil",
+      "kind": "road"
+    },
+    {
+      "a": "moreuil",
+      "b": "amiens",
+      "kind": "road"
+    },
+    {
+      "a": "montdidier",
+      "b": "compiegne",
+      "kind": "rail"
+    },
+    {
+      "a": "doullens",
+      "b": "amiens",
+      "kind": "rail"
+    }
+  ],
+  "control": {
+    "cambrai": "de",
+    "stquentin": "de",
+    "lafere": "de",
+    "croisilles": "al",
+    "flesquieres": "al",
+    "epehy": "al",
+    "savy": "al",
+    "tergnier": "al",
+    "arras": "al",
+    "bapaume": "al",
+    "peronne": "al",
+    "ham": "al",
+    "noyon": "al",
+    "albert": "al",
+    "roye": "al",
+    "montdidier": "al",
+    "villers": "al",
+    "moreuil": "al",
+    "amiens": "al",
+    "doullens": "al",
+    "compiegne": "al"
+  },
+  "formations": [
+    {
+      "id": "de-17a-g1",
+      "side": "de",
+      "name": "第17軍(ベロー) 第1集団",
+      "region": "cambrai",
+      "units": [
+        {
+          "id": "de-17a-g1-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-17a-g1-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-17a-g1-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-17a-g2",
+      "side": "de",
+      "name": "第17軍(ベロー) 第2集団",
+      "region": "cambrai",
+      "units": [
+        {
+          "id": "de-17a-g2-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-17a-g2-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-17a-g2-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-17a-g3",
+      "side": "de",
+      "name": "第17軍(ベロー) 第3集団",
+      "region": "cambrai",
+      "units": [
+        {
+          "id": "de-17a-g3-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-17a-g3-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-2a-g1",
+      "side": "de",
+      "name": "第2軍(マルヴィッツ) 第1集団",
+      "region": "stquentin",
+      "units": [
+        {
+          "id": "de-2a-g1-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-2a-g1-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-2a-g1-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-2a-g2",
+      "side": "de",
+      "name": "第2軍(マルヴィッツ) 第2集団",
+      "region": "stquentin",
+      "units": [
+        {
+          "id": "de-2a-g2-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-2a-g2-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-2a-g2-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-2a-g3",
+      "side": "de",
+      "name": "第2軍(マルヴィッツ) 第3集団",
+      "region": "stquentin",
+      "units": [
+        {
+          "id": "de-2a-g3-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-2a-g3-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-2a-g3-s-2",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-18a-g1",
+      "side": "de",
+      "name": "第18軍(フーティア) 第1集団",
+      "region": "lafere",
+      "units": [
+        {
+          "id": "de-18a-g1-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-3",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-18a-g1-art1",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art2",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art3",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art4",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art5",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art6",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art7",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art8",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art9",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art10",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art11",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art12",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art13",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art14",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art15",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art16",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art17",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art18",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art19",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art20",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art21",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art22",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art23",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art24",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art25",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art26",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art27",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art28",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art29",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art30",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art31",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art32",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art33",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art34",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g1-art35",
+          "toe": "de-art-abt-1918",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "de-18a-g2",
+      "side": "de",
+      "name": "第18軍(フーティア) 第2集団",
+      "region": "lafere",
+      "units": [
+        {
+          "id": "de-18a-g2-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g2-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g2-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-18a-g2-s-2",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-18a-g3",
+      "side": "de",
+      "name": "第18軍(フーティア) 第3集団",
+      "region": "lafere",
+      "units": [
+        {
+          "id": "de-18a-g3-1",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g3-2",
+          "toe": "de-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "de-18a-g3-s-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-18a-g3-s-2",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-ohl-1",
+      "side": "de",
+      "name": "最高統帥部の予備(第2波)",
+      "region": "stquentin",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "de-ohl-1-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-ohl-1-2",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-ohl-1-3",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-ohl-2",
+      "side": "de",
+      "name": "最高統帥部の予備(第3波)",
+      "region": "cambrai",
+      "arriveStage": 4,
+      "units": [
+        {
+          "id": "de-ohl-2-1",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-ohl-2-2",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "de-ohl-2-3",
+          "toe": "de-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-3a-6c",
+      "side": "al",
+      "name": "英第6軍団(クロワジーユ)",
+      "region": "croisilles",
+      "units": [
+        {
+          "id": "uk-3a-6c-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-3a-6c-2",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-3a-6c-mg",
+          "toe": "uk-mg-bn-1918"
+        },
+        {
+          "id": "uk-3a-6c-art1",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-3a-6c-art2",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-3a-5c",
+      "side": "al",
+      "name": "英第5軍団(フレスキエールの突出部)",
+      "region": "flesquieres",
+      "units": [
+        {
+          "id": "uk-3a-5c-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-3a-5c-2",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-3a-5c-art1",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-3a-17c",
+      "side": "al",
+      "name": "英第17軍団(アラス)",
+      "region": "arras",
+      "units": [
+        {
+          "id": "uk-3a-17c-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-3a-17c-art1",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-3a-res",
+      "side": "al",
+      "name": "英第3軍の予備",
+      "region": "bapaume",
+      "units": [
+        {
+          "id": "uk-3a-res-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-5a-7c",
+      "side": "al",
+      "name": "英第7軍団(エペイ)",
+      "region": "epehy",
+      "units": [
+        {
+          "id": "uk-5a-7c-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "uk-5a-7c-2",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "uk-5a-7c-art1",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "uk-5a-19c",
+      "side": "al",
+      "name": "英第19軍団・第18軍団(サヴィ)",
+      "region": "savy",
+      "units": [
+        {
+          "id": "uk-5a-19c-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "uk-5a-19c-2",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "uk-5a-19c-mg",
+          "toe": "uk-mg-bn-1918"
+        },
+        {
+          "id": "uk-5a-19c-art1",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "uk-5a-3c",
+      "side": "al",
+      "name": "英第3軍団(テルニエ・クロザ運河)",
+      "region": "tergnier",
+      "units": [
+        {
+          "id": "uk-5a-3c-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "uk-5a-res",
+      "side": "al",
+      "name": "英第5軍の予備(騎兵師団・第39師団・第50師団)",
+      "region": "peronne",
+      "units": [
+        {
+          "id": "uk-5a-res-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-tank",
+      "side": "al",
+      "name": "戦車軍団(ホイペット)",
+      "region": "albert",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "uk-tank-1",
+          "toe": "uk-tank-bn-whippet-1918",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "anz-1",
+      "side": "al",
+      "name": "豪第3・第4師団",
+      "region": "doullens",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "anz-1-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "anz-2",
+      "side": "al",
+      "name": "ニュージーランド師団・豪第9旅団",
+      "region": "amiens",
+      "arriveStage": 4,
+      "units": [
+        {
+          "id": "anz-2-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "uk-north",
+      "side": "al",
+      "name": "北の軍からの師団",
+      "region": "doullens",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "uk-north-1",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-north-2",
+          "toe": "uk-inf-bde-1918",
+          "training": "regular"
+        },
+        {
+          "id": "uk-north-art1",
+          "toe": "uk-rfa-bde-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "fr-5c",
+      "side": "al",
+      "name": "仏第5軍団(ペレ)",
+      "region": "compiegne",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "fr-5c-1",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "fr-3a",
+      "side": "al",
+      "name": "仏第3軍(アンベール)",
+      "region": "compiegne",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "fr-3a-1",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "fr-3a-2",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "fr-3a-3",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "fr-3a-art1",
+          "toe": "fr-art-grp-75",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "fr-1a",
+      "side": "al",
+      "name": "仏第1軍(ドゥブネ)",
+      "region": "compiegne",
+      "arriveStage": 5,
+      "units": [
+        {
+          "id": "fr-1a-1",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "fr-1a-2",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "fr-1a-3",
+          "toe": "fr-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "fr-1a-art1",
+          "toe": "fr-art-grp-75",
+          "training": "regular"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "stockCap": {
+      "de": {
+        "ammo": 0.7,
+        "fuel": 1
+      }
+    },
+    "replacementBySide": {
+      "de": 0.02,
+      "al": 0.03
+    }
+  },
+  "historicalOutcome": {
+    "winner": "al",
+    "level": "limited",
+    "summary": "独軍は英第5軍を破り、ペロンヌ・ハム・ノワイヨン・アルベール・モンディディエを取って約60km 進んだが、アミアンには届かず、4月5日に作戦を止めた。英は約17万8千名(うち捕虜約7万5千)、仏は約7万7千名、独は約23万9千名を失った。独が失ったのは取り返せない突撃隊の精鋭だった"
+  },
+  "victory": {
+    "de": {
+      "conditions": [
+        {
+          "id": "amiens",
+          "type": "region",
+          "region": "amiens",
+          "points": 8
+        },
+        {
+          "id": "villers",
+          "type": "region",
+          "region": "villers",
+          "points": 3
+        },
+        {
+          "id": "peronne",
+          "type": "region",
+          "region": "peronne",
+          "points": 2
+        },
+        {
+          "id": "ham",
+          "type": "region",
+          "region": "ham",
+          "points": 1
+        },
+        {
+          "id": "bapaume",
+          "type": "region",
+          "region": "bapaume",
+          "points": 1
+        },
+        {
+          "id": "albert",
+          "type": "region",
+          "region": "albert",
+          "points": 2
+        },
+        {
+          "id": "montdidier",
+          "type": "region",
+          "region": "montdidier",
+          "points": 2
+        },
+        {
+          "id": "noyon",
+          "type": "region",
+          "region": "noyon",
+          "points": 1
+        },
+        {
+          "id": "arras",
+          "type": "region",
+          "region": "arras",
+          "points": 2
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 16,
+        "requires": [
+          "amiens"
+        ]
+      },
+      "limited": {
+        "minPoints": 9,
+        "requires": [
+          "peronne",
+          "albert"
+        ]
+      }
+    },
+    "al": {
+      "conditions": [
+        {
+          "id": "amiens",
+          "type": "region",
+          "region": "amiens",
+          "points": 8
+        },
+        {
+          "id": "villers",
+          "type": "region",
+          "region": "villers",
+          "points": 3
+        },
+        {
+          "id": "arras",
+          "type": "region",
+          "region": "arras",
+          "points": 2
+        },
+        {
+          "id": "peronne",
+          "type": "region",
+          "region": "peronne",
+          "points": 2
+        },
+        {
+          "id": "ham",
+          "type": "region",
+          "region": "ham",
+          "points": 1
+        },
+        {
+          "id": "albert",
+          "type": "region",
+          "region": "albert",
+          "points": 2
+        },
+        {
+          "id": "compiegne",
+          "type": "region",
+          "region": "compiegne",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.5,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 18,
+        "requires": [
+          "amiens",
+          "villers",
+          "peronne",
+          "albert"
+        ]
+      },
+      "limited": {
+        "minPoints": 11,
+        "requires": [
+          "amiens",
+          "villers"
+        ]
+      }
+    }
+  }
+}

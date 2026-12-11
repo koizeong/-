@@ -2981,5 +2981,8 @@
       "moraleMultiplier": 0.05,
       "suppressionMultiplier": 0.03
     }
+  },
+  "campaign": {
+    "attackRatioMultiplier": 1.5
   }
 }

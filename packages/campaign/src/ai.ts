@@ -1,5 +1,5 @@
 import { distanceKm, inRange, wingDef, type CampaignAirOrder } from "./air.js";
-import { bombardable, campaignToes, campaignWeapons, inPort, isSea, moves, railMoves, suppliedRegions, unitPower, stageRng, type CampaignEnv, type CampaignOrder, type CampaignState, type StagePlan } from "./campaign.js";
+import { bombardable, campaignRulesId, campaignToes, campaignWeapons, inPort, isSea, moves, railMoves, suppliedRegions, unitPower, stageRng, type CampaignEnv, type CampaignOrder, type CampaignState, type StagePlan } from "./campaign.js";
 import type { CampaignDef } from "./schema.js";
 
 /** 攻めに出るのに要る、攻める戦力 ÷ 相手の地域の戦力(始め)。終わりに近づくほど下がり、最後は ATTACK_RATIO_LATE */
@@ -58,7 +58,9 @@ export function campaignOrders(def: CampaignDef, state: CampaignState, side: str
   const progress = Math.min(1, (state.stage - 1) / Math.max(1, def.calendar.stages - 1));
   const points = (s: string) => (def.victory[s]?.conditions ?? []).reduce((t, c) => t + (c.type === "region" && state.control[c.region] === s ? c.points : 0), 0);
   const behind = enemySides.some((e) => points(e) > points(side));
-  const needRatio = (ATTACK_RATIO + (ATTACK_RATIO_LATE - ATTACK_RATIO) * progress) * (behind ? BEHIND_FACTOR : 1);
+  // 時代の守りの固さ:ルールパックの campaign.attackRatioMultiplier(第一次大戦は高い)
+  const eraRatio = env.packs.rules[campaignRulesId(def, env)]?.campaign?.attackRatioMultiplier ?? 1;
+  const needRatio = (ATTACK_RATIO + (ATTACK_RATIO_LATE - ATTACK_RATIO) * progress) * (behind ? BEHIND_FACTOR : 1) * eraRatio;
   const front = new Set(Object.keys(def.regions).filter((r) => state.control[r] === side && moves(def, r).some(hostile)));
   // 攻める先ごとに要る戦力比:敵の築城の地域は守りが固く、前の段階に攻めて勝てなかった地域は同じ戦力では勝てない
   const repulsed = new Map<string, number>();

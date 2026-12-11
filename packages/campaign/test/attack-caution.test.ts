@@ -12,12 +12,12 @@ const env: CampaignEnv = {
 };
 
 /** 青の連隊3つの地域の隣に、赤の連隊2つの地域(戦力比1.5。築城も負けた覚えもなければ攻めに出る)。fortified で赤の地域を築城にする */
-function makeDef(fortified?: { works: "trench" | "cave"; side?: string }, blue = 3) {
+function makeDef(fortified?: { works: "trench" | "cave"; side?: string }, blue = 3, era = "generic") {
   const regt = (fid: string, n: number) => Array.from({ length: n }, (_, i) => ({ id: `${fid}-${i + 1}`, toe: "infantry_regiment" }));
   return CampaignDefSchema.parse({
     id: "test-caution",
     name: "試験:攻めの見積もり",
-    era: "generic",
+    era,
     sides: [{ id: "blue", name: "青軍" }, { id: "red", name: "赤軍" }],
     calendar: { startDate: "1944-06-01", daysPerStage: 2, stages: 10 },
     regions: {
@@ -50,6 +50,13 @@ describe("作戦の AI の攻めの見積もり", () => {
   it("前提:築城も負けた覚えもなければ、戦力比1.5で攻めに出る", () => {
     const def = makeDef();
     expect(attacks(def, startCampaign(def, env, 1))).toBe(true);
+  });
+
+  it("期待挙動:第一次大戦の時代(ルールパックの campaign.attackRatioMultiplier)は、同じ戦力比では攻めず、3倍なら攻める", () => {
+    const ww1 = makeDef(undefined, 3, "1918-west");
+    expect(attacks(ww1, startCampaign(ww1, env, 1))).toBe(false);
+    const massed = makeDef(undefined, 6, "1918-west");
+    expect(attacks(massed, startCampaign(massed, env, 1))).toBe(true);
   });
 
   it("期待挙動:敵の築いた築城の地域は、同じ戦力比では攻めない", () => {

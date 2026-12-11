@@ -1458,6 +1458,105 @@
         }
       ]
     },
+    "1918-west": {
+      "name": "1918年の西部戦線(独軍と英仏軍)",
+      "townNames": [
+        "ヴィレ",
+        "ソレル",
+        "エペイ",
+        "マルコワン",
+        "ルヌヴァル",
+        "ボーヴォワ",
+        "ミロモン",
+        "ヴァンデュイユ",
+        "クロジエ",
+        "エスミ",
+        "ロジエール",
+        "ラ・ブッシエール"
+      ],
+      "notes": "独の春季攻勢(ミヒャエル作戦。1918年3〜4月)の戦術の戦闘。ルールパック ww1(深い掩蔽壕・塹壕線・砲弾穴の地帯・遅く故障する戦車)。独の1918年の歩兵連隊・野砲兵大隊、英の1918年の歩兵旅団・機関銃大隊・野砲旅団・ホイペットの大隊、仏の1918年の歩兵連隊・75mm 野砲の砲兵大隊(国ごとの実数の編制表)。名簿の数は手触りの仮置き(docs/research/michael-1918-campaign.md)",
+      "rules": "ww1",
+      "branches": "ww1-korea",
+      "cards": [
+        "dawn",
+        "fog",
+        "rain",
+        "mud",
+        "dug-in",
+        "short-ammo",
+        "late"
+      ],
+      "weapons": [
+        "ww1-korea-generic",
+        "de",
+        "uk",
+        "fr"
+      ],
+      "toe": [
+        "ww1-korea-generic",
+        "de",
+        "uk",
+        "fr"
+      ],
+      "sides": [
+        {
+          "id": "de",
+          "name": "ドイツ軍",
+          "roster": [
+            {
+              "toe": "de-ir-1918",
+              "min": 1,
+              "max": 3,
+              "weight": 3
+            },
+            {
+              "toe": "de-art-abt-1918",
+              "min": 1,
+              "max": 2,
+              "weight": 1
+            }
+          ],
+          "convoy": "artillery_group"
+        },
+        {
+          "id": "al",
+          "name": "英仏軍",
+          "roster": [
+            {
+              "toe": "uk-inf-bde-1918",
+              "min": 1,
+              "max": 2,
+              "weight": 3
+            },
+            {
+              "toe": "uk-mg-bn-1918",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "fr-ir-1918",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "uk-tank-bn-whippet-1918",
+              "min": 0,
+              "max": 1,
+              "weight": 0.5
+            },
+            {
+              "toe": "uk-rfa-bde-1918",
+              "min": 1,
+              "max": 1,
+              "weight": 1
+            }
+          ],
+          "convoy": "artillery_group"
+        }
+      ]
+    },
     "1805-austerlitz": {
       "name": "1805年の中欧(フランス大陸軍と第三次対仏大同盟)",
       "townNames": [

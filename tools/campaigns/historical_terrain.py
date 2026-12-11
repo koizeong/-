@@ -78,6 +78,15 @@ TERRAIN = {
         "stalingrad": [city("スターリングラード", at=0.78, size=3), river("ヴォルガ川", big=True, at=0.92)],
         "voronezh": [river("ドン川", big=True, at=0.45), city("ヴォロネジ", at=0.7, size=2)],
     },
+    "michael-1918": {
+        # ソンム川・クロザ運河の線とアンクル川。1916年の戦場の砲弾穴は地形の傾向では表せない
+        "peronne": [river("ソンム川", big=True, at=0.5), city("ペロンヌ", at=0.7)],
+        "ham": [river("ソンム川", at=0.5)],
+        "tergnier": [river("クロザ運河", at=0.45)],
+        "albert": [river("アンクル川", at=0.5), city("アルベール", at=0.7)],
+        "amiens": [city("アミアン", at=0.75, size=2)],
+        "moreuil": [river("アヴル川", at=0.5), forest("モルイユの森")],
+    },
     "bulge-1944": {
         # 道の集まる町と、まわりの森
         "bastogne": [city("バストーニュ", at=0.55, size=1.5), forest()],
