@@ -1,0 +1,1071 @@
+{
+  "id": "burma-1945",
+  "name": "ビルマの戦い 1945年(メイクテーラ・マンダレー〜ラングーン)",
+  "description": "英第14軍がイラワジ川を渡る。第33軍団がマンダレーへ迫って目を引きつける間に、第4軍団は南のニャウンウーで渡り、戦車で後方の要メイクテーラを突く。日本のビルマ方面軍は削れた師団でメイクテーラを取り返せるか。その後は雨季の前にラングーンへの競走。1段階は7日、12段階。v0・概略図(兵力・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/burma-1945.md。作り直しは tools/campaigns/build_burma_1945.py。英連邦は部隊1つ≒1個旅団、日本は1個連隊(戦力4〜6割)。ドラキュラ作戦の第26インド師団はラングーンへの上陸の増援",
+  "era": "1944-burma",
+  "sides": [
+    {
+      "id": "jp",
+      "name": "日本軍(ビルマ方面軍)"
+    },
+    {
+      "id": "uk",
+      "name": "英連邦軍(第14軍)"
+    }
+  ],
+  "calendar": {
+    "startDate": "1945-02-12",
+    "daysPerStage": 7,
+    "stages": 12
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "clear"
+    },
+    {
+      "stage": 11,
+      "weather": "overcast"
+    }
+  ],
+  "regions": {
+    "shwebo": {
+      "name": "シュエボ(第33軍団の後方・飛行場)",
+      "x": 178.5,
+      "y": 673.8,
+      "biome": "western-farmland",
+      "supply": "uk",
+      "airbase": true
+    },
+    "kyaukmyaung": {
+      "name": "チャウミャウン・シングーの橋頭堡(第19インド師団)",
+      "x": 210.0,
+      "y": 677.1,
+      "biome": "western-farmland"
+    },
+    "monywa": {
+      "name": "モンユワ(チンドウィン川)",
+      "x": 118.6,
+      "y": 622.7,
+      "biome": "western-farmland",
+      "airbase": true
+    },
+    "gangaw": {
+      "name": "ガンゴーの谷(第4軍団の南下の道)",
+      "x": 13.6,
+      "y": 629.4,
+      "biome": "jungle",
+      "supply": "uk"
+    },
+    "pakokku": {
+      "name": "パコック(イラワジ川の西岸)",
+      "x": 114.5,
+      "y": 536.1,
+      "biome": "western-farmland"
+    },
+    "sagaing": {
+      "name": "サガイン・ンガズン(イラワジ川)",
+      "x": 207.9,
+      "y": 597.2,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.35,
+          "name": "イラワジ川"
+        }
+      ]
+    },
+    "myinmu": {
+      "name": "ミンム・アラガッパ(イラワジ川の南岸)",
+      "x": 165.9,
+      "y": 602.7,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.35,
+          "name": "イラワジ川"
+        }
+      ]
+    },
+    "mandalay": {
+      "name": "マンダレー(マンダレー・ヒルとダファリン城)",
+      "x": 218.4,
+      "y": 607.2,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.55,
+          "name": "マンダレー・ヒル"
+        },
+        {
+          "kind": "city",
+          "at": 0.75,
+          "size": 2.0,
+          "name": "マンダレー"
+        }
+      ]
+    },
+    "maymyo": {
+      "name": "メイミョウ(山の町)",
+      "x": 259.3,
+      "y": 613.8,
+      "biome": "mountains"
+    },
+    "kyaukse": {
+      "name": "チャウセ",
+      "x": 223.6,
+      "y": 567.2,
+      "biome": "western-farmland"
+    },
+    "nyaungu": {
+      "name": "ニャウンウー・パガン(イラワジ川の渡河点)",
+      "x": 96.6,
+      "y": 521.7,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.35,
+          "name": "イラワジ川"
+        }
+      ]
+    },
+    "chauk": {
+      "name": "チャウク・エナンジョン(油田)",
+      "x": 86.1,
+      "y": 488.4,
+      "biome": "western-farmland"
+    },
+    "meiktila": {
+      "name": "メイクテーラ(第15軍の後方の要・飛行場)",
+      "x": 195.3,
+      "y": 486.2,
+      "biome": "western-farmland",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.6,
+          "size": 1.2,
+          "name": "メイクテーラ"
+        }
+      ]
+    },
+    "thazi": {
+      "name": "タージー(鉄道の分かれ)",
+      "x": 216.3,
+      "y": 482.9,
+      "biome": "western-farmland"
+    },
+    "pyawbwe": {
+      "name": "ピョーブエ・ヤメティン",
+      "x": 215.2,
+      "y": 454.0,
+      "biome": "western-farmland"
+    },
+    "magwe": {
+      "name": "マグウェ・プローム(イラワジ川の谷)",
+      "x": 99.8,
+      "y": 333.0,
+      "biome": "western-farmland"
+    },
+    "pyinmana": {
+      "name": "ピンマナ",
+      "x": 232.0,
+      "y": 359.6,
+      "biome": "western-farmland"
+    },
+    "toungoo": {
+      "name": "トングー(飛行場)",
+      "x": 255.2,
+      "y": 270.8,
+      "biome": "jungle",
+      "airbase": true
+    },
+    "pegu": {
+      "name": "ペグー",
+      "x": 260.4,
+      "y": 92.1,
+      "biome": "western-farmland"
+    },
+    "rangoon": {
+      "name": "ラングーン(港)",
+      "x": 226.8,
+      "y": 33.3,
+      "biome": "western-farmland",
+      "supply": "jp",
+      "airbase": true
+    }
+  },
+  "links": [
+    {
+      "a": "shwebo",
+      "b": "kyaukmyaung",
+      "kind": "road"
+    },
+    {
+      "a": "shwebo",
+      "b": "monywa",
+      "kind": "road"
+    },
+    {
+      "a": "shwebo",
+      "b": "sagaing",
+      "kind": "rail"
+    },
+    {
+      "a": "monywa",
+      "b": "myinmu",
+      "kind": "road"
+    },
+    {
+      "a": "monywa",
+      "b": "pakokku",
+      "kind": "track"
+    },
+    {
+      "a": "gangaw",
+      "b": "pakokku",
+      "kind": "track"
+    },
+    {
+      "a": "gangaw",
+      "b": "monywa",
+      "kind": "track"
+    },
+    {
+      "a": "pakokku",
+      "b": "nyaungu",
+      "kind": "road"
+    },
+    {
+      "a": "kyaukmyaung",
+      "b": "mandalay",
+      "kind": "road"
+    },
+    {
+      "a": "kyaukmyaung",
+      "b": "maymyo",
+      "kind": "track"
+    },
+    {
+      "a": "sagaing",
+      "b": "mandalay",
+      "kind": "rail"
+    },
+    {
+      "a": "myinmu",
+      "b": "sagaing",
+      "kind": "road"
+    },
+    {
+      "a": "myinmu",
+      "b": "kyaukse",
+      "kind": "track"
+    },
+    {
+      "a": "mandalay",
+      "b": "maymyo",
+      "kind": "rail"
+    },
+    {
+      "a": "mandalay",
+      "b": "kyaukse",
+      "kind": "rail"
+    },
+    {
+      "a": "kyaukse",
+      "b": "thazi",
+      "kind": "rail"
+    },
+    {
+      "a": "nyaungu",
+      "b": "meiktila",
+      "kind": "road"
+    },
+    {
+      "a": "nyaungu",
+      "b": "chauk",
+      "kind": "road"
+    },
+    {
+      "a": "chauk",
+      "b": "magwe",
+      "kind": "road"
+    },
+    {
+      "a": "meiktila",
+      "b": "thazi",
+      "kind": "rail"
+    },
+    {
+      "a": "meiktila",
+      "b": "pyawbwe",
+      "kind": "road"
+    },
+    {
+      "a": "thazi",
+      "b": "pyawbwe",
+      "kind": "rail"
+    },
+    {
+      "a": "pyawbwe",
+      "b": "pyinmana",
+      "kind": "rail"
+    },
+    {
+      "a": "pyinmana",
+      "b": "toungoo",
+      "kind": "rail"
+    },
+    {
+      "a": "toungoo",
+      "b": "pegu",
+      "kind": "rail"
+    },
+    {
+      "a": "pegu",
+      "b": "rangoon",
+      "kind": "rail"
+    },
+    {
+      "a": "magwe",
+      "b": "rangoon",
+      "kind": "road"
+    },
+    {
+      "a": "magwe",
+      "b": "pyinmana",
+      "kind": "track"
+    },
+    {
+      "a": "maymyo",
+      "b": "thazi",
+      "kind": "track"
+    },
+    {
+      "a": "myinmu",
+      "b": "meiktila",
+      "kind": "track"
+    }
+  ],
+  "control": {
+    "shwebo": "uk",
+    "kyaukmyaung": "uk",
+    "monywa": "uk",
+    "gangaw": "uk",
+    "pakokku": "uk",
+    "sagaing": "jp",
+    "myinmu": "jp",
+    "mandalay": "jp",
+    "maymyo": "jp",
+    "kyaukse": "jp",
+    "nyaungu": "jp",
+    "chauk": "jp",
+    "meiktila": "jp",
+    "thazi": "jp",
+    "pyawbwe": "jp",
+    "magwe": "jp",
+    "pyinmana": "jp",
+    "toungoo": "jp",
+    "pegu": "jp",
+    "rangoon": "jp"
+  },
+  "formations": [
+    {
+      "id": "uk-19id",
+      "side": "uk",
+      "name": "第19インド師団(第62・第64・第98旅団)",
+      "region": "kyaukmyaung",
+      "units": [
+        {
+          "id": "uk-19id-62",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-19id-64",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-19id-98",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-19id-art",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "リース",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "uk-20id",
+      "side": "uk",
+      "name": "第20インド師団(第32・第80・第100旅団)",
+      "region": "monywa",
+      "units": [
+        {
+          "id": "uk-20id-32",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-20id-80",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-20id-100",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-20id-art",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "グレイシー",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "uk-2d",
+      "side": "uk",
+      "name": "英第2師団(第4・第5・第6旅団)",
+      "region": "shwebo",
+      "units": [
+        {
+          "id": "uk-2d-4",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-2d-5",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-2d-6",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-2d-art",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "uk-254tk",
+      "side": "uk",
+      "name": "第254インド戦車旅団",
+      "region": "shwebo",
+      "units": [
+        {
+          "id": "uk-254tk-3d",
+          "toe": "uk-armd-regt-1942",
+          "training": "regular"
+        },
+        {
+          "id": "uk-254tk-150",
+          "toe": "uk-armd-regt-1942",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-7id",
+      "side": "uk",
+      "name": "第7インド師団(第33・第89・第114旅団)",
+      "region": "pakokku",
+      "units": [
+        {
+          "id": "uk-7id-33",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-7id-89",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-7id-114",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-7id-art",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "uk-17id",
+      "side": "uk",
+      "name": "第17インド師団(第48・第63・第99旅団)",
+      "region": "gangaw",
+      "units": [
+        {
+          "id": "uk-17id-48",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-17id-63",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-17id-99",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-17id-art",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "コーワン",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "uk-255tk",
+      "side": "uk",
+      "name": "第255インド戦車旅団",
+      "region": "gangaw",
+      "units": [
+        {
+          "id": "uk-255tk-probyn",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "regular"
+        },
+        {
+          "id": "uk-255tk-deccan",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "regular"
+        },
+        {
+          "id": "uk-255tk-royal",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "uk-28ea",
+      "side": "uk",
+      "name": "第28東アフリカ旅団",
+      "region": "pakokku",
+      "units": [
+        {
+          "id": "uk-28ea-28",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "uk-5id",
+      "side": "uk",
+      "name": "第5インド師団(空輸)",
+      "region": "pakokku",
+      "arriveStage": 5,
+      "units": [
+        {
+          "id": "uk-5id-9",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-5id-123",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "uk-5id-161",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "uk-26id",
+      "side": "uk",
+      "name": "第26インド師団(ドラキュラ作戦)",
+      "region": "rangoon",
+      "arriveStage": 12,
+      "landing": true,
+      "units": [
+        {
+          "id": "uk-26id-4",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "uk-26id-36",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "uk-26id-71",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "jp-15d",
+      "side": "jp",
+      "name": "第15師団(祭)",
+      "region": "mandalay",
+      "units": [
+        {
+          "id": "jp-15d-51",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.45
+        },
+        {
+          "id": "jp-15d-60",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.45
+        },
+        {
+          "id": "jp-15d-67",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.45
+        }
+      ]
+    },
+    {
+      "id": "jp-31d",
+      "side": "jp",
+      "name": "第31師団(烈)",
+      "region": "sagaing",
+      "units": [
+        {
+          "id": "jp-31d-58",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.45
+        },
+        {
+          "id": "jp-31d-124",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.45
+        },
+        {
+          "id": "jp-31d-138",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.45
+        }
+      ]
+    },
+    {
+      "id": "jp-33d",
+      "side": "jp",
+      "name": "第33師団(弓)",
+      "region": "myinmu",
+      "units": [
+        {
+          "id": "jp-33d-213",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.45
+        },
+        {
+          "id": "jp-33d-214",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.45
+        },
+        {
+          "id": "jp-33d-215",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.45
+        }
+      ]
+    },
+    {
+      "id": "jp-53d",
+      "side": "jp",
+      "name": "第53師団(安)",
+      "region": "kyaukse",
+      "units": [
+        {
+          "id": "jp-53d-119",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "jp-53d-128",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "jp-53d-151",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "jp-15a-art",
+      "side": "jp",
+      "name": "第15軍の砲兵(重砲・山砲)",
+      "region": "mandalay",
+      "units": [
+        {
+          "id": "jp-15a-art-h",
+          "toe": "jp-how-bn-150",
+          "training": "regular",
+          "strength": 0.7
+        },
+        {
+          "id": "jp-15a-art-m",
+          "toe": "jp-mtn-art-bn-1941",
+          "training": "regular",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "jp-ina2",
+      "side": "jp",
+      "name": "インド国民軍第2師団・第72独立混成旅団の一部",
+      "region": "nyaungu",
+      "units": [
+        {
+          "id": "jp-ina2-a",
+          "toe": "jp-inf-regt-1941",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "jp-ina2-b",
+          "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "jp-28a",
+      "side": "jp",
+      "name": "第28軍の部隊(第54師団の一部・第72独立混成旅団)",
+      "region": "chauk",
+      "units": [
+        {
+          "id": "jp-28a-a",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "jp-28a-b",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "jp-mk",
+      "side": "jp",
+      "name": "メイクテーラの守備隊(後方の部隊)",
+      "region": "meiktila",
+      "units": [
+        {
+          "id": "jp-mk-a",
+          "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "jp-18d",
+      "side": "jp",
+      "name": "第18師団(菊)",
+      "region": "maymyo",
+      "units": [
+        {
+          "id": "jp-18d-55",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "jp-18d-56",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "jp-18d-114",
+          "toe": "jp-inf-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "jp-49d",
+      "side": "jp",
+      "name": "第49師団(狼)",
+      "region": "pyawbwe",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "jp-49d-106",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "jp-49d-153",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "jp-49d-168",
+          "toe": "jp-inf-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "jp-14tk",
+      "side": "jp",
+      "name": "戦車第14連隊",
+      "region": "thazi",
+      "units": [
+        {
+          "id": "jp-14tk-tk",
+          "toe": "jp-tank-regt-1944",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "jp-rgn",
+      "side": "jp",
+      "name": "ラングーンの守備隊",
+      "region": "rangoon",
+      "units": [
+        {
+          "id": "jp-rgn-a",
+          "toe": "jp-inf-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "uk-221g",
+      "side": "uk",
+      "name": "第221航空群",
+      "base": "monywa",
+      "rangeKm": 450,
+      "fighters": 3,
+      "strike": 4
+    },
+    {
+      "id": "uk-224g",
+      "side": "uk",
+      "name": "第224航空群(シュエボ)",
+      "base": "shwebo",
+      "rangeKm": 400,
+      "fighters": 1,
+      "strike": 2
+    },
+    {
+      "id": "jp-5fd",
+      "side": "jp",
+      "name": "第5飛行師団の残り",
+      "base": "toungoo",
+      "rangeKm": 450,
+      "fighters": 1,
+      "strike": 0.5
+    }
+  ],
+  "rules": {
+    "replacementBySide": {
+      "jp": 0.0,
+      "uk": 0.02
+    },
+    "stockCap": {
+      "jp": {
+        "ammo": 0.6,
+        "fuel": 0.4
+      }
+    },
+    "maxUnitsPerBattle": 10,
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 4,
+          "strike": 8
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_fighter_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "uk",
+    "level": "decisive",
+    "summary": "第17インド師団は3月3〜4日にメイクテーラを取り、第18・第49師団の反撃を退けた。マンダレーは3月20日に落ちた。第14軍は4月に鉄道沿いに南へ進み、5月2〜3日にドラキュラ作戦の上陸でラングーンに入った。日本のビルマ方面軍は東のシッタン川の向こうへ退いた"
+  },
+  "victory": {
+    "uk": {
+      "conditions": [
+        {
+          "id": "meiktila",
+          "type": "region",
+          "region": "meiktila",
+          "points": 3
+        },
+        {
+          "id": "mandalay",
+          "type": "region",
+          "region": "mandalay",
+          "points": 3
+        },
+        {
+          "id": "rangoon",
+          "type": "region",
+          "region": "rangoon",
+          "points": 4
+        },
+        {
+          "id": "toungoo",
+          "type": "region",
+          "region": "toungoo",
+          "points": 1
+        },
+        {
+          "id": "chauk",
+          "type": "region",
+          "region": "chauk",
+          "points": 1
+        },
+        {
+          "id": "pegu",
+          "type": "region",
+          "region": "pegu",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 0.5,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 12,
+        "requires": [
+          "meiktila",
+          "mandalay",
+          "rangoon"
+        ]
+      },
+      "limited": {
+        "minPoints": 6,
+        "requires": [
+          "meiktila",
+          "mandalay"
+        ]
+      }
+    },
+    "jp": {
+      "conditions": [
+        {
+          "id": "rangoon",
+          "type": "region",
+          "region": "rangoon",
+          "points": 4
+        },
+        {
+          "id": "meiktila",
+          "type": "region",
+          "region": "meiktila",
+          "points": 3
+        },
+        {
+          "id": "mandalay",
+          "type": "region",
+          "region": "mandalay",
+          "points": 2
+        },
+        {
+          "id": "toungoo",
+          "type": "region",
+          "region": "toungoo",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 9,
+        "requires": [
+          "rangoon",
+          "meiktila"
+        ]
+      },
+      "limited": {
+        "minPoints": 4,
+        "requires": [
+          "rangoon"
+        ]
+      }
+    }
+  }
+}

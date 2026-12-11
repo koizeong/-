@@ -98,6 +98,12 @@ COMMANDERS = {
         "de-pzg3": cm("ホート", ["methodical", "mobile"]),
         "de-pzg2": cm("グデーリアン", ["aggressive", "mobile"]),
     },
+    "burma-1945": {
+        # 師団長(Slim『Defeat into Victory』の要約で名の知れた人。姓だけ)
+        "uk-17id": cm("コーワン", ["aggressive"]),
+        "uk-19id": cm("リース", ["aggressive"]),
+        "uk-20id": cm("グレイシー", ["methodical"]),
+    },
     "philippines-1941": {
         # 師団長・部隊長(Morton『The Fall of the Philippines』・戦史叢書の要約で名の知れた人。姓だけ)
         "jp-48": cm("土橋", ["methodical"]),

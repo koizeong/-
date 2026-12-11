@@ -157,6 +157,14 @@ TERRAIN = {
         "grebbe": [heights("グレッベベルフ", at=0.62)],
         "rotterdam": [river("マース川", big=True, at=0.5), city("ロッテルダム", at=0.7, size=2)],
     },
+    "burma-1945": {
+        # イラワジ川の渡河(ミンム・ンガズン・ニャウンウーは千数百m の大河)、マンダレー・ヒルと市街、メイクテーラの湖に挟まれた町
+        "myinmu": [river("イラワジ川", at=0.35, big=True)],
+        "sagaing": [river("イラワジ川", at=0.35, big=True)],
+        "nyaungu": [river("イラワジ川", at=0.35, big=True)],
+        "mandalay": [heights("マンダレー・ヒル", at=0.55), city("マンダレー", at=0.75, size=2.0)],
+        "meiktila": [city("メイクテーラ", at=0.6, size=1.2)],
+    },
     "philippines-1941": {
         # バターン:ナティブ山とサマット山が半島を分ける。カルンピットはパンパンガ川の橋。マニラは大きな市街
         "abucay": [heights("ナティブ山", at=0.7, size=1.3)],
