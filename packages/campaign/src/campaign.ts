@@ -608,6 +608,7 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
       ...(reserves.some((r) => r.length) ? { reserves } : {}),
       ...(battle.attacker ? { attacker: sideIds.indexOf(battle.attacker) as 0 | 1 } : {}),
       cards: [],
+      ...(battle.attacker && def.rules.nightAttack?.[battle.attacker] ? { darkStart: def.rules.nightAttack[battle.attacker] } : {}),
       ...(fortify ? { fortify } : {}),
       ...(region.terrain?.length ? { features: region.terrain } : {}),
       // 正面幅に合わせて地図の横の広さを変える(広い平野は広く、隘路・山岳は細く)

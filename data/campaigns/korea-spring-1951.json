@@ -1,0 +1,1662 @@
+{
+  "id": "korea-spring-1951",
+  "name": "志願軍の春季攻勢(1951年4〜6月)",
+  "description": "中国人民志願軍の第5次戦役。約11個軍がカンザス線に攻めかかり、臨津江・華川・加平で国連軍の線を破ってソウルを目指す。国連軍はノー・ネーム線でソウルを守り、攻勢が尽きたところで反撃してカンザス線を取り戻せるか。1段階は4日、13段階。v0・概略図(軍団の顔ぶれと位置の多くは要裏取り)",
+  "notes": "根拠は docs/research/korea-spring-1951.md。作り直しは tools/campaigns/build_korea_spring_1951.py。部隊1つ≒1個師団(志願軍の軍は3つ)。地形の傾向は山地と西欧の農村、季節は春。志願軍の補給の苦しさは備蓄の上限で表す",
+  "era": "1950-korea",
+  "sides": [
+    {
+      "id": "un",
+      "name": "国連軍"
+    },
+    {
+      "id": "kp",
+      "name": "中国人民志願軍と朝鮮人民軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1951-04-22",
+    "daysPerStage": 4,
+    "stages": 13
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "clear"
+    },
+    {
+      "stage": 5,
+      "weather": "overcast"
+    },
+    {
+      "stage": 7,
+      "weather": "rain"
+    },
+    {
+      "stage": 9,
+      "weather": "clear"
+    }
+  ],
+  "regions": {
+    "munsan": {
+      "name": "汶山(臨津江の西)",
+      "x": 42.2,
+      "y": 95.5,
+      "biome": "western-farmland",
+      "frontage": 6,
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.45,
+          "name": "臨津江"
+        }
+      ]
+    },
+    "choksong": {
+      "name": "積城(臨津江。英第29旅団)",
+      "x": 55.4,
+      "y": 105.5,
+      "biome": "mountains",
+      "frontage": 6,
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.45,
+          "name": "臨津江"
+        }
+      ]
+    },
+    "yonchon": {
+      "name": "漣川(カンザス線)",
+      "x": 67.8,
+      "y": 122.1,
+      "biome": "mountains",
+      "frontage": 6
+    },
+    "uijongbu": {
+      "name": "議政府",
+      "x": 66.0,
+      "y": 82.1,
+      "biome": "western-farmland"
+    },
+    "seoul": {
+      "name": "ソウル(金浦の飛行場)",
+      "x": 59.8,
+      "y": 63.3,
+      "biome": "western-farmland",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.7,
+          "size": 2.5,
+          "name": "ソウル"
+        }
+      ]
+    },
+    "suwon": {
+      "name": "水原(後方の補給)",
+      "x": 62.5,
+      "y": 30.0,
+      "biome": "western-farmland",
+      "supply": "un",
+      "airbase": true
+    },
+    "kapyong": {
+      "name": "加平(英連邦第27旅団)",
+      "x": 106.5,
+      "y": 92.1,
+      "biome": "mountains",
+      "frontage": 6,
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "size": 1.2,
+          "name": "677高地"
+        }
+      ]
+    },
+    "hwacheon": {
+      "name": "華川(貯水池・韓国第6師団)",
+      "x": 124.1,
+      "y": 123.2,
+      "biome": "mountains",
+      "frontage": 6
+    },
+    "chunchon": {
+      "name": "春川",
+      "x": 125.8,
+      "y": 97.7,
+      "biome": "mountains"
+    },
+    "hongchon": {
+      "name": "洪川",
+      "x": 139.9,
+      "y": 76.6,
+      "biome": "mountains"
+    },
+    "wonju": {
+      "name": "原州(後方の補給)",
+      "x": 142.6,
+      "y": 37.7,
+      "biome": "mountains",
+      "supply": "un"
+    },
+    "yanggu": {
+      "name": "楊口",
+      "x": 148.7,
+      "y": 123.2,
+      "biome": "mountains",
+      "frontage": 6
+    },
+    "inje": {
+      "name": "麟蹄",
+      "x": 164.6,
+      "y": 118.8,
+      "biome": "mountains",
+      "frontage": 6
+    },
+    "hyonni": {
+      "name": "県里(昭陽江。韓国第3軍団)",
+      "x": 177.8,
+      "y": 104.3,
+      "biome": "mountains",
+      "frontage": 6,
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "昭陽江"
+        }
+      ]
+    },
+    "pyongchang": {
+      "name": "平昌・下珍富里",
+      "x": 183.9,
+      "y": 41.1,
+      "biome": "mountains"
+    },
+    "yangyang": {
+      "name": "襄陽(東海岸)",
+      "x": 204.2,
+      "y": 118.8,
+      "biome": "mountains"
+    },
+    "kangnung": {
+      "name": "江陵(港)",
+      "x": 228.8,
+      "y": 83.2,
+      "biome": "western-farmland",
+      "supply": "un"
+    },
+    "kaesong": {
+      "name": "開城",
+      "x": 22.0,
+      "y": 107.7,
+      "biome": "western-farmland"
+    },
+    "chorwon": {
+      "name": "鉄原(鉄の三角地帯)",
+      "x": 80.1,
+      "y": 138.8,
+      "biome": "western-farmland",
+      "supply": "kp"
+    },
+    "pyonggang": {
+      "name": "平康(鉄の三角地帯)",
+      "x": 88.0,
+      "y": 155.4,
+      "biome": "mountains",
+      "supply": "kp"
+    },
+    "kumhwa": {
+      "name": "金化(鉄の三角地帯)",
+      "x": 103.0,
+      "y": 142.1,
+      "biome": "mountains"
+    },
+    "kumsong": {
+      "name": "金城",
+      "x": 114.4,
+      "y": 158.7,
+      "biome": "mountains"
+    },
+    "kosong": {
+      "name": "高城(東海岸)",
+      "x": 191.0,
+      "y": 153.2,
+      "biome": "mountains",
+      "supply": "kp"
+    }
+  },
+  "links": [
+    {
+      "a": "kaesong",
+      "b": "munsan",
+      "kind": "road"
+    },
+    {
+      "a": "munsan",
+      "b": "choksong",
+      "kind": "road"
+    },
+    {
+      "a": "munsan",
+      "b": "seoul",
+      "kind": "rail"
+    },
+    {
+      "a": "choksong",
+      "b": "uijongbu",
+      "kind": "road"
+    },
+    {
+      "a": "choksong",
+      "b": "yonchon",
+      "kind": "road"
+    },
+    {
+      "a": "yonchon",
+      "b": "uijongbu",
+      "kind": "rail"
+    },
+    {
+      "a": "yonchon",
+      "b": "chorwon",
+      "kind": "rail"
+    },
+    {
+      "a": "uijongbu",
+      "b": "seoul",
+      "kind": "rail"
+    },
+    {
+      "a": "seoul",
+      "b": "suwon",
+      "kind": "rail"
+    },
+    {
+      "a": "uijongbu",
+      "b": "kapyong",
+      "kind": "road"
+    },
+    {
+      "a": "seoul",
+      "b": "kapyong",
+      "kind": "road"
+    },
+    {
+      "a": "kaesong",
+      "b": "chorwon",
+      "kind": "track"
+    },
+    {
+      "a": "chorwon",
+      "b": "pyonggang",
+      "kind": "rail"
+    },
+    {
+      "a": "chorwon",
+      "b": "kumhwa",
+      "kind": "road"
+    },
+    {
+      "a": "pyonggang",
+      "b": "kumhwa",
+      "kind": "road"
+    },
+    {
+      "a": "kumhwa",
+      "b": "kumsong",
+      "kind": "road"
+    },
+    {
+      "a": "kumhwa",
+      "b": "hwacheon",
+      "kind": "road"
+    },
+    {
+      "a": "kumhwa",
+      "b": "kapyong",
+      "kind": "track"
+    },
+    {
+      "a": "kumsong",
+      "b": "hwacheon",
+      "kind": "track"
+    },
+    {
+      "a": "kumsong",
+      "b": "yanggu",
+      "kind": "track"
+    },
+    {
+      "a": "hwacheon",
+      "b": "chunchon",
+      "kind": "road"
+    },
+    {
+      "a": "kapyong",
+      "b": "chunchon",
+      "kind": "rail"
+    },
+    {
+      "a": "chunchon",
+      "b": "hongchon",
+      "kind": "road"
+    },
+    {
+      "a": "hongchon",
+      "b": "wonju",
+      "kind": "road"
+    },
+    {
+      "a": "suwon",
+      "b": "wonju",
+      "kind": "rail"
+    },
+    {
+      "a": "hwacheon",
+      "b": "yanggu",
+      "kind": "road"
+    },
+    {
+      "a": "yanggu",
+      "b": "inje",
+      "kind": "road"
+    },
+    {
+      "a": "chunchon",
+      "b": "yanggu",
+      "kind": "track"
+    },
+    {
+      "a": "inje",
+      "b": "hyonni",
+      "kind": "road"
+    },
+    {
+      "a": "hongchon",
+      "b": "hyonni",
+      "kind": "track"
+    },
+    {
+      "a": "hyonni",
+      "b": "pyongchang",
+      "kind": "road"
+    },
+    {
+      "a": "pyongchang",
+      "b": "wonju",
+      "kind": "road"
+    },
+    {
+      "a": "hyonni",
+      "b": "kangnung",
+      "kind": "road"
+    },
+    {
+      "a": "inje",
+      "b": "yangyang",
+      "kind": "road"
+    },
+    {
+      "a": "yangyang",
+      "b": "kangnung",
+      "kind": "road"
+    },
+    {
+      "a": "kosong",
+      "b": "yangyang",
+      "kind": "road"
+    },
+    {
+      "a": "kosong",
+      "b": "inje",
+      "kind": "track"
+    },
+    {
+      "a": "pyongchang",
+      "b": "kangnung",
+      "kind": "road"
+    },
+    {
+      "a": "hongchon",
+      "b": "kapyong",
+      "kind": "track"
+    }
+  ],
+  "control": {
+    "munsan": "un",
+    "choksong": "un",
+    "yonchon": "un",
+    "uijongbu": "un",
+    "seoul": "un",
+    "suwon": "un",
+    "kapyong": "un",
+    "hwacheon": "un",
+    "chunchon": "un",
+    "hongchon": "un",
+    "wonju": "un",
+    "yanggu": "un",
+    "inje": "un",
+    "hyonni": "un",
+    "pyongchang": "un",
+    "yangyang": "un",
+    "kangnung": "un",
+    "kaesong": "kp",
+    "chorwon": "kp",
+    "pyonggang": "kp",
+    "kumhwa": "kp",
+    "kumsong": "kp",
+    "kosong": "kp"
+  },
+  "formations": [
+    {
+      "id": "un-rok1",
+      "side": "un",
+      "name": "韓国第1師団",
+      "region": "munsan",
+      "units": [
+        {
+          "id": "un-rok1-11",
+          "toe": "rok-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "un-rok1-12",
+          "toe": "rok-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "un-rok1-15",
+          "toe": "rok-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "un-29bde",
+      "side": "un",
+      "name": "英第29旅団",
+      "region": "choksong",
+      "units": [
+        {
+          "id": "un-29bde-29bde",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ],
+      "commander": {
+        "name": "ブロディ",
+        "traits": [
+          "methodical",
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "un-3id",
+      "side": "un",
+      "name": "米第3歩兵師団",
+      "region": "yonchon",
+      "units": [
+        {
+          "id": "un-3id-7",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-3id-15",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-3id-65",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-3id-tk",
+          "toe": "us-tank-bn-1950-e8",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-3id-art",
+          "toe": "us-fa-bn-105",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-25id",
+      "side": "un",
+      "name": "米第25歩兵師団とトルコ旅団",
+      "region": "uijongbu",
+      "units": [
+        {
+          "id": "un-25id-24",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-25id-27",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-25id-35",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-25id-turk",
+          "toe": "tr-bde-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-25id-art",
+          "toe": "us-fa-bn-105",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-1cav",
+      "side": "un",
+      "name": "米第1騎兵師団(第8軍の予備)",
+      "region": "seoul",
+      "units": [
+        {
+          "id": "un-1cav-5cav",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-1cav-7cav",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-1cav-8cav",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-1cav-tk",
+          "toe": "us-tank-bn-1950-e8",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-27bde",
+      "side": "un",
+      "name": "英連邦第27旅団",
+      "region": "kapyong",
+      "units": [
+        {
+          "id": "un-27bde-27bde",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-rok6",
+      "side": "un",
+      "name": "韓国第6師団",
+      "region": "hwacheon",
+      "units": [
+        {
+          "id": "un-rok6-2",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok6-7",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok6-19",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "un-24id",
+      "side": "un",
+      "name": "米第24歩兵師団",
+      "region": "chunchon",
+      "units": [
+        {
+          "id": "un-24id-5",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-24id-19",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-24id-21",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-24id-art",
+          "toe": "us-fa-bn-105",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-1mar",
+      "side": "un",
+      "name": "第1海兵師団",
+      "region": "yanggu",
+      "units": [
+        {
+          "id": "un-1mar-1mar",
+          "toe": "us-ir-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "un-1mar-5mar",
+          "toe": "us-ir-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "un-1mar-7mar",
+          "toe": "us-ir-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "un-1mar-art",
+          "toe": "us-fa-bn-105",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-2id",
+      "side": "un",
+      "name": "米第2歩兵師団(フランス大隊つき)",
+      "region": "hongchon",
+      "units": [
+        {
+          "id": "un-2id-9",
+          "toe": "us-ir-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "un-2id-23",
+          "toe": "us-ir-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "un-2id-38",
+          "toe": "us-ir-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "un-2id-art",
+          "toe": "us-fa-bn-105",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-7id",
+      "side": "un",
+      "name": "米第7歩兵師団",
+      "region": "inje",
+      "units": [
+        {
+          "id": "un-7id-17",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-7id-31",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "un-7id-32",
+          "toe": "us-ir-1950",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "un-rok5",
+      "side": "un",
+      "name": "韓国第5・第7師団",
+      "region": "inje",
+      "units": [
+        {
+          "id": "un-rok5-5",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok5-7",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "un-rok3c",
+      "side": "un",
+      "name": "韓国第3軍団(第3・第9師団)",
+      "region": "hyonni",
+      "units": [
+        {
+          "id": "un-rok3c-3",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok3c-9",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "un-rok1c",
+      "side": "un",
+      "name": "韓国第1軍団(首都・第11師団)",
+      "region": "yangyang",
+      "units": [
+        {
+          "id": "un-rok1c-cap",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        },
+        {
+          "id": "un-rok1c-11",
+          "toe": "rok-inf-regt-1950",
+          "training": "green",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "cn-63",
+      "side": "kp",
+      "name": "第63軍(第19兵団)",
+      "region": "kaesong",
+      "units": [
+        {
+          "id": "cn-63-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-63-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cn-64",
+      "side": "kp",
+      "name": "第64軍(第19兵団)",
+      "region": "kaesong",
+      "units": [
+        {
+          "id": "cn-64-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-64-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cn-65",
+      "side": "kp",
+      "name": "第65軍(第19兵団)",
+      "region": "chorwon",
+      "units": [
+        {
+          "id": "cn-65-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-65-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cn-12",
+      "side": "kp",
+      "name": "第12軍(第3兵団)",
+      "region": "chorwon",
+      "units": [
+        {
+          "id": "cn-12-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-12-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cn-15",
+      "side": "kp",
+      "name": "第15軍(第3兵団)",
+      "region": "pyonggang",
+      "units": [
+        {
+          "id": "cn-15-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-15-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cn-60",
+      "side": "kp",
+      "name": "第60軍(第3兵団)",
+      "region": "kumhwa",
+      "units": [
+        {
+          "id": "cn-60-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "cn-60-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cn-39",
+      "side": "kp",
+      "name": "第39軍",
+      "region": "kumhwa",
+      "units": [
+        {
+          "id": "cn-39-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-39-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cn-40",
+      "side": "kp",
+      "name": "第40軍",
+      "region": "kumsong",
+      "units": [
+        {
+          "id": "cn-40-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-40-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "veteran",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cn-20",
+      "side": "kp",
+      "name": "第20軍(第9兵団)",
+      "region": "kumsong",
+      "units": [
+        {
+          "id": "cn-20-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-20-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cn-27",
+      "side": "kp",
+      "name": "第27軍(第9兵団)",
+      "region": "kumsong",
+      "units": [
+        {
+          "id": "cn-27-d1a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d1b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d1c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d2a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d2b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d2c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d3a",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d3b",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "cn-27-d3c",
+          "toe": "cn-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "kp-east",
+      "side": "kp",
+      "name": "朝鮮人民軍の軍団(東)",
+      "region": "kosong",
+      "units": [
+        {
+          "id": "kp-east-a",
+          "toe": "kp-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.7
+        },
+        {
+          "id": "kp-east-b",
+          "toe": "kp-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.7
+        },
+        {
+          "id": "kp-east-c",
+          "toe": "kp-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.7
+        },
+        {
+          "id": "kp-east-d",
+          "toe": "kp-inf-regt-1950",
+          "training": "regular",
+          "strength": 0.7
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "un-5af",
+      "side": "un",
+      "name": "第5空軍(戦闘爆撃機)",
+      "base": "suwon",
+      "rangeKm": 500,
+      "fighters": 0.5,
+      "strike": 3
+    },
+    {
+      "id": "un-5af-s",
+      "side": "un",
+      "name": "第5空軍(金浦)",
+      "base": "seoul",
+      "rangeKm": 400,
+      "fighters": 0.5,
+      "strike": 2
+    }
+  ],
+  "rules": {
+    "replacementBySide": {
+      "un": 0.01,
+      "kp": 0.02
+    },
+    "stockCap": {
+      "kp": {
+        "ammo": 0.5,
+        "fuel": 1
+      }
+    },
+    "maxUnitsPerBattle": 10,
+    "nightAttack": {
+      "kp": 4
+    },
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 4,
+          "strike": 8
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_fighter_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "un",
+    "level": "decisive",
+    "summary": "志願軍は臨津江・華川で国連軍の線を破ったが、国連軍はノー・ネーム線でソウルを守った。5月の第2段階は東の韓国軍を崩したが続かず、5月21日に攻勢をやめた。国連軍は反撃し、6月のうちにカンザス線へ戻った。志願軍の損害は大きく、この後戦線は38度線の近くで固まった"
+  },
+  "victory": {
+    "kp": {
+      "conditions": [
+        {
+          "id": "seoul",
+          "type": "region",
+          "region": "seoul",
+          "points": 6
+        },
+        {
+          "id": "uijongbu",
+          "type": "region",
+          "region": "uijongbu",
+          "points": 2
+        },
+        {
+          "id": "kapyong",
+          "type": "region",
+          "region": "kapyong",
+          "points": 2
+        },
+        {
+          "id": "chunchon",
+          "type": "region",
+          "region": "chunchon",
+          "points": 2
+        },
+        {
+          "id": "hongchon",
+          "type": "region",
+          "region": "hongchon",
+          "points": 2
+        },
+        {
+          "id": "wonju",
+          "type": "region",
+          "region": "wonju",
+          "points": 2
+        },
+        {
+          "id": "kangnung",
+          "type": "region",
+          "region": "kangnung",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 10,
+        "requires": [
+          "seoul"
+        ]
+      },
+      "limited": {
+        "minPoints": 5,
+        "requires": []
+      }
+    },
+    "un": {
+      "conditions": [
+        {
+          "id": "seoul",
+          "type": "region",
+          "region": "seoul",
+          "points": 5
+        },
+        {
+          "id": "choksong",
+          "type": "region",
+          "region": "choksong",
+          "points": 2
+        },
+        {
+          "id": "hwacheon",
+          "type": "region",
+          "region": "hwacheon",
+          "points": 2
+        },
+        {
+          "id": "inje",
+          "type": "region",
+          "region": "inje",
+          "points": 2
+        },
+        {
+          "id": "yonchon",
+          "type": "region",
+          "region": "yonchon",
+          "points": 1
+        },
+        {
+          "id": "yangyang",
+          "type": "region",
+          "region": "yangyang",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 0.5,
+          "points": 3
+        }
+      ],
+      "decisive": {
+        "minPoints": 12,
+        "requires": [
+          "seoul",
+          "choksong",
+          "hwacheon",
+          "inje"
+        ]
+      },
+      "limited": {
+        "minPoints": 5,
+        "requires": [
+          "seoul"
+        ]
+      }
+    }
+  }
+}

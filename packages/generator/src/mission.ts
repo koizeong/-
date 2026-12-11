@@ -208,6 +208,11 @@ export interface GenerateOptions {
   attacker?: 0 | 1;
   /** 引く偶然の条件のカード(ID)。省略はシードで引く */
   cards?: string[];
+  /**
+   * 始めのこのターン数を暗い時間にし、開始の時刻をその分だけ早める(カード「夜明けの攻撃」と同じ効き目をカードの外から。
+   * 戦役の夜襲 `rules.nightAttack`)。カードの夜明けの攻撃と重なれば長いほう
+   */
+  darkStart?: number;
   /** シナリオの ID・名前(省略は生成の設定から) */
   id?: string;
   name?: string;
@@ -758,14 +763,21 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     }
   };
   if (opts.fortify && (defense || breakthrough)) fortify(opts.fortify.level, { terrain: opts.fortify.terrain, halfWidthM: opts.fortify.halfWidthM }, opts.fortify.fallbackLevel);
+  if (opts.darkStart && opts.darkStart > 0) {
+    rulesExtra.darkTurns = [{ from: 1, to: opts.darkStart }];
+    startHour = Math.max(0, startHour - opts.darkStart);
+  }
   for (const d of drawn) {
     const e = d.card.effect;
     const sideName = era.sides[d.side].name;
     const one = e.type === "air" || e.type === "ammo" || e.type === "delay";
     cardLines.push(`${d.card.name}${one ? `(${sideName})` : ""}:${d.card.description}`);
     if (e.type === "darkStart") {
-      rulesExtra.darkTurns = [{ from: 1, to: e.turns }];
-      startHour = Math.max(0, startHour - e.turns);
+      const prev = (rulesExtra.darkTurns as { to: number }[] | undefined)?.[0]?.to ?? 0;
+      if (e.turns > prev) {
+        rulesExtra.darkTurns = [{ from: 1, to: e.turns }];
+        startHour = Math.max(0, data.startHour - e.turns);
+      }
     } else if (e.type === "weather") {
       weather = { ...weather, initial: e.initial, ...(e.order ? { order: e.order } : {}) };
     } else if (e.type === "ground") {

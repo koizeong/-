@@ -187,6 +187,20 @@ describe("守る側の前もって標定した地点", () => {
   });
 });
 
+describe("夜のうちに始める(戦役の夜襲)", () => {
+  it("darkStart を渡すと始めのターンが暗い時間になり、開始の時刻がその分早まる", () => {
+    const day = generateScenario(spec({ mission: "attack-defense", seed: 3 }), data, biomes, packs, { cards: [] });
+    const night = generateScenario(spec({ mission: "attack-defense", seed: 3 }), data, biomes, packs, { cards: [], darkStart: 4 });
+    expect((night.file.rules as { darkTurns?: unknown }).darkTurns).toEqual([{ from: 1, to: 4 }]);
+    expect((day.file.rules as { darkTurns?: unknown }).darkTurns).toBeUndefined();
+    const hour = (g: typeof day) => (g.file.time as { startHour: number }).startHour;
+    expect(hour(night)).toBe(Math.max(0, hour(day) - 4));
+    const r = buildScenario(night.file, packs);
+    if (!r.ok) throw new Error(r.errors.join("\n"));
+    expect(r.value.ctx.scenario.darkTurns).toEqual([{ from: 1, to: 4 }]);
+  });
+});
+
 describe("偶然の条件のカード", () => {
   for (const [id, card] of Object.entries(data.cards)) {
     it(`${id}(${card.name}):効き目がシナリオに入り、読めて1ターン解ける`, () => {

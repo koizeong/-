@@ -189,6 +189,14 @@ TERRAIN = {
         "sunchon": [pass_("ガントレットの峠")],
         "anju": [river("清川江", big=True, at=0.5)],
     },
+    "korea-spring-1951": {
+        # 臨津江を渡って丘の陣地へ。加平は谷の両側の高地(677高地・504高地)
+        "choksong": [river("臨津江", at=0.45)],
+        "munsan": [river("臨津江", at=0.45)],
+        "kapyong": [heights("677高地", at=0.6, size=1.2)],
+        "hyonni": [river("昭陽江", at=0.5)],
+        "seoul": [city("ソウル", at=0.7, size=2.5)],
+    },
     "korea-1950": {
         "waegwan": [river("洛東江", big=True, at=0.45)],
         "yongsan": [river("洛東江", big=True, at=0.45)],

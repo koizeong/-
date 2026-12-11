@@ -318,6 +318,11 @@ export const CampaignDefSchema = z
          * 数はゲームの手触りのための仮置き(1段階の日数によらない)
          */
         railHops: z.number().int().min(0).default(3),
+        /**
+         * 夜襲(ユーザー判断):陣営 → ターン数。その陣営が攻め手の戦闘は、始めのその数のターンを暗い時間にして夜のうちに始める
+         * (志願軍の夜の浸透・夜襲。生成器の darkStart)。遭遇戦・守る側には効かない
+         */
+        nightAttack: z.record(id, z.number().int().min(1).max(12)).optional(),
         /** 決定的に負けた側の部隊が、さらに失う戦力の割合(潰走・落伍) */
         decisiveExtraLoss: z.number().min(0).max(1).default(0.1),
         /**

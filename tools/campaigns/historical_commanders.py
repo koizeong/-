@@ -227,6 +227,9 @@ COMMANDERS = {
         "su-2ga": cm("マリノフスキー", ["methodical", "aggressive"]),
         "de-hollidt": cm("ホリト", ["methodical"]),
     },
+    "korea-spring-1951": {
+        "un-29bde": cm("ブロディ", ["methodical", "tenacious"]),
+    },
     "weserubung-1940": {
         "de-dietl": cm("ディートル", ["tenacious", "inspiring"]),
         "no-6div": cm("フライシャー", ["tenacious"]),

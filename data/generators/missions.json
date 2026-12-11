@@ -423,13 +423,17 @@
         "ww1-korea-generic",
         "us",
         "su",
-        "korea-north"
+        "korea-north",
+        "korea-south",
+        "uk"
       ],
       "toe": [
         "ww1-korea-generic",
         "us",
         "su",
-        "korea-north"
+        "korea-north",
+        "korea-south",
+        "uk"
       ],
       "sides": [
         {
