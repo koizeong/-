@@ -102,6 +102,11 @@ toe(
     "tank_battalion",
     [el("戦車中隊(シュナイダー)", 3, 30, [("fr-ca1", 4)], "中隊")],
 )
+# 第一次大戦の戦車の遅さ・故障・擱座・車内の疲れ(docs/research/ww1-tanks-trenches.md の1)。最高速度 8km/h(Wikipedia「Comparison of World War I tanks」)。
+# 故障 2.5%/km・擱座 1.5%/km(塹壕の帯)は、カンブレーの初日の英の Mark IV(476両のうち故障71・擱座43、進んだのは約6km)から出した目安で、
+# CA1 そのものの数ではない(CA1 は故障の多い車両とされる。TODO(要裏取り):出典候補は Zaloga『French Tanks of World War I』)。
+# 乗員の疲れ 1.5倍:車内は 38℃ を超え、排気・発射煙で7〜8時間が限り(Wikipedia「British heavy tanks of the First World War」。倍率は仮置き)
+P.ww1_tank("fr-ca1-grp-1918", road_kmh=8, breakdown_per_km=0.025, ditch_per_km=0.015, crew_fatigue=1.5)
 
 # 1940年の戦車:中隊の数・両数は**仮置き**(TODO(要裏取り):Zaloga『French Tanks of World War II』、littlewars の戦闘序列)
 toe(

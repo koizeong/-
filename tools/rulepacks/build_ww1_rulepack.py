@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""
+第一次世界大戦のルールパックを作る(ユーザー判断 2026-12:「第一次は戦車の遅さや防御の優位性を事実準拠で実装。第二次と差別化して」)。
+
+    python3 tools/rulepacks/build_ww1_rulepack.py
+
+出力: data/rulepacks/ww1.json
+
+WWI〜朝鮮戦争のルールパック(data/rulepacks/ww1-korea.json)を元に、第一次大戦で違う所だけを書き換える。
+戦車の遅さ・故障・擱座・車内の疲れは車両ごとに違うので編制表(breakdown・speedMpm・crewFatigueMultiplier)に書き、
+ここには地形の擱座の危険(ditchRisk)と、塹壕の守りの強さを書く。根拠と残りの裏取りは docs/research/ww1-tanks-trenches.md。
+"""
+
+import copy
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = json.loads((ROOT / "data/rulepacks/ww1-korea.json").read_text())
+
+rp = copy.deepcopy(BASE)
+rp["id"] = "ww1"
+rp["name"] = "第一次世界大戦(1914〜1918年)"
+rp["notes"] = (
+    "第一次大戦の時代ルール(ユーザー判断 2026-12。tools/rulepacks/build_ww1_rulepack.py)。WWI〜朝鮮戦争のルールパックを元に、"
+    "塹壕の守りの強さ(深い掩蔽壕で砲撃に耐える・前進しながらの射撃が弱い・陣地への肉薄に大きな力の比)と、"
+    "砲弾穴の地帯・戦車の擱座の危険を書き換えた。根拠は docs/research/ww1-tanks-trenches.md"
+)
+
+# ---------------------------------------------------------------- 塹壕の守り
+# 深い掩蔽壕:ソンム(1916年)の独軍の掩蔽壕は 6〜9m の深さで、7日間の準備砲撃でも第1線の守備隊はほとんど損害を出さず、
+# 砲撃が止むと地上へ上がって機関銃で迎えた(Wikipedia「Capture of La Boisselle」ほか。docs/research/ww1-tanks-trenches.md の2)。
+# 塹壕陣地(4)・坑道陣地(5)への間接射撃(砲撃・空襲)の倍率を、WWI〜朝鮮の 0.7・0.3 から 0.35・0.2 へ下げる
+# (陣地の 0.2・0.12 と掛けて、平地の約7%・2%)。倍率そのものは仮置き TODO(要裏取り):出典候補は Middlebrook『The First Day on the Somme』、
+# Griffith『Battle Tactics of the Western Front』。制圧は今までどおり効く(掩蔽壕に籠もって撃ち返せない)
+rp["combat"]["indirectEntrenchmentDamageTaken"] = [1, 1, 1, 1, 0.35, 0.2]
+# 前進しながらの射撃:1916〜18年の歩兵は小銃と少数の軽機関銃(ルイス・ショーシャ)で、走りながら撃ち返して守り手を抑えることが
+# 第二次大戦の分隊の火力と運動より難しかった(歩兵の小隊の軽機関銃は1917年から)。WWI〜朝鮮の 0.7 を 0.5 に(仮置き TODO(要裏取り):
+# 出典候補は Griffith 同上、Lupfer『The Dynamics of Doctrine』)
+rp["combat"]["combatMoveFirepowerMultiplier"] = 0.5
+# 陣地への肉薄:塹壕陣地・坑道陣地に取りつくのに要る力の比を 2.5・3 → 3・3.5 に(仮置き TODO(要裏取り))
+rp["combat"]["assault"]["entrenchmentRatioMultiplier"] = [1, 1, 1.5, 2, 3, 3.5]
+
+# ---------------------------------------------------------------- 地形
+# 擱座の危険(編制表の breakdown.ditchPerKm に掛ける)。ditchPerKm はカンブレーの初日(塹壕の帯を越えた)の擱座から決めたので、
+# 塹壕線・砲弾穴の地帯を1、ほかの地形は小さく(仮置き TODO(要裏取り))
+DITCH = {"plain": 0.3, "forest": 0.6, "town": 0.4, "hill": 0.5, "river": 1.0, "trench": 1.0}
+for k, v in DITCH.items():
+    if k in rp["terrain"]:
+        rp["terrain"][k]["ditchRisk"] = v
+# 砲弾穴の地帯(無人地帯・砲撃で耕された地面):徒歩は遅く、車両はさらに遅い。穴は身を隠す場所になる(陣地の上限2)。
+# パッシェンデールでは泥の砲弾穴で戦車が動けなくなった。数値は仮置き TODO(要裏取り)
+rp["terrain"]["cratered"] = {
+    "name": "砲弾穴の地帯",
+    "notes": "無人地帯・砲撃で耕された地面(第一次大戦)。徒歩0.6・車両0.25倍、穴が身を隠す場所になり陣地の上限2。戦車の擱座の危険1(数値は仮置き)",
+    "entrenchmentCap": 2,
+    "speedMultiplier": 0.6,
+    "vehicleSpeedMultiplier": 0.25,
+    "concealment": 0.9,
+    "moveFatigueMultiplier": 1.3,
+    "ditchRisk": 1.0,
+}
+
+out = ROOT / "data/rulepacks/ww1.json"
+out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
+print("wrote", out)

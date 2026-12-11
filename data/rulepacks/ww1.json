@@ -1,0 +1,2985 @@
+{
+  "id": "ww1",
+  "name": "第一次世界大戦(1914〜1918年)",
+  "notes": "第一次大戦の時代ルール(ユーザー判断 2026-12。tools/rulepacks/build_ww1_rulepack.py)。WWI〜朝鮮戦争のルールパックを元に、塹壕の守りの強さ(深い掩蔽壕で砲撃に耐える・前進しながらの射撃が弱い・陣地への肉薄に大きな力の比)と、砲弾穴の地帯・戦車の擱座の危険を書き換えた。根拠は docs/research/ww1-tanks-trenches.md",
+  "facing": {
+    "frontHalfArcDeg": 60,
+    "rearHalfArcDeg": 45,
+    "damageMultiplier": {
+      "front": 1.0,
+      "flank": 1.5,
+      "rear": 2.0
+    },
+    "armoredDamageMultiplier": {
+      "front": 0.75,
+      "flank": 2.0,
+      "rear": 2.5
+    }
+  },
+  "combatMoveSpeedRatio": 0.5,
+  "roadSpeedMultiplier": 1.5,
+  "entrenchment": {
+    "notes": "陣地は0〜5(ユーザー判断 2026-11。CLAUDE.md の設計ルール11を広げた)。戦いの途中に築けるのは3まで(fieldMaxLevel)。4=塹壕陣地・5=坑道陣地は、築城の地形(塹壕線 trench 上限4・坑道陣地 cave 上限5)にいる部隊だけが届く(何日も前から作り込んだ陣地。地形に入って12時間・24時間動かずにいれば。シナリオの始めの陣地なら初めから)。受ける損害 0.2・0.12、突破の阻止の力 6・8倍、肉薄の比 2.5・3倍は、3段までの段の比(約0.65〜0.7倍ずつ)を延ばした仮置き。間接射撃(砲撃・空襲・艦砲)にはさらに 0.7(塹壕)・0.3(坑道)を掛ける(combat.indirectEntrenchmentDamageTaken。硫黄島・沖縄で艦砲・爆撃が坑道陣地にほとんど効かなかったことから。数値は仮置き。TODO(要裏取り):出典候補は Bartley『Iwo Jima: Amphibious Epic』、Appleman『Okinawa: The Last Battle』)。陣地に強い武器(火炎放射器・爆薬 entrenchmentPierce)は今の式のまま陣地の守りを差し引くので、坑道にも効く",
+    "minLevel": 0,
+    "maxLevel": 5,
+    "fieldMaxLevel": 3,
+    "hoursToLevel": [
+      0.5,
+      2,
+      8,
+      12,
+      24
+    ]
+  },
+  "detection": {
+    "baseRangeM": 3000,
+    "typeIdentifiedRatio": 0.6,
+    "fullyIdentifiedRatio": 0.3,
+    "sizeEstimateError": 0.2,
+    "eyeHeightM": 5,
+    "movingSignatureMultiplier": 1.5
+  },
+  "fog": {
+    "default": "medium",
+    "levels": {
+      "light": {
+        "name": "薄い",
+        "detectionRangeMultiplier": 1.3,
+        "sizeEstimateErrorMultiplier": 0.5,
+        "ghostHours": null
+      },
+      "medium": {
+        "name": "中",
+        "detectionRangeMultiplier": 1.0,
+        "sizeEstimateErrorMultiplier": 1.0,
+        "ghostHours": 6
+      },
+      "heavy": {
+        "name": "濃い",
+        "detectionRangeMultiplier": 0.75,
+        "sizeEstimateErrorMultiplier": 1.5,
+        "ghostHours": 2
+      }
+    }
+  },
+  "breakthrough": {
+    "zoneRadiusM": 500,
+    "ratioThreshold": 2.0,
+    "armorBonus": 1.0,
+    "columnMultiplier": 0.5,
+    "infiltrationMultiplier": 2.0,
+    "entrenchmentMultiplier": [
+      1.0,
+      2.0,
+      3.0,
+      4.5,
+      6.0,
+      8.0
+    ],
+    "suppressionPenalty": 0.7,
+    "entrenchedSuppressionShield": 0.2,
+    "shakenMultiplier": 0.5,
+    "zoneSpeedMultiplier": 0.5,
+    "breachedMoraleLoss": 0.05,
+    "penetratorExposed": true,
+    "concentrationRadiusM": 800,
+    "concentrationWeight": 0.5,
+    "closeAssaultM": 150,
+    "antiArmor": {
+      "rangeM": 300,
+      "fullRatio": 0.08,
+      "minFactor": 0.2
+    }
+  },
+  "frontage": {
+    "reducedBelowStrength": 0.5,
+    "reducedMultiplier": 0.5,
+    "combatWidthMultiplier": 1.5,
+    "shiftMaxM": 500,
+    "shiftMaxTurnDeg": 45
+  },
+  "encirclement": {
+    "directions": 16,
+    "escapeDistanceM": 2000,
+    "moraleLoss": 0.15,
+    "surrenderMoraleBelow": 0.1,
+    "surrenderAmmoBelow": 0.05,
+    "surrenderAfterTurns": 4,
+    "releasePerTurn": 1
+  },
+  "lastStand": {
+    "gaugePerOrder": 1,
+    "decayPerTurn": 0.25,
+    "moraleRecoveryPenaltyPerPoint": 0.15,
+    "moraleRecoveryFloor": 0.25,
+    "lossMoraleShock": 0.05
+  },
+  "counterattack": {
+    "firepowerMultiplier": 1.3,
+    "breakthroughMultiplier": 1.3
+  },
+  "contactRangeM": 1000,
+  "combat": {
+    "damageScale": 0.05,
+    "damageSpread": 0.15,
+    "combatMoveFirepowerMultiplier": 0.5,
+    "formationDamageTaken": {
+      "column": 1.5,
+      "deploying": 1.3,
+      "deployed": 1.0
+    },
+    "entrenchmentDamageTaken": [
+      1.0,
+      0.65,
+      0.45,
+      0.3,
+      0.2,
+      0.12
+    ],
+    "indirectEntrenchmentDamageTaken": [
+      1,
+      1,
+      1,
+      1,
+      0.35,
+      0.2
+    ],
+    "moraleStateDamageTaken": {
+      "shaken": 1.25,
+      "routed": 1.5
+    },
+    "routedStrengthWeightMultiplier": 2.0,
+    "routedStrengthWeightDirectOnly": true,
+    "routedFormationDamageTaken": 1.0,
+    "gaugeWeights": {
+      "strength": 0.12,
+      "suppression": 6.0,
+      "morale": 1.5
+    },
+    "suppressionFirepowerPenalty": 0.7,
+    "assault": {
+      "stances": [
+        "attack",
+        "wedge"
+      ],
+      "rangeM": 200,
+      "minSuppression": 0.5,
+      "ratioThreshold": 1.5,
+      "defenderStrengthLoss": 0.1,
+      "attackerStrengthLoss": 0.05,
+      "attackerMoraleLoss": 0.15,
+      "entrenchmentRatioMultiplier": [
+        1,
+        1,
+        1.5,
+        2,
+        3,
+        3.5
+      ]
+    },
+    "armorSuppression": {
+      "firepowerRelief": 0.6,
+      "visionPenalty": 0.6
+    },
+    "suppressionRecoveryPerMin": 0.01,
+    "indirectImpactRadiusM": 400,
+    "indirectDamageScale": 1.5,
+    "observedFireDelayMinutes": 5,
+    "observation": {
+      "unobservedScatterM": 250,
+      "unobservedEffect": 0.7,
+      "adjustMinutes": 6,
+      "adjustEffect": 0.25,
+      "adjustedOpeningShare": 1,
+      "registrationRadiusM": 300,
+      "registrationMax": 16,
+      "airAdjustMultiplier": 1
+    },
+    "directFireMoraleMultiplier": 2.0,
+    "targetPriority": {
+      "distanceScaleM": 300,
+      "frontWeight": 2.0,
+      "approachingWeight": 2.0
+    },
+    "openingFire": {
+      "minutes": 10,
+      "multiplier": 4
+    },
+    "massedFire": {
+      "perExtraBattery": 0.5,
+      "max": 2.0,
+      "firstMinutes": 10
+    },
+    "repeatedBombardment": {
+      "strengthMultiplier": 0.5
+    },
+    "crowding": {
+      "overlapThreshold": 0.5,
+      "depthM": 400,
+      "pointWidthM": 300,
+      "graceMinutes": 15,
+      "rampMinutes": 15,
+      "clearRate": 3,
+      "saturateOverlap": 1.5,
+      "indirectDamageTaken": 1.5,
+      "firepower": 0.8,
+      "speed": 0.7,
+      "moraleLossPerMin": 0.003,
+      "moraleFloor": 0.4
+    },
+    "counterBattery": {
+      "revealChance": 0.5,
+      "blockWhenUnderFire": true
+    },
+    "escort": {
+      "withinM": 300,
+      "armoredDamageMultiplier": 0.75
+    },
+    "penetration": {
+      "lowRatio": 0.8,
+      "highRatio": 1.2,
+      "minFactor": 0.05,
+      "turretShare": 0.35,
+      "facingBlend": 0.5,
+      "overmatchRatio": 2,
+      "overmatchFactor": 2,
+      "armoredMoraleMultiplier": 0.35,
+      "notes": "貫通力 ÷ 装甲 の比が 0.8 以下で 0.05、1.2 以上で1(その間は直線)。2倍以上なら2倍(一発で確実に撃破する。ティーガーの 88mm とクロムウェルの装甲など)。装甲の部分が受ける士気の損害は 0.35 倍(乗員は装甲に守られ、士気は撃破された車両の数で落ちる。前は抜けない弾でも損害に比例して士気が削れ、ヴィレル=ボカージュのティーガー中隊は戦力を2%失っただけで潰走した)。2・2・0.35 は仮置き。TODO(要裏取り):出典候補は Jentz『Germany's Tiger Tanks』の射撃試験、英陸軍の作戦研究(No.2 ORS)の戦車の損失の分析"
+    },
+    "lineOfFire": {
+      "samples": 5,
+      "blockerHalfDepthM": 100,
+      "endClearanceM": 150,
+      "unitHeightM": 3
+    },
+    "surprise": {
+      "damageMultiplier": 1.5,
+      "moraleMultiplier": 1.5,
+      "durationMinutes": 15
+    }
+  },
+  "landing": {
+    "notes": "上陸の混乱(ユーザー判断 2026-12):海・大河・干潟から陸へ上がった部隊は制圧0.25・士気−0.03(仮置き。舟艇・装軌車から降りて隊を立て直す間の混乱。TODO(要裏取り):出典候補 FMFM の上陸の教範・タラワの戦闘報告)",
+    "suppression": 0.25,
+    "moraleLoss": 0.03
+  },
+  "specialties": {
+    "marine": {
+      "name": "海兵・陸戦隊",
+      "notes": "水ぎわに強い(ユーザー判断 2026-12):上陸の混乱0.4倍、上陸から1ターンの展開の時間0.5倍、干潟の速さ2倍。すべて仮置き TODO(要裏取り):出典候補 FMFM・海軍陸戦隊の教範",
+      "terrainSpeedMultiplier": {
+        "tidal_flat": 2
+      },
+      "landingShockMultiplier": 0.4,
+      "landingDeployMultiplier": 0.5
+    },
+    "mountain": {
+      "name": "山岳部隊",
+      "notes": "山地に強い(ユーザー判断 2026-12):高地・山腹の速さ1.3倍、そこを動いたときの疲れ0.5倍(地形そのものの1.5倍と合わせて平地並み)。すべて仮置き TODO(要裏取り):出典候補 独の山岳猟兵の教範・米第10山岳師団の記録",
+      "terrainSpeedMultiplier": {
+        "hill": 1.3,
+        "fortified_slope": 1.3
+      },
+      "terrainFatigueMultiplier": {
+        "hill": 0.5,
+        "fortified_slope": 0.5
+      }
+    }
+  },
+  "supply": {
+    "outOfAmmoFirepowerMultiplier": 0.2,
+    "outOfStockMoraleLossPerMin": 0.002,
+    "outOfStockMoraleFloor": 0.3,
+    "outOfStockMoraleFloorNotes": "ユーザー判断 2026-12:弾切れ・燃料切れの士気低下は潰走の少し上で止まり、潰走中の部隊は下がらない(固まったまま勝手に投降しない)。仮置き",
+    "combatMoveFuelMultiplier": 1.5,
+    "combatMoveAmmoMultiplier": 1.3,
+    "controlRangeM": 1000,
+    "accessRangeM": 2000,
+    "distanceScaleM": 20000,
+    "shells": {
+      "basicLoadRounds": 100,
+      "roundsPerMinute": 1,
+      "fireRateMultiplier": 0.5
+    },
+    "trains": {
+      "motor": {
+        "rateMultiplier": 1,
+        "distanceScaleMultiplier": 1,
+        "mudMultiplier": 0.6,
+        "snowMultiplier": 0.7
+      },
+      "horse": {
+        "rateMultiplier": 0.7,
+        "distanceScaleMultiplier": 0.4,
+        "mudMultiplier": 0.8,
+        "snowMultiplier": 0.8
+      },
+      "porter": {
+        "rateMultiplier": 0.5,
+        "distanceScaleMultiplier": 0.2,
+        "mudMultiplier": 0.85,
+        "snowMultiplier": 0.7
+      }
+    },
+    "resupply": {
+      "ammoHoursToFull": 6,
+      "indirectHoursToFull": 36,
+      "fuelHoursToFull": 6
+    }
+  },
+  "morale": {
+    "shakenBelow": 0.5,
+    "shakenFirepowerMultiplier": 0.7,
+    "routBelow": 0.25,
+    "rallyAbove": 0.45,
+    "routRetreatDistanceM": 3000,
+    "routToFriends": {
+      "searchM": 8000,
+      "behindM": 300,
+      "standoffM": 500
+    },
+    "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、8km の内の、自分より 300m 以上敵から遠い最寄りの味方の 500m 後ろまで下がる(行ける味方がいなければ敵から 3km 離れる)。距離は仮置き",
+    "routedSpeedMultiplier": 0.6,
+    "recoveryPerMin": 0.002,
+    "outOfStockRecoveryMultiplier": 0.3,
+    "outOfStockRecoveryNotes": "ユーザー判断 2026-12:弾薬・燃料が尽きても士気は 0.3 倍でゆっくり戻る(潰走したまま補給が切れて固まらないように。仮置き)",
+    "entrenchmentRecoveryBonusPerLevel": 0.5,
+    "depthRangeM": 2000,
+    "depthRecoveryBonus": 0.5,
+    "overrunStrengthLoss": 0.15,
+    "overrunRangeM": 250,
+    "lossCeilingFactor": 0.5,
+    "routStrengthLoss": 0.1,
+    "routCeilingLoss": 0.15
+  },
+  "fatigue": {
+    "marchPerHour": 0.03,
+    "combatMovePerHour": 0.08,
+    "firingPerHour": 0.05,
+    "underFirePerHour": 0.04,
+    "nightActionPerHour": 0.1,
+    "restPerHour": 0.05,
+    "speedPenalty": 0.5,
+    "firepowerPenalty": 0.4
+  },
+  "terrain": {
+    "plain": {
+      "name": "平地",
+      "entrenchmentCap": 1,
+      "speedMultiplier": 1.0,
+      "concealment": 1.0,
+      "ditchRisk": 0.3
+    },
+    "forest": {
+      "name": "森林",
+      "entrenchmentCap": 2,
+      "speedMultiplier": 0.5,
+      "concealment": 0.5,
+      "ambushCover": 0.4,
+      "obstacleHeightM": 15,
+      "ditchRisk": 0.6
+    },
+    "town": {
+      "name": "町",
+      "entrenchmentCap": 3,
+      "speedMultiplier": 0.8,
+      "concealment": 0.6,
+      "ambushCover": 0.4,
+      "obstacleHeightM": 10,
+      "ditchRisk": 0.4
+    },
+    "river": {
+      "name": "川(渡河できる)",
+      "entrenchmentCap": 0,
+      "speedMultiplier": 0.2,
+      "vehicleSpeedMultiplier": 0.1,
+      "concealment": 1.0,
+      "amphibiousSpeedMultiplier": 0.6,
+      "water": true,
+      "ditchRisk": 1.0
+    },
+    "large_river": {
+      "name": "大河・海(揚陸能力のある部隊だけ渡れる)",
+      "entrenchmentCap": 0,
+      "speedMultiplier": 0,
+      "vehicleSpeedMultiplier": 0,
+      "concealment": 1.0,
+      "amphibiousSpeedMultiplier": 0.3,
+      "damageTakenMultiplier": 1.5,
+      "navigable": true,
+      "water": true,
+      "navalSpeedMultiplier": 0.5
+    },
+    "tidal_flat": {
+      "name": "干潟(揚陸能力のある部隊だけ遅く通れる)",
+      "entrenchmentCap": 0,
+      "speedMultiplier": 0,
+      "vehicleSpeedMultiplier": 0,
+      "concealment": 1.0,
+      "amphibiousSpeedMultiplier": 0.15,
+      "damageTakenMultiplier": 1.5,
+      "navigable": true,
+      "water": true,
+      "navalSpeedMultiplier": 0
+    },
+    "hill": {
+      "name": "高地",
+      "entrenchmentCap": 2,
+      "speedMultiplier": 0.7,
+      "vehicleSpeedMultiplier": 0.5,
+      "moveFatigueMultiplier": 1.5,
+      "concealment": 0.9,
+      "ambushCover": 0.8,
+      "elevationM": 40,
+      "damageTakenMultiplier": 0.8,
+      "observerVisionMultiplier": 1.3,
+      "ditchRisk": 0.5
+    },
+    "jungle": {
+      "name": "ジャングル",
+      "entrenchmentCap": 2,
+      "speedMultiplier": 0.3,
+      "vehicleSpeedMultiplier": 0.05,
+      "concealment": 0.3,
+      "ambushCover": 0.5,
+      "obstacleHeightM": 20
+    },
+    "plantation": {
+      "name": "ゴム園",
+      "entrenchmentCap": 1,
+      "speedMultiplier": 0.8,
+      "vehicleSpeedMultiplier": 0.6,
+      "concealment": 0.7,
+      "ambushCover": 0.6,
+      "obstacleHeightM": 10
+    },
+    "volcanic_sand": {
+      "name": "火山砂",
+      "entrenchmentCap": 1,
+      "speedMultiplier": 0.6,
+      "vehicleSpeedMultiplier": 0.25,
+      "concealment": 1.0
+    },
+    "fortified_slope": {
+      "name": "要塞化した山腹",
+      "entrenchmentCap": 3,
+      "speedMultiplier": 0.4,
+      "vehicleSpeedMultiplier": 0.1,
+      "moveFatigueMultiplier": 1.5,
+      "concealment": 0.4,
+      "ambushCover": 0.5,
+      "elevationM": 40,
+      "damageTakenMultiplier": 0.8,
+      "observerVisionMultiplier": 1.3,
+      "obstacleHeightM": 10
+    },
+    "trench": {
+      "name": "塹壕線(築城)",
+      "notes": "前から掘ってある塹壕・掩体の線(第一次大戦・朝鮮の陣地戦)。陣地の上限4。徒歩0.7・車両0.3倍、見つけにくさは平地の0.8倍(仮置き)",
+      "entrenchmentCap": 4,
+      "speedMultiplier": 0.7,
+      "vehicleSpeedMultiplier": 0.3,
+      "concealment": 0.8,
+      "ambushCover": 0.7,
+      "ditchRisk": 1.0
+    },
+    "cave": {
+      "name": "坑道陣地(築城)",
+      "notes": "トーチカ・洞窟・地下の通路でつないだ陣地(硫黄島・沖縄・九州)。陣地の上限5。高地と同じ標高・受ける損害で、徒歩・車両は高地の0.6・0.3倍、見つけにくさは高地の0.5倍(仮置き)",
+      "entrenchmentCap": 5,
+      "speedMultiplier": 0.42,
+      "vehicleSpeedMultiplier": 0.15,
+      "concealment": 0.45,
+      "ambushCover": 0.5,
+      "elevationM": 40,
+      "damageTakenMultiplier": 0.8,
+      "observerVisionMultiplier": 1.3
+    },
+    "impassable_high": {
+      "name": "峻険な高地(侵入不可)",
+      "entrenchmentCap": 0,
+      "speedMultiplier": 0,
+      "vehicleSpeedMultiplier": 0,
+      "concealment": 1.0,
+      "elevationM": 150
+    },
+    "open_ocean": {
+      "name": "外洋(上陸の装軌車・舟艇でも入れない。艦は通れる)",
+      "notes": "上陸した部隊が外海を回り込まないようにする海(タラワの島の南と東の外海。上陸の装軌車は礁湖の側の浜へだけ上がった)",
+      "entrenchmentCap": 0,
+      "speedMultiplier": 0,
+      "vehicleSpeedMultiplier": 0,
+      "amphibiousSpeedMultiplier": 0,
+      "navigable": true,
+      "navalSpeedMultiplier": 1,
+      "concealment": 1.0,
+      "water": true
+    },
+    "sea": {
+      "name": "海",
+      "entrenchmentCap": 0,
+      "speedMultiplier": 0,
+      "vehicleSpeedMultiplier": 0,
+      "amphibiousSpeedMultiplier": 0.3,
+      "navigable": true,
+      "navalSpeedMultiplier": 1,
+      "concealment": 1.0,
+      "water": true
+    },
+    "cratered": {
+      "name": "砲弾穴の地帯",
+      "notes": "無人地帯・砲撃で耕された地面(第一次大戦)。徒歩0.6・車両0.25倍、穴が身を隠す場所になり陣地の上限2。戦車の擱座の危険1(数値は仮置き)",
+      "entrenchmentCap": 2,
+      "speedMultiplier": 0.6,
+      "vehicleSpeedMultiplier": 0.25,
+      "concealment": 0.9,
+      "moveFatigueMultiplier": 1.3,
+      "ditchRisk": 1.0
+    }
+  },
+  "stances": {
+    "standard": {
+      "name": "標準",
+      "notes": "ふだんの構え。動き・撃ち合いに倍率なし",
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 1.0,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 1.0,
+      "damageTakenMultiplier": 1.0,
+      "ammoConsumptionMultiplier": 1.0
+    },
+    "attack": {
+      "name": "強襲",
+      "notes": "1ターンだけ全力で攻める:火力1.3倍・突破1.5倍・士気の打撃を受けにくい。受ける損害1.3倍・疲れやすく、陣地は1段下がる。済むと標準に戻る",
+      "entrenchmentCapModifier": -1,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 1.0,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 1.3,
+      "damageTakenMultiplier": 1.3,
+      "ammoConsumptionMultiplier": 1.3,
+      "breakthroughMultiplier": 1.5,
+      "breakthroughIgnoresDamage": true,
+      "fatigueMultiplier": 1.5,
+      "effectTurns": 1,
+      "moraleDamageTakenMultiplier": 0.4,
+      "revertWhenSpent": true
+    },
+    "defense": {
+      "name": "死守",
+      "notes": "動かずに踏みとどまる:潰走しない・受ける損害0.75倍・陣地の上限+1(火力0.8倍)。包囲されると自動で輪になる。失うと陣営の士気が下がる",
+      "entrenchmentCapModifier": 1,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 1.0,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 0.8,
+      "damageTakenMultiplier": 0.75,
+      "ammoConsumptionMultiplier": 0.9,
+      "immobile": true,
+      "neverRouts": true,
+      "shakenStrengthWeightMultiplier": 2.0,
+      "brokenStrengthWeightMultiplier": 3.0,
+      "lastStand": true,
+      "whenEncircled": {
+        "ignoresFacing": true,
+        "encirclementMoraleMultiplier": 0.8,
+        "frontageMultiplier": 0.6,
+        "shape": "ring"
+      }
+    },
+    "ambush": {
+      "name": "伏撃",
+      "notes": "動かずに潜む:森林・町・密林では近くまで見つからないが、平地では見破られる(見つかる距離0.3倍 × 地形の掩蔽。森林・町0.4)。斥候・航空偵察には確率で見つかる。敵が500m以内に入るまで撃たず(撃たれたら撃ち返す)、隠れたまま撃ち始めると5分は火力2倍。気づかず踏み込む行軍の縦隊に強い。側面・背後を突かれると損害1.5倍。撃ったターンは露呈する",
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 0.3,
+      "reconSignatureMultiplier": 0.6,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 1.0,
+      "damageTakenMultiplier": 1.0,
+      "ammoConsumptionMultiplier": 1.0,
+      "immobile": true,
+      "flankRearDamageTakenMultiplier": 1.5,
+      "revealOnFire": true,
+      "openingFireMultiplier": 2.0,
+      "openingFireMinutes": 5,
+      "holdFireBeyondM": 500
+    },
+    "reserve": {
+      "name": "予備",
+      "notes": "後ろに控える:士気・疲労の回復が3倍。予備からほかの姿勢へは切替を待たずにすぐ移れる。前進してくる敵へ反撃に出ると、反撃の力がさらに1.2倍(条件付き命令の「逆襲」と組める)",
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 1.0,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 1.0,
+      "damageTakenMultiplier": 1.0,
+      "ammoConsumptionMultiplier": 1.0,
+      "moraleRecoveryMultiplier": 3.0,
+      "fatigueRecoveryMultiplier": 3.0,
+      "counterattackMultiplier": 1.2,
+      "counterattackVsAdvancing": true,
+      "releaseImmediate": true
+    },
+    "wedge": {
+      "name": "突撃隊形",
+      "notes": "機甲の突撃隊形:狭い正面に密集して阻止圏を速く抜ける(突破1.4倍・火力1.15倍)。見つかりやすく、受ける損害1.2倍",
+      "branches": [
+        "armor"
+      ],
+      "entrenchmentCapModifier": -1,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 1.2,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 1.15,
+      "damageTakenMultiplier": 1.2,
+      "ammoConsumptionMultiplier": 1.1,
+      "breakthroughMultiplier": 1.4,
+      "fatigueMultiplier": 1.3,
+      "frontageMultiplier": 0.4,
+      "zoneSpeedMultiplier": 1.6,
+      "flankRearDamageTakenMultiplier": 1.2,
+      "shape": "wedge"
+    },
+    "evade": {
+      "name": "回避運動",
+      "notes": "艦の回避運動(之字に走り、変針を繰り返す)。撃つ側も撃たれる側も射撃の修正が進まない(撃ち始めの4割のまま)。走る魚雷の当たりは 0.6 倍、行き先へ進む速さは 0.7 倍。命じるとすぐ効く。コマンドルスキー諸島沖で200発以上が至近に落ちても当たらなかったこと、サマール沖の回避から。数値は仮置き TODO(要裏取り):出典候補は Lorelli『The Battle of the Komandorski Islands』、Naval Ordnance and Gunnery の回避目標への射撃",
+      "branches": [
+        "naval"
+      ],
+      "immediate": true,
+      "naval": {
+        "spoilsRanging": true,
+        "torpedoHitMultiplier": 0.6,
+        "speedMultiplier": 0.7
+      },
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1,
+      "signatureMultiplier": 1,
+      "estimateErrorMultiplier": 1,
+      "firepowerMultiplier": 1,
+      "damageTakenMultiplier": 1,
+      "ammoConsumptionMultiplier": 1
+    },
+    "hold_fire": {
+      "name": "撃ち方待て",
+      "notes": "艦は、撃ってきて位置が露呈した艦にだけ砲を撃つ(魚雷は撃つ)。発砲の光で居場所を明かさずに雷撃する、日本海軍の夜の水雷戦の決まり。タサファロンガ沖で田中は砲を撃つなと命じ、撃った高波だけが米の巡洋艦の集中砲火を受けた。命じるとすぐ効く",
+      "branches": [
+        "naval"
+      ],
+      "immediate": true,
+      "naval": {
+        "holdGuns": true
+      },
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1,
+      "signatureMultiplier": 1,
+      "estimateErrorMultiplier": 1,
+      "firepowerMultiplier": 1,
+      "damageTakenMultiplier": 1,
+      "ammoConsumptionMultiplier": 1
+    },
+    "smoke": {
+      "name": "煙幕",
+      "notes": "艦が煙幕を張る(naval.smoke の雲を後ろに残す)。命じるとすぐ効く。サマール沖の駆逐艦・護衛駆逐艦、コマンドルスキー諸島沖のソルトレイクシティを守った煙幕",
+      "branches": [
+        "naval"
+      ],
+      "immediate": true,
+      "naval": {
+        "smoke": true
+      },
+      "entrenchmentCapModifier": 0,
+      "visionMultiplier": 1,
+      "signatureMultiplier": 1,
+      "estimateErrorMultiplier": 1,
+      "firepowerMultiplier": 1,
+      "damageTakenMultiplier": 1,
+      "ammoConsumptionMultiplier": 1
+    }
+  },
+  "defaultStance": "standard",
+  "objectiveControl": {
+    "measure": "strength",
+    "contestedMargin": 0.25,
+    "shakenWeight": 0.5
+  },
+  "weather": {
+    "order": [
+      "fog",
+      "overcast",
+      "clear"
+    ],
+    "types": {
+      "fog": {
+        "name": "霧",
+        "visibilityMultiplier": 0.3,
+        "airAllowed": false
+      },
+      "overcast": {
+        "name": "曇り",
+        "visibilityMultiplier": 0.7,
+        "airAllowed": false
+      },
+      "clear": {
+        "name": "晴れ",
+        "visibilityMultiplier": 1.0,
+        "airAllowed": true
+      },
+      "rain": {
+        "name": "雨",
+        "visibilityMultiplier": 0.6,
+        "airAllowed": false
+      },
+      "snow": {
+        "name": "雪",
+        "visibilityMultiplier": 0.4,
+        "airAllowed": false
+      }
+    }
+  },
+  "ground": {
+    "weather": {
+      "rain": {
+        "mudPerHour": 0.06
+      },
+      "overcast": {
+        "mudPerHour": -0.005,
+        "snowPerHour": -0.002
+      },
+      "clear": {
+        "mudPerHour": -0.02,
+        "snowPerHour": -0.01
+      },
+      "snow": {
+        "snowPerHour": 0.08
+      }
+    },
+    "mud": {
+      "foot": 0.4,
+      "vehicle": 0.6,
+      "road": 0.15
+    },
+    "snow": {
+      "foot": 0.5,
+      "vehicle": 0.5,
+      "road": 0.2
+    },
+    "minMultiplier": 0.2
+  },
+  "air": {
+    "sortiesPerGroupPerDay": 2,
+    "sectors": {
+      "cols": 3,
+      "rows": 3
+    },
+    "dogfightLossPerSortie": 0.15,
+    "interceptLossGroups": 0.3,
+    "escortInterceptReduction": 1.0,
+    "escortPresenceWeight": 0.5,
+    "flak": {
+      "radiusM": 2000,
+      "lossPerPoint": 0.05,
+      "maxLossGroups": 0.5,
+      "effectPerPoint": 0.15
+    },
+    "interdiction": {
+      "radiusM": 1500,
+      "capacityMultiplier": 0.3,
+      "durationHours": 24
+    },
+    "strikeRadiusM": 500,
+    "dropRadiusM": 1500,
+    "superiority": {
+      "learningRate": 0.5,
+      "interceptMax": 0.6,
+      "effectAtNoControl": 0.4
+    },
+    "closeSupport": {
+      "radiusM": 1500,
+      "delayMinutes": 10,
+      "strikeMinutes": 10
+    },
+    "airborne": {
+      "scatterM": 600,
+      "lossMin": 0.03,
+      "lossMax": 0.1,
+      "enemyNearM": 1500,
+      "enemyNearLoss": 0.15,
+      "interceptedScatterM": 1500,
+      "interceptedLoss": 0.25
+    },
+    "recon": {
+      "radiusM": 3000,
+      "detectChance": 0.85
+    }
+  },
+  "patrol": {
+    "perDay": 6,
+    "maxRangeM": 6000,
+    "halfAngleDeg": 30,
+    "failChance": 0.1,
+    "minutesPerKm": 15,
+    "detectChance": 0.9,
+    "reconBonus": 1.3,
+    "caughtChance": 0.3,
+    "caughtStrengthLoss": 0.01,
+    "caughtMoraleLoss": 0.03,
+    "rangeM": {
+      "foot": 2000,
+      "recon": 5000,
+      "vehicle": 10000
+    },
+    "organicRecon": {
+      "horse": {
+        "rangeM": 8000,
+        "minutesPerKm": 6,
+        "radio": false,
+        "detectMultiplier": 1.15
+      },
+      "bicycle": {
+        "rangeM": 6000,
+        "minutesPerKm": 5,
+        "radio": false,
+        "detectMultiplier": 1.15
+      },
+      "motor": {
+        "rangeM": 10000,
+        "minutesPerKm": 4,
+        "radio": true,
+        "detectMultiplier": 1.15
+      }
+    },
+    "vehicleMinutesPerKm": 4,
+    "nightTimeMultiplier": 1.5,
+    "lookMinutes": 10,
+    "roundTrip": true,
+    "fail": {
+      "perKm": 0.02,
+      "night": 0.1,
+      "cover": 0.15,
+      "max": 0.6
+    },
+    "screen": {
+      "radiusM": 500,
+      "caughtChance": 0.5
+    },
+    "misreport": {
+      "positionErrorM": 100,
+      "misidentifyChance": 0.1,
+      "falseReportChance": 0.1,
+      "nightMultiplier": 2,
+      "phantomMinutes": 180,
+      "phantomClearM": 800
+    }
+  },
+  "engineering": {
+    "_notes": "数値はすべて仮置き(docs/research/engineers.md の3)。人時は FM 5-34(1962)の100m あたり 230〜445 人時の間、啓開は エル・アラメインの探知器の組(9人で通路1本・時速約200m)から、資材は テラー地雷 約9kg × クルスクの第1線の密度 1km あたり約1,250個 ≒ 100m で1.1t。地雷の損害は、クルスクで地雷が独の戦車の損失の15〜20%・多くは修理できた から小さめに、足止めを主に。架橋(bridging)の人時は M2 踏板橋の記録(ヴェーゼルで約350m を6時間15分、理想の条件で約9時間)を、取りついた工兵 約600人と見て100m あたり約1,200人時に。輸送能力は道路の中くらい(TODO(要裏取り):踏板橋の1時間の通過量。出典候補 FM 5-10・米工兵の部隊史)。橋の爆破・修理で工兵がいるときの成功の確率0.97・修理の速さ3倍も仮置き。架橋に使い切る工兵資材 100m あたり1.5t(浮舟・踏板は架橋段列の器材として数えず、錨・索・取り付け道の資材だけ)も仮置き(TODO(要裏取り):出典候補 FM 5-10・FM 5-34 の踏板橋の資材の表)。常設の工兵小隊 organic(ユーザー判断 2026-12):歩兵連隊などの中の工兵小隊は、地雷原・鉄条網・啓開・橋の爆破だけ、1人あたり工兵大隊の人の半分の速さ、1回の線は300mまで(どれも仮置き。架橋・対戦車壕・橋の修理は工兵の部隊が要る。docs/research/engineers.md の3.8)。工兵の配属 attachment:工兵大隊の中隊を歩兵・機甲・捜索・突撃砲・駆逐戦車の部隊へ、1部隊に2個中隊まで(仮置き)",
+    "workRangeM": 1000,
+    "routeAvoidM": {
+      "minefield": 3000,
+      "wire": 600,
+      "ditch": 1200
+    },
+    "maxLengthM": 2000,
+    "minLengthM": 50,
+    "storesPerEngineerT": 0.01,
+    "underFireMultiplier": 0.5,
+    "densities": {
+      "light": 0.5,
+      "standard": 1,
+      "dense": 1.6
+    },
+    "build": {
+      "minefield:at": {
+        "manHoursPer100m": 250,
+        "storesPer100mT": 1.1
+      },
+      "minefield:ap": {
+        "manHoursPer100m": 150,
+        "storesPer100mT": 0.3
+      },
+      "minefield:mixed": {
+        "manHoursPer100m": 300,
+        "storesPer100mT": 1.4
+      },
+      "wire": {
+        "manHoursPer100m": 60,
+        "storesPer100mT": 0.5
+      },
+      "ditch": {
+        "manHoursPer100m": 400,
+        "storesPer100mT": 0
+      }
+    },
+    "breach": {
+      "manHours": 40,
+      "maxWorkers": 30,
+      "laneRadiusM": 60
+    },
+    "mines": {
+      "atLoss": 0.04,
+      "apLoss": 0.03,
+      "suppression": 0.3,
+      "morale": 0.05,
+      "haltMinutes": 20
+    },
+    "obstacles": {
+      "wire": {
+        "footHaltMinutes": 15,
+        "vehicleHaltMinutes": 0
+      },
+      "ditch": {
+        "footHaltMinutes": 5,
+        "vehicleHaltMinutes": 60
+      }
+    },
+    "discoverRangeM": 300,
+    "engineerDiscoverRangeM": 600,
+    "organic": {
+      "tasks": [
+        "minefield",
+        "wire",
+        "breach",
+        "demolish"
+      ],
+      "workMultiplier": 0.5,
+      "maxLengthM": 300
+    },
+    "attachment": {
+      "toBranches": [
+        "infantry",
+        "armor",
+        "recon",
+        "assault_gun",
+        "tank_destroyer"
+      ],
+      "maxPerHost": 2
+    },
+    "bridging": {
+      "manHoursPer100m": 1200,
+      "maxLengthM": 400,
+      "capacityTPerHour": 150,
+      "connectM": 600,
+      "storesPer100mT": 1.5
+    }
+  },
+  "bridges": {
+    "workRangeM": 1000,
+    "demolitionSuccess": 0.85,
+    "repairHours": 8,
+    "repairClearM": 2000,
+    "airStrikeChance": 0.25,
+    "engineerDemolitionSuccess": 0.97,
+    "engineerRepairMultiplier": 3
+  },
+  "night": {
+    "visibilityMultiplier": 0.25,
+    "stepSeconds": 300,
+    "activeHours": 4,
+    "infiltration": {
+      "speedMultiplier": 0.5,
+      "signatureMultiplier": 0.5
+    },
+    "actionMoraleCost": 0.2,
+    "nightAttack": {
+      "firepowerMultiplier": 0.6,
+      "entrenchmentEffectRetained": 0.5,
+      "moraleDamageMultiplier": 1.5
+    }
+  },
+  "development": {
+    "cost": {
+      "firepowerPerKm": 1.0,
+      "softWeight": 1.0,
+      "armoredWeight": 1.0,
+      "indirectMultiplier": 0.15,
+      "penetrationPerMm": 0.005,
+      "antiAirPoint": 2.0,
+      "elementBase": 0,
+      "hitPoint": 0.03,
+      "armorPerMm": 0.1,
+      "ammoPerT": 0.05,
+      "fuelPerT": 0.05
+    },
+    "template": {
+      "maxElements": 16,
+      "hitPoints": {
+        "min": 40,
+        "max": 150
+      },
+      "maxWeaponsPerElement": 8,
+      "maxArmorMm": 200
+    },
+    "archetypes": {
+      "gun": {
+        "name": "直接射撃の砲(戦車砲・対戦車砲・駆逐戦車の主砲)",
+        "description": "口径を上げると貫通力・火力が上がり、弾が重くなる。砲身を長くすると貫通力・射程が上がる",
+        "reference": {
+          "bands": [
+            {
+              "maxRangeM": 100,
+              "power": 2.0,
+              "penetrationMm": 106
+            },
+            {
+              "maxRangeM": 500,
+              "power": 2.0,
+              "penetrationMm": 96
+            },
+            {
+              "maxRangeM": 1000,
+              "power": 1.5,
+              "penetrationMm": 85
+            },
+            {
+              "maxRangeM": 1200,
+              "power": 1.5,
+              "penetrationMm": 74
+            },
+            {
+              "maxRangeM": 1500,
+              "power": 0.7,
+              "penetrationMm": 74
+            },
+            {
+              "maxRangeM": 2000,
+              "power": 0.7,
+              "penetrationMm": 64
+            }
+          ],
+          "effectiveness": {
+            "soft": 0.6,
+            "armored": 1.0
+          },
+          "indirect": false,
+          "ammoPerMin": 0.00375,
+          "suppression": 0.45,
+          "antiAir": 0
+        },
+        "params": {
+          "caliberMm": {
+            "name": "口径",
+            "unit": "mm",
+            "min": 37,
+            "max": 90,
+            "default": 75,
+            "step": 1
+          },
+          "lengthCal": {
+            "name": "砲身長",
+            "unit": "口径",
+            "min": 24,
+            "max": 71,
+            "default": 48,
+            "step": 1
+          }
+        },
+        "effects": [
+          {
+            "target": "penetration",
+            "param": "caliberMm",
+            "exponent": 1.0
+          },
+          {
+            "target": "penetration",
+            "param": "lengthCal",
+            "exponent": 0.8
+          },
+          {
+            "target": "power",
+            "param": "caliberMm",
+            "exponent": 1.5
+          },
+          {
+            "target": "range",
+            "param": "lengthCal",
+            "exponent": 0.5
+          },
+          {
+            "target": "ammoPerMin",
+            "param": "caliberMm",
+            "exponent": 3
+          },
+          {
+            "target": "ammoPerMin",
+            "param": "lengthCal",
+            "exponent": 0.5
+          },
+          {
+            "target": "suppression",
+            "param": "caliberMm",
+            "exponent": 1.0
+          }
+        ]
+      },
+      "rocket": {
+        "name": "携行対戦車火器(ロケット・成形炸薬)",
+        "description": "弾頭の直径を上げると貫通力が大きく上がり、弾が重くなる。射程は変わらない",
+        "reference": {
+          "bands": [
+            {
+              "maxRangeM": 150,
+              "power": 1.0,
+              "penetrationMm": 100
+            },
+            {
+              "maxRangeM": 300,
+              "power": 0.4,
+              "penetrationMm": 100
+            }
+          ],
+          "effectiveness": {
+            "soft": 0.2,
+            "armored": 1.0
+          },
+          "indirect": false,
+          "ammoPerMin": 0.00125,
+          "suppression": 0.35,
+          "antiAir": 0
+        },
+        "params": {
+          "diameterMm": {
+            "name": "弾頭の直径",
+            "unit": "mm",
+            "min": 40,
+            "max": 100,
+            "default": 60,
+            "step": 1
+          }
+        },
+        "effects": [
+          {
+            "target": "penetration",
+            "param": "diameterMm",
+            "exponent": 1.8
+          },
+          {
+            "target": "power",
+            "param": "diameterMm",
+            "exponent": 1.0
+          },
+          {
+            "target": "ammoPerMin",
+            "param": "diameterMm",
+            "exponent": 3
+          }
+        ]
+      },
+      "machine_gun": {
+        "name": "機関銃",
+        "description": "発射速度を上げると火力・制圧が上がり、弾を多く使う",
+        "reference": {
+          "bands": [
+            {
+              "maxRangeM": 300,
+              "power": 2.0
+            },
+            {
+              "maxRangeM": 600,
+              "power": 1.0
+            },
+            {
+              "maxRangeM": 1200,
+              "power": 0.3
+            }
+          ],
+          "effectiveness": {
+            "soft": 1.0,
+            "armored": 0.02
+          },
+          "indirect": false,
+          "ammoPerMin": 0.00125,
+          "suppression": 1.15,
+          "antiAir": 0.03
+        },
+        "params": {
+          "rateRpm": {
+            "name": "発射速度",
+            "unit": "発/分",
+            "min": 400,
+            "max": 1500,
+            "default": 600,
+            "step": 50
+          }
+        },
+        "effects": [
+          {
+            "target": "power",
+            "param": "rateRpm",
+            "exponent": 0.7
+          },
+          {
+            "target": "suppression",
+            "param": "rateRpm",
+            "exponent": 0.3
+          },
+          {
+            "target": "ammoPerMin",
+            "param": "rateRpm",
+            "exponent": 1.0
+          },
+          {
+            "target": "antiAir",
+            "param": "rateRpm",
+            "exponent": 1.0
+          }
+        ]
+      },
+      "howitzer": {
+        "name": "榴弾砲",
+        "description": "口径を上げると火力・射程が上がり、弾が重くなる",
+        "reference": {
+          "bands": [
+            {
+              "maxRangeM": 11000,
+              "power": 3.0
+            }
+          ],
+          "effectiveness": {
+            "soft": 1.0,
+            "armored": 0.2
+          },
+          "indirect": true,
+          "ammoPerMin": 0.01875,
+          "suppression": 1.5,
+          "antiAir": 0
+        },
+        "params": {
+          "caliberMm": {
+            "name": "口径",
+            "unit": "mm",
+            "min": 75,
+            "max": 155,
+            "default": 105,
+            "step": 1
+          }
+        },
+        "effects": [
+          {
+            "target": "power",
+            "param": "caliberMm",
+            "exponent": 2.0
+          },
+          {
+            "target": "range",
+            "param": "caliberMm",
+            "exponent": 0.8
+          },
+          {
+            "target": "ammoPerMin",
+            "param": "caliberMm",
+            "exponent": 3
+          },
+          {
+            "target": "suppression",
+            "param": "caliberMm",
+            "exponent": 0.5
+          }
+        ]
+      }
+    },
+    "autoStyles": {
+      "balanced": {
+        "name": "均衡",
+        "description": "火力・対装甲・遠距離・耐久を均等に伸ばす",
+        "weights": {
+          "soft": 1,
+          "armored": 1,
+          "long": 1,
+          "hitPoints": 1
+        }
+      },
+      "antitank": {
+        "name": "対戦車重視",
+        "description": "対装甲の火力を伸ばす(重い砲に付け替え、ほかを軽くする)",
+        "weights": {
+          "soft": 0.5,
+          "armored": 6,
+          "long": 0.5,
+          "hitPoints": 0.5
+        }
+      },
+      "firepower": {
+        "name": "火力重視",
+        "description": "対人の火力を伸ばす(機関銃・小銃の中隊を増やす)",
+        "weights": {
+          "soft": 6,
+          "armored": 0.5,
+          "long": 0.5,
+          "hitPoints": 0.5
+        }
+      },
+      "endurance": {
+        "name": "粘り強さ",
+        "description": "耐久を伸ばす(中隊の数を増やし、武器を軽くする)",
+        "weights": {
+          "soft": 0.5,
+          "armored": 0.5,
+          "long": 0.5,
+          "hitPoints": 6
+        }
+      }
+    },
+    "autoWeaponStep": 0.5,
+    "autoMaxChange": 0.34,
+    "autoLossWeight": 2,
+    "attachment": {
+      "fromBranches": [
+        "armor",
+        "assault_gun"
+      ],
+      "toBranches": [
+        "infantry"
+      ],
+      "maxPerHost": 3
+    }
+  },
+  "training": {
+    "default": "regular",
+    "levels": {
+      "green": {
+        "name": "未熟",
+        "firepowerMultiplier": 0.7,
+        "moraleDamageTakenMultiplier": 1.4,
+        "breakthroughMultiplier": 0.8,
+        "orderDelayMinutes": 20,
+        "visionMultiplier": 0.85
+      },
+      "regular": {
+        "name": "標準",
+        "firepowerMultiplier": 1.0,
+        "moraleDamageTakenMultiplier": 1.0,
+        "breakthroughMultiplier": 1.0,
+        "orderDelayMinutes": 0,
+        "visionMultiplier": 1.0
+      },
+      "veteran": {
+        "name": "古参",
+        "firepowerMultiplier": 1.15,
+        "moraleDamageTakenMultiplier": 0.85,
+        "breakthroughMultiplier": 1.1,
+        "orderDelayMinutes": 0,
+        "visionMultiplier": 1.1
+      },
+      "elite": {
+        "name": "精鋭",
+        "firepowerMultiplier": 1.3,
+        "moraleDamageTakenMultiplier": 0.7,
+        "breakthroughMultiplier": 1.2,
+        "orderDelayMinutes": 0,
+        "visionMultiplier": 1.2
+      }
+    }
+  },
+  "commanders": {
+    "notes": "指揮官の特性。効果は数%の小さなもので、フレーバーが主(ユーザー判断)。数値はゲームの設計。部隊の指揮官はその部隊に、上級部隊の指揮官は隷下に半分の強さで効く。1ターンに戦力を5%より多く失うと、失った戦力×0.6 の確率で部隊の指揮官が倒れ、部隊の士気が8%下がる。aiCaution は AI の慎重さ(0〜1)への足し算で、陣営の最上位の指揮官の特性から決まる。名前の一覧は架空の人物を作るためのもので、実在の人物ではない(シナリオが commanders を書かなかった部隊・上級部隊に、決まった種で名前・階級・特性を付ける。シナリオの autoCommanders: false で付けない)。階級は部隊の規模(編制表の symbol.echelon)と上級部隊の深さから",
+    "traits": {
+      "aggressive": {
+        "name": "猛将",
+        "description": "敵に食らいついて離さない。火力が少し上がるが、損害も少し増える",
+        "firepower": 1.05,
+        "damageTaken": 1.03,
+        "aiCaution": -0.2,
+        "group": "temperament"
+      },
+      "cautious": {
+        "name": "慎重",
+        "description": "兵を惜しみ、無理をしない。損害が少し減るが、火力も少し落ちる",
+        "firepower": 0.98,
+        "damageTaken": 0.96,
+        "aiCaution": 0.2,
+        "group": "temperament"
+      },
+      "reckless": {
+        "name": "向こう見ず",
+        "description": "勇猛だが危うい。火力も損害も上がる",
+        "firepower": 1.06,
+        "damageTaken": 1.06,
+        "aiCaution": -0.3,
+        "group": "temperament"
+      },
+      "methodical": {
+        "name": "手堅い",
+        "description": "準備を怠らない。損害が少し減り、足は少し遅い",
+        "damageTaken": 0.97,
+        "speed": 0.97,
+        "aiCaution": 0.1,
+        "group": "temperament"
+      },
+      "tenacious": {
+        "name": "粘り強い",
+        "description": "苦境でも部下を踏みとどまらせる。士気が崩れにくい",
+        "moraleDamageTaken": 0.92
+      },
+      "inspiring": {
+        "name": "人望",
+        "description": "部下に慕われる。士気の立ち直りが早い",
+        "moraleRecovery": 1.15
+      },
+      "mobile": {
+        "name": "機動戦",
+        "description": "速さを重んじる。部隊の移動が少し速い",
+        "domains": [
+          "land",
+          "naval"
+        ],
+        "speed": 1.05
+      },
+      "observant": {
+        "name": "目ざとい",
+        "description": "敵の動きをよく見る。探知距離が少し伸びる",
+        "vision": 1.08
+      },
+      "gunnery": {
+        "name": "砲術家",
+        "description": "砲戦の名手。艦艇の火力が少し上がる",
+        "domains": [
+          "naval"
+        ],
+        "firepower": 1.05
+      },
+      "ace": {
+        "name": "撃墜王",
+        "description": "空戦の名手。戦闘機の空戦の力が上がる",
+        "domains": [
+          "air"
+        ],
+        "airCombat": 1.1
+      },
+      "precise": {
+        "name": "名手",
+        "description": "狙いが正確。攻撃隊の爆撃・雷撃が少し効く",
+        "domains": [
+          "air"
+        ],
+        "firepower": 1.06
+      }
+    },
+    "formationShare": 0.5,
+    "casualty": {
+      "threshold": 0.05,
+      "chancePerLoss": 0.6,
+      "moraleLoss": 0.08
+    },
+    "names": {
+      "nations": {
+        "us": {
+          "style": "western",
+          "family": [
+            "スミス",
+            "ジョンソン",
+            "ウィリアムズ",
+            "ブラウン",
+            "ジョーンズ",
+            "ミラー",
+            "デイヴィス",
+            "ウィルソン",
+            "アンダーソン",
+            "テイラー",
+            "トーマス",
+            "ムーア",
+            "マーティン",
+            "ジャクソン",
+            "トンプソン",
+            "ホワイト",
+            "ハリス",
+            "クラーク",
+            "ルイス",
+            "ウォーカー",
+            "ヤング",
+            "アレン",
+            "キング",
+            "ライト",
+            "スコット"
+          ],
+          "given": [
+            "ジョン",
+            "ウィリアム",
+            "ジェームズ",
+            "ジョージ",
+            "チャールズ",
+            "ロバート",
+            "ジョセフ",
+            "フランク",
+            "エドワード",
+            "ヘンリー",
+            "トーマス",
+            "ウォルター",
+            "ハリー",
+            "ポール",
+            "レイモンド"
+          ]
+        },
+        "uk": {
+          "style": "western",
+          "family": [
+            "スミス",
+            "ジョーンズ",
+            "テイラー",
+            "ブラウン",
+            "ウィリアムズ",
+            "ウィルソン",
+            "エヴァンズ",
+            "トーマス",
+            "ロバーツ",
+            "ウォーカー",
+            "ライト",
+            "ロビンソン",
+            "トンプソン",
+            "ヒューズ",
+            "グリーン",
+            "ホール",
+            "ウッド",
+            "ハリス",
+            "クラーク",
+            "ジャクソン",
+            "ターナー",
+            "ヒル",
+            "ムーア",
+            "クーパー",
+            "ワード"
+          ],
+          "given": [
+            "ジョン",
+            "ウィリアム",
+            "ジョージ",
+            "トーマス",
+            "チャールズ",
+            "アーサー",
+            "フレデリック",
+            "アルバート",
+            "ハロルド",
+            "エドワード",
+            "リチャード",
+            "ヘンリー",
+            "ロナルド",
+            "ピーター",
+            "ジェフリー"
+          ]
+        },
+        "ca": {
+          "style": "western",
+          "family": [
+            "マクドナルド",
+            "トランブレ",
+            "ガニョン",
+            "ロイ",
+            "スミス",
+            "キャンベル",
+            "スチュアート",
+            "フレーザー",
+            "マクレオド",
+            "ロス",
+            "ブシャール",
+            "ペルティエ",
+            "ミラー",
+            "ウィルソン",
+            "ケリー"
+          ],
+          "given": [
+            "ジョン",
+            "ジョルジュ",
+            "ウィリアム",
+            "ピエール",
+            "ジェームズ",
+            "ジャン",
+            "ロバート",
+            "アンドレ",
+            "ダグラス",
+            "ローラン"
+          ]
+        },
+        "de": {
+          "style": "western",
+          "family": [
+            "ミュラー",
+            "シュミット",
+            "シュナイダー",
+            "フィッシャー",
+            "ヴェーバー",
+            "マイヤー",
+            "ヴァーグナー",
+            "ベッカー",
+            "シュルツ",
+            "ホフマン",
+            "シェーファー",
+            "コッホ",
+            "バウアー",
+            "リヒター",
+            "クライン",
+            "ヴォルフ",
+            "シュレーダー",
+            "ノイマン",
+            "シュヴァルツ",
+            "ツィンマーマン",
+            "ブラウン",
+            "クリューガー",
+            "ハルトマン",
+            "ランゲ",
+            "ヴェルナー"
+          ],
+          "given": [
+            "ハンス",
+            "ヴィルヘルム",
+            "フリードリヒ",
+            "カール",
+            "ヘルマン",
+            "ハインリヒ",
+            "オットー",
+            "エーリッヒ",
+            "ヴァルター",
+            "クルト",
+            "ゲオルク",
+            "フランツ",
+            "ルドルフ",
+            "パウル",
+            "ヘルムート"
+          ]
+        },
+        "jp": {
+          "style": "eastern",
+          "family": [
+            "佐藤",
+            "鈴木",
+            "高橋",
+            "田中",
+            "伊藤",
+            "渡辺",
+            "山本",
+            "中村",
+            "小林",
+            "加藤",
+            "吉田",
+            "山田",
+            "佐々木",
+            "山口",
+            "松本",
+            "井上",
+            "木村",
+            "林",
+            "清水",
+            "山崎",
+            "森",
+            "阿部",
+            "池田",
+            "橋本",
+            "石川"
+          ],
+          "given": [
+            "一郎",
+            "正雄",
+            "清",
+            "茂",
+            "実",
+            "勇",
+            "武",
+            "進",
+            "博",
+            "義雄",
+            "正一",
+            "健一",
+            "秀夫",
+            "次郎",
+            "三郎"
+          ]
+        },
+        "su": {
+          "style": "western",
+          "family": [
+            "イワノフ",
+            "スミルノフ",
+            "クズネツォフ",
+            "ポポフ",
+            "ワシーリエフ",
+            "ペトロフ",
+            "ソコロフ",
+            "ミハイロフ",
+            "ノヴィコフ",
+            "フョードロフ",
+            "モロゾフ",
+            "ヴォルコフ",
+            "アレクセーエフ",
+            "レベジェフ",
+            "セミョーノフ",
+            "エゴロフ",
+            "パヴロフ",
+            "コズロフ",
+            "ステパノフ",
+            "ニコラエフ"
+          ],
+          "given": [
+            "イワン",
+            "ニコライ",
+            "ミハイル",
+            "アレクセイ",
+            "セルゲイ",
+            "ワシーリー",
+            "ピョートル",
+            "アンドレイ",
+            "ドミトリー",
+            "パーヴェル",
+            "グリゴリー",
+            "フョードル"
+          ]
+        },
+        "fr": {
+          "style": "western",
+          "family": [
+            "マルタン",
+            "ベルナール",
+            "デュボワ",
+            "トマ",
+            "ロベール",
+            "リシャール",
+            "プティ",
+            "デュラン",
+            "ルロワ",
+            "モロー",
+            "シモン",
+            "ローラン",
+            "ルフェーヴル",
+            "ミシェル",
+            "ガルシア",
+            "ダヴィッド",
+            "ベルトラン",
+            "ルー",
+            "ヴァンサン",
+            "フルニエ"
+          ],
+          "given": [
+            "ジャン",
+            "ピエール",
+            "ルイ",
+            "アンドレ",
+            "アンリ",
+            "ジョルジュ",
+            "マルセル",
+            "ポール",
+            "ルネ",
+            "シャルル",
+            "フランソワ",
+            "ジャック"
+          ]
+        },
+        "it": {
+          "style": "western",
+          "family": [
+            "ロッシ",
+            "ルッソ",
+            "フェラーリ",
+            "エスポージト",
+            "ビアンキ",
+            "ロマーノ",
+            "コロンボ",
+            "リッチ",
+            "マリーノ",
+            "グレコ",
+            "ブルーノ",
+            "ガッロ",
+            "コンティ",
+            "デ・ルーカ",
+            "コスタ"
+          ],
+          "given": [
+            "ジュゼッペ",
+            "ジョヴァンニ",
+            "アントニオ",
+            "マリオ",
+            "ルイジ",
+            "フランチェスコ",
+            "アンジェロ",
+            "ヴィンチェンツォ",
+            "ピエトロ",
+            "カルロ"
+          ]
+        },
+        "kp": {
+          "style": "eastern",
+          "family": [
+            "金",
+            "李",
+            "朴",
+            "崔",
+            "鄭",
+            "姜",
+            "趙",
+            "尹",
+            "張",
+            "林",
+            "韓",
+            "呉"
+          ],
+          "given": [
+            "哲",
+            "成",
+            "光",
+            "勇",
+            "明",
+            "日成",
+            "永",
+            "正浩",
+            "泰",
+            "昌"
+          ]
+        },
+        "cn": {
+          "style": "eastern",
+          "family": [
+            "王",
+            "李",
+            "張",
+            "劉",
+            "陳",
+            "楊",
+            "黄",
+            "趙",
+            "周",
+            "呉",
+            "徐",
+            "孫",
+            "馬",
+            "朱",
+            "胡"
+          ],
+          "given": [
+            "偉",
+            "強",
+            "軍",
+            "明",
+            "華",
+            "勇",
+            "建国",
+            "志",
+            "国強",
+            "文"
+          ]
+        },
+        "generic": {
+          "style": "eastern",
+          "family": [
+            "東",
+            "西",
+            "南",
+            "北",
+            "中",
+            "上",
+            "下",
+            "大",
+            "小",
+            "高"
+          ],
+          "given": [
+            "一",
+            "二",
+            "三",
+            "四",
+            "五",
+            "六",
+            "七",
+            "八",
+            "九",
+            "十"
+          ]
+        }
+      },
+      "aliases": {
+        "nk": "kp",
+        "fj": "de",
+        "w": "generic",
+        "e": "generic",
+        "blue": "generic",
+        "red": "generic"
+      },
+      "ranks": {
+        "land": {
+          "company": "大尉",
+          "battalion": "中佐",
+          "regiment": "大佐",
+          "brigade": "准将",
+          "division": "少将",
+          "corps": "中将",
+          "army": "大将"
+        },
+        "naval": {
+          "company": "中佐",
+          "battalion": "中佐",
+          "regiment": "大佐",
+          "brigade": "少将",
+          "division": "少将",
+          "corps": "中将",
+          "army": "大将"
+        },
+        "air": {
+          "company": "少佐",
+          "battalion": "少佐",
+          "regiment": "中佐",
+          "brigade": "大佐",
+          "division": "少将",
+          "corps": "中将",
+          "army": "大将"
+        }
+      }
+    },
+    "auto": {
+      "traitsMin": 2,
+      "traitsMax": 3
+    }
+  },
+  "airOps": {
+    "notes": "空の作り直し(docs/air-design.md)。攻撃機は地上の要請(即応・予約)と、要請に使われない分の武装偵察(自動)で飛び、戦闘機は護衛と迎撃に自動で出る。役割ごとの、積み直しの分・編隊の機数・空域にいられる分・就ける任務。1機の1回の出撃 = 行き帰り(基地からの距離 ÷ 巡航の速さ × 2)+ 空域にいる時間 + 積み直し。帰ってきた機は、基地までの帰り道と積み直しが済むまで出せない。盤上の飛行(flight):戦闘機は8km の内の敵の編隊に襲いかかり、1回の出撃で空戦できるのは5分(弾と燃料)。空戦の物差し 0.015 は、4機どうしの5分の空戦で双方が0.5機ほどを失う大きさ(0.05 では2時間で戦闘機16機が全滅した)。攻撃は5分、半径600m。対空砲は2.5km。数値はすべて仮置き TODO(要裏取り):出典候補は IX 戦術航空軍団・第2戦術空軍の作戦記録の1日の出撃数、ドイツ空軍の Fliegerkorps の出撃記録、Hallion『Strike from the Sky』",
+    "roles": {
+      "fighter": {
+        "maxSortiesPerDay": 2,
+        "turnaroundMinutes": 60,
+        "flightSize": 4,
+        "stationMinutes": 45,
+        "missions": [
+          "escort",
+          "intercept"
+        ]
+      },
+      "fighterBomber": {
+        "maxSortiesPerDay": 1.5,
+        "turnaroundMinutes": 75,
+        "flightSize": 4,
+        "stationMinutes": 30,
+        "missions": [
+          "support",
+          "armedRecon"
+        ]
+      },
+      "diveBomber": {
+        "maxSortiesPerDay": 1.5,
+        "turnaroundMinutes": 75,
+        "flightSize": 6,
+        "stationMinutes": 20,
+        "missions": [
+          "support",
+          "armedRecon"
+        ]
+      },
+      "attack": {
+        "maxSortiesPerDay": 1.5,
+        "turnaroundMinutes": 75,
+        "flightSize": 6,
+        "stationMinutes": 25,
+        "missions": [
+          "support",
+          "armedRecon"
+        ]
+      },
+      "bomber": {
+        "maxSortiesPerDay": 1,
+        "turnaroundMinutes": 180,
+        "flightSize": 12,
+        "stationMinutes": 15,
+        "missions": [
+          "support",
+          "armedRecon"
+        ]
+      },
+      "recon": {
+        "maxSortiesPerDay": 2,
+        "turnaroundMinutes": 60,
+        "flightSize": 1,
+        "stationMinutes": 30,
+        "missions": [
+          "recon"
+        ]
+      },
+      "transport": {
+        "maxSortiesPerDay": 1,
+        "turnaroundMinutes": 120,
+        "flightSize": 9,
+        "stationMinutes": 10,
+        "missions": [
+          "airlift"
+        ]
+      }
+    },
+    "requests": {
+      "preplanLeadTurns": 2
+    },
+    "flightNotes": "2026-12-10 空戦(ユーザー判断):迎え撃つ戦闘機が攻撃の編隊をほとんど落とせなかった(近くのすべての編隊に力を散らし、攻撃機に向くのは1割ほど。試験の場面で戦闘機16機の迎撃で落ちる攻撃機が0)。迎撃は追う編隊とその護衛にだけ撃ちかかり、攻撃・偵察・空輸の機を撃つときは vsBomberMultiplier 4 倍。8倍は迎撃された攻撃機が約12%落ちて史実の無護衛の攻撃隊に近いが、クルスク南部の独の損耗が1出撃あたり4〜6%と史実(独1%台・ソがずっと多い)から離れたので4倍(プロホロフカの独は1.8〜2.5%で前に合わせた2.6%のまま)。docs/air-design.md の末尾。対空砲火の飽和(ユーザー判断):師団の対空砲兵・軍団の重高射砲を足すと攻撃の地点のまわりの対空の力が1〜4から20〜57に増え、攻撃機の1出撃あたりの対空の損耗が5〜43%に跳ねた。合計 F を 5 × (1 − e^(−F/5)) に直し(厚い所でも 5 まで)、物差しは 0.08 → 0.025(足す前から攻撃機の対空の損耗が3〜5%と史実の1〜2%より高かったので、全体を下げた。プロホロフカの独は1出撃あたり対空1.4〜1.5%で前に合わせた値のまま)。docs/research/divisional-troops.md の2.3。AIR9 の1回目:空戦の物差し airCombatScale 0.004・対空砲 flakScale 0.08。プロホロフカ12日の独第8航空軍団の損耗(654出撃で19機、うち攻撃機の11機は対空砲)に、AI 同士の1出撃あたりの損耗率(独2.6%・うち対空砲59%)を寄せた。docs/air-design.md",
+    "effectsNotes": "AIR4 の効果は仮置き:写真の判読の遅れ(2時間)・戦果の誇張(1.5〜3倍)。味方撃ち・誤認・前線の印はユーザー判断で外した。誇張の幅は TODO(要裏取り):戦闘爆撃機の戦車撃破の報告と戦後の現地調査の照合(1944年ノルマンディーの英作戦研究班 ORS の報告など)",
+    "effects": {
+      "photoDelayMinutes": 120,
+      "claimInflation": {
+        "min": 1.5,
+        "max": 3
+      },
+      "strikeScale": 3,
+      "moraleMultiplier": 3,
+      "pin": {
+        "minutes": 30,
+        "speedMultiplier": 0.5
+      }
+    },
+    "strikeNotes": "2026-11 に史実の物差しで合わせ直した(ユーザー判断)。(1)出撃の頻度:XIX 戦術航空軍団は1944年8月に戦闘爆撃機で12,292回(5〜9個群、1個群75機として1機1日約0.8〜1.2回。悪天候の日も含む)、戦闘機群は1日に最大5回の任務。前はゲームで攻撃機1機が1日に約2.5〜4回出撃していたので、役割の maxSortiesPerDay(戦闘爆撃機・急降下爆撃機・襲撃機1.5、爆撃機1、戦闘機・偵察機2、輸送機1)を効かせた。(2)戦果:モルタン(1944年8月7〜10日)は8月7日だけで英第83航空群294回・米第9戦術航空軍団200回出撃し、操縦士は戦車252両を報告したが、英作戦研究班の現地調査で航空の撃破と確かめられたのは9両(失われた46両のうち。ロケット7・爆弾2)。乗員が戦車を捨てた士気の効き目の方が大きかった。前は6機の編隊で当たった部隊の約2〜3%(戦車大隊なら約5回の出撃で1両)と10倍以上強かったので、strikeScale 10 → 3(約0.6〜0.9%。捨てられた・損傷した車両も戦力に数える分、撃破の数より大きめ)、士気の打撃 moraleMultiplier 2 → 3、足止め 20分 → 30分にした。残りの課題 TODO(要裏取り):1個群の機数と稼働率(XIX TAC の月報)、ドイツ空軍・ソ連空軍の1機あたりの出撃数。出典は検索の要約(EUCMH『XIX TAC 12,000 sorties 1944』、RAF『Air Power Review』vol.8、Wikipedia『Hawker Typhoon』、Copp『Montgomery’s Scientists』の孫引き)",
+    "armedRecon": {
+      "reserveShare": 0.5,
+      "paced": true
+    },
+    "rangeNotes": "ユーザー判断(2026-11):基地までの距離と行動半径を効かせる。flyingDayMinutes=飛べる昼の長さ(仮置き12時間。季節・緯度で変わる TODO(要裏取り))で、1機が1日に回れる回数を 昼 ÷(往復+空域+積み直し)と役割の上限の小さいほうに。武装偵察は昼の経った割合だけ出す(朝にまとめて飛ばない)。range=行動半径の7割までは空域に役割の stationMinutes いられ、行動半径で25%まで短くなる(仮置き。零戦はラバウルからガダルカナルの上空に15分ほど=Lundstrom『The First Team and the Guadalcanal Campaign』TODO(要裏取り))。行動半径の外の飛行隊は出せない",
+    "photoReconNotes": "ユーザー判断(2026-11):航空偵察は地図全体を1回撮り、誤りも含む。数値はすべて仮置き TODO(要裏取り):写る見込み0.7(地形の隠蔽・姿勢・動き・陣地で下がる)、位置の誤り300mまで、兵種の取り違え15%、いない部隊の報告(擬装・影の取り違え)が1回の偵察で平均1個、4時間で消えるか自陣営の部隊が1.5kmの内に来れば消える。偵察機の飛行隊がなければ戦闘爆撃機・戦闘機の写真偵察型を2機出す(米の F-6・英のスピットファイア PR 型のような戦術偵察。仮置き)。出典候補:英空軍の写真判読(Medmenham)の記録、米陸軍『Photographic Interpretation Handbook』(1943)",
+    "photoRecon": {
+      "wholeMap": true,
+      "detectChance": 0.7,
+      "movingMultiplier": 1.4,
+      "entrenchedPerLevel": 0.12,
+      "positionErrorM": 300,
+      "misidentifyChance": 0.15,
+      "falseReports": 1,
+      "phantomMinutes": 240,
+      "phantomClearM": 1500,
+      "fallbackMissions": [
+        "support",
+        "escort"
+      ],
+      "fallbackAircraft": 2
+    },
+    "flyingDayMinutes": 720,
+    "range": {
+      "fullStationShare": 0.7,
+      "minStationShare": 0.25
+    },
+    "forecast": {
+      "leadTurns": 9,
+      "errorPerTurn": 0.04,
+      "maxError": 0.35
+    },
+    "flight": {
+      "interceptRadiusM": 8000,
+      "airCombatScale": 0.004,
+      "strikeMinutes": 5,
+      "strikeRadiusM": 600,
+      "flakRadiusM": 2500,
+      "flakScale": 0.025,
+      "flakSaturation": 5,
+      "vsBomberMultiplier": 4,
+      "abortChance": 0.15,
+      "combatMinutes": 5,
+      "sightM": 15000,
+      "visionM": 6000,
+      "airliftPayloadT": 2,
+      "warningMinutes": 15
+    }
+  },
+  "airGroups": {
+    "notes": "盤上の航空隊(空母・飛行場から出る戦闘機・攻撃機・索敵機)。数値はすべてゲームの設計による仮置き(TODO(要裏取り):出典候補は Lundstrom『The First Team』の空戦の損害、Parshall & Tully『Shattered Sword』の発艦・収容・積み直しの時間)。攻撃は10分、帰ってから再発進まで90分(収容・給油・兵装の積み直し)。空戦は8km、対空射撃は5km 以内。母艦は戦力6割を下回ると発着艦できない(飛行甲板の損傷)",
+    "attackRadiusM": 3000,
+    "strikeMinutes": 10,
+    "turnaroundMinutes": 90,
+    "capMinutes": 120,
+    "capNotes": "上空直衛は2時間で交代(燃料の限り。来るまで・帰るまでは含まない)。仮置き TODO(要裏取り):出典候補は Lundstrom『The First Team』の F4F の直衛の時間、Parshall & Tully『Shattered Sword』の零戦の直衛の交代",
+    "interceptRadiusM": 8000,
+    "airCombatScale": 0.25,
+    "gunnerScale": 0.33,
+    "gunnerNotes": "攻撃機・索敵機の旋回機銃の撃ち返しは戦闘機の機銃の 0.33 倍(仮置き)。前は上空直衛の戦闘機が、攻撃隊の旋回機銃でまとめて落ちていた",
+    "antiAirRadiusM": 5000,
+    "antiAirScale": 0.13,
+    "antiAirNotes": "2026-11 に直した(ユーザー判断:対空砲火で落ちすぎる。docs/research/coral-sea-1942-05.md の4・5)。撃たれるのは攻撃に入ってから3分(爆弾・魚雷を落として離れた後は撃たれない)、護衛の戦闘機は撃たれない、艦ごとの対空の力は同じ時に撃たれている隊に機数の割合で分ける(飽和)。物差し 0.2 → 0.13:マレー沖の陸攻の対空の損失 約2%(史実 約85機で3機)、珊瑚海の日本の攻撃隊 約2割(上空直衛と合わせ約3割。史実は69機で約20機、内訳は要裏取り)",
+    "antiAirExposureMinutes": 3,
+    "antiAirSparesFighters": true,
+    "antiAirSaturation": true,
+    "antiAirSaturationWindowMinutes": 5,
+    "antiAirCoordinatedMultiplier": 0.75,
+    "antiAirCoordinatedNotes": "ユーザー判断:雷撃機と爆撃機が短い間に攻めると対空砲が分散する。5分のうちに同じ所を攻めた隊どうしで対空の力を機数の割合で分け、雷撃(低空)と爆撃(高空)がそろえば対空の力を0.75倍(対空砲が低空と高空に分かれる。ミッドウェー・南太平洋海戦の雷爆同時攻撃)。5分・0.75 は仮置き TODO(要裏取り):出典候補は米海軍の対空戦闘の戦訓(COMINCH『Antiaircraft Action Summary』1945)、Lundstrom『The First Team and the Guadalcanal Campaign』",
+    "strikeScale": 1,
+    "detectRangeM": 30000,
+    "defaultVisionM": 30000,
+    "opportunity": {
+      "maxDivertM": 40000
+    },
+    "opportunityNotes": "会敵しなかった攻撃隊は、帰り道に自分の目で見つけた敵の艦へ一度だけ向かい直す(ユーザー判断。攻撃隊の指揮官の裁量で、見つけた艦を叩いた例がある)。40km は空からの視界より少し広い仮置き",
+    "carrierOpsMinStrength": 0.6,
+    "carrierOpsMaxFire": 0.5,
+    "deckClosedHoldMinutes": 30,
+    "deckClosedNotes": "2026-12-10(ユーザー判断):爆弾で空母が戦えなくならず、米が2波・3波を重ねて翔鶴を沈めていた(珊瑚海で日本の攻撃隊は1戦に7発ほど当てても米の空母は飛ばし続けた)。飛行甲板の穴 naval.damage.flightDeck(250kg 1発 0.35、0.25 を超えると発着艦できない、標準の応急で毎分 0.004 ふさぐ:1発で約25分・2発で約2時間・3発で約3時間止まる)と、空母に当たった弾の火災の見込み2倍 fire.carrierHitMultiplier、航空ガソリンの気化 naval.damage.avgas(魚雷1本で20%・甲板を抜けた爆弾で3%、30分〜5時間後に爆発して火災0.7・構造0.15。レキシントン・大鳳・翔鶴・飛鷹)を入れた。帰ってきた隊は甲板が空くまで30分上で待ち、過ぎれば不時着水。数値は仮置き TODO(要裏取り):翔鶴は爆弾3発で着艦できず、ヨークタウン(ミッドウェー)・エンタープライズ(第二次ソロモン)は爆弾3発から約1時間で発着艦を戻した。出典候補は米海軍の War Damage Report(No.16 レキシントン・No.25 ヨークタウン)、Lundstrom『The First Team』",
+    "deck": {
+      "launchMinutes": 10,
+      "recoverMinutes": 10,
+      "squallMultiplier": 1.5
+    },
+    "deckSquallNotes": "2026-12-10(ユーザー判断)。スコールの中の母艦は発艦・着艦に1.5倍かかる(雨で視界が悪く、突風で風向きが乱れる。着艦のやり直しが増える)。発着艦はできる(サマール沖の護衛空母はスコールの近くで発艦を続けた)。1.5 は仮置き TODO(要裏取り):出典候補は米海軍の空母の戦闘報告(Taffy 3)、Lundstrom『The First Team』の5月8日の瑞鶴",
+    "ordnance": {
+      "notes": "艦への爆弾・魚雷(1機1発)。数値は仮置き(TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各攻撃の機数と命中、Lundstrom『The First Team』)。急降下爆撃・雷撃の命中は、対空砲火のない1万トンの艦に15%(ミッドウェーの米の急降下爆撃は、加賀に約30機で4〜5発、蒼龍に17機で3発ほどという要約から)。対空の力1につき照準の乱れ exp(−0.01)。爆弾の損害は 0.9 × 重さ(kg)^0.8 の浮力(250kg で約75、1000ポンドで約120)と火災 0.25。兵装中・発艦待ちの隊を載せた空母は、隊1つにつき火災が 0.15 増える(誘爆)。火災が 0.5 を超えた母艦は発着艦できない。飛行甲板は1隊ずつ、発艦・着艦に10分",
+      "hitChance": {
+        "bomb": 0.2,
+        "torpedo": 0.2
+      },
+      "hitNotes": "2026-11-14 に直した(ユーザー判断:艦が固すぎて航空攻撃が当たらない)。命中 0.15 → 0.2、照準の乱れを exp(−0.01 × 対空)から頭打ちの 1 ÷(1 + 対空 ÷ 80)へ。合わせ込みの物差し(要約の値。TODO(要裏取り)):ミッドウェーの米の急降下爆撃 約15%(加賀に約30機で4〜5発)、珊瑚海の祥鳳 約20%(約90機で爆弾13・魚雷7)、マレー沖の雷撃 約20%、珊瑚海のレキシントン・ヨークタウンへの攻撃 約7%(約70機で5発ほど。輪形陣と対空の強い米の任務部隊)",
+      "sizeExponent": 0.3,
+      "aaDisruption": 0.01,
+      "aaHalf": 80,
+      "bombDamage": {
+        "coefficient": 0.9,
+        "exponent": 0.8
+      },
+      "nonPenetratingDamage": 0.3,
+      "bombFireStep": 0.3,
+      "armedDeckFireStep": 0.15,
+      "convertingDeckFireMultiplier": 2,
+      "convertingNotes": "兵装を積み替えている隊の誘爆の重み(兵装中の隊1つを1として)。外した爆弾・魚雷が格納庫に並ぶため(ミッドウェーの赤城・加賀)。2 は仮置き TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各艦の被害の章",
+      "torpedoFloodStep": 0.3,
+      "torpedoSpeed": {
+        "referenceKn": 40,
+        "exponent": 2
+      },
+      "torpedoRelease": {
+        "referenceKn": 150,
+        "exponent": 1
+      },
+      "torpedoSpeedNotes": "2026-12-10(ユーザー判断:雷速で命中を、投下の速さで損害を)。航空魚雷の命中に (雷速 ÷ 40ノット)^2 を掛ける(九一式 42ノット 1.10、Mk 13 33.5ノット 0.70。遅い魚雷は走る間に艦が回ってかわす)。雷撃の隊が対空砲火に撃たれる時間に (150ノット ÷ 投下の速さの上限) を掛ける(Mk 13 の1942年の投下は約110ノット・高さ約15mで 1.36倍=遅く低く長く寄る間に撃たれる。九一式改2 は約160ノットで 0.94倍)。数値は仮置き TODO(要裏取り):出典候補は NavWeaps の Mk 13、Lundstrom『The First Team』、Parshall & Tully『Shattered Sword』の九一式の改良",
+      "cover": {
+        "cloud": {
+          "bomb": 0.55,
+          "torpedo": 0.9
+        },
+        "squall": {
+          "bomb": 0.3,
+          "torpedo": 0.6
+        }
+      },
+      "coverNotes": "2026-12-10(ユーザー判断:珊瑚海の米の急降下爆撃が当たりすぎる)。雲・スコールの下の艦への命中の倍率(シナリオの clouds・squalls)。急降下爆撃は雲で目標を見失い、雲の切れ間から突っ込むので照準の時間が短い。低く寄る雷撃はあまり変わらない。前線の雲の爆弾 0.55 は、珊瑚海の5月8日の米の急降下爆撃(ヨークタウンの SBD 24機で翔鶴に2発、レキシントンの VB-2 は雲で日本の空母を見つけられなかった=命中は約8%)を雲のないミッドウェーの約15%と比べた値。雷撃 0.9・スコールは仮置き。TODO(要裏取り):出典候補は Lundstrom『The First Team』の5月8日の章、Morison 第4巻"
+    }
+  },
+  "naval": {
+    "turnNotes": "海戦の1ターンは20分固定(ユーザー判断。WEGO を崩さないため途中で止めず、ターンの途中の敵への動きは反応の命令で決める)。艦のいるシナリオ・戦役の海戦はこの長さでなければ読み込まない",
+    "turnSeconds": 1200,
+    "motion": {
+      "notes": "戦隊の命令と艦の動き(docs/naval-design.md の2・3)。速力の段は最大速力に対する割合。旋回の直径は全速で舵いっぱいのときの値(m)、加減速はノット毎分。交戦の距離の帯は戦隊の主砲の最大射程に対する割合(詰める・保つ・開く)。前方 350m の内の艦から舵を切って離れる。数値はすべて仮置き TODO(要裏取り):出典候補は各艦級の公試成績(戦術直径)、米海軍の Ship's Data Book、Friedman『Naval Firepower』",
+      "speeds": {
+        "stop": 0,
+        "slow": 0.35,
+        "cruise": 0.6,
+        "battle": 0.85,
+        "flank": 1
+      },
+      "handling": {
+        "default": {
+          "turnDiameterM": 800,
+          "accelKnPerMin": 3,
+          "decelKnPerMin": 6
+        },
+        "byType": {
+          "battleship": {
+            "turnDiameterM": 1100,
+            "accelKnPerMin": 1.5,
+            "decelKnPerMin": 4
+          },
+          "battlecruiser": {
+            "turnDiameterM": 1200,
+            "accelKnPerMin": 2,
+            "decelKnPerMin": 4
+          },
+          "heavy_cruiser": {
+            "turnDiameterM": 900,
+            "accelKnPerMin": 2.5,
+            "decelKnPerMin": 5
+          },
+          "light_cruiser": {
+            "turnDiameterM": 800,
+            "accelKnPerMin": 3,
+            "decelKnPerMin": 5
+          },
+          "destroyer": {
+            "turnDiameterM": 600,
+            "accelKnPerMin": 5,
+            "decelKnPerMin": 8
+          },
+          "carrier": {
+            "turnDiameterM": 1200,
+            "accelKnPerMin": 2,
+            "decelKnPerMin": 4
+          },
+          "light_carrier": {
+            "turnDiameterM": 1000,
+            "accelKnPerMin": 2.5,
+            "decelKnPerMin": 5
+          },
+          "escort": {
+            "turnDiameterM": 700,
+            "accelKnPerMin": 3,
+            "decelKnPerMin": 5
+          },
+          "auxiliary": {
+            "turnDiameterM": 900,
+            "accelKnPerMin": 1.5,
+            "decelKnPerMin": 3
+          }
+        }
+      },
+      "engageBands": {
+        "close": {
+          "min": 0.15,
+          "max": 0.3
+        },
+        "hold": {
+          "min": 0.55,
+          "max": 0.75
+        },
+        "open": {
+          "min": 0.8,
+          "max": 0.95
+        }
+      },
+      "avoidM": 350,
+      "arriveM": 1000,
+      "columnSpacingM": 600,
+      "evade": {
+        "swingDeg": 30,
+        "periodMinutes": 6,
+        "speedMultiplier": 0.9
+      }
+    },
+    "endAfterNoContactMinutes": 60,
+    "fireControl": {
+      "notes": "射撃の解(docs/naval-design.md の5・sea/gunnery.ts)。解は目標ごとに毎分 0.25 の割合で1に近づき(射撃指揮の質・練度・射撃用の電探 1.2倍(電探射撃も命中率は目で見る射撃と大差なかった:スリガオの米の命中率は 0.6% 前後、エンガノ岬沖で初月1隻に巡洋艦の主砲弾 約1,200発。電探の強みは見つけることと暗くても撃ち始められること。前は 1.8倍。TODO(要裏取り):Morison の公刊戦史・Battle Experience)・斉射の砲の数・同じ目標への集中・視界・射撃指揮所の損害・火災の煙で増減)、自分と目標の変針(1分に15度を超えた1度ごとに1%)・回避運動(毎分1割)で崩れる。1発の命中は距離の表 × (0.25 + 0.75 × 解) × 大きさ × 速さ(目標が15ノットを超えた1ノットごとに0.8%、自分が20ノットを超えた1ノットごとに0.6%) × 練度 × 傾斜 × 暗さ・電探だけ。数値はすべて仮置き TODO(要裏取り):出典候補は Friedman『Naval Firepower』、米海軍の射撃教範、Campbell『Naval Weapons of World War Two』の命中率",
+      "solutionPerMin": 0.25,
+      "radarMultiplier": 1.2,
+      "salvo": [
+        {
+          "guns": 1,
+          "multiplier": 0.35
+        },
+        {
+          "guns": 2,
+          "multiplier": 0.55
+        },
+        {
+          "guns": 3,
+          "multiplier": 0.75
+        },
+        {
+          "guns": 4,
+          "multiplier": 1
+        }
+      ],
+      "confusionPerShooter": 0.3,
+      "radarConfusion": 1,
+      "turnFreeDegPerMin": 15,
+      "turnLossPerDeg": 0.01,
+      "evadeLossPerMin": 0.1,
+      "visibilityFrom": 0.6,
+      "visibilityAtEdge": 0.4,
+      "floor": 0.25,
+      "targetSpeed": {
+        "fromKn": 15,
+        "perKn": 0.008
+      },
+      "ownSpeed": {
+        "fromKn": 20,
+        "perKn": 0.006
+      },
+      "fireSmoke": 0.3,
+      "localControl": 0.3
+    },
+    "damage": {
+      "notes": "艦の損害(docs/naval-design.md の6・sea/damage.ts)。1発ごとに舷側か甲板か(落角)を決め、場所を重みで引く。場所の装甲(舷側・甲板・砲塔・基部・司令塔。艦首・艦尾・上部構造・煙突・発射管は装甲なし)を貫通力と比べ、抜けたら場所ごとの効果:舷側・甲板の奥の機関(最大速力が12%落ち、15%で動力が30分止まる)・弾薬庫(届いた弾の35%が誘爆して沈む)、水線の穴(浸水)、砲塔を失う、射撃指揮所・電探・司令塔、艦尾の舵の故障(5〜30分回り続ける)、艦首の損害、甲板の発射管の魚雷の誘爆。構造の損害は前と同じ 0.45 × 弾の重さ^0.8(抜けなければ2割)。浸水は応急で穴をふさぐ割合(毎分8%)と競り、片舷の浸水の差で傾き(浸水1で60度)、22度を超えると転覆。注水で傾きを戻す(浸水の合計は増える)。魚雷は艦首・中央・艦尾に当たり、大きな穴を開ける。数値はすべて仮置き TODO(要裏取り):出典候補は米海軍の War Damage Report(各艦)、Lacroix & Wells『Japanese Cruisers of the Pacific War』、Garzke & Dulin『Battleships』",
+      "structurePerShell": {
+        "coefficient": 0.45,
+        "exponent": 0.8
+      },
+      "nonPenetrating": 0.2,
+      "side": {
+        "belt": 0.38,
+        "bow": 0.12,
+        "stern": 0.1,
+        "turret": 0.1,
+        "barbette": 0.05,
+        "superstructure": 0.15,
+        "conningTower": 0.02,
+        "funnel": 0.05,
+        "torpedoMount": 0.03
+      },
+      "deck": {
+        "deck": 0.55,
+        "turret": 0.12,
+        "superstructure": 0.2,
+        "funnel": 0.05,
+        "torpedoMount": 0.03,
+        "bow": 0.025,
+        "stern": 0.025
+      },
+      "beltPen": {
+        "engine": 0.3,
+        "magazine": 0.04,
+        "waterline": 0.5
+      },
+      "deckPen": {
+        "engine": 0.25,
+        "magazine": 0.04
+      },
+      "magazineDetonation": 0.35,
+      "flash": {
+        "turret": 0.03,
+        "barbette": 0.06
+      },
+      "mountLoss": {
+        "penetrating": 0.7,
+        "nonPenetrating": 0.1
+      },
+      "engineLossPerHit": 0.12,
+      "powerLoss": {
+        "chance": 0.15,
+        "minutes": 30
+      },
+      "director": {
+        "chance": 0.1,
+        "loss": 0.5
+      },
+      "radarLossChance": 0.08,
+      "conningTowerMinutes": 8,
+      "rudderJam": {
+        "chance": 0.12,
+        "minMinutes": 5,
+        "maxMinutes": 30
+      },
+      "bowDamagePerHit": 0.12,
+      "fire": {
+        "penetrating": 0.25,
+        "nonPenetrating": 0.08,
+        "superstructure": 0.35,
+        "heMultiplier": 2,
+        "step": 0.15,
+        "structurePerMin": 0.003,
+        "runawayAbove": 0.6,
+        "runawayGrowthPerMin": 0.004,
+        "carrierMultiplier": 3,
+        "carrierHitMultiplier": 2
+      },
+      "avgas": {
+        "torpedoChance": 0.2,
+        "bombChance": 0.03,
+        "minMinutes": 30,
+        "maxMinutes": 300,
+        "fire": 0.7,
+        "structure": 0.15
+      },
+      "flightDeck": {
+        "perHit": 0.35,
+        "referenceKg": 250,
+        "exponent": 0.2,
+        "opsMax": 0.25,
+        "repairPerMin": 0.004,
+        "zones": [
+          {
+            "name": "elevator",
+            "share": 0.3,
+            "multiplier": 2
+          },
+          {
+            "name": "amidships",
+            "share": 0.45,
+            "multiplier": 1
+          },
+          {
+            "name": "ends",
+            "share": 0.25,
+            "multiplier": 0.4
+          }
+        ],
+        "endsMultiplier": 0.4,
+        "zoneNotes": "2026-12-10(ユーザー判断:発着艦できなくなるかは重さより当たった場所で決まる)。重さの効きを 0.5 乗から 0.2 乗へ(1000ポンド爆弾は 250kg の 1.13 倍)。甲板に当たった弾は昇降機 3割(2倍。格納庫から機を上げられない。ミッドウェーの赤城・蒼龍)・中央 4割5分(1倍)・端 2割5分(0.4倍。板を渡せば使える)、艦首・艦尾は 0.4 倍。250kg 1発で昇降機なら約110分・中央なら約25分発着艦できず、端の1発では止まらない。翔鶴(5月8日。1000ポンド3発で前部の甲板が使えず、着艦できなかった)とヨークタウン(5月8日。250kg 1発は中央を抜けたが発着艦は続けた)から。割合と倍率は仮置き TODO(要裏取り):出典候補は米海軍の War Damage Report、Parshall & Tully『Shattered Sword』"
+      },
+      "leak": {
+        "perShell": 0.003,
+        "perTorpedo": 0.008,
+        "bowMultiplier": 1.5,
+        "sternMultiplier": 1,
+        "sizeExponent": 0.7,
+        "referenceT": 10000
+      },
+      "damageControl": {
+        "fireOutPerMin": 0.012,
+        "leakSealPerMin": 0.08,
+        "counterfloodPerMin": 0.004
+      },
+      "listPerFlood": 60,
+      "capsizeDeg": 22,
+      "listAccuracyFromDeg": 5,
+      "listAccuracyPerDeg": 0.03,
+      "floodSpeedLoss": 0.6,
+      "torpedo": {
+        "bow": 0.25,
+        "mid": 0.5,
+        "stern": 0.25,
+        "engine": 0.4,
+        "rudderJam": 0.3,
+        "magazine": 0.05,
+        "coefficient": 1.2,
+        "exponent": 0.8
+      },
+      "torpedoMount": {
+        "detonation": 0.3,
+        "warheadsAtRisk": 2
+      },
+      "overpenetration": {
+        "armorRatio": 10,
+        "shellToDisplacement": 0.03,
+        "damageMultiplier": 0.3
+      }
+    },
+    "notes": "海戦の陣形。数値はすべてゲームの設計による仮置き(TODO(要裏取り):出典候補は Hughes『Fleet Tactics and Naval Operations』の単縦陣・T字の扱い、米海軍の戦術教範 PAC-10、輪形陣の対空の効き目は Lundstrom『The First Team』)。単縦陣:舷側の全砲を向けられるが、艦首・艦尾の方向へは先頭・後尾の艦しか撃てない。艦首から撃たれると(T字を描かれる)弾が列に沿って落ちて損害が大きい。単横陣:各艦の前部の砲で前へ撃てて前方からの被弾面が小さいが、横へは隣の艦がふさぐ。輪形陣:主力の艦を護衛が囲み、対空の力が大きく航空攻撃の損害が小さいが、遅く、水上の撃ち合いには向かない。陣形を変えるのに15分。1隻ずつの艦(編制表の ship)では、方位ごとの火力・損害の倍率は使わず、各艦が向けられる砲の数と持ち場の並び(station:単縦陣は 600m 間隔の一列、単横陣は 800m 間隔の横一列、輪形陣は半径 1.5km)で決まる。損傷した艦は失った浮力の6割の割合で速力が落ちる(下限15%)。戦隊の旗艦は、いちばん遅い艦の9割の速さに抑えて、ほかの艦を持ち場に追いつかせる。いちばん速い艦の 0.75 倍より遅くなった艦は落伍して戦隊を離れ、離れた艦は旗艦から 1.5km 以内で止まると戻る(間隔は TODO(要裏取り):出典候補は米海軍 USF-10A の隊形、日本海軍の戦策)",
+    "taskForces": {
+      "notes": "任務部隊(複数の戦隊をまとめて動かす。docs/naval-design.md の13。ユーザー判断)。配備の型は、戦隊を順に後ろへつなぐ単縦の戦列(サボ島沖の三川艦隊、スリガオの米の戦艦の戦列)と、基準の戦隊からの持ち場(米の警戒航行序列・輪形陣の持ち場の番号、日本の夜戦の配備で水雷戦隊が主隊の前方に出る型)。役割は戦策(日本)・バトルプラン(米)で前もって決めた戦隊の動き:水雷戦隊は敵の艦が 15km の内に見え、撃てる魚雷があれば持ち場を離れて雷撃し(魚雷の射程の3〜5割の帯)、撃ち終えれば持ち場へ戻る。信号は旗旒・発光で3分、艦隊無線(米の TBS、1942年から)で30秒、夜は2倍、共通の信号の書のない寄り合いの艦隊(スラバヤ沖の ABDA)は3倍。持ち場の方位・距離と信号の秒はゲームの設計による仮置き TODO(要裏取り):出典候補は米海軍の USF-10A(Current Tactical Orders and Doctrine)の巡航配備、日本海軍の海戦要務令・戦策、Hughes『Fleet Tactics and Naval Operations』、各海戦の戦闘詳報の信号の時刻",
+      "dispositions": {
+        "battle_line": {
+          "name": "単縦の戦列",
+          "kind": "column",
+          "gapM": 1500
+        },
+        "cruising": {
+          "name": "警戒航行序列",
+          "kind": "stations",
+          "slots": [
+            {
+              "role": "van",
+              "bearingDeg": 0,
+              "distM": 8000
+            },
+            {
+              "role": "torpedo",
+              "bearingDeg": 330,
+              "distM": 6000
+            },
+            {
+              "role": "torpedo",
+              "bearingDeg": 30,
+              "distM": 6000
+            },
+            {
+              "role": "screen",
+              "bearingDeg": 90,
+              "distM": 5000
+            },
+            {
+              "role": "screen",
+              "bearingDeg": 270,
+              "distM": 5000
+            },
+            {
+              "role": "carrier",
+              "bearingDeg": 180,
+              "distM": 3000
+            },
+            {
+              "role": "main",
+              "bearingDeg": 180,
+              "distM": 3000
+            },
+            {
+              "role": "escort",
+              "bearingDeg": 180,
+              "distM": 6000
+            },
+            {
+              "bearingDeg": 135,
+              "distM": 5000
+            },
+            {
+              "bearingDeg": 225,
+              "distM": 5000
+            }
+          ]
+        },
+        "night_battle": {
+          "name": "夜戦の配備",
+          "kind": "stations",
+          "slots": [
+            {
+              "role": "torpedo",
+              "bearingDeg": 340,
+              "distM": 12000
+            },
+            {
+              "role": "torpedo",
+              "bearingDeg": 20,
+              "distM": 12000
+            },
+            {
+              "role": "van",
+              "bearingDeg": 0,
+              "distM": 6000
+            },
+            {
+              "role": "main",
+              "bearingDeg": 180,
+              "distM": 3000
+            },
+            {
+              "role": "screen",
+              "bearingDeg": 90,
+              "distM": 4000
+            },
+            {
+              "role": "screen",
+              "bearingDeg": 270,
+              "distM": 4000
+            },
+            {
+              "role": "escort",
+              "bearingDeg": 180,
+              "distM": 6000
+            },
+            {
+              "bearingDeg": 135,
+              "distM": 5000
+            },
+            {
+              "bearingDeg": 225,
+              "distM": 5000
+            }
+          ]
+        },
+        "ring": {
+          "name": "輪形陣(戦隊の)",
+          "kind": "stations",
+          "slots": [
+            {
+              "role": "carrier",
+              "bearingDeg": 180,
+              "distM": 4000
+            },
+            {
+              "bearingDeg": 0,
+              "distM": 5000
+            },
+            {
+              "bearingDeg": 72,
+              "distM": 5000
+            },
+            {
+              "bearingDeg": 288,
+              "distM": 5000
+            },
+            {
+              "bearingDeg": 144,
+              "distM": 5000
+            },
+            {
+              "bearingDeg": 216,
+              "distM": 5000
+            }
+          ]
+        }
+      },
+      "roles": {
+        "main": {
+          "name": "主隊"
+        },
+        "van": {
+          "name": "前衛"
+        },
+        "screen": {
+          "name": "側衛"
+        },
+        "torpedo": {
+          "name": "水雷戦隊",
+          "torpedoAttackM": 15000,
+          "torpedoBand": {
+            "min": 0.3,
+            "max": 0.5
+          }
+        },
+        "escort": {
+          "name": "直衛"
+        },
+        "carrier": {
+          "name": "空母"
+        }
+      },
+      "defaultRoles": {
+        "torpedo": "torpedo",
+        "carrier": "carrier",
+        "main": "main"
+      },
+      "signals": {
+        "flagSec": 180,
+        "radioSec": 30,
+        "nightMultiplier": 2,
+        "mixedMultiplier": 3,
+        "courseChangeDeg": 15
+      },
+      "stationKeepM": 800
+    },
+    "formations": {
+      "line_ahead": {
+        "name": "単縦陣",
+        "speedMultiplier": 1,
+        "fire": {
+          "bow": 0.35,
+          "beam": 1,
+          "stern": 0.35
+        },
+        "damageTaken": {
+          "bow": 1.3,
+          "beam": 1,
+          "stern": 1.2
+        },
+        "antiAirMultiplier": 0.8,
+        "airDamageTakenMultiplier": 1.1,
+        "station": {
+          "kind": "column",
+          "spacingM": 600
+        }
+      },
+      "line_abreast": {
+        "name": "単横陣",
+        "speedMultiplier": 1,
+        "fire": {
+          "bow": 0.7,
+          "beam": 0.45,
+          "stern": 0.3
+        },
+        "damageTaken": {
+          "bow": 0.8,
+          "beam": 1.3,
+          "stern": 0.9
+        },
+        "antiAirMultiplier": 0.8,
+        "airDamageTakenMultiplier": 1.1,
+        "station": {
+          "kind": "abreast",
+          "spacingM": 800
+        }
+      },
+      "ring": {
+        "name": "輪形陣",
+        "speedMultiplier": 0.85,
+        "fire": {
+          "bow": 0.6,
+          "beam": 0.6,
+          "stern": 0.6
+        },
+        "damageTaken": {
+          "bow": 1.1,
+          "beam": 1.1,
+          "stern": 1.1
+        },
+        "antiAirMultiplier": 1.5,
+        "airDamageTakenMultiplier": 0.7,
+        "station": {
+          "kind": "ring",
+          "spacingM": 1500
+        }
+      }
+    },
+    "defaultFormation": "line_ahead",
+    "changeSeconds": 900,
+    "bowHalfArcDeg": 45,
+    "sternHalfArcDeg": 45,
+    "shipDamage": {
+      "speedLossPerDamage": 0.6,
+      "minSpeedMultiplier": 0.15
+    },
+    "stationSpeedMargin": 0.9,
+    "stationToleranceM": 150,
+    "crew": {
+      "notes": "艦の乗員。艦は潰走しない(退くかは指揮の判断)。戦力が5割を下回った艦は、20km の内に敵の艦が見えれば戦列を離れて敵から 8km 離れる(艦長の判断。1隻に1度だけで、その後は命令し直せる。艦を失うのは大きな痛手なので、傷ついた艦は撃ち合いに残さない。数値は仮置き)。陸の疲労はかけない。士気が動揺の線(morale.shakenBelow)を下回った艦は、砲・発射管の力が 0.85 倍(陸の動揺の火力の倍率の代わり。仮置き)。艦には士気・隊形・陣地・姿勢による受ける損害の倍率をかけない",
+      "routs": false,
+      "fatigue": false,
+      "shakenAccuracyMultiplier": 0.85,
+      "breakOffBelow": 0.5,
+      "breakOffContactM": 20000,
+      "breakOffRunM": 8000,
+      "retiringSpeedFloor": 0.5,
+      "breakOffDelayDarkMinutes": 20,
+      "retiredSink": {
+        "below": 0.5,
+        "maxChance": 0.6
+      },
+      "retiringNotes": "退避群(落伍艦の心得)の決まり(ユーザー判断。数値はすべて仮置き):退避群の速さは最大速力 ×(0.5 + 0.5 × 群れのいちばん低い戦力)。暗いときは初めて撃たれてから20分は戦列を離れる判断をしない(夜の奇襲の直後は艦長が状況をつかめない)。脱出路から去る艦は、戦力が5割を下回っていれば 0.6 ×(0.5 − 戦力)÷ 0.5 の確率で帰り道に沈む(損耗に数える。サボ島沖のアストリア・クインシー・ヴィンセンズ・キャンベラ、比叡のように、戦場を離れてから沈んだ艦が多い)。TODO(要裏取り):出典候補は Morison『History of United States Naval Operations in World War II』第5巻、Frank『Guadalcanal』"
+    },
+    "straggleSpeedRatio": 0.75,
+    "rejoinRadiusM": 1500,
+    "torpedoes": {
+      "notes": "走る魚雷(1隻ずつの艦の発射管)。数値はすべて仮置き(TODO(要裏取り):出典候補は Lundgren・Fischer の夜戦の雷撃の分析、Evans & Peattie『Kaigun』の九三式の戦果)。射程の7割に入った見えている敵の艦へ、向けられる発射管で1斉射。1本あたり1.5度の扇に開く(8本で12度)。艦の幅の半分は1万トンで100m(排水量の立方根で増減)。狙いの誤り(相手の変針・速さの見誤り)を含めて、扇の中の艦に当たる確率は扇の幅の割合 × 0.6。1本の損害は 1.2 × 炸薬(kg)^0.8 の浮力(九三式で約170、重巡は3本ほどで沈む)と浸水 0.3。次発装填は20分で、撃ち合っていない(砲を撃たず撃たれもしない)間にしか進まない(日本の駆逐艦は戦場を離れてから次発を装填した。コロンバンガラ島沖では約18分。撃ち合いの最中に何度も撃てると、第三次ソロモン第2夜で1戦145本と多すぎた)。見えている敵の艦が 15km の内にいる間も進まない(スラバヤ沖の昼の遠い撃ち合いで、撃ち合っていない1分ごとに装填が進み、最初の1時間に上限近くまで撃った。15km は仮置き)。肉薄雷撃(戦隊の命令の撃ち方「肉薄」)は、狙う点まで 4km に詰めるまで撃たず、撃ったら反転する。命じられるのは旗艦が重巡・軽巡・駆逐艦の戦隊だけ。4km は仮置き TODO(要裏取り):出典候補は Evans & Peattie『Kaigun』の夜戦の教範(肉薄必中)、Morison の戦闘報告の発射距離",
+      "launchRangeShare": 0.5,
+      "nightLaunchMaxM": 8000,
+      "targetSizeExponent": 0.5,
+      "spreadDegPerTorpedo": 1.5,
+      "hitHalfWidthM": 100,
+      "aimChance": 0.6,
+      "speedHit": {
+        "referenceKn": 38,
+        "exponent": 1,
+        "notes": "2026-12-10(ユーザー判断)。走る魚雷の当たりに (雷速 ÷ 38ノット) を掛ける(九三式 48ノット 1.26、Mk 15 33.5ノット 0.88、Mk 8 27ノット 0.71。遅い魚雷は走る間の目標の動きの読みがずれ、かわされやすい。速さは斉射の位置の動きにも入っているので、この倍率はそれに足す見積もりの誤りの分)。仮置き TODO(要裏取り):出典候補は Evans & Peattie『Kaigun』、NavWeaps の各魚雷"
+      },
+      "reloadMinutes": 20,
+      "reloadWhenQuiet": true,
+      "reloadQuietRangeM": 15000,
+      "damage": {
+        "coefficient": 1.2,
+        "exponent": 0.8
+      },
+      "floodPerHit": 0.3,
+      "turnAwayLaunchShare": 0.5,
+      "closeLaunchM": 4000,
+      "closeAttackLeaders": [
+        "heavy_cruiser",
+        "light_cruiser",
+        "destroyer"
+      ],
+      "evasion": {
+        "notes": "雷跡を見て避ける。昼は 3km(夜は視界の倍率で 0.75km)の内に向かってくる斉射が見えると、魚雷と同じ向きへ艦尾を向けて 3km・6分走り、その斉射の当たりは 0.3 倍。酸素魚雷の九三式は雷跡がほとんど見えない(武器の wakeVisibility 0.3)。サマール沖で大和が魚雷を避けて戦場から離れたこと、タサファロンガ沖で米の巡洋艦が九三式に気づかなかったことから。数値は仮置き TODO(要裏取り):出典候補は Evans & Peattie『Kaigun』、Hornfischer『The Last Stand of the Tin Can Sailors』",
+        "spotRangeM": 3000,
+        "runM": 3000,
+        "minutes": 6,
+        "hitMultiplier": 0.3
+      }
+    },
+    "flashRangeM": 12000,
+    "stances": [
+      "standard",
+      "evade",
+      "smoke",
+      "hold_fire"
+    ],
+    "smoke": {
+      "notes": "煙幕とスコール。煙幕を張る艦は1分ごとに半径 600m の雲を残し、雲は20分で消える。煙幕を通しては目で見えない(電探と空からは見える)。スコールの中・向こうは目で見る距離が 0.25 倍。数値は仮置き TODO(要裏取り):出典候補は米海軍の煙幕の教範(FTP)、サマール沖の戦闘報告",
+      "radiusM": 600,
+      "leftMinutes": 20,
+      "visualMultiplier": 0,
+      "squallVisualMultiplier": 0.25,
+      "squallRadarMultiplier": 0.6,
+      "squallRadarNotes": "2026-12-10(ユーザー判断)。スコールを通す・スコールの中の目標への電探の届く距離を 0.6 倍(雨の反射=雨のクラッターで反応がかすむ。1942〜44年の SC・SG・二号二型の波長はセンチ波ほど雨に弱くないものも混ざる)。0.6 は仮置き TODO(要裏取り):出典候補は米海軍の Radar Bulletin、サマール沖の戦闘報告"
+    },
+    "misidentification": {
+      "notes": "艦種の取り違え:兵種まで見えた(規模はまだ)敵の艦を3割の確率で別の艦種と報告し、規模まで見えると本当の艦種になる。空母を重巡と、駆逐艦を軽巡と、重巡を戦艦と見るなど。ミッドウェーの利根4号機の最初の報告(空母がなく「巡洋艦5・駆逐艦5」)、サマール沖で栗田が護衛空母と駆逐艦を正規空母と巡洋艦と見たことから。数値は仮置き TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』、Hornfischer『The Last Stand of the Tin Can Sailors』",
+      "chance": 0.3,
+      "as": {
+        "carrier": "heavy_cruiser",
+        "light_carrier": "carrier",
+        "escort": "light_cruiser",
+        "destroyer": "light_cruiser",
+        "light_cruiser": "heavy_cruiser",
+        "heavy_cruiser": "battleship",
+        "battleship": "heavy_cruiser",
+        "battlecruiser": "battleship"
+      }
+    },
+    "illumination": {
+      "notes": "照明(探照灯)。暗いとき、探照灯のある艦は撃てる状態なら届く距離の内のいちばん近い敵の艦を照らす。照らされた艦は遠くから見え、測距儀で測れて照準がすぐ合うので、射撃の修正は撃ち始めから済んだものとする(命中は昼の撃ち続けた目標と同じ。上乗せはしない)。照らした艦も光で居場所が見える(第三次ソロモン第1夜の暁は探照灯で集中砲火を受けた)。サボ島沖の日本は探照灯で連合の重巡を照らし、目標を次々に替えながら短い時間に多くの命中を得た(キャンベラ約24・クインシー36以上)。命中を 2.5 倍にする案は、第三次ソロモン第2夜の近い距離の命中率が 47% と高すぎたのでやめた。TODO(要裏取り):出典候補は Evans & Peattie『Kaigun』の夜戦の照明、米海軍大学校のサボ島の分析(1950)",
+      "rangingComplete": true,
+      "hitMultiplier": 1
+    },
+    "battleStations": {
+      "notes": "戦闘配置:シナリオで unready の艦(警戒配備で乗員の半分が休んでいる)は、自分で敵の艦を目で見つけるか当たってから、標準の練度で8分(電探の反応だけでは気づかない。それまでは命令も受けず哨戒を続ける。北方部隊にはパターソンの警報が届かなかった)(練度の火力の倍率で割る)は砲も魚雷も撃てない。サボ島沖の連合の艦は警戒配備 II で、キャンベラは1発も撃てずに航行不能、北方部隊は照らされてから撃ち始めるまで数分かかった。数値は仮置き TODO(要裏取り):出典候補は米海軍大学校の分析(1950)、Loxton『The Shame of Savo』",
+      "minutes": 8
+    },
+    "submarines": {
+      "notes": "潜水艦(docs/research/submarines.md)。深さは浮上・潜望鏡深度・深深度。潜っている間は電池を使い(低速を1として速さの比の2乗で減る)、浮上して充電する。対潜戦はユーザー判断で簡単に:対潜の艦(編制表の ship.asw)は探信儀の届く距離の内で 15 ノット以下なら1分ごとに確率で探知し、位置の分かった潜水艦に近ければ爆雷で攻める。1回の攻撃の撃沈の見込み 3% は1942年初めの米海軍の記録(ASW-51 の要約)から。探信儀の届く距離は最大約 3,200m を、見張りの幕の中のふつうの距離として 2,000m に。ほかはすべて仮置き。TODO(要裏取り):出典候補は ASW-51、田辺弥八の手記(USNI Proceedings 1963年5月)、NavWeaps の米の対潜兵器",
+      "diveMinutes": 1,
+      "deepMinutes": 2,
+      "periscopeSignature": 0.1,
+      "surfacedSignature": 0.5,
+      "battery": {
+        "drainExponent": 2,
+        "rechargeHours": 6,
+        "deepBelow": 0.05
+      },
+      "sonar": {
+        "rangeM": 2000,
+        "maxKnots": 15,
+        "chancePerMin": 0.15,
+        "deepMultiplier": 0.6,
+        "contactMinutes": 10
+      },
+      "revealMinutes": 10,
+      "depthCharge": {
+        "attackRangeM": 600,
+        "intervalMinutes": 5,
+        "kill": 0.03,
+        "damage": 0.25,
+        "damageStrength": 0.15,
+        "surfaceAfter": 3,
+        "deepMultiplier": 0.7
+      }
+    },
+    "identification": {
+      "notes": "見分け:電探の反応だけの艦(目では見えず、撃ってもこない)は、追って見分けるまで砲も魚雷も撃たない。標準の練度で4分(タサファロンガ沖で米の駆逐艦が雷撃の許可を待った2〜4分から。仮置き。TODO(要裏取り):出典候補は NHHC H-Gram 013、Morison 5巻)。味方撃ちは作らず、この待ち時間で表す",
+      "minutes": 4,
+      "byTraining": {
+        "green": 1.5,
+        "regular": 1,
+        "veteran": 0.75,
+        "elite": 0.5
+      }
+    },
+    "sighting": {
+      "notes": "艦を見つける見張り・電探。数値は仮置き。速さ(航跡・艦首の波)で見つかりやすさが変わる(三川艦隊はサボ島沖で航跡を小さくするため減速した)。夜の目視はガダルカナル沖でほぼ 9km 以内、たいてい 4.6km 以内(USN Night Combat in 1942 の要約)で、基本 20km × 夜 0.25 × 航跡(20ノットで 1.1、30ノットで 1.5)が 5.5〜7.5km。陸を背にした艦は目で見つけにくく、島の近くの目標は電探の反射にまぎれる(サボ島沖の米の哨戒駆逐艦の電探は説明の 1/4 ほどしか届かなかった)。TODO(要裏取り):出典候補は Frank『Guadalcanal』、Hornfischer『Neptune's Inferno』、米海軍の各艦の戦闘報告",
+      "wake": [
+        {
+          "knots": 0,
+          "multiplier": 0.6
+        },
+        {
+          "knots": 12,
+          "multiplier": 0.8
+        },
+        {
+          "knots": 20,
+          "multiplier": 1.1
+        },
+        {
+          "knots": 30,
+          "multiplier": 1.5
+        }
+      ],
+      "landBackdrop": {
+        "rangeM": 8000,
+        "visualMultiplier": 0.6
+      },
+      "radarLand": {
+        "nearLandM": 3000,
+        "clutterMultiplier": 0.3,
+        "blocks": true
+      }
+    },
+    "gunnery": {
+      "radarOnlyHitMultiplier": 0.4,
+      "nightHitMultiplier": 1,
+      "targetPriority": {
+        "notes": "艦砲の目標の選び方。主砲は見えている中でいちばん大きな艦へ、副砲・駆逐艦の砲は近い艦へ向く(重み = 大きさ^(0.7 × 弾の重さ÷1000kg) ÷ (1 + 距離÷5km)、撃ち続けている目標は2倍)。第三次ソロモン第2夜でワシントンが霧島を主砲で撃ったこと、射撃の修正を続けるため目標を変えたがらないことを表す。陸の決め方(距離の物差し300m)のままだと、主砲が近い駆逐艦に散って戦艦に当たらなかった。数値は仮置き TODO(要裏取り):出典候補は米海軍の射撃教範(Fire Distribution)、各海戦の戦闘報告の目標",
+        "distanceScaleM": 5000,
+        "sizeExponent": 0.7,
+        "heavyShellKg": 1000,
+        "keepTargetWeight": 2
+      },
+      "overpenetration": {
+        "armorRatio": 10,
+        "shellToDisplacement": 0.03,
+        "damageMultiplier": 0.3
+      },
+      "fireControlRadar": {
+        "radarOnlyHitMultiplier": 0.45,
+        "rangingMultiplier": 0.5
+      },
+      "powerLoss": {
+        "notes": "動力の停止。抜けた弾1発で3%、魚雷1本で30%、甲板を抜けた爆弾1発で15%の確率で機関・電路が止まり、標準の練度で60分(応急の上手さで増減)、止まって電探も使えず、砲は各砲塔の照準で命中 0.3 倍。ヨークタウンはミッドウェーで爆弾に汽缶を止められ、約2時間で20ノットまで戻した。サウスダコタは第三次ソロモン第2夜に電路が落ちて電探・主砲の射撃が止まった。数値は仮置き TODO(要裏取り):出典候補は Yorktown・South Dakota の War Damage Report",
+        "perPenetratingHit": 0.03,
+        "perTorpedoHit": 0.3,
+        "perBombHit": 0.15,
+        "minutes": 60,
+        "speedMultiplier": 0,
+        "accuracyMultiplier": 0.3
+      },
+      "ammo": {
+        "notes": "弾。徹甲弾を先に使い、尽きたら榴弾(抜ける厚さ 0.2 倍・火災 2 倍)。対地砲撃の榴弾を揚弾していた艦は、艦を15分撃ってから徹甲弾に替わる(比叡は徹甲弾が弾薬庫の奥にあった)。遠いほど弾着を見てから次を撃つので発射が遅い(最大の発射の速さに対して 3km 0.7・6km 0.45・10km 0.3・20km 0.18・30km 0.12。近い距離は弾着を待つ時間が短く、ほぼ全速で撃てる:ワシントンは約8kmで16インチ75発を約7分で撃った=最大の約6割、鳥海はサボ島沖の短い時間に8インチ302発。TODO(要裏取り))。スラバヤ沖の昼の遠距離の撃ち合いで弾を使い果たしたこと、ソルトレイクシティが徹甲弾を撃ち尽くしたことを表す。数値は仮置き TODO(要裏取り):出典候補は Campbell『Naval Weapons of World War Two』の発射速度、各海戦の発射数",
+        "hePenetrationMultiplier": 0.2,
+        "heFireMultiplier": 2,
+        "switchMinutes": 15,
+        "rofByRange": [
+          {
+            "rangeM": 3000,
+            "multiplier": 0.7
+          },
+          {
+            "rangeM": 6000,
+            "multiplier": 0.45
+          },
+          {
+            "rangeM": 10000,
+            "multiplier": 0.3
+          },
+          {
+            "rangeM": 20000,
+            "multiplier": 0.18
+          },
+          {
+            "rangeM": 30000,
+            "multiplier": 0.12
+          }
+        ]
+      },
+      "notes": "砲戦(1隻ずつの艦どうしの艦砲)。数値はすべて仮置き。命中の確率は基準排水量 1万トンの艦に対して、射撃を修正し終えた昼の値(TODO(要裏取り):出典候補は Campbell『Naval Weapons of World War Two』の各海戦の命中率、Fischer & Jurens の論考)。撃ち始めは4割で、6分撃ち続けて1になる。甲板に当たる割合は距離とともに増える(落角)。1発の損害は 0.45 × 弾の重さ(kg)^0.8 の浮力(重巡の 20cm 弾で約20、16in 弾で約130。重巡はおよそ25発、戦艦は10発ほどで沈む)。抜けない弾は2割。砲戦の損害は、失わせた浮力の割合がそのまま戦力の減りになる(陸のゲージの重みで割る)。士気は戦力の減りの0.6倍ほど(撃ち合いの直射の倍率と先手の倍率がさらにかかる)、制圧は1.5倍ほど減る(陸の部隊より崩れにくい)。命中の確率は、巡洋艦どうしの昼の砲戦で 15km 2% 弱(コマンドルスキー諸島沖・スラバヤ沖の遠距離の砲戦の命中率が1〜3%ほどという要約から。TODO(要裏取り))",
+      "hitChance": [
+        {
+          "rangeM": 2000,
+          "chance": 0.2
+        },
+        {
+          "rangeM": 5000,
+          "chance": 0.08
+        },
+        {
+          "rangeM": 10000,
+          "chance": 0.035
+        },
+        {
+          "rangeM": 15000,
+          "chance": 0.018
+        },
+        {
+          "rangeM": 20000,
+          "chance": 0.01
+        },
+        {
+          "rangeM": 25000,
+          "chance": 0.006
+        },
+        {
+          "rangeM": 30000,
+          "chance": 0.004
+        },
+        {
+          "rangeM": 35000,
+          "chance": 0.002
+        }
+      ],
+      "rangingMinutes": 6,
+      "rangingStart": 0.4,
+      "sizeReferenceT": 10000,
+      "sizeExponent": 0.3,
+      "deckShare": [
+        {
+          "rangeM": 8000,
+          "share": 0.05
+        },
+        {
+          "rangeM": 15000,
+          "share": 0.2
+        },
+        {
+          "rangeM": 20000,
+          "share": 0.35
+        },
+        {
+          "rangeM": 25000,
+          "share": 0.5
+        },
+        {
+          "rangeM": 30000,
+          "share": 0.65
+        }
+      ],
+      "damagePerShell": {
+        "coefficient": 0.45,
+        "exponent": 0.8
+      },
+      "nonPenetratingDamage": 0.2,
+      "fireChance": {
+        "penetrating": 0.25,
+        "nonPenetrating": 0.08
+      },
+      "fireStep": 0.15,
+      "floodChance": 0.5,
+      "floodStep": 0.1,
+      "gunLossChance": 0.12,
+      "gunLossStep": 0.1,
+      "fireDamagePerMin": 0.003,
+      "floodDamagePerMin": 0.004,
+      "damageControlPerMin": 0.012,
+      "floodSpeedLoss": 0.5,
+      "carrierFireMultiplier": 3,
+      "runawayFireAbove": 0.6,
+      "runawayFireGrowthPerMin": 0.004,
+      "moraleMultiplier": 0.05,
+      "suppressionMultiplier": 0.03
+    }
+  }
+}

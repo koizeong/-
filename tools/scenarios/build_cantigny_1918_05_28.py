@@ -66,6 +66,9 @@ units = [
 ]
 # 塹壕線(trench。陣地4まで築ける築城の地形):独の第一線は村の西の端、米の出発線は村の西 1.5km。
 # 南北の長さ(2.5km)と位置は概略(TODO(要裏取り):米第1師団の戦闘詳報の地図、ABMC『American Armies and Battlefields in Europe』)
+# 両軍の線の間は砲弾穴の地帯(第一次大戦のルールパック ww1 の cratered。4月から砲撃を受けた無人地帯。幅は線の間のまま=概略)
+S.terrain("C", "cratered")
+S.rect(S.offset(CA, -1400, -1250), S.offset(CA, -600, 1250), "C")
 S.terrain("X", "trench")
 S.line([S.offset(CA, -500, -1250), S.offset(CA, -500, 1250)], "X")
 S.line([S.offset(CA, -1500, -1250), S.offset(CA, -1500, 1250)], "X")
@@ -105,7 +108,7 @@ scenario = L(
             "packs",
             L(
                 [
-                    ("rules", "ww1-korea"),
+                    ("rules", "ww1"),
                     ("branches", "ww1-korea"),
                     ("weapons", ["ww1-korea-generic", "us", "de", "fr"]),
                     ("toe", ["ww1-korea-generic", "us", "de", "fr"]),

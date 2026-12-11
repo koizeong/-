@@ -215,7 +215,13 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "speedMpm": 88.9,
+      "breakdown": {
+        "perKm": 0.025,
+        "ditchPerKm": 0.015
+      },
+      "crewFatigueMultiplier": 1.5
     },
     "fr-s35-sqn-grp-1940": {
       "name": "騎兵戦車大隊(S35・仏1940)",

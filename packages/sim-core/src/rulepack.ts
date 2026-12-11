@@ -70,6 +70,8 @@ export const TerrainRulesSchema = z.object({
   observerVisionMultiplier: z.number().positive().default(1),
   /** 水の地形(川・大河・海)。ここを横切る道路の区間が橋になる */
   water: z.boolean().default(false),
+  /** 戦車が擱座する危険の倍率(編制表の breakdown.ditchPerKm に掛ける。砲弾穴・塹壕は大きい。省略は1) */
+  ditchRisk: z.number().min(0).default(1),
 });
 
 const StanceEffectsSchema = z.object({

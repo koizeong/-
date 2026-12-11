@@ -44,6 +44,8 @@ export function updateFatigue(
     if ((moved || fired) && activity.nightActors?.has(u.id)) delta += f.nightActionPerHour;
     // 姿勢(強襲など)で、たまり方だけが変わる
     delta *= stanceOf(u, ctx.rules).fatigueMultiplier;
+    // 乗員の疲れ(第一次大戦の戦車の車内は熱と排気で数時間しかもたない。編制表の crewFatigueMultiplier)
+    if (delta > 0) delta *= ctx.toes.toes[u.toe]?.crewFatigueMultiplier ?? 1;
     // 休息の回復は姿勢(予備)で速くなる
     if (!moved && !fired && !hit) delta -= f.restPerHour * stanceOf(u, ctx.rules).fatigueRecoveryMultiplier;
     u.fatigue = Math.min(1, Math.max(0, u.fatigue + delta * hours));

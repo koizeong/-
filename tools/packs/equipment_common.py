@@ -272,6 +272,18 @@ class Pack:
             t["specialties"] = list(specialties)
         self.T[tid] = t
 
+    def ww1_tank(self, tid, road_kmh, breakdown_per_km, ditch_per_km, crew_fatigue):
+        """
+        第一次大戦の戦車の遅さ・故障・擱座・車内の疲れ(docs/research/ww1-tanks-trenches.md)。
+        road_kmh:道路の最高速度(km/h)。ゲームの行軍速度は道路の倍率(ルールパックの roadSpeedMultiplier=1.5)で割った値にする
+        (道路で最高速度、野外はその 2/3、戦闘移動はさらに半分)。breakdown_per_km・ditch_per_km:1km あたりに故障・擱座で失う割合
+        """
+        rules = json.loads((ROOT / "data/rulepacks/ww1.json").read_text())
+        t = self.T[tid]
+        t["speedMpm"] = round(road_kmh * 1000 / 60 / rules["roadSpeedMultiplier"], 1)
+        t["breakdown"] = {"perKm": breakdown_per_km, "ditchPerKm": ditch_per_km}
+        t["crewFatigueMultiplier"] = crew_fatigue
+
     def support(self, tid, trains=None, recon=None):
         """
         連隊・大隊の段列と、中の偵察の要素(docs/research/organic-recon-trains.md)。駒にはしない。

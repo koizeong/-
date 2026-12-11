@@ -102,6 +102,14 @@ export const ToeSchema = z.object({
   frontageM: z.number().min(0).default(0),
   /** 特技(ルールパックの specialties の名前。海兵・陸戦隊 marine=水ぎわ、山岳部隊 mountain=山地。省略はなし) */
   specialties: z.array(z.string().min(1)).optional(),
+  /**
+   * 動いたぶんの故障と擱座(第一次大戦の戦車。ユーザー判断 2026-12、docs/research/ww1-tanks-trenches.md)。
+   * perKm=1km 動くごとに機械の故障で失う戦力の割合、ditchPerKm=道路の外を1km 動くごとに溝・砲弾穴・塹壕にはまって失う割合
+   * (地形の ditchRisk を掛ける)。戦いの間は戻らない。省略は故障しない
+   */
+  breakdown: z.object({ perKm: z.number().min(0).max(1), ditchPerKm: z.number().min(0).max(1).default(0) }).optional(),
+  /** 乗員の疲れのたまり方の倍率(第一次大戦の戦車の車内は熱と排気で数時間で乗員が倒れる。省略は1) */
+  crewFatigueMultiplier: z.number().positive().optional(),
   /** 揚陸能力(川・海のセルを渡れる。陸上は車両と同じ扱い。省略は false) */
   amphibious: z.boolean().default(false),
   /**

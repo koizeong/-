@@ -71,7 +71,7 @@ export function toeSummary(toe: Toe, weapons: WeaponPack, branches: BranchPack, 
   const iAmmo = iMax > 0 ? toeIndirectAmmoPerMin(toe, weapons, 1) : 0;
   let antiAir = 0;
   for (const e of toe.elements) for (const ref of e.weapons) antiAir += e.count * ref.count * (weapons.weapons[ref.weapon]?.antiAir ?? 0);
-  const marchKmh = (branch.marchSpeedMpm * 60) / 1000;
+  const marchKmh = ((toe.speedMpm ?? branch.marchSpeedMpm) * 60) / 1000;
   return {
     hitPoints: toeHitPoints(toe),
     elementCount: toe.elements.reduce((s, e) => s + e.count, 0),

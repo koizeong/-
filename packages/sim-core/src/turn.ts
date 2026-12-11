@@ -286,6 +286,8 @@ export type TurnEvent =
   /** この部隊が撃たれた。各ゲージの変化量 */
   | { t: number; unitId: string; type: "hit"; strength: number; suppression: number; morale: number }
   /** 敵の障害物(地雷原・鉄条網・対戦車壕)を越え、失った戦力(地雷)と止まった(engineering.ts) */
+  /** 故障・擱座で戦力を失った(第一次大戦の戦車。そのターンの合計) */
+  | { t: number; unitId: string; type: "brokeDown"; strength: number }
   | { t: number; unitId: string; type: "obstacleStruck"; obstacleId: string; kind: Obstacle["kind"]; strength: number; at: Vec2 }
   /** 燃料切れで動けなかった(ターンに1回まで) */
   | { t: number; unitId: string; type: "outOfFuel" }
@@ -695,7 +697,7 @@ const PURSUIT_REPLAN_M = 100;
 function deployedSpeedMps(u: Unit, ctx: SimContext): number {
   const branch = ctx.branches.branches[u.branch]!;
   const ground = terrainSpeed(ctx.terrain.terrainAt(u.pos), mobilityOf(u, ctx), ctx);
-  return (branch.marchSpeedMpm / 60) * ctx.rules.combatMoveSpeedRatio * ground * groundSpeedMultiplier(ctx, mobilityOf(u, ctx), false) * fatigueSpeedMultiplier(u, ctx) * stanceOf(u, ctx.rules).moveSpeedMultiplier;
+  return ((ctx.toes.toes[u.toe]?.speedMpm ?? branch.marchSpeedMpm) / 60) * ctx.rules.combatMoveSpeedRatio * ground * groundSpeedMultiplier(ctx, mobilityOf(u, ctx), false) * fatigueSpeedMultiplier(u, ctx) * stanceOf(u, ctx.rules).moveSpeedMultiplier;
 }
 
 /**
@@ -1247,6 +1249,8 @@ export function resolveTurn(
   /** 突破した部隊 → 突破された相手。そのターンの残りは、その相手への与ダメージが上がる */
   const breached = new Map<string, Set<string>>();
   const breachShock = new Map<string, number>();
+  /** 故障・擱座で失った戦力の割合(ターンの終わりに出来事にまとめる) */
+  const brokenDown = new Map<string, number>();
   /** ステップ開始時点の阻止圏 */
   let zones: HoldingZone[] = [];
   // ターンの始めの時刻(可変長のターンで途中から続けるときは、もう解いた分を引く)
@@ -2279,6 +2283,15 @@ export function resolveTurn(
       if (go >= d) u.route.shift();
       traveled += go;
       fuelLeft -= go;
+      // 第一次大戦の戦車:動いたぶんだけ故障し、道路の外では溝・砲弾穴・塹壕にはまる(編制表の breakdown)
+      const bd = ctx.toes.toes[u.toe]?.breakdown;
+      if (bd && go > 0 && u.strength > 0) {
+        const ditch = target.onRoad && u.moveMode === "march" ? 0 : bd.ditchPerKm * ctx.rules.terrain[ctx.terrain.terrainAt(u.pos)]!.ditchRisk;
+        const frac = Math.min(1, ((bd.perKm + ditch) * go) / 1000);
+        const lost = u.strength * frac;
+        u.strength -= lost;
+        brokenDown.set(u.id, (brokenDown.get(u.id) ?? 0) + lost);
+      }
       // 展開した隊形で森・村・川などを越えると、整列が乱れる
       disorderFromMove(u, ctx.terrain.terrainAt(u.pos), go, ctx);
       // 時間か燃料で区切りの途中までしか進めなかったら、このステップはここまで
@@ -2344,6 +2357,7 @@ export function resolveTurn(
   /** ターンの区切りまで解いたか(可変長のターンで途中で止まったら false。区切りの処理=補給・増援・天候・勝敗などは区切りでだけ行う) */
   const boundary = stoppedBy === undefined;
   const tTurnEnd = t0 + (lastStep + 1) * ctx.stepSeconds;
+  for (const [id, lost] of brokenDown) if (lost >= 0.005) events.push({ t: tTurnEnd, unitId: id, type: "brokeDown", strength: lost });
 
   // 夜間行動(浸透移動・夜襲)の士気コスト:成否にかかわらず、夜の終わりに大きく削る(休息で回復した後に差し引く)
   if (night) {

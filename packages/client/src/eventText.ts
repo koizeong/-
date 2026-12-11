@@ -19,6 +19,8 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return e.condition === "enemyAirNear" ? `${u} が敵機の接近に反応して迎撃に上がる` : e.condition === "enemyCarrierSeen" ? `${u} が敵の空母を見つけて攻撃に出る` : `${u} の条件付き命令が発動`;
     case "seaReaction":
       return `${u} の戦隊が${e.when === "shipDamaged" ? "損害を受けて" : "敵の艦を見て"}${e.then === "withdraw" ? "退避する" : e.then === "torpedoAttack" ? "雷撃に向かう" : "交戦に入る"}(反応)`;
+    case "brokeDown":
+      return `${u} の戦車が故障・擱座で脱落した(戦力 −${Math.round(e.strength * 100)}%)`;
     case "obstacleStruck":
       return `${u} が${e.kind === "minefield" ? "地雷原に踏み込んだ" : e.kind === "wire" ? "鉄条網に阻まれた" : "対戦車壕に阻まれた"}${e.strength > 0 ? `(戦力 −${Math.round(e.strength * 100)}%)` : ""}`;
     case "routed":

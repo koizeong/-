@@ -238,7 +238,7 @@ def apply(scenario):
         return scenario
     packs = scenario.get("packs", {})
     rules_pack = packs.get("rules") if isinstance(packs, dict) else None
-    if rules_pack and rules_pack != "ww1-korea":
+    if rules_pack and rules_pack not in ("ww1-korea", "ww1"):
         return scenario  # ナポレオン戦争・中世は工兵の決まりがない
     toes = _toes()
     rules = scenario["rules"]
