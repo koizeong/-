@@ -348,6 +348,10 @@ CHIPYONG_NI = [
     c("monclar", "ラルフ・モンクラール", "us", ["inspiring", "tenacious"], unit="fr-bn", note="フランス大隊の長(本名マグラン=ヴェルヌレ。将官から階級を下げて大隊を率いた)"),
     c("crombez", "クロンベズ", "us", ["aggressive"], formation="us-tf-crombez", note="第5騎兵連隊長。戦車の任務部隊で包囲を破った"),
 ]
+IMJIN = [
+    c("brodie", "トム・ブロディ", "uk", ["methodical", "tenacious"], rank="准将", formation="uk-29bde", note="第29歩兵旅団長"),
+    c("carne", "ジェームズ・カーン", "uk", ["tenacious", "inspiring"], rank="中佐", unit="uk-glosters", note="グロスター大隊長。235高地で囲まれ捕虜に。ヴィクトリア十字章"),
+]
 PRATZEN = [
     c("soult", "スルト", "fr", ["observant", "methodical"], formation="fr-4c", note="第4軍団長。ゴルトバッハの谷に隠れて高地を突いた"),
     c("sainthilaire", "サン=ティレール", "fr", ["aggressive", "tenacious"], formation="fr-sh", note="師団長"),
@@ -442,6 +446,7 @@ TABLE = {
     "peleliu-1944-09-15": PELELIU,
     "inchon-1950-09-15": INCHON,
     "chipyong-ni-1951-02-13": CHIPYONG_NI,
+    "imjin-1951-04-22": IMJIN,
     "pratzen-1805-12-02": PRATZEN,
     "chongchon-1950-11-25": CHONGCHON,
     "iwo-suribachi-1945-02-19": IWO_SURIBACHI,

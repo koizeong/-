@@ -1,0 +1,715 @@
+{
+  "id": "imjin-1951-04-22",
+  "name": "臨津江の戦い 1951年4月22〜25日(v0・概略図)",
+  "description": "朝鮮戦争、志願軍の春季攻勢。英第29歩兵旅団とベルギー大隊が、臨津江の南の丘で志願軍第63軍の3個師団の夜の渡河と夜襲を3日支える。グロスター大隊は235高地で囲まれる。議政府への道を守り切れるか。",
+  "notes": "v0。川・丘・大隊の位置は概略で、高地・森は自動生成(史実の地形ではない)。英の歩兵は1944年の大隊で代えた。志願軍の連隊の割り当て・第2梯団の時刻・救援隊の顔ぶれは仮置き。夜は暗い時間として1時間ごとに解く。根拠は docs/research/imjin-1951-04.md。作り直しは tools/scenarios/build_imjin_1951_04_22.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "us",
+      "su",
+      "korea-north"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "us",
+      "su",
+      "korea-north"
+    ]
+  },
+  "sides": [
+    {
+      "id": "uk",
+      "name": "国連軍(英第29旅団)"
+    },
+    {
+      "id": "cn",
+      "name": "中国人民志願軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 18,
+    "startDate": "1951-04-22"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "~": "river",
+      "H": "hill",
+      "T": "town",
+      "F": "forest"
+    },
+    "rows": [
+      "HHHHHHHHHH.....HHHHHH.....HH..............HHHHHH.H.......HHHHHHH",
+      "HHHHHHHHHH.....HHHHHHH....HH..................HH..H.......HHHHH.",
+      "HHHHHHHHHH......H...HH....HH..............H...HHHH..........HHHH",
+      "HHH...HHH...........H...HHH.........F....HH....HHH..........HHHH",
+      "HHH.....................H...........F....HHH....H...........HHHH",
+      "HH.......................................HHH....HHHHH.HHHHHHHHHH",
+      ".......................................FHHHHHFF.HHHHHHHHHHHHHHHH",
+      "....................................HH.FHHHHHFFFHHHHHHHHHHHHHHHH",
+      ".......................................FFHHHHFFFHHHHHHHHHHHHHHHH",
+      ".......................................FFFFFFFF.HHHHHHHHHHHH~~~~",
+      "....................................FFFFFFFFFF.....HHHHH~~~~~~~~",
+      "...................................FFFFFFFFFFHHHHHHH~~~~~~~~HHHH",
+      ".........HHH...........HHHH..........FFFFFFFFHHH~~~~~~~~HHHHHHHH",
+      "........HHHHH.........HHHHH...........FFFFFF~~~~~~~~HHHHHHHHHHHH",
+      ".........HHH..........HHHHH...........FF~~~~~~~~HHHHHHHHHHHHHHHH",
+      ".........HH..........HHHHH..........~~~~~~~~.HHHHHHHHHHHHHHHHHHH",
+      "..HH.....H..........HHHHHH......~~~~~~~~.....HHHHHHHHHHHH.....HH",
+      "..HHH.............HHHHH.....~~~~~~~~HHHHHHHHHHHHHHHHHHHHH......H",
+      "HHHHHHH..........HHHHHH~~~~~~~~~HHHHHHHHHHHHHHHHHHHHHHHH.......H",
+      "HHHHHHH..........HH~~~~~~~~~HHHHHHHHHHHHHHHHHHHHHHHHHHHH....FF.H",
+      "HHHHHHH.........~~~~~~~~....HHHHHHHHHHHHHHHHHHHHHHHHHHHH.......H",
+      "HHHHHHH......~~~~~~~H.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHH......H",
+      "...HHH.HHH~~~~~~~HHH.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....HH",
+      "....HH~~~~~~~~HHHHHH......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...HH",
+      "..~~~~~~~~HHHHHHHHH....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "~~~~~~.HHHHHHHHHHHH....HHHHHHHHHHHHHHHHHHHHHHHHH.HHHHHHHHHHHHHHH",
+      "~~.....HHHHHHHHHH......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "........HHH...HH.......HHHHHHHHHHHHHHHHHHHHHH..HHH..HHHHHHHHHHHH",
+      ".........HH.T.HH..........HHHH......H...HHHHH.......HHHHHHHHHHH.",
+      "..HHHHH..HH...HH........................HHHHH.......HHHHHHHHHHH.",
+      "H.HHHHH..HHHHHHHH..................................HHHHHHHHHHHH.",
+      "HHHHHHH..HHHHHHHH.HHHHH...........................HHHHHHHHHHHHH.",
+      "HHHHHHH..HHHHHHH..HHHHH...........................HHHHHHHHHHHHH.",
+      "HHHHHHHHHHHHHHHH..HHHHH............................HHH..HHHHHHH.",
+      "HH....HHHHHHHHH...HHHHH............................HHH.HHHHHHHH.",
+      "H.....HHHHHHHHHH..HHHHH..................HHHHH.....HHHHHHHHHHH..",
+      "H.....HHHHHHHHHHH...F...................HHHHHH.....HHHHHHHHFFF..",
+      "FF....HHHHHHHHHHHHHFF...................HHHHHH......HHHHHHHFFF..",
+      "FF....HHHHHHHHHHHHH.....................HHHHHH......HHHHHH.FF...",
+      "F.....HHHHHHHHH.........................HHHHHH......HHHHH.......",
+      "...........HHH.......HHH.HH..............HHHHHH......HHH........",
+      ".....................HHHHHHH..............FFHH..................",
+      ".....................HHHHHHH.............FFF....................",
+      "......................HHHHHHH............FFF....................",
+      ".....................HHHHHHH....................................",
+      ".....................HHHHHH.................F......H............",
+      "....................HHHHHH..................FF....HHH...HHHHHH..",
+      "....................HHHHHH..H............FFFFFF...HHH...HHHHHH..",
+      ".................HHHHHH...HHH...H.......FFFFFFFHHHHH....HHHHHH..",
+      "...............FHHHHHH....HHHHHHHF.....FFFFFFFFHHHHH.....HHHHH..",
+      ".................HHHHH....HHHHHHHH......FFFF..FHHHHH.....HHHHH..",
+      "HH...............FFF.....HHHHHHHHHH..........HHHHHHHHH...HHHHH..",
+      "HHH..............FFF..HHHHHHHHHHHHH...HHHHHHHHHHHHHHHHHH........",
+      "HHF..............FFF..HHHHHHHHHHHHH.T.HHHHHHHHHHHHHHHHHH........",
+      "HFFFF............FFF..HHHHHHHHHHHHH...HHHHHHHHHHHHHHHHHH........",
+      "HFFFF............FFF..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.HHH........"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "ford": {
+        "x": 3125,
+        "y": 8375
+      },
+      "n_ford": {
+        "x": 3125,
+        "y": 13875
+      },
+      "choksong": {
+        "x": 3125,
+        "y": 6875
+      },
+      "sw": {
+        "x": 3125,
+        "y": 125
+      },
+      "rnf": {
+        "x": 7875,
+        "y": 6875
+      },
+      "bridge": {
+        "x": 11625,
+        "y": 10625
+      },
+      "n_east": {
+        "x": 13125,
+        "y": 13875
+      },
+      "e_edge": {
+        "x": 15875,
+        "y": 9125
+      },
+      "junction": {
+        "x": 9125,
+        "y": 2625
+      },
+      "south": {
+        "x": 9125,
+        "y": 625
+      },
+      "s_edge": {
+        "x": 9125,
+        "y": 125
+      }
+    },
+    "edges": [
+      {
+        "from": "n_ford",
+        "to": "ford",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ford",
+        "to": "choksong",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "choksong",
+        "to": "sw",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "n_east",
+        "to": "bridge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bridge",
+        "to": "rnf",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rnf",
+        "to": "junction",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "junction",
+        "to": "south",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "south",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "choksong",
+        "to": "junction",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "e_edge",
+        "to": "bridge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 72,
+    "objectives": [
+      {
+        "id": "choksong",
+        "name": "積城(渡り場)",
+        "x": 3125,
+        "y": 6875,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "hill235",
+        "name": "235高地(グロスター・ヒル)",
+        "x": 2375,
+        "y": 4875,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "rnf",
+        "name": "ノーサンバーランドの丘",
+        "x": 7125,
+        "y": 7625,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "south",
+        "name": "議政府への道の分かれ",
+        "x": 9125,
+        "y": 625,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "uk"
+      }
+    ],
+    "victory": {
+      "cn": {
+        "conditions": [
+          {
+            "id": "hold:south",
+            "type": "hold",
+            "objective": "south",
+            "points": 3
+          },
+          {
+            "id": "hold:hill235",
+            "type": "hold",
+            "objective": "hill235",
+            "points": 2
+          },
+          {
+            "id": "hold:choksong",
+            "type": "hold",
+            "objective": "choksong",
+            "points": 1
+          },
+          {
+            "id": "hold:rnf",
+            "type": "hold",
+            "objective": "rnf",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.5,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:south",
+            "enemy-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "hold:hill235",
+            "hold:choksong"
+          ]
+        },
+        "urgency": 0.8
+      },
+      "uk": {
+        "conditions": [
+          {
+            "id": "delay:south",
+            "type": "holdUntil",
+            "objective": "south",
+            "turn": 61,
+            "points": 3
+          },
+          {
+            "id": "keep:south",
+            "type": "holdUntil",
+            "objective": "south",
+            "turn": 72,
+            "points": 2
+          },
+          {
+            "id": "delay:hill235",
+            "type": "holdUntil",
+            "objective": "hill235",
+            "turn": 49,
+            "points": 2
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "delay:south",
+            "keep:south",
+            "delay:hill235"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "delay:south"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "uk": 4,
+      "cn": 6
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "darkTurns": [
+      {
+        "from": 2,
+        "to": 12
+      },
+      {
+        "from": 26,
+        "to": 36
+      },
+      {
+        "from": 50,
+        "to": 60
+      }
+    ],
+    "reinforcements": [
+      {
+        "turn": 26,
+        "id": "cn-565",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 2625,
+        "y": 13875,
+        "facing": 180,
+        "name": "第189師団の連隊"
+      },
+      {
+        "turn": 26,
+        "id": "cn-566",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 6625,
+        "y": 13875,
+        "facing": 180,
+        "name": "第189師団の連隊"
+      },
+      {
+        "turn": 26,
+        "id": "cn-567",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 12125,
+        "y": 13875,
+        "facing": 180,
+        "name": "第189師団の連隊"
+      },
+      {
+        "turn": 40,
+        "id": "un-relief-inf",
+        "side": "uk",
+        "toe": "us-inf-bn-1950",
+        "x": 8625,
+        "y": 125,
+        "facing": 0,
+        "name": "救援隊の歩兵"
+      },
+      {
+        "turn": 40,
+        "id": "un-relief-tk",
+        "side": "uk",
+        "toe": "us-tank-bn-1950-e8",
+        "x": 9125,
+        "y": 125,
+        "facing": 0,
+        "strength": 0.25,
+        "name": "救援隊の戦車"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "uk-glosters",
+      "side": "uk",
+      "toe": "uk-inf-bn-1944",
+      "x": 3125,
+      "y": 6875,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "stance": "defense",
+      "name": "グロスター連隊 第1大隊"
+    },
+    {
+      "id": "uk-glosters-a",
+      "side": "uk",
+      "toe": "uk-inf-bn-1944",
+      "x": 3875,
+      "y": 7625,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "stance": "defense",
+      "strength": 0.25,
+      "name": "グロスター大隊 A中隊(城山)"
+    },
+    {
+      "id": "uk-rnf",
+      "side": "uk",
+      "toe": "uk-inf-bn-1944",
+      "x": 7125,
+      "y": 7625,
+      "facing": 345,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "stance": "defense",
+      "name": "ロイヤル・ノーサンバーランド・フュージリアーズ 第1大隊"
+    },
+    {
+      "id": "be-bn",
+      "side": "uk",
+      "toe": "uk-inf-bn-1944",
+      "x": 12625,
+      "y": 12125,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "stance": "defense",
+      "strength": 0.9,
+      "name": "ベルギー大隊"
+    },
+    {
+      "id": "uk-rur",
+      "side": "uk",
+      "toe": "uk-inf-bn-1944",
+      "x": 8625,
+      "y": 4375,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "ロイヤル・アルスター・ライフルズ 第1大隊"
+    },
+    {
+      "id": "uk-8h-c",
+      "side": "uk",
+      "toe": "uk-armd-regt-1950",
+      "x": 9625,
+      "y": 3625,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.3,
+      "name": "第8軽騎兵連隊 C中隊(センチュリオン)"
+    },
+    {
+      "id": "uk-45fd",
+      "side": "uk",
+      "toe": "uk-field-regt-25pdr",
+      "x": 7625,
+      "y": 2125,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第45野砲連隊"
+    },
+    {
+      "id": "uk-55re",
+      "side": "uk",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 10625,
+      "y": 2625,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.3,
+      "name": "第55野戦工兵中隊"
+    },
+    {
+      "id": "cn-559",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 2625,
+      "y": 12625,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第559連隊"
+    },
+    {
+      "id": "cn-560",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 4625,
+      "y": 13125,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第187師団の連隊"
+    },
+    {
+      "id": "cn-561",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 1125,
+      "y": 12875,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第187師団の連隊"
+    },
+    {
+      "id": "cn-562",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 7625,
+      "y": 12875,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第188師団の連隊"
+    },
+    {
+      "id": "cn-563",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 11125,
+      "y": 13375,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第188師団の連隊"
+    },
+    {
+      "id": "cn-564",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 14625,
+      "y": 13125,
+      "facing": 225,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第188師団の連隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "uk-bde",
+      "side": "uk",
+      "nodeId": "junction",
+      "ammoT": 200,
+      "fuelT": 80,
+      "ammoPerDayT": 60,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "uk-rear",
+      "side": "uk",
+      "nodeId": "s_edge",
+      "ammoT": 200,
+      "fuelT": 150,
+      "ammoPerDayT": 60,
+      "fuelPerDayT": 30
+    },
+    {
+      "id": "cn-north",
+      "side": "cn",
+      "nodeId": "n_ford",
+      "ammoT": 120,
+      "fuelT": 10,
+      "ammoPerDayT": 20
+    },
+    {
+      "id": "cn-east",
+      "side": "cn",
+      "nodeId": "n_east",
+      "ammoT": 120,
+      "fuelT": 10,
+      "ammoPerDayT": 20
+    }
+  ],
+  "historicalOutcome": {
+    "winner": null,
+    "level": "draw",
+    "summary": "志願軍は渡り場と235高地を取り、グロスター大隊は25日に突破を図ったが戻れたのは39人で、大隊長カーン中佐も捕虜になった。旅団は25日に下がったが3日の足止めで米第1軍団の後退の時を稼ぎ、ソウルへの突進は止まった(ゲームでは両軍の限定的=引き分け)。"
+  },
+  "formations": {
+    "uk-29bde": {
+      "name": "第29歩兵旅団",
+      "side": "uk",
+      "units": [
+        "uk-glosters",
+        "uk-glosters-a",
+        "uk-rnf",
+        "be-bn",
+        "uk-rur",
+        "uk-8h-c",
+        "uk-45fd",
+        "uk-55re"
+      ]
+    },
+    "un-relief": {
+      "name": "救援隊",
+      "side": "uk",
+      "units": [
+        "un-relief-inf",
+        "un-relief-tk"
+      ]
+    },
+    "cn-63a": {
+      "name": "第63軍",
+      "side": "cn",
+      "units": []
+    },
+    "cn-187": {
+      "name": "第187師",
+      "side": "cn",
+      "parent": "cn-63a",
+      "units": [
+        "cn-559",
+        "cn-560",
+        "cn-561"
+      ]
+    },
+    "cn-188": {
+      "name": "第188師",
+      "side": "cn",
+      "parent": "cn-63a",
+      "units": [
+        "cn-562",
+        "cn-563",
+        "cn-564"
+      ]
+    },
+    "cn-189": {
+      "name": "第189師",
+      "side": "cn",
+      "parent": "cn-63a",
+      "units": [
+        "cn-565",
+        "cn-566",
+        "cn-567"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "brodie",
+      "name": "トム・ブロディ",
+      "side": "uk",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "准将",
+      "formationId": "uk-29bde",
+      "note": "第29歩兵旅団長"
+    },
+    {
+      "id": "carne",
+      "name": "ジェームズ・カーン",
+      "side": "uk",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "中佐",
+      "unitId": "uk-glosters",
+      "note": "グロスター大隊長。235高地で囲まれ捕虜に。ヴィクトリア十字章"
+    }
+  ]
+}
