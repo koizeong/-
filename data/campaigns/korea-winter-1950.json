@@ -66,6 +66,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.5,
           "name": "清川江"
         }
       ]

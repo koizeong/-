@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { buildScenario, entrenchmentCap, resolveTurn } from "@brigade/sim-core";
 import { describe, expect, it } from "vitest";
 import { loadPacks } from "../../sim-core/test/helpers.js";
@@ -312,4 +312,32 @@ describe("史実の地形の寄せ(戦役の地域)", () => {
     expect(Math.abs(city.x / w - 0.5)).toBeLessThan(0.12);
     expect((g.file as unknown as { rules: { objectives: { name: string }[] } }).rules.objectives.some((o) => o.name === "スターリングラード")).toBe(true);
   });
+});
+
+describe("戦役の地域の史実の地形の並び(data/campaigns の terrain)", () => {
+  // 戦役のデータから、地形の並びを書いた地域をみな集める
+  const dir = new URL("../../../data/campaigns/", import.meta.url);
+  const regions: { id: string; biome: string; era: string; terrain: unknown[] }[] = [];
+  for (const f of readdirSync(dir)) {
+    const c = JSON.parse(readFileSync(new URL(f, dir), "utf-8"));
+    for (const [rid, r] of Object.entries(c.regions as Record<string, { biome: string; terrain?: unknown[] }>))
+      if (r.terrain) regions.push({ id: `${c.id}:${rid}`, biome: r.biome, era: c.era, terrain: r.terrain });
+  }
+  it("どの並びでも、守る側の帯に名前の目標ができ、シナリオとして読めて1ターン解ける", () => {
+    expect(regions.length).toBeGreaterThan(50);
+    for (const r of regions) {
+      const g = generateScenario(spec({ mission: "attack-defense", biome: r.biome, era: r.era, size: "m", seed: 7 }), data, biomes, packs, {
+        attacker: 0,
+        widthScale: 1,
+        cards: [],
+        features: r.terrain as never,
+      });
+      const named = (r.terrain as { kind: string; name?: string; at?: number }[]).filter((f) => f.name && f.kind !== "river" && f.kind !== "pass" && f.kind !== "forest" && (f.at ?? 0.68) >= 0.58);
+      const objs = (g.file as unknown as { rules: { objectives: { name: string }[] } }).rules.objectives;
+      for (const f of named) expect(objs.map((o) => o.name), `${r.id} ${f.name}`).toContain(f.name);
+      const built = buildScenario(g.file, packs);
+      expect(built.ok, r.id).toBe(true);
+      if (built.ok) resolveTurn(built.value.start(1), [], built.value.ctx);
+    }
+  }, 120000);
 });

@@ -90,10 +90,13 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.45,
           "name": "ドン川"
         },
         {
           "kind": "city",
+          "at": 0.7,
+          "size": 2,
           "name": "ヴォロネジ"
         }
       ]
@@ -190,13 +193,16 @@
       "airbase": true,
       "terrain": [
         {
-          "kind": "river",
-          "big": true,
-          "name": "ヴォルガ川"
+          "kind": "city",
+          "at": 0.78,
+          "size": 3,
+          "name": "スターリングラード"
         },
         {
-          "kind": "city",
-          "name": "スターリングラード"
+          "kind": "river",
+          "big": true,
+          "at": 0.92,
+          "name": "ヴォルガ川"
         }
       ]
     }

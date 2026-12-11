@@ -10,7 +10,8 @@ TerrainFeature。乱数の地図はそのままで、川・尾根・高地・大
 
 載せたのは、戦いの名前そのものになっている地形・よく知られた地形だけ(モンテ・カッシーノ、ラピド川、スターリングラードの市街、
 エルゼンボルン尾根、ムーズ川の渡河、107高地、嘉数高地、コヒマ、血染めの丘など)。位置・大きさは概略で、史実の地形ではない
-(川は両軍の間を横切る・高地と町は守る側の陣地の中、など決まった置き方)。架空の戦役(オリンピック・コロネット)と演習には書かない
+(既定は 川は両軍の間を横切る・高地と町は守る側の陣地の中。地形の並びがほぼ決まる場所=シンガポール・スターリングラード・
+カッシーノなどは、攻める側から見た奥行き at・横 across・大きさ size で並びを書く)。架空の戦役(オリンピック・コロネット)と演習には書かない
 """
 
 import json
@@ -19,148 +20,176 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def river(name=None, big=False):
-    d = {"kind": "river"}
-    if big:
-        d["big"] = True
+def _f(kind, name=None, at=None, across=None, size=None, **extra):
+    d = {"kind": kind, **extra}
+    if at is not None:
+        d["at"] = at
+    if across is not None:
+        d["across"] = across
+    if size is not None:
+        d["size"] = size
     if name:
         d["name"] = name
     return d
 
 
-def ridge(name=None):
-    return {"kind": "ridge", **({"name": name} if name else {})}
+def river(name=None, big=False, **kw):
+    return _f("river", name, **({"big": True} if big else {}), **kw)
 
 
-def heights(name=None):
-    return {"kind": "heights", **({"name": name} if name else {})}
+def ridge(name=None, **kw):
+    return _f("ridge", name, **kw)
 
 
-def city(name=None):
-    return {"kind": "city", **({"name": name} if name else {})}
+def heights(name=None, **kw):
+    return _f("heights", name, **kw)
 
 
-def pass_(name=None):
-    return {"kind": "pass", **({"name": name} if name else {})}
+def city(name=None, **kw):
+    return _f("city", name, **kw)
 
 
-def forest(name=None):
-    return {"kind": "forest", **({"name": name} if name else {})}
+def pass_(name=None, **kw):
+    return _f("pass", name, **kw)
 
 
+def forest(name=None, **kw):
+    return _f("forest", name, **kw)
+
+
+# at=攻める側の端からの奥行きの割合(守る側の陣地は 0.6〜0.9)、across=横の位置、size=大きさの倍率。
+# 地形の並びがほぼ決まる場所は、攻める側から見た並びで書く(例:シンガポール=水道を渡り、ブキ・ティマ高地、奥に市街)
 TERRAIN = {
     "italy-1944": {
-        "cassino": [heights("モンテ・カッシーノ"), city("カッシーノ")],
-        "rapido": [river("ラピド川")],
-        "garigliano": [river("ガリリアーノ川", big=True)],
-        "ortona": [city("オルトーナ")],
-        "alban": [heights("アルバーノ丘陵")],
+        # ラピド川を渡り、山の麓の町、その上の修道院の山
+        "cassino": [river("ラピド川", at=0.4), city("カッシーノ", at=0.56), heights("モンテ・カッシーノ", at=0.72, size=1.3)],
+        "rapido": [river("ラピド川", at=0.45)],
+        "garigliano": [river("ガリリアーノ川", big=True, at=0.4)],
+        "ortona": [city("オルトーナ", at=0.65, size=1.5)],
+        "alban": [heights("アルバーノ丘陵", at=0.7, size=1.5)],
     },
     "uranus-1942": {
-        "stalingrad": [city("スターリングラード")],
-        "kalach": [river("ドン川", big=True)],
-        "myshkova": [river("ミシュコヴァ川")],
+        # ヴォルガ川を背にした市街の廃墟
+        "stalingrad": [city("スターリングラード", at=0.78, size=3), river("ヴォルガ川", big=True, at=0.92)],
+        "kalach": [river("ドン川", big=True, at=0.5)],
+        "myshkova": [river("ミシュコヴァ川", at=0.5)],
     },
     "blau-1942": {
-        "stalingrad": [river("ヴォルガ川", big=True), city("スターリングラード")],
-        "voronezh": [river("ドン川", big=True), city("ヴォロネジ")],
+        "stalingrad": [city("スターリングラード", at=0.78, size=3), river("ヴォルガ川", big=True, at=0.92)],
+        "voronezh": [river("ドン川", big=True, at=0.45), city("ヴォロネジ", at=0.7, size=2)],
     },
     "bulge-1944": {
-        "bastogne": [city("バストーニュ")],
-        "st-vith": [city("サン=ヴィット")],
-        "elsenborn": [ridge("エルゼンボルン尾根")],
-        "schnee-eifel": [ridge("シュネー・アイフェル"), forest()],
-        "dinant": [river("マース川", big=True)],
+        # 道の集まる町と、まわりの森
+        "bastogne": [city("バストーニュ", at=0.55, size=1.5), forest()],
+        "st-vith": [city("サン=ヴィット", at=0.6), forest()],
+        # 森を抜けた先の尾根
+        "elsenborn": [forest(), ridge("エルゼンボルン尾根", at=0.72)],
+        "schnee-eifel": [ridge("シュネー・アイフェル", at=0.6), forest()],
+        "dinant": [river("マース川", big=True, at=0.55)],
     },
     "fall-gelb-1940": {
-        "sedan": [river("ムーズ川", big=True), heights("マルフェの森の高地")],
-        "dinant": [river("ムーズ川", big=True)],
-        "montherme": [river("ムーズ川", big=True), pass_()],
-        "albert-canal": [river("アルベール運河")],
-        "moerdijk": [river("ホラントディープ", big=True)],
-        "grebbe": [heights("グレッベベルフ")],
-        "rotterdam": [river("マース川", big=True), city("ロッテルダム")],
+        # ムーズ川を渡り、マルフェの高地
+        "sedan": [river("ムーズ川", big=True, at=0.42), heights("マルフェの高地", at=0.62)],
+        "dinant": [river("ムーズ川", big=True, at=0.45)],
+        # 深い谷のムーズ川
+        "montherme": [river("ムーズ川", big=True, at=0.45), pass_(at=0.5)],
+        "albert-canal": [river("アルベール運河", at=0.45)],
+        "moerdijk": [river("ホラントディープ", big=True, at=0.5)],
+        "grebbe": [heights("グレッベベルフ", at=0.62)],
+        "rotterdam": [river("マース川", big=True, at=0.5), city("ロッテルダム", at=0.7, size=2)],
     },
     "crete-1941": {
-        "maleme": [heights("107高地")],
+        "maleme": [heights("107高地", at=0.6)],
     },
     "okinawa-1945": {
-        "kakazu": [ridge("嘉数高地")],
-        "shuri": [heights("前田高地"), city("首里")],
-        "yonabaru": [heights("運玉森")],
-        "motobu": [heights("八重岳")],
+        "kakazu": [ridge("嘉数高地", at=0.55)],
+        # 前田高地の尾根を越えると首里の高み
+        "shuri": [ridge("前田高地", at=0.5), heights("首里", at=0.78, size=1.3)],
+        "naha": [city("那覇", at=0.65, size=1.5)],
+        "yonabaru": [heights("運玉森", at=0.65)],
+        "motobu": [heights("八重岳", at=0.68, size=1.5)],
     },
     "imphal-1944": {
-        "kohima": [heights("ギャリソン・ヒル")],
+        # ディマプール道の鞍部の上の丘
+        "kohima": [pass_(at=0.55), heights("ギャリソン・ヒル", at=0.66, size=0.8)],
         "palel": [pass_("シェナム峠")],
     },
     "guadalcanal-1942": {
-        "lunga": [ridge("血染めの丘")],
-        "austen": [heights("アウステン山")],
-        "matanikau": [river("マタニカウ川")],
+        # 密林から飛行場の南の尾根へ
+        "lunga": [ridge("血染めの丘", at=0.6)],
+        "austen": [heights("アウステン山", size=1.3)],
+        "matanikau": [river("マタニカウ川", at=0.5)],
     },
     "africa-1942": {
         "ruweisat": [ridge("ルワイサト尾根")],
         "alam-halfa": [ridge("アラム・ハルファ尾根")],
-        "tobruk": [city("トブルク")],
+        "tobruk": [city("トブルク", at=0.75)],
     },
     "korea-winter-1950": {
         "koto": [pass_("黄草嶺")],
         "sunchon": [pass_("ガントレットの峠")],
-        "anju": [river("清川江", big=True)],
+        "anju": [river("清川江", big=True, at=0.5)],
     },
     "korea-1950": {
-        "waegwan": [river("洛東江", big=True)],
-        "yongsan": [river("洛東江", big=True)],
-        "seoul": [river("漢江", big=True), city("ソウル")],
+        "waegwan": [river("洛東江", big=True, at=0.45)],
+        "yongsan": [river("洛東江", big=True, at=0.45)],
+        # 漢江を渡って市街
+        "seoul": [river("漢江", big=True, at=0.38), city("ソウル", at=0.68, size=2.5)],
     },
     "sicily-1943": {
-        "primosole": [river("シメト川")],
-        "nicosia": [heights("トロイーナ")],
+        "primosole": [river("シメト川", at=0.5)],
+        "nicosia": [heights("トロイーナ", at=0.65, size=1.3)],
     },
     "bagration-1944": {
-        "berezino": [river("ベレジナ川", big=True)],
-        "borisov": [river("ベレジナ川", big=True)],
-        "vitebsk": [city("ヴィテプスク")],
+        "berezino": [river("ベレジナ川", big=True, at=0.5)],
+        "borisov": [river("ベレジナ川", big=True, at=0.5)],
+        "vitebsk": [city("ヴィテプスク", at=0.65, size=1.5)],
     },
     "barbarossa-1941": {
-        "brest": [river("ブーク川", big=True), city("ブレスト")],
-        "smolensk": [river("ドニエプル川", big=True), city("スモレンスク")],
+        # ブーク川の国境の向こうの要塞の町
+        "brest": [river("ブーク川", big=True, at=0.3), city("ブレスト", at=0.6, size=1.5)],
+        "smolensk": [city("スモレンスク", at=0.6, size=1.5), river("ドニエプル川", big=True, at=0.8)],
     },
     "normandy-1944": {
-        "caen": [city("カーン")],
-        "st-lo": [city("サン=ロー")],
-        "mortain": [heights("317高地")],
-        "chambois": [heights("262高地")],
+        "caen": [city("カーン", at=0.65, size=2)],
+        "st-lo": [city("サン=ロー", at=0.68)],
+        "mortain": [heights("317高地", at=0.62)],
+        "chambois": [heights("262高地", at=0.6)],
     },
     "leyte-1944": {
-        "limon": [ridge("首折り尾根")],
+        "limon": [ridge("首折り尾根", at=0.58)],
     },
     "malaya-1941": {
-        "slim-river": [river("スリム川")],
-        "kampar": [heights("カンパルの丘")],
-        "muar": [river("ムアル川", big=True)],
-        "johor-bahru": [river("ジョホール水道", big=True)],
+        # 半島の南端の町と、背にしたジョホール水道
+        "johor-bahru": [city("ジョホールバル", at=0.62), river("ジョホール水道", big=True, at=0.9)],
+        # 水道を渡り、ブキ・ティマ高地、奥に市街
+        "singapore": [river("ジョホール水道", big=True, at=0.3), heights("ブキ・ティマ高地", at=0.6), city("シンガポール", at=0.85, size=2.5)],
+        # 道路を突進した先の橋
+        "slim-river": [river("スリム川", at=0.75)],
+        "kampar": [heights("カンパルの丘", at=0.62, size=1.5)],
+        "muar": [river("ムアル川", big=True, at=0.45)],
     },
     "moscow-1941": {
-        "tula": [city("トゥーラ")],
-        "moscow": [city("モスクワ")],
+        "tula": [city("トゥーラ", at=0.65, size=1.5)],
+        "moscow": [city("モスクワ", at=0.7, size=3)],
     },
     "loire-1429": {
-        "orleans": [river("ロワール川", big=True), city("オルレアン")],
-        "tourelles": [river("ロワール川", big=True)],
-        "meung": [river("ロワール川", big=True)],
+        # 北岸の町と、背のロワール川の橋
+        "orleans": [city("オルレアン", at=0.62, size=1.5), river("ロワール川", big=True, at=0.85)],
+        # 南岸の砦と、背の橋
+        "tourelles": [river("ロワール川", big=True, at=0.8)],
+        "meung": [river("ロワール川", big=True, at=0.6)],
     },
     "austerlitz-1805": {
-        "austerlitz": [heights("プラツェン高地")],
-        "ulm": [river("ドナウ川", big=True), city("ウルム")],
+        "austerlitz": [heights("プラツェン高地", at=0.55, size=1.5)],
+        "ulm": [city("ウルム", at=0.65), river("ドナウ川", big=True, at=0.85)],
     },
     "a-go-1944": {
-        "saipan-tapochau": [heights("タッポーチョ山")],
+        "saipan-tapochau": [heights("タッポーチョ山", size=1.5)],
     },
     "ichigo-1944": {
-        "hengyang": [city("衡陽")],
-        "changsha": [river("湘江", big=True), city("長沙")],
+        "hengyang": [city("衡陽", at=0.62, size=1.5), river("湘江", big=True, at=0.85)],
+        "changsha": [city("長沙", at=0.62, size=1.5), river("湘江", big=True, at=0.85)],
     },
 }
 

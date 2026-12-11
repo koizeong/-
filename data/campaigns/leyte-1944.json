@@ -92,6 +92,7 @@
       "terrain": [
         {
           "kind": "ridge",
+          "at": 0.58,
           "name": "首折り尾根"
         }
       ]

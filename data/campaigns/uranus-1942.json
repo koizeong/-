@@ -74,7 +74,15 @@
       "terrain": [
         {
           "kind": "city",
+          "at": 0.78,
+          "size": 3,
           "name": "スターリングラード"
+        },
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.92,
+          "name": "ヴォルガ川"
         }
       ]
     },
@@ -106,6 +114,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.5,
           "name": "ドン川"
         }
       ]
@@ -160,6 +169,7 @@
       "terrain": [
         {
           "kind": "river",
+          "at": 0.5,
           "name": "ミシュコヴァ川"
         }
       ]

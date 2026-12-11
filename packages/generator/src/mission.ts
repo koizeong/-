@@ -343,7 +343,8 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     for (const lm of map.landmarks) {
       if (objectives.length >= mission.objectives) break;
       const p = lm.kind === "ridge" ? nearestDry(lm) : lm;
-      if (!p || (defense ? !inDefenseBand(p) && !(lm.kind === "ridge" && fromAttacker(p) >= mission.defenseBand[0] - 0.05) : !inMiddle(p))) continue;
+      // 守る側の帯の縁(±0.05)まではよい(帯の端に書いた地形を外さない)
+      if (!p || (defense ? fromAttacker(p) < mission.defenseBand[0] - 0.05 || fromAttacker(p) > mission.defenseBand[1] + 0.05 : !inMiddle(p))) continue;
       if (!spaced(p) || objectives.some((o) => o.name === (lm.name ?? ""))) continue;
       const n = objectives.length + 1;
       const name = lm.name ?? map.towns.find((t) => Math.hypot(t.x - p.x, t.y - p.y) < 300)?.name ?? `${n}号高地`;

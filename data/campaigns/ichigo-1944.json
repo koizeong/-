@@ -96,13 +96,16 @@
       "biome": "western-farmland",
       "terrain": [
         {
-          "kind": "river",
-          "big": true,
-          "name": "湘江"
+          "kind": "city",
+          "at": 0.62,
+          "size": 1.5,
+          "name": "長沙"
         },
         {
-          "kind": "city",
-          "name": "長沙"
+          "kind": "river",
+          "big": true,
+          "at": 0.85,
+          "name": "湘江"
         }
       ]
     },
@@ -137,7 +140,15 @@
       "terrain": [
         {
           "kind": "city",
+          "at": 0.62,
+          "size": 1.5,
           "name": "衡陽"
+        },
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.85,
+          "name": "湘江"
         }
       ]
     },

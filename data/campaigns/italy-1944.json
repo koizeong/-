@@ -102,6 +102,8 @@
       "terrain": [
         {
           "kind": "city",
+          "at": 0.65,
+          "size": 1.5,
           "name": "オルトーナ"
         }
       ]
@@ -117,12 +119,20 @@
       },
       "terrain": [
         {
-          "kind": "heights",
-          "name": "モンテ・カッシーノ"
+          "kind": "river",
+          "at": 0.4,
+          "name": "ラピド川"
         },
         {
           "kind": "city",
+          "at": 0.56,
           "name": "カッシーノ"
+        },
+        {
+          "kind": "heights",
+          "at": 0.72,
+          "size": 1.3,
+          "name": "モンテ・カッシーノ"
         }
       ]
     },
@@ -138,6 +148,7 @@
       "terrain": [
         {
           "kind": "river",
+          "at": 0.45,
           "name": "ラピド川"
         }
       ]
@@ -151,6 +162,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.4,
           "name": "ガリリアーノ川"
         }
       ]
@@ -239,6 +251,8 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.7,
+          "size": 1.5,
           "name": "アルバーノ丘陵"
         }
       ]

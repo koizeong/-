@@ -65,10 +65,13 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.3,
           "name": "ブーク川"
         },
         {
           "kind": "city",
+          "at": 0.6,
+          "size": 1.5,
           "name": "ブレスト"
         }
       ]
@@ -166,13 +169,16 @@
       "airbase": true,
       "terrain": [
         {
-          "kind": "river",
-          "big": true,
-          "name": "ドニエプル川"
+          "kind": "city",
+          "at": 0.6,
+          "size": 1.5,
+          "name": "スモレンスク"
         },
         {
-          "kind": "city",
-          "name": "スモレンスク"
+          "kind": "river",
+          "big": true,
+          "at": 0.8,
+          "name": "ドニエプル川"
         }
       ]
     },

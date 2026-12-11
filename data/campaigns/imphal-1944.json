@@ -62,7 +62,13 @@
       "biome": "mountains",
       "terrain": [
         {
+          "kind": "pass",
+          "at": 0.55
+        },
+        {
           "kind": "heights",
+          "at": 0.66,
+          "size": 0.8,
           "name": "ギャリソン・ヒル"
         }
       ]

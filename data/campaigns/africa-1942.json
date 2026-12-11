@@ -92,6 +92,7 @@
       "terrain": [
         {
           "kind": "city",
+          "at": 0.75,
           "name": "トブルク"
         }
       ]

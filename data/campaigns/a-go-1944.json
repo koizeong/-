@@ -42,6 +42,7 @@
       "terrain": [
         {
           "kind": "heights",
+          "size": 1.5,
           "name": "タッポーチョ山"
         }
       ]

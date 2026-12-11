@@ -68,6 +68,7 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.62,
           "name": "グレッベベルフ"
         }
       ]
@@ -87,6 +88,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.5,
           "name": "ホラントディープ"
         }
       ]
@@ -100,10 +102,13 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.5,
           "name": "マース川"
         },
         {
           "kind": "city",
+          "at": 0.7,
+          "size": 2,
           "name": "ロッテルダム"
         }
       ]
@@ -139,6 +144,7 @@
       "terrain": [
         {
           "kind": "river",
+          "at": 0.45,
           "name": "アルベール運河"
         }
       ]
@@ -219,11 +225,13 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.42,
           "name": "ムーズ川"
         },
         {
           "kind": "heights",
-          "name": "マルフェの森の高地"
+          "at": 0.62,
+          "name": "マルフェの高地"
         }
       ]
     },
@@ -236,6 +244,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.45,
           "name": "ムーズ川"
         }
       ]
@@ -249,10 +258,12 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.45,
           "name": "ムーズ川"
         },
         {
-          "kind": "pass"
+          "kind": "pass",
+          "at": 0.5
         }
       ]
     },

@@ -88,6 +88,7 @@
       "terrain": [
         {
           "kind": "river",
+          "at": 0.5,
           "name": "シメト川"
         }
       ]
@@ -158,6 +159,8 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.65,
+          "size": 1.3,
           "name": "トロイーナ"
         }
       ]

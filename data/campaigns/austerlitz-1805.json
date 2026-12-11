@@ -125,13 +125,15 @@
       "biome": "western-farmland",
       "terrain": [
         {
-          "kind": "river",
-          "big": true,
-          "name": "ドナウ川"
+          "kind": "city",
+          "at": 0.65,
+          "name": "ウルム"
         },
         {
-          "kind": "city",
-          "name": "ウルム"
+          "kind": "river",
+          "big": true,
+          "at": 0.85,
+          "name": "ドナウ川"
         }
       ]
     },
@@ -253,6 +255,8 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.55,
+          "size": 1.5,
           "name": "プラツェン高地"
         }
       ]

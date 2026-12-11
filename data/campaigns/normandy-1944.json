@@ -36,6 +36,7 @@
       "terrain": [
         {
           "kind": "city",
+          "at": 0.68,
           "name": "サン=ロー"
         }
       ]
@@ -62,6 +63,8 @@
       "terrain": [
         {
           "kind": "city",
+          "at": 0.65,
+          "size": 2,
           "name": "カーン"
         }
       ]
@@ -110,6 +113,7 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.62,
           "name": "317高地"
         }
       ]
@@ -146,6 +150,7 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.6,
           "name": "262高地"
         }
       ]

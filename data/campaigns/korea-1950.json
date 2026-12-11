@@ -49,6 +49,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.45,
           "name": "洛東江"
         }
       ]
@@ -70,6 +71,7 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.45,
           "name": "洛東江"
         }
       ]
@@ -185,10 +187,13 @@
         {
           "kind": "river",
           "big": true,
+          "at": 0.38,
           "name": "漢江"
         },
         {
           "kind": "city",
+          "at": 0.68,
+          "size": 2.5,
           "name": "ソウル"
         }
       ]

@@ -43,6 +43,7 @@
       "terrain": [
         {
           "kind": "heights",
+          "at": 0.6,
           "name": "107高地"
         }
       ]

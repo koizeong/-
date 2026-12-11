@@ -14,13 +14,22 @@ import { quantileAbove, valueNoise } from "./noise.js";
  * heights=守る側の陣地の中の高地の塊(名前を書くと目標の名前)、city=守る側の陣地の中の大きな町(名前を書くと町の名前)、
  * pass=両翼の峻険な高地と真ん中の隘路、forest=深い森(森を増やす)。攻める側の分からない戦い(遭遇戦)は地図の真ん中に置く
  */
+const placement = {
+  /** 攻める側の端から測った奥行きの割合(0〜1)。省略は種類ごとの既定(川 0.52・尾根 0.6・高地と町 0.68・峠の真ん中 0.55) */
+  at: z.number().min(0).max(1).optional(),
+  /** 横の位置の割合(0〜1、高地・町だけ)。省略は真ん中の近くをゆらす */
+  across: z.number().min(0).max(1).optional(),
+  /** 大きさの倍率(高地の半径・町の広さ・尾根の幅・峠の長さ) */
+  size: z.number().min(0.3).max(4).optional(),
+  name: z.string().min(1).optional(),
+};
 export const TerrainFeatureSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("river"), big: z.boolean().optional(), name: z.string().min(1).optional() }),
-  z.object({ kind: z.literal("ridge"), name: z.string().min(1).optional() }),
-  z.object({ kind: z.literal("heights"), name: z.string().min(1).optional() }),
-  z.object({ kind: z.literal("city"), name: z.string().min(1).optional() }),
-  z.object({ kind: z.literal("pass"), name: z.string().min(1).optional() }),
-  z.object({ kind: z.literal("forest"), name: z.string().min(1).optional() }),
+  z.object({ kind: z.literal("river"), big: z.boolean().optional(), ...placement }),
+  z.object({ kind: z.literal("ridge"), ...placement }),
+  z.object({ kind: z.literal("heights"), ...placement }),
+  z.object({ kind: z.literal("city"), ...placement }),
+  z.object({ kind: z.literal("pass"), ...placement }),
+  z.object({ kind: z.literal("forest"), ...placement }),
 ]);
 export type TerrainFeature = z.infer<typeof TerrainFeatureSchema>;
 
@@ -119,7 +128,7 @@ export function generateMap(p: MapParams): GeneratedMap {
   }
 
   // 史実の地形の寄せ(川・尾根・高地・峠・森。大きな町は町の前に置く)
-  const fx = p.features?.length ? applyFeatures(p, roles, woods, cols, rows, axis) : { landmarks: [] as Landmark[], cities: [] as { c: number; r: number; name?: string }[] };
+  const fx = p.features?.length ? applyFeatures(p, roles, woods, cols, rows, axis) : { landmarks: [] as Landmark[], cities: [] as { c: number; r: number; size: number; name?: string }[] };
 
   // 町:平地を中心に、互いに離して置く。川のそばを少し好む
   const area = (p.widthM * p.heightM) / 1e8;
@@ -138,7 +147,7 @@ export function generateMap(p: MapParams): GeneratedMap {
   const towns: Town[] = [];
   // 寄せた大きな町:地形の傾向の町の広さの3倍(12マスより小さくしない)。名前があればその名前
   for (const city of fx.cities) {
-    const size = Math.max(12, b.townCells[1] * 3);
+    const size = Math.round(Math.max(12, b.townCells[1] * 3) * city.size);
     const grown: [number, number][] = [[city.c, city.r]];
     roles[city.r]![city.c] = "town";
     const crng = Rng.fromSeed((p.seed * 31 + 977) >>> 0);
@@ -236,7 +245,8 @@ export function generateMap(p: MapParams): GeneratedMap {
 
 /**
  * 史実の地形の寄せを地図に足す(地図の乱数とは別の流れ。寄せのない地図は前と同じになる)。
- * 位置は「攻める側から見た軸の割合」で決める:川 0.52(守る側の帯 0.6〜0.9 の手前)・尾根 0.6・高地と町 0.68、峠は 0.3〜0.8
+ * 位置は「攻める側から見た軸の割合」で決める:既定は 川 0.52(守る側の帯 0.6〜0.9 の手前)・尾根 0.6・高地と町 0.68、峠は 0.3〜0.8。
+ * 地形の at・across・size で場所ごとの並びを書ける(シンガポール=水道・高地・奥に市街)。遭遇戦は真ん中へ寄せて縮める
  */
 function applyFeatures(
   p: MapParams,
@@ -245,12 +255,12 @@ function applyFeatures(
   cols: number,
   rows: number,
   axis: "ew" | "ns",
-): { landmarks: Landmark[]; cities: { c: number; r: number; name?: string }[] } {
+): { landmarks: Landmark[]; cities: { c: number; r: number; size: number; name?: string }[] } {
   const rng = Rng.fromSeed((p.seed * 2246822519 + 3266489917) >>> 0);
   const cell = p.cellSizeM;
   const inside = (c: number, r: number) => c >= 0 && r >= 0 && c < cols && r < rows;
   // 攻める側から見た割合 f → 軸の割合 a(0 = 陣営0の端)。守る側が分からなければ真ん中
-  const toA = (f: number) => (p.featureSide === undefined ? 0.5 : p.featureSide === 1 ? f : 1 - f);
+  const toA = (f: number) => (p.featureSide === undefined ? 0.5 + (f - 0.5) * 0.4 : p.featureSide === 1 ? f : 1 - f);
   // 軸の割合 a・横の割合 t → マス
   const cellAt = (a: number, t: number): [number, number] =>
     axis === "ew" ? [clampI(Math.floor(a * cols), cols), clampI(Math.floor(t * rows), rows)] : [clampI(Math.floor(t * cols), cols), clampI(Math.floor((1 - a) * rows), rows)];
@@ -261,13 +271,13 @@ function applyFeatures(
   const P = (axis === "ew" ? rows : cols) * cell;
   const keep = (role: Role) => role === "river" || role === "bigRiver";
   const landmarks: Landmark[] = [];
-  const cities: { c: number; r: number; name?: string }[] = [];
+  const cities: { c: number; r: number; size: number; name?: string }[] = [];
   const centerOf = (c: number, r: number) => ({ x: (c + 0.5) * cell, y: (rows - r - 0.5) * cell });
   for (const f of p.features ?? []) {
     if (f.kind === "river") {
       // 横の端から端へ、軸の位置を少しゆらして流す
-      const a0 = toA(0.52) + (rng.next() - 0.5) * 0.06;
-      const a1 = toA(0.52) + (rng.next() - 0.5) * 0.06;
+      const a0 = toA(f.at ?? 0.52) + (rng.next() - 0.5) * 0.06;
+      const a1 = toA(f.at ?? 0.52) + (rng.next() - 0.5) * 0.06;
       const [c0, r0] = cellAt(a0, 0);
       const [c1, r1] = cellAt(a1, 0.999);
       const pts = meander({ x: c0, y: r0 }, { x: c1, y: r1 }, rng, 5, 0.08);
@@ -281,8 +291,8 @@ function applyFeatures(
       }
     } else if (f.kind === "ridge") {
       // 横いっぱいの高地の帯(幅 700m ほど)。軸の位置は横へ進むにつれてゆるく波打つ
-      const a0 = toA(0.6);
-      const half = Math.max(1, Math.round(350 / cell)) / (L / cell);
+      const a0 = toA(f.at ?? 0.6);
+      const half = Math.max(1, Math.round((350 * (f.size ?? 1)) / cell)) / (L / cell);
       const phase = rng.next() * Math.PI * 2;
       const wave = 0.03 + rng.next() * 0.02;
       for (let r = 0; r < rows; r++)
@@ -294,10 +304,10 @@ function applyFeatures(
       landmarks.push({ kind: "ridge", ...(f.name ? { name: f.name } : {}), ...centerOf(lc, lr) });
     } else if (f.kind === "heights") {
       // 守る側の帯の中の高地の塊(半径 0.75〜2km。縁は少し欠ける)
-      const a0 = toA(0.68);
-      const t0 = 0.5 + (rng.next() - 0.5) * 0.3;
+      const a0 = toA(f.at ?? 0.68);
+      const t0 = f.across ?? 0.5 + (rng.next() - 0.5) * 0.3;
       const [hc, hr] = cellAt(a0, t0);
-      const R = Math.min(2000, Math.max(750, 0.12 * Math.min(L, P))) / cell;
+      const R = (Math.min(2000, Math.max(750, 0.12 * Math.min(L, P))) * (f.size ?? 1)) / cell;
       for (let r = Math.floor(hr - R - 1); r <= hr + R + 1; r++)
         for (let c = Math.floor(hc - R - 1); c <= hc + R + 1; c++) {
           if (!inside(c, r) || keep(roles[r]![c]!)) continue;
@@ -307,18 +317,22 @@ function applyFeatures(
       landmarks.push({ kind: "heights", ...(f.name ? { name: f.name } : {}), ...centerOf(hc, hr) });
     } else if (f.kind === "city") {
       // 町は後で置く(町の広げ方は町の作りと同じ)。真ん中は水・峻険な高地を避ける
-      let [cc, cr] = cellAt(toA(0.68), 0.5 + (rng.next() - 0.5) * 0.2);
-      for (let k = 0; k < 30 && (keep(roles[cr]![cc]!) || roles[cr]![cc] === "peak"); k++) [cc, cr] = cellAt(toA(0.64 + rng.next() * 0.1), 0.35 + rng.next() * 0.3);
+      const at = f.at ?? 0.68;
+      const t0 = f.across ?? 0.5 + (rng.next() - 0.5) * 0.2;
+      let [cc, cr] = cellAt(toA(at), t0);
+      for (let k = 0; k < 30 && (keep(roles[cr]![cc]!) || roles[cr]![cc] === "peak"); k++) [cc, cr] = cellAt(toA(at - 0.04 + rng.next() * 0.08), t0 - 0.15 + rng.next() * 0.3);
       if (roles[cr]![cc] === "peak") roles[cr]![cc] = "open";
-      cities.push({ c: cc, r: cr, ...(f.name ? { name: f.name } : {}) });
+      cities.push({ c: cc, r: cr, size: f.size ?? 1, ...(f.name ? { name: f.name } : {}) });
     } else if (f.kind === "pass") {
       // 両翼の峻険な高地(横の外側 25% ほど。縁は高地)と、真ん中の隘路
       const edgeT = 0.22 + rng.next() * 0.06;
+      const mid = p.featureSide === undefined ? 0.5 : (f.at ?? 0.55);
+      const halfLen = 0.25 * (f.size ?? 1);
       for (let r = 0; r < rows; r++)
         for (let c = 0; c < cols; c++) {
           const a = aOf(c, r);
           const fa = p.featureSide === 1 || p.featureSide === undefined ? a : 1 - a;
-          if (fa < 0.3 || fa > 0.8 || keep(roles[r]![c]!)) continue;
+          if (Math.abs(fa - mid) > halfLen || keep(roles[r]![c]!)) continue;
           const t = tOf(c, r);
           const side = Math.min(t, 1 - t);
           const wob = Math.sin(fa * 18 + (t < 0.5 ? 0 : 2)) * 0.03;
