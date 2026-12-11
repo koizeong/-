@@ -254,6 +254,11 @@ const ScenarioRulesObject = z
      * 島の守備隊のように、はじめから海に囲まれて孤立し、投降をほとんどしなかった軍(硫黄島の日本軍など)に使う
      */
     noSurrender: z.array(z.string().min(1)).default([]),
+    /**
+     * 海から補給を受け、海へ退ける陣営(上陸した側など)。この陣営の陸の部隊には、艦の通れる水(海・大河・干潟)が包囲の逃げ道になる
+     * (島に上がった部隊が、海に囲まれているだけで包囲されたことにならない)。省略は空=水は通れない地形として逃げ道をふさぐ
+     */
+    seaLifeline: z.array(z.string().min(1)).default([]),
     /** 観測機(パイパー・カブ・オースターなど)で弾着観測ができる陣営。昼で飛べる天候なら、見えていない敵の上でも観測射撃になる(docs/research/observed-fire.md) */
     airObservers: z.array(z.string().min(1)).default([]),
     /**
@@ -419,6 +424,7 @@ export function emptyScenario(maxTurns = 999): ScenarioRules {
     night: null,
     darkTurns: [],
     noSurrender: [],
+    seaLifeline: [],
     airObservers: [],
     preRegistered: {},
     reinforcements: [],

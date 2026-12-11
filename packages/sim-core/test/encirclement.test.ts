@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createUnit, encirclementRays, holdingZones, isEncircled, resolveTurn, type NewUnit } from "../src/index.js";
-import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
+import { createUnit, encirclementRays, holdingZones, isEncircled, parseTerrainMap, resolveTurn, RoadNetwork, TerrainMap, type NewUnit, type SimContext } from "../src/index.js";
+import { ger, inf, rules, state, unitOf, unwrap, wideCtx } from "./helpers.js";
 
 const C = { x: 5000, y: 2500 };
 /** C を囲む敵(展開済み、C の方を向く)。dirs は方位(度) */
@@ -63,6 +63,23 @@ describe("包囲", () => {
     const worn: Tweak = (e) => (e.strength = 0.55);
     expect(encircled(target(), net, undefined, worn)).toBe(true);
     expect(encircled(pz, net, undefined, worn)).toBe(false);
+  });
+
+  it("期待挙動:海から補給を受ける陣営(seaLifeline)は、背の海が逃げ道になり、海を背にしただけでは包囲されない", () => {
+    // 北半分(C より北)を海にした地図。南の三方を敵がふさぐ
+    const rows = Array.from({ length: 20 }, (_, r) => (r < 10 ? "W".repeat(40) : ".".repeat(40)));
+    const map = unwrap(parseTerrainMap({ cellSizeM: 250, legend: { ".": "plain", W: "large_river" }, rows }));
+    const sea: SimContext = { ...wideCtx, roads: RoadNetwork.empty(), terrain: new TerrainMap(map) };
+    const beach = { x: 5000, y: 2400 };
+    const t = createUnit(inf("t", beach.x, beach.y, { formation: "deployed" }));
+    const net = [90, 180, 270].map((deg, i) => {
+      const r = (deg * Math.PI) / 180;
+      return createUnit(ger(`e${i}`, beach.x + Math.sin(r) * 600, beach.y + Math.cos(r) * 600, { formation: "deployed", facing: (deg + 180) % 360 }));
+    });
+    const all = [t, ...net];
+    expect(isEncircled(t, holdingZones(all, sea), sea)).toBe(true);
+    const lifeline: SimContext = { ...sea, scenario: { ...sea.scenario, seaLifeline: ["us"] } };
+    expect(isEncircled(t, holdingZones(all, lifeline), lifeline)).toBe(false);
   });
 
   it("マップの端は壁ではない(端へ抜けられる方向があれば包囲ではない)", () => {

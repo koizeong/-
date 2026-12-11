@@ -332,6 +332,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   def.rules.reinforcements.forEach((r, i) => checkSide(`rules.reinforcements.${i}.side`, r.side));
   def.rules.airborne.forEach((r, i) => checkSide(`rules.airborne.${i}.side`, r.side));
   def.rules.noSurrender.forEach((side, i) => checkSide(`rules.noSurrender.${i}`, side));
+  def.rules.seaLifeline.forEach((side, i) => checkSide(`rules.seaLifeline.${i}`, side));
   def.rules.airObservers.forEach((side, i) => checkSide(`rules.airObservers.${i}`, side));
   Object.keys(def.rules.preRegistered).forEach((side) => checkSide(`rules.preRegistered.${side}`, side));
   def.depots.forEach((d, i) => checkSide(`depots.${i}.side`, d.side));

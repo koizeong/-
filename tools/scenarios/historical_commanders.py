@@ -326,6 +326,13 @@ TARAWA = [
     c("jsmith", "ジュリアン・C・スミス", "us", ["methodical"], rank="少将", formation="us-2mardiv", note="第2海兵師団長"),
     c("shoup", "デヴィッド・シャウプ", "us", ["tenacious", "inspiring"], formation="us-2mar", note="第2海兵連隊長(前の連隊長が病気で代わった)。名誉勲章"),
 ]
+PELELIU = [
+    c("nakagawa", "中川州男", "jp", ["tenacious", "methodical"], rank="大佐", formation="jp-2ir", note="歩兵第2連隊長。水際をやめ洞窟の縦深陣地で戦った"),
+    c("rupertus", "ウィリアム・ルパータス", "us", ["aggressive"], rank="少将", formation="us-1mardiv", note="第1海兵師団長。数日で終わると見込んでいた"),
+    c("puller", "ルイス・プラー", "us", ["aggressive", "inspiring"], rank="大佐", formation="us-1mar", note="第1海兵連隊長。ポイントと稜線を攻め、連隊は半ば以上を失った"),
+    c("harris", "ハロルド・ハリス", "us", ["methodical"], rank="大佐", formation="us-5mar", note="第5海兵連隊長。飛行場を取った"),
+    c("hanneken", "ハーマン・ハネケン", "us", ["tenacious"], rank="大佐", formation="us-7mar", note="第7海兵連隊長。南の端を取った"),
+]
 KOHIMA = [
     c("sato", "佐藤幸徳", "jp", ["cautious", "tenacious"], rank="中将", formation="jp-31", note="第31師団長。補給の途絶から独断で退いた"),
     c("miyazaki", "宮崎繁三郎", "jp", ["tenacious", "aggressive"], formation="jp-58", note="左突進隊。4個大隊でコヒマの尾根を押さえた"),
@@ -432,6 +439,7 @@ TABLE = {
     "denmark-strait-1941-05-24": DENMARK_STRAIT,
     "tarawa-1943-11-20": TARAWA,
     "kohima-1944-04-17": KOHIMA,
+    "peleliu-1944-09-15": PELELIU,
     "inchon-1950-09-15": INCHON,
     "chipyong-ni-1951-02-13": CHIPYONG_NI,
     "pratzen-1805-12-02": PRATZEN,

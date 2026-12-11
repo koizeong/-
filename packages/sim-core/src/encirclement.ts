@@ -46,12 +46,17 @@ function escapeRay(u: Unit, dir: Vec2, zones: readonly HoldingZone[], ctx: SimCo
   const r = ctx.rules.breakthrough.zoneRadiusM;
   const stepM = r / 10;
   const mobility = mobilityOf(u, ctx);
+  // 海から補給を受ける陣営(シナリオの seaLifeline)は、艦の通れる水へ出られれば逃げ道が開いている
+  const bySea = (ctx.scenario.seaLifeline ?? []).includes(u.side);
   let cur = u.pos;
   for (let d = stepM; d <= e.escapeDistanceM + 1e-9; d += stepM) {
     const next = { x: u.pos.x + dir.x * d, y: u.pos.y + dir.y * d };
     // マップの外へ出られれば脱出できたとみなす(マップの端は壁ではない)
     if (next.x < 0 || next.y < 0 || next.x > ctx.terrain.widthM || next.y > ctx.terrain.heightM) return null;
-    if (terrainSpeed(ctx.terrain.terrainAt(next), mobility, ctx) <= 0 && ctx.roads.distanceToRoad(next) > stepM) return { atM: d, by: "terrain" };
+    if (terrainSpeed(ctx.terrain.terrainAt(next), mobility, ctx) <= 0 && ctx.roads.distanceToRoad(next) > stepM) {
+      if (bySea && ctx.rules.terrain[ctx.terrain.terrainAt(next)]?.navigable) return null;
+      return { atM: d, by: "terrain" };
+    }
     for (const z of zones) {
       if (z.unit.side === u.side || z.unit.strength <= 0) continue;
       const dTo = zoneDistance(z, next);

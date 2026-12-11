@@ -1,0 +1,822 @@
+{
+  "id": "peleliu-1944-09-15",
+  "name": "ペリリュー島 1944年9月15〜17日(v0・概略図)",
+  "description": "第1海兵師団がペリリュー島の南西の海岸に上がり、飛行場を目指す。中川大佐の歩兵第2連隊は水際で戦わず、ウムルブロゴル山の珊瑚の洞窟を坑道でつないで籠った。初日の夕方には戦車と歩兵が飛行場を横切って逆襲する。日本軍は投降しない。史実では2日目に飛行場を取ったが、稜線の洞窟の陣地は11月末まで落ちなかった。",
+  "notes": "v0・概略図。島の形・海岸の境・陣地の位置、両軍の兵力の内訳、砲の数、日の出・日の入りは TODO(要裏取り)(この環境では資料を確かめられず、一般に知られた経過の概略から組み立てた)。上陸の流れは表さず、礁を渡る損害は始めの戦力で表した。米軍は海から補給を受ける(rules.seaLifeline)。勝利条件・指揮ポイント・補給量・航空の機数・艦砲の回数は仮置き。根拠は docs/research/peleliu-1944-09.md。作り直しは tools/scenarios/build_peleliu_1944_09_15.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "ww2-pacific",
+      "jp",
+      "uk",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "ww2-pacific",
+      "jp",
+      "uk",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍(第1海兵師団)"
+    },
+    {
+      "id": "jp",
+      "name": "日本軍(歩兵第2連隊)"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 8,
+    "startDate": "1944-09-15"
+  },
+  "map": {
+    "cellSizeM": 100,
+    "legend": {
+      ".": "plain",
+      "W": "large_river",
+      "~": "tidal_flat",
+      "J": "jungle",
+      "M": "tidal_flat",
+      "H": "hill",
+      "C": "cave",
+      "T": "trench"
+    },
+    "rows": [
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~JJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~JJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~JJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~JJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~JJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~JJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~JJJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~JJJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~JJJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~JJJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~JJJJJJJJJJJ~~~WWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~HHHHHHHHHJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~HHHHHHHHHJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~HHHHHHHHHJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~HHHHHHHHHJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWW~~~HHHHHHHHHJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHHHHHHHHJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWW~~~HHCCCCCCCJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJ~~~WWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWW~~~HHCCCCCCCJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWW~~~HHCCCCCCCJJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWW~~~HHCCCCCCCJJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWW~~~HHCCCCCCCJJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWW~~~HHHHHHHHHJJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWW~~~TTHHHHHHHJJJJJJJ~~~WWWWWWWWWWWWWWWWWWW",
+      "WWWWWWW~~~THHHHHHHHHHJJJJJJJJJJJMMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~THHHHHHHHHHJJJJJJJJJJJMMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~TJJJJJJJJJJJJJJJJJJJJJMMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T.....................MMMMMMM~~~WWWWWWWW",
+      "WWWWWWW~~~T............................~~~WWWWWWWW",
+      "WWWWWWW~~~T............................~~~WWWWWWWW",
+      "WWWWWWW~~~T................JJJJJJJJJJJJ~~~WWWWWWWW",
+      "WWWWWWW~~~T................JJJJJJJJJJJJ~~~WWWWWWWW",
+      "WWWWWWWWWWWWW~~~T..........JJJJJ~~~WWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~T..........JJJJJ~~~WWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~T..........JJJJJ~~~WWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~T..........JJJJJ~~~WWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~T..........JJJJJ~~~WWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWW~~~T..........JJJJJ~~~WWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "white1": {
+        "x": 1050,
+        "y": 3250
+      },
+      "white2": {
+        "x": 1050,
+        "y": 2850
+      },
+      "orange1": {
+        "x": 1050,
+        "y": 2350
+      },
+      "orange2": {
+        "x": 1050,
+        "y": 1850
+      },
+      "orange3": {
+        "x": 1050,
+        "y": 1350
+      },
+      "point": {
+        "x": 1050,
+        "y": 3350
+      },
+      "airfield": {
+        "x": 2250,
+        "y": 2150
+      },
+      "hangar": {
+        "x": 2050,
+        "y": 2950
+      },
+      "ridge": {
+        "x": 1850,
+        "y": 4150
+      },
+      "umur": {
+        "x": 2050,
+        "y": 5150
+      },
+      "north": {
+        "x": 2250,
+        "y": 7150
+      },
+      "south": {
+        "x": 2450,
+        "y": 550
+      },
+      "east_road": {
+        "x": 2950,
+        "y": 3550
+      }
+    },
+    "edges": [
+      {
+        "from": "white1",
+        "to": "white2",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "white2",
+        "to": "orange1",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "orange1",
+        "to": "orange2",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "orange2",
+        "to": "orange3",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "orange1",
+        "to": "airfield",
+        "capacityTPerHour": 30
+      },
+      {
+        "from": "orange2",
+        "to": "airfield",
+        "capacityTPerHour": 30
+      },
+      {
+        "from": "airfield",
+        "to": "hangar",
+        "capacityTPerHour": 30
+      },
+      {
+        "from": "hangar",
+        "to": "white2",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "hangar",
+        "to": "ridge",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "hangar",
+        "to": "east_road",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "east_road",
+        "to": "umur",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "ridge",
+        "to": "umur",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "umur",
+        "to": "north",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "airfield",
+        "to": "south",
+        "capacityTPerHour": 20
+      },
+      {
+        "from": "orange3",
+        "to": "south",
+        "capacityTPerHour": 20
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 36,
+    "objectives": [
+      {
+        "id": "beach",
+        "name": "オレンジ・ビーチ",
+        "x": 1050,
+        "y": 2350,
+        "radiusM": 300,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "point",
+        "name": "ポイント(岩の突端)",
+        "x": 1050,
+        "y": 3350,
+        "radiusM": 200,
+        "weight": 1,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "airfield",
+        "name": "飛行場",
+        "x": 2250,
+        "y": 2150,
+        "radiusM": 500,
+        "weight": 3,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "south",
+        "name": "南の端",
+        "x": 2450,
+        "y": 550,
+        "radiusM": 300,
+        "weight": 1,
+        "initialHolder": "jp"
+      },
+      {
+        "id": "ridge",
+        "name": "ブラッディ・ノーズの稜線",
+        "x": 1850,
+        "y": 4150,
+        "radiusM": 300,
+        "weight": 2,
+        "initialHolder": "jp"
+      }
+    ],
+    "victory": {
+      "us": {
+        "decisive": {
+          "required": [
+            "airfield",
+            "point",
+            "south",
+            "ridge"
+          ]
+        },
+        "limited": {
+          "required": [
+            "airfield",
+            "point"
+          ]
+        },
+        "urgency": 0.5
+      },
+      "jp": {
+        "decisive": {
+          "required": [
+            "airfield",
+            "ridge",
+            "point"
+          ]
+        },
+        "limited": {
+          "required": [
+            "airfield",
+            "ridge"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 6,
+      "jp": 4
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.0,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5
+    },
+    "naval": {
+      "us": {
+        "gunfire": {
+          "missionsPerDay": 6,
+          "weapon": "naval_gun",
+          "count": 12,
+          "rangeFromSeaM": 8000
+        }
+      }
+    },
+    "night": {
+      "turn": 11,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "noSurrender": [
+      "jp"
+    ],
+    "seaLifeline": [
+      "us"
+    ],
+    "reinforcements": [
+      {
+        "turn": 3,
+        "id": "us-1-7",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 1050,
+        "y": 1350,
+        "facing": 120,
+        "training": "veteran",
+        "strength": 0.9
+      },
+      {
+        "turn": 4,
+        "id": "us-1tank",
+        "side": "us",
+        "toe": "usmc_tank_company_1944",
+        "x": 1050,
+        "y": 1850,
+        "facing": 90,
+        "strength": 0.9
+      },
+      {
+        "turn": 6,
+        "id": "us-1-1",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 1050,
+        "y": 2850,
+        "facing": 90,
+        "training": "veteran"
+      },
+      {
+        "turn": 7,
+        "id": "us-2-5",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 1050,
+        "y": 2350,
+        "facing": 90,
+        "training": "veteran"
+      },
+      {
+        "turn": 9,
+        "id": "us-11-1",
+        "side": "us",
+        "toe": "usmc_pack_howitzer_battalion",
+        "x": 1050,
+        "y": 1850,
+        "facing": 90
+      },
+      {
+        "turn": 10,
+        "id": "us-2-7",
+        "side": "us",
+        "toe": "usmc_infantry_battalion_1944",
+        "x": 1050,
+        "y": 1850,
+        "facing": 90,
+        "training": "veteran"
+      },
+      {
+        "turn": 14,
+        "id": "us-11-4",
+        "side": "us",
+        "toe": "artillery_battalion",
+        "x": 1050,
+        "y": 2350,
+        "facing": 60
+      }
+    ],
+    "airForces": [
+      {
+        "id": "us-cve",
+        "side": "us",
+        "name": "護衛空母群の艦上機(近接航空支援)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘機(F6F・FM-2)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 100
+          },
+          {
+            "id": "vt",
+            "name": "雷撃機(TBM。爆弾・ロケット)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 50
+          }
+        ],
+        "allotment": {
+          "min": 0.3,
+          "max": 0.5
+        },
+        "notes": "機数・距離は仮置き。docs/research/peleliu-1944-09.md"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-3-1",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 1050,
+      "y": 3250,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.8
+    },
+    {
+      "id": "us-2-1",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 1050,
+      "y": 2850,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.85
+    },
+    {
+      "id": "us-1-5",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 1050,
+      "y": 2350,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.9
+    },
+    {
+      "id": "us-3-5",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 1050,
+      "y": 1850,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.85
+    },
+    {
+      "id": "us-3-7",
+      "side": "us",
+      "toe": "usmc_infantry_battalion_1944",
+      "x": 1050,
+      "y": 1350,
+      "facing": 120,
+      "formation": "deployed",
+      "training": "veteran",
+      "strength": 0.85
+    },
+    {
+      "id": "jp-2-2",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 1450,
+      "y": 3250,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 4,
+      "stance": "defense",
+      "strength": 0.7
+    },
+    {
+      "id": "jp-point",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 1050,
+      "y": 3350,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 4,
+      "stance": "defense",
+      "strength": 0.4
+    },
+    {
+      "id": "jp-346",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 2450,
+      "y": 550,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 4,
+      "stance": "defense",
+      "strength": 0.8
+    },
+    {
+      "id": "jp-2-3",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 2550,
+      "y": 2450,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "stance": "defense",
+      "strength": 0.8
+    },
+    {
+      "id": "jp-2-1",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 1850,
+      "y": 4150,
+      "facing": 225,
+      "formation": "deployed",
+      "entrenchment": 5,
+      "stance": "defense"
+    },
+    {
+      "id": "jp-3-15",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1944",
+      "x": 2050,
+      "y": 5150,
+      "facing": 225,
+      "formation": "deployed",
+      "entrenchment": 5,
+      "stance": "defense"
+    },
+    {
+      "id": "jp-navy",
+      "side": "jp",
+      "toe": "jp_snlf_battalion_1944",
+      "x": 2250,
+      "y": 6150,
+      "facing": 225,
+      "formation": "deployed",
+      "entrenchment": 4,
+      "stance": "defense",
+      "strength": 0.6,
+      "training": "green"
+    },
+    {
+      "id": "jp-tanks",
+      "side": "jp",
+      "toe": "jp-tank-regt-1941",
+      "x": 2050,
+      "y": 2950,
+      "facing": 225,
+      "formation": "deployed",
+      "strength": 0.35
+    },
+    {
+      "id": "jp-guns",
+      "side": "jp",
+      "toe": "jp-mtn-art-bn-1941",
+      "x": 1950,
+      "y": 4550,
+      "facing": 200,
+      "formation": "deployed",
+      "entrenchment": 5,
+      "strength": 0.7
+    },
+    {
+      "id": "jp-mortar",
+      "side": "jp",
+      "toe": "jp-med-mortar-bn-1944",
+      "x": 2150,
+      "y": 4250,
+      "facing": 200,
+      "formation": "deployed",
+      "entrenchment": 5,
+      "strength": 0.5
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-beach",
+      "side": "us",
+      "nodeId": "orange1",
+      "ammoT": 800,
+      "fuelT": 150,
+      "ammoPerDayT": 400,
+      "fuelPerDayT": 60
+    },
+    {
+      "id": "jp-caves",
+      "side": "jp",
+      "nodeId": "umur",
+      "ammoT": 600,
+      "fuelT": 40
+    },
+    {
+      "id": "jp-south",
+      "side": "jp",
+      "nodeId": "south",
+      "ammoT": 150,
+      "fuelT": 10
+    }
+  ],
+  "formations": {
+    "us-1mardiv": {
+      "name": "第1海兵師団",
+      "side": "us",
+      "units": [
+        "us-1tank",
+        "us-11-1",
+        "us-11-4"
+      ]
+    },
+    "us-1mar": {
+      "name": "第1海兵連隊",
+      "side": "us",
+      "parent": "us-1mardiv",
+      "units": [
+        "us-1-1",
+        "us-2-1",
+        "us-3-1"
+      ]
+    },
+    "us-5mar": {
+      "name": "第5海兵連隊",
+      "side": "us",
+      "parent": "us-1mardiv",
+      "units": [
+        "us-1-5",
+        "us-2-5",
+        "us-3-5"
+      ]
+    },
+    "us-7mar": {
+      "name": "第7海兵連隊",
+      "side": "us",
+      "parent": "us-1mardiv",
+      "units": [
+        "us-1-7",
+        "us-2-7",
+        "us-3-7"
+      ]
+    },
+    "jp-peleliu": {
+      "name": "ペリリュー地区隊",
+      "side": "jp",
+      "units": [
+        "jp-346",
+        "jp-3-15",
+        "jp-navy",
+        "jp-tanks",
+        "jp-guns",
+        "jp-mortar"
+      ]
+    },
+    "jp-2ir": {
+      "name": "歩兵第2連隊",
+      "side": "jp",
+      "parent": "jp-peleliu",
+      "units": [
+        "jp-2-1",
+        "jp-2-2",
+        "jp-2-3",
+        "jp-point"
+      ]
+    }
+  },
+  "customization": {
+    "us": {
+      "units": "all",
+      "budgetMultiplier": 1.0
+    },
+    "jp": {
+      "units": "all",
+      "budgetMultiplier": 1.0
+    }
+  },
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "16日に飛行場を取り、ポイントと南の端も落としたが、ウムルブロゴルの洞窟の陣地は11月27日まで持ちこたえた。"
+  },
+  "commanders": [
+    {
+      "id": "nakagawa",
+      "name": "中川州男",
+      "side": "jp",
+      "traits": [
+        "tenacious",
+        "methodical"
+      ],
+      "rank": "大佐",
+      "formationId": "jp-2ir",
+      "note": "歩兵第2連隊長。水際をやめ洞窟の縦深陣地で戦った"
+    },
+    {
+      "id": "rupertus",
+      "name": "ウィリアム・ルパータス",
+      "side": "us",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "us-1mardiv",
+      "note": "第1海兵師団長。数日で終わると見込んでいた"
+    },
+    {
+      "id": "puller",
+      "name": "ルイス・プラー",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "rank": "大佐",
+      "formationId": "us-1mar",
+      "note": "第1海兵連隊長。ポイントと稜線を攻め、連隊は半ば以上を失った"
+    },
+    {
+      "id": "harris",
+      "name": "ハロルド・ハリス",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "大佐",
+      "formationId": "us-5mar",
+      "note": "第5海兵連隊長。飛行場を取った"
+    },
+    {
+      "id": "hanneken",
+      "name": "ハーマン・ハネケン",
+      "side": "us",
+      "traits": [
+        "tenacious"
+      ],
+      "rank": "大佐",
+      "formationId": "us-7mar",
+      "note": "第7海兵連隊長。南の端を取った"
+    }
+  ]
+}
