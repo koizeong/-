@@ -1,0 +1,703 @@
+{
+  "id": "schmidt-1944-11-02",
+  "name": "ヒュルトゲンの森・シュミット 1944年11月2〜4日(v0・概略図)",
+  "description": "米第28歩兵師団がヒュルトゲンの森を抜けてシュミットを攻める。第112連隊はフォッセナックを取り、カル川の深い谷のけもの道を下ってコマーシャイトとシュミットへ出るが、戦車は谷を下りられず、独の第116装甲師団が駆けつける。米軍はシュミットとコマーシャイトを守り抜けば勝ち、独軍は谷の向こうから米軍を追い出せば勝ち。",
+  "notes": "v0。村・川・谷の位置は概略で、高地の一部は自動生成(史実の地形ではない)。カル・トレイルの細さ(車両が1両ずつしか通れない)・地雷・木の上で炸裂する砲弾は表していない。部隊は国ごとの実数の編制表(定数)に戦力の割合を掛けた仮置きで、第112連隊は大隊ごとに分けた。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/schmidt-1944-11.md。作り直しは tools/scenarios/build_schmidt_1944_11_02.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 9,
+    "startDate": "1944-11-02"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "F": "forest",
+      "P": "plain",
+      "R": "river",
+      "H": "hill",
+      "T": "town"
+    },
+    "rows": [
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFPPPTPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFRFFFPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFRRFFPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFRFFPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFRRFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPPPPPHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPPPPPPHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPPPPPPHHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPTPPPPPHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPPPPPPPHHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPPPPPPTPHHHFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFPPPPPPPPPPHHHPPPPPPPPFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFPPPPPPPHHHHPPPPPPPPPPFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFPPPPPHHHHPPPPPPPPPPPFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFHHHHPPPPPPPPPPPPPFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFPPPPPFFFFFFHHHPPPTPPPPPPPPPPPPFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFPPPPPFFFFFFHHHPPPPPPPPPPPPPPPPPFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFPPPPPFFFFFFHHHPPPPPPPPPPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFPPPPPFFFFFFHHHPPPPPPPPTPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFPPPPPFFFFFFRFPPPPPPPPPPPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFRRFFPPPPPPPPPPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFRFFFFFPPPPPPPPPPPTPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFRFFFFFFFPPPPPPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFRFFFFFFFFPPPPPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFRRFFFFFFFFFFPPPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFRFFFFFFFFFFFFFPPPPPPPPPFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFRFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "germeter": {
+        "x": 5625,
+        "y": 6375
+      },
+      "vossenack": {
+        "x": 6875,
+        "y": 5875
+      },
+      "kommerscheidt": {
+        "x": 8625,
+        "y": 4625
+      },
+      "schmidt": {
+        "x": 9875,
+        "y": 3875
+      },
+      "huertgen": {
+        "x": 7625,
+        "y": 9875
+      },
+      "harscheidt": {
+        "x": 11125,
+        "y": 3125
+      },
+      "simonskall": {
+        "x": 6875,
+        "y": 3875
+      },
+      "raffelsbrand": {
+        "x": 4875,
+        "y": 4125
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 6375
+      },
+      "sw_edge": {
+        "x": 125,
+        "y": 2125
+      },
+      "n_edge": {
+        "x": 7625,
+        "y": 11875
+      },
+      "e_edge": {
+        "x": 15875,
+        "y": 3125
+      },
+      "se_edge": {
+        "x": 15875,
+        "y": 2125
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "germeter",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "germeter",
+        "to": "vossenack",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "germeter",
+        "to": "huertgen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "huertgen",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vossenack",
+        "to": "kommerscheidt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kommerscheidt",
+        "to": "schmidt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schmidt",
+        "to": "harscheidt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "harscheidt",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "schmidt",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "raffelsbrand",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "raffelsbrand",
+        "to": "simonskall",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "simonskall",
+        "to": "kommerscheidt",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 28,
+    "objectives": [
+      {
+        "id": "schmidt",
+        "name": "シュミット",
+        "x": 9875,
+        "y": 3875,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "de"
+      },
+      {
+        "id": "kommerscheidt",
+        "name": "コマーシャイト",
+        "x": 8625,
+        "y": 4625,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "vossenack",
+        "name": "フォッセナック",
+        "x": 6875,
+        "y": 5875,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "germeter",
+        "name": "ゲルメーター",
+        "x": 5625,
+        "y": 6375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "us": {
+        "decisive": {
+          "required": [
+            "schmidt",
+            "kommerscheidt"
+          ]
+        },
+        "limited": {
+          "required": [
+            "kommerscheidt",
+            "vossenack"
+          ]
+        },
+        "urgency": 0.7
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "schmidt",
+            "kommerscheidt",
+            "vossenack"
+          ]
+        },
+        "limited": {
+          "required": [
+            "schmidt",
+            "kommerscheidt"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 5,
+      "de": 4
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.08,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.4,
+      "allowed": [
+        "overcast",
+        "rain",
+        "fog"
+      ]
+    },
+    "night": {
+      "turn": 9,
+      "hours": 15,
+      "everyTurns": 10
+    },
+    "reinforcements": [
+      {
+        "turn": 11,
+        "id": "de-116-pz",
+        "side": "de",
+        "toe": "de-pz4-abt-1944",
+        "x": 15625,
+        "y": 4125,
+        "facing": 270,
+        "strength": 0.8,
+        "training": "veteran",
+        "name": "第116装甲師団 第16戦車連隊"
+      },
+      {
+        "turn": 13,
+        "id": "de-116-pgr",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 15625,
+        "y": 2625,
+        "facing": 300,
+        "strength": 0.7,
+        "training": "veteran",
+        "name": "第116装甲師団の装甲擲弾兵連隊"
+      },
+      {
+        "turn": 15,
+        "id": "de-89-1056",
+        "side": "de",
+        "toe": "de-gr-1944",
+        "x": 15625,
+        "y": 1625,
+        "facing": 300,
+        "strength": 0.7,
+        "name": "第89歩兵師団 第1056擲弾兵連隊"
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "mines-n",
+        "side": "de",
+        "kind": "minefield",
+        "mines": "ap",
+        "density": "standard",
+        "from": {
+          "x": 5625,
+          "y": 7875
+        },
+        "to": {
+          "x": 7125,
+          "y": 8875
+        }
+      },
+      {
+        "id": "mines-v",
+        "side": "de",
+        "kind": "minefield",
+        "mines": "ap",
+        "density": "standard",
+        "from": {
+          "x": 7125,
+          "y": 6375
+        },
+        "to": {
+          "x": 7125,
+          "y": 7375
+        }
+      },
+      {
+        "id": "mines-s",
+        "side": "de",
+        "kind": "minefield",
+        "mines": "ap",
+        "density": "standard",
+        "from": {
+          "x": 5375,
+          "y": 3375
+        },
+        "to": {
+          "x": 5375,
+          "y": 5375
+        }
+      },
+      {
+        "id": "mines-kall",
+        "side": "de",
+        "kind": "minefield",
+        "mines": "at",
+        "density": "light",
+        "from": {
+          "x": 7625,
+          "y": 5125
+        },
+        "to": {
+          "x": 8125,
+          "y": 4125
+        }
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-112-2",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 4875,
+      "y": 6625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.35,
+      "training": "green",
+      "name": "第112歩兵連隊 第2大隊"
+    },
+    {
+      "id": "us-112-13",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 4125,
+      "y": 5625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.65,
+      "training": "green",
+      "name": "第112歩兵連隊 第1・第3大隊"
+    },
+    {
+      "id": "us-109",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 5125,
+      "y": 8625,
+      "facing": 45,
+      "formation": "deployed",
+      "strength": 0.8,
+      "training": "green",
+      "name": "第109歩兵連隊"
+    },
+    {
+      "id": "us-110",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 2875,
+      "y": 3625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.8,
+      "training": "green",
+      "name": "第110歩兵連隊"
+    },
+    {
+      "id": "us-707tk",
+      "side": "us",
+      "toe": "us-tank-bn-1944",
+      "x": 3125,
+      "y": 6375,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.8,
+      "name": "第707戦車大隊"
+    },
+    {
+      "id": "us-893td",
+      "side": "us",
+      "toe": "us-td-bn-m10",
+      "x": 2625,
+      "y": 5375,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.8,
+      "name": "第893戦車駆逐大隊"
+    },
+    {
+      "id": "us-art",
+      "side": "us",
+      "toe": "us-divarty-1944",
+      "x": 1125,
+      "y": 5875,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.9,
+      "name": "第28歩兵師団砲兵"
+    },
+    {
+      "id": "us-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 2125,
+      "y": 6875,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.8,
+      "name": "第1171工兵群(第20工兵大隊)"
+    },
+    {
+      "id": "de-275-n",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 6625,
+      "y": 8125,
+      "facing": 225,
+      "formation": "deployed",
+      "strength": 0.65,
+      "entrenchment": 3,
+      "name": "第275歩兵師団の連隊(北)"
+    },
+    {
+      "id": "de-275-v",
+      "side": "de",
+      "toe": "de-gr-bn-1944",
+      "x": 7625,
+      "y": 6875,
+      "facing": 250,
+      "formation": "deployed",
+      "strength": 0.6,
+      "entrenchment": 3,
+      "name": "第275歩兵師団の大隊(フォッセナックの北)"
+    },
+    {
+      "id": "de-275-c",
+      "side": "de",
+      "toe": "de-gr-bn-1944",
+      "x": 8375,
+      "y": 5625,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.6,
+      "entrenchment": 3,
+      "name": "第275歩兵師団の大隊(カル川)"
+    },
+    {
+      "id": "de-275-s",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 5875,
+      "y": 4375,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.65,
+      "entrenchment": 3,
+      "name": "第275歩兵師団の連隊(南)"
+    },
+    {
+      "id": "de-275-sc",
+      "side": "de",
+      "toe": "de-gr-bn-1944",
+      "x": 10125,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.5,
+      "training": "green",
+      "entrenchment": 1,
+      "name": "シュミットの守備隊"
+    },
+    {
+      "id": "de-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 13625,
+      "y": 3625,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.9,
+      "name": "第74軍団の砲兵(東)"
+    },
+    {
+      "id": "de-art-n",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 10125,
+      "y": 10875,
+      "facing": 225,
+      "formation": "deployed",
+      "strength": 0.6,
+      "name": "第74軍団の砲兵(北)"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-w",
+      "side": "us",
+      "nodeId": "w_edge",
+      "ammoT": 300,
+      "fuelT": 80,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 30
+    },
+    {
+      "id": "de-e",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 150,
+      "fuelT": 40,
+      "ammoPerDayT": 50,
+      "fuelPerDayT": 15
+    },
+    {
+      "id": "de-n",
+      "side": "de",
+      "nodeId": "n_edge",
+      "ammoT": 80,
+      "fuelT": 20,
+      "ammoPerDayT": 30,
+      "fuelPerDayT": 5
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "第112連隊は3日にシュミットを取ったが、4日の第116装甲師団の反撃で失い、8日までにコマーシャイトからもカル川の向こうへ退いた。フォッセナックは保った。第28師団の損害は約6,000人。"
+  },
+  "formations": {
+    "us-28id": {
+      "name": "第28歩兵師団",
+      "side": "us",
+      "units": [
+        "us-109",
+        "us-110",
+        "us-707tk",
+        "us-893td",
+        "us-art",
+        "us-eng"
+      ]
+    },
+    "us-112": {
+      "name": "第112歩兵連隊",
+      "side": "us",
+      "parent": "us-28id",
+      "units": [
+        "us-112-2",
+        "us-112-13"
+      ]
+    },
+    "de-lxxiv": {
+      "name": "第74軍団",
+      "side": "de",
+      "units": [
+        "de-art",
+        "de-art-n"
+      ]
+    },
+    "de-275": {
+      "name": "第275歩兵師団",
+      "side": "de",
+      "parent": "de-lxxiv",
+      "units": [
+        "de-275-n",
+        "de-275-v",
+        "de-275-c",
+        "de-275-s",
+        "de-275-sc"
+      ]
+    },
+    "de-116": {
+      "name": "第116装甲師団",
+      "side": "de",
+      "parent": "de-lxxiv",
+      "units": [
+        "de-116-pz",
+        "de-116-pgr"
+      ]
+    },
+    "de-89": {
+      "name": "第89歩兵師団",
+      "side": "de",
+      "parent": "de-lxxiv",
+      "units": [
+        "de-89-1056"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "cota",
+      "name": "ノーマン・コータ",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "rank": "少将",
+      "formationId": "us-28id",
+      "note": "第28歩兵師団長。オマハ・ビーチで部下を励まして内陸へ進ませた"
+    },
+    {
+      "id": "waldenburg",
+      "name": "ジークフリート・フォン・ヴァルデンブルク",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "mobile"
+      ],
+      "formationId": "de-116",
+      "note": "第116装甲師団長"
+    }
+  ]
+}

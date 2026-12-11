@@ -1,0 +1,777 @@
+{
+  "id": "remagen-1945-03-08",
+  "name": "レマーゲン橋頭堡 1945年3月8〜10日(v0・概略図)",
+  "description": "前の日の午後、米第9機甲師団の先鋒は落ちていなかったルーデンドルフ鉄橋を渡り、ライン川の東岸に立った。夜のうちに渡った歩兵が橋の上の崖を押さえている。米軍は1本の橋で兵を送り込み、橋頭堡を広げる。独軍は寄せ集めの装甲部隊で橋の東の端を取り返そうとする。",
+  "notes": "v0。町・川・丘の位置は概略で、高地・森の一部は自動生成(史実の地形ではない)。橋が1本しかないことの渋滞、独の空軍の橋への攻撃・V2・砲撃による橋の傷みと、米の浮橋は表していない(工兵が架ければ浮橋は作れる)。部隊は国ごとの実数の編制表(定数)に戦力の割合を掛けた仮置き。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/remagen-1945-03.md。作り直しは tools/scenarios/build_remagen_1945_03_08.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1945-03-08"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "F": "forest",
+      "W": "large_river",
+      "T": "town",
+      "P": "plain"
+    },
+    "rows": [
+      "..............WW............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "..............WW........HHH.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "..............WWWH....T.HHH.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "...............WWH......HHH.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "...............WWH......HHH.FFFFFFFFFHHHHHFFFFFFFFFFFFFFFFFF",
+      "...............WW.......HHHHFFFFFFFFFHHHHHFFFFFFFFFFFFFFFFFF",
+      "...............WW.......HHHHFFFFFFFFFHHHHHFFFFFFFFFFFFFFFFFF",
+      "...............WWW......HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFFF",
+      "................WW......HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFFF",
+      ".......FFFF.....WW....HHHHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFFF",
+      "......FFFFFFF...WW...HHHHHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFFF",
+      "......FFFFFFF...WW...HHHHHHHFFFFFFFFFFHHHHHFFFFFFFFFFFFFFFFF",
+      "......FFFFFFF...WWW..HHHHHHHFFFFFFFFFFHHHHHFFFFFFFFFFFFFFFFF",
+      ".....FFFFFF......WW...HHHHHHFFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFF",
+      "....FFFFFF.......WW......HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFF",
+      "...FFFFFFF.......WW......HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFF",
+      "...FFFFFFF.......WW.......HHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFFF",
+      "...FFFFFFF........WW......HHHFFFFFFFFFFHHHHHFFFFFFFFFFFFFFFF",
+      "...FFFFFFF........WW......HHHFFFFFFFFFFHHHHHFFFFFFFFFFFFFFFF",
+      "HH.FFFFFFF........WW......HHHFFFFFFFFFFHHHHHHFFFFFFFFFFFFFFF",
+      "....FFFFFF.........WT.....HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFF",
+      "...................WWW....HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFFF",
+      "....H...............WW.....HHHFTFFFFFFFHHHHHHFFFFFFFFFFFFFFF",
+      "....H................WW....HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFF",
+      "....H...........H....WWW...HHHHFFFFFFFFFHHHHHHFFFFFFFFFFFFFF",
+      "...............HHH....WWW...HHHFFFFFFFFFHHHHHHHFFFFFFFFFFFFF",
+      "...............HHHHHH..WWW..HHHHFFFFFFFFHHHHHHHFFFFFFFFFFFFF",
+      "HHH............HHHHHHH..WTW.HHHHFFFFFFFFHHHHHHHHFFFFFFFFFFFF",
+      "HH.............HHHH.......WWHHHHHFFFFFFFFPPPHHHHFFFFFFFFFFFF",
+      "HH.........................WHHHHHHFFFFFFFPPPHHHHFFFFFFFFFFFF",
+      "H....................TTT....HHHHHHHFFFFFFPPPHHHHHFFFFFFFFFFF",
+      "HH...................TTT....FFWWWHHHFFFFFFHHHHHHHFFFFFFFFFFF",
+      "H....................TTTF...FFFHWWWTTTFFFFFHHHHHHHFFFFFFFFFF",
+      "........................F...FFFFFWWTTTHFFFFHHHHHHHFFFFFFFFFF",
+      "........................F...FFFFFFHTTTHHFFFFHHHHHHHFFFFFFFFF",
+      "........................F...FFFFFFFHWWHHHFFFHHHHHHHFFFFFFFFF",
+      "............................FFFFFFFFHWWHHHFFFHHHHHHFFFFFFFFF",
+      "............................FFFFFFFFFWWWHHFFFHHHHHHFFFFFFFFF",
+      "............................FFFFFFFFFFWWWHFFFFHHHHHFFFFFFFFF",
+      "............................FFFFFFFFFFFWWFFFFFHHHHHFFFFFFFFF",
+      "............................FFFFFFFFFFFFWWFFFFFFFFFFFFFFFFFF",
+      "............................FFFFFFFFFFFFWWWFFFFFFFFFFFFFFFFF",
+      ".............HFFF...........FFFFFFFFFFFFFWWWFFFFFFFFFFFFFFFF",
+      "............HHHFFF..........FFFFFFFFFFFFFFWWFFFFFFFFFFFFFFFF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "remagen": {
+        "x": 5625,
+        "y": 3125
+      },
+      "erpel": {
+        "x": 6375,
+        "y": 4125
+      },
+      "ley": {
+        "x": 7375,
+        "y": 3625
+      },
+      "linz": {
+        "x": 9125,
+        "y": 2625
+      },
+      "unkel": {
+        "x": 5125,
+        "y": 5875
+      },
+      "bruchhausen": {
+        "x": 7875,
+        "y": 5375
+      },
+      "ohlenberg": {
+        "x": 10625,
+        "y": 3625
+      },
+      "honnef": {
+        "x": 5625,
+        "y": 10375
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 3125
+      },
+      "sw_edge": {
+        "x": 125,
+        "y": 1625
+      },
+      "e_edge": {
+        "x": 14875,
+        "y": 3625
+      },
+      "ne_edge": {
+        "x": 14875,
+        "y": 8625
+      },
+      "se_edge": {
+        "x": 14875,
+        "y": 1125
+      },
+      "n_edge": {
+        "x": 5625,
+        "y": 10875
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "remagen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "remagen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "remagen",
+        "to": "erpel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "erpel",
+        "to": "ley",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "erpel",
+        "to": "unkel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "unkel",
+        "to": "honnef",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "honnef",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ley",
+        "to": "linz",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "linz",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ley",
+        "to": "bruchhausen",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bruchhausen",
+        "to": "unkel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "linz",
+        "to": "ohlenberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ohlenberg",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bruchhausen",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bruchhausen",
+        "to": "ohlenberg",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 38,
+    "objectives": [
+      {
+        "id": "erpel",
+        "name": "エルペル(橋の東の端)",
+        "x": 6375,
+        "y": 4125,
+        "radiusM": 500,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "ley",
+        "name": "エルペラー・レイ",
+        "x": 7375,
+        "y": 3625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "linz",
+        "name": "リンツ",
+        "x": 9125,
+        "y": 2625,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "unkel",
+        "name": "ウンケル",
+        "x": 5125,
+        "y": 5875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "bruchhausen",
+        "name": "ブルッフハウゼン",
+        "x": 7875,
+        "y": 5375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "remagen",
+        "name": "レマーゲン",
+        "x": 5625,
+        "y": 3125,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "us": {
+        "decisive": {
+          "required": [
+            "erpel",
+            "ley",
+            "linz",
+            "unkel",
+            "bruchhausen"
+          ]
+        },
+        "limited": {
+          "required": [
+            "erpel",
+            "ley"
+          ],
+          "minWeight": 7
+        },
+        "urgency": 0.5
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "erpel",
+            "ley"
+          ]
+        },
+        "limited": {
+          "required": [
+            "erpel"
+          ]
+        },
+        "urgency": 0.8
+      }
+    },
+    "commandPoints": {
+      "us": 5,
+      "de": 4
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "night": {
+      "turn": 13,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "reinforcements": [
+      {
+        "turn": 2,
+        "id": "us-47",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 625,
+        "y": 3125,
+        "facing": 90,
+        "strength": 0.8,
+        "training": "veteran",
+        "name": "第47歩兵連隊(第9歩兵師団)"
+      },
+      {
+        "turn": 8,
+        "id": "us-311",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 625,
+        "y": 1625,
+        "facing": 90,
+        "strength": 0.8,
+        "name": "第311歩兵連隊(第78歩兵師団)"
+      },
+      {
+        "turn": 15,
+        "id": "us-60",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 625,
+        "y": 3125,
+        "facing": 90,
+        "strength": 0.8,
+        "training": "veteran",
+        "name": "第60歩兵連隊(第9歩兵師団)"
+      },
+      {
+        "turn": 27,
+        "id": "us-394",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 625,
+        "y": 4125,
+        "facing": 90,
+        "strength": 0.7,
+        "name": "第394歩兵連隊(第99歩兵師団)"
+      },
+      {
+        "turn": 18,
+        "id": "us-656td",
+        "side": "us",
+        "toe": "us-td-bn-m36",
+        "x": 625,
+        "y": 3125,
+        "facing": 90,
+        "strength": 0.8,
+        "name": "第656戦車駆逐大隊"
+      },
+      {
+        "turn": 4,
+        "id": "de-106-pz",
+        "side": "de",
+        "toe": "de-pz4-abt-1944",
+        "x": 14625,
+        "y": 1625,
+        "facing": 300,
+        "strength": 0.35,
+        "training": "veteran",
+        "name": "第106装甲旅団「フェルトヘルンハレ」の戦車"
+      },
+      {
+        "turn": 5,
+        "id": "de-106-pgr",
+        "side": "de",
+        "toe": "de-pzgr-bn-1944",
+        "x": 14625,
+        "y": 2125,
+        "facing": 300,
+        "strength": 0.5,
+        "name": "第106装甲旅団「フェルトヘルンハレ」の擲弾兵"
+      },
+      {
+        "turn": 14,
+        "id": "de-pzlehr",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 14625,
+        "y": 3625,
+        "facing": 270,
+        "strength": 0.35,
+        "training": "veteran",
+        "name": "装甲教導師団の戦闘団"
+      },
+      {
+        "turn": 16,
+        "id": "de-340",
+        "side": "de",
+        "toe": "de-vgr-1944",
+        "x": 14625,
+        "y": 8625,
+        "facing": 240,
+        "strength": 0.6,
+        "name": "第340国民擲弾兵師団"
+      },
+      {
+        "turn": 14,
+        "id": "de-11pz-pz",
+        "side": "de",
+        "toe": "de-panther-abt-1944",
+        "x": 14625,
+        "y": 5125,
+        "facing": 270,
+        "strength": 0.4,
+        "training": "veteran",
+        "name": "第11装甲師団の戦車"
+      },
+      {
+        "turn": 15,
+        "id": "de-11pz-pgr",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 14625,
+        "y": 2125,
+        "facing": 270,
+        "strength": 0.5,
+        "training": "veteran",
+        "name": "第11装甲師団の装甲擲弾兵"
+      },
+      {
+        "turn": 15,
+        "id": "de-art",
+        "side": "de",
+        "toe": "de-art-regt-1944",
+        "x": 14625,
+        "y": 6625,
+        "facing": 270,
+        "strength": 0.6,
+        "name": "軍団の砲兵"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-27aib",
+      "side": "us",
+      "toe": "us-armd-inf-bn-1944",
+      "x": 7625,
+      "y": 3375,
+      "facing": 120,
+      "formation": "deployed",
+      "strength": 0.8,
+      "training": "veteran",
+      "entrenchment": 1,
+      "name": "第27機甲歩兵大隊"
+    },
+    {
+      "id": "us-310",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 6625,
+      "y": 4625,
+      "facing": 60,
+      "formation": "deployed",
+      "strength": 0.5,
+      "entrenchment": 1,
+      "name": "第310歩兵連隊(第78歩兵師団)"
+    },
+    {
+      "id": "us-14tk-a",
+      "side": "us",
+      "toe": "us-tank-bn-1944",
+      "x": 7125,
+      "y": 4375,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.25,
+      "training": "veteran",
+      "name": "第14戦車大隊(東岸に渡った戦車)"
+    },
+    {
+      "id": "us-14tk",
+      "side": "us",
+      "toe": "us-tank-bn-1944",
+      "x": 4375,
+      "y": 3375,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.55,
+      "training": "veteran",
+      "name": "第14戦車大隊"
+    },
+    {
+      "id": "us-52aib",
+      "side": "us",
+      "toe": "us-armd-inf-bn-1944",
+      "x": 4125,
+      "y": 2375,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.8,
+      "training": "veteran",
+      "name": "第52機甲歩兵大隊"
+    },
+    {
+      "id": "us-art",
+      "side": "us",
+      "toe": "us-armd-divarty-1944",
+      "x": 2125,
+      "y": 2625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.9,
+      "name": "第9機甲師団砲兵"
+    },
+    {
+      "id": "us-482aaa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 5125,
+      "y": 3625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.9,
+      "name": "第482高射自動火器大隊"
+    },
+    {
+      "id": "us-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 5125,
+      "y": 2625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.9,
+      "name": "第1111工兵群(第276工兵大隊)"
+    },
+    {
+      "id": "de-linz",
+      "side": "de",
+      "toe": "de-vgr-bn-1944",
+      "x": 9375,
+      "y": 2625,
+      "facing": 300,
+      "formation": "deployed",
+      "strength": 0.35,
+      "training": "green",
+      "entrenchment": 1,
+      "name": "リンツの守備隊"
+    },
+    {
+      "id": "de-unkel",
+      "side": "de",
+      "toe": "de-vgr-bn-1944",
+      "x": 5375,
+      "y": 7125,
+      "facing": 180,
+      "formation": "deployed",
+      "strength": 0.35,
+      "training": "green",
+      "entrenchment": 1,
+      "name": "ウンケルの守備隊"
+    },
+    {
+      "id": "de-flak",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 9375,
+      "y": 5625,
+      "facing": 240,
+      "formation": "deployed",
+      "strength": 0.5,
+      "name": "高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-w",
+      "side": "us",
+      "nodeId": "w_edge",
+      "ammoT": 400,
+      "fuelT": 150,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 60
+    },
+    {
+      "id": "de-e",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 120,
+      "fuelT": 30,
+      "ammoPerDayT": 40,
+      "fuelPerDayT": 10
+    },
+    {
+      "id": "de-ne",
+      "side": "de",
+      "nodeId": "ne_edge",
+      "ammoT": 60,
+      "fuelT": 15,
+      "ammoPerDayT": 20,
+      "fuelPerDayT": 5
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "decisive",
+    "summary": "独軍の反撃は少しずつしか投じられず、橋頭堡はリンツ・ウンケルまで広がった。鉄橋は17日に崩れたが、それまでに浮橋が架かり、25日に米第1軍は橋頭堡から東へ突破した。"
+  },
+  "formations": {
+    "us-iii": {
+      "name": "第3軍団",
+      "side": "us",
+      "units": [
+        "us-482aaa",
+        "us-eng",
+        "us-656td"
+      ]
+    },
+    "us-9ad": {
+      "name": "第9機甲師団",
+      "side": "us",
+      "parent": "us-iii",
+      "units": [
+        "us-art"
+      ]
+    },
+    "us-ccb": {
+      "name": "B 戦闘団",
+      "side": "us",
+      "parent": "us-9ad",
+      "units": [
+        "us-27aib",
+        "us-14tk-a",
+        "us-14tk",
+        "us-52aib"
+      ]
+    },
+    "us-78id": {
+      "name": "第78歩兵師団",
+      "side": "us",
+      "parent": "us-iii",
+      "units": [
+        "us-310",
+        "us-311"
+      ]
+    },
+    "us-9id": {
+      "name": "第9歩兵師団",
+      "side": "us",
+      "parent": "us-iii",
+      "units": [
+        "us-47",
+        "us-60"
+      ]
+    },
+    "us-99id": {
+      "name": "第99歩兵師団",
+      "side": "us",
+      "parent": "us-iii",
+      "units": [
+        "us-394"
+      ]
+    },
+    "de-b": {
+      "name": "B 軍集団の寄せ集め",
+      "side": "de",
+      "units": [
+        "de-linz",
+        "de-unkel",
+        "de-flak",
+        "de-art"
+      ]
+    },
+    "de-106": {
+      "name": "第106装甲旅団",
+      "side": "de",
+      "parent": "de-b",
+      "units": [
+        "de-106-pz",
+        "de-106-pgr"
+      ]
+    },
+    "de-11pz": {
+      "name": "第11装甲師団",
+      "side": "de",
+      "parent": "de-b",
+      "units": [
+        "de-11pz-pz",
+        "de-11pz-pgr"
+      ]
+    },
+    "de-pzl": {
+      "name": "装甲教導師団",
+      "side": "de",
+      "parent": "de-b",
+      "units": [
+        "de-pzlehr"
+      ]
+    },
+    "de-340": {
+      "name": "第340国民擲弾兵師団",
+      "side": "de",
+      "parent": "de-b",
+      "units": [
+        "de-340"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "hoge",
+      "name": "ウィリアム・ホーグ",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "mobile"
+      ],
+      "rank": "准将",
+      "formationId": "us-ccb",
+      "note": "第9機甲師団 B 戦闘団長。落ちていない橋を見て渡らせた"
+    },
+    {
+      "id": "millikin",
+      "name": "ジョン・ミリキン",
+      "side": "us",
+      "traits": [
+        "cautious",
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-iii",
+      "note": "第3軍団長。橋頭堡の広げ方が遅いとされ、17日に解任された"
+    }
+  ]
+}

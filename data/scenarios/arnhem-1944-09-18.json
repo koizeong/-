@@ -1,0 +1,879 @@
+{
+  "id": "arnhem-1944-09-18",
+  "name": "アルンヘム橋 1944年9月18〜20日(v0・概略図)",
+  "description": "マーケット・ガーデン作戦の英第1空挺師団。降下の翌朝、フロストの第2空挺大隊は道路橋の北の端に立てこもり、町へ向かうほかの大隊は第9SS装甲師団の阻止線で止められている。英軍は橋の英兵のところへ道を開き、援軍の第30軍団が来るまで橋の北の端を守れば勝ち。独軍は橋とオーステルベークを取れば勝ち。",
+  "notes": "v0。町・川・森の位置は概略で、高地・森の一部は自動生成(史実の地形ではない)。英の無線が通じなかったこと、補給の投下の多くが独の手に落ちたこと、南からの第30軍団は表していない(地図の外)。部隊は国ごとの実数の編制表(定数)に戦力の割合を掛けた仮置き。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/arnhem-1944-09.md。作り直しは tools/scenarios/build_arnhem_1944_09_18.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "uk",
+      "name": "英軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1944-09-18"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "F": "forest",
+      "P": "plain",
+      "T": "town",
+      "W": "large_river",
+      "H": "hill"
+    },
+    "rows": [
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........................F",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................H.......",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................H.......",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................H.......",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "PPPPPPFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................H.......",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........................F",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............HH.........F",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............HHH.........F",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........................F",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.........................",
+      "FFFFFFFFPPPPPPPPPFFPPPFFFFFFFFFFFFFFFFFFFFFFFFF......................TTT",
+      "FFFFFFFFPPPPPPPPPFFPTPFFFFFFFFFFFFFFFFFFFFFFFFF......................TTT",
+      "HHH.....PPPPPPPPP..PPP......TTTT.......HHH...FTFFFF..................TTT",
+      "HHHH....PPPPPPPPPH..........TTTTT......HHHH..F..........................",
+      "HHHH....PPPPPPPPP...........TTTTT......H....TTTTTT......................",
+      "HHH.....PPPPPPPPP.............TTT...........TTTTTTTT....................",
+      "HHH.....PPPPPPPPP...........................TTTTTTTTT...................",
+      "HHH.....PPPPPPPPP..............................TTTTTTT..................",
+      "HHH.....PPPPPPPPP...............WWWWWWWWWWW.......TTTT..................",
+      "HHH...............WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWTTTT..................",
+      ".........WWWWWWWWWWWWWWWWWWWWWWW..........WWWWWWWWWWWWW.................",
+      "...WWWWWWWWWWWWWWWWFFFF..........................WWWWWWWWWWW............",
+      "WWWWWWWWW..........FFFF................................WWWWWWWWWW.......",
+      "WWWW........................................................WWWWWWWWWW..",
+      "................................................................WWWWWWWW",
+      ".....................................................................WWW",
+      "...............HHH.................................................FFFF.",
+      "....HH........HHHH..........................................FFFFFFFFFFFF",
+      "....HH.....HHHHHHH............................FFFF.........FFFFFFFFFFFFF",
+      "....HH.....HHHHHHH............................FFFF......FFFFFFFFFFFFFFFF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "bridge": {
+        "x": 13125,
+        "y": 2625
+      },
+      "arnhem": {
+        "x": 12625,
+        "y": 3375
+      },
+      "hospital": {
+        "x": 11375,
+        "y": 3625
+      },
+      "denbrink": {
+        "x": 11625,
+        "y": 4375
+      },
+      "oosterbeek": {
+        "x": 7875,
+        "y": 3875
+      },
+      "hartenstein": {
+        "x": 7375,
+        "y": 4125
+      },
+      "wolfheze": {
+        "x": 5125,
+        "y": 4625
+      },
+      "renkum": {
+        "x": 3125,
+        "y": 3875
+      },
+      "ginkel": {
+        "x": 375,
+        "y": 7875
+      },
+      "heveadorp": {
+        "x": 6375,
+        "y": 2875
+      },
+      "velp": {
+        "x": 17625,
+        "y": 4625
+      },
+      "s_bridge": {
+        "x": 13125,
+        "y": 1125
+      },
+      "s_edge": {
+        "x": 12125,
+        "y": 125
+      },
+      "e_edge": {
+        "x": 17875,
+        "y": 4625
+      },
+      "ne_edge": {
+        "x": 15125,
+        "y": 8875
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 4625
+      },
+      "nw_edge": {
+        "x": 375,
+        "y": 8875
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "renkum",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "renkum",
+        "to": "wolfheze",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "renkum",
+        "to": "oosterbeek",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wolfheze",
+        "to": "oosterbeek",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "oosterbeek",
+        "to": "hartenstein",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hartenstein",
+        "to": "wolfheze",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "oosterbeek",
+        "to": "heveadorp",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "oosterbeek",
+        "to": "hospital",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wolfheze",
+        "to": "denbrink",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "denbrink",
+        "to": "hospital",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hospital",
+        "to": "arnhem",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "arnhem",
+        "to": "bridge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bridge",
+        "to": "s_bridge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "s_bridge",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "arnhem",
+        "to": "velp",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "velp",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "denbrink",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "arnhem",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ginkel",
+        "to": "wolfheze",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ginkel",
+        "to": "nw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ginkel",
+        "to": "w_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 41,
+    "objectives": [
+      {
+        "id": "bridge",
+        "name": "アルンヘムの道路橋(北の端)",
+        "x": 13125,
+        "y": 2625,
+        "radiusM": 400,
+        "weight": 3,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "arnhem",
+        "name": "アルンヘムの町",
+        "x": 12625,
+        "y": 3375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "oosterbeek",
+        "name": "オーステルベーク",
+        "x": 7875,
+        "y": 3875,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "ginkel",
+        "name": "ヒンケルの荒れ地(第2降下地帯)",
+        "x": 375,
+        "y": 7875,
+        "radiusM": 800,
+        "weight": 1,
+        "initialHolder": "uk"
+      }
+    ],
+    "victory": {
+      "uk": {
+        "decisive": {
+          "required": [
+            "bridge",
+            "arnhem",
+            "oosterbeek"
+          ]
+        },
+        "limited": {
+          "required": [
+            "bridge",
+            "oosterbeek"
+          ]
+        },
+        "urgency": 0.7
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "bridge",
+            "oosterbeek"
+          ]
+        },
+        "limited": {
+          "required": [
+            "bridge"
+          ]
+        },
+        "urgency": 0.7
+      }
+    },
+    "commandPoints": {
+      "uk": 4,
+      "de": 4
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.15,
+      "minHoursBetweenChanges": 2,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast",
+        "fog",
+        "rain"
+      ]
+    },
+    "night": {
+      "turn": 14,
+      "hours": 11,
+      "everyTurns": 14
+    },
+    "reinforcements": [
+      {
+        "turn": 3,
+        "id": "de-graebner",
+        "side": "de",
+        "toe": "de-pzgr-bn-1944",
+        "x": 13125,
+        "y": 125,
+        "facing": 0,
+        "strength": 0.6,
+        "training": "veteran",
+        "name": "第9SS偵察大隊(グレーブナー)"
+      },
+      {
+        "turn": 2,
+        "id": "de-brinkmann",
+        "side": "de",
+        "toe": "de-pzgr-bn-1944",
+        "x": 17625,
+        "y": 3875,
+        "facing": 270,
+        "strength": 0.8,
+        "training": "veteran",
+        "name": "戦闘団ブリンクマン(第10SS偵察大隊)"
+      },
+      {
+        "turn": 3,
+        "id": "de-9ss-art",
+        "side": "de",
+        "toe": "de-art-regt-1944",
+        "x": 15125,
+        "y": 8625,
+        "facing": 225,
+        "strength": 0.7,
+        "name": "第9SS砲兵連隊"
+      },
+      {
+        "turn": 9,
+        "id": "uk-156para",
+        "side": "uk",
+        "toe": "uk-para-bn-1944",
+        "x": 375,
+        "y": 8375,
+        "facing": 90,
+        "strength": 0.7,
+        "training": "veteran",
+        "name": "第156空挺大隊"
+      },
+      {
+        "turn": 9,
+        "id": "uk-10para",
+        "side": "uk",
+        "toe": "uk-para-bn-1944",
+        "x": 875,
+        "y": 7625,
+        "facing": 90,
+        "strength": 0.7,
+        "training": "veteran",
+        "name": "第10空挺大隊"
+      },
+      {
+        "turn": 9,
+        "id": "uk-11para",
+        "side": "uk",
+        "toe": "uk-para-bn-1944",
+        "x": 125,
+        "y": 7625,
+        "facing": 90,
+        "strength": 0.7,
+        "training": "veteran",
+        "name": "第11空挺大隊"
+      },
+      {
+        "turn": 15,
+        "id": "de-stug280",
+        "side": "de",
+        "toe": "de-stug-brigade-1944",
+        "x": 17625,
+        "y": 4625,
+        "facing": 270,
+        "strength": 0.7,
+        "name": "第280突撃砲旅団"
+      },
+      {
+        "turn": 22,
+        "id": "de-knaust",
+        "side": "de",
+        "toe": "de-gr-bn-1944",
+        "x": 17625,
+        "y": 5625,
+        "facing": 270,
+        "strength": 0.7,
+        "name": "戦闘団クナウスト"
+      },
+      {
+        "turn": 17,
+        "id": "de-tiger",
+        "side": "de",
+        "toe": "de-tiger-abt-1943",
+        "x": 17625,
+        "y": 3625,
+        "facing": 270,
+        "strength": 0.3,
+        "name": "重戦車中隊(ティーガー)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "uk-2para",
+      "side": "uk",
+      "toe": "uk-para-bn-1944",
+      "x": 13125,
+      "y": 2875,
+      "facing": 180,
+      "formation": "deployed",
+      "strength": 0.8,
+      "training": "elite",
+      "entrenchment": 1,
+      "ammo": 0.7,
+      "name": "第2空挺大隊(フロスト)"
+    },
+    {
+      "id": "uk-bridge-mix",
+      "side": "uk",
+      "toe": "uk-para-bn-1944",
+      "x": 12625,
+      "y": 2875,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.35,
+      "training": "veteran",
+      "entrenchment": 1,
+      "ammo": 0.7,
+      "name": "橋の寄せ集め(第1空挺旅団司令部・工兵・第3大隊 C 中隊)"
+    },
+    {
+      "id": "uk-3para",
+      "side": "uk",
+      "toe": "uk-para-bn-1944",
+      "x": 10375,
+      "y": 3625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.7,
+      "training": "veteran",
+      "ammo": 0.7,
+      "name": "第3空挺大隊"
+    },
+    {
+      "id": "uk-1para",
+      "side": "uk",
+      "toe": "uk-para-bn-1944",
+      "x": 10125,
+      "y": 4875,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.7,
+      "training": "veteran",
+      "ammo": 0.7,
+      "name": "第1空挺大隊"
+    },
+    {
+      "id": "uk-kosb",
+      "side": "uk",
+      "toe": "uk-airlanding-bn-1944",
+      "x": 875,
+      "y": 7125,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.9,
+      "training": "veteran",
+      "name": "第7キングズ・オウン・スコティッシュ・ボーダラーズ大隊"
+    },
+    {
+      "id": "uk-border",
+      "side": "uk",
+      "toe": "uk-airlanding-bn-1944",
+      "x": 2625,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.9,
+      "training": "veteran",
+      "name": "第1ボーダー連隊大隊"
+    },
+    {
+      "id": "uk-staffs",
+      "side": "uk",
+      "toe": "uk-airlanding-bn-1944",
+      "x": 8375,
+      "y": 4125,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.9,
+      "training": "veteran",
+      "name": "第2サウス・スタッフォードシャー連隊大隊"
+    },
+    {
+      "id": "uk-recon",
+      "side": "uk",
+      "toe": "uk-ab-recon-sqn-1944",
+      "x": 5625,
+      "y": 5125,
+      "facing": 45,
+      "formation": "deployed",
+      "strength": 0.7,
+      "training": "veteran",
+      "name": "第1空挺偵察中隊"
+    },
+    {
+      "id": "uk-ltregt",
+      "side": "uk",
+      "toe": "uk-ab-lt-regt-1944",
+      "x": 7625,
+      "y": 3625,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.9,
+      "indirectAmmo": 0.6,
+      "name": "第1空挺軽砲兵連隊"
+    },
+    {
+      "id": "de-spindler-1",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 11875,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "entrenchment": 2,
+      "name": "戦闘団シュピンドラー(病院)"
+    },
+    {
+      "id": "de-spindler-2",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 11875,
+      "y": 4875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "entrenchment": 2,
+      "name": "戦闘団シュピンドラー(デン・ブリンク)"
+    },
+    {
+      "id": "de-moeller",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 11875,
+      "y": 3125,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.6,
+      "training": "veteran",
+      "entrenchment": 1,
+      "name": "第9SS工兵大隊(メーラー)"
+    },
+    {
+      "id": "de-harder",
+      "side": "de",
+      "toe": "de-gr-bn-1944",
+      "x": 11875,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.6,
+      "entrenchment": 1,
+      "name": "警報部隊(戦闘団ハルダー)"
+    },
+    {
+      "id": "de-flak-ground",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 12375,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.5,
+      "entrenchment": 1,
+      "name": "地上へ向けた高射砲(町の西)"
+    },
+    {
+      "id": "de-9ss-mortar",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 14125,
+      "y": 5875,
+      "facing": 250,
+      "formation": "deployed",
+      "strength": 0.4,
+      "name": "第9SS砲兵連隊の一部"
+    },
+    {
+      "id": "de-allworden",
+      "side": "de",
+      "toe": "de-pak-abt-1944",
+      "x": 12375,
+      "y": 5625,
+      "facing": 225,
+      "formation": "deployed",
+      "strength": 0.6,
+      "training": "veteran",
+      "name": "戦闘団フォン・アルヴェルデン(第9SS戦車駆逐大隊)"
+    },
+    {
+      "id": "de-krafft",
+      "side": "de",
+      "toe": "de-gr-bn-1944",
+      "x": 6625,
+      "y": 5125,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.7,
+      "name": "SS 訓練大隊クラフト"
+    },
+    {
+      "id": "de-bridge-flak",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 13875,
+      "y": 3125,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.3,
+      "name": "橋の高射砲"
+    },
+    {
+      "id": "de-tettau",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 125,
+      "y": 6375,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.55,
+      "training": "green",
+      "name": "戦闘団フォン・テッタウ"
+    }
+  ],
+  "depots": [
+    {
+      "id": "uk-dz",
+      "side": "uk",
+      "nodeId": "renkum",
+      "ammoT": 60,
+      "fuelT": 5,
+      "ammoPerDayT": 15,
+      "fuelPerDayT": 1
+    },
+    {
+      "id": "de-e",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 120,
+      "fuelT": 40,
+      "ammoPerDayT": 50,
+      "fuelPerDayT": 15
+    },
+    {
+      "id": "de-ne",
+      "side": "de",
+      "nodeId": "ne_edge",
+      "ammoT": 80,
+      "fuelT": 20,
+      "ammoPerDayT": 30,
+      "fuelPerDayT": 8
+    },
+    {
+      "id": "de-w",
+      "side": "de",
+      "nodeId": "w_edge",
+      "ammoT": 40,
+      "fuelT": 5,
+      "ammoPerDayT": 15,
+      "fuelPerDayT": 2
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "ほかの大隊は町の西で撃ち崩され、橋の北の端へ届かなかった。フロストの部隊は3日と3晩守ったが、21日の朝までに弾が尽きて降伏した。師団の残りはオーステルベークの円陣で25日まで守り、夜に川を渡って退いた。"
+  },
+  "formations": {
+    "uk-1ad": {
+      "name": "第1空挺師団",
+      "side": "uk",
+      "units": [
+        "uk-recon",
+        "uk-ltregt"
+      ]
+    },
+    "uk-1pb": {
+      "name": "第1空挺旅団",
+      "side": "uk",
+      "parent": "uk-1ad",
+      "units": [
+        "uk-2para",
+        "uk-bridge-mix",
+        "uk-3para",
+        "uk-1para"
+      ]
+    },
+    "uk-1alb": {
+      "name": "第1空輸旅団",
+      "side": "uk",
+      "parent": "uk-1ad",
+      "units": [
+        "uk-kosb",
+        "uk-border",
+        "uk-staffs"
+      ]
+    },
+    "uk-4pb": {
+      "name": "第4空挺旅団",
+      "side": "uk",
+      "parent": "uk-1ad",
+      "units": [
+        "uk-156para",
+        "uk-10para",
+        "uk-11para"
+      ]
+    },
+    "de-iiss": {
+      "name": "第2SS装甲軍団",
+      "side": "de",
+      "units": [
+        "de-krafft",
+        "de-bridge-flak",
+        "de-tettau",
+        "de-stug280",
+        "de-knaust",
+        "de-tiger"
+      ]
+    },
+    "de-9ss": {
+      "name": "第9SS装甲師団",
+      "side": "de",
+      "parent": "de-iiss",
+      "units": [
+        "de-spindler-1",
+        "de-spindler-2",
+        "de-moeller",
+        "de-harder",
+        "de-flak-ground",
+        "de-9ss-mortar",
+        "de-allworden",
+        "de-graebner",
+        "de-9ss-art"
+      ]
+    },
+    "de-10ss": {
+      "name": "第10SS装甲師団",
+      "side": "de",
+      "parent": "de-iiss",
+      "units": [
+        "de-brinkmann"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "urquhart",
+      "name": "ロイ・アーカート",
+      "side": "uk",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "少将",
+      "formationId": "uk-1ad",
+      "note": "第1空挺師団長。前線を見に出て、町の中で2日近く司令部に戻れなかった"
+    },
+    {
+      "id": "frost",
+      "name": "ジョン・フロスト",
+      "side": "uk",
+      "traits": [
+        "tenacious",
+        "inspiring"
+      ],
+      "rank": "中佐",
+      "unitId": "uk-2para",
+      "note": "第2空挺大隊長。橋の北の端を3日と3晩守った"
+    },
+    {
+      "id": "hackett",
+      "name": "ジョン・ハケット",
+      "side": "uk",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "准将",
+      "formationId": "uk-4pb",
+      "note": "第4空挺旅団長"
+    },
+    {
+      "id": "bittrich",
+      "name": "ヴィルヘルム・ビットリヒ",
+      "side": "de",
+      "traits": [
+        "methodical",
+        "observant"
+      ],
+      "formationId": "de-iiss",
+      "note": "第2SS装甲軍団長"
+    },
+    {
+      "id": "harzer",
+      "name": "ヴァルター・ハルツァー",
+      "side": "de",
+      "traits": [
+        "aggressive",
+        "methodical"
+      ],
+      "formationId": "de-9ss",
+      "note": "第9SS装甲師団長代理"
+    }
+  ]
+}

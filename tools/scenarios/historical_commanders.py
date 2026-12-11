@@ -240,6 +240,21 @@ SEELOW = [
     c("busse", "テオドール・ブッセ", "de", ["methodical", "tenacious"], formation="de-9a", note="第9軍司令官"),
     c("weidling", "ヘルムート・ヴァイトリング", "de", ["tenacious", "methodical"], formation="de-lvi", note="第56装甲軍団長。のちベルリンの防衛司令官として降伏した"),
 ]
+SCHMIDT = [
+    c("cota", "ノーマン・コータ", "us", ["aggressive", "inspiring"], rank="少将", formation="us-28id", note="第28歩兵師団長。オマハ・ビーチで部下を励まして内陸へ進ませた"),
+    c("waldenburg", "ジークフリート・フォン・ヴァルデンブルク", "de", ["methodical", "mobile"], formation="de-116", note="第116装甲師団長"),
+]
+REMAGEN = [
+    c("hoge", "ウィリアム・ホーグ", "us", ["aggressive", "mobile"], rank="准将", formation="us-ccb", note="第9機甲師団 B 戦闘団長。落ちていない橋を見て渡らせた"),
+    c("millikin", "ジョン・ミリキン", "us", ["cautious", "methodical"], rank="少将", formation="us-iii", note="第3軍団長。橋頭堡の広げ方が遅いとされ、17日に解任された"),
+]
+ARNHEM = [
+    c("urquhart", "ロイ・アーカート", "uk", ["tenacious", "inspiring"], rank="少将", formation="uk-1ad", note="第1空挺師団長。前線を見に出て、町の中で2日近く司令部に戻れなかった"),
+    c("frost", "ジョン・フロスト", "uk", ["tenacious", "inspiring"], rank="中佐", unit="uk-2para", note="第2空挺大隊長。橋の北の端を3日と3晩守った"),
+    c("hackett", "ジョン・ハケット", "uk", ["aggressive"], rank="准将", formation="uk-4pb", note="第4空挺旅団長"),
+    c("bittrich", "ヴィルヘルム・ビットリヒ", "de", ["methodical", "observant"], formation="de-iiss", note="第2SS装甲軍団長"),
+    c("harzer", "ヴァルター・ハルツァー", "de", ["aggressive", "methodical"], formation="de-9ss", note="第9SS装甲師団長代理"),
+]
 KORSUN = [
     c("stemmermann", "ヴィルヘルム・シュテンマーマン", "de", ["tenacious", "inspiring"], formation="de-stemmermann", note="包囲された集団の長。脱出の後衛とともに戦死した"),
     c("breith", "ヘルマン・ブライト", "de", ["aggressive", "mobile"], formation="de-iiipk", note="第3装甲軍団長。救援の攻撃を率いた"),
@@ -403,6 +418,9 @@ TABLE = {
     "kharkov-1943-03-11": KHARKOV43,
     "korsun-1944-02-16": KORSUN,
     "seelow-1945-04-16": SEELOW,
+    "schmidt-1944-11-02": SCHMIDT,
+    "remagen-1945-03-08": REMAGEN,
+    "arnhem-1944-09-18": ARNHEM,
     "dubno-1941-06-26": DUBNO,
     "sedan-1940-05-13": SEDAN,
     "gazala-1942-05-27": GAZALA,
