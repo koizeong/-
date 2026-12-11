@@ -416,6 +416,7 @@
     "de_panzergrenadier_regiment_1944": {
       "name": "装甲擲弾兵連隊(独1944)",
       "branch": "infantry",
+      "marchAs": "armor",
       "armorRatio": 0.2,
       "frontageM": 1500,
       "supply": {

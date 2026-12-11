@@ -71,7 +71,8 @@ export function toeSummary(toe: Toe, weapons: WeaponPack, branches: BranchPack, 
   const iAmmo = iMax > 0 ? toeIndirectAmmoPerMin(toe, weapons, 1) : 0;
   let antiAir = 0;
   for (const e of toe.elements) for (const ref of e.weapons) antiAir += e.count * ref.count * (weapons.weapons[ref.weapon]?.antiAir ?? 0);
-  const marchKmh = ((toe.speedMpm ?? branch.marchSpeedMpm) * 60) / 1000;
+  // 縦隊の速さ(自動車化の歩兵は marchAs の兵科=乗車の速さ)
+  const marchKmh = (((toe.marchAs ? branches.branches[toe.marchAs]?.marchSpeedMpm : undefined) ?? toe.speedMpm ?? branch.marchSpeedMpm) * 60) / 1000;
   return {
     hitPoints: toeHitPoints(toe),
     elementCount: toe.elements.reduce((s, e) => s + e.count, 0),
@@ -108,6 +109,7 @@ export interface DataIssue {
 export function checkToe(toe: Toe, weapons: WeaponPack, branches: BranchPack): DataIssue[] {
   const out: DataIssue[] = [];
   if (!branches.branches[toe.branch]) out.push({ level: "error", path: "branch", message: `兵科 "${toe.branch}" がありません` });
+  if (toe.marchAs && !branches.branches[toe.marchAs]) out.push({ level: "error", path: "marchAs", message: `縦隊の速さの兵科 "${toe.marchAs}" がありません` });
   let hasDirect = false;
   toe.elements.forEach((e, i) => {
     if (e.weapons.length === 0) out.push({ level: "warning", path: `elements.${i}.weapons`, message: `「${e.name}」は武器を持っていません(撃てない要素)` });

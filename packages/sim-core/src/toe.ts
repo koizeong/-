@@ -119,6 +119,11 @@ export const ToeSchema = z.object({
   naval: z.boolean().optional(),
   /** 移動の速さ(m/分)。兵科の行軍速度の代わりに使う(艦級で速さが違う艦艇など。省略は兵科の値) */
   speedMpm: z.number().positive().optional(),
+  /**
+   * 縦隊(行軍)のときだけ、この兵科の行軍速度で動く(自動車化・機械化の歩兵はトラック・半装軌車に乗って機甲と同じ速さ。
+   * 展開・戦闘移動は下車した足=speedMpm か自分の兵科の値のまま)。省略・兵科パックにない兵科は自分の兵科の値
+   */
+  marchAs: z.string().optional(),
   /** 対水上の電探の探知距離(m)。この距離までの艦艇は、夜・天候の視界によらず位置だけは分かる(省略は電探なし) */
   radarRangeM: z.number().positive().optional(),
   /**

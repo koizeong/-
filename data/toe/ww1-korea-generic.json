@@ -503,6 +503,7 @@
     "panzergrenadier_regiment": {
       "name": "装甲擲弾兵連隊(汎用・車両で移動)",
       "branch": "infantry",
+      "marchAs": "armor",
       "armorRatio": 0.2,
       "frontageM": 1500,
       "supply": {
@@ -990,6 +991,7 @@
     "mechanized_infantry_battalion": {
       "name": "機械化歩兵大隊(汎用・装甲擲弾兵/機甲歩兵)",
       "branch": "infantry",
+      "marchAs": "armor",
       "armorRatio": 0.2,
       "frontageM": 700,
       "supply": {

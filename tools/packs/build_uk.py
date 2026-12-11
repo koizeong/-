@@ -523,6 +523,7 @@ toe(
     "infantry_regiment",
     [el("旅団本部・通信", 1, 120, [("uk-smle", 90), ("uk-thompson", 10)], "旅団本部")] + [{**e, "count": e["count"] * 3, "group": "自動車化大隊", "groupCount": 3} for e in _mb],
     echelon="brigade",
+    motorized=True,
 )
 # 機甲旅団(1942年5月):機甲連隊3・自動車化大隊1・王立騎馬砲兵の連隊1(25ポンド砲 24)(中:検索の要約、Joslen)。機甲連隊は 1942年の機甲連隊の形
 _ar = P.T["uk-armd-regt-1942"]["elements"]

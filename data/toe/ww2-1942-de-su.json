@@ -64,6 +64,7 @@
     "de_motorized_infantry_regiment_1942": {
       "name": "狙撃兵連隊(装甲師団・独1942)",
       "branch": "infantry",
+      "marchAs": "armor",
       "armorRatio": 0.2,
       "frontageM": 1500,
       "supply": {

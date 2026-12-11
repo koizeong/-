@@ -2544,6 +2544,7 @@
           "group": "中隊"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "battalion",
         "modifiers": [
@@ -2560,8 +2561,8 @@
       "amphibious": false,
       "supply": {
         "ammoCapacityT": 119.26,
-        "fuelCapacityT": 0,
-        "fuelPerKmT": 0
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.15
       },
       "elements": [
         {
@@ -2657,9 +2658,12 @@
           "groupCount": 3
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "brigade",
-        "modifiers": []
+        "modifiers": [
+          "motorized"
+        ]
       },
       "trains": "motor"
     },

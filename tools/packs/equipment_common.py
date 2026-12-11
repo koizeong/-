@@ -251,19 +251,32 @@ class Pack:
         t = GEN_T[toe_id]
         return sum(e["count"] * r["count"] * GEN_W[r["weapon"]]["ammoPerMin"] for e in t["elements"] for r in e["weapons"] if not GEN_W[r["weapon"]]["indirect"])
 
-    def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None, amphibious=False, specialties=None):
-        """汎用の編制表(base)の兵科・正面幅・燃料を写し、弾薬の積載は直接射撃の弾薬の消費の比で合わせる(撃ち続けられる時間をそろえる)"""
+    def toe(self, tid, name, base, elements, echelon=None, modifiers=None, branch=None, attachable=None, amphibious=False, specialties=None, motorized=False):
+        """
+        汎用の編制表(base)の兵科・正面幅・燃料を写し、弾薬の積載は直接射撃の弾薬の消費の比で合わせる(撃ち続けられる時間をそろえる)。
+        縦隊の速さの兵科 marchAs も写す(機械化の歩兵=機甲の速さ)。motorized:トラックで動く歩兵(徒歩の base に、汎用の
+        装甲擲弾兵連隊・機械化歩兵大隊の燃料と縦隊の速さ=機甲を足し、記号は自動車化。燃料の値は汎用の仮置き)
+        """
         g = GEN_T[base]
         sup = dict(g["supply"])
+        if motorized:
+            m = GEN_T["panzergrenadier_regiment" if g["symbol"].get("echelon") != "battalion" else "mechanized_infantry_battalion"]
+            sup["fuelCapacityT"] = m["supply"]["fuelCapacityT"]
+            sup["fuelPerKmT"] = m["supply"]["fuelPerKmT"]
         gr = self.generic_ammo_rate(base)
         if gr > 0:
             sup["ammoCapacityT"] = round(sup["ammoCapacityT"] * self.ammo_rate(elements) / gr, 2)
         t = {"name": name, "branch": branch or g["branch"], "armorRatio": g["armorRatio"], "frontageM": g["frontageM"], "amphibious": amphibious, "supply": sup, "elements": elements}
+        march_as = "armor" if motorized else g.get("marchAs")
+        if march_as:
+            t["marchAs"] = march_as
         sym = dict(g.get("symbol") or {})
         if echelon:
             sym["echelon"] = echelon
         if modifiers is not None:
             sym["modifiers"] = modifiers
+        elif motorized:
+            sym["modifiers"] = ["motorized"]
         t["symbol"] = sym
         if attachable is not None:
             t["attachable"] = attachable

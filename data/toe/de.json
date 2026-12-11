@@ -181,8 +181,8 @@
       "amphibious": false,
       "supply": {
         "ammoCapacityT": 128.23,
-        "fuelCapacityT": 0,
-        "fuelPerKmT": 0
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.15
       },
       "elements": [
         {
@@ -370,10 +370,14 @@
           "group": "連隊本部"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "regiment",
-        "modifiers": []
-      }
+        "modifiers": [
+          "motorized"
+        ]
+      },
+      "trains": "motor"
     },
     "de-ir-gd-1940": {
       "name": "グロースドイッチュラント歩兵連隊(自動車化・4個大隊・独1940)",
@@ -383,8 +387,8 @@
       "amphibious": false,
       "supply": {
         "ammoCapacityT": 169.69,
-        "fuelCapacityT": 0,
-        "fuelPerKmT": 0
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.15
       },
       "elements": [
         {
@@ -547,10 +551,14 @@
           "group": "第IV(重)大隊"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "regiment",
-        "modifiers": []
-      }
+        "modifiers": [
+          "motorized"
+        ]
+      },
+      "trains": "motor"
     },
     "de-krad-bn-1940": {
       "name": "オートバイ狙撃兵大隊(独1940〜41)",
@@ -560,8 +568,8 @@
       "amphibious": false,
       "supply": {
         "ammoCapacityT": 44.86,
-        "fuelCapacityT": 0,
-        "fuelPerKmT": 0
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
       },
       "elements": [
         {
@@ -674,10 +682,14 @@
           "group": "大隊"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "battalion",
-        "modifiers": []
-      }
+        "modifiers": [
+          "motorized"
+        ]
+      },
+      "trains": "motor"
     },
     "de-gr-1944": {
       "name": "擲弾兵連隊(独1944・44年型歩兵師団)",
@@ -1622,6 +1634,7 @@
           "group": "中隊"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "battalion",
         "modifiers": [
@@ -3006,6 +3019,7 @@
           "group": "連隊直轄"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "regiment",
         "modifiers": [
@@ -3270,6 +3284,7 @@
           "group": "連隊直轄"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "regiment",
         "modifiers": [
@@ -3509,6 +3524,7 @@
           "group": "連隊直轄"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "regiment",
         "modifiers": [
@@ -4718,6 +4734,7 @@
           "group": "連隊本部"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "regiment",
         "modifiers": [

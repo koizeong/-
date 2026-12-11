@@ -790,6 +790,7 @@
           "group": "直轄"
         }
       ],
+      "marchAs": "armor",
       "symbol": {
         "echelon": "battalion",
         "modifiers": [

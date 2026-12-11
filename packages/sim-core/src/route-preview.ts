@@ -17,6 +17,13 @@ import { trainingOf } from "./training.js";
 import { groundSpeedMultiplier } from "./weather.js";
 import type { MoveMode, Unit } from "./unit.js";
 
+/** 移動の基本の速さ(m/分)。縦隊で編制表に marchAs があればその兵科の行軍速度、なければ編制表の速さか自分の兵科の行軍速度 */
+export function baseMarchMpm(u: Unit, ctx: SimContext): number {
+  const toe = ctx.toes.toes[u.toe]!;
+  const mounted = u.moveMode === "march" && toe.marchAs ? ctx.branches.branches[toe.marchAs]?.marchSpeedMpm : undefined;
+  return mounted ?? toe.speedMpm ?? ctx.branches.branches[u.branch]!.marchSpeedMpm;
+}
+
 /**
  * 移動速度(m/秒)。行軍で道路の区間を進むときは道路の倍率、それ以外は今いるセルの地形の倍率。
  * ターンの解決と経路のプレビューで同じ式を使う(phase は ctx.phase)
@@ -50,8 +57,9 @@ export function moveSpeedMps(u: Unit, toward: RoutePoint, ctx: SimContext): numb
   const pinned = u.airPinnedSec ? (ctx.rules.airOps?.effects.pin?.speedMultiplier ?? 1) : 1;
   // 展開したまま動く隊形ごとの速さ(ナポレオン戦争の横隊は遅く、縦隊・散兵は速い)
   const formationK = u.moveMode === "combat" ? stanceOf(u, ctx.rules).moveSpeedMultiplier : 1;
-  // 編制表の速さ(第一次大戦の戦車など、兵科の行軍速度より遅い車両)があればそれを使う
-  return ((toe.speedMpm ?? branch.marchSpeedMpm) / 60) * modeRatio * formationK * ground * infiltration * routed * soil * pinned * crowdingSpeed(u, ctx) * fatigueSpeedMultiplier(u, ctx) * commanderEffect(u, "speed", ctx);
+  // 編制表の速さ(第一次大戦の戦車など、兵科の行軍速度より遅い車両)があればそれを使う。
+  // 縦隊の自動車化・機械化の歩兵は乗車して、編制表の marchAs の兵科(機甲)の行軍速度で動く
+  return (baseMarchMpm(u, ctx) / 60) * modeRatio * formationK * ground * infiltration * routed * soil * pinned * crowdingSpeed(u, ctx) * fatigueSpeedMultiplier(u, ctx) * commanderEffect(u, "speed", ctx);
 }
 
 /** 経路の上の1点(道のりは出発点からの距離 m、時刻は今のターンの始めからの秒) */

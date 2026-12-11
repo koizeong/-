@@ -237,6 +237,7 @@ toe(
         el("歩兵砲中隊(自動車化)", 1, 180, [("de-kar98k", 130), ("de-leig18", 6), ("de-sig33", 2), ("de-truck", 20)], "連隊直轄"),
         el("対戦車中隊(自動車化)", 1, 170, [("de-kar98k", 120), ("de-mg34", 4), ("de-pak36", 12), ("de-truck", 15)], "連隊直轄"),
     ],
+    motorized=True,
 )
 # GD 歩兵連隊(1940年5月):自動車化の歩兵連隊に第4(重)大隊=歩兵砲・対戦車・工兵・突撃砲の中隊を加えた大きな連隊(中:Wikipedia
 # 「Panzergrenadier Division Großdeutschland」の要約。セダンの渡河で戦った)。de-ir-1939 の3個大隊を自動車化し、第4大隊を足した仮置き。
@@ -253,6 +254,7 @@ toe(
         el("対戦車中隊", 1, 170, [("de-kar98k", 120), ("de-mg34", 4), ("de-pak36", 12), ("de-truck", 15)], "第IV(重)大隊"),
         el("工兵中隊", 1, 170, [("de-kar98k", 140), ("de-mp40", 10), ("de-mg34", 9), ("de-flammenwerfer41", 6), ("de-truck", 15)], "第IV(重)大隊", engineer=True),
     ],
+    motorized=True,
 )
 # オートバイ狙撃兵大隊(1940〜41年の装甲師団の狙撃兵旅団):オートバイ狙撃兵中隊3・機関銃中隊・重中隊(中:Schützen 旅団の
 # 要約=「2個狙撃兵連隊と別のオートバイ狙撃兵大隊」)。約1,000人という見立て。前は装甲車中隊(de-recon-coy・54人)で代えていた。
@@ -267,6 +269,7 @@ toe(
         el("機関銃中隊", 1, 180, [("de-kar98k", 140), ("de-mp40", 8), ("de-mg34s", 8), ("de-grw34", 6)], "大隊"),
         el("重中隊(歩兵砲・対戦車・工兵)", 1, 150, [("de-kar98k", 110), ("de-leig18", 2), ("de-pak36", 3), ("de-truck", 15)], "大隊"),
     ],
+    motorized=True,
 )
 
 # 1944年の擲弾兵連隊(44年型歩兵師団、2個大隊。中)。擲弾兵中隊は KStN 131n(1944年5月):3個小隊、各分隊に機関銃1、
@@ -916,7 +919,8 @@ toe(
 # 連隊本部の乗馬小隊・自転車小隊は1944年の KStN を確かめられないので書いていない(TODO(要裏取り):Tessin『Verbände und Truppen』第15巻の KStN)
 for _t in ["de-ir-1918", "de-ir-1939", "de-ir-1942", "de-gr-1944", "de-vgr-1944", "de-gr-bn-1944", "de-vgr-bn-1944", "de-ir-bn-1939"]:
     P.support(_t, trains="horse")
-for _t in ["de-pzgr-bn-1944", "de-pzgr-regt-1943", "de-pzgr-regt-1944", "de-pzgr-regt-1944-spw", "de-schuetzen-regt-1942"]:
+# 1940〜41年の自動車化の狙撃兵連隊・GD・オートバイ狙撃兵大隊もトラック(上の編制表の自動車化の中隊)
+for _t in ["de-pzgr-bn-1944", "de-pzgr-regt-1943", "de-pzgr-regt-1944", "de-pzgr-regt-1944-spw", "de-schuetzen-regt-1942", "de-sr-1940", "de-ir-gd-1940", "de-krad-bn-1940"]:
     P.support(_t, trains="motor")
 
 # 連隊の中の工兵小隊・乗馬(自転車)小隊(ユーザー判断 2026-12、docs/research/divisional-troops.md の1)。
