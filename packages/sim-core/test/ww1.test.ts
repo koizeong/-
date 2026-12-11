@@ -86,4 +86,11 @@ describe("第一次大戦のルールパック", () => {
     const r = resolveTurn(s, [], sc.value.ctx);
     expect(r.state.turn).toBe(2);
   });
+  it("ベローの森は第一次大戦のルールで読み込み、1ターン解ける", () => {
+    const sc = buildScenario(loadScenarioJson("belleau-wood-1918-06-06"), loadPacks());
+    if (!sc.ok) throw new Error(sc.errors.join("\n"));
+    expect(sc.value.ctx.rules.id).toBe("ww1");
+    const r = resolveTurn(sc.value.start(1), [], sc.value.ctx);
+    expect(r.state.turn).toBe(2);
+  });
 });

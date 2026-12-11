@@ -1,0 +1,436 @@
+{
+  "id": "belleau-wood-1918-06-06",
+  "name": "ベローの森の戦い 1918年6月6日(v0・概略図)",
+  "description": "パリへの道で止まった独軍の突出部へ、米第4海兵旅団が反撃に出た最初の日。夜明けに西の142高地、夕方にブーレシュ村とベローの森を攻める。麦畑を越えて機関銃の待つ森へ入れるか。",
+  "notes": "v0。森と142高地のほかの高地・森は概略の自動生成で、史実の地形ではない。地図は座標が確かめられた3つの村と、概略の輪郭の森・高地。部隊は国ごとの実数の編制表(定数)、海兵連隊は陸軍の1918年の歩兵連隊で代えた。独軍の部隊・戦力・砲の数・逆襲の大きさは仮置き。根拠は docs/research/belleau-wood-1918-06.md。作り直しは tools/scenarios/build_belleau_wood_1918_06_06.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "fr"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "fr"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 4,
+    "startDate": "1918-06-06"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill"
+    },
+    "rows": [
+      "...FFFFFFFF.............................",
+      "....FFFFFFF.HH..........................",
+      ".....FFHHHHHHHH........FFF..............",
+      ".....HHHHHHHHHHH.......FFF..............",
+      "......HHHHHHHHHHH.......FF..............",
+      "......FFFF..............................",
+      ".......FFF..............................",
+      ".......FFF..............................",
+      "........F...............................",
+      ".......FFF..............................",
+      ".......FFF.............HHH..............",
+      ".......FFF.............HHH..............",
+      ".....................T.HHH..............",
+      "........................................",
+      "................................HHHHH...",
+      "...................FFFFF........HHHHH...",
+      "...................FFFFF........HHHH....",
+      "...................FFFFF.......HHHH.....",
+      ".........HHH.......FFFFF.......HHH......",
+      ".........HHH.......FFFFF.......HHH......",
+      ".........HHH.......FFFFF.......HHH......",
+      ".........................T......H.......",
+      "FF......................................",
+      "FF...................FF.................",
+      "................T....FF.................",
+      "..........................FFFFFFFF......",
+      "................HHHH...HHHFFFFFFFFF.....",
+      "....F..........HHHHH...HHHFFFFFFFFFF....",
+      "....F..........HHHHHHHHHHHFFFFFFFFFF....",
+      "..................HHHHHHHH....FFFF......",
+      "........................................",
+      "........................................",
+      "........................................",
+      "........................................",
+      "........................................",
+      "........................................"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "lucy": {
+        "x": 4125,
+        "y": 2875
+      },
+      "bouresches": {
+        "x": 6375,
+        "y": 3625
+      },
+      "belleau": {
+        "x": 5375,
+        "y": 5875
+      },
+      "s_edge": {
+        "x": 4125,
+        "y": 125
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 4125
+      },
+      "n_edge": {
+        "x": 5375,
+        "y": 8875
+      },
+      "e_edge": {
+        "x": 9875,
+        "y": 3625
+      }
+    },
+    "edges": [
+      {
+        "from": "s_edge",
+        "to": "lucy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "w_edge",
+        "to": "lucy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "lucy",
+        "to": "bouresches",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bouresches",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bouresches",
+        "to": "belleau",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "belleau",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 18,
+    "objectives": [
+      {
+        "id": "hill142",
+        "name": "142高地",
+        "x": 2625,
+        "y": 4125,
+        "radiusM": 400,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "bouresches",
+        "name": "ブーレシュ",
+        "x": 6375,
+        "y": 3625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "wood",
+        "name": "ベローの森",
+        "x": 5375,
+        "y": 4625,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "de"
+      },
+      {
+        "id": "lucy",
+        "name": "リュシー=ル=ボカージュ",
+        "x": 4125,
+        "y": 2875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "us": {
+        "decisive": {
+          "required": [
+            "hill142",
+            "bouresches",
+            "wood"
+          ]
+        },
+        "limited": {
+          "required": [
+            "hill142",
+            "bouresches"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "wood",
+            "bouresches",
+            "hill142"
+          ]
+        },
+        "limited": {
+          "required": [
+            "wood",
+            "bouresches"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 3,
+      "de": 3
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "reinforcements": [
+      {
+        "turn": 4,
+        "id": "de-cntr-a",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 2875,
+        "y": 8875,
+        "facing": 180,
+        "strength": 0.5,
+        "name": "逆襲部隊(朝)"
+      },
+      {
+        "turn": 12,
+        "id": "de-cntr-b",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 9875,
+        "y": 3625,
+        "facing": 270,
+        "strength": 0.5,
+        "name": "逆襲部隊(夕)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-5-mar",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 2625,
+      "y": 2875,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第5海兵連隊"
+    },
+    {
+      "id": "us-6-mar",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 5375,
+      "y": 2375,
+      "facing": 45,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第6海兵連隊"
+    },
+    {
+      "id": "us-2-fa-a",
+      "side": "us",
+      "toe": "fr-art-grp-75",
+      "x": 2625,
+      "y": 125,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2野砲旅団 甲"
+    },
+    {
+      "id": "us-2-fa-b",
+      "side": "us",
+      "toe": "fr-art-grp-75",
+      "x": 5625,
+      "y": 125,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2野砲旅団 乙"
+    },
+    {
+      "id": "de-237-wood",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 5375,
+      "y": 4625,
+      "facing": 200,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "strength": 0.6,
+      "name": "森の守備隊"
+    },
+    {
+      "id": "de-hill142",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 2625,
+      "y": 4375,
+      "facing": 180,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "strength": 0.4,
+      "name": "142高地の守備隊"
+    },
+    {
+      "id": "de-bouresches",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6375,
+      "y": 3625,
+      "facing": 200,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "strength": 0.3,
+      "name": "ブーレシュの守備隊"
+    },
+    {
+      "id": "de-art-a",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 4375,
+      "y": 8375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "砲兵(西)"
+    },
+    {
+      "id": "de-art-b",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 6875,
+      "y": 8375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "砲兵(東)"
+    },
+    {
+      "id": "us-2id-div-eng",
+      "side": "us",
+      "toe": "us-eng-regt-1918",
+      "x": 3625.0,
+      "y": 375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2師団 工兵連隊"
+    },
+    {
+      "id": "us-2id-div-rec",
+      "side": "us",
+      "toe": "us-mtd-recon-1918",
+      "x": 4625.0,
+      "y": 375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2師団 師団の騎乗偵察隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-s",
+      "side": "us",
+      "nodeId": "s_edge",
+      "ammoT": 200,
+      "fuelT": 20
+    },
+    {
+      "id": "de-n",
+      "side": "de",
+      "nodeId": "n_edge",
+      "ammoT": 200,
+      "fuelT": 20
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "第5海兵連隊第1大隊が夜明けに142高地を取り、逆襲をしのいだ。夕方、第96中隊がブーレシュを取ったが、森への攻撃は機関銃に止められた。海兵隊はこの日 1,087 名を失い、森を取り切ったのは6月26日だった。"
+  },
+  "formations": {
+    "us-2id": {
+      "name": "第2師団",
+      "side": "us",
+      "units": [
+        "us-2-fa-a",
+        "us-2-fa-b",
+        "us-2id-div-eng",
+        "us-2id-div-rec"
+      ]
+    },
+    "us-4mb": {
+      "name": "第4海兵旅団",
+      "side": "us",
+      "parent": "us-2id",
+      "units": [
+        "us-5-mar",
+        "us-6-mar"
+      ]
+    },
+    "de-front": {
+      "name": "独軍(第237師団ほか)",
+      "side": "de",
+      "units": [
+        "de-237-wood",
+        "de-hill142",
+        "de-bouresches",
+        "de-art-a",
+        "de-art-b",
+        "de-cntr-a",
+        "de-cntr-b"
+      ]
+    }
+  }
+}
