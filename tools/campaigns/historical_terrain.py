@@ -128,6 +128,21 @@ TERRAIN = {
         "zaporozhye": [river("ドニエプル川", big=True, at=0.8)],
         "dnepropetrovsk": [river("ドニエプル川", big=True, at=0.8)],
     },
+    "meuse-argonne-1918": {
+        # モンフォコンの丘、クリームヒルト陣地のロマーニュ・キュネルの高地(コート・ダム・マリー)、アルゴンヌの森とエール川、ムーズ川
+        "montfaucon": [heights("モンフォコンの丘", at=0.6)],
+        "romagne": [heights("コート・ダム・マリー", at=0.6)],
+        "cunel": [heights("キュネルの高地", at=0.6), forest("ボワ・ド・ラ・ペルティエ")],
+        "argonne": [forest("アルゴンヌの森")],
+        "grandpre": [forest("アルゴンヌの森"), river("エール川", at=0.4)],
+        "varennes": [river("エール川", at=0.5)],
+        "exermont": [river("エール川", at=0.3)],
+        "barricourt": [heights("バリクールの高地", at=0.6)],
+        "dun": [river("ムーズ川", big=True, at=0.5)],
+        "stenay": [river("ムーズ川", big=True, at=0.5)],
+        "meuseheights": [river("ムーズ川", big=True, at=0.2), ridge("ムーズ高地", at=0.65)],
+        "sedan": [river("ムーズ川", big=True, at=0.5), city("セダン", at=0.7)],
+    },
     "michael-1918": {
         # ソンム川・クロザ運河の線とアンクル川。1916年の戦場の砲弾穴は地形の傾向では表せない
         "peronne": [river("ソンム川", big=True, at=0.5), city("ペロンヌ", at=0.7)],

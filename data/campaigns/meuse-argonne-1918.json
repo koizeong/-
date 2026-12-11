@@ -1,0 +1,1424 @@
+{
+  "id": "meuse-argonne-1918",
+  "name": "ムーズ=アルゴンヌ攻勢(1918年9〜11月)",
+  "description": "米第1軍がアルゴンヌの森とムーズ川の間を北へ攻める。モンフォコンの丘、ロマーニュとキュネルのクリームヒルト陣地、そしてセダンの鉄道へ。経験のない大きな師団で、4年かけて築いた独の陣地を破れるか。第一次大戦のルール(深い掩蔽壕・遅く故障する戦車)。1段階は4日、12段階。v0・概略図(師団の名・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/meuse-argonne-1918.md。作り直しは tools/campaigns/build_meuse_argonne_1918.py。米の師団は歩兵連隊2つ、独の師団は1つ。戦術の戦闘は生成器の編成「1918年の西部戦線」(ルールパック ww1)。独の第1の陣地・クリームヒルト陣地・ムーズ高地は塹壕線",
+  "era": "1918-west",
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    },
+    {
+      "id": "al",
+      "name": "米仏軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1918-09-26",
+    "daysPerStage": 4,
+    "stages": 12
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "fog"
+    },
+    {
+      "stage": 2,
+      "weather": "overcast"
+    },
+    {
+      "stage": 3,
+      "weather": "rain"
+    },
+    {
+      "stage": 6,
+      "weather": "overcast"
+    },
+    {
+      "stage": 7,
+      "weather": "rain"
+    },
+    {
+      "stage": 10,
+      "weather": "overcast"
+    }
+  ],
+  "regions": {
+    "stemenehould": {
+      "name": "サント=ムヌー(仏第4軍の後方)",
+      "x": 7.3,
+      "y": -1.1,
+      "biome": "western-farmland",
+      "supply": "al"
+    },
+    "clermont": {
+      "name": "クレルモン=アン=アルゴンヌ(米第1軍の後方)",
+      "x": 19.7,
+      "y": 1.1,
+      "biome": "western-farmland",
+      "supply": "al"
+    },
+    "verdun": {
+      "name": "ヴェルダン",
+      "x": 42.3,
+      "y": 6.7,
+      "biome": "western-farmland",
+      "supply": "al",
+      "fortified": {
+        "works": "trench",
+        "side": "al"
+      }
+    },
+    "lachalade": {
+      "name": "ラ・シャラード(第1軍団)",
+      "x": 11.7,
+      "y": 7.8,
+      "biome": "ardennes-winter"
+    },
+    "avocourt": {
+      "name": "アヴォクール(第5軍団)",
+      "x": 24.8,
+      "y": 11.1,
+      "biome": "western-farmland"
+    },
+    "mortomme": {
+      "name": "モール=トム(第3軍団)",
+      "x": 32.1,
+      "y": 13.3,
+      "biome": "western-farmland"
+    },
+    "argonne": {
+      "name": "アルゴンヌの森",
+      "x": 10.2,
+      "y": 16.6,
+      "biome": "ardennes-winter",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "forest",
+          "name": "アルゴンヌの森"
+        }
+      ]
+    },
+    "varennes": {
+      "name": "ヴァレンヌ(エール川)",
+      "x": 16.8,
+      "y": 13.9,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "エール川"
+        }
+      ]
+    },
+    "montfaucon": {
+      "name": "モンフォコン",
+      "x": 24.5,
+      "y": 19.3,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "name": "モンフォコンの丘"
+        }
+      ]
+    },
+    "brieulles": {
+      "name": "ブリュール=シュル=ムーズ",
+      "x": 28.5,
+      "y": 25.5,
+      "biome": "western-farmland"
+    },
+    "meuseheights": {
+      "name": "ムーズ高地(東岸)",
+      "x": 36.5,
+      "y": 22.2,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.2,
+          "name": "ムーズ川"
+        },
+        {
+          "kind": "ridge",
+          "at": 0.65,
+          "name": "ムーズ高地"
+        }
+      ]
+    },
+    "exermont": {
+      "name": "エグゼルモン",
+      "x": 16.1,
+      "y": 21.1,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.3,
+          "name": "エール川"
+        }
+      ]
+    },
+    "grandpre": {
+      "name": "グランプレ(エール川)",
+      "x": 5.1,
+      "y": 26.6,
+      "biome": "ardennes-winter",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "forest",
+          "name": "アルゴンヌの森"
+        },
+        {
+          "kind": "river",
+          "at": 0.4,
+          "name": "エール川"
+        }
+      ]
+    },
+    "romagne": {
+      "name": "ロマーニュ(コート・ダム・マリー)",
+      "x": 20.4,
+      "y": 25.5,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "name": "コート・ダム・マリー"
+        }
+      ]
+    },
+    "cunel": {
+      "name": "キュネル",
+      "x": 23.4,
+      "y": 26.1,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "name": "キュネルの高地"
+        },
+        {
+          "kind": "forest",
+          "name": "ボワ・ド・ラ・ペルティエ"
+        }
+      ]
+    },
+    "landres": {
+      "name": "ランドル=エ=サン=ジョルジュ",
+      "x": 14.6,
+      "y": 28.9,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      }
+    },
+    "barricourt": {
+      "name": "バリクールの高地",
+      "x": 18.2,
+      "y": 35.5,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "name": "バリクールの高地"
+        }
+      ]
+    },
+    "buzancy": {
+      "name": "ビュザンシー",
+      "x": 11.0,
+      "y": 36.6,
+      "biome": "western-farmland"
+    },
+    "dun": {
+      "name": "デュン=シュル=ムーズ",
+      "x": 27.7,
+      "y": 31.6,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "ムーズ川"
+        }
+      ]
+    },
+    "beaumont": {
+      "name": "ボーモン=アン=アルゴンヌ",
+      "x": 18.2,
+      "y": 46.6,
+      "biome": "western-farmland"
+    },
+    "stenay": {
+      "name": "ステネ(ムーズ川)",
+      "x": 28.5,
+      "y": 43.3,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "ムーズ川"
+        }
+      ]
+    },
+    "sedan": {
+      "name": "セダン(鉄道の要)",
+      "x": 10.2,
+      "y": 66.6,
+      "biome": "western-farmland",
+      "supply": "de",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "ムーズ川"
+        },
+        {
+          "kind": "city",
+          "at": 0.7,
+          "name": "セダン"
+        }
+      ]
+    },
+    "montmedy": {
+      "name": "モンメディ",
+      "x": 41.6,
+      "y": 46.6,
+      "biome": "western-farmland",
+      "supply": "de"
+    }
+  },
+  "links": [
+    {
+      "a": "stemenehould",
+      "b": "clermont",
+      "kind": "rail"
+    },
+    {
+      "a": "clermont",
+      "b": "verdun",
+      "kind": "rail"
+    },
+    {
+      "a": "stemenehould",
+      "b": "lachalade",
+      "kind": "road"
+    },
+    {
+      "a": "clermont",
+      "b": "lachalade",
+      "kind": "road"
+    },
+    {
+      "a": "clermont",
+      "b": "avocourt",
+      "kind": "road"
+    },
+    {
+      "a": "verdun",
+      "b": "mortomme",
+      "kind": "road"
+    },
+    {
+      "a": "verdun",
+      "b": "meuseheights",
+      "kind": "road"
+    },
+    {
+      "a": "lachalade",
+      "b": "avocourt",
+      "kind": "road"
+    },
+    {
+      "a": "avocourt",
+      "b": "mortomme",
+      "kind": "road"
+    },
+    {
+      "a": "lachalade",
+      "b": "argonne",
+      "kind": "road"
+    },
+    {
+      "a": "lachalade",
+      "b": "varennes",
+      "kind": "road"
+    },
+    {
+      "a": "avocourt",
+      "b": "varennes",
+      "kind": "road"
+    },
+    {
+      "a": "avocourt",
+      "b": "montfaucon",
+      "kind": "road"
+    },
+    {
+      "a": "mortomme",
+      "b": "montfaucon",
+      "kind": "road"
+    },
+    {
+      "a": "mortomme",
+      "b": "brieulles",
+      "kind": "road"
+    },
+    {
+      "a": "argonne",
+      "b": "varennes",
+      "kind": "road"
+    },
+    {
+      "a": "varennes",
+      "b": "montfaucon",
+      "kind": "road"
+    },
+    {
+      "a": "montfaucon",
+      "b": "brieulles",
+      "kind": "road"
+    },
+    {
+      "a": "brieulles",
+      "b": "meuseheights",
+      "kind": "road"
+    },
+    {
+      "a": "argonne",
+      "b": "grandpre",
+      "kind": "road"
+    },
+    {
+      "a": "varennes",
+      "b": "exermont",
+      "kind": "road"
+    },
+    {
+      "a": "exermont",
+      "b": "romagne",
+      "kind": "road"
+    },
+    {
+      "a": "exermont",
+      "b": "landres",
+      "kind": "road"
+    },
+    {
+      "a": "montfaucon",
+      "b": "romagne",
+      "kind": "road"
+    },
+    {
+      "a": "montfaucon",
+      "b": "cunel",
+      "kind": "road"
+    },
+    {
+      "a": "brieulles",
+      "b": "cunel",
+      "kind": "road"
+    },
+    {
+      "a": "brieulles",
+      "b": "dun",
+      "kind": "road"
+    },
+    {
+      "a": "meuseheights",
+      "b": "dun",
+      "kind": "road"
+    },
+    {
+      "a": "grandpre",
+      "b": "landres",
+      "kind": "road"
+    },
+    {
+      "a": "landres",
+      "b": "romagne",
+      "kind": "road"
+    },
+    {
+      "a": "romagne",
+      "b": "cunel",
+      "kind": "road"
+    },
+    {
+      "a": "grandpre",
+      "b": "buzancy",
+      "kind": "road"
+    },
+    {
+      "a": "landres",
+      "b": "buzancy",
+      "kind": "road"
+    },
+    {
+      "a": "landres",
+      "b": "barricourt",
+      "kind": "road"
+    },
+    {
+      "a": "romagne",
+      "b": "barricourt",
+      "kind": "road"
+    },
+    {
+      "a": "cunel",
+      "b": "dun",
+      "kind": "road"
+    },
+    {
+      "a": "barricourt",
+      "b": "buzancy",
+      "kind": "road"
+    },
+    {
+      "a": "barricourt",
+      "b": "dun",
+      "kind": "road"
+    },
+    {
+      "a": "barricourt",
+      "b": "beaumont",
+      "kind": "road"
+    },
+    {
+      "a": "buzancy",
+      "b": "beaumont",
+      "kind": "road"
+    },
+    {
+      "a": "dun",
+      "b": "stenay",
+      "kind": "road"
+    },
+    {
+      "a": "beaumont",
+      "b": "stenay",
+      "kind": "road"
+    },
+    {
+      "a": "beaumont",
+      "b": "sedan",
+      "kind": "rail"
+    },
+    {
+      "a": "stenay",
+      "b": "montmedy",
+      "kind": "rail"
+    },
+    {
+      "a": "stenay",
+      "b": "sedan",
+      "kind": "rail"
+    },
+    {
+      "a": "meuseheights",
+      "b": "montmedy",
+      "kind": "road"
+    },
+    {
+      "a": "sedan",
+      "b": "montmedy",
+      "kind": "rail"
+    },
+    {
+      "a": "buzancy",
+      "b": "sedan",
+      "kind": "road"
+    }
+  ],
+  "control": {
+    "stemenehould": "al",
+    "clermont": "al",
+    "verdun": "al",
+    "lachalade": "al",
+    "avocourt": "al",
+    "mortomme": "al",
+    "argonne": "de",
+    "varennes": "de",
+    "montfaucon": "de",
+    "brieulles": "de",
+    "meuseheights": "de",
+    "exermont": "de",
+    "grandpre": "de",
+    "romagne": "de",
+    "cunel": "de",
+    "landres": "de",
+    "barricourt": "de",
+    "buzancy": "de",
+    "dun": "de",
+    "beaumont": "de",
+    "stenay": "de",
+    "sedan": "de",
+    "montmedy": "de"
+  },
+  "formations": [
+    {
+      "id": "us-77d",
+      "side": "al",
+      "name": "第77師団",
+      "region": "lachalade",
+      "units": [
+        {
+          "id": "us-77d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-77d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-77d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-28d",
+      "side": "al",
+      "name": "第28師団",
+      "region": "lachalade",
+      "units": [
+        {
+          "id": "us-28d-1",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "us-28d-2",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "us-28d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "us-35d",
+      "side": "al",
+      "name": "第35師団",
+      "region": "avocourt",
+      "units": [
+        {
+          "id": "us-35d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-35d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-35d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-91d",
+      "side": "al",
+      "name": "第91師団",
+      "region": "avocourt",
+      "units": [
+        {
+          "id": "us-91d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-91d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-91d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-37d",
+      "side": "al",
+      "name": "第37師団",
+      "region": "avocourt",
+      "units": [
+        {
+          "id": "us-37d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-37d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-37d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-79d",
+      "side": "al",
+      "name": "第79師団",
+      "region": "mortomme",
+      "units": [
+        {
+          "id": "us-79d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-79d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-79d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-4d",
+      "side": "al",
+      "name": "第4師団",
+      "region": "mortomme",
+      "units": [
+        {
+          "id": "us-4d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-4d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-4d-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-80d",
+      "side": "al",
+      "name": "第80師団",
+      "region": "mortomme",
+      "units": [
+        {
+          "id": "us-80d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-80d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-33d",
+      "side": "al",
+      "name": "第33師団",
+      "region": "mortomme",
+      "units": [
+        {
+          "id": "us-33d-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-33d-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-res",
+      "side": "al",
+      "name": "第1軍の予備",
+      "region": "clermont",
+      "units": [
+        {
+          "id": "us-res-1",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-res-2",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-res-3",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-res-4",
+          "toe": "us-ir-1918",
+          "training": "green"
+        },
+        {
+          "id": "us-res-art1",
+          "toe": "fr-art-grp-75",
+          "training": "green"
+        }
+      ]
+    },
+    {
+      "id": "us-304tb",
+      "side": "al",
+      "name": "第304戦車旅団",
+      "region": "avocourt",
+      "units": [
+        {
+          "id": "us-304tb-1",
+          "toe": "fr-ft-bn-1918",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "us-32d",
+      "side": "al",
+      "name": "第32師団",
+      "region": "clermont",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "us-32d-1",
+          "toe": "us-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "us-32d-2",
+          "toe": "us-ir-1918",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "us-5d",
+      "side": "al",
+      "name": "第5師団",
+      "region": "clermont",
+      "arriveStage": 4,
+      "units": [
+        {
+          "id": "us-5d-1",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "us-5d-2",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "us-oct",
+      "side": "al",
+      "name": "10月の増援の師団",
+      "region": "clermont",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "us-oct-1",
+          "toe": "us-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "us-oct-2",
+          "toe": "us-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "us-oct-3",
+          "toe": "us-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "us-oct-4",
+          "toe": "us-ir-1918",
+          "training": "veteran"
+        },
+        {
+          "id": "us-oct-art1",
+          "toe": "fr-art-grp-75",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "us-nov",
+      "side": "al",
+      "name": "11月1日の攻撃の師団",
+      "region": "clermont",
+      "arriveStage": 8,
+      "units": [
+        {
+          "id": "us-nov-1",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "us-nov-2",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "us-nov-3",
+          "toe": "us-ir-1918",
+          "training": "regular"
+        },
+        {
+          "id": "us-nov-art1",
+          "toe": "fr-art-grp-75",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "fr-4a",
+      "side": "al",
+      "name": "仏第4軍(アルゴンヌの西)",
+      "region": "stemenehould",
+      "units": [
+        {
+          "id": "fr-4a-1",
+          "toe": "fr-ir-1918"
+        },
+        {
+          "id": "fr-4a-2",
+          "toe": "fr-ir-1918"
+        }
+      ]
+    },
+    {
+      "id": "fr-17c",
+      "side": "al",
+      "name": "仏第17軍団(ムーズ川の東)",
+      "region": "verdun",
+      "units": [
+        {
+          "id": "fr-17c-1",
+          "toe": "fr-ir-1918"
+        },
+        {
+          "id": "fr-17c-2",
+          "toe": "fr-ir-1918"
+        }
+      ]
+    },
+    {
+      "id": "de-l1",
+      "side": "de",
+      "name": "第1線の師団(アルゴンヌ)",
+      "region": "argonne",
+      "units": [
+        {
+          "id": "de-l1",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        },
+        {
+          "id": "de-l1-art1",
+          "toe": "de-art-abt-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-l2",
+      "side": "de",
+      "name": "第1線の師団(ヴァレンヌ)",
+      "region": "varennes",
+      "units": [
+        {
+          "id": "de-l2",
+          "toe": "de-ir-1918",
+          "training": "green",
+          "strength": 0.75
+        },
+        {
+          "id": "de-l2-art1",
+          "toe": "de-art-abt-1918",
+          "training": "green",
+          "strength": 0.75
+        }
+      ]
+    },
+    {
+      "id": "de-l3",
+      "side": "de",
+      "name": "第1線の師団(モンフォコン)",
+      "region": "montfaucon",
+      "units": [
+        {
+          "id": "de-l3",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-l4",
+      "side": "de",
+      "name": "第1線の師団(ブリュール)",
+      "region": "brieulles",
+      "units": [
+        {
+          "id": "de-l4",
+          "toe": "de-ir-1918",
+          "training": "green",
+          "strength": 0.75
+        }
+      ]
+    },
+    {
+      "id": "de-l5",
+      "side": "de",
+      "name": "第1線の師団(ムーズ高地)",
+      "region": "meuseheights",
+      "units": [
+        {
+          "id": "de-l5",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-r1",
+      "side": "de",
+      "name": "予備の師団",
+      "region": "romagne",
+      "units": [
+        {
+          "id": "de-r1",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-r2",
+      "side": "de",
+      "name": "予備の師団",
+      "region": "cunel",
+      "units": [
+        {
+          "id": "de-r2",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-r3",
+      "side": "de",
+      "name": "予備の師団",
+      "region": "landres",
+      "units": [
+        {
+          "id": "de-r3",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-r4",
+      "side": "de",
+      "name": "予備の師団",
+      "region": "grandpre",
+      "units": [
+        {
+          "id": "de-r4",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-r5",
+      "side": "de",
+      "name": "予備の師団",
+      "region": "dun",
+      "units": [
+        {
+          "id": "de-r5",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-r6",
+      "side": "de",
+      "name": "予備の師団",
+      "region": "buzancy",
+      "units": [
+        {
+          "id": "de-r6",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-w1",
+      "side": "de",
+      "name": "投じられた予備(第1波)",
+      "region": "sedan",
+      "arriveStage": 1,
+      "units": [
+        {
+          "id": "de-w1-1",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-2",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-3",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-4",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-5",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-6",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-art1",
+          "toe": "de-art-abt-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-art2",
+          "toe": "de-art-abt-1918",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "de-w1-art3",
+          "toe": "de-art-abt-1918",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "de-w2",
+      "side": "de",
+      "name": "投じられた予備(第2波)",
+      "region": "montmedy",
+      "arriveStage": 5,
+      "units": [
+        {
+          "id": "de-w2-1",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-w2-2",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-w2-3",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-w2-4",
+          "toe": "de-ir-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-w2-art1",
+          "toe": "de-art-abt-1918",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-w2-art2",
+          "toe": "de-art-abt-1918",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "stockCap": {
+      "al": {
+        "ammo": 0.8,
+        "fuel": 0.8
+      },
+      "de": {
+        "ammo": 0.8,
+        "fuel": 0.6
+      }
+    },
+    "replacementBySide": {
+      "de": 0.02,
+      "al": 0.03
+    }
+  },
+  "historicalOutcome": {
+    "winner": "al",
+    "level": "decisive",
+    "summary": "モンフォコンは2日目に落ちたが攻撃はクリームヒルト陣地の前で止まり、10月14日にロマーニュとキュネルの高地を取って陣地を破った。11月1日の攻撃でバリクールの高地とビュザンシーを取り、11月7日にはセダンの向かいに届いて、ムーズ川を東へ渡ったところで休戦となった。米は約12万名(うち戦死約2万6千)を失い、米の歴史で最も多くの戦死者を出した戦いとなった"
+  },
+  "victory": {
+    "al": {
+      "conditions": [
+        {
+          "id": "montfaucon",
+          "type": "region",
+          "region": "montfaucon",
+          "points": 2
+        },
+        {
+          "id": "romagne",
+          "type": "region",
+          "region": "romagne",
+          "points": 3
+        },
+        {
+          "id": "cunel",
+          "type": "region",
+          "region": "cunel",
+          "points": 2
+        },
+        {
+          "id": "landres",
+          "type": "region",
+          "region": "landres",
+          "points": 2
+        },
+        {
+          "id": "grandpre",
+          "type": "region",
+          "region": "grandpre",
+          "points": 1
+        },
+        {
+          "id": "barricourt",
+          "type": "region",
+          "region": "barricourt",
+          "points": 2
+        },
+        {
+          "id": "buzancy",
+          "type": "region",
+          "region": "buzancy",
+          "points": 2
+        },
+        {
+          "id": "beaumont",
+          "type": "region",
+          "region": "beaumont",
+          "points": 3
+        },
+        {
+          "id": "sedan",
+          "type": "region",
+          "region": "sedan",
+          "points": 4
+        },
+        {
+          "id": "verdun",
+          "type": "region",
+          "region": "verdun",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.5,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 16,
+        "requires": [
+          "romagne",
+          "cunel",
+          "buzancy",
+          "beaumont"
+        ]
+      },
+      "limited": {
+        "minPoints": 9,
+        "requires": [
+          "romagne",
+          "cunel"
+        ]
+      }
+    },
+    "de": {
+      "conditions": [
+        {
+          "id": "montfaucon",
+          "type": "region",
+          "region": "montfaucon",
+          "points": 3
+        },
+        {
+          "id": "romagne",
+          "type": "region",
+          "region": "romagne",
+          "points": 3
+        },
+        {
+          "id": "cunel",
+          "type": "region",
+          "region": "cunel",
+          "points": 2
+        },
+        {
+          "id": "landres",
+          "type": "region",
+          "region": "landres",
+          "points": 2
+        },
+        {
+          "id": "barricourt",
+          "type": "region",
+          "region": "barricourt",
+          "points": 2
+        },
+        {
+          "id": "buzancy",
+          "type": "region",
+          "region": "buzancy",
+          "points": 1
+        },
+        {
+          "id": "sedan",
+          "type": "region",
+          "region": "sedan",
+          "points": 3
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 14,
+        "requires": [
+          "montfaucon",
+          "romagne",
+          "cunel"
+        ]
+      },
+      "limited": {
+        "minPoints": 8,
+        "requires": [
+          "romagne"
+        ]
+      }
+    }
+  }
+}
