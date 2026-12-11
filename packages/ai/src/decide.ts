@@ -808,9 +808,13 @@ function candidates(u: OwnUnitView, a: Assessment, view: SideView, ctx: SimConte
       x.score *= WORN_DOWN_FACTOR;
     }
   }
-  if (shaken || spent || dry || pinned || exhausted) {
+  // 遮二無二の突撃に加わっている部隊は、制圧されただけでは下がらない(砲撃の下を押し切る。第一次大戦の塹壕の攻撃で、
+  // 集結点で撃たれて下がるのを繰り返し、突入できなかった)。動揺・戦力の尽きかけ・弾切れ・疲れ切りでは下がる
+  const storming = out.some((x) => x.kind === "seize" && x.allOut);
+  const pinnedBack = pinned && !storming;
+  if (shaken || spent || dry || pinnedBack || exhausted) {
     const dest = a.restPoint;
-    const urgency = (shaken ? 1 : 0) + (spent ? 1 : 0) + (dry ? 1 : 0) + (pinned ? 0.5 : 0) + (exhausted ? 0.5 : 0);
+    const urgency = (shaken ? 1 : 0) + (spent ? 1 : 0) + (dry ? 1 : 0) + (pinnedBack ? 0.5 : 0) + (exhausted ? 0.5 : 0);
     out.push({ kind: "withdraw", dest, score: 10 * urgency * (0.5 + config.caution) });
   }
 

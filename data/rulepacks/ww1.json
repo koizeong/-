@@ -297,7 +297,7 @@
     "accessRangeM": 2000,
     "distanceScaleM": 20000,
     "shells": {
-      "basicLoadRounds": 100,
+      "basicLoadRounds": 300,
       "roundsPerMinute": 1,
       "fireRateMultiplier": 0.5
     },

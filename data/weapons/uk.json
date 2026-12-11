@@ -631,6 +631,49 @@
       "antiAir": 0,
       "arcing": true
     },
+    "uk-6pdr-6cwt": {
+      "name": "6ポンド砲 6cwt(Mark V 雄型)",
+      "bands": [
+        {
+          "maxRangeM": 1000,
+          "power": 0.308126
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00082167,
+      "suppression": 1.5,
+      "antiAir": 0,
+      "arcing": false
+    },
+    "uk-hotchkiss-tank": {
+      "name": "車載機関銃 オチキス .303",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.183333
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.091667
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.0275
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00011458,
+      "suppression": 1.15,
+      "antiAir": 0.00275
+    },
     "uk-75-pack": {
       "name": "75mm 榴弾砲 M1A1(パック・米国製)",
       "bands": [
@@ -662,6 +705,40 @@
       },
       "indirect": true,
       "ammoPerMin": 0.01523773,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "uk-18pdr": {
+      "name": "18ポンド砲",
+      "bands": [
+        {
+          "maxRangeM": 5966,
+          "power": 1.951826
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.01219891,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "uk-45in-how": {
+      "name": "4.5インチ榴弾砲",
+      "bands": [
+        {
+          "maxRangeM": 6675,
+          "power": 3.16462
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.01977887,
       "suppression": 1.5,
       "antiAir": 0
     },
@@ -1519,6 +1596,143 @@
         "重量 t": 50
       },
       "description": "車体前面 76.2mm @ 58°(実質 約143、計算)・砲塔前面152(ゲームの wiki の値。中〜低)。側面・後面・砲塔側面は**仮置き**(TODO(要裏取り))。1950年に第8軽騎兵連隊が朝鮮へ持ち込んだ"
+    },
+    "uk-18pdr": {
+      "name": "18ポンド砲",
+      "short": "18ポンド砲",
+      "nation": "uk",
+      "category": "field_gun",
+      "years": {
+        "from": 1904,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "uk-18pdr",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": 8.4,
+        "最大射程 m": "約6,000(1918年の Mk IV の砲架で約8,500)"
+      },
+      "description": "第一次大戦の英の主力の野砲。榴散弾と榴弾"
+    },
+    "uk-45in-how": {
+      "name": "4.5インチ榴弾砲",
+      "short": "4.5インチ榴",
+      "nation": "uk",
+      "category": "field_gun",
+      "years": {
+        "from": 1909,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "uk-45in-how",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": 16.0,
+        "最大射程 m": "約6,700"
+      },
+      "description": "野砲旅団の D 中隊の軽榴弾砲"
+    },
+    "uk-mk5-male": {
+      "name": "Mark V 戦車(雄型)",
+      "short": "Mark V 雄",
+      "nation": "uk",
+      "category": "tank",
+      "years": {
+        "from": 1918,
+        "to": 1919
+      },
+      "weapons": [
+        {
+          "weapon": "uk-6pdr-6cwt",
+          "count": 2
+        },
+        {
+          "weapon": "uk-hotchkiss-tank",
+          "count": 4
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 6.0,
+      "armored": true,
+      "armorMm": {
+        "front": 16,
+        "side": 12,
+        "rear": 12
+      },
+      "specs": {
+        "重量 t": 29,
+        "最高速度 km/h": 7.4
+      },
+      "description": "リカードのエンジンと遊星歯車の操向で、1人で操縦できた初めての英の重戦車。アミアンでは第5戦車旅団の Mark V が豪軍団と進んだ"
+    },
+    "uk-mk5-female": {
+      "name": "Mark V 戦車(雌型)",
+      "short": "Mark V 雌",
+      "nation": "uk",
+      "category": "tank",
+      "years": {
+        "from": 1918,
+        "to": 1919
+      },
+      "weapons": [
+        {
+          "weapon": "uk-hotchkiss-tank",
+          "count": 6
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 6.0,
+      "armored": true,
+      "armorMm": {
+        "front": 16,
+        "side": 12,
+        "rear": 12
+      },
+      "specs": {
+        "重量 t": 28,
+        "最高速度 km/h": 7.4
+      },
+      "description": "機関銃だけの型。雄型と組んで歩兵を支えた。機関銃の数は TODO(要裏取り)"
+    },
+    "uk-whippet": {
+      "name": "中戦車 Mark A ホイペット",
+      "short": "ホイペット",
+      "nation": "uk",
+      "category": "tank",
+      "years": {
+        "from": 1918,
+        "to": 1919
+      },
+      "weapons": [
+        {
+          "weapon": "uk-hotchkiss-tank",
+          "count": 4
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 14,
+        "side": 14,
+        "rear": 14
+      },
+      "specs": {
+        "重量 t": 14,
+        "最高速度 km/h": 13.4
+      },
+      "description": "騎兵と組んで突破口を広げるための速い戦車。アミアンでは「ミュージカル・ボックス」が1両で敵の後方を9時間荒らした"
     },
     "uk-stokes": {
       "name": "ストークス 3インチ迫撃砲",

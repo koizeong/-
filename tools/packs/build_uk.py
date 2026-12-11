@@ -61,10 +61,19 @@ W["uk-17pdr-td"] = c.tank_gun("17ポンド砲(アキリーズ)", 76, PEN17, far,
 W["uk-20pdr"] = c.tank_gun("20ポンド砲(センチュリオン Mk 3)", 85, [(910, round(330 * 0.85))], far, "uk-20pdr")
 # ストークス 3インチ迫撃砲(1918年):弾 4.84kg・最大約800yd=732m(中:Wikipedia ほか。1,200yd とする資料もある)
 W["uk-stokes"] = c.mortar("ストークス 3インチ迫撃砲", 4.84, 732)
+# 1918年の戦車の武装:Mark V 雄型の 6ポンド砲(57mm、6cwt の短砲身。弾は名前の通り 6ポンド=約2.7kg。中:Wikipedia『Mark V tank』)。
+# 主に機関銃座・陣地を榴弾で潰した。射程 1,000m は**仮置き**(TODO(要裏取り):Fletcher『British Mark IV/V Tanks』)。対戦車の貫通力は書かない
+W["uk-6pdr-6cwt"] = c.mortar("6ポンド砲 6cwt(Mark V 雄型)", 2.7, 1000, arcing=False)
+# 戦車の機関銃:オチキス .303(中:Wikipedia『Mark V tank』『Medium Mark A Whippet』)。車載の軽機関銃とした
+W["uk-hotchkiss-tank"] = c.mg("車載機関銃 オチキス .303", c.RE["lmg"])
 # 砲(間接射撃):25ポンド砲 弾11.3kg(名前の通り25ポンド。中)・最大12,253m(中〜高)
 # 75mm パック榴弾砲 M1A1(米からの供与。空輸軽砲兵連隊):米のパックと同じ値(弾 6.24kg・最大 8,790m)
 W["uk-75-pack"] = c.howitzer("75mm 榴弾砲 M1A1(パック・米国製)", 6.24, 8790)
 W["uk-25pdr"] = c.howitzer("25ポンド砲", 11.3, 12253)
+# 1918年の野砲:18ポンド砲 弾 約8.4kg(名前の通り18ポンド。中)・最大 約6,000m(Mk I・II の砲架 6,525yd。1918年の Mk IV の砲架では 9,300yd。TODO(要裏取り):Wikipedia『QF 18-pounder gun』)
+W["uk-18pdr"] = c.howitzer("18ポンド砲", 8.4, 5966)
+# 4.5インチ榴弾砲 弾 16kg(35ポンド。中:Victoria War Memorial Archive)・最大 約6,700m(7,300yd。TODO(要裏取り))
+W["uk-45in-how"] = c.howitzer("4.5インチ榴弾砲", 16.0, 6675)
 W["uk-bofors"] = c.piece("aa_gun", 1.0, "40mm 機関砲(ボフォース)")
 W["uk-37in"] = c.at_gun("3.7インチ高射砲", 94, [(500, 125), (1000, 117), (1500, 108), (2000, 100)], far, "uk-37in", antiAir=1.0)
 
@@ -106,6 +115,12 @@ item("uk-sexton", "25ポンド自走砲 セクストン", "spg", Y(1943, 1956), 
 item("uk-achilles", "17ポンド自走砲 アキリーズ", "tank_destroyer", Y(1944, 1945), [("uk-17pdr-td", 1)], crew=5, hp=HP["tank_destroyer"], armor={"front": 66, "side": 19, "rear": 19}, desc="米の M10 に17ポンド砲を積んだもの。装甲は M10 と同じ", short="アキリーズ")
 item("uk-carrier", "ユニバーサル・キャリア", "halftrack", Y(1939, 1953), [("uk-lmg", 1)], crew=3, hp=0.5, desc="装甲は 7〜10mm。薄い装甲として装甲の要素にしない。ブレンを積む", short="キャリア")
 item("uk-centurion3", "センチュリオン Mk 3 巡航戦車", "tank", Y(1948, 1953), [("uk-20pdr", 1), ("uk-mg-vehicle", 1)], crew=4, hp=5.0, armor={"front": 143, "side": 51, "rear": 51, "turretFront": 152, "turretSide": 89}, specs={"重量 t": 50}, desc="車体前面 76.2mm @ 58°(実質 約143、計算)・砲塔前面152(ゲームの wiki の値。中〜低)。側面・後面・砲塔側面は**仮置き**(TODO(要裏取り))。1950年に第8軽騎兵連隊が朝鮮へ持ち込んだ", short="センチュリオン")
+item("uk-18pdr", "18ポンド砲", "field_gun", Y(1904, 1940), [("uk-18pdr", 1)], crew=6, specs={"弾 kg": 8.4, "最大射程 m": "約6,000(1918年の Mk IV の砲架で約8,500)"}, desc="第一次大戦の英の主力の野砲。榴散弾と榴弾", short="18ポンド砲")
+item("uk-45in-how", "4.5インチ榴弾砲", "field_gun", Y(1909, 1940), [("uk-45in-how", 1)], crew=6, specs={"弾 kg": 16.0, "最大射程 m": "約6,700"}, desc="野砲旅団の D 中隊の軽榴弾砲", short="4.5インチ榴")
+# 1918年の戦車。装甲は Mark V が前面16・側面12・上下8(中:Wikipedia。8〜14mm とする資料もある)、ホイペットは最大14(中:Wikipedia)
+item("uk-mk5-male", "Mark V 戦車(雄型)", "tank", Y(1918, 1919), [("uk-6pdr-6cwt", 2), ("uk-hotchkiss-tank", 4)], crew=8, hp=HP["heavy_tank"], armor={"front": 16, "side": 12, "rear": 12}, specs={"重量 t": 29, "最高速度 km/h": 7.4}, desc="リカードのエンジンと遊星歯車の操向で、1人で操縦できた初めての英の重戦車。アミアンでは第5戦車旅団の Mark V が豪軍団と進んだ", short="Mark V 雄")
+item("uk-mk5-female", "Mark V 戦車(雌型)", "tank", Y(1918, 1919), [("uk-hotchkiss-tank", 6)], crew=8, hp=HP["heavy_tank"], armor={"front": 16, "side": 12, "rear": 12}, specs={"重量 t": 28, "最高速度 km/h": 7.4}, desc="機関銃だけの型。雄型と組んで歩兵を支えた。機関銃の数は TODO(要裏取り)", short="Mark V 雌")
+item("uk-whippet", "中戦車 Mark A ホイペット", "tank", Y(1918, 1919), [("uk-hotchkiss-tank", 4)], crew=3, hp=HP["medium_tank"], armor={"front": 14, "side": 14, "rear": 14}, specs={"重量 t": 14, "最高速度 km/h": 13.4}, desc="騎兵と組んで突破口を広げるための速い戦車。アミアンでは「ミュージカル・ボックス」が1両で敵の後方を9時間荒らした", short="ホイペット")
 item("uk-stokes", "ストークス 3インチ迫撃砲", "mortar", Y(1915, 1918), [("uk-stokes", 1)], crew=5, specs={"弾 kg": 4.84, "最大射程 m": "約730(1,100 とする資料も)"}, desc="塹壕戦のための軽い迫撃砲。旅団の迫撃砲中隊に8門", short="ストークス")
 item("uk-sherman5", "シャーマン V(M4A4・英)", "tank", Y(1943, 1945), [("uk-75mm", 1), ("uk-mg-vehicle", 2)], crew=5, hp=HP["medium_tank"], armor={"front": 91, "side": 38, "rear": 38, "turretFront": 76, "turretSide": 51}, desc="米の M4A4 の英軍型。近衛機甲師団の主力。装甲は米の M4 と同じとみなした(中)", short="シャーマン V")
 item("uk-daimler-ac", "ダイムラー装甲車", "armored_car", Y(1941, 1953), [("uk-2pdr-tank", 1), ("uk-mg-vehicle", 1)], crew=3, hp=c.VEHICLE_HP["armored_car"], desc="2ポンド砲の砲塔を持つ装甲車。装甲は 16mm 前後で、装甲の要素にしない(中)", short="ダイムラー装甲車")
@@ -192,6 +207,44 @@ toe(
     + [el("迫撃砲中隊(ストークス)", 1, 50, [("uk-smle", 30), ("uk-stokes", 8)], "旅団直轄")],
     echelon="brigade",
 )
+# 1918年の野砲旅団(王立野砲兵):1917年2月から 18ポンド砲の中隊3(A〜C)+4.5インチ榴弾砲の中隊1(D)(中:Wikipedia『Royal Field Artillery』)。
+# 榴弾砲の中隊は1917年1月から6門(中:AWM)、18ポンド砲の中隊の6門と人員は TODO(要裏取り)
+toe(
+    "uk-rfa-bde-1918",
+    "野砲旅団(18ポンド砲・英1918)",
+    "artillery_battalion",
+    [
+        el("旅団本部・観測", 1, 60, [("uk-smle", 40)], "大隊本部"),
+        el("砲兵中隊(18ポンド砲)", 3, 160, [("uk-smle", 60), ("uk-18pdr", 6)], "中隊"),
+        el("砲兵中隊(4.5インチ榴弾砲)", 1, 160, [("uk-smle", 60), ("uk-45in-how", 6)], "中隊"),
+    ],
+)
+# 1918年の戦車大隊(戦車軍団):中隊3 × 12両=36両(中隊は4両の小隊3。中〜低:Wikipedia『Royal Tank Regiment』『Tank Corps』の要約)。
+# 雄型と雌型の割合は半々の**仮置き**、人員は TODO(要裏取り:Fletcher『British Mark IV/V Tanks』、Tank Corps の WE)
+toe(
+    "uk-tank-bn-mk5-1918",
+    "戦車大隊(Mark V・英1918)",
+    "tank_battalion",
+    [
+        el("大隊本部", 1, 40, [("uk-smle", 30)], "大隊本部"),
+        el("戦車中隊(Mark V)", 3, 110, [("uk-mk5-male", 6), ("uk-mk5-female", 6)], "中隊"),
+    ],
+)
+# ホイペットの大隊:アミアンでは第3・第6大隊の96両(中:Wikipedia『Battle of Amiens (1918)』)→ 1大隊48両=中隊3 × 16両とした(低。TODO(要裏取り))
+toe(
+    "uk-tank-bn-whippet-1918",
+    "軽戦車大隊(ホイペット・英1918)",
+    "tank_battalion",
+    [
+        el("大隊本部", 1, 40, [("uk-smle", 30)], "大隊本部"),
+        el("戦車中隊(ホイペット)", 3, 60, [("uk-whippet", 16)], "中隊"),
+    ],
+)
+# 第一次大戦の戦車の遅さ・故障・擱座・車内の疲れ(docs/research/ww1-tanks-trenches.md の1)。最高速度 Mark V 7.4km/h・ホイペット 13.4km/h(中:Wikipedia)。
+# 故障・擱座はカンブレーの初日の Mark IV から出した目安(fr-ca1-grp-1918 と同じ)。ホイペットは軽く、塹壕の少ない野外を走るので擱座を 2/3 とした(仮置き)。
+# アミアンの稼働数 414 → 145 → 85 → 38 → 6 両は、故障のほか砲火による損失・乗員の疲れを含む(Wikipedia)。乗員の疲れ 1.5倍は仮置き
+P.ww1_tank("uk-tank-bn-mk5-1918", road_kmh=7.4, breakdown_per_km=0.025, ditch_per_km=0.015, crew_fatigue=1.5)
+P.ww1_tank("uk-tank-bn-whippet-1918", road_kmh=13.4, breakdown_per_km=0.025, ditch_per_km=0.01, crew_fatigue=1.5)
 # 1950年の機甲連隊(センチュリオン):形は1944年の機甲連隊と同じ中隊3 × 20+本部4 の**仮置き**(TODO(要裏取り):第8軽騎兵連隊の中隊ごとの両数)
 toe(
     "uk-armd-regt-1950",
@@ -506,7 +559,7 @@ T_NOTES = (
 # 1918年の大隊の第1線輸送は馬車。空挺の大隊は輸送が少ないので書かない
 for _t in ["uk-inf-bn-1941", "uk-inf-bn-1944", "uk-inf-bde-1944", "uk-inf-bde-1942", "uk-motor-bn-1942", "uk-motor-bde-1942"]:
     P.support(_t, trains="motor")
-for _t in ["uk-inf-bn-1918", "uk-mg-bn-1918", "uk-inf-bde-1918"]:
+for _t in ["uk-inf-bn-1918", "uk-mg-bn-1918", "uk-inf-bde-1918", "uk-rfa-bde-1918"]:
     P.support(_t, trains="horse")
 
 

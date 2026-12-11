@@ -191,7 +191,7 @@ export function planAssault(view: SideView, a: Assessment, ctx: SimContext, seed
 
   const impact = ctx.rules.combat.indirectImpactRadiusM;
   const onTarget = (m: { target: Vec2 }) => distance(m.target, target) <= impact;
-  const barrageNow = view.fireMissions.some((m) => m.turn === view.turn && onTarget(m));
+  const barrageLanding = view.fireMissions.some((m) => m.turn === view.turn && onTarget(m));
   const barragePending = view.fireMissions.some((m) => m.turn > view.turn && onTarget(m));
   // 撃てる砲兵:展開済みで、目標が射程内(陣地変換中の砲兵を待つと、いつまでも突入できない)
   const guns = view.own.filter(
@@ -205,7 +205,12 @@ export function planAssault(view: SideView, a: Assessment, ctx: SimContext, seed
   // 包囲中は、囲んでいる間ずっと撃ち続ける(干上がらせる)
   const requestBarrage = siege
     ? !barragePending && !tooClose
-    : !direct && !barrageNow && !barragePending && !storming && !tooClose && assembled >= Math.ceil(group.length * ASSEMBLED_FRACTION);
+    : !direct && !barrageLanding && !barragePending && !storming && !tooClose && assembled >= Math.ceil(group.length * ASSEMBLED_FRACTION);
+  // 弾着観測のある時代の昼は、要請した砲撃がそのターンのうちに着弾する(sim-core の hq.ts の observedNow)。
+  // そのときは要請と同じターンを「着弾中」とみなし、着弾範囲の外で待って強襲に切り替える(次のターンに突入)。
+  // これがないと、着弾中のターンを一度も見ないまま集結点で待ち続け、突入しなかった
+  const sameTurnFire = ctx.rules.combat.observedFireDelayMinutes !== undefined && !!ctx.rules.combat.observation && view.phase !== "night";
+  const barrageNow = barrageLanding || (!siege && requestBarrage && sameTurnFire);
   // 守備隊がいなくなった:輪の近くまで来ているのに、目標のまわりに見えている敵がいない
   const garrisonGone =
     siege && group.some((u) => distance(u.pos, target) <= SIEGE_RING_M + 300) && threatNear(target, a.threats.filter((c) => c.currentLevel > 0), SIEGE_RING_M) === 0;

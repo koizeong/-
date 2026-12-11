@@ -1,0 +1,695 @@
+{
+  "id": "amiens-1918-08-08",
+  "name": "アミアンの戦い 1918年8月8日(v0・概略図)",
+  "description": "連合の百日攻勢の初日。試射なしの砲撃と朝霧の中、豪軍団が Mark V 戦車と並んでヴィレール=ブルトンヌーから東へ進む。緑・赤・青の線を1日で越えられるか。独軍は弱った師団で砲兵の線と予備で食い止める。",
+  "notes": "v0。高地・森は概略の自動生成で、史実の地形ではない。地図は座標が確かめられた6つの町と村と、概略の緑・赤・青の線。連合の砲撃は前もって標定した地点で表す(音源標定と地図の測量で、試射をせずに撃った)。朝の霧は8時に晴れる予定(時刻は仮置き)。豪の旅団は英の1918年の旅団の編制表で代え、戦力0.75。師団・部隊の名前・砲の数・戦車の大隊の数・独の兵力は仮置き。根拠は docs/research/amiens-1918-08.md。作り直しは tools/scenarios/build_amiens_1918_08_08.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "au",
+      "name": "豪軍団"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 4,
+    "startDate": "1918-08-08"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "C": "cratered",
+      "H": "hill",
+      "F": "forest"
+    },
+    "rows": [
+      "..............................................F.................",
+      "..............................................F.................",
+      "......................................................FF........",
+      "................CCC..................................FFFFF......",
+      "................CCC.........................HH.......FFFFFFF....",
+      "..........H.....CCC..........HHH............HHH......FFFFFFFFF..",
+      "..........H.....CCC..........HH.............HH.......FFFFFFFF...",
+      "................CCC..........................H.......FFFFFF.....",
+      ".........H......CCC...................................FF........",
+      ".........H......CCC.............................................",
+      ".........HHH....CCC.............................................",
+      "..........HH....CCC.............................................",
+      "................CCC.............................................",
+      "................CCC...........T.................................",
+      "........TTT.....CCC.............................................",
+      "........TTT.....CCC.............................................",
+      "........TTT.....CCC.............................................",
+      "................CCC....................T........................",
+      "................CCC.............................FFFFF...........",
+      "................CCC.............................FFFFF...........",
+      "................CCC.............................FFFFF...........",
+      ".........HHH....CCC.............................FFFFF...........",
+      ".........H......CCC.............................FFFTTT..........",
+      "........HH......CCC.....T............FFFF..........TTT..........",
+      "........HH......CCC..................FFFFFFFFF...HHTTT..........",
+      "........HHHHH...CCC................T.FFFFFFFFFF..HHHH...........",
+      "........HHHH....CCC...................FFFFFFFF...HHH............",
+      "........HHHH....CCC...................FFFFF.......H.............",
+      ".........HHH....CCC....................FFF............F.........",
+      ".........HHH....CCC...................................F.........",
+      ".........HHH....CCC...................................F.........",
+      ".........HH.....CCC.............................................",
+      "................................................................",
+      "................................................................",
+      "H..............................................................H",
+      "H.............................................................HH"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "villers": {
+        "x": 2375,
+        "y": 5125
+      },
+      "warfusee": {
+        "x": 7625,
+        "y": 5625
+      },
+      "marcelcave": {
+        "x": 6125,
+        "y": 3125
+      },
+      "wiencourt": {
+        "x": 8875,
+        "y": 2625
+      },
+      "bayonvillers": {
+        "x": 9875,
+        "y": 4625
+      },
+      "harbonnieres": {
+        "x": 13125,
+        "y": 3125
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 5125
+      },
+      "sw_edge": {
+        "x": 125,
+        "y": 2125
+      },
+      "e_edge": {
+        "x": 15875,
+        "y": 5625
+      },
+      "se_edge": {
+        "x": 15875,
+        "y": 1625
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "villers",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "villers",
+        "to": "warfusee",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "warfusee",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "marcelcave",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "villers",
+        "to": "marcelcave",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "marcelcave",
+        "to": "wiencourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wiencourt",
+        "to": "harbonnieres",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "harbonnieres",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "warfusee",
+        "to": "bayonvillers",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bayonvillers",
+        "to": "harbonnieres",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wiencourt",
+        "to": "bayonvillers",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 12,
+    "objectives": [
+      {
+        "id": "green",
+        "name": "緑の線(ラモット=ヴァルフュゼ)",
+        "x": 7625,
+        "y": 5625,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "marcelcave",
+        "name": "マルセルカーヴ",
+        "x": 6125,
+        "y": 3125,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "bayonvillers",
+        "name": "赤の線(バイヨンヴィレール)",
+        "x": 9875,
+        "y": 4625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "harbonnieres",
+        "name": "アルボニエール",
+        "x": 13125,
+        "y": 3125,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "blue",
+        "name": "青の線(外郭陣地)",
+        "x": 14625,
+        "y": 3625,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "villers",
+        "name": "ヴィレール=ブルトンヌー",
+        "x": 2375,
+        "y": 5125,
+        "radiusM": 800,
+        "weight": 1,
+        "initialHolder": "au"
+      }
+    ],
+    "victory": {
+      "au": {
+        "decisive": {
+          "required": [
+            "green",
+            "bayonvillers",
+            "harbonnieres",
+            "blue"
+          ]
+        },
+        "limited": {
+          "required": [
+            "green",
+            "bayonvillers"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "green",
+            "bayonvillers",
+            "harbonnieres"
+          ]
+        },
+        "limited": {
+          "required": [
+            "bayonvillers",
+            "harbonnieres"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "au": 10,
+      "de": 4
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.0,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "allowed": [
+        "fog",
+        "overcast"
+      ],
+      "schedule": [
+        {
+          "turn": 5,
+          "weather": "overcast",
+          "allowed": [
+            "overcast",
+            "clear"
+          ]
+        }
+      ]
+    },
+    "preRegistered": {
+      "au": [
+        {
+          "x": 4575,
+          "y": 7425
+        },
+        {
+          "x": 4575,
+          "y": 5325
+        },
+        {
+          "x": 4575,
+          "y": 2325
+        },
+        {
+          "x": 7625,
+          "y": 5625
+        },
+        {
+          "x": 6125,
+          "y": 3125
+        }
+      ]
+    },
+    "reinforcements": [
+      {
+        "turn": 4,
+        "id": "uk-whippet",
+        "side": "au",
+        "toe": "uk-tank-bn-whippet-1918",
+        "x": 125,
+        "y": 4625,
+        "facing": 90,
+        "strength": 0.5,
+        "name": "ホイペットの大隊"
+      },
+      {
+        "turn": 7,
+        "id": "de-ir-x",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 15875,
+        "y": 5625,
+        "facing": 270,
+        "strength": 0.6,
+        "name": "予備の師団の連隊"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "au-9-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 3475,
+      "y": 7825,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第9旅団(第3師団)"
+    },
+    {
+      "id": "au-10-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 3475,
+      "y": 6125,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第10旅団(第3師団)"
+    },
+    {
+      "id": "au-7-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 3475,
+      "y": 4025,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第7旅団(第2師団)"
+    },
+    {
+      "id": "au-5-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 3475,
+      "y": 2225,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第5旅団(第2師団)"
+    },
+    {
+      "id": "uk-tk-a",
+      "side": "au",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 2975,
+      "y": 6925,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "戦車大隊 甲(Mark V)"
+    },
+    {
+      "id": "uk-tk-b",
+      "side": "au",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 2975,
+      "y": 3125,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "戦車大隊 乙(Mark V)"
+    },
+    {
+      "id": "au-fa-a",
+      "side": "au",
+      "toe": "uk-rfa-bde-1918",
+      "x": 875,
+      "y": 7625,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 甲"
+    },
+    {
+      "id": "au-fa-b",
+      "side": "au",
+      "toe": "uk-rfa-bde-1918",
+      "x": 875,
+      "y": 5875,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 乙"
+    },
+    {
+      "id": "au-fa-c",
+      "side": "au",
+      "toe": "uk-rfa-bde-1918",
+      "x": 875,
+      "y": 4375,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 丙"
+    },
+    {
+      "id": "au-fa-d",
+      "side": "au",
+      "toe": "uk-rfa-bde-1918",
+      "x": 875,
+      "y": 2625,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 丁"
+    },
+    {
+      "id": "au-fa-e",
+      "side": "au",
+      "toe": "uk-rfa-bde-1918",
+      "x": 125,
+      "y": 6625,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 戊"
+    },
+    {
+      "id": "au-fa-f",
+      "side": "au",
+      "toe": "uk-rfa-bde-1918",
+      "x": 125,
+      "y": 3625,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 己"
+    },
+    {
+      "id": "de-ir-n",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 4575,
+      "y": 7425,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "strength": 0.5,
+      "training": "green",
+      "name": "前線の連隊(北)"
+    },
+    {
+      "id": "de-ir-c",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 4575,
+      "y": 5325,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "strength": 0.5,
+      "training": "green",
+      "name": "前線の連隊(中)"
+    },
+    {
+      "id": "de-ir-s",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 4575,
+      "y": 2325,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "strength": 0.5,
+      "training": "green",
+      "name": "前線の連隊(南)"
+    },
+    {
+      "id": "de-ir-r",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 10125,
+      "y": 4375,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "strength": 0.5,
+      "training": "green",
+      "name": "予備の連隊"
+    },
+    {
+      "id": "de-art-a",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11375,
+      "y": 6125,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.8,
+      "name": "砲兵 甲"
+    },
+    {
+      "id": "de-art-b",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 13625,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "strength": 0.8,
+      "name": "砲兵 乙"
+    },
+    {
+      "id": "au-4-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 1275,
+      "y": 7125,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第4旅団(第4師団)"
+    },
+    {
+      "id": "au-12-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 1275,
+      "y": 5925,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第12旅団(第4師団)"
+    },
+    {
+      "id": "au-8-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 1275,
+      "y": 4425,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第8旅団(第5師団)"
+    },
+    {
+      "id": "au-15-bde",
+      "side": "au",
+      "toe": "uk-inf-bde-1918",
+      "x": 1275,
+      "y": 3225,
+      "facing": 90,
+      "formation": "deployed",
+      "strength": 0.75,
+      "training": "veteran",
+      "name": "第15旅団(第5師団)"
+    }
+  ],
+  "depots": [
+    {
+      "id": "au-w",
+      "side": "au",
+      "nodeId": "w_edge",
+      "ammoT": 300,
+      "fuelT": 40
+    },
+    {
+      "id": "de-e",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 150,
+      "fuelT": 20
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "au",
+    "level": "decisive",
+    "summary": "霧の中で豪軍団は緑の線を07:15ごろ、赤の線を10:30ごろに取り、昼過ぎには青の線(アルボニエールの東)まで届いた。第4軍の全体で独は約27,000名(うち捕虜約12,000)と砲約400門を失い、ルーデンドルフは「独軍の暗黒の日」と書いた。戦車は414両が出て、翌日に動けたのは145両。"
+  },
+  "formations": {
+    "au-corps": {
+      "name": "豪軍団",
+      "side": "au",
+      "units": [
+        "au-fa-a",
+        "au-fa-b",
+        "au-fa-c",
+        "au-fa-d",
+        "au-fa-e",
+        "au-fa-f"
+      ]
+    },
+    "au-2d": {
+      "name": "豪第2師団",
+      "side": "au",
+      "parent": "au-corps",
+      "units": [
+        "au-5-bde",
+        "au-7-bde"
+      ]
+    },
+    "au-3d": {
+      "name": "豪第3師団",
+      "side": "au",
+      "parent": "au-corps",
+      "units": [
+        "au-9-bde",
+        "au-10-bde"
+      ]
+    },
+    "au-4d": {
+      "name": "豪第4師団",
+      "side": "au",
+      "parent": "au-corps",
+      "units": [
+        "au-4-bde",
+        "au-12-bde"
+      ]
+    },
+    "au-5d": {
+      "name": "豪第5師団",
+      "side": "au",
+      "parent": "au-corps",
+      "units": [
+        "au-8-bde",
+        "au-15-bde"
+      ]
+    },
+    "uk-5tb": {
+      "name": "第5戦車旅団",
+      "side": "au",
+      "units": [
+        "uk-tk-a",
+        "uk-tk-b",
+        "uk-whippet"
+      ]
+    },
+    "de-2a": {
+      "name": "独第2軍の前線の師団",
+      "side": "de",
+      "units": [
+        "de-ir-n",
+        "de-ir-c",
+        "de-ir-s",
+        "de-ir-r",
+        "de-ir-x",
+        "de-art-a",
+        "de-art-b"
+      ]
+    }
+  }
+}

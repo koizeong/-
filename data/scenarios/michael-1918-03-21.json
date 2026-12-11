@@ -1,0 +1,546 @@
+{
+  "id": "michael-1918-03-21",
+  "name": "ミヒャエル作戦の初日 1918年3月21日(v0・概略図)",
+  "description": "独の春季攻勢の初日。5時間の嵐の砲撃の後、突撃隊が朝霧の中を英第5軍の前方地帯へ入る。マンチェスター・ヒルの堡塁を囲んで抜き、日のあるうちに戦闘地帯(オルノン・サヴィ)まで届くか。",
+  "notes": "v0。高地・森は概略の自動生成で、史実の地形ではない。地図は座標が確かめられた4つの町と村、概略の位置のマンチェスター・ヒルと両軍の塹壕線。独の砲撃は前もって標定した地点で表す(ブルフミュラーの砲撃は試射をせずに撃った)。朝の霧は11時に晴れる予定(時刻は仮置き)。部隊は国ごとの実数の編制表(定数)。師団・部隊の名前・砲の数・増援は仮置き。根拠は docs/research/michael-1918-03.md。作り直しは tools/scenarios/build_michael_1918_03_21.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    },
+    {
+      "id": "uk",
+      "name": "英軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1918-03-21"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "H": "hill",
+      "X": "trench",
+      "C": "cratered",
+      "F": "forest"
+    },
+    "rows": [
+      "......FFFFFFFF.........FFF..................HHHH",
+      "......FFFFFFFF.........FFF....................HH",
+      ".....FF...FFFF..................................",
+      "...........FFF..................................",
+      "HH..............................................",
+      "HHHH....................HHHHH...................",
+      "HHHHH..............HHHHHHHHHHHH....F............",
+      "HHHHH..............HHHHHHHHXHHH...FFF...........",
+      "HHHHH..............HHHHHHHHXHHH...FFF...........",
+      "HHH...............HHHHH...HXHHFFFFFF............",
+      "..................HHHCCCCCCXH.FFFFF.............",
+      ".............H....HHHCCCCCCX...FFF..............",
+      "...................HHCCCCCCX....................",
+      ".................T...CCCCCCX....................",
+      ".....................CCCCCCX....................",
+      ".....................CCCCCCX....................",
+      "....................TCCCCCCX........TTTTT.......",
+      ".....................CCCCCCX........TTTTT.......",
+      ".....................CCCCCCX........TTTTT.......",
+      ".....................CCCCCCX........TTTTT.......",
+      ".................HHH.CCCCCCX........TTTTT.......",
+      ".................HHH.CCCCCCX....................",
+      ".................HHH.CCCCCCX....................",
+      "....................FCCCCCCX..........FFF.......",
+      ".....................CCCCCCX....................",
+      ".....................CCCCCCX....................",
+      "............T........CCCCCCX....................",
+      ".....................CCCCCCX....................",
+      ".....................CCCCCCX....................",
+      ".....................CCCCCCX....................",
+      "............FF.......CCCCCCX....................",
+      "...........FFF.......CCCCCCX....................",
+      "...........FFF.......CCCCCCX....................",
+      "...........FFF.......CCCCCCX....................",
+      "........FFFFF........CCCCCCX....................",
+      ".......FFFFF.........CCCCCCX....................",
+      "........FF......................................",
+      "........H...............................F.......",
+      ".......HHH...........................FFFFFFFHHHF",
+      ".......HHH...........................FFFFFFHHHHF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "stquentin": {
+        "x": 9625,
+        "y": 5375
+      },
+      "francilly": {
+        "x": 5125,
+        "y": 5875
+      },
+      "holnon": {
+        "x": 4375,
+        "y": 6625
+      },
+      "savy": {
+        "x": 3125,
+        "y": 3375
+      },
+      "mh": {
+        "x": 4625,
+        "y": 4625
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 3375
+      },
+      "nw_edge": {
+        "x": 125,
+        "y": 8125
+      },
+      "e_edge": {
+        "x": 11875,
+        "y": 5375
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "savy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "savy",
+        "to": "mh",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mh",
+        "to": "stquentin",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "holnon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "holnon",
+        "to": "francilly",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "francilly",
+        "to": "stquentin",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "savy",
+        "to": "holnon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stquentin",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 14,
+    "objectives": [
+      {
+        "id": "mh",
+        "name": "マンチェスター・ヒル",
+        "x": 4625,
+        "y": 4625,
+        "radiusM": 400,
+        "weight": 2,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "francilly",
+        "name": "フランシリー=セランシー",
+        "x": 5125,
+        "y": 5875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "holnon",
+        "name": "オルノン",
+        "x": 4375,
+        "y": 6625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "savy",
+        "name": "サヴィ",
+        "x": 3125,
+        "y": 3375,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "uk"
+      },
+      {
+        "id": "stquentin",
+        "name": "サン=カンタン",
+        "x": 9625,
+        "y": 5375,
+        "radiusM": 800,
+        "weight": 1,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "de": {
+        "decisive": {
+          "required": [
+            "mh",
+            "francilly",
+            "holnon",
+            "savy"
+          ]
+        },
+        "limited": {
+          "required": [
+            "mh",
+            "francilly"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "uk": {
+        "decisive": {
+          "required": [
+            "mh",
+            "francilly",
+            "holnon",
+            "savy"
+          ]
+        },
+        "limited": {
+          "required": [
+            "mh"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 4,
+      "uk": 3
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.0,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.5,
+      "allowed": [
+        "fog",
+        "overcast"
+      ],
+      "schedule": [
+        {
+          "turn": 7,
+          "weather": "overcast",
+          "allowed": [
+            "overcast",
+            "clear"
+          ]
+        }
+      ]
+    },
+    "preRegistered": {
+      "de": [
+        {
+          "x": 4625,
+          "y": 4625
+        },
+        {
+          "x": 5125,
+          "y": 5875
+        },
+        {
+          "x": 3625,
+          "y": 5125
+        },
+        {
+          "x": 3625,
+          "y": 3375
+        }
+      ]
+    },
+    "reinforcements": [
+      {
+        "turn": 7,
+        "id": "de-ir-d",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 11875,
+        "y": 5375,
+        "facing": 270,
+        "name": "第2線の連隊"
+      },
+      {
+        "turn": 10,
+        "id": "uk-res-bde",
+        "side": "uk",
+        "toe": "uk-inf-bde-1918",
+        "x": 125,
+        "y": 3375,
+        "facing": 90,
+        "strength": 0.8,
+        "name": "軍団の予備の旅団"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "uk-16-man",
+      "side": "uk",
+      "toe": "uk-inf-bn-1918",
+      "x": 4625,
+      "y": 4625,
+      "facing": 90,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "name": "第16マンチェスター大隊"
+    },
+    {
+      "id": "uk-fwd-n",
+      "side": "uk",
+      "toe": "uk-inf-bn-1918",
+      "x": 5375,
+      "y": 6125,
+      "facing": 90,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "name": "前方地帯の大隊(北)"
+    },
+    {
+      "id": "uk-bz-bde",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 3625,
+      "y": 5125,
+      "facing": 90,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "strength": 0.67,
+      "name": "戦闘地帯の旅団"
+    },
+    {
+      "id": "uk-30-mg",
+      "side": "uk",
+      "toe": "uk-mg-bn-1918",
+      "x": 3625,
+      "y": 3675,
+      "facing": 90,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "name": "第30機関銃大隊"
+    },
+    {
+      "id": "uk-rfa-a",
+      "side": "uk",
+      "toe": "uk-rfa-bde-1918",
+      "x": 625,
+      "y": 4875,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 甲"
+    },
+    {
+      "id": "uk-rfa-b",
+      "side": "uk",
+      "toe": "uk-rfa-bde-1918",
+      "x": 625,
+      "y": 1875,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "野砲旅団 乙"
+    },
+    {
+      "id": "de-ir-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6875,
+      "y": 6375,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "training": "veteran",
+      "name": "突撃の連隊(北)"
+    },
+    {
+      "id": "de-ir-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6875,
+      "y": 4125,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "training": "veteran",
+      "name": "突撃の連隊(中)"
+    },
+    {
+      "id": "de-ir-c",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6875,
+      "y": 1875,
+      "facing": 270,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "training": "veteran",
+      "name": "突撃の連隊(南)"
+    },
+    {
+      "id": "de-art-a",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11125,
+      "y": 7875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "砲兵 甲"
+    },
+    {
+      "id": "de-art-b",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11125,
+      "y": 6125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "砲兵 乙"
+    },
+    {
+      "id": "de-art-c",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11125,
+      "y": 4625,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "砲兵 丙"
+    },
+    {
+      "id": "de-art-d",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11125,
+      "y": 2875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "砲兵 丁"
+    },
+    {
+      "id": "de-art-e",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11875,
+      "y": 6875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "砲兵 戊"
+    },
+    {
+      "id": "de-art-f",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11875,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "砲兵 己"
+    }
+  ],
+  "depots": [
+    {
+      "id": "uk-w",
+      "side": "uk",
+      "nodeId": "w_edge",
+      "ammoT": 200,
+      "fuelT": 20
+    },
+    {
+      "id": "de-e",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 300,
+      "fuelT": 20
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "霧の中で前方地帯の堡塁は間を抜かれて囲まれ、マンチェスター・ヒルは11:30に囲まれて16:00に降った(エルストブ中佐は戦死し、ヴィクトリア十字章)。英は初日に約38,500名(うち捕虜約21,000)を失ったが、戦闘地帯の多くはこの日は保った。"
+  },
+  "formations": {
+    "uk-30d": {
+      "name": "第30師団",
+      "side": "uk",
+      "units": [
+        "uk-30-mg",
+        "uk-rfa-a",
+        "uk-rfa-b"
+      ]
+    },
+    "uk-90b": {
+      "name": "第90旅団",
+      "side": "uk",
+      "parent": "uk-30d",
+      "units": [
+        "uk-16-man",
+        "uk-fwd-n",
+        "uk-bz-bde"
+      ]
+    },
+    "uk-res": {
+      "name": "軍団の予備",
+      "side": "uk",
+      "units": [
+        "uk-res-bde"
+      ]
+    },
+    "de-18a": {
+      "name": "独第18軍の突撃部隊",
+      "side": "de",
+      "units": [
+        "de-ir-a",
+        "de-ir-b",
+        "de-ir-c",
+        "de-ir-d",
+        "de-art-a",
+        "de-art-b",
+        "de-art-c",
+        "de-art-d",
+        "de-art-e",
+        "de-art-f"
+      ]
+    }
+  }
+}

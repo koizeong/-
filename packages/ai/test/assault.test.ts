@@ -200,3 +200,31 @@ describe("総攻撃の段取り", () => {
     expect(planAssault(v, a, ctx, 1)).toBeNull();
   });
 });
+
+describe("砲撃がそのターンのうちに着弾する時代の総攻撃", () => {
+  it("砲撃を要請したターンを着弾中とみなして待ち、次のターンに強襲で突入する(前は集結点で待ち続けた)", async () => {
+    const sim = await import("@brigade/sim-core");
+    const { decide: aiDecide, DEFAULT_AI: cfg } = await import("../src/index.js");
+    const { assess: aiAssess } = await import("../src/assess.js");
+    const { planAssault: plan, assaultRole: role } = await import("../src/assault.js");
+    const { loadPacks: packs, loadScenarioJson: load, unwrap: un } = await import("../../sim-core/test/helpers.js");
+    const sc = un(sim.buildScenario(load("michael-1918-03-21"), packs()));
+    let state = sc.start(3);
+    let requestedAt = -1;
+    let stormed = false;
+    for (let t = 0; t < 8 && !stormed; t++) {
+      const v = sim.viewForSide(state, "de");
+      const p = plan(v, aiAssess(v, sc.ctx), sc.ctx, 3);
+      if (p?.requestBarrage && requestedAt < 0) {
+        requestedAt = t;
+        expect(p.barrageNow).toBe(true);
+        expect(v.own.filter((u) => p.slots.has(u.id)).some((u) => role(u, p, sc.ctx) === "wait")).toBe(true);
+      }
+      if (requestedAt >= 0 && t > requestedAt && p && v.own.some((u) => p.slots.has(u.id) && role(u, p, sc.ctx) === "storm")) stormed = true;
+      const ds = ["de", "uk"].map((s) => aiDecide(sim.viewForSide(state, s), sc.ctx, cfg, 3));
+      state = sim.resolveTurn(state, ds.flatMap((d) => d.orders), sc.ctx, ds.flatMap((d) => d.hqCommands)).state;
+    }
+    expect(requestedAt).toBeGreaterThanOrEqual(0);
+    expect(stormed).toBe(true);
+  }, 120_000);
+});

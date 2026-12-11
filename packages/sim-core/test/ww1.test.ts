@@ -93,4 +93,26 @@ describe("第一次大戦のルールパック", () => {
     const r = resolveTurn(sc.value.start(1), [], sc.value.ctx);
     expect(r.state.turn).toBe(2);
   });
+  it("ミヒャエル作戦の初日は第一次大戦のルールで読み込み、独軍は試射なしの標定した地点を持つ", () => {
+    const sc = buildScenario(loadScenarioJson("michael-1918-03-21"), loadPacks());
+    if (!sc.ok) throw new Error(sc.errors.join("\n"));
+    expect(sc.value.ctx.rules.id).toBe("ww1");
+    expect(sc.value.ctx.scenario.preRegistered?.["de"]?.length ?? 0).toBeGreaterThan(0);
+    expect(sc.value.ctx.rules.supply.shells?.basicLoadRounds).toBe(300);
+    const r = resolveTurn(sc.value.start(1), [], sc.value.ctx);
+    expect(r.state.turn).toBe(2);
+  });
+
+  it("アミアンの初日は第一次大戦のルールで読み込み、英の戦車は遅く故障する(ホイペットは Mark V より速い)", () => {
+    const sc = buildScenario(loadScenarioJson("amiens-1918-08-08"), loadPacks());
+    if (!sc.ok) throw new Error(sc.errors.join("\n"));
+    const toes = sc.value.ctx.toes.toes;
+    const mk5 = toes["uk-tank-bn-mk5-1918"]!;
+    const whippet = toes["uk-tank-bn-whippet-1918"]!;
+    expect(mk5.breakdown?.perKm).toBeGreaterThan(0);
+    expect(whippet.speedMpm!).toBeGreaterThan(mk5.speedMpm!);
+    expect(sc.value.ctx.scenario.preRegistered?.["au"]?.length ?? 0).toBeGreaterThan(0);
+    const r = resolveTurn(sc.value.start(1), [], sc.value.ctx);
+    expect(r.state.turn).toBe(2);
+  });
 });

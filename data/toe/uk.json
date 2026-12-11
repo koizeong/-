@@ -594,6 +594,169 @@
       },
       "trains": "horse"
     },
+    "uk-rfa-bde-1918": {
+      "name": "野砲旅団(18ポンド砲・英1918)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 171.14,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "旅団本部・観測",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 40
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊(18ポンド砲)",
+          "count": 3,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 60
+            },
+            {
+              "item": "uk-18pdr",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "砲兵中隊(4.5インチ榴弾砲)",
+          "count": 1,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 60
+            },
+            {
+              "item": "uk-45in-how",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "horse"
+    },
+    "uk-tank-bn-mk5-1918": {
+      "name": "戦車大隊(Mark V・英1918)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 18.68,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 30
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊(Mark V)",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "uk-mk5-male",
+              "count": 6
+            },
+            {
+              "item": "uk-mk5-female",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "speedMpm": 82.2,
+      "breakdown": {
+        "perKm": 0.025,
+        "ditchPerKm": 0.015
+      },
+      "crewFatigueMultiplier": 1.5
+    },
+    "uk-tank-bn-whippet-1918": {
+      "name": "軽戦車大隊(ホイペット・英1918)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 8.3,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "uk-smle",
+              "count": 30
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊(ホイペット)",
+          "count": 3,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "uk-whippet",
+              "count": 16
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "speedMpm": 148.9,
+      "breakdown": {
+        "perKm": 0.025,
+        "ditchPerKm": 0.01
+      },
+      "crewFatigueMultiplier": 1.5
+    },
     "uk-armd-regt-1950": {
       "name": "機甲連隊(センチュリオン・英1950)",
       "branch": "armor",
