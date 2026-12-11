@@ -1,0 +1,1548 @@
+{
+  "id": "manstein-1943",
+  "name": "マンシュタインの反撃(1943年2〜3月)",
+  "description": "スターリングラードの後、ドニエプルへ伸びきったソ連の先鋒を、マンシュタインが南北から挟む。SS装甲軍団と第48装甲軍団はパヴログラードの第6軍とポポフ機動集団を破り、ハリコフ・ベルゴロドを取り返せるか。雪解けの前に。1段階は3日、11段階。v0・概略図(師団の数・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/manstein-1943.md。作り直しは tools/campaigns/build_manstein_1943.py。部隊1つ≒1個師団。編成は1942年の東部戦線で代えた。ソ連の先鋒の燃料・弾薬の乏しさは始めの携行備蓄で表す",
+  "era": "1942-ostfront",
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    },
+    {
+      "id": "su",
+      "name": "ソ連軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1943-02-19",
+    "daysPerStage": 3,
+    "stages": 11
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "snow"
+    },
+    {
+      "stage": 3,
+      "weather": "overcast"
+    },
+    {
+      "stage": 5,
+      "weather": "clear"
+    },
+    {
+      "stage": 8,
+      "weather": "rain"
+    },
+    {
+      "stage": 10,
+      "weather": "overcast"
+    }
+  ],
+  "seasons": [
+    {
+      "stage": 1,
+      "name": "晩冬",
+      "ground": {
+        "snow": 0.5
+      }
+    },
+    {
+      "stage": 9,
+      "name": "雪解け",
+      "ground": {
+        "mud": 0.7
+      }
+    }
+  ],
+  "regions": {
+    "zaporozhye": {
+      "name": "ザポロージエ(南方軍集団の司令部・ドニエプルの橋)",
+      "x": 83.2,
+      "y": 37.7,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.8,
+          "name": "ドニエプル川"
+        }
+      ]
+    },
+    "dnepropetrovsk": {
+      "name": "ドニエプロペトロフスク(ドニエプルの橋)",
+      "x": 75.9,
+      "y": 106.6,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.8,
+          "name": "ドニエプル川"
+        }
+      ]
+    },
+    "poltava": {
+      "name": "ポルタヴァ(ケンプ支隊の後方)",
+      "x": 40.1,
+      "y": 232.0,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true
+    },
+    "krasnograd": {
+      "name": "クラスノグラード(SS装甲軍団の集結地)",
+      "x": 105.9,
+      "y": 207.6,
+      "biome": "steppe"
+    },
+    "stalino": {
+      "name": "スターリノ(第1装甲軍の後方)",
+      "x": 277.4,
+      "y": 55.5,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true
+    },
+    "sinelnikovo": {
+      "name": "シネリニコヴォ(鉄道の分岐)",
+      "x": 111.0,
+      "y": 91.0,
+      "biome": "steppe"
+    },
+    "pavlograd": {
+      "name": "パヴログラード(第6軍の先鋒)",
+      "x": 136.5,
+      "y": 114.3,
+      "biome": "steppe"
+    },
+    "lozovaya": {
+      "name": "ロゾヴァヤ(鉄道の分岐)",
+      "x": 169.4,
+      "y": 154.3,
+      "biome": "steppe"
+    },
+    "krasnoarmeyskoye": {
+      "name": "クラスノアルメイスコエ(ポポフ機動集団)",
+      "x": 231.4,
+      "y": 86.6,
+      "biome": "steppe"
+    },
+    "barvenkovo": {
+      "name": "バルヴェンコヴォ",
+      "x": 220.5,
+      "y": 155.4,
+      "biome": "steppe"
+    },
+    "slavyansk": {
+      "name": "スラヴャンスク・クラマトルスク",
+      "x": 263.5,
+      "y": 149.9,
+      "biome": "western-farmland"
+    },
+    "izyum": {
+      "name": "イジュム(ドネツの渡河)",
+      "x": 238.7,
+      "y": 189.8,
+      "biome": "steppe",
+      "supply": "su",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "北ドネツ川"
+        }
+      ]
+    },
+    "merefa": {
+      "name": "メレファ(ハリコフの南西)",
+      "x": 149.6,
+      "y": 257.5,
+      "biome": "steppe"
+    },
+    "kharkov": {
+      "name": "ハリコフ",
+      "x": 162.8,
+      "y": 276.4,
+      "biome": "western-farmland",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.7,
+          "size": 2,
+          "name": "ハリコフ"
+        }
+      ]
+    },
+    "chuguev": {
+      "name": "チュグエフ(北ドネツ)",
+      "x": 196.4,
+      "y": 259.7,
+      "biome": "steppe",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "北ドネツ川"
+        }
+      ]
+    },
+    "valki": {
+      "name": "ヴァルキ・リュボティン",
+      "x": 118.3,
+      "y": 258.6,
+      "biome": "steppe"
+    },
+    "bogodukhov": {
+      "name": "ボゴドゥホフ",
+      "x": 111.7,
+      "y": 295.3,
+      "biome": "steppe"
+    },
+    "akhtyrka": {
+      "name": "アフティルカ(第40軍の先鋒)",
+      "x": 65.7,
+      "y": 310.8,
+      "biome": "steppe"
+    },
+    "belgorod": {
+      "name": "ベルゴロド(北ドネツの上流)",
+      "x": 189.1,
+      "y": 344.1,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.4,
+          "name": "北ドネツ川"
+        },
+        {
+          "kind": "city",
+          "at": 0.7,
+          "name": "ベルゴロド"
+        }
+      ]
+    },
+    "kupyansk": {
+      "name": "クピャンスク(南西戦線の後方)",
+      "x": 264.3,
+      "y": 245.3,
+      "biome": "steppe",
+      "supply": "su",
+      "airbase": true
+    },
+    "oboyan": {
+      "name": "オボヤン・クルスク方面(ヴォロネジ戦線の後方)",
+      "x": 165.7,
+      "y": 411.8,
+      "biome": "steppe",
+      "supply": "su",
+      "airbase": true
+    }
+  },
+  "links": [
+    {
+      "a": "zaporozhye",
+      "b": "dnepropetrovsk",
+      "kind": "rail"
+    },
+    {
+      "a": "zaporozhye",
+      "b": "sinelnikovo",
+      "kind": "rail"
+    },
+    {
+      "a": "zaporozhye",
+      "b": "stalino",
+      "kind": "rail"
+    },
+    {
+      "a": "dnepropetrovsk",
+      "b": "sinelnikovo",
+      "kind": "rail"
+    },
+    {
+      "a": "dnepropetrovsk",
+      "b": "krasnograd",
+      "kind": "road"
+    },
+    {
+      "a": "dnepropetrovsk",
+      "b": "poltava",
+      "kind": "rail"
+    },
+    {
+      "a": "poltava",
+      "b": "krasnograd",
+      "kind": "rail"
+    },
+    {
+      "a": "poltava",
+      "b": "valki",
+      "kind": "rail"
+    },
+    {
+      "a": "poltava",
+      "b": "akhtyrka",
+      "kind": "road"
+    },
+    {
+      "a": "krasnograd",
+      "b": "valki",
+      "kind": "road"
+    },
+    {
+      "a": "krasnograd",
+      "b": "merefa",
+      "kind": "rail"
+    },
+    {
+      "a": "krasnograd",
+      "b": "pavlograd",
+      "kind": "road"
+    },
+    {
+      "a": "krasnograd",
+      "b": "lozovaya",
+      "kind": "track"
+    },
+    {
+      "a": "sinelnikovo",
+      "b": "pavlograd",
+      "kind": "rail"
+    },
+    {
+      "a": "pavlograd",
+      "b": "lozovaya",
+      "kind": "rail"
+    },
+    {
+      "a": "pavlograd",
+      "b": "krasnoarmeyskoye",
+      "kind": "road"
+    },
+    {
+      "a": "stalino",
+      "b": "krasnoarmeyskoye",
+      "kind": "rail"
+    },
+    {
+      "a": "stalino",
+      "b": "slavyansk",
+      "kind": "rail"
+    },
+    {
+      "a": "krasnoarmeyskoye",
+      "b": "barvenkovo",
+      "kind": "road"
+    },
+    {
+      "a": "krasnoarmeyskoye",
+      "b": "slavyansk",
+      "kind": "road"
+    },
+    {
+      "a": "lozovaya",
+      "b": "barvenkovo",
+      "kind": "rail"
+    },
+    {
+      "a": "lozovaya",
+      "b": "merefa",
+      "kind": "rail"
+    },
+    {
+      "a": "barvenkovo",
+      "b": "izyum",
+      "kind": "road"
+    },
+    {
+      "a": "barvenkovo",
+      "b": "slavyansk",
+      "kind": "rail"
+    },
+    {
+      "a": "slavyansk",
+      "b": "izyum",
+      "kind": "rail"
+    },
+    {
+      "a": "izyum",
+      "b": "kupyansk",
+      "kind": "rail"
+    },
+    {
+      "a": "izyum",
+      "b": "chuguev",
+      "kind": "road"
+    },
+    {
+      "a": "merefa",
+      "b": "kharkov",
+      "kind": "rail"
+    },
+    {
+      "a": "merefa",
+      "b": "valki",
+      "kind": "road"
+    },
+    {
+      "a": "kharkov",
+      "b": "valki",
+      "kind": "rail"
+    },
+    {
+      "a": "kharkov",
+      "b": "chuguev",
+      "kind": "rail"
+    },
+    {
+      "a": "kharkov",
+      "b": "bogodukhov",
+      "kind": "road"
+    },
+    {
+      "a": "kharkov",
+      "b": "belgorod",
+      "kind": "rail"
+    },
+    {
+      "a": "chuguev",
+      "b": "kupyansk",
+      "kind": "rail"
+    },
+    {
+      "a": "chuguev",
+      "b": "belgorod",
+      "kind": "track"
+    },
+    {
+      "a": "valki",
+      "b": "bogodukhov",
+      "kind": "road"
+    },
+    {
+      "a": "bogodukhov",
+      "b": "akhtyrka",
+      "kind": "road"
+    },
+    {
+      "a": "bogodukhov",
+      "b": "belgorod",
+      "kind": "road"
+    },
+    {
+      "a": "akhtyrka",
+      "b": "oboyan",
+      "kind": "track"
+    },
+    {
+      "a": "belgorod",
+      "b": "oboyan",
+      "kind": "rail"
+    },
+    {
+      "a": "belgorod",
+      "b": "kupyansk",
+      "kind": "track"
+    }
+  ],
+  "control": {
+    "zaporozhye": "de",
+    "dnepropetrovsk": "de",
+    "poltava": "de",
+    "krasnograd": "de",
+    "stalino": "de",
+    "sinelnikovo": "de",
+    "pavlograd": "su",
+    "lozovaya": "su",
+    "krasnoarmeyskoye": "su",
+    "barvenkovo": "su",
+    "slavyansk": "su",
+    "izyum": "su",
+    "merefa": "su",
+    "kharkov": "su",
+    "chuguev": "su",
+    "valki": "su",
+    "bogodukhov": "su",
+    "akhtyrka": "su",
+    "belgorod": "su",
+    "kupyansk": "su",
+    "oboyan": "su"
+  },
+  "formations": [
+    {
+      "id": "de-lah",
+      "side": "de",
+      "name": "ライプシュタンダルテ",
+      "region": "krasnograd",
+      "units": [
+        {
+          "id": "de-lah-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "de-lah-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "de-lah-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.85
+        }
+      ],
+      "commander": {
+        "name": "ディートリヒ",
+        "traits": [
+          "aggressive",
+          "inspiring"
+        ]
+      }
+    },
+    {
+      "id": "de-dr",
+      "side": "de",
+      "name": "ダス・ライヒ",
+      "region": "krasnograd",
+      "units": [
+        {
+          "id": "de-dr-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "de-dr-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "de-dr-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-tk",
+      "side": "de",
+      "name": "トーテンコップ",
+      "region": "krasnograd",
+      "units": [
+        {
+          "id": "de-tk-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "de-tk-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "de-tk-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.85
+        }
+      ]
+    },
+    {
+      "id": "de-xlviii-pz",
+      "side": "de",
+      "name": "第48装甲軍団(第6・第11装甲師団)",
+      "region": "zaporozhye",
+      "units": [
+        {
+          "id": "de-xlviii-pz-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-xlviii-pz-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-xlviii-pz-pz2",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-xlviii-pz-mot2",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-xlviii-pz-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-xlviii-pz-art2",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.55
+        }
+      ]
+    },
+    {
+      "id": "de-17pz",
+      "side": "de",
+      "name": "第17装甲師団",
+      "region": "zaporozhye",
+      "units": [
+        {
+          "id": "de-17pz-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-17pz-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.55
+        },
+        {
+          "id": "de-17pz-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.55
+        }
+      ]
+    },
+    {
+      "id": "de-xl-pz",
+      "side": "de",
+      "name": "第40装甲軍団(第7装甲師団・SSヴィーキング)",
+      "region": "stalino",
+      "units": [
+        {
+          "id": "de-xl-pz-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-xl-pz-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-xl-pz-pz2",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-xl-pz-mot2",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-xl-pz-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-1pza-inf",
+      "side": "de",
+      "name": "第1装甲軍の歩兵の師団",
+      "region": "stalino",
+      "units": [
+        {
+          "id": "de-1pza-inf-i1",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-1pza-inf-i2",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-1pza-inf-i3",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-1pza-inf-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-kempf-gd",
+      "side": "de",
+      "name": "ケンプ支隊のグロースドイッチュラント",
+      "region": "poltava",
+      "units": [
+        {
+          "id": "de-kempf-gd-pz1",
+          "toe": "de_panzer_regiment_1942",
+          "training": "veteran",
+          "strength": 0.75
+        },
+        {
+          "id": "de-kempf-gd-mot1",
+          "toe": "de_motorized_infantry_regiment_1942",
+          "training": "veteran",
+          "strength": 0.75
+        }
+      ]
+    },
+    {
+      "id": "de-kempf-inf",
+      "side": "de",
+      "name": "ケンプ支隊の歩兵(第167・第320歩兵師団ほか)",
+      "region": "poltava",
+      "units": [
+        {
+          "id": "de-kempf-inf-i1",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-kempf-inf-i2",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-kempf-inf-i3",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-kempf-inf-art1",
+          "toe": "de_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-dnepr",
+      "side": "de",
+      "name": "ドニエプルの渡河点の守備",
+      "region": "dnepropetrovsk",
+      "units": [
+        {
+          "id": "de-dnepr-i1",
+          "toe": "de_infantry_regiment_1942",
+          "training": "green",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-reinf",
+      "side": "de",
+      "name": "東へ送られた歩兵の師団",
+      "region": "poltava",
+      "arriveStage": 5,
+      "units": [
+        {
+          "id": "de-reinf-i1",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-reinf-i2",
+          "toe": "de_infantry_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "su-6a",
+      "side": "su",
+      "name": "第6軍(ハリトーノフ)",
+      "region": "pavlograd",
+      "units": [
+        {
+          "id": "su-6a-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-r3",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-r4",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-tb2",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        },
+        {
+          "id": "su-6a-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        },
+        {
+          "id": "su-6a-art3",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "su-6a-lozovaya",
+      "side": "su",
+      "name": "第6軍の後続(ロゾヴァヤ)",
+      "region": "lozovaya",
+      "units": [
+        {
+          "id": "su-6a-lozovaya-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-lozovaya-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-lozovaya-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-6a-lozovaya-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "su-popov",
+      "side": "su",
+      "name": "ポポフ機動集団",
+      "region": "krasnoarmeyskoye",
+      "units": [
+        {
+          "id": "su-popov-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.25,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-popov-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.25,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-popov-tb2",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.25,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-popov-tb3",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.25,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-popov-tb4",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.25,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-popov-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.25
+        },
+        {
+          "id": "su-popov-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.25
+        }
+      ],
+      "commander": {
+        "name": "ポポフ",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "su-1ga",
+      "side": "su",
+      "name": "第1親衛軍",
+      "region": "slavyansk",
+      "units": [
+        {
+          "id": "su-1ga-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-r3",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-r4",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "su-1ga-barv",
+      "side": "su",
+      "name": "第1親衛軍の左翼(バルヴェンコヴォ)",
+      "region": "barvenkovo",
+      "units": [
+        {
+          "id": "su-1ga-barv-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-1ga-barv-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "su-3ta",
+      "side": "su",
+      "name": "第3戦車軍(ルイバルコ)",
+      "region": "merefa",
+      "units": [
+        {
+          "id": "su-3ta-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-3ta-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-3ta-r3",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-3ta-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-3ta-tb2",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-3ta-tb3",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-3ta-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        },
+        {
+          "id": "su-3ta-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ],
+      "commander": {
+        "name": "ルイバルコ",
+        "traits": [
+          "tenacious",
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "su-kharkov",
+      "side": "su",
+      "name": "ハリコフの守備(第3戦車軍の後方)",
+      "region": "kharkov",
+      "units": [
+        {
+          "id": "su-kharkov-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "su-kharkov-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "su-69a",
+      "side": "su",
+      "name": "第69軍",
+      "region": "valki",
+      "units": [
+        {
+          "id": "su-69a-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-69a-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-69a-r3",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-69a-r4",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-69a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "su-40a",
+      "side": "su",
+      "name": "第40軍",
+      "region": "akhtyrka",
+      "units": [
+        {
+          "id": "su-40a-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-40a-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-40a-r3",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-40a-r4",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-40a-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.4,
+          "ammo": 0.5,
+          "fuel": 0.3
+        },
+        {
+          "id": "su-40a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        },
+        {
+          "id": "su-40a-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "su-belgorod",
+      "side": "su",
+      "name": "ベルゴロドの守備",
+      "region": "belgorod",
+      "units": [
+        {
+          "id": "su-belgorod-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "su-21a",
+      "side": "su",
+      "name": "第21軍・第64軍(最高司令部の予備)",
+      "region": "oboyan",
+      "arriveStage": 7,
+      "units": [
+        {
+          "id": "su-21a-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-r3",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-r4",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-r5",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-r6",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-art2",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "su-21a-art3",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "su-reserve-sw",
+      "side": "su",
+      "name": "南西戦線の予備(第1親衛戦車軍団ほか)",
+      "region": "kupyansk",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "su-reserve-sw-r1",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-reserve-sw-r2",
+          "toe": "su_rifle_regiment_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-reserve-sw-tb1",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-reserve-sw-tb2",
+          "toe": "su_tank_brigade_1942",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-reserve-sw-art1",
+          "toe": "su_artillery_battalion_1942",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "de-lf4",
+      "side": "de",
+      "name": "第4航空艦隊",
+      "base": "zaporozhye",
+      "rangeKm": 350,
+      "fighters": 3,
+      "strike": 5
+    },
+    {
+      "id": "de-lf4-n",
+      "side": "de",
+      "name": "第4航空艦隊(ポルタヴァ)",
+      "base": "poltava",
+      "rangeKm": 300,
+      "fighters": 2,
+      "strike": 2
+    },
+    {
+      "id": "su-17va",
+      "side": "su",
+      "name": "第17航空軍",
+      "base": "izyum",
+      "rangeKm": 300,
+      "fighters": 2,
+      "strike": 2
+    },
+    {
+      "id": "su-2va",
+      "side": "su",
+      "name": "第2航空軍",
+      "base": "oboyan",
+      "rangeKm": 300,
+      "fighters": 2,
+      "strike": 2
+    }
+  ],
+  "rules": {
+    "replacementBySide": {
+      "de": 0.02,
+      "su": 0.01
+    },
+    "stockCap": {
+      "su": {
+        "ammo": 0.7,
+        "fuel": 0.5
+      }
+    },
+    "maxUnitsPerBattle": 10,
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 4,
+          "strike": 8
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_dive_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "decisive",
+    "summary": "2月19日からの反撃で、第6軍とポポフ機動集団は北ドネツの向こうへ押し戻された。3月7日から北へ向きを変え、SS装甲軍団は3月14〜15日にハリコフを、18日にベルゴロドを取り返した。雪解けで攻勢は止まり、クルスクの突出部が残った"
+  },
+  "victory": {
+    "de": {
+      "conditions": [
+        {
+          "id": "kharkov",
+          "type": "region",
+          "region": "kharkov",
+          "points": 5
+        },
+        {
+          "id": "belgorod",
+          "type": "region",
+          "region": "belgorod",
+          "points": 3
+        },
+        {
+          "id": "pavlograd",
+          "type": "region",
+          "region": "pavlograd",
+          "points": 2
+        },
+        {
+          "id": "lozovaya",
+          "type": "region",
+          "region": "lozovaya",
+          "points": 1
+        },
+        {
+          "id": "krasnoarmeyskoye",
+          "type": "region",
+          "region": "krasnoarmeyskoye",
+          "points": 2
+        },
+        {
+          "id": "izyum",
+          "type": "region",
+          "region": "izyum",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 13,
+        "requires": [
+          "kharkov",
+          "belgorod"
+        ]
+      },
+      "limited": {
+        "minPoints": 7,
+        "requires": [
+          "pavlograd"
+        ]
+      }
+    },
+    "su": {
+      "conditions": [
+        {
+          "id": "kharkov",
+          "type": "region",
+          "region": "kharkov",
+          "points": 5
+        },
+        {
+          "id": "pavlograd",
+          "type": "region",
+          "region": "pavlograd",
+          "points": 3
+        },
+        {
+          "id": "sinelnikovo",
+          "type": "region",
+          "region": "sinelnikovo",
+          "points": 2
+        },
+        {
+          "id": "belgorod",
+          "type": "region",
+          "region": "belgorod",
+          "points": 2
+        },
+        {
+          "id": "krasnograd",
+          "type": "region",
+          "region": "krasnograd",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.5,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 11,
+        "requires": [
+          "kharkov",
+          "pavlograd"
+        ]
+      },
+      "limited": {
+        "minPoints": 7,
+        "requires": [
+          "kharkov"
+        ]
+      }
+    }
+  }
+}

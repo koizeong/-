@@ -1,0 +1,1889 @@
+{
+  "id": "berlin-1945",
+  "name": "ベルリンの戦い(1945年4〜5月)",
+  "description": "ベルリン作戦。ジューコフはゼーロウ高地を正面から、コーネフはナイセ川を渡って南から、ロコソフスキーは北からベルリンへ。独軍はオーダー川の線と首都の防衛環を守り、ヴェンクの第12軍は西から来られるか。1段階は2日、9段階。v0・概略図(師団の数・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/berlin-1945.md。作り直しは tools/campaigns/build_berlin_1945.py。部隊1つ≒1個師団(1944年の国ごとの実数の編制表)。両軍の師団は軍ごとにまとめて減らした。米軍(エルベ川)は表していない",
+  "era": "1944-ostfront",
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    },
+    {
+      "id": "su",
+      "name": "ソ連軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1945-04-16",
+    "daysPerStage": 2,
+    "stages": 9
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "clear"
+    },
+    {
+      "stage": 4,
+      "weather": "overcast"
+    },
+    {
+      "stage": 6,
+      "weather": "rain"
+    },
+    {
+      "stage": 7,
+      "weather": "overcast"
+    }
+  ],
+  "regions": {
+    "berlin": {
+      "name": "ベルリン(市街・官庁街)",
+      "x": 68.0,
+      "y": 124.3,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true,
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.6,
+          "size": 3,
+          "name": "ベルリン"
+        },
+        {
+          "kind": "river",
+          "at": 0.75,
+          "name": "シュプレー川"
+        }
+      ]
+    },
+    "berlin-east": {
+      "name": "ベルリンの東の郊外(ケーペニック・マールツァーン)",
+      "x": 83.0,
+      "y": 119.9,
+      "biome": "western-farmland"
+    },
+    "bernau": {
+      "name": "ベルナウ(北東の郊外)",
+      "x": 80.9,
+      "y": 142.1,
+      "biome": "western-farmland"
+    },
+    "oranienburg": {
+      "name": "オラーニエンブルク(北の郊外)",
+      "x": 57.1,
+      "y": 149.9,
+      "biome": "western-farmland"
+    },
+    "potsdam": {
+      "name": "ポツダム(南西の郊外)",
+      "x": 44.9,
+      "y": 111.0,
+      "biome": "western-farmland"
+    },
+    "ketzin": {
+      "name": "ケッツィン・ナウエン(西の包囲の輪)",
+      "x": 30.6,
+      "y": 119.9,
+      "biome": "western-farmland"
+    },
+    "zossen": {
+      "name": "ツォッセン(陸軍総司令部)",
+      "x": 71.4,
+      "y": 91.0,
+      "biome": "western-farmland"
+    },
+    "seelow": {
+      "name": "ゼーロウ高地",
+      "x": 134.6,
+      "y": 125.4,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "size": 1.5,
+          "name": "ゼーロウ高地"
+        }
+      ]
+    },
+    "wriezen": {
+      "name": "ヴリーツェン(オーダーブルフの北)",
+      "x": 117.6,
+      "y": 146.5,
+      "biome": "western-farmland"
+    },
+    "muencheberg": {
+      "name": "ミュンヒェベルク・シュトラウスベルク",
+      "x": 118.3,
+      "y": 122.1,
+      "biome": "western-farmland"
+    },
+    "frankfurt": {
+      "name": "フランクフルト・アン・デア・オーダー(要塞)",
+      "x": 146.2,
+      "y": 105.5,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.35,
+          "name": "オーダー川"
+        },
+        {
+          "kind": "city",
+          "at": 0.7,
+          "name": "フランクフルト"
+        }
+      ]
+    },
+    "fuerstenwalde": {
+      "name": "フュルステンヴァルデ(シュプレー川)",
+      "x": 112.9,
+      "y": 106.6,
+      "biome": "western-farmland"
+    },
+    "halbe": {
+      "name": "ハルベの森",
+      "x": 88.4,
+      "y": 78.8,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "forest",
+          "name": "ハルベの森"
+        }
+      ]
+    },
+    "cottbus": {
+      "name": "コットブス",
+      "x": 131.2,
+      "y": 40.0,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.25,
+          "name": "ナイセ川"
+        },
+        {
+          "kind": "city",
+          "at": 0.75,
+          "name": "コットブス"
+        }
+      ]
+    },
+    "spremberg": {
+      "name": "シュプレムベルク",
+      "x": 134.0,
+      "y": 18.9,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "シュプレー川"
+        }
+      ]
+    },
+    "luebben": {
+      "name": "リュベン(シュプレーヴァルト)",
+      "x": 101.3,
+      "y": 59.9,
+      "biome": "western-farmland"
+    },
+    "jueterbog": {
+      "name": "ユーターボーク",
+      "x": 45.6,
+      "y": 65.5,
+      "biome": "western-farmland",
+      "airbase": true
+    },
+    "eberswalde": {
+      "name": "エーベルスヴァルデ(シュタイナー集団)",
+      "x": 96.6,
+      "y": 158.7,
+      "biome": "western-farmland"
+    },
+    "schwedt": {
+      "name": "シュヴェート(オーダー川の西岸)",
+      "x": 127.8,
+      "y": 184.3,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.3,
+          "name": "オーダー川"
+        }
+      ]
+    },
+    "prenzlau": {
+      "name": "プレンツラウ",
+      "x": 99.3,
+      "y": 213.1,
+      "biome": "western-farmland"
+    },
+    "belzig": {
+      "name": "ベルツィヒ(第12軍)",
+      "x": 12.9,
+      "y": 82.1,
+      "biome": "western-farmland",
+      "supply": "de"
+    },
+    "torgau": {
+      "name": "トルガウ(エルベ川)",
+      "x": 40.8,
+      "y": 17.8,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.6,
+          "name": "エルベ川"
+        }
+      ]
+    },
+    "kuestrin": {
+      "name": "キュストリンの橋頭堡",
+      "x": 152.3,
+      "y": 131.0,
+      "biome": "western-farmland",
+      "supply": "su",
+      "airbase": true
+    },
+    "lebus": {
+      "name": "レーブスの橋頭堡(フランクフルトの北)",
+      "x": 144.8,
+      "y": 114.3,
+      "biome": "western-farmland",
+      "supply": "su"
+    },
+    "neisse-east": {
+      "name": "ナイセ川の東岸(フォルスト・ムスカウ)",
+      "x": 156.4,
+      "y": 33.3,
+      "biome": "western-farmland",
+      "supply": "su",
+      "airbase": true
+    },
+    "oder-east-n": {
+      "name": "シュテッティンの南のオーダー川の東岸",
+      "x": 142.8,
+      "y": 199.8,
+      "biome": "western-farmland",
+      "supply": "su",
+      "airbase": true
+    }
+  },
+  "links": [
+    {
+      "a": "berlin",
+      "b": "berlin-east",
+      "kind": "road"
+    },
+    {
+      "a": "berlin",
+      "b": "bernau",
+      "kind": "rail"
+    },
+    {
+      "a": "berlin",
+      "b": "oranienburg",
+      "kind": "rail"
+    },
+    {
+      "a": "berlin",
+      "b": "potsdam",
+      "kind": "rail"
+    },
+    {
+      "a": "berlin",
+      "b": "zossen",
+      "kind": "rail"
+    },
+    {
+      "a": "berlin-east",
+      "b": "muencheberg",
+      "kind": "rail"
+    },
+    {
+      "a": "berlin-east",
+      "b": "fuerstenwalde",
+      "kind": "rail"
+    },
+    {
+      "a": "berlin-east",
+      "b": "bernau",
+      "kind": "road"
+    },
+    {
+      "a": "berlin-east",
+      "b": "zossen",
+      "kind": "road"
+    },
+    {
+      "a": "bernau",
+      "b": "wriezen",
+      "kind": "road"
+    },
+    {
+      "a": "bernau",
+      "b": "eberswalde",
+      "kind": "rail"
+    },
+    {
+      "a": "bernau",
+      "b": "oranienburg",
+      "kind": "road"
+    },
+    {
+      "a": "oranienburg",
+      "b": "ketzin",
+      "kind": "road"
+    },
+    {
+      "a": "oranienburg",
+      "b": "eberswalde",
+      "kind": "road"
+    },
+    {
+      "a": "potsdam",
+      "b": "ketzin",
+      "kind": "road"
+    },
+    {
+      "a": "potsdam",
+      "b": "belzig",
+      "kind": "rail"
+    },
+    {
+      "a": "potsdam",
+      "b": "jueterbog",
+      "kind": "road"
+    },
+    {
+      "a": "potsdam",
+      "b": "zossen",
+      "kind": "road"
+    },
+    {
+      "a": "ketzin",
+      "b": "belzig",
+      "kind": "road"
+    },
+    {
+      "a": "zossen",
+      "b": "halbe",
+      "kind": "road"
+    },
+    {
+      "a": "zossen",
+      "b": "jueterbog",
+      "kind": "rail"
+    },
+    {
+      "a": "zossen",
+      "b": "luebben",
+      "kind": "road"
+    },
+    {
+      "a": "seelow",
+      "b": "kuestrin",
+      "kind": "rail"
+    },
+    {
+      "a": "seelow",
+      "b": "muencheberg",
+      "kind": "rail"
+    },
+    {
+      "a": "seelow",
+      "b": "wriezen",
+      "kind": "road"
+    },
+    {
+      "a": "seelow",
+      "b": "lebus",
+      "kind": "road"
+    },
+    {
+      "a": "wriezen",
+      "b": "kuestrin",
+      "kind": "road"
+    },
+    {
+      "a": "wriezen",
+      "b": "eberswalde",
+      "kind": "road"
+    },
+    {
+      "a": "muencheberg",
+      "b": "fuerstenwalde",
+      "kind": "road"
+    },
+    {
+      "a": "frankfurt",
+      "b": "lebus",
+      "kind": "rail"
+    },
+    {
+      "a": "frankfurt",
+      "b": "fuerstenwalde",
+      "kind": "rail"
+    },
+    {
+      "a": "frankfurt",
+      "b": "seelow",
+      "kind": "road"
+    },
+    {
+      "a": "fuerstenwalde",
+      "b": "halbe",
+      "kind": "road"
+    },
+    {
+      "a": "halbe",
+      "b": "luebben",
+      "kind": "road"
+    },
+    {
+      "a": "halbe",
+      "b": "jueterbog",
+      "kind": "track"
+    },
+    {
+      "a": "cottbus",
+      "b": "neisse-east",
+      "kind": "rail"
+    },
+    {
+      "a": "cottbus",
+      "b": "spremberg",
+      "kind": "rail"
+    },
+    {
+      "a": "cottbus",
+      "b": "luebben",
+      "kind": "rail"
+    },
+    {
+      "a": "cottbus",
+      "b": "frankfurt",
+      "kind": "road"
+    },
+    {
+      "a": "spremberg",
+      "b": "neisse-east",
+      "kind": "road"
+    },
+    {
+      "a": "spremberg",
+      "b": "torgau",
+      "kind": "road"
+    },
+    {
+      "a": "spremberg",
+      "b": "luebben",
+      "kind": "road"
+    },
+    {
+      "a": "luebben",
+      "b": "jueterbog",
+      "kind": "road"
+    },
+    {
+      "a": "jueterbog",
+      "b": "torgau",
+      "kind": "road"
+    },
+    {
+      "a": "jueterbog",
+      "b": "belzig",
+      "kind": "road"
+    },
+    {
+      "a": "torgau",
+      "b": "belzig",
+      "kind": "track"
+    },
+    {
+      "a": "eberswalde",
+      "b": "schwedt",
+      "kind": "road"
+    },
+    {
+      "a": "schwedt",
+      "b": "prenzlau",
+      "kind": "road"
+    },
+    {
+      "a": "schwedt",
+      "b": "oder-east-n",
+      "kind": "road"
+    },
+    {
+      "a": "prenzlau",
+      "b": "oder-east-n",
+      "kind": "road"
+    },
+    {
+      "a": "prenzlau",
+      "b": "oranienburg",
+      "kind": "road"
+    }
+  ],
+  "control": {
+    "berlin": "de",
+    "berlin-east": "de",
+    "bernau": "de",
+    "oranienburg": "de",
+    "potsdam": "de",
+    "ketzin": "de",
+    "zossen": "de",
+    "seelow": "de",
+    "wriezen": "de",
+    "muencheberg": "de",
+    "frankfurt": "de",
+    "fuerstenwalde": "de",
+    "halbe": "de",
+    "cottbus": "de",
+    "spremberg": "de",
+    "luebben": "de",
+    "jueterbog": "de",
+    "eberswalde": "de",
+    "schwedt": "de",
+    "prenzlau": "de",
+    "belzig": "de",
+    "torgau": "de",
+    "kuestrin": "su",
+    "lebus": "su",
+    "neisse-east": "su",
+    "oder-east-n": "su"
+  },
+  "formations": [
+    {
+      "id": "de-lvi",
+      "side": "de",
+      "name": "第56装甲軍団(ゼーロウ高地。第9降下猟兵・第20装甲擲弾兵・第303歩兵師団)",
+      "region": "seelow",
+      "units": [
+        {
+          "id": "de-lvi-i1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-lvi-i2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-lvi-i3",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-lvi-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-lvi-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-lvi-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-lvi-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ],
+      "commander": {
+        "name": "ヴァイトリング",
+        "traits": [
+          "tenacious",
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "de-ci",
+      "side": "de",
+      "name": "第101軍団(ヴリーツェン)",
+      "region": "wriezen",
+      "units": [
+        {
+          "id": "de-ci-i1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-ci-i2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-ci-i3",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-ci-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-xi-ss",
+      "side": "de",
+      "name": "第11SS装甲軍団(フュルステンヴァルデ)",
+      "region": "fuerstenwalde",
+      "units": [
+        {
+          "id": "de-xi-ss-i1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-xi-ss-i2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-xi-ss-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-xi-ss-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-xi-ss-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-xi-ss-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-frankfurt",
+      "side": "de",
+      "name": "フランクフルトの要塞の守備隊",
+      "region": "frankfurt",
+      "units": [
+        {
+          "id": "de-frankfurt-i1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-frankfurt-i2",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-frankfurt-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "green",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-reserve",
+      "side": "de",
+      "name": "軍集団の予備(ノルトラント・第18装甲擲弾兵・ミュンヒェベルク)",
+      "region": "muencheberg",
+      "units": [
+        {
+          "id": "de-reserve-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "veteran",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-reserve-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-reserve-pz2",
+          "toe": "de-pz4-abt-1944",
+          "training": "veteran",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-reserve-pg2",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-reserve-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-reserve-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-4pza-n",
+      "side": "de",
+      "name": "第4装甲軍の北(コットブス)",
+      "region": "cottbus",
+      "units": [
+        {
+          "id": "de-4pza-n-i1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-n-i2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-n-i3",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-n-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-n-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-n-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-4pza-n-art2",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-4pza-s",
+      "side": "de",
+      "name": "第4装甲軍の南(シュプレムベルク)",
+      "region": "spremberg",
+      "units": [
+        {
+          "id": "de-4pza-s-i1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-s-i2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-s-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-s-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "regular",
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-4pza-s-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-3pza",
+      "side": "de",
+      "name": "第3装甲軍(シュヴェート)",
+      "region": "schwedt",
+      "units": [
+        {
+          "id": "de-3pza-i1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-3pza-i2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-3pza-i3",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-3pza-i4",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-3pza-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-3pza-rear",
+      "side": "de",
+      "name": "第3装甲軍の後方(プレンツラウ)",
+      "region": "prenzlau",
+      "units": [
+        {
+          "id": "de-3pza-rear-i1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.6,
+          "ammo": 0.6,
+          "fuel": 0.3
+        }
+      ]
+    },
+    {
+      "id": "de-steiner",
+      "side": "de",
+      "name": "シュタイナー集団",
+      "region": "eberswalde",
+      "units": [
+        {
+          "id": "de-steiner-i1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-steiner-i2",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        }
+      ],
+      "commander": {
+        "name": "シュタイナー",
+        "traits": [
+          "cautious"
+        ]
+      }
+    },
+    {
+      "id": "de-berlin",
+      "side": "de",
+      "name": "ベルリンの守備隊(国民突撃隊・警察ほか)",
+      "region": "berlin",
+      "units": [
+        {
+          "id": "de-berlin-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-berlin-i2",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-berlin-i3",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-berlin-i4",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-berlin-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-berlin-e",
+      "side": "de",
+      "name": "ベルリンの東の防衛環",
+      "region": "berlin-east",
+      "units": [
+        {
+          "id": "de-berlin-e-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        },
+        {
+          "id": "de-berlin-e-i2",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5,
+          "ammo": 0.6,
+          "fuel": 0.3
+        }
+      ]
+    },
+    {
+      "id": "de-12a",
+      "side": "de",
+      "name": "第12軍(ヴェンク)",
+      "region": "belzig",
+      "units": [
+        {
+          "id": "de-12a-i1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.8
+        },
+        {
+          "id": "de-12a-i2",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.8
+        },
+        {
+          "id": "de-12a-i3",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.8
+        },
+        {
+          "id": "de-12a-art1",
+          "toe": "de-art-abt-lefh18",
+          "training": "green",
+          "strength": 0.8
+        }
+      ],
+      "commander": {
+        "name": "ヴェンク",
+        "traits": [
+          "methodical",
+          "inspiring"
+        ]
+      }
+    },
+    {
+      "id": "su-8ga",
+      "side": "su",
+      "name": "第8親衛軍(チュイコフ)",
+      "region": "kuestrin",
+      "units": [
+        {
+          "id": "su-8ga-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-8ga-r2",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-8ga-r3",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-8ga-r4",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-8ga-r5",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-8ga-hv1",
+          "toe": "su-heavy-tank-regt-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-8ga-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-8ga-art2",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ],
+      "commander": {
+        "name": "チュイコフ",
+        "traits": [
+          "tenacious",
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "su-5sa",
+      "side": "su",
+      "name": "第5打撃軍・第3打撃軍",
+      "region": "kuestrin",
+      "units": [
+        {
+          "id": "su-5sa-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-r2",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-r3",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-r4",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-r5",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-r6",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-hv1",
+          "toe": "su-heavy-tank-regt-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-5sa-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-art2",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-5sa-art3",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "su-47a",
+      "side": "su",
+      "name": "第47軍・第61軍・第1ポーランド軍",
+      "region": "kuestrin",
+      "units": [
+        {
+          "id": "su-47a-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-47a-r2",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-47a-r3",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-47a-r4",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-47a-r5",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-47a-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-47a-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "su-1gta",
+      "side": "su",
+      "name": "第1親衛戦車軍(カトゥコフ)",
+      "region": "kuestrin",
+      "units": [
+        {
+          "id": "su-1gta-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1gta-tb1",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-1gta-tb2",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-1gta-tb3",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-1gta-tb4",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-1gta-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1gta-art2",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ],
+      "commander": {
+        "name": "カトゥコフ",
+        "traits": [
+          "tenacious",
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "su-2gta",
+      "side": "su",
+      "name": "第2親衛戦車軍(ボグダノフ)",
+      "region": "kuestrin",
+      "units": [
+        {
+          "id": "su-2gta-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2gta-tb1",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-2gta-tb2",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-2gta-tb3",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-2gta-tb4",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-2gta-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "su-69a",
+      "side": "su",
+      "name": "第69軍・第33軍",
+      "region": "lebus",
+      "units": [
+        {
+          "id": "su-69a-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-r2",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-r3",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-r4",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-r5",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-r6",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-69a-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "su-1uf",
+      "side": "su",
+      "name": "第13軍・第3親衛軍・第5親衛軍",
+      "region": "neisse-east",
+      "units": [
+        {
+          "id": "su-1uf-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r2",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r3",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r4",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r5",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r6",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r7",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-r8",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-hv1",
+          "toe": "su-heavy-tank-regt-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-1uf-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-art2",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-1uf-art3",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "su-3gta",
+      "side": "su",
+      "name": "第3親衛戦車軍(ルイバルコ)",
+      "region": "neisse-east",
+      "units": [
+        {
+          "id": "su-3gta-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-3gta-tb1",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-3gta-tb2",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-3gta-tb3",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-3gta-tb4",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-3gta-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ],
+      "commander": {
+        "name": "ルイバルコ",
+        "traits": [
+          "tenacious",
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "su-4gta",
+      "side": "su",
+      "name": "第4親衛戦車軍(レリュシェンコ)",
+      "region": "neisse-east",
+      "units": [
+        {
+          "id": "su-4gta-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "su-4gta-tb1",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-4gta-tb2",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-4gta-tb3",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-4gta-tb4",
+          "toe": "su-tank-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "su-4gta-art1",
+          "toe": "su-art-bn-m30",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ],
+      "commander": {
+        "name": "レリュシェンコ",
+        "traits": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "su-2bf",
+      "side": "su",
+      "name": "第2白ロシア方面軍(第65・第70・第49軍)",
+      "region": "oder-east-n",
+      "units": [
+        {
+          "id": "su-2bf-r1",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-r2",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-r3",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-r4",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-r5",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-r6",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-r7",
+          "toe": "su-rifle-regt-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-tb1",
+          "toe": "su-tank-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "su-2bf-art1",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-art2",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "su-2bf-art3",
+          "toe": "su-art-bn-m30",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "de-lf6",
+      "side": "de",
+      "name": "第6航空艦隊の残り",
+      "base": "berlin",
+      "rangeKm": 250,
+      "fighters": 2,
+      "strike": 1
+    },
+    {
+      "id": "de-lf6-s",
+      "side": "de",
+      "name": "第6航空艦隊(ユーターボーク)",
+      "base": "jueterbog",
+      "rangeKm": 250,
+      "fighters": 1,
+      "strike": 1
+    },
+    {
+      "id": "su-16va",
+      "side": "su",
+      "name": "第16航空軍",
+      "base": "kuestrin",
+      "rangeKm": 300,
+      "fighters": 5,
+      "strike": 6
+    },
+    {
+      "id": "su-2va",
+      "side": "su",
+      "name": "第2航空軍",
+      "base": "neisse-east",
+      "rangeKm": 300,
+      "fighters": 4,
+      "strike": 5
+    },
+    {
+      "id": "su-4va",
+      "side": "su",
+      "name": "第4航空軍",
+      "base": "oder-east-n",
+      "rangeKm": 300,
+      "fighters": 2,
+      "strike": 2
+    }
+  ],
+  "rules": {
+    "replacementBySide": {
+      "de": 0.0,
+      "su": 0.03
+    },
+    "stockCap": {
+      "de": {
+        "ammo": 0.6,
+        "fuel": 0.3
+      }
+    },
+    "maxUnitsPerBattle": 10,
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 4,
+          "strike": 8
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_dive_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "su",
+    "level": "decisive",
+    "summary": "ゼーロウ高地は19日に抜けた。25日にケッツィンでベルリンの包囲が閉じ、同じ日にトルガウで米軍と出会った。第9軍はハルベで包まれ、一部が第12軍のほうへ抜けた。30日にヒトラーが自殺し、5月2日にベルリンの守備隊が降伏した"
+  },
+  "victory": {
+    "su": {
+      "conditions": [
+        {
+          "id": "berlin",
+          "type": "region",
+          "region": "berlin",
+          "points": 8
+        },
+        {
+          "id": "ketzin",
+          "type": "region",
+          "region": "ketzin",
+          "points": 3
+        },
+        {
+          "id": "potsdam",
+          "type": "region",
+          "region": "potsdam",
+          "points": 2
+        },
+        {
+          "id": "seelow",
+          "type": "region",
+          "region": "seelow",
+          "points": 2
+        },
+        {
+          "id": "torgau",
+          "type": "region",
+          "region": "torgau",
+          "points": 2
+        },
+        {
+          "id": "halbe",
+          "type": "region",
+          "region": "halbe",
+          "points": 1
+        },
+        {
+          "id": "zossen",
+          "type": "region",
+          "region": "zossen",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 2.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 16,
+        "requires": [
+          "berlin",
+          "ketzin"
+        ]
+      },
+      "limited": {
+        "minPoints": 10,
+        "requires": [
+          "berlin"
+        ]
+      }
+    },
+    "de": {
+      "conditions": [
+        {
+          "id": "berlin",
+          "type": "region",
+          "region": "berlin",
+          "points": 8
+        },
+        {
+          "id": "seelow",
+          "type": "region",
+          "region": "seelow",
+          "points": 3
+        },
+        {
+          "id": "frankfurt",
+          "type": "region",
+          "region": "frankfurt",
+          "points": 1
+        },
+        {
+          "id": "cottbus",
+          "type": "region",
+          "region": "cottbus",
+          "points": 1
+        },
+        {
+          "id": "potsdam",
+          "type": "region",
+          "region": "potsdam",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 12,
+        "requires": [
+          "berlin",
+          "seelow"
+        ]
+      },
+      "limited": {
+        "minPoints": 8,
+        "requires": [
+          "berlin"
+        ]
+      }
+    }
+  }
+}

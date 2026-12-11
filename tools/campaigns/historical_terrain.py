@@ -78,6 +78,26 @@ TERRAIN = {
         "stalingrad": [city("スターリングラード", at=0.78, size=3), river("ヴォルガ川", big=True, at=0.92)],
         "voronezh": [river("ドン川", big=True, at=0.45), city("ヴォロネジ", at=0.7, size=2)],
     },
+    "berlin-1945": {
+        # オーダーブルフの低地とゼーロウ高地の斜面、シュプレー川を背にした市街
+        "seelow": [heights("ゼーロウ高地", at=0.6, size=1.5)],
+        "berlin": [city("ベルリン", at=0.6, size=3), river("シュプレー川", at=0.75)],
+        "frankfurt": [river("オーダー川", big=True, at=0.35), city("フランクフルト", at=0.7)],
+        "cottbus": [river("ナイセ川", at=0.25), city("コットブス", at=0.75)],
+        "spremberg": [river("シュプレー川", at=0.5)],
+        "schwedt": [river("オーダー川", big=True, at=0.3)],
+        "halbe": [forest("ハルベの森")],
+        "torgau": [river("エルベ川", big=True, at=0.6)],
+    },
+    "manstein-1943": {
+        # ハリコフの市街と北ドネツ川
+        "kharkov": [city("ハリコフ", at=0.7, size=2)],
+        "chuguev": [river("北ドネツ川", at=0.5)],
+        "izyum": [river("北ドネツ川", at=0.5)],
+        "belgorod": [river("北ドネツ川", at=0.4), city("ベルゴロド", at=0.7)],
+        "zaporozhye": [river("ドニエプル川", big=True, at=0.8)],
+        "dnepropetrovsk": [river("ドニエプル川", big=True, at=0.8)],
+    },
     "michael-1918": {
         # ソンム川・クロザ運河の線とアンクル川。1916年の戦場の砲弾穴は地形の傾向では表せない
         "peronne": [river("ソンム川", big=True, at=0.5), city("ペロンヌ", at=0.7)],

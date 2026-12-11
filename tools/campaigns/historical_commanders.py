@@ -177,6 +177,20 @@ COMMANDERS = {
         "jp-naval": cm("大田", ["tenacious"]),
         "jp-udo": cm("宇土", ["tenacious"]),
     },
+    "berlin-1945": {
+        "su-8ga": cm("チュイコフ", ["tenacious", "aggressive"]),
+        "su-1gta": cm("カトゥコフ", ["tenacious", "mobile"]),
+        "su-3gta": cm("ルイバルコ", ["tenacious", "mobile"]),
+        "su-4gta": cm("レリュシェンコ", ["mobile"]),
+        "de-lvi": cm("ヴァイトリング", ["tenacious", "methodical"]),
+        "de-12a": cm("ヴェンク", ["methodical", "inspiring"]),
+        "de-steiner": cm("シュタイナー", ["cautious"]),
+    },
+    "manstein-1943": {
+        "de-lah": cm("ディートリヒ", ["aggressive", "inspiring"]),
+        "su-3ta": cm("ルイバルコ", ["tenacious", "mobile"]),
+        "su-popov": cm("ポポフ", ["aggressive"]),
+    },
     "uranus-1942": {
         "su-62a": cm("チュイコフ", ["tenacious", "inspiring"]),
         "su-2ga": cm("マリノフスキー", ["methodical", "aggressive"]),
