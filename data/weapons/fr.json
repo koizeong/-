@@ -582,6 +582,66 @@
       },
       "description": "フランス初の戦車。装甲 11〜11.5mm(のちに 5.5mm の間隔装甲を足した。中:historyofwar)。右前の張り出しに短砲身の 75mm。主な役目は機関銃座を潰すこと"
     },
+    "fr-ft-37": {
+      "name": "ルノー FT 軽戦車(37mm 砲)",
+      "short": "FT 37mm",
+      "nation": "fr",
+      "category": "tank",
+      "years": {
+        "from": 1917,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "fr-37-sa18",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 16,
+        "side": 16,
+        "rear": 16,
+        "turretFront": 22,
+        "turretSide": 16
+      },
+      "specs": {
+        "重量 t": 6.7
+      },
+      "description": "初めて旋回砲塔を持った戦車。1918年の仏・米の軽戦車大隊の主力。装甲は**仮置き**の16mm(資料は 8〜22mm)"
+    },
+    "fr-ft-mg": {
+      "name": "ルノー FT 軽戦車(機関銃)",
+      "short": "FT 機銃",
+      "nation": "fr",
+      "category": "tank",
+      "years": {
+        "from": 1917,
+        "to": 1940
+      },
+      "weapons": [
+        {
+          "weapon": "fr-mg-vehicle",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 16,
+        "side": 16,
+        "rear": 16,
+        "turretFront": 22,
+        "turretSide": 16
+      },
+      "specs": {
+        "重量 t": 6.5
+      },
+      "description": "8mm オチキス機関銃の型"
+    },
     "fr-s35": {
       "name": "ソミュア S35 騎兵戦車",
       "short": "S35",

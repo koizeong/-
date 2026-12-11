@@ -57,6 +57,10 @@ item("fr-mortar81", "81mm 迫撃砲 ブラント Mle 27/31", "mortar", Y(1931, 1
 item("fr-25mm", "25mm 対戦車砲 SA 34", "at_gun", Y(1934, 1940), [("fr-25mm", 1)], crew=6, desc="軽い対戦車砲。貫通力は**仮置き**", short="25mm 対戦車")
 item("fr-75-1897", "75mm 野砲 Mle 1897", "field_gun", Y(1898, 1945), [("fr-75-1897", 1)], crew=6, specs={"弾 kg": "5.3〜5.4", "有効射程 m": 8500}, desc="初めての本格的な速射野砲。米軍も使った", short="75mm 野砲")
 item("fr-ca1", "シュナイダー CA1 戦車", "tank", Y(1917, 1918), [("fr-75-short", 1), ("fr-mg-vehicle", 2)], crew=6, hp=HP["light_tank"], armor={"front": 11, "side": 11, "rear": 11}, specs={"重量 t": 13.5}, desc="フランス初の戦車。装甲 11〜11.5mm(のちに 5.5mm の間隔装甲を足した。中:historyofwar)。右前の張り出しに短砲身の 75mm。主な役目は機関銃座を潰すこと", short="CA1")
+# ルノー FT:6.5〜6.7t・乗員2・装甲 8〜22mm(前面16mm とした)、37mm SA 18 の「砲戦車」と 8mm オチキスの「機銃戦車」があった
+# (中:Wikipedia「Renault FT」の要約。砲と機銃の割合はおおむね4対6とした**仮置き**。TODO(要裏取り):Zaloga『The Renault FT Light Tank』)
+item("fr-ft-37", "ルノー FT 軽戦車(37mm 砲)", "tank", Y(1917, 1940), [("fr-37-sa18", 1)], crew=2, hp=HP["light_tank"], armor={"front": 16, "side": 16, "rear": 16, "turretFront": 22, "turretSide": 16}, specs={"重量 t": 6.7}, desc="初めて旋回砲塔を持った戦車。1918年の仏・米の軽戦車大隊の主力。装甲は**仮置き**の16mm(資料は 8〜22mm)", short="FT 37mm")
+item("fr-ft-mg", "ルノー FT 軽戦車(機関銃)", "tank", Y(1917, 1940), [("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 16, "side": 16, "rear": 16, "turretFront": 22, "turretSide": 16}, specs={"重量 t": 6.5}, desc="8mm オチキス機関銃の型", short="FT 機銃")
 item("fr-s35", "ソミュア S35 騎兵戦車", "tank", Y(1936, 1940), [("fr-47-sa35", 1), ("fr-mg-vehicle", 1)], crew=3, hp=HP["medium_tank"], armor={"front": 47, "side": 40, "rear": 40, "turretFront": 42, "turretSide": 40}, specs={"重量 t": 19.5}, desc="前面47・砲塔前面42・側面40(中:Wikipedia)。後面は**仮置き**。1人用の砲塔で、車長が砲も扱った", short="S35")
 item("fr-b1bis", "ルノー B1 bis 重戦車", "tank", Y(1937, 1940), [("fr-47-sa35", 1), ("fr-mg-vehicle", 2)], crew=4, hp=HP["heavy_tank"], armor={"front": 60, "side": 60, "rear": 60, "turretFront": 60, "turretSide": 60}, specs={"重量 t": 31}, desc="装甲60mm(中)。車体の 75mm 榴弾砲は表がないので入れていない(TODO)", short="B1 bis")
 item("fr-h39", "オチキス H39 軽戦車", "tank", Y(1939, 1940), [("fr-37-sa38", 1), ("fr-mg-vehicle", 1)], crew=2, hp=HP["light_tank"], armor={"front": 40, "side": 40, "rear": 40, "turretFront": 40, "turretSide": 40}, desc="装甲40mm(砲塔45 とする資料もある。中〜低)。37mm SA 38 の貫通力は**仮置き**", short="H39")
@@ -107,6 +111,18 @@ toe(
 # CA1 そのものの数ではない(CA1 は故障の多い車両とされる。TODO(要裏取り):出典候補は Zaloga『French Tanks of World War I』)。
 # 乗員の疲れ 1.5倍:車内は 38℃ を超え、排気・発射煙で7〜8時間が限り(Wikipedia「British heavy tanks of the First World War」。倍率は仮置き)
 P.ww1_tank("fr-ca1-grp-1918", road_kmh=8, breakdown_per_km=0.025, ditch_per_km=0.015, crew_fatigue=1.5)
+
+# 1918年の軽戦車大隊(ルノー FT):3個中隊 × 25両 前後(仏の軽戦車大隊 BCL、米の第344・第345戦車大隊も同じ形でFT を借りた。
+# サン・ミエルの第304戦車旅団は2個大隊で約144両。中:Wikipedia「304th Tank Brigade」の要約)。中隊の人員60は**仮置き**(TODO(要裏取り))
+toe(
+    "fr-ft-bn-1918",
+    "軽戦車大隊(ルノー FT・1918)",
+    "tank_battalion",
+    [el("戦車中隊(ルノー FT)", 3, 60, [("fr-ft-37", 10), ("fr-ft-mg", 14)], "中隊")],
+)
+# 最高速度 7.7km/h(Wikipedia)。故障・擱座は CA1・Mark IV より小さい車両とされるが、塹壕と砲弾穴に弱い(幅 1.8m の壕までしか越えられない)。
+# 故障 1.5%/km・擱座 1.5%/km・乗員の疲れ 1.3倍は**仮置き**(サン・ミエルでは雨のぬかるみで多くが燃料切れと擱座で止まった)
+P.ww1_tank("fr-ft-bn-1918", road_kmh=7.7, breakdown_per_km=0.015, ditch_per_km=0.015, crew_fatigue=1.3)
 
 # 1940年の戦車:中隊の数・両数は**仮置き**(TODO(要裏取り):Zaloga『French Tanks of World War II』、littlewars の戦闘序列)
 toe(

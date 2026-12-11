@@ -1,0 +1,890 @@
+{
+  "id": "saint-mihiel-1918-09-12",
+  "name": "サン=ミエルの戦い 1918年9月12日(v0・概略図)",
+  "description": "米第1軍の最初の攻勢。4時間の砲撃の後、雨でぬかるんだ野を第1・第42師団がルノー FT の軽戦車とともに突出部の南の面へ進む。鉄条網を抜き、引き揚げにかかる独軍を追ってヴィニュルまで届くか。",
+  "notes": "v0。高地・森は概略の自動生成で、史実の地形ではない。村の位置・両軍の線・鉄条網はおよその座標。部隊は国ごとの実数の編制表(定数)。独軍の部隊の名前・戦力・砲の数・増援は仮置き。根拠は docs/research/saint-mihiel-1918-09.md。作り直しは tools/scenarios/build_saint_mihiel_1918_09_12.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "fr"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "de",
+      "fr"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1918-09-12"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "C": "cratered",
+      "X": "trench",
+      "H": "hill",
+      "F": "forest"
+    },
+    "rows": [
+      ".......HHHH.............F...............................",
+      "........................................................",
+      "....................FF..................................",
+      "...................FFFF.................................",
+      ".........T.........FFFF.................................",
+      "...................FFF..................................",
+      "..........................FFFFFFFFFFFFFFFF..............",
+      "..........................FFFFFFFFFFFFFFFFF.............",
+      "...........................FFFFFFFFFFFFFFF..............",
+      "....................F......FFFFF.FFFFFFFFF..............",
+      "............FF.....FF..............FFFFFFF..............",
+      "...........FFF.....................FFFFFFF..............",
+      "....................................FFFFFF..............",
+      "......................................FFFF..........FFFF",
+      "...............................FFFF....FFF.........FFFFF",
+      "...............................FFFF....FF.........FFFFFF",
+      "...............................FFF......F..........FFFFF",
+      "......................................................FF",
+      ".......................................................F",
+      "........................................................",
+      "........................................................",
+      "...........................HHH..........................",
+      "...........................HHHH.........................",
+      "...........................HHHHHH.......................",
+      "...........T...............HHHHHH.......................",
+      "FFFF.....................T..HHHHHH......................",
+      "FFFF..........................HHHH......................",
+      "FFFF..........................HHHH......................",
+      "FFFF..........................HHHH......................",
+      "FFF..........................HHHHH.T....................",
+      "FFF.........................HHHHHH......................",
+      "FF......HH..FF.HHH..........HHHHHH......................",
+      "FFF.....H....................HHHHH......................",
+      "FFF...........................HHHH.......T..............",
+      "FFF............FFF.............HH.......................",
+      "FFF....FF......FFF..............H.......................",
+      "FFF....FF......FFFF.............HH......................",
+      "FFFF..........FFFFFF...........HHH......................",
+      "FFFFF.......FFFFFFFFFF.........HHHH.....................",
+      "FFFFF.......FFFF.FFFFFFFF......HHHH.....................",
+      "FFFFFF......FFFF.FFFFFF........HHH......................",
+      "FFFFFF............FFF..........HHH......................",
+      ".FFFFFF.........................H.......................",
+      "..FFFFF.................................................",
+      "...FFFF...........................T.....................",
+      "..FFFFF.................................................",
+      "..FFFFF.........................FFFF............FFF.....",
+      "..FFFFF........................FFFFF...........FFFFF....",
+      "...FFF.....XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX....",
+      "........................................................",
+      "........................................................",
+      "........................................................",
+      ".................................T......................",
+      "........................................................",
+      ".................T.............HHH......................",
+      "...............................HHH......................",
+      "...............................HHH......................",
+      "........................................................",
+      "...............................................FF.......",
+      "..............................................FFFF......",
+      ".......................F......................FFFF......",
+      "...............HHH....FF.......................FFF......",
+      "......HHHHHHHHHH.HHHHHFFFFF.............................",
+      ".....HHHHHHHHHHH..HHHHFFFFFF............HH.............."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "seicheprey": {
+        "x": 8375,
+        "y": 2875
+      },
+      "stbaussant": {
+        "x": 8625,
+        "y": 4875
+      },
+      "essey": {
+        "x": 10375,
+        "y": 7625
+      },
+      "pannes": {
+        "x": 8875,
+        "y": 8625
+      },
+      "nonsard": {
+        "x": 6375,
+        "y": 9625
+      },
+      "heudicourt": {
+        "x": 2875,
+        "y": 9875
+      },
+      "vigneulles": {
+        "x": 2375,
+        "y": 14875
+      },
+      "xivray": {
+        "x": 4375,
+        "y": 2375
+      },
+      "s_edge": {
+        "x": 8375,
+        "y": 125
+      },
+      "sw_edge": {
+        "x": 4375,
+        "y": 125
+      },
+      "n_edge": {
+        "x": 2375,
+        "y": 15875
+      },
+      "ne_edge": {
+        "x": 13875,
+        "y": 10625
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 14875
+      }
+    },
+    "edges": [
+      {
+        "from": "s_edge",
+        "to": "seicheprey",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "xivray",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "seicheprey",
+        "to": "stbaussant",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stbaussant",
+        "to": "essey",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stbaussant",
+        "to": "pannes",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "essey",
+        "to": "pannes",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "essey",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "xivray",
+        "to": "nonsard",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pannes",
+        "to": "nonsard",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nonsard",
+        "to": "heudicourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "heudicourt",
+        "to": "vigneulles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vigneulles",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vigneulles",
+        "to": "w_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "heudicourt",
+        "to": "w_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 19,
+    "objectives": [
+      {
+        "id": "stbaussant",
+        "name": "サン=ボーサン",
+        "x": 8625,
+        "y": 4875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "essey",
+        "name": "エセ",
+        "x": 10375,
+        "y": 7625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "pannes",
+        "name": "パンヌ",
+        "x": 8875,
+        "y": 8625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "nonsard",
+        "name": "ノンサール",
+        "x": 6375,
+        "y": 9625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "vigneulles",
+        "name": "ヴィニュル",
+        "x": 2375,
+        "y": 14875,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "us": {
+        "decisive": {
+          "required": [
+            "essey",
+            "pannes",
+            "nonsard",
+            "vigneulles"
+          ]
+        },
+        "limited": {
+          "required": [
+            "essey",
+            "pannes"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "decisive": {
+          "required": [
+            "pannes",
+            "nonsard",
+            "vigneulles"
+          ]
+        },
+        "limited": {
+          "required": [
+            "nonsard",
+            "vigneulles"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 10,
+      "de": 5
+    },
+    "weather": {
+      "initial": "rain",
+      "changeChancePerHour": 0.08,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.6,
+      "allowed": [
+        "rain",
+        "overcast",
+        "clear"
+      ],
+      "ground": {
+        "mud": 0.6,
+        "snow": 0
+      }
+    },
+    "preRegistered": {
+      "us": [
+        {
+          "x": 6375,
+          "y": 4275
+        },
+        {
+          "x": 10175,
+          "y": 4275
+        },
+        {
+          "x": 8625,
+          "y": 4875
+        }
+      ]
+    },
+    "night": {
+      "turn": 16,
+      "hours": 9
+    },
+    "reinforcements": [
+      {
+        "turn": 8,
+        "id": "de-res-a",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 13875,
+        "y": 10625,
+        "facing": 225,
+        "strength": 0.6,
+        "name": "予備(北東)"
+      },
+      {
+        "turn": 10,
+        "id": "de-res-b",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 2375,
+        "y": 15875,
+        "facing": 180,
+        "strength": 0.5,
+        "name": "予備(北)"
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "wire-w",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 3075,
+          "y": 3575
+        },
+        "to": {
+          "x": 4875,
+          "y": 3575
+        },
+        "known": true
+      },
+      {
+        "id": "wire-c",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 4875,
+          "y": 3575
+        },
+        "to": {
+          "x": 6675,
+          "y": 3575
+        },
+        "known": true
+      },
+      {
+        "id": "wire-e",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 6675,
+          "y": 3575
+        },
+        "to": {
+          "x": 8475,
+          "y": 3575
+        },
+        "known": true
+      },
+      {
+        "id": "wire-ee",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 8475,
+          "y": 3575
+        },
+        "to": {
+          "x": 12675,
+          "y": 3575
+        },
+        "known": true
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-26ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 5575,
+      "y": 3475,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第26歩兵連隊"
+    },
+    {
+      "id": "us-28ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 7375,
+      "y": 3475,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第28歩兵連隊"
+    },
+    {
+      "id": "us-16ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 5575,
+      "y": 1675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第16歩兵連隊"
+    },
+    {
+      "id": "us-18ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 7375,
+      "y": 1675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第18歩兵連隊"
+    },
+    {
+      "id": "us-167ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 9275,
+      "y": 3475,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第167歩兵連隊"
+    },
+    {
+      "id": "us-168ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 11075,
+      "y": 3475,
+      "facing": 0,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "name": "第168歩兵連隊"
+    },
+    {
+      "id": "us-165ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 9275,
+      "y": 1675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第165歩兵連隊"
+    },
+    {
+      "id": "us-166ir",
+      "side": "us",
+      "toe": "us-ir-1918",
+      "x": 11075,
+      "y": 1675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第166歩兵連隊"
+    },
+    {
+      "id": "us-344tk",
+      "side": "us",
+      "toe": "fr-ft-bn-1918",
+      "x": 10175,
+      "y": 2675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第344戦車大隊"
+    },
+    {
+      "id": "us-345tk",
+      "side": "us",
+      "toe": "fr-ft-bn-1918",
+      "x": 6475,
+      "y": 2675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第345戦車大隊"
+    },
+    {
+      "id": "us-1fab",
+      "side": "us",
+      "toe": "fr-art-grp-75",
+      "x": 6375,
+      "y": 875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第1野砲旅団"
+    },
+    {
+      "id": "us-67fab",
+      "side": "us",
+      "toe": "fr-art-grp-75",
+      "x": 10175,
+      "y": 875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第67野砲旅団"
+    },
+    {
+      "id": "us-corps-art",
+      "side": "us",
+      "toe": "fr-art-grp-75",
+      "x": 7775,
+      "y": 675,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団砲兵"
+    },
+    {
+      "id": "de-front-w",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6375,
+      "y": 3975,
+      "facing": 180,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "strength": 0.25,
+      "morale": 0.35,
+      "training": "green",
+      "name": "第1線の守備隊(西)"
+    },
+    {
+      "id": "de-front-e",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 10175,
+      "y": 3975,
+      "facing": 180,
+      "formation": "deployed",
+      "entrenchment": 3,
+      "strength": 0.25,
+      "morale": 0.35,
+      "training": "green",
+      "name": "第1線の守備隊(東)"
+    },
+    {
+      "id": "de-stbaussant",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 8625,
+      "y": 4875,
+      "facing": 180,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "strength": 0.3,
+      "morale": 0.45,
+      "training": "green",
+      "name": "サン=ボーサンの守備隊"
+    },
+    {
+      "id": "de-essey",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 10375,
+      "y": 7625,
+      "facing": 180,
+      "formation": "deployed",
+      "entrenchment": 2,
+      "strength": 0.3,
+      "morale": 0.5,
+      "name": "エセの守備隊"
+    },
+    {
+      "id": "de-nonsard",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6375,
+      "y": 9625,
+      "facing": 180,
+      "formation": "deployed",
+      "entrenchment": 1,
+      "strength": 0.3,
+      "morale": 0.5,
+      "name": "ノンサールの守備隊"
+    },
+    {
+      "id": "de-art-a",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 7375,
+      "y": 11125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "砲兵(西)"
+    },
+    {
+      "id": "de-art-b",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 11875,
+      "y": 10125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "砲兵(東)"
+    },
+    {
+      "id": "us-1id-div-eng",
+      "side": "us",
+      "toe": "us-eng-regt-1918",
+      "x": 5875.0,
+      "y": 875.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第1師団 工兵連隊"
+    },
+    {
+      "id": "us-1id-div-rec",
+      "side": "us",
+      "toe": "us-mtd-recon-1918",
+      "x": 6875.0,
+      "y": 375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第1師団 師団の騎乗偵察隊"
+    },
+    {
+      "id": "us-42id-div-eng",
+      "side": "us",
+      "toe": "us-eng-regt-1918",
+      "x": 10625.0,
+      "y": 875.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第42師団 工兵連隊"
+    },
+    {
+      "id": "us-42id-div-rec",
+      "side": "us",
+      "toe": "us-mtd-recon-1918",
+      "x": 11625.0,
+      "y": 1125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第42師団 師団の騎乗偵察隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-s",
+      "side": "us",
+      "nodeId": "s_edge",
+      "ammoT": 300,
+      "fuelT": 40,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "de-n",
+      "side": "de",
+      "nodeId": "n_edge",
+      "ammoT": 100,
+      "fuelT": 20,
+      "ammoPerDayT": 40,
+      "fuelPerDayT": 5
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "decisive",
+    "summary": "鉄条網は歩兵が鋏とバンガロール爆薬筒で抜き、独の第1線はほとんど持ちこたえなかった。昼過ぎにパンヌ・ノンサールが落ち、FT はノンサールからウディクールへ進んだ。翌朝、第1師団と西の面から来た第26師団がヴィニュル近くで手をつなぎ、突出部は閉じた。米は約7,000名を失い、独は約15,000名の捕虜を出した。"
+  },
+  "formations": {
+    "us-4c": {
+      "name": "第4軍団",
+      "side": "us",
+      "units": [
+        "us-corps-art"
+      ]
+    },
+    "us-1id": {
+      "name": "第1師団",
+      "side": "us",
+      "parent": "us-4c",
+      "units": [
+        "us-1fab",
+        "us-1id-div-eng",
+        "us-1id-div-rec"
+      ]
+    },
+    "us-1bde": {
+      "name": "第1旅団",
+      "side": "us",
+      "parent": "us-1id",
+      "units": [
+        "us-16ir",
+        "us-18ir"
+      ]
+    },
+    "us-2bde": {
+      "name": "第2旅団",
+      "side": "us",
+      "parent": "us-1id",
+      "units": [
+        "us-26ir",
+        "us-28ir"
+      ]
+    },
+    "us-42id": {
+      "name": "第42師団",
+      "side": "us",
+      "parent": "us-4c",
+      "units": [
+        "us-67fab",
+        "us-42id-div-eng",
+        "us-42id-div-rec"
+      ]
+    },
+    "us-83bde": {
+      "name": "第83旅団",
+      "side": "us",
+      "parent": "us-42id",
+      "units": [
+        "us-165ir",
+        "us-166ir"
+      ]
+    },
+    "us-84bde": {
+      "name": "第84旅団",
+      "side": "us",
+      "parent": "us-42id",
+      "units": [
+        "us-167ir",
+        "us-168ir"
+      ]
+    },
+    "us-304tb": {
+      "name": "第304戦車旅団",
+      "side": "us",
+      "parent": "us-4c",
+      "units": [
+        "us-344tk",
+        "us-345tk"
+      ]
+    },
+    "de-aac": {
+      "name": "A 軍支隊 C",
+      "side": "de",
+      "units": [
+        "de-front-w",
+        "de-front-e",
+        "de-stbaussant",
+        "de-essey",
+        "de-nonsard",
+        "de-art-a",
+        "de-art-b",
+        "de-res-a",
+        "de-res-b"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "dickman",
+      "name": "ジョセフ・T・ディッカーマン",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-4c",
+      "note": "第4軍団長"
+    },
+    {
+      "id": "summerall",
+      "name": "チャールズ・P・サマラル",
+      "side": "us",
+      "traits": [
+        "gunnery",
+        "aggressive"
+      ],
+      "rank": "少将",
+      "formationId": "us-1id",
+      "note": "第1師団長。砲兵出身"
+    },
+    {
+      "id": "menoher",
+      "name": "チャールズ・T・メノハー",
+      "side": "us",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "少将",
+      "formationId": "us-42id",
+      "note": "第42師団長"
+    },
+    {
+      "id": "macarthur",
+      "name": "ダグラス・マッカーサー",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "inspiring"
+      ],
+      "rank": "准将",
+      "formationId": "us-84bde",
+      "note": "第84旅団長。前線で歩兵と進んだ"
+    },
+    {
+      "id": "patton",
+      "name": "ジョージ・S・パットン",
+      "side": "us",
+      "traits": [
+        "aggressive",
+        "mobile"
+      ],
+      "rank": "中佐",
+      "formationId": "us-304tb",
+      "note": "第304戦車旅団長。歩いて戦車を導いた"
+    }
+  ]
+}

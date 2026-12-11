@@ -223,6 +223,46 @@
       },
       "crewFatigueMultiplier": 1.5
     },
+    "fr-ft-bn-1918": {
+      "name": "軽戦車大隊(ルノー FT・1918)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 6.94,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "戦車中隊(ルノー FT)",
+          "count": 3,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "fr-ft-37",
+              "count": 10
+            },
+            {
+              "item": "fr-ft-mg",
+              "count": 14
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "speedMpm": 85.6,
+      "breakdown": {
+        "perKm": 0.015,
+        "ditchPerKm": 0.015
+      },
+      "crewFatigueMultiplier": 1.3
+    },
     "fr-s35-sqn-grp-1940": {
       "name": "騎兵戦車大隊(S35・仏1940)",
       "branch": "armor",

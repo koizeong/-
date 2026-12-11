@@ -131,6 +131,15 @@ CANTIGNY = [
     c("bullard", "ロバート・リー・ブラード", "us", ["methodical", "aggressive"], formation="us-1id", note="第1師団長"),
 ]
 
+# --- サン=ミエル 1918年9月(docs/research/saint-mihiel-1918-09.md。Wikipedia の Battle of Saint-Mihiel・各人の記事)。独の師団長は確かめられず架空のまま
+SAINT_MIHIEL = [
+    c("dickman", "ジョセフ・T・ディッカーマン", "us", ["methodical"], rank="少将", formation="us-4c", note="第4軍団長"),
+    c("summerall", "チャールズ・P・サマラル", "us", ["gunnery", "aggressive"], rank="少将", formation="us-1id", note="第1師団長。砲兵出身"),
+    c("menoher", "チャールズ・T・メノハー", "us", ["methodical"], rank="少将", formation="us-42id", note="第42師団長"),
+    c("macarthur", "ダグラス・マッカーサー", "us", ["aggressive", "inspiring"], rank="准将", formation="us-84bde", note="第84旅団長。前線で歩兵と進んだ"),
+    c("patton", "ジョージ・S・パットン", "us", ["aggressive", "mobile"], rank="中佐", formation="us-304tb", note="第304戦車旅団長。歩いて戦車を導いた"),
+]
+
 # --- バストーニュの独軍の師団長と第4機甲師団(検索結果の要約:Wikipedia の Siege of Bastogne・各師団の記事)。
 #     第2装甲師団長は名の表記が資料で割れる(Meinrad/Meinhard)ので姓だけ。第15装甲擲弾兵師団の長は確かめられず架空のまま
 BASTOGNE += [
@@ -425,6 +434,7 @@ TABLE = {
     "arracourt-1944-09-19": ARRACOURT,
     "carentan-1944-06-12": CARENTAN,
     "cantigny-1918-05-28": CANTIGNY,
+    "saint-mihiel-1918-09-12": SAINT_MIHIEL,
     "iwo-jima-1945-02-19": IWO_JIMA,
     "market-garden-1944-09-17": MARKET_GARDEN,
     "nijmegen-1944-09-17": NIJMEGEN,
