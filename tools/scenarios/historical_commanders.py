@@ -233,6 +233,13 @@ KHARKOV43 = [
     c("dietrich", "ヨーゼフ・ディートリヒ", "de", ["aggressive", "inspiring"], formation="de-lah", note="ライプシュタンダルテの師団長"),
     c("rybalko", "パーヴェル・ルイバルコ", "su", ["tenacious", "mobile"], formation="su-3ta", note="第3戦車軍司令官"),
 ]
+SEELOW = [
+    c("zhukov", "ゲオルギー・ジューコフ", "su", ["aggressive", "reckless"], rank="ソ連邦元帥", formation="su-1bf", note="第1白ロシア方面軍司令官。高地の前で止まると、予定を早めて戦車軍を投じた"),
+    c("chuikov", "ワシーリー・チュイコフ", "su", ["tenacious", "aggressive"], formation="su-8ga", note="第8親衛軍司令官。スターリングラードの第62軍を率いた"),
+    c("katukov", "ミハイル・カトゥコフ", "su", ["tenacious", "mobile"], formation="su-1gta", note="第1親衛戦車軍司令官"),
+    c("busse", "テオドール・ブッセ", "de", ["methodical", "tenacious"], formation="de-9a", note="第9軍司令官"),
+    c("weidling", "ヘルムート・ヴァイトリング", "de", ["tenacious", "methodical"], formation="de-lvi", note="第56装甲軍団長。のちベルリンの防衛司令官として降伏した"),
+]
 KORSUN = [
     c("stemmermann", "ヴィルヘルム・シュテンマーマン", "de", ["tenacious", "inspiring"], formation="de-stemmermann", note="包囲された集団の長。脱出の後衛とともに戦死した"),
     c("breith", "ヘルマン・ブライト", "de", ["aggressive", "mobile"], formation="de-iiipk", note="第3装甲軍団長。救援の攻撃を率いた"),
@@ -395,6 +402,7 @@ TABLE = {
     "ponyri-1943-07-07": PONYRI,
     "kharkov-1943-03-11": KHARKOV43,
     "korsun-1944-02-16": KORSUN,
+    "seelow-1945-04-16": SEELOW,
     "dubno-1941-06-26": DUBNO,
     "sedan-1940-05-13": SEDAN,
     "gazala-1942-05-27": GAZALA,
