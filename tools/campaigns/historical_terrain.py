@@ -157,6 +157,13 @@ TERRAIN = {
         "grebbe": [heights("グレッベベルフ", at=0.62)],
         "rotterdam": [river("マース川", big=True, at=0.5), city("ロッテルダム", at=0.7, size=2)],
     },
+    "philippines-1941": {
+        # バターン:ナティブ山とサマット山が半島を分ける。カルンピットはパンパンガ川の橋。マニラは大きな市街
+        "abucay": [heights("ナティブ山", at=0.7, size=1.3)],
+        "orion": [heights("サマット山", at=0.7, size=1.2)],
+        "calumpit": [river("パンパンガ川", at=0.5, big=True)],
+        "manila": [city("マニラ", at=0.7, size=2.5)],
+    },
     "crete-1941": {
         "maleme": [heights("107高地", at=0.6)],
     },

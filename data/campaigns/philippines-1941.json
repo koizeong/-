@@ -1,0 +1,962 @@
+{
+  "id": "philippines-1941",
+  "name": "フィリピンの戦い・ルソン島(1941年12月〜1942年5月)",
+  "description": "第14軍がリンガエン湾とラモン湾に上がり、マニラを目指す。米比軍は遅滞の線を下がってバターン半島へ退き、用意した陣地とコレヒドールの要塞で粘る。日本は途中で第48師団をジャワへ回し、弱い第65旅団で攻め、4月に第4師団と重砲を待って最後の攻勢に出る。1段階は7日、20段階。v0・概略図(兵力と位置の多くは要裏取り)",
+  "notes": "根拠は docs/research/philippines-1941.md。作り直しは tools/campaigns/build_philippines_1941.py。部隊1つ≒1個師団(フィリピン陸軍の師団は米の連隊2つを未熟・戦力5〜6割で)。バターンの飢えとマラリアは米比軍の補給の上限と補充なしで表す。第48師団のジャワへの転用は予定の撤退",
+  "era": "1941-philippines",
+  "sides": [
+    {
+      "id": "jp",
+      "name": "日本軍"
+    },
+    {
+      "id": "fa",
+      "name": "米比軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1941-12-22",
+    "daysPerStage": 7,
+    "stages": 20
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "clear"
+    }
+  ],
+  "regions": {
+    "vigan": {
+      "name": "ビガン・ラワグ(北部ルソン。先遣支隊)",
+      "x": 41.7,
+      "y": 396.3,
+      "biome": "western-farmland",
+      "supply": "jp",
+      "airbase": true
+    },
+    "baguio": {
+      "name": "バギオ(山地)",
+      "x": 64.2,
+      "y": 267.5,
+      "biome": "mountains"
+    },
+    "lingayen": {
+      "name": "リンガエン湾(アゴー・ダモルティス)",
+      "x": 40.7,
+      "y": 260.9,
+      "biome": "western-farmland",
+      "supply": "jp"
+    },
+    "tarlac": {
+      "name": "タルラック(中部ルソンの平野)",
+      "x": 63.1,
+      "y": 164.3,
+      "biome": "western-farmland"
+    },
+    "cabanatuan": {
+      "name": "カバナトゥアン",
+      "x": 103.8,
+      "y": 165.4,
+      "biome": "western-farmland"
+    },
+    "clark": {
+      "name": "クラーク飛行場・ストッツェンバーグ",
+      "x": 58.8,
+      "y": 131.0,
+      "biome": "western-farmland",
+      "airbase": true
+    },
+    "sanfernando": {
+      "name": "サン・フェルナンド(パンパンガ)",
+      "x": 73.8,
+      "y": 114.3,
+      "biome": "western-farmland"
+    },
+    "calumpit": {
+      "name": "カルンピットの橋(パンパンガ川)",
+      "x": 82.4,
+      "y": 102.1,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "パンパンガ川"
+        }
+      ]
+    },
+    "manila": {
+      "name": "マニラ",
+      "x": 104.9,
+      "y": 66.6,
+      "biome": "western-farmland",
+      "supply": "fa",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.7,
+          "size": 2.5,
+          "name": "マニラ"
+        }
+      ]
+    },
+    "lamon": {
+      "name": "ラモン湾(アティモナン・マウバン)",
+      "x": 181.9,
+      "y": 11.1,
+      "biome": "jungle"
+    },
+    "laguna": {
+      "name": "ラグナ湖の南(ロス・バニョス)",
+      "x": 132.7,
+      "y": 18.9,
+      "biome": "western-farmland"
+    },
+    "layac": {
+      "name": "レイアック分岐点(バターンの入口)",
+      "x": 51.4,
+      "y": 88.8,
+      "biome": "western-farmland"
+    },
+    "abucay": {
+      "name": "アブカイ〜マウバンの線(ナティブ山)",
+      "x": 50.3,
+      "y": 79.9,
+      "biome": "jungle",
+      "frontage": 4,
+      "fortified": {
+        "works": "trench",
+        "side": "fa"
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.7,
+          "size": 1.3,
+          "name": "ナティブ山"
+        }
+      ]
+    },
+    "orion": {
+      "name": "オリオン〜バガックの線(サマット山)",
+      "x": 56.7,
+      "y": 68.8,
+      "biome": "jungle",
+      "frontage": 4,
+      "fortified": {
+        "works": "trench",
+        "side": "fa"
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.7,
+          "size": 1.2,
+          "name": "サマット山"
+        }
+      ]
+    },
+    "mariveles": {
+      "name": "マリベレス(バターンの先)",
+      "x": 52.4,
+      "y": 47.7,
+      "biome": "jungle",
+      "supply": "fa",
+      "airbase": true
+    },
+    "corregidor": {
+      "name": "コレヒドール島(要塞)",
+      "x": 62.1,
+      "y": 42.2,
+      "biome": "western-farmland",
+      "frontage": 2,
+      "fortified": {
+        "works": "cave",
+        "side": "fa"
+      }
+    }
+  },
+  "links": [
+    {
+      "a": "vigan",
+      "b": "lingayen",
+      "kind": "road"
+    },
+    {
+      "a": "vigan",
+      "b": "baguio",
+      "kind": "track"
+    },
+    {
+      "a": "lingayen",
+      "b": "baguio",
+      "kind": "road"
+    },
+    {
+      "a": "lingayen",
+      "b": "tarlac",
+      "kind": "rail"
+    },
+    {
+      "a": "lingayen",
+      "b": "cabanatuan",
+      "kind": "road"
+    },
+    {
+      "a": "baguio",
+      "b": "cabanatuan",
+      "kind": "track"
+    },
+    {
+      "a": "tarlac",
+      "b": "cabanatuan",
+      "kind": "road"
+    },
+    {
+      "a": "tarlac",
+      "b": "clark",
+      "kind": "rail"
+    },
+    {
+      "a": "clark",
+      "b": "sanfernando",
+      "kind": "rail"
+    },
+    {
+      "a": "cabanatuan",
+      "b": "calumpit",
+      "kind": "road"
+    },
+    {
+      "a": "sanfernando",
+      "b": "calumpit",
+      "kind": "road"
+    },
+    {
+      "a": "calumpit",
+      "b": "manila",
+      "kind": "rail"
+    },
+    {
+      "a": "sanfernando",
+      "b": "layac",
+      "kind": "road"
+    },
+    {
+      "a": "layac",
+      "b": "abucay",
+      "kind": "road"
+    },
+    {
+      "a": "abucay",
+      "b": "orion",
+      "kind": "road"
+    },
+    {
+      "a": "orion",
+      "b": "mariveles",
+      "kind": "road"
+    },
+    {
+      "a": "mariveles",
+      "b": "corregidor",
+      "kind": "track"
+    },
+    {
+      "a": "lamon",
+      "b": "laguna",
+      "kind": "road"
+    },
+    {
+      "a": "laguna",
+      "b": "manila",
+      "kind": "road"
+    }
+  ],
+  "control": {
+    "vigan": "jp",
+    "baguio": "fa",
+    "lingayen": "fa",
+    "tarlac": "fa",
+    "cabanatuan": "fa",
+    "clark": "fa",
+    "sanfernando": "fa",
+    "calumpit": "fa",
+    "manila": "fa",
+    "lamon": "fa",
+    "laguna": "fa",
+    "layac": "fa",
+    "abucay": "fa",
+    "orion": "fa",
+    "mariveles": "fa",
+    "corregidor": "fa"
+  },
+  "formations": [
+    {
+      "id": "fa-26cav",
+      "side": "fa",
+      "name": "第26騎兵連隊(フィリピン・スカウト)",
+      "region": "lingayen",
+      "units": [
+        {
+          "id": "fa-26cav-1",
+          "toe": "recon_squadron",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ],
+      "commander": {
+        "name": "ピアース",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "fa-11",
+      "side": "fa",
+      "name": "フィリピン陸軍第11師団",
+      "region": "lingayen",
+      "units": [
+        {
+          "id": "fa-11-a",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.45
+        },
+        {
+          "id": "fa-11-b",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.45
+        }
+      ]
+    },
+    {
+      "id": "fa-71",
+      "side": "fa",
+      "name": "フィリピン陸軍第71師団",
+      "region": "baguio",
+      "units": [
+        {
+          "id": "fa-71-a",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.4
+        },
+        {
+          "id": "fa-71-b",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "fa-21",
+      "side": "fa",
+      "name": "フィリピン陸軍第21師団",
+      "region": "tarlac",
+      "units": [
+        {
+          "id": "fa-21-a",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.45
+        },
+        {
+          "id": "fa-21-b",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.45
+        }
+      ]
+    },
+    {
+      "id": "fa-91",
+      "side": "fa",
+      "name": "フィリピン陸軍第91師団",
+      "region": "cabanatuan",
+      "units": [
+        {
+          "id": "fa-91-a",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.4
+        },
+        {
+          "id": "fa-91-b",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "fa-tank",
+      "side": "fa",
+      "name": "暫定戦車群(第192・第194戦車大隊)",
+      "region": "clark",
+      "units": [
+        {
+          "id": "fa-tank-192",
+          "toe": "us-lt-tank-bn-1942",
+          "training": "green",
+          "strength": 0.9
+        },
+        {
+          "id": "fa-tank-194",
+          "toe": "us-lt-tank-bn-1942",
+          "training": "green",
+          "strength": 0.8
+        }
+      ],
+      "commander": {
+        "name": "ウィーバー",
+        "traits": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "fa-41",
+      "side": "fa",
+      "name": "フィリピン陸軍第41師団",
+      "region": "laguna",
+      "units": [
+        {
+          "id": "fa-41-a",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "fa-41-b",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "リム",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "fa-51",
+      "side": "fa",
+      "name": "フィリピン陸軍第51師団",
+      "region": "lamon",
+      "units": [
+        {
+          "id": "fa-51-a",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.4
+        },
+        {
+          "id": "fa-51-b",
+          "toe": "us-ir-1942",
+          "training": "green",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "fa-phil",
+      "side": "fa",
+      "name": "フィリピン師団",
+      "region": "manila",
+      "units": [
+        {
+          "id": "fa-phil-31",
+          "toe": "us-ir-1942",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "fa-phil-45",
+          "toe": "us-ir-1942",
+          "training": "veteran",
+          "strength": 0.85
+        },
+        {
+          "id": "fa-phil-57",
+          "toe": "us-ir-1942",
+          "training": "veteran",
+          "strength": 0.85
+        }
+      ],
+      "commander": {
+        "name": "ラフ",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "fa-art",
+      "side": "fa",
+      "name": "米比軍の砲兵(第86野砲兵ほか)",
+      "region": "sanfernando",
+      "units": [
+        {
+          "id": "fa-art-1",
+          "toe": "artillery_battalion",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "fa-art-2",
+          "toe": "artillery_battalion",
+          "training": "green",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "fa-corr",
+      "side": "fa",
+      "name": "コレヒドールの守備隊(第4海兵連隊・沿岸砲兵)",
+      "region": "corregidor",
+      "units": [
+        {
+          "id": "fa-corr-1",
+          "toe": "usmc_infantry_battalion_1942",
+          "training": "regular",
+          "strength": 0.85
+        },
+        {
+          "id": "fa-corr-2",
+          "toe": "usmc_infantry_battalion_1942",
+          "training": "regular",
+          "strength": 0.85
+        },
+        {
+          "id": "fa-corr-art",
+          "toe": "artillery_battalion",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ],
+      "commander": {
+        "name": "ハワード",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "jp-north",
+      "side": "jp",
+      "name": "田中支隊・菅野支隊",
+      "region": "vigan",
+      "units": [
+        {
+          "id": "jp-north-1",
+          "toe": "jp-inf-bn-1941",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "jp-north-2",
+          "toe": "jp-inf-bn-1941",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "jp-48",
+      "side": "jp",
+      "name": "第48師団",
+      "region": "lingayen",
+      "arriveStage": 1,
+      "landing": true,
+      "withdraw": {
+        "stage": 3,
+        "from": [
+          "lingayen",
+          "manila"
+        ]
+      },
+      "units": [
+        {
+          "id": "jp-48-a",
+          "toe": "jp-inf-regt-1941",
+          "training": "veteran",
+          "strength": 0.95
+        },
+        {
+          "id": "jp-48-b",
+          "toe": "jp-inf-regt-1941",
+          "training": "veteran",
+          "strength": 0.95
+        },
+        {
+          "id": "jp-48-c",
+          "toe": "jp-inf-regt-1941",
+          "training": "veteran",
+          "strength": 0.95
+        },
+        {
+          "id": "jp-48-art",
+          "toe": "jp-field-art-bn-1941",
+          "training": "veteran",
+          "strength": 0.9
+        }
+      ],
+      "commander": {
+        "name": "土橋",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "jp-tk",
+      "side": "jp",
+      "name": "戦車第4・第7連隊",
+      "region": "lingayen",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "jp-tk-4",
+          "toe": "jp-tank-regt-1941",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "jp-tk-7",
+          "toe": "jp-tank-regt-1941",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    },
+    {
+      "id": "jp-16",
+      "side": "jp",
+      "name": "第16師団",
+      "region": "lamon",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "jp-16-a",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.85
+        },
+        {
+          "id": "jp-16-b",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.85
+        },
+        {
+          "id": "jp-16-c",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.85
+        },
+        {
+          "id": "jp-16-art",
+          "toe": "jp-field-art-bn-1941",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ],
+      "commander": {
+        "name": "森岡",
+        "traits": [
+          "cautious"
+        ]
+      }
+    },
+    {
+      "id": "jp-65",
+      "side": "jp",
+      "name": "第65旅団",
+      "region": "lingayen",
+      "arriveStage": 2,
+      "landing": true,
+      "units": [
+        {
+          "id": "jp-65-a",
+          "toe": "jp-inf-regt-1941",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "jp-65-b",
+          "toe": "jp-inf-regt-1941",
+          "training": "green",
+          "strength": 0.6
+        },
+        {
+          "id": "jp-65-c",
+          "toe": "jp-inf-regt-1941",
+          "training": "green",
+          "strength": 0.6
+        }
+      ],
+      "commander": {
+        "name": "奈良",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "jp-4",
+      "side": "jp",
+      "name": "第4師団",
+      "region": "lingayen",
+      "arriveStage": 12,
+      "landing": true,
+      "units": [
+        {
+          "id": "jp-4-a",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.75
+        },
+        {
+          "id": "jp-4-b",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.75
+        },
+        {
+          "id": "jp-4-c",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.75
+        },
+        {
+          "id": "jp-4-art",
+          "toe": "jp-field-art-bn-1941",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ],
+      "commander": {
+        "name": "北野",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "jp-nagano",
+      "side": "jp",
+      "name": "永野支隊(第21師団の一部)",
+      "region": "lingayen",
+      "arriveStage": 12,
+      "landing": true,
+      "units": [
+        {
+          "id": "jp-nagano-1",
+          "toe": "jp-inf-regt-1941",
+          "training": "regular",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "jp-1art",
+      "side": "jp",
+      "name": "第1砲兵隊(重砲)",
+      "region": "lingayen",
+      "arriveStage": 13,
+      "landing": true,
+      "units": [
+        {
+          "id": "jp-1art-1",
+          "toe": "jp-how-bn-150",
+          "training": "regular",
+          "strength": 0.9
+        },
+        {
+          "id": "jp-1art-2",
+          "toe": "jp-how-bn-150",
+          "training": "regular",
+          "strength": 0.9
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "jp-5fg",
+      "side": "jp",
+      "name": "第5飛行集団",
+      "base": "vigan",
+      "rangeKm": 600,
+      "fighters": 3,
+      "strike": 4
+    },
+    {
+      "id": "jp-11af",
+      "side": "jp",
+      "name": "第11航空艦隊(台湾の陸攻・零戦)",
+      "base": "vigan",
+      "rangeKm": 900,
+      "fighters": 2,
+      "strike": 4
+    },
+    {
+      "id": "fa-feaf",
+      "side": "fa",
+      "name": "極東空軍の残り(P-40)",
+      "base": "clark",
+      "rangeKm": 300,
+      "fighters": 1,
+      "strike": 0
+    }
+  ],
+  "rules": {
+    "replacementBySide": {
+      "jp": 0.02,
+      "fa": 0.0
+    },
+    "stockCap": {
+      "fa": {
+        "ammo": 0.5,
+        "fuel": 0.3
+      }
+    },
+    "maxUnitsPerBattle": 8,
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 12,
+          "strike": 12
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "jp",
+    "level": "decisive",
+    "summary": "米比軍はバターン半島へ退いて1月と2月の攻勢を止めたが、飢えとマラリアで弱り、4月3日の最後の攻勢でサマット山の線を破られて4月9日に降伏した。コレヒドールは5月6日に降伏した。日本軍は予定より約3か月遅れた"
+  },
+  "victory": {
+    "jp": {
+      "conditions": [
+        {
+          "id": "manila",
+          "type": "region",
+          "region": "manila",
+          "points": 4
+        },
+        {
+          "id": "clark",
+          "type": "region",
+          "region": "clark",
+          "points": 2
+        },
+        {
+          "id": "abucay",
+          "type": "region",
+          "region": "abucay",
+          "points": 1
+        },
+        {
+          "id": "orion",
+          "type": "region",
+          "region": "orion",
+          "points": 2
+        },
+        {
+          "id": "mariveles",
+          "type": "region",
+          "region": "mariveles",
+          "points": 3
+        },
+        {
+          "id": "corregidor",
+          "type": "region",
+          "region": "corregidor",
+          "points": 3
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 13,
+        "requires": [
+          "manila",
+          "mariveles",
+          "corregidor"
+        ]
+      },
+      "limited": {
+        "minPoints": 6,
+        "requires": [
+          "manila"
+        ]
+      }
+    },
+    "fa": {
+      "conditions": [
+        {
+          "id": "orion",
+          "type": "region",
+          "region": "orion",
+          "points": 3
+        },
+        {
+          "id": "mariveles",
+          "type": "region",
+          "region": "mariveles",
+          "points": 3
+        },
+        {
+          "id": "corregidor",
+          "type": "region",
+          "region": "corregidor",
+          "points": 3
+        },
+        {
+          "id": "manila",
+          "type": "region",
+          "region": "manila",
+          "points": 2
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 9,
+        "requires": [
+          "orion",
+          "mariveles",
+          "corregidor"
+        ]
+      },
+      "limited": {
+        "minPoints": 3,
+        "requires": [
+          "corregidor"
+        ]
+      }
+    }
+  }
+}

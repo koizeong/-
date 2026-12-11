@@ -98,6 +98,18 @@ COMMANDERS = {
         "de-pzg3": cm("ホート", ["methodical", "mobile"]),
         "de-pzg2": cm("グデーリアン", ["aggressive", "mobile"]),
     },
+    "philippines-1941": {
+        # 師団長・部隊長(Morton『The Fall of the Philippines』・戦史叢書の要約で名の知れた人。姓だけ)
+        "jp-48": cm("土橋", ["methodical"]),
+        "jp-16": cm("森岡", ["cautious"]),
+        "jp-65": cm("奈良", ["tenacious"]),
+        "jp-4": cm("北野", ["methodical"]),
+        "fa-phil": cm("ラフ", ["tenacious"]),
+        "fa-26cav": cm("ピアース", ["aggressive"]),
+        "fa-41": cm("リム", ["tenacious"]),
+        "fa-corr": cm("ハワード", ["tenacious"]),
+        "fa-tank": cm("ウィーバー", ["mobile"]),
+    },
     "crete-1941": {
         "uk-force-d": cm("グレニー", ["tenacious"]),
         "uk-force-c": cm("キング", ["cautious"]),

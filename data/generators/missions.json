@@ -655,6 +655,90 @@
         }
       ]
     },
+    "1941-philippines": {
+      "name": "1941〜42年のルソン(日本軍と米比軍)",
+      "townNames": [
+        "サン・イシドロ",
+        "サンタ・ロサ",
+        "サン・ホセ",
+        "マビニ",
+        "リサール",
+        "ポブラシオン",
+        "サン・ミゲル",
+        "カンダバ",
+        "サンタ・クルス",
+        "マガラン",
+        "ルバオ",
+        "ピラール"
+      ],
+      "notes": "フィリピンの戦い(1941年12月〜1942年5月)の戦術の戦闘。日本は1941年の歩兵連隊・戦車連隊、米比軍は米の1942年の歩兵連隊(フィリピン陸軍の連隊もこれで代え、戦役で戦力・練度を下げる)・M3 軽戦車の大隊。名簿の数は手触りの仮置き(docs/research/philippines-1941.md)",
+      "weapons": [
+        "ww1-korea-generic",
+        "ww2-1944-us-de",
+        "ww2-pacific",
+        "us",
+        "jp"
+      ],
+      "toe": [
+        "ww1-korea-generic",
+        "ww2-1944-us-de",
+        "ww2-pacific",
+        "us",
+        "jp"
+      ],
+      "sides": [
+        {
+          "id": "jp",
+          "name": "日本軍",
+          "roster": [
+            {
+              "toe": "jp-inf-regt-1941",
+              "min": 1,
+              "max": 3,
+              "weight": 3
+            },
+            {
+              "toe": "jp-tank-regt-1941",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "jp-field-art-bn-1941",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            }
+          ],
+          "convoy": "artillery_group"
+        },
+        {
+          "id": "fa",
+          "name": "米比軍",
+          "roster": [
+            {
+              "toe": "us-ir-1942",
+              "min": 1,
+              "max": 3,
+              "weight": 3
+            },
+            {
+              "toe": "us-lt-tank-bn-1942",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "artillery_battalion",
+              "min": 1,
+              "max": 1,
+              "weight": 1
+            }
+          ],
+          "convoy": "artillery_group"
+        }
+      ]
+    },
     "1944-leyte": {
       "name": "1944年のレイテ(米軍と日本軍)",
       "townNames": [
