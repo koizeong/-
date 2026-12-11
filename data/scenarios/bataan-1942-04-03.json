@@ -1,0 +1,746 @@
+{
+  "id": "bataan-1942-04-03",
+  "name": "バターンの最後の攻勢 1942年4月3〜5日(v0・概略図)",
+  "description": "フィリピン、バターン半島。日本軍の第65旅団と第4師団が、6時間の砲爆撃の後に比米軍の第2軍団の左翼を突き、サマット山へ向かう。飢えとマラリアで弱った比米軍は、どこまで持ちこたえられるか。",
+  "notes": "v0。線・川・道・サマット山の位置は概略で、高地は自動生成(史実の地形ではない)。フィリピン陸軍の連隊は米の1942年の歩兵連隊で代え、飢えと病は戦力・疲労・士気で表した(仮置き)。日本軍の連隊の数と砲兵の数は仮置き。根拠は docs/research/bataan-1942-04.md。作り直しは tools/scenarios/build_bataan_1942_04_03.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "jp",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "jp",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "fa",
+      "name": "比米軍(第2軍団)"
+    },
+    {
+      "id": "jp",
+      "name": "日本軍(第14軍)"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 8,
+    "startDate": "1942-04-03"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "J": "jungle",
+      "H": "hill",
+      "~": "river"
+    },
+    "rows": [
+      "JJJJJHHHHHJJJJJJJJJJJJJJJJJJJJH~JJHHHHHJJJJJJJJJJJ~JJJJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJJJJJJJJJJJJJJJJH~JJHHHHHJJJJJJJJJJJ~JJJJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJJJJJJJJJJJJJJJJH~JJHHHHJJJJJJJJJJJJ~JJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHJJJJJJJJJJJJJJJJJJH~HHHHHJJJJJJJJJJJJJ~JJJJJJJJJJJJJ",
+      "HHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJ~HHHHJJJJJJJJJJJJJJ~JJJJJJJJJJJJJ",
+      "JJHHHHHHHJJJJJJJJJJHHJJJJJJJJJJ~JJJJJJJJJJJJJJJJJJ~JJJJJJJJJJJJJ",
+      "JJJHHHHHHJJJJJJJJHHHHJJJJJJJJJJ~JJJJJJJJJJJJJJHHHH~JJJJJJJJJJJJJ",
+      "JJJHHHHHHHHHJJJHHHHJJJJJJJJJJJJ~JJJJJJJJJJJJJJHHHH~JJJJJJJJJJJJJ",
+      "JJJHHHHHHHHHJJJJHHHJJJJJJJJJJJJ~JJJJJJJJJJJJJJHHHH~JJJJJJJJJJJJJ",
+      "JJJJJJHHHHHHHJJJJJHJJJHJJJJJJJJ~JJJJJJJJJJJJJHHHHH~JJJJJJJJJJJJJ",
+      "JJJJJJJJHHJJJJJJJJJHHHHHHHHHHJJ~HHHHJJJJJJJJHHHHHH~JJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHH~HHHHHJJJJJJHHHHHHH~JJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHH~HHHHHHHJJJHHHHHHHH~JJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHH~HHHHHHHHHHHHHHHHHH~JJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHH~HHHHHHHHHHHHHHHHJJ~JJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHHHHHHJHH~HHHHHHHHHHHHHHHJJJ~JJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHH~HHHHHHHHHHHHHHHHJJ~~JJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHH~HHHJJJHHHHHHJJJHHHJ~JJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJHHHJJ~HHJJJJHHHHHHJJJHHHH~JJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJHHHJJ~JJJJJJHHHHHHJJJHHHH~JJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHHJJJHHHJJ~~JJJJJHHHHHHHHHHHHH~JJJJJJJJJJJJ",
+      "JJJJJJJJHJJJJJJJJJJJHHHHHHHJJJJJ~JJJJJHHHHHHHHHHHHH~HHJJJJJJJJJJ",
+      "JJJJJJJHHJJJJJJJJJJJJJJHHJJJJJJJ~JJJJHHHHHHHHHHHHHH~HHHJJJJJJJJJ",
+      "JJJJJJJHHHJJJJJJJJJJJJJJJJJJJJJJ~JJJJHHHHHHHHHHHHHH~HHHJJJJJJJJJ",
+      "JJJJJJHHHHJJJJJJJJJJJJJJJJJJJJJJ~JJJJHHHHHHHHHHHHHH~~HHJJJJJJJJJ",
+      "JJJHHHHHHHJJJJJJJJJJHHHJJJJJJJJJ~JJJJHHHHHHHHHHHHHHH~HJJJJJJJJJJ",
+      "JJHHHHHHHHJJJJJJJJJHHHHHJJJJJJJJ~JJJJJHHHHHHHHHHHHHH~JJJJJJJJJJJ",
+      "JHHHHHHHHHJJJJJJJJJJHHHHJJJJJJJJ~JJJJJJJJJJJHHHHHHHJ~JJJJJJJJJJJ",
+      "JHHHHHHHHHJJJJJJJJJJJHJJJJJJJJJ~~JJJJJJJJJJJJHHHHHHJ~JJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJ~JJJJJJJJJJJJHHHHHHJJ~JJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJ~JJJJJJJJJJJJHJJJHHJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJ~JJJJJJJJJJJJHJJJHHJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJJJJJJJJJJJJJJJJ~JJJJJJJJJJJJJHJJJHHJJJJJJJJJJJJJJ",
+      "HHHJJJHHHHHJJJJJJJJJJJJJJJJJJJ~JJJJJJJJJJJJJHHHHHHHHJJJJJJJJJJJJ",
+      "HHJJJJJHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJHHJJJJJJJ",
+      "HHJJJJJHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHJJJJJJ",
+      "HHJJJJJHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHJJJJJJ",
+      "HHJJJJJJHJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJHHHHHHHHHHHHHHJJJJJJ",
+      "JJJJJJJJHJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJHHHHHHHHHHHHHHJJJJJJ",
+      "JJJHHJJHHJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJHHHHHHHHHHHHHHJJJJJJ",
+      "JJJHHJJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJJHHHHHHHHHHHJJJJJJJJ",
+      "JJHHHJJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJJJJHHHHHHHHJJJJJJJJJ",
+      "HHHHHHJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJJJJJJJHHHJJJJJJJJJJJ",
+      "HHHHHHHHJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHJJJJHHHJJJJJJJJJJJJHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "HHHHHHHHHHHHHHHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "w_edge": {
+        "x": 125,
+        "y": 10625
+      },
+      "e_edge": {
+        "x": 15875,
+        "y": 10125
+      },
+      "pilar_bagac": {
+        "x": 8125,
+        "y": 10375
+      },
+      "n_edge": {
+        "x": 7125,
+        "y": 15875
+      },
+      "ne_edge": {
+        "x": 13125,
+        "y": 15875
+      },
+      "rear": {
+        "x": 11125,
+        "y": 2625
+      },
+      "s_edge": {
+        "x": 11625,
+        "y": 125
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "pilar_bagac",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pilar_bagac",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "n_edge",
+        "to": "pilar_bagac",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_edge",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pilar_bagac",
+        "to": "rear",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rear",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 59,
+    "objectives": [
+      {
+        "id": "line",
+        "name": "第2軍団の左翼(D地区)",
+        "x": 7625,
+        "y": 11125,
+        "radiusM": 1500,
+        "weight": 1,
+        "initialHolder": "fa"
+      },
+      {
+        "id": "samat",
+        "name": "サマット山",
+        "x": 8625,
+        "y": 5625,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "fa"
+      },
+      {
+        "id": "rear",
+        "name": "後ろの道の分かれ",
+        "x": 11125,
+        "y": 2625,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "fa"
+      }
+    ],
+    "victory": {
+      "jp": {
+        "conditions": [
+          {
+            "id": "hold:samat",
+            "type": "hold",
+            "objective": "samat",
+            "points": 3
+          },
+          {
+            "id": "hold:rear",
+            "type": "hold",
+            "objective": "rear",
+            "points": 2
+          },
+          {
+            "id": "hold:line",
+            "type": "hold",
+            "objective": "line",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 1
+          }
+        ],
+        "decisive": {
+          "minPoints": 5,
+          "requires": [
+            "hold:samat",
+            "hold:rear"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "hold:samat"
+          ]
+        },
+        "urgency": 0.7
+      },
+      "fa": {
+        "conditions": [
+          {
+            "id": "hold:samat",
+            "type": "hold",
+            "objective": "samat",
+            "points": 3
+          },
+          {
+            "id": "hold:line",
+            "type": "hold",
+            "objective": "line",
+            "points": 2
+          },
+          {
+            "id": "hold:rear",
+            "type": "hold",
+            "objective": "rear",
+            "points": 1
+          }
+        ],
+        "decisive": {
+          "minPoints": 6,
+          "requires": [
+            "hold:samat",
+            "hold:line"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "hold:samat"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "fa": 3,
+      "jp": 6
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "darkTurns": [
+      {
+        "from": 12,
+        "to": 22
+      },
+      {
+        "from": 36,
+        "to": 46
+      }
+    ],
+    "airForces": [
+      {
+        "id": "jp-air",
+        "side": "jp",
+        "name": "第22航空戦隊・陸軍飛行隊(クラーク)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "bb",
+            "name": "爆撃機",
+            "toe": "gen_air_bomber",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "ft",
+            "name": "戦闘機",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 20
+          }
+        ],
+        "notes": "約100機の砲爆撃と、クラーク飛行場の爆撃機約60機から仮置き。機種・機数・部隊名は TODO(要裏取り)。docs/research/bataan-1942-04.md"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "pa-41",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 1625,
+      "y": 11125,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.45,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "entrenchment": 3,
+      "name": "第41歩兵連隊(フィリピン陸軍)"
+    },
+    {
+      "id": "pa-42",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 3625,
+      "y": 11125,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.45,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "entrenchment": 3,
+      "name": "第42歩兵連隊(フィリピン陸軍)"
+    },
+    {
+      "id": "pa-43",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 6125,
+      "y": 11125,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.45,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "entrenchment": 3,
+      "name": "第43歩兵連隊(フィリピン陸軍)"
+    },
+    {
+      "id": "pa-21",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 9125,
+      "y": 11375,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.45,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "entrenchment": 3,
+      "name": "第21歩兵連隊(フィリピン陸軍)"
+    },
+    {
+      "id": "pa-22",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 11375,
+      "y": 11375,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.45,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "entrenchment": 3,
+      "name": "第22歩兵連隊(フィリピン陸軍)"
+    },
+    {
+      "id": "pa-23",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 13625,
+      "y": 11375,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.45,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "entrenchment": 3,
+      "name": "第23歩兵連隊(フィリピン陸軍)"
+    },
+    {
+      "id": "pa-41fa",
+      "side": "fa",
+      "toe": "artillery_battalion",
+      "x": 4125,
+      "y": 8125,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.5,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "name": "第41野砲連隊"
+    },
+    {
+      "id": "pa-21fa",
+      "side": "fa",
+      "toe": "artillery_battalion",
+      "x": 11625,
+      "y": 8125,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.5,
+      "fatigue": 0.5,
+      "morale": 0.6,
+      "training": "green",
+      "name": "第21野砲連隊"
+    },
+    {
+      "id": "ps-57",
+      "side": "fa",
+      "toe": "us-ir-1942",
+      "x": 10125,
+      "y": 3625,
+      "facing": 0,
+      "formation": "deployed",
+      "strength": 0.6,
+      "fatigue": 0.4,
+      "morale": 0.7,
+      "training": "veteran",
+      "name": "第57歩兵連隊(フィリピン・スカウト)"
+    },
+    {
+      "id": "jp-65-1",
+      "side": "jp",
+      "toe": "jp-inf-regt-1941",
+      "x": 2625,
+      "y": 14625,
+      "facing": 180,
+      "formation": "column",
+      "strength": 0.7,
+      "training": "veteran",
+      "name": "第65旅団の連隊"
+    },
+    {
+      "id": "jp-65-2",
+      "side": "jp",
+      "toe": "jp-inf-regt-1941",
+      "x": 5125,
+      "y": 15125,
+      "facing": 180,
+      "formation": "column",
+      "strength": 0.7,
+      "training": "veteran",
+      "name": "第65旅団の連隊"
+    },
+    {
+      "id": "jp-65-3",
+      "side": "jp",
+      "toe": "jp-inf-regt-1941",
+      "x": 3625,
+      "y": 15625,
+      "facing": 180,
+      "formation": "column",
+      "strength": 0.7,
+      "training": "veteran",
+      "name": "第65旅団の連隊"
+    },
+    {
+      "id": "jp-4-1",
+      "side": "jp",
+      "toe": "jp-inf-regt-1941",
+      "x": 7625,
+      "y": 14625,
+      "facing": 180,
+      "formation": "column",
+      "strength": 0.8,
+      "training": "veteran",
+      "name": "第4師団の連隊"
+    },
+    {
+      "id": "jp-4-2",
+      "side": "jp",
+      "toe": "jp-inf-regt-1941",
+      "x": 10125,
+      "y": 14875,
+      "facing": 180,
+      "formation": "column",
+      "strength": 0.8,
+      "training": "veteran",
+      "name": "第4師団の連隊"
+    },
+    {
+      "id": "jp-4-3",
+      "side": "jp",
+      "toe": "jp-inf-regt-1941",
+      "x": 12625,
+      "y": 15375,
+      "facing": 180,
+      "formation": "column",
+      "strength": 0.8,
+      "training": "veteran",
+      "name": "第4師団の連隊"
+    },
+    {
+      "id": "jp-7tk",
+      "side": "jp",
+      "toe": "jp-tank-regt-1941",
+      "x": 8125,
+      "y": 15625,
+      "facing": 180,
+      "formation": "column",
+      "name": "戦車第7連隊"
+    },
+    {
+      "id": "jp-art-1",
+      "side": "jp",
+      "toe": "jp-field-art-bn-1941",
+      "x": 5125,
+      "y": 13875,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "野砲兵大隊"
+    },
+    {
+      "id": "jp-art-2",
+      "side": "jp",
+      "toe": "jp-field-art-bn-1941",
+      "x": 10125,
+      "y": 13875,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "野砲兵大隊"
+    },
+    {
+      "id": "jp-art-3",
+      "side": "jp",
+      "toe": "jp-how-bn-105",
+      "x": 7625,
+      "y": 13625,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "野戦重砲兵大隊(十榴)"
+    },
+    {
+      "id": "jp-art-4",
+      "side": "jp",
+      "toe": "jp-how-bn-150",
+      "x": 7125,
+      "y": 15125,
+      "facing": 180,
+      "formation": "column",
+      "training": "veteran",
+      "name": "野戦重砲兵大隊(十五榴)"
+    }
+  ],
+  "depots": [
+    {
+      "id": "fa-rear",
+      "side": "fa",
+      "nodeId": "s_edge",
+      "ammoT": 120,
+      "fuelT": 30,
+      "ammoPerDayT": 20,
+      "fuelPerDayT": 5
+    },
+    {
+      "id": "jp-north",
+      "side": "jp",
+      "nodeId": "n_edge",
+      "ammoT": 300,
+      "fuelT": 60,
+      "ammoPerDayT": 80,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "jp-ne",
+      "side": "jp",
+      "nodeId": "ne_edge",
+      "ammoT": 200,
+      "fuelT": 40,
+      "ammoPerDayT": 60,
+      "fuelPerDayT": 10
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "jp",
+    "level": "decisive",
+    "summary": "3日の砲爆撃で第41師団は戦う力を失い、戦車と歩兵の攻撃で崩れた。サマット山は4〜5日の夜に落ち、第2軍団は側面を回られて総崩れになった。4月9日にバターンの比米軍は降伏した。"
+  },
+  "formations": {
+    "fa-2c": {
+      "name": "第2軍団",
+      "side": "fa",
+      "units": [
+        "ps-57"
+      ]
+    },
+    "pa-41d": {
+      "name": "第41師団",
+      "side": "fa",
+      "parent": "fa-2c",
+      "units": [
+        "pa-41",
+        "pa-42",
+        "pa-43",
+        "pa-41fa"
+      ]
+    },
+    "pa-21d": {
+      "name": "第21師団",
+      "side": "fa",
+      "parent": "fa-2c",
+      "units": [
+        "pa-21",
+        "pa-22",
+        "pa-23",
+        "pa-21fa"
+      ]
+    },
+    "jp-14a": {
+      "name": "第14軍",
+      "side": "jp",
+      "units": [
+        "jp-7tk",
+        "jp-art-1",
+        "jp-art-2",
+        "jp-art-3",
+        "jp-art-4"
+      ]
+    },
+    "jp-65b": {
+      "name": "第65旅団",
+      "side": "jp",
+      "parent": "jp-14a",
+      "units": [
+        "jp-65-1",
+        "jp-65-2",
+        "jp-65-3"
+      ]
+    },
+    "jp-4d": {
+      "name": "第4師団",
+      "side": "jp",
+      "parent": "jp-14a",
+      "units": [
+        "jp-4-1",
+        "jp-4-2",
+        "jp-4-3"
+      ]
+    }
+  },
+  "commanders": [
+    {
+      "id": "parker",
+      "name": "ジョージ・パーカー",
+      "side": "fa",
+      "traits": [
+        "methodical",
+        "tenacious"
+      ],
+      "rank": "少将",
+      "formationId": "fa-2c",
+      "note": "第2軍団長"
+    },
+    {
+      "id": "homma",
+      "name": "本間雅晴",
+      "side": "jp",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "中将",
+      "formationId": "jp-14a",
+      "note": "第14軍司令官"
+    },
+    {
+      "id": "nara",
+      "name": "奈良晃",
+      "side": "jp",
+      "traits": [
+        "methodical"
+      ],
+      "rank": "中将",
+      "formationId": "jp-65b",
+      "note": "第65旅団長"
+    },
+    {
+      "id": "kitano",
+      "name": "北野憲造",
+      "side": "jp",
+      "traits": [
+        "aggressive"
+      ],
+      "rank": "中将",
+      "formationId": "jp-4d",
+      "note": "第4師団長"
+    }
+  ]
+}

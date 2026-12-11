@@ -348,6 +348,12 @@ CHIPYONG_NI = [
     c("monclar", "ラルフ・モンクラール", "us", ["inspiring", "tenacious"], unit="fr-bn", note="フランス大隊の長(本名マグラン=ヴェルヌレ。将官から階級を下げて大隊を率いた)"),
     c("crombez", "クロンベズ", "us", ["aggressive"], formation="us-tf-crombez", note="第5騎兵連隊長。戦車の任務部隊で包囲を破った"),
 ]
+BATAAN = [
+    c("parker", "ジョージ・パーカー", "fa", ["methodical", "tenacious"], rank="少将", formation="fa-2c", note="第2軍団長"),
+    c("homma", "本間雅晴", "jp", ["methodical"], rank="中将", formation="jp-14a", note="第14軍司令官"),
+    c("nara", "奈良晃", "jp", ["methodical"], rank="中将", formation="jp-65b", note="第65旅団長"),
+    c("kitano", "北野憲造", "jp", ["aggressive"], rank="中将", formation="jp-4d", note="第4師団長"),
+]
 IMJIN = [
     c("brodie", "トム・ブロディ", "uk", ["methodical", "tenacious"], rank="准将", formation="uk-29bde", note="第29歩兵旅団長"),
     c("carne", "ジェームズ・カーン", "uk", ["tenacious", "inspiring"], rank="中佐", unit="uk-glosters", note="グロスター大隊長。235高地で囲まれ捕虜に。ヴィクトリア十字章"),
@@ -447,6 +453,7 @@ TABLE = {
     "inchon-1950-09-15": INCHON,
     "chipyong-ni-1951-02-13": CHIPYONG_NI,
     "imjin-1951-04-22": IMJIN,
+    "bataan-1942-04-03": BATAAN,
     "pratzen-1805-12-02": PRATZEN,
     "chongchon-1950-11-25": CHONGCHON,
     "iwo-suribachi-1945-02-19": IWO_SURIBACHI,
