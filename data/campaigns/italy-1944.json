@@ -98,7 +98,13 @@
       "x": 199.2,
       "y": 205.4,
       "biome": "western-farmland",
-      "supply": "us"
+      "supply": "us",
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "オルトーナ"
+        }
+      ]
     },
     "cassino": {
       "name": "カッシーノとモンテ・カッシーノ",
@@ -108,7 +114,17 @@
       "fortified": {
         "works": "trench",
         "side": "de"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "モンテ・カッシーノ"
+        },
+        {
+          "kind": "city",
+          "name": "カッシーノ"
+        }
+      ]
     },
     "rapido": {
       "name": "ラピド川(サンタンジェロ)",
@@ -118,13 +134,26 @@
       "fortified": {
         "works": "trench",
         "side": "de"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "name": "ラピド川"
+        }
+      ]
     },
     "garigliano": {
       "name": "ガリリアーノ川(ミントゥルノ・カステルフォルテ)",
       "x": 145.2,
       "y": 85.5,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ガリリアーノ川"
+        }
+      ]
     },
     "belmonte": {
       "name": "カッシーノの北の山々(ベルモンテ・アティナ)",
@@ -206,7 +235,13 @@
       "name": "アルバーノ丘陵",
       "x": 54.8,
       "y": 136.5,
-      "biome": "mountains"
+      "biome": "mountains",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "アルバーノ丘陵"
+        }
+      ]
     },
     "rome": {
       "name": "ローマ",

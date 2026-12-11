@@ -85,7 +85,18 @@
       "x": 227.2,
       "y": 518.4,
       "biome": "western-farmland",
-      "airbase": true
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ドン川"
+        },
+        {
+          "kind": "city",
+          "name": "ヴォロネジ"
+        }
+      ]
     },
     "tambov": {
       "name": "タンボフ",
@@ -176,7 +187,18 @@
       "y": 188.7,
       "biome": "western-farmland",
       "supply": "su",
-      "airbase": true
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ヴォルガ川"
+        },
+        {
+          "kind": "city",
+          "name": "スターリングラード"
+        }
+      ]
     }
   },
   "links": [

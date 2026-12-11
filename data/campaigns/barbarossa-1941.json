@@ -60,7 +60,18 @@
       "name": "ブレスト",
       "x": 109.9,
       "y": 66.6,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ブーク川"
+        },
+        {
+          "kind": "city",
+          "name": "ブレスト"
+        }
+      ]
     },
     "vilnius": {
       "name": "ヴィリニュス",
@@ -152,7 +163,18 @@
       "x": 652.6,
       "y": 364.1,
       "biome": "western-farmland",
-      "airbase": true
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ドニエプル川"
+        },
+        {
+          "kind": "city",
+          "name": "スモレンスク"
+        }
+      ]
     },
     "yelnya": {
       "name": "エリニャ",

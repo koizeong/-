@@ -32,7 +32,13 @@
       "name": "サン=ロー",
       "x": 51.8,
       "y": 91.0,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "サン=ロー"
+        }
+      ]
     },
     "caumont": {
       "name": "コーモン",
@@ -52,7 +58,13 @@
       "name": "カーン",
       "x": 104.4,
       "y": 97.7,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "カーン"
+        }
+      ]
     },
     "lessay": {
       "name": "レセー・ペリエ",
@@ -94,7 +106,13 @@
       "name": "モルタン",
       "x": 62.8,
       "y": 38.9,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "317高地"
+        }
+      ]
     },
     "flers": {
       "name": "フレール",
@@ -124,7 +142,13 @@
       "name": "シャンボワ・トラン",
       "x": 139.4,
       "y": 56.6,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "262高地"
+        }
+      ]
     },
     "alencon": {
       "name": "アランソン",

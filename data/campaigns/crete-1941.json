@@ -39,7 +39,13 @@
       "y": 58.8,
       "biome": "western-farmland",
       "supply": "de",
-      "airbase": true
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "107高地"
+        }
+      ]
     },
     "galatas": {
       "name": "ガラタス・監獄の谷",

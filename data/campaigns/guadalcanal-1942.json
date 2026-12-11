@@ -27,7 +27,13 @@
       "biome": "jungle",
       "airbase": true,
       "mapX": -5.0,
-      "mapY": -40.0
+      "mapY": -40.0,
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "血染めの丘"
+        }
+      ]
     },
     "koli": {
       "name": "コリ岬・テナル川",
@@ -51,7 +57,13 @@
       "y": 1156.6,
       "biome": "jungle",
       "mapX": -40.0,
-      "mapY": -95.0
+      "mapY": -95.0,
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "アウステン山"
+        }
+      ]
     },
     "matanikau": {
       "name": "マタニカウ川",
@@ -59,7 +71,13 @@
       "y": 1173.3,
       "biome": "jungle",
       "mapX": -50.0,
-      "mapY": -5.0
+      "mapY": -5.0,
+      "terrain": [
+        {
+          "kind": "river",
+          "name": "マタニカウ川"
+        }
+      ]
     },
     "kokumbona": {
       "name": "コクンボナ",

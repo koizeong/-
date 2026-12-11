@@ -88,7 +88,13 @@
       "fortified": {
         "works": "trench",
         "side": "uk"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "トブルク"
+        }
+      ]
     },
     "border": {
       "name": "国境(バルディア・ソルーム・シディ・オマル)",
@@ -123,13 +129,25 @@
       "name": "ルワイサト尾根",
       "x": 667.2,
       "y": 93.2,
-      "biome": "desert"
+      "biome": "desert",
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "ルワイサト尾根"
+        }
+      ]
     },
     "alam-halfa": {
       "name": "アラム・ハルファ・カッタラ低地の縁",
       "x": 653.0,
       "y": 66.6,
-      "biome": "desert"
+      "biome": "desert",
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "アラム・ハルファ尾根"
+        }
+      ]
     },
     "alexandria": {
       "name": "アレクサンドリア(英の補給と飛行場)",

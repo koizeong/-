@@ -42,7 +42,18 @@
       "fortified": {
         "works": "cave",
         "side": "fr"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ロワール川"
+        },
+        {
+          "kind": "city",
+          "name": "オルレアン"
+        }
+      ]
     },
     "tourelles": {
       "name": "トゥーレルと南岸の砦(オーギュスタン・サン・ジャン・ル・ブラン)",
@@ -52,7 +63,14 @@
       "fortified": {
         "works": "trench",
         "side": "en"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ロワール川"
+        }
+      ]
     },
     "bastilles": {
       "name": "北岸のバスティーユ(サン・ローラン・サン・ルー)",
@@ -82,7 +100,14 @@
       "fortified": {
         "works": "trench",
         "side": "en"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ロワール川"
+        }
+      ]
     },
     "beaugency": {
       "name": "ボージャンシー",

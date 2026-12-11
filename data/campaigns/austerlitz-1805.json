@@ -122,7 +122,18 @@
       "name": "ウルム(要塞)",
       "x": 183.1,
       "y": 155.4,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ドナウ川"
+        },
+        {
+          "kind": "city",
+          "name": "ウルム"
+        }
+      ]
     },
     "gunzburg": {
       "name": "ギュンツブルク・エルヒンゲン",
@@ -238,7 +249,13 @@
       "name": "アウステルリッツ(プラツェン高地)",
       "x": 689.9,
       "y": 238.6,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "プラツェン高地"
+        }
+      ]
     },
     "olmutz": {
       "name": "オルミュッツ(同盟軍の集結地)",

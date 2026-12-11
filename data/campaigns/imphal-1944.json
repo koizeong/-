@@ -59,7 +59,13 @@
       "name": "コヒマ(テニスコートの丘)",
       "x": 112.1,
       "y": 351.9,
-      "biome": "mountains"
+      "biome": "mountains",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "ギャリソン・ヒル"
+        }
+      ]
     },
     "jessami": {
       "name": "ジェサミ",
@@ -92,7 +98,13 @@
       "x": 103.0,
       "y": 216.4,
       "biome": "mountains",
-      "airbase": true
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "pass",
+          "name": "シェナム峠"
+        }
+      ]
     },
     "tamu": {
       "name": "タム・モーレ(カバウ谷)",

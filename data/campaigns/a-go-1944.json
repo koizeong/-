@@ -38,7 +38,13 @@
       "biome": "jungle",
       "port": true,
       "mapX": 25.0,
-      "mapY": 60.0
+      "mapY": 60.0,
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "タッポーチョ山"
+        }
+      ]
     },
     "saipan-north": {
       "name": "サイパン北部(マルピ岬)",

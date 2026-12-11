@@ -88,7 +88,13 @@
       "y": 684.9,
       "biome": "jungle",
       "mapX": -45.0,
-      "mapY": 37.5
+      "mapY": 37.5,
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "首折り尾根"
+        }
+      ]
     },
     "ormoc": {
       "name": "オルモック",

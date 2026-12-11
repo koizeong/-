@@ -61,7 +61,14 @@
       "name": "安州・新安州(清川江の渡河)",
       "x": 99.8,
       "y": 235.3,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "清川江"
+        }
+      ]
     },
     "kunuri": {
       "name": "軍隅里・价川",
@@ -79,7 +86,13 @@
       "name": "順川(ガントレットの南の出口)",
       "x": 123.0,
       "y": 214.2,
-      "biome": "mountains"
+      "biome": "mountains",
+      "terrain": [
+        {
+          "kind": "pass",
+          "name": "ガントレットの峠"
+        }
+      ]
     },
     "pyongyang": {
       "name": "平壌",
@@ -144,7 +157,13 @@
       "name": "古土里・黄草嶺(水門橋)",
       "x": 240.8,
       "y": 309.7,
-      "biome": "mountains"
+      "biome": "mountains",
+      "terrain": [
+        {
+          "kind": "pass",
+          "name": "黄草嶺"
+        }
+      ]
     },
     "hamhung": {
       "name": "咸興(連浦の飛行場)",

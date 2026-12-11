@@ -84,7 +84,13 @@
       "name": "プリモソーレ橋・シメト川",
       "x": 225.3,
       "y": 99.9,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "name": "シメト川"
+        }
+      ]
     },
     "catania": {
       "name": "カターニア・ジェルビーニの飛行場",
@@ -148,7 +154,13 @@
       "name": "ニコジーア・トロイーナ",
       "x": 178.6,
       "y": 144.3,
-      "biome": "mountains"
+      "biome": "mountains",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "トロイーナ"
+        }
+      ]
     },
     "santo-stefano": {
       "name": "サント・ステファノ(北岸)",

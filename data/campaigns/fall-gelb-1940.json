@@ -64,7 +64,13 @@
       "fortified": {
         "works": "trench",
         "side": "al"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "グレッベベルフ"
+        }
+      ]
     },
     "peel": {
       "name": "ペール・ラーム線",
@@ -76,13 +82,31 @@
       "name": "ムールダイクの橋・ドルトレヒト",
       "x": 221.0,
       "y": 299.7,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ホラントディープ"
+        }
+      ]
     },
     "rotterdam": {
       "name": "ロッテルダム",
       "x": 210.4,
       "y": 324.1,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "マース川"
+        },
+        {
+          "kind": "city",
+          "name": "ロッテルダム"
+        }
+      ]
     },
     "hague": {
       "name": "ハーグ・ホラント要塞",
@@ -111,7 +135,13 @@
       "fortified": {
         "works": "trench",
         "side": "al"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "river",
+          "name": "アルベール運河"
+        }
+      ]
     },
     "liege": {
       "name": "リエージュ要塞",
@@ -184,19 +214,47 @@
       "name": "スダン(ムーズ川)",
       "x": 242.9,
       "y": 77.7,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ムーズ川"
+        },
+        {
+          "kind": "heights",
+          "name": "マルフェの森の高地"
+        }
+      ]
     },
     "dinant": {
       "name": "ディナン(ムーズ川)",
       "x": 240.8,
       "y": 139.9,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ムーズ川"
+        }
+      ]
     },
     "montherme": {
       "name": "モンテルメ(ムーズ川)",
       "x": 228.1,
       "y": 97.7,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ムーズ川"
+        },
+        {
+          "kind": "pass"
+        }
+      ]
     },
     "montcornet": {
       "name": "モンコルネ・ラン",

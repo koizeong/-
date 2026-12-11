@@ -71,13 +71,25 @@
       "name": "カンパル・イポー",
       "x": 127.7,
       "y": 366.3,
-      "biome": "jungle"
+      "biome": "jungle",
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "カンパルの丘"
+        }
+      ]
     },
     "slim-river": {
       "name": "スリム川",
       "x": 155.4,
       "y": 314.1,
-      "biome": "jungle"
+      "biome": "jungle",
+      "terrain": [
+        {
+          "kind": "river",
+          "name": "スリム川"
+        }
+      ]
     },
     "kuantan": {
       "name": "クアンタン",
@@ -102,7 +114,14 @@
       "name": "ムアル・バトゥパハ",
       "x": 285.3,
       "y": 115.4,
-      "biome": "jungle"
+      "biome": "jungle",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ムアル川"
+        }
+      ]
     },
     "kluang": {
       "name": "クルアン",
@@ -120,7 +139,14 @@
       "name": "ジョホールバル",
       "x": 417.4,
       "y": 51.1,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ジョホール水道"
+        }
+      ]
     },
     "singapore": {
       "name": "シンガポール",

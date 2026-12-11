@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TerrainFeatureSchema } from "@brigade/generator";
 
 /**
  * 戦役(作戦の層)のデータ。地域を点、道路・鉄道を線でつないだ戦役地図の上で、師団・旅団(部隊の集まり)を動かす。
@@ -91,6 +92,11 @@ export const CampaignDefSchema = z
         supplyVia: id.optional(),
         /** 港(艦隊が修理・補給を受けられる。隣の海域にいる艦隊が、この地域を押さえていて補給が届けば港にいる)。補給の源も港として扱う */
         port: z.boolean().optional(),
+        /**
+         * 史実の地形の寄せ(ユーザー判断 2026-12):史実で印象的な地形で戦われた地域は、生成する戦闘の地図をその地形に少し寄せる
+         * (川・尾根・高地・大きな町・峠・深い森。名前は目標の名前)。作り直しは tools/campaigns/historical_terrain.py
+         */
+        terrain: z.array(TerrainFeatureSchema).optional(),
       }),
     ),
     links: z.array(z.object({ a: id, b: id, kind: z.enum(["road", "rail", "track", "sea"]).default("road") })),

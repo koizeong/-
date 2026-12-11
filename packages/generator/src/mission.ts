@@ -1,7 +1,7 @@
 import { Rng, toeCost, type PackSet, type Toe, type WeaponPack } from "@brigade/sim-core";
 import { z } from "zod";
 import type { Biome } from "./biome.js";
-import { generateMap, type GeneratedMap, type Role } from "./map.js";
+import { generateMap, type GeneratedMap, type Role, type TerrainFeature } from "./map.js";
 
 /**
  * 自動生成の任務:地図・兵力・配置・目標・勝利条件(秘密の副目標も)を、シナリオファイルの形で作る。
@@ -215,6 +215,8 @@ export interface GenerateOptions {
   noSecrets?: boolean;
   /** 守る側の築城(戦役の築城した地域。カード「塹壕線」と同じ効き目を、地形と段を選んで当てる) */
   fortify?: { terrain: string; level: number; fallbackLevel: number; halfWidthM: number };
+  /** 史実の地形の寄せ(戦役の地域の `terrain`)。攻める側が決まっていれば守る側の半分に、遭遇戦は真ん中に置く */
+  features?: TerrainFeature[];
 }
 
 /** 築城の地形の地図の文字(生成器の地形の文字と重ならないもの) */
@@ -239,6 +241,12 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     heightM: size.heightM,
     cellSizeM: 250,
     ...(opts.widthScale !== undefined ? { axis: "ew" as const } : {}),
+    ...(opts.features?.length
+      ? {
+          features: opts.features,
+          ...(opts.attacker !== undefined && spec.mission !== "encounter" ? { featureSide: (opts.attacker === 0 ? 1 : 0) as 0 | 1 } : {}),
+        }
+      : {}),
     biome: era?.townNames?.length ? { ...biome, townNames: era.townNames } : biome,
   });
   // 戦いのターン数:1日なら任務の決まり、2日なら昼・夜(1ターン)・昼
@@ -329,6 +337,29 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       .sort((a, b) => Math.hypot(a.x - want.x, a.y - want.y) - Math.hypot(b.x - want.x, b.y - want.y))[0];
     const dest = town ?? want;
     objectives.push({ id: "obj1", name: town?.name ?? "合流点", x: dest.x, y: dest.y, radiusM: 600, weight: 0, initialHolder: null });
+  }
+  // 史実の地形の寄せの目印(大きな町・高地・尾根)を先に目標にする(帯の中で、離れていれば)
+  if (defense || spec.mission === "encounter")
+    for (const lm of map.landmarks) {
+      if (objectives.length >= mission.objectives) break;
+      const p = lm.kind === "ridge" ? nearestDry(lm) : lm;
+      if (!p || (defense ? !inDefenseBand(p) && !(lm.kind === "ridge" && fromAttacker(p) >= mission.defenseBand[0] - 0.05) : !inMiddle(p))) continue;
+      if (!spaced(p) || objectives.some((o) => o.name === (lm.name ?? ""))) continue;
+      const n = objectives.length + 1;
+      const name = lm.name ?? map.towns.find((t) => Math.hypot(t.x - p.x, t.y - p.y) < 300)?.name ?? `${n}号高地`;
+      objectives.push({ id: `obj${n}`, name, x: p.x, y: p.y, radiusM: lm.kind === "city" ? 700 : 500, weight: 1, initialHolder: null });
+    }
+  function nearestDry(p: { x: number; y: number }) {
+    const c = Math.min(cols - 1, Math.max(0, Math.floor(p.x / cell)));
+    const r = Math.min(rows - 1, Math.max(0, rows - 1 - Math.floor(p.y / cell)));
+    for (let d = 0; d < 6; d++)
+      for (let dr = -d; dr <= d; dr++)
+        for (let dc = -d; dc <= d; dc++) {
+          const rr = r + dr;
+          const cc = c + dc;
+          if (rr >= 0 && cc >= 0 && rr < rows && cc < cols && map.roles[rr]![cc] === "hill") return center(cc, rr);
+        }
+    return undefined;
   }
   for (const t of townsBy) {
     if (objectives.length >= mission.objectives) break;

@@ -609,6 +609,7 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
       ...(battle.attacker ? { attacker: sideIds.indexOf(battle.attacker) as 0 | 1 } : {}),
       cards: [],
       ...(fortify ? { fortify } : {}),
+      ...(region.terrain?.length ? { features: region.terrain } : {}),
       // 正面幅に合わせて地図の横の広さを変える(広い平野は広く、隘路・山岳は細く)
       widthScale: frontageWidthScale(def, lineups[0]!.frontage),
       noSecrets: true,

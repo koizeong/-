@@ -93,7 +93,18 @@
       "name": "長沙",
       "x": 683.1,
       "y": 799.2,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "湘江"
+        },
+        {
+          "kind": "city",
+          "name": "長沙"
+        }
+      ]
     },
     "yiyang": {
       "name": "益陽・寧郷(湘江の西)",
@@ -122,7 +133,13 @@
       "fortified": {
         "works": "trench",
         "side": "roc"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "衡陽"
+        }
+      ]
     },
     "shaoyang": {
       "name": "邵陽(宝慶)",

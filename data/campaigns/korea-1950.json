@@ -44,7 +44,14 @@
       "name": "霊山(洛東江の突出部)",
       "x": 182.7,
       "y": 59.9,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "洛東江"
+        }
+      ]
     },
     "taegu": {
       "name": "大邱",
@@ -58,7 +65,14 @@
       "name": "倭館",
       "x": 180.0,
       "y": 109.9,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "洛東江"
+        }
+      ]
     },
     "yongchon": {
       "name": "永川",
@@ -166,7 +180,18 @@
       "name": "ソウル",
       "x": 52.2,
       "y": 285.3,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "漢江"
+        },
+        {
+          "kind": "city",
+          "name": "ソウル"
+        }
+      ]
     },
     "kaesong": {
       "name": "開城(北の補給)",

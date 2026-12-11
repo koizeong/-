@@ -220,7 +220,13 @@
       "fortified": {
         "works": "trench",
         "side": "su"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "トゥーラ"
+        }
+      ]
     },
     "klin": {
       "name": "クリン",
@@ -268,7 +274,13 @@
       "fortified": {
         "works": "trench",
         "side": "su"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "モスクワ"
+        }
+      ]
     },
     "kolomna": {
       "name": "コロムナ(ソの後方)",

@@ -85,7 +85,13 @@
         "side": "jp"
       },
       "mapX": 95,
-      "mapY": 62
+      "mapY": 62,
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "嘉数高地"
+        }
+      ]
     },
     "shuri": {
       "name": "首里(第32軍の司令部・前田高地・シュガーローフ)",
@@ -98,7 +104,17 @@
         "side": "jp"
       },
       "mapX": 82,
-      "mapY": 44
+      "mapY": 44,
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "前田高地"
+        },
+        {
+          "kind": "city",
+          "name": "首里"
+        }
+      ]
     },
     "naha": {
       "name": "那覇",
@@ -123,7 +139,13 @@
         "side": "jp"
       },
       "mapX": 125,
-      "mapY": 44
+      "mapY": 44,
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "運玉森"
+        }
+      ]
     },
     "oroku": {
       "name": "小禄半島(海軍の陣地・那覇飛行場)",
@@ -175,7 +197,13 @@
         "side": "jp"
       },
       "mapX": 75,
-      "mapY": 115
+      "mapY": 115,
+      "terrain": [
+        {
+          "kind": "heights",
+          "name": "八重岳"
+        }
+      ]
     },
     "kunigami": {
       "name": "国頭(北部の山地)",

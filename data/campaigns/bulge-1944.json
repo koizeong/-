@@ -79,13 +79,28 @@
       "name": "エルゼンボルン・クリンケルト",
       "x": 108.7,
       "y": 106.6,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "エルゼンボルン尾根"
+        }
+      ]
     },
     "schnee-eifel": {
       "name": "シュネー・アイフェル",
       "x": 116.5,
       "y": 85.5,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "ridge",
+          "name": "シュネー・アイフェル"
+        },
+        {
+          "kind": "forest"
+        }
+      ]
     },
     "clervaux": {
       "name": "クレルヴォー",
@@ -103,7 +118,13 @@
       "name": "サン=ヴィット",
       "x": 102.2,
       "y": 86.6,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "サン=ヴィット"
+        }
+      ]
     },
     "malmedy": {
       "name": "マルメディ",
@@ -151,7 +172,13 @@
       "name": "バストーニュ",
       "x": 72.9,
       "y": 55.5,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "バストーニュ"
+        }
+      ]
     },
     "la-roche": {
       "name": "ラ・ロッシュ",
@@ -175,7 +202,14 @@
       "name": "ディナン(マース川)",
       "x": 15.0,
       "y": 84.4,
-      "biome": "ardennes-winter"
+      "biome": "ardennes-winter",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "マース川"
+        }
+      ]
     },
     "liege": {
       "name": "リエージュ(マース川)",

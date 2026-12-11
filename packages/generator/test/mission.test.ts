@@ -281,3 +281,35 @@ describe("編成「1944年のレイテ」", () => {
     }
   });
 });
+
+describe("史実の地形の寄せ(戦役の地域)", () => {
+  it("攻撃と防御は守る側の陣地の高地・町を目標にし、シナリオとして読める", () => {
+    for (const seed of [1, 2, 3, 4]) {
+      for (const attacker of [0, 1] as const) {
+        const g = generateScenario(spec({ mission: "attack-defense", biome: "mountains", size: "m", seed }), data, biomes, packs, {
+          attacker,
+          widthScale: 1,
+          cards: [],
+          features: [
+            { kind: "heights", name: "モンテ・カッシーノ" },
+            { kind: "river", name: "ラピド川" },
+          ],
+        });
+        const objs = (g.file as unknown as { rules: { objectives: { name: string; x: number }[] } }).rules.objectives;
+        const hill = objs.find((o) => o.name === "モンテ・カッシーノ");
+        expect(hill, `seed ${seed} attacker ${attacker}`).toBeDefined();
+        const w = g.map.roles[0]!.length * 250;
+        // 守る側(攻める側の反対)の半分
+        expect(attacker === 0 ? hill!.x > w / 2 : hill!.x < w / 2).toBe(true);
+        expect(buildScenario(g.file, packs).ok).toBe(true);
+      }
+    }
+  });
+  it("遭遇戦は真ん中に置く", () => {
+    const g = generateScenario(spec({ mission: "encounter", size: "m", seed: 3 }), data, biomes, packs, { widthScale: 1, cards: [], features: [{ kind: "city", name: "スターリングラード" }] });
+    const city = g.map.towns.find((t) => t.name === "スターリングラード")!;
+    const w = g.map.roles[0]!.length * 250;
+    expect(Math.abs(city.x / w - 0.5)).toBeLessThan(0.12);
+    expect((g.file as unknown as { rules: { objectives: { name: string }[] } }).rules.objectives.some((o) => o.name === "スターリングラード")).toBe(true);
+  });
+});

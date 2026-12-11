@@ -54,7 +54,13 @@
       "fortified": {
         "works": "trench",
         "side": "de"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "ヴィテプスク"
+        }
+      ]
     },
     "beshenkovichi": {
       "name": "ベシェンコヴィチ・レペリ",
@@ -104,13 +110,27 @@
       "name": "ボリソフ(ベレジナ川)",
       "x": 357.5,
       "y": 247.5,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ベレジナ川"
+        }
+      ]
     },
     "berezino": {
       "name": "ベレジノ(ベレジナ川の渡河)",
       "x": 389.3,
       "y": 204.2,
-      "biome": "western-farmland"
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ベレジナ川"
+        }
+      ]
     },
     "minsk": {
       "name": "ミンスク",

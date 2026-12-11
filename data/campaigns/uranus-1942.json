@@ -70,7 +70,13 @@
       "fortified": {
         "works": "trench",
         "side": "de"
-      }
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "name": "スターリングラード"
+        }
+      ]
     },
     "gumrak": {
       "name": "グムラク・ピトムニク(飛行場)",
@@ -95,7 +101,14 @@
       "name": "カラチ・ソヴェツキー(ドンの橋)",
       "x": 261.2,
       "y": 187.6,
-      "biome": "steppe"
+      "biome": "steppe",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "name": "ドン川"
+        }
+      ]
     },
     "raspopinskaya": {
       "name": "ラスポピンスカヤ(第3ルーマニア軍の陣地)",
@@ -143,7 +156,13 @@
       "name": "ミシュコヴァ川(ヴェルフネ・クムスキー)",
       "x": 281.2,
       "y": 116.5,
-      "biome": "steppe"
+      "biome": "steppe",
+      "terrain": [
+        {
+          "kind": "river",
+          "name": "ミシュコヴァ川"
+        }
+      ]
     },
     "kotelnikovo": {
       "name": "コテリニコヴォ(冬の嵐の出撃の地)",

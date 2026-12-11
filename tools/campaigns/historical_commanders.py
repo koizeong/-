@@ -198,7 +198,10 @@ def apply(data):
         f.pop("commander", None)
         if f["id"] in table:
             f["commander"] = table[f["id"]]
-    return data
+    # 史実の地形の寄せも、ここを通るすべての build スクリプトで書く
+    from historical_terrain import apply as apply_terrain
+
+    return apply_terrain(data)
 
 
 def main():
