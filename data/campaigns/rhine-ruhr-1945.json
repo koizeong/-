@@ -1,0 +1,1635 @@
+{
+  "id": "rhine-ruhr-1945",
+  "name": "ライン川の渡河とルール包囲(1945年3〜4月)",
+  "description": "英第21軍集団がヴェーゼルでライン川を渡り、空挺の2個師団が東岸に降りる。南ではレマーゲンの橋頭堡から米第1軍が東へ突く。北と南の腕がリップシュタットで手をつなげば、ルール地方の独B軍集団は袋の中。独軍は燃料も補充もなく、ルールの町で粘る。1段階は3日、9段階。v0・概略図(師団の数・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/rhine-ruhr-1945.md。作り直しは tools/campaigns/build_rhine_ruhr_1945.py。部隊1つ≒1個師団(国ごとの実数の編制表)。ヴァーシティ作戦の降下は上陸の増援。米第3軍(オッペンハイム)・カナダ第1軍は表していない",
+  "era": "1944-west",
+  "sides": [
+    {
+      "id": "al",
+      "name": "連合軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1945-03-23",
+    "daysPerStage": 3,
+    "stages": 9
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "clear"
+    },
+    {
+      "stage": 3,
+      "weather": "overcast"
+    },
+    {
+      "stage": 5,
+      "weather": "rain"
+    },
+    {
+      "stage": 6,
+      "weather": "clear"
+    }
+  ],
+  "regions": {
+    "xanten": {
+      "name": "クサンテン・ライン川の西岸(第21軍集団)",
+      "x": 31.5,
+      "y": 151.0,
+      "biome": "western-farmland",
+      "supply": "al",
+      "airbase": true,
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "ライン川"
+        }
+      ]
+    },
+    "rheinberg": {
+      "name": "ラインベルク(米第9軍の渡河点)",
+      "x": 42.0,
+      "y": 138.8,
+      "biome": "western-farmland",
+      "supply": "al",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "ライン川"
+        }
+      ]
+    },
+    "koeln-w": {
+      "name": "ケルンの西岸(米第1軍)",
+      "x": 59.5,
+      "y": 71.0,
+      "biome": "western-farmland",
+      "supply": "al",
+      "airbase": true
+    },
+    "remagen": {
+      "name": "レマーゲンの橋頭堡",
+      "x": 87.5,
+      "y": 31.1,
+      "biome": "western-farmland",
+      "supply": "al"
+    },
+    "wesel": {
+      "name": "ヴェーゼル",
+      "x": 43.4,
+      "y": 151.0,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.3,
+          "name": "ライン川"
+        },
+        {
+          "kind": "city",
+          "at": 0.6,
+          "name": "ヴェーゼル"
+        }
+      ]
+    },
+    "diersfordt": {
+      "name": "ディールスフォルトの森(ヴァーシティの降下地帯)",
+      "x": 38.5,
+      "y": 154.3,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "forest",
+          "name": "ディールスフォルトの森"
+        }
+      ]
+    },
+    "bocholt": {
+      "name": "ボーホルト",
+      "x": 42.7,
+      "y": 170.9,
+      "biome": "western-farmland"
+    },
+    "dorsten": {
+      "name": "ドルステン(リッペ川)",
+      "x": 67.2,
+      "y": 151.0,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "リッペ川"
+        }
+      ]
+    },
+    "haltern": {
+      "name": "ハルテルン",
+      "x": 82.6,
+      "y": 159.8,
+      "biome": "western-farmland"
+    },
+    "muenster": {
+      "name": "ミュンスター",
+      "x": 114.1,
+      "y": 184.3,
+      "biome": "western-farmland",
+      "supply": "de"
+    },
+    "hamm": {
+      "name": "ハム(鉄道の要)",
+      "x": 127.4,
+      "y": 153.2,
+      "biome": "western-farmland"
+    },
+    "lippstadt": {
+      "name": "リップシュタット(包囲の輪が閉じた所)",
+      "x": 164.5,
+      "y": 152.1,
+      "biome": "western-farmland"
+    },
+    "paderborn": {
+      "name": "パーダーボルン(ゼンネの練兵場)",
+      "x": 192.5,
+      "y": 157.6,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true
+    },
+    "duisburg": {
+      "name": "デュイスブルク",
+      "x": 53.2,
+      "y": 125.4,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.5,
+          "size": 1.5,
+          "name": "デュースブルク"
+        }
+      ]
+    },
+    "essen": {
+      "name": "エッセン",
+      "x": 70.7,
+      "y": 128.8,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.5,
+          "size": 1.5,
+          "name": "エッセン"
+        }
+      ]
+    },
+    "dortmund": {
+      "name": "ドルトムント",
+      "x": 102.9,
+      "y": 134.3,
+      "biome": "western-farmland",
+      "fortified": {
+        "works": "trench",
+        "side": "de"
+      },
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.5,
+          "size": 1.5,
+          "name": "ドルトムント"
+        }
+      ]
+    },
+    "wuppertal": {
+      "name": "ヴッパータール",
+      "x": 80.5,
+      "y": 106.6,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.5,
+          "name": "ヴッパータール"
+        }
+      ]
+    },
+    "hagen": {
+      "name": "ハーゲン",
+      "x": 102.9,
+      "y": 117.7,
+      "biome": "western-farmland"
+    },
+    "koeln-e": {
+      "name": "ケルンの東岸(ジーク川の北)",
+      "x": 73.5,
+      "y": 69.9,
+      "biome": "western-farmland"
+    },
+    "siegburg": {
+      "name": "ジーク川(ジークブルク)",
+      "x": 84.7,
+      "y": 55.5,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.4,
+          "name": "ジーク川"
+        }
+      ]
+    },
+    "altenkirchen": {
+      "name": "アルテンキルヒェン(ヴェスターヴァルト)",
+      "x": 115.5,
+      "y": 43.3,
+      "biome": "western-farmland"
+    },
+    "siegen": {
+      "name": "ジーゲン",
+      "x": 141.4,
+      "y": 63.3,
+      "biome": "western-farmland"
+    },
+    "winterberg": {
+      "name": "ヴィンターベルク(ザウアーラント)",
+      "x": 177.1,
+      "y": 98.8,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.5,
+          "size": 1.5,
+          "name": "ザウアーラントの高地"
+        }
+      ]
+    },
+    "marburg": {
+      "name": "マールブルク",
+      "x": 193.9,
+      "y": 56.6,
+      "biome": "western-farmland"
+    },
+    "brilon": {
+      "name": "ブリロン",
+      "x": 179.9,
+      "y": 122.1,
+      "biome": "western-farmland"
+    },
+    "kassel": {
+      "name": "カッセル(東の後方)",
+      "x": 244.3,
+      "y": 112.1,
+      "biome": "western-farmland",
+      "supply": "de",
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.6,
+          "name": "カッセル"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "a": "xanten",
+      "b": "wesel",
+      "kind": "road"
+    },
+    {
+      "a": "xanten",
+      "b": "diersfordt",
+      "kind": "road"
+    },
+    {
+      "a": "xanten",
+      "b": "rheinberg",
+      "kind": "road"
+    },
+    {
+      "a": "rheinberg",
+      "b": "wesel",
+      "kind": "road"
+    },
+    {
+      "a": "rheinberg",
+      "b": "duisburg",
+      "kind": "track"
+    },
+    {
+      "a": "koeln-w",
+      "b": "rheinberg",
+      "kind": "road"
+    },
+    {
+      "a": "koeln-w",
+      "b": "remagen",
+      "kind": "road"
+    },
+    {
+      "a": "koeln-w",
+      "b": "koeln-e",
+      "kind": "track"
+    },
+    {
+      "a": "remagen",
+      "b": "siegburg",
+      "kind": "road"
+    },
+    {
+      "a": "remagen",
+      "b": "altenkirchen",
+      "kind": "road"
+    },
+    {
+      "a": "diersfordt",
+      "b": "wesel",
+      "kind": "road"
+    },
+    {
+      "a": "diersfordt",
+      "b": "bocholt",
+      "kind": "road"
+    },
+    {
+      "a": "wesel",
+      "b": "bocholt",
+      "kind": "road"
+    },
+    {
+      "a": "wesel",
+      "b": "dorsten",
+      "kind": "road"
+    },
+    {
+      "a": "wesel",
+      "b": "duisburg",
+      "kind": "road"
+    },
+    {
+      "a": "bocholt",
+      "b": "haltern",
+      "kind": "road"
+    },
+    {
+      "a": "bocholt",
+      "b": "muenster",
+      "kind": "road"
+    },
+    {
+      "a": "dorsten",
+      "b": "haltern",
+      "kind": "road"
+    },
+    {
+      "a": "dorsten",
+      "b": "essen",
+      "kind": "road"
+    },
+    {
+      "a": "haltern",
+      "b": "muenster",
+      "kind": "road"
+    },
+    {
+      "a": "haltern",
+      "b": "dortmund",
+      "kind": "road"
+    },
+    {
+      "a": "haltern",
+      "b": "hamm",
+      "kind": "road"
+    },
+    {
+      "a": "muenster",
+      "b": "hamm",
+      "kind": "rail"
+    },
+    {
+      "a": "hamm",
+      "b": "dortmund",
+      "kind": "rail"
+    },
+    {
+      "a": "hamm",
+      "b": "lippstadt",
+      "kind": "rail"
+    },
+    {
+      "a": "lippstadt",
+      "b": "paderborn",
+      "kind": "rail"
+    },
+    {
+      "a": "lippstadt",
+      "b": "brilon",
+      "kind": "road"
+    },
+    {
+      "a": "paderborn",
+      "b": "brilon",
+      "kind": "road"
+    },
+    {
+      "a": "paderborn",
+      "b": "kassel",
+      "kind": "rail"
+    },
+    {
+      "a": "duisburg",
+      "b": "essen",
+      "kind": "rail"
+    },
+    {
+      "a": "essen",
+      "b": "dortmund",
+      "kind": "rail"
+    },
+    {
+      "a": "essen",
+      "b": "wuppertal",
+      "kind": "rail"
+    },
+    {
+      "a": "dortmund",
+      "b": "hagen",
+      "kind": "rail"
+    },
+    {
+      "a": "wuppertal",
+      "b": "hagen",
+      "kind": "rail"
+    },
+    {
+      "a": "wuppertal",
+      "b": "koeln-e",
+      "kind": "rail"
+    },
+    {
+      "a": "hagen",
+      "b": "siegen",
+      "kind": "road"
+    },
+    {
+      "a": "hagen",
+      "b": "winterberg",
+      "kind": "track"
+    },
+    {
+      "a": "koeln-e",
+      "b": "siegburg",
+      "kind": "road"
+    },
+    {
+      "a": "siegburg",
+      "b": "siegen",
+      "kind": "road"
+    },
+    {
+      "a": "siegburg",
+      "b": "altenkirchen",
+      "kind": "road"
+    },
+    {
+      "a": "altenkirchen",
+      "b": "siegen",
+      "kind": "road"
+    },
+    {
+      "a": "altenkirchen",
+      "b": "marburg",
+      "kind": "road"
+    },
+    {
+      "a": "siegen",
+      "b": "winterberg",
+      "kind": "track"
+    },
+    {
+      "a": "siegen",
+      "b": "marburg",
+      "kind": "road"
+    },
+    {
+      "a": "marburg",
+      "b": "brilon",
+      "kind": "road"
+    },
+    {
+      "a": "marburg",
+      "b": "kassel",
+      "kind": "rail"
+    },
+    {
+      "a": "winterberg",
+      "b": "brilon",
+      "kind": "road"
+    },
+    {
+      "a": "brilon",
+      "b": "kassel",
+      "kind": "road"
+    },
+    {
+      "a": "dortmund",
+      "b": "lippstadt",
+      "kind": "road"
+    }
+  ],
+  "control": {
+    "xanten": "al",
+    "rheinberg": "al",
+    "koeln-w": "al",
+    "remagen": "al",
+    "wesel": "de",
+    "diersfordt": "de",
+    "bocholt": "de",
+    "dorsten": "de",
+    "haltern": "de",
+    "muenster": "de",
+    "hamm": "de",
+    "lippstadt": "de",
+    "paderborn": "de",
+    "duisburg": "de",
+    "essen": "de",
+    "dortmund": "de",
+    "wuppertal": "de",
+    "hagen": "de",
+    "koeln-e": "de",
+    "siegburg": "de",
+    "altenkirchen": "de",
+    "siegen": "de",
+    "winterberg": "de",
+    "marburg": "de",
+    "brilon": "de",
+    "kassel": "de"
+  },
+  "formations": [
+    {
+      "id": "al-30c",
+      "side": "al",
+      "name": "英第30軍団(第51・第43・第3カナダ歩兵師団)",
+      "region": "xanten",
+      "units": [
+        {
+          "id": "al-30c-i1",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-30c-i2",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-30c-i3",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-30c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "ホロックス",
+        "traits": [
+          "mobile",
+          "inspiring"
+        ]
+      }
+    },
+    {
+      "id": "al-12c",
+      "side": "al",
+      "name": "英第12軍団(第15歩兵・第7機甲師団)",
+      "region": "xanten",
+      "units": [
+        {
+          "id": "al-12c-i1",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-12c-ar1",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-12c-ib1",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-12c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "リッチー",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "al-gds",
+      "side": "al",
+      "name": "近衛機甲師団・第11機甲師団",
+      "region": "xanten",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "al-gds-ar1",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-gds-ib1",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-gds-ar2",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-gds-ib2",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-gds-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-gds-art2",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "al-6ab",
+      "side": "al",
+      "name": "英第6空挺師団",
+      "region": "diersfordt",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-6ab-p1",
+          "toe": "uk-para-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-6ab-p2",
+          "toe": "uk-para-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-6ab-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "ボルス",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "al-17ab",
+      "side": "al",
+      "name": "米第17空挺師団",
+      "region": "diersfordt",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-17ab-p1",
+          "toe": "us-pir-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-17ab-p2",
+          "toe": "us-pir-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-17ab-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
+        }
+      ],
+      "commander": {
+        "name": "マイリー",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "al-9a-16c",
+      "side": "al",
+      "name": "米第16軍団(第30・第79歩兵師団)",
+      "region": "rheinberg",
+      "units": [
+        {
+          "id": "al-9a-16c-i1",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-16c-i2",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-16c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "アンダーソン",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "al-9a-19c",
+      "side": "al",
+      "name": "米第19軍団(第2機甲・第8機甲・第83歩兵師団)",
+      "region": "rheinberg",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "al-9a-19c-tk1",
+          "toe": "us-tank-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-19c-ai1",
+          "toe": "us-armd-inf-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-19c-tk2",
+          "toe": "us-tank-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-19c-ai2",
+          "toe": "us-armd-inf-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-19c-i1",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-19c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-9a-19c-art2",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "マクレーン",
+        "traits": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "al-9a-13c",
+      "side": "al",
+      "name": "米第13軍団(第5機甲・第84・第102歩兵師団)",
+      "region": "rheinberg",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "al-9a-13c-tk1",
+          "toe": "us-tank-bn-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-9a-13c-ai1",
+          "toe": "us-armd-inf-bn-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-9a-13c-i1",
+          "toe": "us-ir-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-9a-13c-i2",
+          "toe": "us-ir-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-9a-13c-art1",
+          "toe": "us-divarty-1944",
+          "training": "regular"
+        }
+      ],
+      "commander": {
+        "name": "ギレム",
+        "traits": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "al-1a-7c",
+      "side": "al",
+      "name": "米第7軍団(第3機甲・第1・第104歩兵師団)",
+      "region": "remagen",
+      "units": [
+        {
+          "id": "al-1a-7c-tk1",
+          "toe": "us-tank-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-7c-ai1",
+          "toe": "us-armd-inf-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-7c-i1",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-7c-i2",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-7c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "コリンズ",
+        "traits": [
+          "aggressive",
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "al-1a-3c",
+      "side": "al",
+      "name": "米第3軍団(第7機甲・第9・第99歩兵師団)",
+      "region": "remagen",
+      "units": [
+        {
+          "id": "al-1a-3c-tk1",
+          "toe": "us-tank-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-3c-ai1",
+          "toe": "us-armd-inf-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-3c-i1",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-3c-i2",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-3c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "ヴァン・フリート",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "al-1a-5c",
+      "side": "al",
+      "name": "米第5軍団(第9機甲・第2歩兵師団)",
+      "region": "remagen",
+      "units": [
+        {
+          "id": "al-1a-5c-tk1",
+          "toe": "us-tank-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-5c-ai1",
+          "toe": "us-armd-inf-bn-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-5c-i1",
+          "toe": "us-ir-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1a-5c-art1",
+          "toe": "us-divarty-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "ヒューブナー",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "al-15a",
+      "side": "al",
+      "name": "米第15軍の一部(第18空挺軍団の歩兵師団)",
+      "region": "koeln-w",
+      "units": [
+        {
+          "id": "al-15a-i1",
+          "toe": "us-ir-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-15a-i2",
+          "toe": "us-ir-1944",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "de-1fja",
+      "side": "de",
+      "name": "第1降下猟兵軍(第2降下猟兵軍団)",
+      "region": "wesel",
+      "units": [
+        {
+          "id": "de-1fja-f1",
+          "toe": "de-fjr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-1fja-f2",
+          "toe": "de-fjr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-1fja-f3",
+          "toe": "de-fjr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-1fja-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-diers",
+      "side": "de",
+      "name": "ディールスフォルトの守備隊(第84歩兵師団)",
+      "region": "diersfordt",
+      "units": [
+        {
+          "id": "de-diers-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-47pzk",
+      "side": "de",
+      "name": "第47装甲軍団(第116装甲・第15装甲擲弾兵師団)",
+      "region": "bocholt",
+      "units": [
+        {
+          "id": "de-47pzk-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-47pzk-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-47pzk-pz2",
+          "toe": "de-pz4-abt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-47pzk-pg2",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-47pzk-art1",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-47pzk-art2",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "リュトヴィッツ",
+        "traits": [
+          "mobile",
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "de-86k",
+      "side": "de",
+      "name": "第86軍団",
+      "region": "dorsten",
+      "units": [
+        {
+          "id": "de-86k-i1",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-86k-i2",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-86k-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-5pza",
+      "side": "de",
+      "name": "第5装甲軍(ルールの北)",
+      "region": "duisburg",
+      "units": [
+        {
+          "id": "de-5pza-i1",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-5pza-i2",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-5pza-i3",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-5pza-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "ハルペ",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "de-5pza-e",
+      "side": "de",
+      "name": "第5装甲軍(エッセン)",
+      "region": "essen",
+      "units": [
+        {
+          "id": "de-5pza-e-i1",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-5pza-e-i2",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-5pza-e-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-63k",
+      "side": "de",
+      "name": "第63軍団(ドルトムント)",
+      "region": "dortmund",
+      "units": [
+        {
+          "id": "de-63k-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-63k-i2",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-63k-art1",
+          "toe": "de-art-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-15a",
+      "side": "de",
+      "name": "第15軍(ジーク川)",
+      "region": "siegburg",
+      "units": [
+        {
+          "id": "de-15a-i1",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-i2",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-i3",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-art2",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "ツァンゲン",
+        "traits": [
+          "cautious"
+        ]
+      }
+    },
+    {
+      "id": "de-15a-s",
+      "side": "de",
+      "name": "第15軍の南(ヴェスターヴァルト)",
+      "region": "altenkirchen",
+      "units": [
+        {
+          "id": "de-15a-s-i1",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-s-i2",
+          "toe": "de-vgr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-s-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-15a-s-art1",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-53k",
+      "side": "de",
+      "name": "第53軍団(ケルンの東岸)",
+      "region": "koeln-e",
+      "units": [
+        {
+          "id": "de-53k-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-53k-i2",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-53k-art1",
+          "toe": "de-art-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "バイエルライン",
+        "traits": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "de-pzlehr",
+      "side": "de",
+      "name": "装甲教導師団・第9装甲師団の残り",
+      "region": "siegen",
+      "units": [
+        {
+          "id": "de-pzlehr-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-pzlehr-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-pzlehr-sg1",
+          "toe": "de-stug-brigade-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-pzlehr-art1",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-hagen",
+      "side": "de",
+      "name": "ハーゲン・ヴッパータールの守備隊(国民突撃隊)",
+      "region": "hagen",
+      "units": [
+        {
+          "id": "de-hagen-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-hagen-i2",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-wupper",
+      "side": "de",
+      "name": "ヴッパータールの守備隊",
+      "region": "wuppertal",
+      "units": [
+        {
+          "id": "de-wupper-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-sennelager",
+      "side": "de",
+      "name": "SS 装甲補充旅団「ヴェストファーレン」",
+      "region": "paderborn",
+      "units": [
+        {
+          "id": "de-sennelager-pz1",
+          "toe": "de-pz4-abt-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-sennelager-pg1",
+          "toe": "de-pzgr-regt-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-11a",
+      "side": "de",
+      "name": "第11軍",
+      "region": "kassel",
+      "arriveStage": 5,
+      "units": [
+        {
+          "id": "de-11a-i1",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-11a-i2",
+          "toe": "de-vgr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "al-2taf",
+      "side": "al",
+      "name": "英第2戦術空軍",
+      "base": "xanten",
+      "rangeKm": 300,
+      "fighters": 6,
+      "strike": 8
+    },
+    {
+      "id": "al-9af",
+      "side": "al",
+      "name": "米第9空軍(第9・第29戦術航空軍団)",
+      "base": "koeln-w",
+      "rangeKm": 300,
+      "fighters": 8,
+      "strike": 10
+    },
+    {
+      "id": "de-lwkw",
+      "side": "de",
+      "name": "西方航空軍の残り",
+      "base": "paderborn",
+      "rangeKm": 250,
+      "fighters": 2,
+      "strike": 1
+    }
+  ],
+  "rules": {
+    "replacementBySide": {
+      "de": 0.0,
+      "al": 0.03
+    },
+    "stockCap": {
+      "de": {
+        "ammo": 0.6,
+        "fuel": 0.3
+      }
+    },
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 4,
+          "strike": 8
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "al",
+    "level": "decisive",
+    "summary": "プランダー作戦とヴァーシティ作戦でヴェーゼルの橋頭堡を築き、米第9軍と米第1軍が4月1日にリップシュタットで手をつないだ。ルールの包囲の中の B 軍集団は18日に降伏し、約32万人が捕虜になった。モーデルは21日に自決した"
+  },
+  "victory": {
+    "al": {
+      "conditions": [
+        {
+          "id": "lippstadt",
+          "type": "region",
+          "region": "lippstadt",
+          "points": 4
+        },
+        {
+          "id": "wesel",
+          "type": "region",
+          "region": "wesel",
+          "points": 2
+        },
+        {
+          "id": "essen",
+          "type": "region",
+          "region": "essen",
+          "points": 2
+        },
+        {
+          "id": "dortmund",
+          "type": "region",
+          "region": "dortmund",
+          "points": 2
+        },
+        {
+          "id": "duisburg",
+          "type": "region",
+          "region": "duisburg",
+          "points": 1
+        },
+        {
+          "id": "paderborn",
+          "type": "region",
+          "region": "paderborn",
+          "points": 2
+        },
+        {
+          "id": "muenster",
+          "type": "region",
+          "region": "muenster",
+          "points": 1
+        },
+        {
+          "id": "siegen",
+          "type": "region",
+          "region": "siegen",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 14,
+        "requires": [
+          "lippstadt",
+          "essen",
+          "dortmund"
+        ]
+      },
+      "limited": {
+        "minPoints": 8,
+        "requires": [
+          "lippstadt"
+        ]
+      }
+    },
+    "de": {
+      "conditions": [
+        {
+          "id": "wesel",
+          "type": "region",
+          "region": "wesel",
+          "points": 3
+        },
+        {
+          "id": "siegburg",
+          "type": "region",
+          "region": "siegburg",
+          "points": 2
+        },
+        {
+          "id": "essen",
+          "type": "region",
+          "region": "essen",
+          "points": 2
+        },
+        {
+          "id": "dortmund",
+          "type": "region",
+          "region": "dortmund",
+          "points": 2
+        },
+        {
+          "id": "lippstadt",
+          "type": "region",
+          "region": "lippstadt",
+          "points": 2
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 9,
+        "requires": [
+          "wesel",
+          "siegburg"
+        ]
+      },
+      "limited": {
+        "minPoints": 5,
+        "requires": [
+          "essen"
+        ]
+      }
+    }
+  }
+}

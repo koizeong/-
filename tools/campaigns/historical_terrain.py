@@ -78,6 +78,36 @@ TERRAIN = {
         "stalingrad": [city("スターリングラード", at=0.78, size=3), river("ヴォルガ川", big=True, at=0.92)],
         "voronezh": [river("ドン川", big=True, at=0.45), city("ヴォロネジ", at=0.7, size=2)],
     },
+    "market-garden-1944": {
+        # 低い牧草地を走る堤の道と、運河・大河の橋。ナイメーヘンの東のフルースベーク高地とライヒスヴァルトの森
+        "son": [river("ウィルヘルミナ運河", at=0.5)],
+        "best": [river("ウィルヘルミナ運河", at=0.5)],
+        "veghel": [river("ザイト・ウィレムスファールト運河", at=0.5)],
+        "grave": [river("マース川", big=True, at=0.5)],
+        "mook": [river("マース・ワール運河", at=0.5)],
+        "nijmegen": [river("ワール川", big=True, at=0.7), city("ナイメーヘン", at=0.5)],
+        "arnhem": [river("ネーデルライン川", big=True, at=0.6), city("アルンヘム", at=0.75)],
+        "driel": [river("ネーデルライン川", big=True, at=0.8)],
+        "oosterbeek": [city("オーステルベーク", at=0.6)],
+        "groesbeek": [heights("フルースベーク高地", at=0.6, size=1.5)],
+        "reichswald": [forest("ライヒスヴァルト")],
+    },
+    "rhine-ruhr-1945": {
+        # ヴェーゼル・リースのライン渡河(プランダー作戦)、ディールスフォルトの森への降下(ヴァーシティ作戦)、
+        # ルール工業地帯の大きな町、ジーク川、ザウアーラントの高地
+        "xanten": [river("ライン川", big=True, at=0.5)],
+        "rheinberg": [river("ライン川", big=True, at=0.5)],
+        "wesel": [river("ライン川", big=True, at=0.3), city("ヴェーゼル", at=0.6)],
+        "diersfordt": [forest("ディールスフォルトの森")],
+        "dorsten": [river("リッペ川", at=0.5)],
+        "duisburg": [city("デュースブルク", at=0.5, size=1.5)],
+        "essen": [city("エッセン", at=0.5, size=1.5)],
+        "dortmund": [city("ドルトムント", at=0.5, size=1.5)],
+        "wuppertal": [city("ヴッパータール", at=0.5)],
+        "siegburg": [river("ジーク川", at=0.4)],
+        "winterberg": [heights("ザウアーラントの高地", at=0.5, size=1.5)],
+        "kassel": [city("カッセル", at=0.6)],
+    },
     "berlin-1945": {
         # オーダーブルフの低地とゼーロウ高地の斜面、シュプレー川を背にした市街
         "seelow": [heights("ゼーロウ高地", at=0.6, size=1.5)],

@@ -1272,6 +1272,114 @@
         }
       ]
     },
+    "1944-west": {
+      "name": "1944〜45年の西部戦線(米英と独)",
+      "townNames": [
+        "フェーヘル",
+        "ズォン",
+        "ベスト",
+        "ウーデン",
+        "ボクステル",
+        "ヘルモント",
+        "デュールネ",
+        "ヘーゼ",
+        "オフェルローン",
+        "ヴァーヘニンゲン",
+        "レンクム",
+        "ディーレン"
+      ],
+      "notes": "マーケット・ガーデン作戦とライン〜ルールの戦役(1944年9月〜1945年4月)の戦術の戦闘。米の1944年の歩兵連隊・空挺歩兵連隊・戦車大隊、英の1944年の歩兵旅団・シャーマンの機甲連隊・空挺旅団、独の1944年の擲弾兵・国民擲弾兵・降下猟兵連隊・IV号の戦車大隊・突撃砲旅団(国ごとの実数の編制表)。名簿の数は手触りの仮置き(docs/research/market-garden-1944-campaign.md)",
+      "weapons": [
+        "ww1-korea-generic",
+        "ww2-1944-us-de",
+        "us",
+        "uk",
+        "de"
+      ],
+      "toe": [
+        "ww1-korea-generic",
+        "ww2-1944-us-de",
+        "us",
+        "uk",
+        "de"
+      ],
+      "sides": [
+        {
+          "id": "al",
+          "name": "連合軍",
+          "roster": [
+            {
+              "toe": "us-ir-1944",
+              "min": 1,
+              "max": 2,
+              "weight": 2
+            },
+            {
+              "toe": "uk-inf-bn-1944",
+              "min": 0,
+              "max": 2,
+              "weight": 2
+            },
+            {
+              "toe": "uk-armd-regt-sherman-1944",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "us-tank-bn-1944",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "us-fa-bn-105",
+              "min": 1,
+              "max": 1,
+              "weight": 1
+            }
+          ],
+          "convoy": "artillery_group"
+        },
+        {
+          "id": "de",
+          "name": "独軍",
+          "roster": [
+            {
+              "toe": "de-vgr-1944",
+              "min": 1,
+              "max": 2,
+              "weight": 3
+            },
+            {
+              "toe": "de-fjr-1944",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "de-pz4-abt-1944",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "de-stug-brigade-1944",
+              "min": 0,
+              "max": 1,
+              "weight": 1
+            },
+            {
+              "toe": "de-art-abt-lefh18",
+              "min": 1,
+              "max": 1,
+              "weight": 1
+            }
+          ],
+          "convoy": "artillery_group"
+        }
+      ]
+    },
     "1943-sicily": {
       "name": "1943年のシチリア(連合軍と枢軸軍)",
       "townNames": [

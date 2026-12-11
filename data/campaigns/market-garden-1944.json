@@ -1,0 +1,1398 @@
+{
+  "id": "market-garden-1944",
+  "name": "マーケット・ガーデン作戦(1944年9月)",
+  "description": "3つの空挺師団がアイントホーフェン・ナイメーヘン・アルンヘムの橋に降り、英第30軍団が1本の道を北へ進んで橋をつなぐ。独軍は第2SS装甲軍団でアルンヘムとナイメーヘンを守り、道の両脇から「地獄の道」を切る。1段階は1日、10段階。v0・概略図(兵力・日付の多くは要裏取り)",
+  "notes": "根拠は docs/research/market-garden-1944-campaign.md。作り直しは tools/campaigns/build_market_garden_1944.py。部隊1つ≒1個旅団・連隊(国ごとの実数の編制表)。空挺の降下は上陸の増援。投下の補給の多くが独の手に落ちたこと・英の無線の不通は表していない",
+  "era": "1944-west",
+  "sides": [
+    {
+      "id": "al",
+      "name": "連合軍"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍"
+    }
+  ],
+  "calendar": {
+    "startDate": "1944-09-17",
+    "daysPerStage": 1,
+    "stages": 10
+  },
+  "weather": [
+    {
+      "stage": 1,
+      "weather": "clear"
+    },
+    {
+      "stage": 3,
+      "weather": "overcast"
+    },
+    {
+      "stage": 4,
+      "weather": "rain"
+    },
+    {
+      "stage": 6,
+      "weather": "overcast"
+    },
+    {
+      "stage": 8,
+      "weather": "rain"
+    }
+  ],
+  "regions": {
+    "neerpelt": {
+      "name": "ネールペルトの橋頭堡(ジョーの橋)",
+      "x": 29.7,
+      "y": 25.5,
+      "biome": "western-farmland",
+      "supply": "al",
+      "airbase": true
+    },
+    "weert": {
+      "name": "ヴェールトの南(第8軍団)",
+      "x": 48.3,
+      "y": 22.2,
+      "biome": "western-farmland",
+      "supply": "al"
+    },
+    "turnhout": {
+      "name": "テュルンハウトの東(第12軍団)",
+      "x": 6.9,
+      "y": 33.3,
+      "biome": "western-farmland",
+      "supply": "al"
+    },
+    "valkenswaard": {
+      "name": "ファルケンスヴァールト",
+      "x": 31.7,
+      "y": 38.9,
+      "biome": "western-farmland"
+    },
+    "eindhoven": {
+      "name": "アイントホーフェン",
+      "x": 33.1,
+      "y": 48.8,
+      "biome": "western-farmland"
+    },
+    "son": {
+      "name": "ゾン(ウィルヘルミナ運河の橋)",
+      "x": 33.8,
+      "y": 56.6,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "ウィルヘルミナ運河"
+        }
+      ]
+    },
+    "best": {
+      "name": "ベスト(運河の橋)",
+      "x": 26.9,
+      "y": 56.6,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "ウィルヘルミナ運河"
+        }
+      ]
+    },
+    "oedenrode": {
+      "name": "シント・ウーデンローデ",
+      "x": 31.7,
+      "y": 63.3,
+      "biome": "western-farmland"
+    },
+    "veghel": {
+      "name": "フェーヘル(ザイト・ウィレムスファールトの橋)",
+      "x": 37.9,
+      "y": 68.8,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "ザイト・ウィレムスファールト運河"
+        }
+      ]
+    },
+    "uden": {
+      "name": "ウーデン",
+      "x": 42.8,
+      "y": 73.3,
+      "biome": "western-farmland"
+    },
+    "grave": {
+      "name": "フラーフェ(マース川の橋)",
+      "x": 51.1,
+      "y": 84.4,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.5,
+          "name": "マース川"
+        }
+      ]
+    },
+    "mook": {
+      "name": "モーク・ヘウメン(マース・ワール運河の橋)",
+      "x": 60.7,
+      "y": 83.2,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "at": 0.5,
+          "name": "マース・ワール運河"
+        }
+      ]
+    },
+    "groesbeek": {
+      "name": "フルースベーク高地",
+      "x": 64.9,
+      "y": 85.5,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "heights",
+          "at": 0.6,
+          "size": 1.5,
+          "name": "フルースベーク高地"
+        }
+      ]
+    },
+    "nijmegen": {
+      "name": "ナイメーヘン(ワール川の橋)",
+      "x": 59.3,
+      "y": 93.2,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.7,
+          "name": "ワール川"
+        },
+        {
+          "kind": "city",
+          "at": 0.5,
+          "name": "ナイメーヘン"
+        }
+      ]
+    },
+    "elst": {
+      "name": "エルスト(「島」)",
+      "x": 58.6,
+      "y": 102.1,
+      "biome": "western-farmland"
+    },
+    "driel": {
+      "name": "ドリール(南岸)",
+      "x": 55.9,
+      "y": 106.6,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.8,
+          "name": "ネーデルライン川"
+        }
+      ]
+    },
+    "arnhem": {
+      "name": "アルンヘム(ネーデルライン川の道路橋)",
+      "x": 62.8,
+      "y": 108.8,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "river",
+          "big": true,
+          "at": 0.6,
+          "name": "ネーデルライン川"
+        },
+        {
+          "kind": "city",
+          "at": 0.75,
+          "name": "アルンヘム"
+        }
+      ]
+    },
+    "oosterbeek": {
+      "name": "オーステルベーク・ヴォルフヘーゼの降下地帯",
+      "x": 56.6,
+      "y": 109.9,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "city",
+          "at": 0.6,
+          "name": "オーステルベーク"
+        }
+      ]
+    },
+    "ede": {
+      "name": "エーデ・ヒンケルの荒れ地",
+      "x": 48.3,
+      "y": 114.3,
+      "biome": "western-farmland"
+    },
+    "apeldoorn": {
+      "name": "アペルドールン(第9SS の後方)",
+      "x": 66.9,
+      "y": 134.3,
+      "biome": "western-farmland",
+      "supply": "de",
+      "airbase": true
+    },
+    "zevenaar": {
+      "name": "ゼーフェナール・パンネルデン(第10SS の渡し)",
+      "x": 73.8,
+      "y": 103.2,
+      "biome": "western-farmland",
+      "supply": "de"
+    },
+    "reichswald": {
+      "name": "ライヒスヴァルトの森",
+      "x": 71.1,
+      "y": 84.4,
+      "biome": "western-farmland",
+      "terrain": [
+        {
+          "kind": "forest",
+          "name": "ライヒスヴァルト"
+        }
+      ]
+    },
+    "kleve": {
+      "name": "クレーフェ(独の国境)",
+      "x": 78.7,
+      "y": 87.7,
+      "biome": "western-farmland",
+      "supply": "de"
+    },
+    "den-bosch": {
+      "name": "スヘルトーヘンボス",
+      "x": 20.7,
+      "y": 76.6,
+      "biome": "western-farmland"
+    },
+    "tilburg": {
+      "name": "ティルブルフ(第15軍の残り)",
+      "x": 5.5,
+      "y": 62.2,
+      "biome": "western-farmland",
+      "supply": "de"
+    },
+    "helmond": {
+      "name": "ヘルモント・デュールネ",
+      "x": 45.5,
+      "y": 53.3,
+      "biome": "western-farmland"
+    },
+    "venlo": {
+      "name": "フェンロー(マース川)",
+      "x": 80.7,
+      "y": 41.1,
+      "biome": "western-farmland",
+      "supply": "de"
+    }
+  },
+  "links": [
+    {
+      "a": "neerpelt",
+      "b": "valkenswaard",
+      "kind": "road"
+    },
+    {
+      "a": "neerpelt",
+      "b": "weert",
+      "kind": "road"
+    },
+    {
+      "a": "neerpelt",
+      "b": "turnhout",
+      "kind": "road"
+    },
+    {
+      "a": "valkenswaard",
+      "b": "eindhoven",
+      "kind": "road"
+    },
+    {
+      "a": "eindhoven",
+      "b": "son",
+      "kind": "road"
+    },
+    {
+      "a": "eindhoven",
+      "b": "helmond",
+      "kind": "road"
+    },
+    {
+      "a": "eindhoven",
+      "b": "best",
+      "kind": "road"
+    },
+    {
+      "a": "son",
+      "b": "best",
+      "kind": "track"
+    },
+    {
+      "a": "son",
+      "b": "oedenrode",
+      "kind": "road"
+    },
+    {
+      "a": "best",
+      "b": "tilburg",
+      "kind": "road"
+    },
+    {
+      "a": "best",
+      "b": "oedenrode",
+      "kind": "track"
+    },
+    {
+      "a": "oedenrode",
+      "b": "veghel",
+      "kind": "road"
+    },
+    {
+      "a": "oedenrode",
+      "b": "den-bosch",
+      "kind": "road"
+    },
+    {
+      "a": "veghel",
+      "b": "uden",
+      "kind": "road"
+    },
+    {
+      "a": "veghel",
+      "b": "den-bosch",
+      "kind": "road"
+    },
+    {
+      "a": "veghel",
+      "b": "helmond",
+      "kind": "track"
+    },
+    {
+      "a": "uden",
+      "b": "grave",
+      "kind": "road"
+    },
+    {
+      "a": "grave",
+      "b": "nijmegen",
+      "kind": "road"
+    },
+    {
+      "a": "grave",
+      "b": "mook",
+      "kind": "road"
+    },
+    {
+      "a": "mook",
+      "b": "groesbeek",
+      "kind": "road"
+    },
+    {
+      "a": "mook",
+      "b": "nijmegen",
+      "kind": "road"
+    },
+    {
+      "a": "mook",
+      "b": "venlo",
+      "kind": "road"
+    },
+    {
+      "a": "groesbeek",
+      "b": "nijmegen",
+      "kind": "road"
+    },
+    {
+      "a": "groesbeek",
+      "b": "reichswald",
+      "kind": "track"
+    },
+    {
+      "a": "reichswald",
+      "b": "kleve",
+      "kind": "road"
+    },
+    {
+      "a": "nijmegen",
+      "b": "elst",
+      "kind": "road"
+    },
+    {
+      "a": "elst",
+      "b": "arnhem",
+      "kind": "road"
+    },
+    {
+      "a": "elst",
+      "b": "driel",
+      "kind": "track"
+    },
+    {
+      "a": "elst",
+      "b": "zevenaar",
+      "kind": "track"
+    },
+    {
+      "a": "driel",
+      "b": "oosterbeek",
+      "kind": "track"
+    },
+    {
+      "a": "oosterbeek",
+      "b": "arnhem",
+      "kind": "road"
+    },
+    {
+      "a": "oosterbeek",
+      "b": "ede",
+      "kind": "road"
+    },
+    {
+      "a": "arnhem",
+      "b": "apeldoorn",
+      "kind": "road"
+    },
+    {
+      "a": "ede",
+      "b": "apeldoorn",
+      "kind": "road"
+    },
+    {
+      "a": "arnhem",
+      "b": "zevenaar",
+      "kind": "road"
+    },
+    {
+      "a": "zevenaar",
+      "b": "kleve",
+      "kind": "road"
+    },
+    {
+      "a": "den-bosch",
+      "b": "tilburg",
+      "kind": "rail"
+    },
+    {
+      "a": "turnhout",
+      "b": "tilburg",
+      "kind": "road"
+    },
+    {
+      "a": "turnhout",
+      "b": "best",
+      "kind": "track"
+    },
+    {
+      "a": "weert",
+      "b": "helmond",
+      "kind": "road"
+    },
+    {
+      "a": "helmond",
+      "b": "venlo",
+      "kind": "road"
+    },
+    {
+      "a": "weert",
+      "b": "venlo",
+      "kind": "track"
+    }
+  ],
+  "control": {
+    "neerpelt": "al",
+    "weert": "al",
+    "turnhout": "al",
+    "valkenswaard": "de",
+    "eindhoven": "de",
+    "son": "de",
+    "best": "de",
+    "oedenrode": "de",
+    "veghel": "de",
+    "uden": "de",
+    "grave": "de",
+    "mook": "de",
+    "groesbeek": "de",
+    "nijmegen": "de",
+    "elst": "de",
+    "driel": "de",
+    "arnhem": "de",
+    "oosterbeek": "de",
+    "ede": "de",
+    "apeldoorn": "de",
+    "zevenaar": "de",
+    "reichswald": "de",
+    "kleve": "de",
+    "den-bosch": "de",
+    "tilburg": "de",
+    "helmond": "de",
+    "venlo": "de"
+  },
+  "formations": [
+    {
+      "id": "al-gds",
+      "side": "al",
+      "name": "近衛機甲師団",
+      "region": "neerpelt",
+      "units": [
+        {
+          "id": "al-gds-1",
+          "toe": "uk-guards-group-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-gds-2",
+          "toe": "uk-guards-group-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "アデア",
+        "traits": [
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "al-8ab",
+      "side": "al",
+      "name": "第8機甲旅団",
+      "region": "neerpelt",
+      "units": [
+        {
+          "id": "al-8ab-1",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "al-30art",
+      "side": "al",
+      "name": "第30軍団の砲兵",
+      "region": "neerpelt",
+      "units": [
+        {
+          "id": "al-30art-1",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        },
+        {
+          "id": "al-30art-2",
+          "toe": "uk-field-regt-25pdr",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "al-50id",
+      "side": "al",
+      "name": "第50歩兵師団",
+      "region": "neerpelt",
+      "units": [
+        {
+          "id": "al-50id-1",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran",
+          "strength": 0.8
+        },
+        {
+          "id": "al-50id-2",
+          "toe": "uk-inf-bde-1944",
+          "training": "veteran",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "al-43id",
+      "side": "al",
+      "name": "第43歩兵師団",
+      "region": "neerpelt",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "al-43id-1",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-43id-2",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-43id-3",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "al-8c",
+      "side": "al",
+      "name": "第8軍団(第11機甲・第3歩兵師団)",
+      "region": "weert",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "al-8c-1",
+          "toe": "uk-armd-regt-sherman-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-8c-2",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-8c-3",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular"
+        },
+        {
+          "id": "al-8c-art",
+          "toe": "uk-field-regt-25pdr",
+          "training": "regular"
+        }
+      ]
+    },
+    {
+      "id": "al-12c",
+      "side": "al",
+      "name": "第12軍団(第15・第53歩兵師団)",
+      "region": "turnhout",
+      "arriveStage": 2,
+      "units": [
+        {
+          "id": "al-12c-1",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "al-12c-2",
+          "toe": "uk-inf-bde-1944",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "al-101-son",
+      "side": "al",
+      "name": "第101空挺師団(第502・第506空挺歩兵連隊)",
+      "region": "son",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-101-502",
+          "toe": "us-pir-1944",
+          "training": "elite"
+        },
+        {
+          "id": "al-101-506",
+          "toe": "us-pir-1944",
+          "training": "elite"
+        },
+        {
+          "id": "al-101-art",
+          "toe": "us-pfab-1944",
+          "training": "veteran",
+          "strength": 0.7
+        }
+      ],
+      "commander": {
+        "name": "テイラー",
+        "traits": [
+          "aggressive",
+          "inspiring"
+        ]
+      }
+    },
+    {
+      "id": "al-101-veg",
+      "side": "al",
+      "name": "第101空挺師団(第501空挺歩兵連隊)",
+      "region": "veghel",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-101-501",
+          "toe": "us-pir-1944",
+          "training": "elite"
+        }
+      ]
+    },
+    {
+      "id": "al-101-327",
+      "side": "al",
+      "name": "第101空挺師団(第327滑空歩兵連隊)",
+      "region": "son",
+      "arriveStage": 2,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-101-327",
+          "toe": "us-gir-1944",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "al-82-grave",
+      "side": "al",
+      "name": "第82空挺師団(第504空挺歩兵連隊)",
+      "region": "grave",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-82-504",
+          "toe": "us-pir-1944",
+          "training": "elite"
+        }
+      ]
+    },
+    {
+      "id": "al-82-gb",
+      "side": "al",
+      "name": "第82空挺師団(第505・第508空挺歩兵連隊)",
+      "region": "groesbeek",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-82-505",
+          "toe": "us-pir-1944",
+          "training": "elite"
+        },
+        {
+          "id": "al-82-508",
+          "toe": "us-pir-1944",
+          "training": "elite"
+        },
+        {
+          "id": "al-82-art",
+          "toe": "us-pfab-1944",
+          "training": "veteran",
+          "strength": 0.8
+        }
+      ],
+      "commander": {
+        "name": "ギャヴィン",
+        "traits": [
+          "aggressive",
+          "inspiring"
+        ]
+      }
+    },
+    {
+      "id": "al-82-325",
+      "side": "al",
+      "name": "第82空挺師団(第325滑空歩兵連隊)",
+      "region": "groesbeek",
+      "arriveStage": 7,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-82-325",
+          "toe": "us-gir-1944",
+          "training": "veteran"
+        }
+      ]
+    },
+    {
+      "id": "al-1ab",
+      "side": "al",
+      "name": "第1空挺師団(第1空挺旅団・第1空輸旅団)",
+      "region": "oosterbeek",
+      "arriveStage": 1,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-1ab-1pb",
+          "toe": "uk-para-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1ab-1alb",
+          "toe": "uk-airlanding-bde-1944",
+          "training": "veteran"
+        },
+        {
+          "id": "al-1ab-art",
+          "toe": "uk-ab-lt-regt-1944",
+          "training": "veteran"
+        }
+      ],
+      "commander": {
+        "name": "アーカート",
+        "traits": [
+          "tenacious",
+          "inspiring"
+        ]
+      }
+    },
+    {
+      "id": "al-1ab-4pb",
+      "side": "al",
+      "name": "第1空挺師団(第4空挺旅団)",
+      "region": "ede",
+      "arriveStage": 2,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-1ab-4pb",
+          "toe": "uk-para-bde-1944",
+          "training": "veteran",
+          "strength": 0.8
+        }
+      ],
+      "commander": {
+        "name": "ハケット",
+        "traits": [
+          "aggressive"
+        ]
+      }
+    },
+    {
+      "id": "al-pol",
+      "side": "al",
+      "name": "ポーランド第1独立空挺旅団",
+      "region": "driel",
+      "arriveStage": 5,
+      "landing": true,
+      "units": [
+        {
+          "id": "al-pol-1",
+          "toe": "uk-para-bde-1944",
+          "training": "regular",
+          "strength": 0.7
+        }
+      ],
+      "commander": {
+        "name": "ソサボフスキ",
+        "traits": [
+          "tenacious",
+          "cautious"
+        ]
+      }
+    },
+    {
+      "id": "de-walther",
+      "side": "de",
+      "name": "戦闘団ヴァルター",
+      "region": "valkenswaard",
+      "units": [
+        {
+          "id": "de-walther-1",
+          "toe": "de-fjr-1944",
+          "training": "regular",
+          "strength": 0.6
+        },
+        {
+          "id": "de-walther-2",
+          "toe": "de-fjr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-walther-art",
+          "toe": "de-art-regt-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "ヴァルター",
+        "traits": [
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "de-6fjr",
+      "side": "de",
+      "name": "第6降下猟兵連隊(フォン・デア・ハイテ)",
+      "region": "best",
+      "units": [
+        {
+          "id": "de-6fjr-1",
+          "toe": "de-fjr-1944",
+          "training": "veteran",
+          "strength": 0.7
+        }
+      ],
+      "commander": {
+        "name": "フォン・デア・ハイテ",
+        "traits": [
+          "tenacious",
+          "observant"
+        ]
+      }
+    },
+    {
+      "id": "de-eind",
+      "side": "de",
+      "name": "アイントホーフェンの守備隊",
+      "region": "eindhoven",
+      "units": [
+        {
+          "id": "de-eind-1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "de-59id",
+      "side": "de",
+      "name": "第59歩兵師団",
+      "region": "tilburg",
+      "units": [
+        {
+          "id": "de-59id-1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-59id-2",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-245id",
+      "side": "de",
+      "name": "第245歩兵師団",
+      "region": "den-bosch",
+      "units": [
+        {
+          "id": "de-245id-1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-107pzb",
+      "side": "de",
+      "name": "第107装甲旅団",
+      "region": "venlo",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "de-107pzb-1",
+          "toe": "de-panther-abt-1944",
+          "training": "regular",
+          "strength": 0.8
+        },
+        {
+          "id": "de-107pzb-2",
+          "toe": "de-pzgr-bn-1944",
+          "training": "regular",
+          "strength": 0.8
+        }
+      ]
+    },
+    {
+      "id": "de-176id",
+      "side": "de",
+      "name": "第176歩兵師団(戦闘団フーバー)",
+      "region": "helmond",
+      "units": [
+        {
+          "id": "de-176id-1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-feldt",
+      "side": "de",
+      "name": "フェルト軍団(第406師団ほか)",
+      "region": "reichswald",
+      "units": [
+        {
+          "id": "de-feldt-1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-feldt-2",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-2fjk",
+      "side": "de",
+      "name": "第2降下猟兵軍団(第3・第5降下猟兵師団の一部)",
+      "region": "kleve",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "de-2fjk-1",
+          "toe": "de-fjr-1944",
+          "training": "regular",
+          "strength": 0.5
+        },
+        {
+          "id": "de-2fjk-2",
+          "toe": "de-fjr-1944",
+          "training": "regular",
+          "strength": 0.5
+        }
+      ]
+    },
+    {
+      "id": "de-nijm",
+      "side": "de",
+      "name": "ナイメーヘンの守備隊(戦闘団ヘンケ)",
+      "region": "nijmegen",
+      "units": [
+        {
+          "id": "de-nijm-1",
+          "toe": "de-gr-1944",
+          "training": "regular",
+          "strength": 0.4
+        }
+      ]
+    },
+    {
+      "id": "de-10ss",
+      "side": "de",
+      "name": "第10SS装甲師団「フルンツベルク」",
+      "region": "zevenaar",
+      "units": [
+        {
+          "id": "de-10ss-pg",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        },
+        {
+          "id": "de-10ss-pz",
+          "toe": "de-pz4-abt-1944",
+          "training": "veteran",
+          "strength": 0.4
+        },
+        {
+          "id": "de-10ss-art",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "ハルメル",
+        "traits": [
+          "methodical",
+          "tenacious"
+        ]
+      }
+    },
+    {
+      "id": "de-9ss",
+      "side": "de",
+      "name": "第9SS装甲師団「ホーエンシュタウフェン」",
+      "region": "apeldoorn",
+      "units": [
+        {
+          "id": "de-9ss-pg",
+          "toe": "de-pzgr-regt-1944",
+          "training": "veteran",
+          "strength": 0.6
+        },
+        {
+          "id": "de-9ss-rec",
+          "toe": "de-pzgr-bn-1944",
+          "training": "veteran",
+          "strength": 0.7
+        },
+        {
+          "id": "de-9ss-art",
+          "toe": "de-art-regt-1944",
+          "training": "veteran",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "ハルツァー",
+        "traits": [
+          "aggressive",
+          "methodical"
+        ]
+      }
+    },
+    {
+      "id": "de-arnhem",
+      "side": "de",
+      "name": "アルンヘムの守備隊(高射砲・警報部隊)",
+      "region": "arnhem",
+      "units": [
+        {
+          "id": "de-arnhem-1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.3
+        }
+      ]
+    },
+    {
+      "id": "de-krafft",
+      "side": "de",
+      "name": "SS 訓練大隊クラフト",
+      "region": "oosterbeek",
+      "units": [
+        {
+          "id": "de-krafft-1",
+          "toe": "de-pzgr-bn-1944",
+          "training": "regular",
+          "strength": 0.6
+        }
+      ]
+    },
+    {
+      "id": "de-tettau",
+      "side": "de",
+      "name": "戦闘団フォン・テッタウ",
+      "region": "ede",
+      "units": [
+        {
+          "id": "de-tettau-1",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5
+        },
+        {
+          "id": "de-tettau-2",
+          "toe": "de-gr-1944",
+          "training": "green",
+          "strength": 0.5
+        }
+      ],
+      "commander": {
+        "name": "フォン・テッタウ",
+        "traits": [
+          "cautious"
+        ]
+      }
+    },
+    {
+      "id": "de-280",
+      "side": "de",
+      "name": "第280突撃砲旅団",
+      "region": "apeldoorn",
+      "arriveStage": 3,
+      "units": [
+        {
+          "id": "de-280-1",
+          "toe": "de-stug-brigade-1944",
+          "training": "regular",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "id": "de-506",
+      "side": "de",
+      "name": "第506重戦車大隊",
+      "region": "zevenaar",
+      "arriveStage": 7,
+      "units": [
+        {
+          "id": "de-506-1",
+          "toe": "de-tiger-abt-1943",
+          "training": "veteran",
+          "strength": 0.6
+        }
+      ]
+    }
+  ],
+  "airWings": [
+    {
+      "id": "al-2taf",
+      "side": "al",
+      "name": "英第2戦術空軍(タイフーンほか)",
+      "base": "neerpelt",
+      "rangeKm": 250,
+      "fighters": 4,
+      "strike": 4
+    },
+    {
+      "id": "de-2jk",
+      "side": "de",
+      "name": "第2戦闘機軍団",
+      "base": "apeldoorn",
+      "rangeKm": 250,
+      "fighters": 5,
+      "strike": 1
+    }
+  ],
+  "rules": {
+    "replacementPerStage": 0.0,
+    "air": {
+      "airOps": {
+        "aircraftPerGroup": {
+          "fighter": 4,
+          "strike": 8
+        },
+        "fighterToe": "gen_air_fighter",
+        "strikeToe": "gen_air_bomber"
+      }
+    }
+  },
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "ゾン・フェーヘル・フラーフェの橋は取り、20日に第82空挺師団と近衛機甲師団がナイメーヘンの橋を取った。第30軍団はエルストの手前で止まり、アルンヘムの橋の英兵は21日に降伏した。英第1空挺師団の残りは25日の夜にネーデルライン川を渡って退いた"
+  },
+  "victory": {
+    "al": {
+      "conditions": [
+        {
+          "id": "arnhem",
+          "type": "region",
+          "region": "arnhem",
+          "points": 5
+        },
+        {
+          "id": "nijmegen",
+          "type": "region",
+          "region": "nijmegen",
+          "points": 3
+        },
+        {
+          "id": "grave",
+          "type": "region",
+          "region": "grave",
+          "points": 2
+        },
+        {
+          "id": "veghel",
+          "type": "region",
+          "region": "veghel",
+          "points": 1
+        },
+        {
+          "id": "eindhoven",
+          "type": "region",
+          "region": "eindhoven",
+          "points": 1
+        },
+        {
+          "id": "oosterbeek",
+          "type": "region",
+          "region": "oosterbeek",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 12,
+        "requires": [
+          "arnhem",
+          "nijmegen",
+          "eindhoven"
+        ]
+      },
+      "limited": {
+        "minPoints": 8,
+        "requires": [
+          "arnhem"
+        ]
+      }
+    },
+    "de": {
+      "conditions": [
+        {
+          "id": "arnhem",
+          "type": "region",
+          "region": "arnhem",
+          "points": 5
+        },
+        {
+          "id": "nijmegen",
+          "type": "region",
+          "region": "nijmegen",
+          "points": 3
+        },
+        {
+          "id": "oosterbeek",
+          "type": "region",
+          "region": "oosterbeek",
+          "points": 1
+        },
+        {
+          "id": "grave",
+          "type": "region",
+          "region": "grave",
+          "points": 1
+        },
+        {
+          "id": "veghel",
+          "type": "region",
+          "region": "veghel",
+          "points": 1
+        },
+        {
+          "id": "loss",
+          "type": "lossRatio",
+          "max": 1.0,
+          "points": 2
+        }
+      ],
+      "decisive": {
+        "minPoints": 9,
+        "requires": [
+          "arnhem",
+          "nijmegen"
+        ]
+      },
+      "limited": {
+        "minPoints": 5,
+        "requires": [
+          "arnhem"
+        ]
+      }
+    }
+  }
+}
