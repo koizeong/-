@@ -4,7 +4,7 @@ import type { SimContext } from "./context.js";
 import { planRoute, type RoutePoint } from "./pathfinding.js";
 import { mobilityOf } from "./supply.js";
 import type { RulePack } from "./rulepack.js";
-import { stanceOf } from "./stance.js";
+import { stanceOf, stanceRequirementError } from "./stance.js";
 import type { IntelState } from "./intel.js";
 import type { MoveMode, Unit } from "./unit.js";
 import { isNaval, orderNavalFormation, flagshipOf } from "./naval.js";
@@ -124,7 +124,7 @@ export function applyOrders(
   const membersOf = (g: string) => members.get(g) ?? members.set(g, formationMembers(g, ctx)).get(g)!;
   for (const o of orders) {
     if (!hasContent(o)) continue;
-    const reason = validate(o, units, rules, seen) ?? validatePursuit(o, units, intel) ?? validateNaval(o, units.get(o.unitId)!, ctx);
+    const reason = validate(o, units, rules, seen) ?? validatePursuit(o, units, intel) ?? validateNaval(o, units.get(o.unitId)!, ctx) ?? validateRequires(o, units.get(o.unitId)!, ctx);
     if (reason) {
       rejected.push({ unitId: o.unitId, reason });
       continue;
@@ -261,6 +261,16 @@ export function applyOrderBody(u: Unit, o: OrderBody, ctx: SimContext, route?: R
     if (o.torpedoTurnAway) u.torpedoTurnAway = true;
     else delete u.torpedoTurnAway;
   }
+}
+
+/** 条件のある姿勢(浸透):練度・装備品を満たす部隊だけ。条件付き命令の中の姿勢も確かめる */
+function validateRequires(o: UnitOrder, u: Unit, ctx: SimContext): string | null {
+  for (const [st, label] of [[o.stance, ""], [o.conditional?.then.stance, "条件付き命令:"]] as const) {
+    if (st === undefined || st === u.stance) continue;
+    const r = stanceRequirementError(u, st, ctx);
+    if (r) return label + r;
+  }
+  return null;
 }
 
 /** 陣形は艦艇の戦隊だけ。条件付き命令の中の陣形も確かめる */

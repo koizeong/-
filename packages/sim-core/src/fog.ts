@@ -1,3 +1,4 @@
+import { commsDelayMinutes, commsGapM } from "./comms.js";
 import type { SeaStopReason } from "./sea/turn-stop.js";
 import type { Squadrons } from "./sea/squadron.js";
 import type { TaskForces } from "./sea/taskforce.js";
@@ -73,7 +74,10 @@ export interface SideView {
   /** organic:常設の工兵小隊だけの部隊のときの、できる作業と1回の線の長さの上限 */
   engineers?: Record<string, { manpower: number; capacityT: number; organic?: { tasks: EngineerTask[]; maxLengthM: number } }>;
   /** 自軍の部隊の段列の足と、中の偵察の要素の足(編制表の trains・要素の recon。どちらかを持つ部隊だけ。docs/research/organic-recon-trains.md) */
-  support?: Record<string, { trains?: "motor" | "horse" | "porter"; recon?: "horse" | "bicycle" | "motor" }>;
+  /**
+   * comms=連絡(仮実装。ルールパックの comms):radio=無線あり、gapM=伝令が後ろの線へ届くまでの距離、delayMin=観測射撃の修正の遅れ(分)
+   */
+  support?: Record<string, { trains?: "motor" | "horse" | "porter"; recon?: "horse" | "bicycle" | "motor"; comms?: { radio?: boolean; gapM: number; delayMin: number } }>;
   /** 出ていて、まだ報告の届かない自陣営の斥候 */
   patrolsOut?: { unitId: string; target: Vec2; reachM: number; reportAt: number }[];
   /** 自陣営が引いた秘密の副目標の ID(シナリオの secretPool から)。相手の分は見せない */
@@ -559,7 +563,8 @@ function supportOf(units: readonly Unit[], ctx: SimContext): { support?: NonNull
     const toe = ctx.toes.toes[u.toe];
     if (!toe) continue;
     const recon = toe.elements.find((e) => e.recon)?.recon;
-    if (toe.trains || recon) out[u.id] = { ...(toe.trains ? { trains: toe.trains } : {}), ...(recon ? { recon } : {}) };
+    const comms = ctx.rules.comms && !toe.naval && !toe.ship && !toe.air ? { ...(toe.radio ? { radio: true } : {}), gapM: Math.round(commsGapM(u, units, ctx)), delayMin: Math.round(commsDelayMinutes(u, units, ctx)) } : undefined;
+    if (toe.trains || recon || comms) out[u.id] = { ...(toe.trains ? { trains: toe.trains } : {}), ...(recon ? { recon } : {}), ...(comms ? { comms } : {}) };
   }
   return Object.keys(out).length ? { support: out } : {};
 }

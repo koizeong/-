@@ -53,6 +53,7 @@ import {
   organizeTaskForces,
   firstMismatch,
   stateChecksum,
+  stanceRequirementError,
 } from "@brigade/sim-core";
 
 /**
@@ -320,6 +321,10 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
       frontageMultiplier: s.frontageMultiplier,
       ...(s.notes ? { notes: s.notes } : {}),
       ...(s.releaseImmediate ? { releaseImmediate: true } : {}),
+      // 条件のある姿勢(浸透):取れる自陣営の部隊だけ
+      ...(s.requires
+        ? { units: [...def.units, ...def.rules.reinforcements, ...def.rules.airborne].filter((u) => u.side === side && (!s.branches || s.branches.includes(ctx.toes.toes[u.toe]?.branch ?? "")) && !stanceRequirementError(u, id, ctx)).map((u) => u.id) }
+        : {}),
       ...(s.whenEncircled
         ? {
             whenEncircled: {

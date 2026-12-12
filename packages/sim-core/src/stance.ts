@@ -54,3 +54,35 @@ export function reconSignature(u: Unit, rules: RulePack): number {
   if (st.revealOnFire && u.revealed) return 1;
   return st.reconSignatureMultiplier ?? st.signatureMultiplier;
 }
+
+/**
+ * 姿勢の条件(requires。浸透戦術)を満たさない理由。満たせば null。
+ * 練度は必ず、装備品(人員100人あたりの数)か特技のどちらかを満たす
+ */
+export function stanceRequirementError(u: { training?: string | undefined; toe: string }, stanceId: string, ctx: Pick<SimContext, "rules" | "toes">): string | null {
+  const st = ctx.rules.stances[stanceId];
+  const req = st?.requires;
+  if (!st || !req) return null;
+  const level = u.training ?? ctx.rules.training.default;
+  if (!req.training.includes(level)) {
+    const names = req.training.map((t) => ctx.rules.training.levels[t]?.name ?? t).join("・");
+    return `${st.name}は練度が${names}の部隊だけが取れます`;
+  }
+  const toe = ctx.toes.toes[u.toe];
+  if (!toe) return `${st.name}を取れません`;
+  if (req.specialties?.some((s) => toe.specialties?.includes(s))) return null;
+  if (req.equipment && equipmentPerHundred(toe, req.equipment.categories) >= req.equipment.perHundred - 1e-9) return null;
+  return req.equipment ? `${st.name}は、突撃に向く装備品(人員100人あたり${req.equipment.perHundred}以上)のある部隊だけが取れます` : `${st.name}を取れません`;
+}
+
+/** 編制表の、指定した種類の装備品の人員100人あたりの数(人員で書いていない編制表は0) */
+export function equipmentPerHundred(toe: SimContext["toes"]["toes"][string], categories: readonly string[]): number {
+  let personnel = 0;
+  let n = 0;
+  for (const e of toe.elements) {
+    if (e.personnel === undefined) continue;
+    personnel += e.personnel * e.count;
+    for (const c of categories) n += (e.categories?.[c] ?? 0) * e.count;
+  }
+  return personnel > 0 ? (n * 100) / personnel : 0;
+}

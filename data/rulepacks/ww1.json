@@ -642,6 +642,40 @@
       "flankRearDamageTakenMultiplier": 1.2,
       "shape": "wedge"
     },
+    "infiltrate": {
+      "name": "浸透",
+      "notes": "浸透戦術(突撃隊):小さな組に分かれ、強い拠点を避けてすき間から奥へ抜ける。自分を見つけていない敵の阻止圏では止まらず、突破1.3倍・見つかりにくい(0.7倍)。火力0.85倍・受ける損害1.15倍・疲れやすく、陣地は1段下がる。練度が古参・精鋭で、軽機関銃・短機関銃・迫撃砲・火炎放射器が人員100人あたり4以上の歩兵だけ。数値は仮置き",
+      "branches": [
+        "infantry"
+      ],
+      "requires": {
+        "training": [
+          "veteran",
+          "elite"
+        ],
+        "equipment": {
+          "categories": [
+            "smg",
+            "lmg",
+            "mortar",
+            "flamethrower"
+          ],
+          "perHundred": 4
+        }
+      },
+      "slipsUnseen": true,
+      "entrenchmentCapModifier": -1,
+      "visionMultiplier": 1.0,
+      "signatureMultiplier": 0.7,
+      "reconSignatureMultiplier": 0.8,
+      "estimateErrorMultiplier": 1.0,
+      "firepowerMultiplier": 0.85,
+      "damageTakenMultiplier": 1.15,
+      "ammoConsumptionMultiplier": 1.0,
+      "breakthroughMultiplier": 1.3,
+      "zoneSpeedMultiplier": 1.2,
+      "fatigueMultiplier": 1.4
+    },
     "evade": {
       "name": "回避運動",
       "notes": "艦の回避運動(之字に走り、変針を繰り返す)。撃つ側も撃たれる側も射撃の修正が進まない(撃ち始めの4割のまま)。走る魚雷の当たりは 0.6 倍、行き先へ進む速さは 0.7 倍。命じるとすぐ効く。コマンドルスキー諸島沖で200発以上が至近に落ちても当たらなかったこと、サマール沖の回避から。数値は仮置き TODO(要裏取り):出典候補は Lorelli『The Battle of the Komandorski Islands』、Naval Ordnance and Gunnery の回避目標への射撃",
@@ -1378,11 +1412,12 @@
     "traits": {
       "aggressive": {
         "name": "猛将",
-        "description": "敵に食らいついて離さない。火力が少し上がるが、損害も少し増える",
+        "description": "敵に食らいついて離さない。火力が少し上がるが、損害も少し増える。連絡の遅れ0.9倍",
         "firepower": 1.05,
         "damageTaken": 1.03,
         "aiCaution": -0.2,
-        "group": "temperament"
+        "group": "temperament",
+        "commsDelay": 0.9
       },
       "cautious": {
         "name": "慎重",
@@ -1420,12 +1455,13 @@
       },
       "mobile": {
         "name": "機動戦",
-        "description": "速さを重んじる。部隊の移動が少し速い",
+        "description": "速さを重んじる。部隊の移動が少し速い。任された部隊は伝令を待たずに戦い続ける(連絡の遅れ0.75倍)",
         "domains": [
           "land",
           "naval"
         ],
-        "speed": 1.05
+        "speed": 1.05,
+        "commsDelay": 0.75
       },
       "observant": {
         "name": "目ざとい",
@@ -2984,5 +3020,19 @@
   },
   "campaign": {
     "attackRatioMultiplier": 1.5
+  },
+  "comms": {
+    "freeM": 1500,
+    "runnerMpm": 60,
+    "maxMinutes": 40,
+    "wireLayMpm": 10,
+    "wireCatchUpMpm": 40,
+    "relayM": 2000,
+    "trainingMultiplier": {
+      "green": 1.3,
+      "regular": 1.0,
+      "veteran": 0.7,
+      "elite": 0.5
+    }
   }
 }

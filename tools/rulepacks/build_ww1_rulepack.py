@@ -72,6 +72,27 @@ rp["terrain"]["cratered"] = {
     "ditchRisk": 1.0,
 }
 
+# ---------------------------------------------------------------- 連絡(仮実装。ユーザー判断 2026-12、docs/research/command-comms.md)
+# 1918年の歩兵は無線を持たず、塹壕を出ると電話線が切れて伝令・伝書鳩・信号弾に頼った。砲兵の修正の要請は、よくても30分以上かかり
+# 200〜300m ずれた(Field Artillery Journal 1935年7〜8月号、仏の実際。docs/research/ww1-vs-ww2-units.md の4.2)。
+# ゲームでは命令は遅らせず(回り込み・別働隊はそのまま動く)、観測射撃の修正だけを伝令の足の分遅らせる。電話線から freeM までは遅れず、
+# 動いたターンは時速0.6km・止まったターンは時速2.4km で線が追いつく(1ターン止まって線を延ばせば元に戻る)。近くの味方の線まで走ってもよい。
+# 古参・精鋭の部隊と、機動戦・猛将の指揮官は自分の判断で戦い続けるので遅れが小さい。数値はすべて仮置き TODO(要裏取り):
+# 出典候補は Griffith『Battle Tactics of the Western Front』の信号の章、英の公刊戦史の信号の巻(Priestley『The Signal Service in the European War』)
+rp["comms"] = {
+    "freeM": 1500,
+    "runnerMpm": 60,
+    "maxMinutes": 40,
+    "wireLayMpm": 10,
+    "wireCatchUpMpm": 40,
+    "relayM": 2000,
+    "trainingMultiplier": {"green": 1.3, "regular": 1.0, "veteran": 0.7, "elite": 0.5},
+}
+rp["commanders"]["traits"]["mobile"]["commsDelay"] = 0.75
+rp["commanders"]["traits"]["mobile"]["description"] += "。任された部隊は伝令を待たずに戦い続ける(連絡の遅れ0.75倍)"
+rp["commanders"]["traits"]["aggressive"]["commsDelay"] = 0.9
+rp["commanders"]["traits"]["aggressive"]["description"] += "。連絡の遅れ0.9倍"
+
 out = ROOT / "data/rulepacks/ww1.json"
 out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
 print("wrote", out)

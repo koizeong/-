@@ -1,4 +1,5 @@
 import { isAirGroup } from "./air-groups.js";
+import { commsDelayMinutes } from "./comms.js";
 import type { SimContext } from "./context.js";
 import { detectionLevel } from "./detection.js";
 import { distance, type Vec2 } from "./geometry.js";
@@ -37,17 +38,19 @@ export function prepareFireMissions(
     if (registered) return { ...m, observation: "registered" as const, aim: { ...m.target }, effectFromMinute: from };
     // 陸の観測者:着弾範囲の内の敵を見ている味方の部隊。いちばん試射の速い兵科を使う
     const enemies = units.filter((e) => e.side !== m.side && e.strength > 0 && !isAirGroup(e, ctx) && distance(e.pos, m.target) <= radius);
+    // 試射にかかる分(兵科の試射の速さ)に、連絡の遅れ(仮実装の comms:無線のない部隊が電話線から離れていれば伝令の分)を足し、いちばん早い観測者を使う
     let best: number | null = null;
     for (const o of units) {
       if (o.side !== m.side || o.strength <= 0 || isAirGroup(o, ctx) || isNaval(o, ctx)) continue;
       if (!enemies.some((e) => detectionLevel(o, e, ctx) > 0)) continue;
       const k = ctx.branches.branches[o.branch]?.fireObserverMultiplier ?? 1;
-      if (best === null || k < best) best = k;
+      const minutes = obs.adjustMinutes * k + commsDelayMinutes(o, units, ctx);
+      if (best === null || minutes < best) best = minutes;
     }
-    const air = best === null && airFlyable && airSides.has(m.side) ? obs.airAdjustMultiplier : null;
-    const k = best ?? air;
-    if (k !== null) {
-      return { ...m, observation: best !== null ? ("ground" as const) : ("air" as const), aim: { ...m.target }, effectFromMinute: from + obs.adjustMinutes * k };
+    const air = best === null && airFlyable && airSides.has(m.side) ? obs.adjustMinutes * obs.airAdjustMultiplier : null;
+    const minutes = best ?? air;
+    if (minutes !== null) {
+      return { ...m, observation: best !== null ? ("ground" as const) : ("air" as const), aim: { ...m.target }, effectFromMinute: from + minutes };
     }
     // 地図射撃:着弾の中心がずれる(向きは一様、距離はレイリー分布)
     if (obs.unobservedScatterM <= 0) return { ...m, observation: "unobserved" as const, aim: { ...m.target }, effectFromMinute: from };

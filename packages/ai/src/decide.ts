@@ -29,6 +29,7 @@ import {
   type UnitOrder,
   type SeaOrder,
   type Vec2,
+  stanceRequirementError,
 } from "@brigade/sim-core";
 import { ASSAULT_STANCE, assaultRole, assumedGarrison, DANGER_CLOSE_MARGIN_M, planAssault, type AssaultPlan, type AssaultRole } from "./assault.js";
 import { assess, awayFrom, clampToMap, directRange, nearestThreat, threatNear, type Assessment } from "./assess.js";
@@ -903,7 +904,7 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext,
   //    兵科専用の全周防御がなければ、包囲されると輪になる死守を使う
   //    (死守は正面の守りを固めるが、回り込まれた側面・背後には脆いまま)
   const own = (pick: (st: SimContext["rules"]["stances"][string]) => boolean) =>
-    Object.entries(ctx.rules.stances).find(([, st]) => st.branches?.includes(u.branch) && pick(st))?.[0];
+    Object.entries(ctx.rules.stances).find(([, st]) => st.branches?.includes(u.branch) && !st.requires && pick(st))?.[0];
   const attacking = (action.kind === "seize" && !!action.enemyHeld) || action.kind === "engage" || action.kind === "pursue";
   const wedge = stance === "standard" && attacking && !night ? own((st) => st.zoneSpeedMultiplier > 1 && st.effectTurns === undefined) : undefined;
   // すでに包囲されている部隊(encircledTurns)は、見えている敵の向きが変わっても全周防御を続ける(死守と行ったり来たりすると、切替のターンに包囲の士気を大きく失う)
@@ -913,7 +914,12 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext,
   const ringLastStand =
     !!lastStandId && !!ctx.rules.stances[lastStandId]!.whenEncircled?.ignoresFacing && a.preserveDrive === 0 && arrived ? lastStandId : undefined;
   const ringed = (stance === "standard" || stance === lastStandId) && besieged ? (own((st) => st.ignoresFacing) ?? ringLastStand) : undefined;
-  let usableStance = wedge ?? ringed ?? (stance in ctx.rules.stances ? stance : ctx.rules.defaultStance);
+  // 浸透(条件のある姿勢。練度・装備品を満たす歩兵):敵の押さえる目標・敵へ向かうとき、標準の代わりに使う
+  const infiltrate =
+    !wedge && stance === "standard" && attacking && !night
+      ? Object.entries(ctx.rules.stances).find(([id, st]) => st.slipsUnseen && (!st.branches || st.branches.includes(u.branch)) && !stanceRequirementError(u, id, ctx))?.[0]
+      : undefined;
+  let usableStance = wedge ?? infiltrate ?? ringed ?? (stance in ctx.rules.stances ? stance : ctx.rules.defaultStance);
   // 兵科どうしの相性の姿勢(方陣・杭・槍の密集):その姿勢で受ける損害が小さくなる兵科の敵(騎兵)が近くに見えていて、
   // 死守・伏撃でなければ、その場でその姿勢を取る(動けない姿勢なので、動く命令のときは下で標準に戻る)
   if (!lastStand && !ambush && !night) {

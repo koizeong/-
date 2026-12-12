@@ -193,6 +193,23 @@ export const StanceRulesSchema = StanceEffectsSchema.extend({
   /** この姿勢を取れる兵科(省略はすべての兵科)。兵科専用の姿勢(機甲の突撃隊形・歩兵の全周防御など) */
   branches: z.array(z.string().min(1)).optional(),
   /**
+   * この姿勢を取れる部隊の条件(浸透戦術。ユーザー判断 2026-12)。training=取れる練度(training.levels のキー)。
+   * equipment=編制表の要素の装備品のうち categories(装備品の種類)が、人員100人あたり perHundred 以上。
+   * specialties=編制表の特技のどれかを持てば、装備品の条件の代わりになる(人員・装備品で書いていない汎用の編制表)。
+   * 練度は必ず満たし、装備品か特技のどちらかを満たす。省略は条件なし
+   */
+  requires: z
+    .object({
+      training: z.array(z.string().min(1)).min(1),
+      equipment: z.object({ categories: z.array(z.string().min(1)).min(1), perHundred: z.number().min(0) }).optional(),
+      specialties: z.array(z.string().min(1)).optional(),
+    })
+    .optional(),
+  /**
+   * 敵の阻止圏で、自分を見つけていない敵には止められない(浸透:撃ってこない拠点のすき間をすり抜けて奥へ。省略は false)
+   */
+  slipsUnseen: z.boolean().default(false),
+  /**
    * 効果が続くターン数(省略は無期限)。切替が終わってからこのターン数を過ぎると「息切れ」し、
    * spent に書いた値で効果を上書きする(強襲:勢いは短い間しか続かない)。
    * 同じ姿勢を命じ直しても戻らない。いったん別の姿勢に切り替える必要がある
@@ -1602,6 +1619,8 @@ export const CommanderTraitSchema = z.object({
   vision: z.number().positive().default(1),
   /** 空戦の力(航空隊の戦闘機) */
   airCombat: z.number().positive().default(1),
+  /** 連絡の遅れ(comms)の倍率:任された部隊が自分の判断で戦い続ける(小さいほど遅れない) */
+  commsDelay: z.number().positive().default(1),
   /** AI の癖:慎重さ(AiConfig.caution)に足す値(負なら攻撃的)。最上位の指揮官の特性で決まる */
   aiCaution: z.number().min(-1).max(1).default(0),
   /** 同じ組の特性は1人に1つだけ(気性など。自動で付けるときに使う) */
@@ -1755,6 +1774,30 @@ export const AirGroupRulesSchema = z.object({
     .optional(),
 });
 
+/**
+ * 連絡(仮実装。ユーザー判断 2026-12、docs/research/command-comms.md):無線のない部隊は、自分の電話線の先から離れるほど、
+ * 観測射撃の修正が伝令の足の分だけ遅れる(試射が長引く)。移動・姿勢・条件付き命令はいつもそのターンに効き、
+ * 標定した地点への射撃(計画の射撃)と地図射撃には効かない。電話線の先は、部隊が動くと wireLayMpm、止まっていれば
+ * wireCatchUpMpm で部隊を追う。近くの味方(relayM の内)の線までの伝令でもよい。練度・指揮官の特性(commsDelay)で縮む。
+ * 編制表の radio を持つ部隊は遅れない。省略は連絡の決まりなし(今までどおり)
+ */
+export const CommsRulesSchema = z.object({
+  /** 電話線の先からこの距離(m)までは遅れない */
+  freeM: z.number().min(0),
+  /** 伝令の足(m/分) */
+  runnerMpm: z.number().positive(),
+  /** 遅れの上限(分) */
+  maxMinutes: z.number().min(0),
+  /** 動いているターンに電話線が部隊を追う速さ(m/分) */
+  wireLayMpm: z.number().min(0),
+  /** 動かなかったターンに電話線が部隊を追う速さ(m/分) */
+  wireCatchUpMpm: z.number().min(0),
+  /** 伝令が中継に使える味方の部隊の距離(m) */
+  relayM: z.number().min(0),
+  /** 練度ごとの遅れの倍率(自律して戦える部隊は小さい。省略は1) */
+  trainingMultiplier: z.record(z.string(), z.number().min(0)).default({}),
+});
+
 export const RulePackSchema = z
   .object({
     id: z.string().min(1),
@@ -1834,6 +1877,8 @@ export const RulePackSchema = z
     patrol: PatrolRulesSchema,
     /** 工兵の作業と障害物(地雷原・鉄条網・対戦車壕。docs/research/engineers.md)。省略は工兵の司令部コマンドを使えない */
     engineering: EngineeringRulesSchema.optional(),
+    /** 連絡(仮実装。無線のない部隊の観測射撃の遅れ。省略はなし) */
+    comms: CommsRulesSchema.optional(),
     bridges: BridgeRulesSchema.default({ workRangeM: 1000, demolitionSuccess: 0.85, repairHours: 8, repairClearM: 2000, airStrikeChance: 0.25 }),
     night: NightRulesSchema,
     fatigue: FatigueRulesSchema,

@@ -2,7 +2,7 @@ import { isNaval } from "./naval.js";
 import { armorNow } from "./armor.js";
 import { counterattackMultiplier } from "./combat.js";
 import type { SimContext } from "./context.js";
-import { isInfiltrating } from "./detection.js";
+import { detectionLevel, isInfiltrating } from "./detection.js";
 import { aspectDamageMultiplier, attackAspect } from "./facing.js";
 import { distanceToFront, frontageOf, frontDistance, nearestOnFront } from "./frontage.js";
 import { distance, type Vec2 } from "./geometry.js";
@@ -193,8 +193,11 @@ export function checkZones(mover: Unit, from: Vec2, to: Vec2, zones: readonly Ho
   const dest = mover.route[mover.route.length - 1] ?? to;
   if (isNaval(mover, ctx)) return { blockedBy: null, breaching, approaching: false };
   let approaching = false;
+  // 浸透(slipsUnseen):自分を見つけていない敵の阻止圏では止まらない(撃ってこない拠点のすき間をすり抜ける)
+  const slips = stanceOf(mover, ctx.rules).slipsUnseen;
   for (const z of zones) {
     if (z.unit.side === mover.side || z.unit.strength <= 0) continue;
+    if (slips && detectionLevel(z.unit, mover, ctx) === 0) continue;
     const dTo = zoneDistance(z, to);
     if (dTo >= r - ZONE_EPSILON_M || dTo >= zoneDistance(z, from) - ZONE_EPSILON_M) continue;
     approaching = true;

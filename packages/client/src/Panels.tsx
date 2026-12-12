@@ -461,7 +461,7 @@ function GroupPanel({ game }: { game: Game }) {
             姿勢:
             <select
               value={stances.size === 1 ? [...stances][0] : ""}
-              onChange={(e) => e.target.value && game.setGroupOrder((u) => (info.stances.find((x) => x.id === e.target.value)?.branches?.includes(u.branch) ?? true ? { stance: e.target.value } : {}))}
+              onChange={(e) => e.target.value && game.setGroupOrder((u) => (stanceUsable(info.stances.find((x) => x.id === e.target.value), u) ? { stance: e.target.value } : {}))}
               data-testid="group-stance"
             >
               {stances.size > 1 && <option value="">(混在)</option>}
@@ -615,6 +615,7 @@ export function UnitPanel({ game }: { game: Game }) {
             {FORMATION[u.formation]}・陣地 {u.entrenchment}・{u.supplied ? "補給あり" : "補給切れ"}
             {s.view!.support?.[u.id]?.trains ? `・段列:${TRAINS_NAME[s.view!.support[u.id]!.trains!]}` : ""}
             {s.view!.support?.[u.id]?.recon ? `・${RECON_NAME[s.view!.support[u.id]!.recon!]}` : ""}
+            {commsText(s.view!.support?.[u.id]?.comms)}
             {u.routed ? "・潰走中" : ""}
             {(order.pursue !== undefined ? order.pursue : (u.pursuing ?? null)) !== null ? "・追撃中" : ""}
           </p>
@@ -697,7 +698,7 @@ export function UnitPanel({ game }: { game: Game }) {
             姿勢:
             <select value={stance} onChange={(e) => game.setOrder(u.id, { stance: e.target.value })} data-testid="stance">
               {info.stances
-                .filter((st) => !st.branches || st.branches.includes(u.branch) || st.id === stance)
+                .filter((st) => stanceUsable(st, u) || st.id === stance)
                 .map((st) => (
                 <option key={st.id} value={st.id}>
                   {st.name}
@@ -1473,4 +1474,19 @@ function SquadronList({ game, u }: { game: Game; u: OwnUnitView }) {
       </ul>
     </div>
   );
+}
+
+/** その部隊が取れる姿勢か(兵科と、条件のある姿勢=浸透の取れる部隊) */
+function stanceUsable(st: { branches?: string[]; units?: string[] } | undefined, u: { id: string; branch: string }): boolean {
+  if (!st) return false;
+  if (st.branches && !st.branches.includes(u.branch)) return false;
+  return !st.units || st.units.includes(u.id);
+}
+
+/** 連絡の状態(仮実装。ルールパックの comms):無線・電話線・伝令 */
+function commsText(c: { radio?: boolean; gapM: number; delayMin: number } | undefined): string {
+  if (!c) return "";
+  if (c.radio) return "・連絡:無線";
+  if (c.delayMin <= 0) return "・連絡:電話";
+  return `・連絡:伝令(線の先まで${(c.gapM / 1000).toFixed(1)}km・観測射撃の修正が${c.delayMin}分遅れる)`;
 }

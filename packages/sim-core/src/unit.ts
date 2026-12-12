@@ -149,6 +149,8 @@ export interface Unit {
   identifying?: Record<string, number>;
   /** 艦の主砲・副砲の残りの弾(武器ごとの徹甲弾・榴弾の数)。編制表の batteries の apPerGun・hePerGun から始め、砲戦で減る */
   shells?: Record<string, { ap: number; he: number }>;
+  /** 電話線の先(ルールパックの comms。無線のない部隊の観測射撃の遅れ。省略はまだ線を引いていない=今の位置) */
+  wireEnd?: Vec2;
   /** 揚弾している弾が榴弾(対地砲撃のため)。艦を撃ち始めると、naval.gunnery.ammo.switchMinutes の間撃ってから徹甲弾に替わる。数は替えた残りの分(分) */
   heLoaded?: number;
   /** 艦が探照灯で照らされている(この刻みだけ) */
@@ -317,6 +319,7 @@ export function cloneUnit(u: Unit): Unit {
     ...(u.combing ? { combing: structuredClone(u.combing) } : {}),
     ...(u.sub ? { sub: { ...u.sub, contact: { ...u.sub.contact } } } : {}),
     ...(u.asw ? { asw: { ...u.asw } } : {}),
+    ...(u.wireEnd ? { wireEnd: { ...u.wireEnd } } : {}),
     ...(u.shells ? { shells: Object.fromEntries(Object.entries(u.shells).map(([k, v]) => [k, { ...v }])) } : {}),
   };
 }

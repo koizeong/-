@@ -85,7 +85,7 @@ function commandersOfUncached(u: Pick<Unit, "id" | "side" | "toe">, ctx: Pick<Si
   return out;
 }
 
-type Effect = "firepower" | "damageTaken" | "moraleDamageTaken" | "moraleRecovery" | "speed" | "vision" | "airCombat";
+type Effect = "firepower" | "damageTaken" | "moraleDamageTaken" | "moraleRecovery" | "speed" | "vision" | "airCombat" | "commsDelay";
 
 /** 部隊に効いている指揮官の特性の効果(倍率の積。上級部隊の指揮官は share の割合で効く) */
 export function commanderEffect(u: Pick<Unit, "id" | "side" | "toe">, effect: Effect, ctx: SimContext): number {

@@ -1,3 +1,4 @@
+import { advanceWires } from "./comms.js";
 import { updateSmoke } from "./blackpowder.js";
 import { updateCrowding } from "./crowding.js";
 import { addDisorder, disorderFromMove, markVolley, recoverDisorder, volleyLoaded, volleyStateAt } from "./linear.js";
@@ -2451,6 +2452,8 @@ export function resolveTurn(
   // 包囲:全員の判定をそろえてから適用する(処理順で結果が変わらないように)。
   // 包囲されると士気を失い(包囲が続く間は回復しない)、潰走中に包囲されていれば投降して消滅する。
   // 籠城の限界:潰走していなくても(死守していても)、士気か弾薬が尽きれば投降する
+  // 連絡(仮実装):電話線を部隊へ寄せる
+  if (boundary) advanceWires(units, startPos, ctx.turnSeconds, ctx);
   const enc = ctx.rules.encirclement;
   const endZones = holdingZones(units, ctx, true);
   // 包囲と数える理由(ring=全方向がふさがれた・trapped=潰走して逃げ道をふさがれた・isolated=孤立して弾も尽きた)

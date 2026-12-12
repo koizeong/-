@@ -58,6 +58,8 @@ export const ToeElementSchema = z.object({
   group: z.string().optional(),
   groupCount: z.number().int().positive().optional(),
   equipment: z.array(z.object({ item: z.string().min(1), count: z.number().int().positive() })).optional(),
+  /** 装備品の種類ごとの数(1要素あたり。装備品で書いた要素から読み込みで出す。姿勢の requires の判定に使う) */
+  categories: z.record(z.string(), z.number().min(0)).optional(),
 });
 
 /** 読み込むときの要素:人員・装備品で書くなら、武器と耐久は省ける */
@@ -110,6 +112,8 @@ export const ToeSchema = z.object({
   breakdown: z.object({ perKm: z.number().min(0).max(1), ditchPerKm: z.number().min(0).max(1).default(0) }).optional(),
   /** 乗員の疲れのたまり方の倍率(第一次大戦の戦車の車内は熱と排気で数時間で乗員が倒れる。省略は1) */
   crewFatigueMultiplier: z.number().positive().optional(),
+  /** 無線を持つ(ルールパックの comms:電話線から離れても観測射撃が遅れない。省略は false) */
+  radio: z.boolean().optional(),
   /** 揚陸能力(川・海のセルを渡れる。陸上は車両と同じ扱い。省略は false) */
   amphibious: z.boolean().default(false),
   /**
@@ -291,6 +295,7 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
     return e;
   }
   const weapons = new Map<string, number>();
+  const categories: Record<string, number> = {};
   let vehicleHp = 0;
   const armoredItems: { armorMm?: ToeElement["armorMm"] }[] = [];
   for (const ref of e.equipment ?? []) {
@@ -300,6 +305,7 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
       continue;
     }
     for (const w of item.weapons) weapons.set(w.weapon, (weapons.get(w.weapon) ?? 0) + w.count * ref.count);
+    categories[item.category] = (categories[item.category] ?? 0) + ref.count;
     vehicleHp += item.hitPoints * ref.count;
     if (item.armored) armoredItems.push(item);
   }
@@ -328,6 +334,7 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
     hitPoints,
     ...(armored ? { armored } : {}),
     ...(armorMm ? { armorMm } : {}),
+    ...(Object.keys(categories).length ? { categories } : {}),
   };
 }
 

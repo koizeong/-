@@ -78,6 +78,8 @@ export interface ScenarioInfo {
     notes?: string;
     /** 予備:ほかの姿勢へすぐ移れる */
     releaseImmediate?: boolean;
+    /** 取れる自陣営の部隊(条件のある姿勢=浸透。練度・装備品。省略は兵科で決まる) */
+    units?: string[];
   }[];
   defaultStance: string;
   branchNames: Record<string, string>;
