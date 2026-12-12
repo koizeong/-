@@ -468,7 +468,8 @@
         "echelon": "battalion",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "uk-mg-bn-1918": {
       "name": "機関銃大隊(ヴィッカース・英1918)",
@@ -515,7 +516,8 @@
         "echelon": "battalion",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "uk-inf-bde-1918": {
       "name": "歩兵旅団(英1918)",
@@ -592,7 +594,8 @@
         "echelon": "brigade",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "uk-rfa-bde-1918": {
       "name": "野砲旅団(18ポンド砲・英1918)",
@@ -655,7 +658,8 @@
         "echelon": "battalion",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "uk-tank-bn-mk5-1918": {
       "name": "戦車大隊(Mark V・英1918)",
@@ -707,7 +711,8 @@
         "perKm": 0.025,
         "ditchPerKm": 0.015
       },
-      "crewFatigueMultiplier": 1.5
+      "crewFatigueMultiplier": 1.5,
+      "radio": false
     },
     "uk-tank-bn-whippet-1918": {
       "name": "軽戦車大隊(ホイペット・英1918)",
@@ -755,7 +760,8 @@
         "perKm": 0.025,
         "ditchPerKm": 0.01
       },
-      "crewFatigueMultiplier": 1.5
+      "crewFatigueMultiplier": 1.5,
+      "radio": false
     },
     "uk-armd-regt-1950": {
       "name": "機甲連隊(センチュリオン・英1950)",

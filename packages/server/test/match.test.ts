@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { WebSocket } from "ws";
 import { catalogOf, developmentInfo, generatedScenario, loadBiomes, loadDataDir, loadGeneratorData, Match, scenarioDetail, scenarioSummary, startScenario, startServer } from "../src/index.js";
 
-const { scenarios } = loadDataDir(fileURLToPath(new URL("../../../data/", import.meta.url)));
+const { scenarios, packs: basePacks } = loadDataDir(fileURLToPath(new URL("../../../data/", import.meta.url)));
 const bastogne = scenarios.get("bastogne-1944-12-19")!;
 
 describe("シナリオの詳しい情報(シナリオ選択・部隊編成の画面)", () => {
@@ -196,6 +196,23 @@ describe("戦闘の記録と続きから", () => {
     const r = Match.resume(bastogne, rec);
     expect(r.match.submit(2, [], [])).toEqual(easy.submit(2, [], []));
     expect(new Match(bastogne, "us", 7, undefined, { aiLevel: "normal" }).record().aiLevel).toBeUndefined();
+  });
+
+  it("期待挙動:連絡の決まり(試し)は始め方で入れ、記録に残って続きからも同じに進む。入れなければ効かない", () => {
+    expect(scenarioSummary(bastogne).commsTrial).toBe(true);
+    expect(new Match(bastogne, "us", 7).info().comms).toBeUndefined();
+    const sc = startScenario(bastogne, basePacks, "us", { comms: true });
+    if (!sc.ok) throw new Error(sc.errors.join());
+    const m = new Match(sc.value, "us", 7, undefined, { comms: true });
+    expect(m.info().comms).toEqual({ trial: true });
+    m.submit(1, [], []);
+    const rec = JSON.parse(JSON.stringify(m.record()));
+    expect(rec.comms).toBe(true);
+    const again = startScenario(bastogne, basePacks, rec.side, { comms: rec.comms });
+    if (!again.ok) throw new Error(again.errors.join());
+    const r = Match.resume(again.value, rec);
+    expect(r.diverged).toBeNull();
+    expect(r.match.submit(2, [], [])).toEqual(m.submit(2, [], []));
   });
 
   it("データが変わっていれば、そのことを知らせる(再生はする)", () => {

@@ -296,7 +296,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "us-tank-bn-1944": {
       "name": "戦車大隊(M4・米1944)",
@@ -3436,7 +3437,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "us-recon-coy-1950": {
       "name": "偵察中隊(米1950)",
@@ -3732,7 +3734,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "us-aaa-aw-bn-1944": {
       "name": "自動火器対空砲大隊(40mm・M16・米1942〜50)",

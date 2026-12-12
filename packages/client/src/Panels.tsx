@@ -259,6 +259,11 @@ export function TopBar({ game }: { game: Game }) {
       )}
       <span>{night ? `夜間フェイズ(${info.night?.hours ?? "?"}時間)` : clockOf(info.startHour, view.time, info.startDate)}</span>
       <span>天候:{info.weatherNames[view.weather] ?? view.weather}</span>
+      {info.comms?.trial && (
+        <span data-testid="comms-trial-badge" title="連絡の決まり(試し):無線のない部隊は電話線の先から離れると、観測射撃の修正が伝令の分だけ遅れる。部隊ごとの様子はユニットの欄の「連絡」">
+          連絡(試し)
+        </span>
+      )}
       {(view.ground.mud >= 0.05 || view.ground.snow >= 0.05) && (
         <span title="地面の状態(雨でぬかるみ、雪で積雪がたまり、晴れると少しずつ戻る)。道路以外の移動、とくに車両が遅くなる。道路の行軍はあまり落ちない">
           地面:{[view.ground.mud >= 0.05 ? `ぬかるみ ${Math.round(view.ground.mud * 100)}%` : "", view.ground.snow >= 0.05 ? `積雪 ${Math.round(view.ground.snow * 100)}%` : ""].filter(Boolean).join("・")}

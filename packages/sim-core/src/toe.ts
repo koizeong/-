@@ -112,7 +112,7 @@ export const ToeSchema = z.object({
   breakdown: z.object({ perKm: z.number().min(0).max(1), ditchPerKm: z.number().min(0).max(1).default(0) }).optional(),
   /** 乗員の疲れのたまり方の倍率(第一次大戦の戦車の車内は熱と排気で数時間で乗員が倒れる。省略は1) */
   crewFatigueMultiplier: z.number().positive().optional(),
-  /** 無線を持つ(ルールパックの comms:電話線から離れても観測射撃が遅れない。省略は false) */
+  /** 無線を持つ(ルールパックの comms:電話線から離れても観測射撃が遅れない。省略はルールパックの comms.defaultRadio) */
   radio: z.boolean().optional(),
   /** 揚陸能力(川・海のセルを渡れる。陸上は車両と同じ扱い。省略は false) */
   amphibious: z.boolean().default(false),

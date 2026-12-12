@@ -1796,6 +1796,10 @@ export const CommsRulesSchema = z.object({
   relayM: z.number().min(0),
   /** 練度ごとの遅れの倍率(自律して戦える部隊は小さい。省略は1) */
   trainingMultiplier: z.record(z.string(), z.number().min(0)).default({}),
+  /** 試し(opt-in):シナリオの rules.comms が true のときだけ効く(第二次大戦の手触りを確かめる切り替え。ユーザー判断 2026-12) */
+  optIn: z.boolean().default(false),
+  /** 編制表に radio を書いていない部隊を無線ありとみなす(第二次大戦は無線が普通で、少ない軍の編制表に radio: false を書く) */
+  defaultRadio: z.boolean().default(false),
 });
 
 export const RulePackSchema = z

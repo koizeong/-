@@ -195,6 +195,8 @@ export interface ScenarioInfo {
   fireBlockedUnderFire: boolean;
   /** 砲撃は要請したターンのうちに着弾するか(弾着観測のある時代。combat.observation)。夜の前のターンでも昼なら撃てる */
   fireSameTurn?: boolean;
+  /** 連絡の決まりが効いている(ルールパックの comms。試しなら trial) */
+  comms?: { trial: boolean };
   /** 砲撃の観測の見込みに使う決まり(弾着観測のある時代だけ。sim-core の previewFireObservation に渡す) */
   fireObservation?: FireObservationRules;
   /** 自陣営の部隊の直接射撃の射程(m)。部隊ID → 射程(表示用) */
@@ -241,6 +243,8 @@ export interface GameRecord {
   taskOrg?: TaskOrg;
   /** AI の難易度(easy・hard。標準は書かない) */
   aiLevel?: string;
+  /** 連絡の決まり(試し)を入れた */
+  comms?: boolean;
   /**
    * 解決したターンごとの状態のチェックサム(turns と同じ並び。sim-core の stateChecksum)。
    * 続きからで作り直した状態と照らし合わせ、食い違いを知らせる。古い記録にはない
@@ -340,6 +344,8 @@ export interface ScenarioSummary {
   pack?: { id: string; name: string };
   /** 調整中の時代ルールで戦う作戦なら、その一言(ルールパックの tuning。ユーザー判断 2026-12) */
   tuning?: string;
+  /** 連絡の決まりを試しに入れられる(ルールパックの comms が optIn。開始の選択 comms) */
+  commsTrial?: boolean;
 }
 
 /**
@@ -532,7 +538,7 @@ export interface DevelopmentInfo {
 }
 
 export type ClientMessage =
-  | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg; aiLevel?: "easy" | "normal" | "hard" }
+  | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg; aiLevel?: "easy" | "normal" | "hard"; comms?: boolean }
   /** オンライン対戦:部屋を作る(陣営を選ぶ)・合言葉で入る(空いている陣営に座る)・鍵で戻る */
   /** players:部屋の人数(2〜4。揃ったら始まる)。commands:受け持つ指揮区分(省略は陣営の空いている指揮区分すべて) */
   /** program:画面のプログラムの版のチェックサム(ビルドで埋めた値。開発用の起動では送らない)。ゲームサーバーと違えば部屋に入れない */
@@ -703,6 +709,7 @@ export const GameRecordSchema = z.object({
   preset: z.string().max(64).optional(),
   taskOrg: TaskOrgSchema.optional(),
   aiLevel: AiLevelSchema.optional(),
+  comms: z.boolean().optional(),
   checksums: z.array(z.string().max(32)).max(5000).optional(),
   build: GameVersionSchema.optional(),
 });
@@ -719,6 +726,7 @@ export const ClientMessageSchema = z.union([
     preset: z.string().max(64).optional(),
     taskOrg: TaskOrgSchema.optional(),
     aiLevel: AiLevelSchema.optional(),
+    comms: z.boolean().optional(),
   }),
   z.object({
     type: z.literal("createRoom"),

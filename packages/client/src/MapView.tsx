@@ -1,4 +1,4 @@
-import { builtEnd, nearestOnSegment, obstacleLength, previewFireObservation, type ContactView, type FireObservation, type OwnUnitView, type Vec2 } from "@brigade/sim-core";
+import { builtEnd, nearestOnSegment, obstacleLength, previewCommsDelay, previewFireObservation, type ContactView, type FireObservation, type OwnUnitView, type Vec2 } from "@brigade/sim-core";
 import { AIR_MISSION_NAME } from "./AirOps.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePref } from "./prefs.js";
@@ -1043,7 +1043,9 @@ export function MapView({ game }: { game: Game }) {
       }
       if (fireHover) {
         const kind = previewFireObservation(view, fireHover, fo);
-        ring(fireHover, fo.impactRadiusM, OBS_COLOR[kind], OBS_PREVIEW[kind]);
+        // 連絡の決まり:観測射撃なら、目標にいちばん近い自軍の部隊からの修正の遅れ(伝令)の見込みを添える
+        const late = kind === "ground" ? previewCommsDelay(view, fireHover) : null;
+        ring(fireHover, fo.impactRadiusM, OBS_COLOR[kind], OBS_PREVIEW[kind] + (late && late.delayMin > 0 ? `・伝令で修正が+${late.delayMin}分` : ""));
         crosshair(fireHover, fo.impactRadiusM, OBS_COLOR[kind]);
       }
     }

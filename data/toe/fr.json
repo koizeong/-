@@ -121,7 +121,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-ir-1918": {
       "name": "歩兵連隊(仏1918)",
@@ -185,7 +186,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-ca1-grp-1918": {
       "name": "戦車中隊群(シュナイダー CA1・仏1918)",
@@ -221,7 +223,8 @@
         "perKm": 0.025,
         "ditchPerKm": 0.015
       },
-      "crewFatigueMultiplier": 1.5
+      "crewFatigueMultiplier": 1.5,
+      "radio": false
     },
     "fr-ft-bn-1918": {
       "name": "軽戦車大隊(ルノー FT・1918)",
@@ -261,7 +264,8 @@
         "perKm": 0.015,
         "ditchPerKm": 0.015
       },
-      "crewFatigueMultiplier": 1.3
+      "crewFatigueMultiplier": 1.3,
+      "radio": false
     },
     "fr-s35-sqn-grp-1940": {
       "name": "騎兵戦車大隊(S35・仏1940)",
@@ -303,7 +307,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-b1-bn-1940": {
       "name": "戦車大隊(B1 bis・仏1940)",
@@ -345,7 +350,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-h39-bn-1940": {
       "name": "軽戦車大隊(H39・仏1940)",
@@ -387,7 +393,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-fcm36-bn-1940": {
       "name": "軽戦車大隊(FCM 36・仏1940)",
@@ -429,7 +436,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-h35-sqn-grp-1940": {
       "name": "騎兵戦車大隊(H35・仏1940・軽騎兵師団)",
@@ -471,7 +479,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-art-grp-75": {
       "name": "砲兵大隊(75mm Mle 1897・仏)",
@@ -517,7 +526,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-genie-bn-1940": {
       "name": "師団工兵大隊(仏1940)",
@@ -567,7 +577,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-grdi-1940": {
       "name": "師団偵察群(GRDI・仏1940)",
@@ -651,7 +662,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-aa-bty-1940": {
       "name": "師団の対空砲中隊(25mm・仏1940)",
@@ -697,7 +709,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-aa75-grp-1940": {
       "name": "高射砲大隊(75mm・仏1940)",
@@ -743,7 +756,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "fr-dbca-1940": {
       "name": "山岳猟兵半旅団(仏1940)",
@@ -868,7 +882,8 @@
       "trains": "porter",
       "specialties": [
         "mountain"
-      ]
+      ],
+      "radio": false
     }
   }
 }

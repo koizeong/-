@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { advanceWires, commsDelayMinutes, createUnit, parseRulePack, prepareFireMissions, Rng, type SimContext } from "../src/index.js";
+import { activeComms, advanceWires, commsDelayMinutes, hasRadio, createUnit, parseRulePack, prepareFireMissions, Rng, type SimContext } from "../src/index.js";
 import { ger, inf, unwrap, wideCtx } from "./helpers.js";
 
 /**
@@ -61,5 +61,27 @@ describe("連絡(電話線と伝令)", () => {
     const [m3] = prepareFireMissions([mission], [far, enemy], { us: [target] }, false, ctx, Rng.fromSeed(1));
     expect(m3!.observation).toBe("registered");
     expect(m3!.effectFromMinute).toBe(0);
+  });
+});
+
+describe("第二次大戦の連絡の決まり(試し)", () => {
+  const ww2 = unwrap(parseRulePack(JSON.parse(readFileSync(new URL("../../../data/rulepacks/ww1-korea.json", import.meta.url), "utf-8"))));
+  const base: SimContext = { ...wideCtx, rules: ww2 };
+  const on: SimContext = { ...base, scenario: { ...base.scenario, comms: true } };
+  const noRadio: SimContext = { ...on, toes: { ...on.toes, toes: { ...on.toes.toes, infantry_regiment: { ...on.toes.toes["infantry_regiment"]!, radio: false } } } };
+
+  it("試しの決まりはシナリオの rules.comms を立てたときだけ効く", () => {
+    expect(ww2.comms?.optIn).toBe(true);
+    expect(activeComms(base)).toBeUndefined();
+    expect(activeComms(on)).toBeDefined();
+    expect(activeComms({ ...ctx, scenario: { ...ctx.scenario, comms: false } })).toBeUndefined();
+  });
+
+  it("radio を書かない編制表は無線あり(遅れない)、radio: false の編制表だけ遅れる", () => {
+    const far = unitAt("a", 5000, 2000);
+    expect(hasRadio("infantry_regiment", on)).toBe(true);
+    expect(commsDelayMinutes(far, [far], on)).toBe(0);
+    expect(commsDelayMinutes(far, [far], noRadio)).toBeGreaterThan(0);
+    expect(commsDelayMinutes(far, [far], { ...noRadio, scenario: base.scenario })).toBe(0);
   });
 });

@@ -146,7 +146,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-m13-bn-1941": {
       "name": "戦車大隊(M13/40・伊1941)",
@@ -188,7 +189,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-art-grp-75": {
       "name": "砲兵大隊(75/27・伊)",
@@ -234,7 +236,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-art-grp-100": {
       "name": "砲兵大隊(100/17・伊)",
@@ -280,7 +283,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-art-regt-1942": {
       "name": "砲兵連隊(75/27・100/17・伊1942)",
@@ -368,7 +372,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-genio-bn-1940": {
       "name": "師団工兵大隊(伊1940〜42)",
@@ -414,7 +419,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-recon-1942": {
       "name": "捜索群(ベルサリエリのオートバイ・伊1942)",
@@ -465,7 +471,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-aa-bty-1940": {
       "name": "20mm 対空砲中隊(伊1940〜43)",
@@ -511,7 +518,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "it-aa75-grp-1940": {
       "name": "高射砲大隊(75mm・伊1940〜43)",
@@ -557,7 +565,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }

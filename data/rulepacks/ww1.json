@@ -999,6 +999,20 @@
       "storesPer100mT": 1.5
     }
   },
+  "comms": {
+    "freeM": 1500,
+    "runnerMpm": 60,
+    "maxMinutes": 40,
+    "wireLayMpm": 10,
+    "wireCatchUpMpm": 40,
+    "relayM": 2000,
+    "trainingMultiplier": {
+      "green": 1.3,
+      "regular": 1.0,
+      "veteran": 0.7,
+      "elite": 0.5
+    }
+  },
   "bridges": {
     "workRangeM": 1000,
     "demolitionSuccess": 0.85,
@@ -3020,19 +3034,5 @@
   },
   "campaign": {
     "attackRatioMultiplier": 1.5
-  },
-  "comms": {
-    "freeM": 1500,
-    "runnerMpm": 60,
-    "maxMinutes": 40,
-    "wireLayMpm": 10,
-    "wireCatchUpMpm": 40,
-    "relayM": 2000,
-    "trainingMultiplier": {
-      "green": 1.3,
-      "regular": 1.0,
-      "veteran": 0.7,
-      "elite": 0.5
-    }
   }
 }

@@ -287,5 +287,8 @@ T_NOTES = (
     "海兵隊 D/E 編制の戦車大隊。作り直しは tools/packs/build_ww2_pacific.py"
 )
 (ROOT / "data/weapons/ww2-pacific.json").write_text(json.dumps({"id": "ww2-pacific", "notes": W_NOTES, "weapons": weapons}, ensure_ascii=False, indent=2) + "\n")
+import radio  # noqa: E402
+
+radio.apply(toes)
 (ROOT / "data/toe/ww2-pacific.json").write_text(json.dumps({"id": "ww2-pacific", "notes": T_NOTES, "toes": toes}, ensure_ascii=False, indent=2) + "\n")
 print("weapons", len(weapons), "toes", len(toes))

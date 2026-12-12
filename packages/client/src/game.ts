@@ -481,7 +481,9 @@ export function useGame() {
       conn.current = c;
       // AI の難易度は設定のもの(続きからは記録の難易度)
       const level = getPref("aiLevel");
-      c.send("type" in join ? { ...join, ...(programForRoom ? { program: programForRoom } : {}) } : { type: "join", ...join, ...(!join.resume && level !== "normal" ? { aiLevel: level } : {}) });
+      // 連絡の決まり(試し):設定か URL の ?comms=1(サーバーは試しの決まりのないルールパックでは何もしない)
+      const comms = !("type" in join) && !join.resume && (getPref("commsTrial") || new URLSearchParams(location.search).get("comms") === "1");
+      c.send("type" in join ? { ...join, ...(programForRoom ? { program: programForRoom } : {}) } : { type: "join", ...join, ...(!join.resume && level !== "normal" ? { aiLevel: level } : {}), ...(comms ? { comms: true } : {}) });
       previewSent.current.clear();
       setS({ ...fresh("connecting"), tutorial: tutorial ? { def: tutorial, step: 0 } : null });
     },

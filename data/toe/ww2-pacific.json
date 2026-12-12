@@ -69,7 +69,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp_infantry_battalion_1941": {
       "name": "歩兵大隊(日本1941)",
@@ -127,7 +128,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp_infantry_battalion_1942_light": {
       "name": "歩兵大隊(日本1942・砲なし)",
@@ -174,7 +176,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp_infantry_battalion_1944": {
       "name": "歩兵大隊(日本1944)",
@@ -243,7 +246,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp_snlf_battalion_1944": {
       "name": "陸戦隊の大隊(日本海軍1944)",
@@ -315,7 +319,8 @@
       },
       "specialties": [
         "marine"
-      ]
+      ],
+      "radio": false
     },
     "jp_antitank_battalion_1944": {
       "name": "独立速射砲大隊(一式47mm・日本1944)",
@@ -344,7 +349,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp_tank_regiment_chiha": {
       "name": "戦車連隊(九七式中戦車・日本1941)",
@@ -399,7 +405,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "uk_infantry_battalion_1941": {
       "name": "歩兵大隊(英連邦1941)",

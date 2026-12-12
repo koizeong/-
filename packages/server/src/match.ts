@@ -13,6 +13,7 @@ import {
   loadoutToeId,
   airSectorGrid,
   autoCompose,
+  activeComms,
   buildScenario,
   presetScenario,
   customizeScenario,
@@ -120,6 +121,7 @@ export class Match {
       ...(this.how.aiAuto ? { aiAuto: this.how.aiAuto } : {}),
       ...(this.how.taskOrg ? { taskOrg: structuredClone(this.how.taskOrg) } : {}),
       ...(this.how.aiLevel && this.how.aiLevel !== "normal" ? { aiLevel: this.how.aiLevel } : {}),
+      ...(this.how.comms ? { comms: true } : {}),
     };
   }
 
@@ -424,6 +426,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     fireBlockedUnderFire: rules.combat.counterBattery?.blockWhenUnderFire ?? false,
     ...(rules.combat.observation && rules.combat.observedFireDelayMinutes !== undefined ? { fireSameTurn: true } : {}),
     ...(rules.combat.observation ? { fireObservation: fireObservationRules(side, ctx)! } : {}),
+    ...(activeComms(ctx) ? { comms: { trial: activeComms(ctx)!.optIn } } : {}),
     directRanges,
     shakenBelow: rules.morale.shakenBelow,
     bridges: findBridges(ctx).map((b) => ({
@@ -475,17 +478,27 @@ export interface StartOptions {
   taskOrg?: TaskOrg;
   /** AI の難易度(easy・normal・hard。省略は標準) */
   aiLevel?: string;
+  /** 連絡の決まり(試し)を入れる:ルールパックの試しの comms(optIn)を効かせる(docs/research/command-comms.md) */
+  comms?: boolean;
 }
 
 /** 記録から始め方を取り出す */
-export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAuto?: string; taskOrg?: TaskOrg; aiLevel?: string }): StartOptions {
-  return { ...(r.preset ? { preset: r.preset } : {}), ...(r.custom ? { custom: r.custom } : {}), ...(r.aiAuto ? { aiAuto: r.aiAuto } : {}), ...(r.taskOrg ? { taskOrg: r.taskOrg } : {}), ...(r.aiLevel && r.aiLevel !== "normal" ? { aiLevel: r.aiLevel } : {}) };
+export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAuto?: string; taskOrg?: TaskOrg; aiLevel?: string; comms?: boolean }): StartOptions {
+  return { ...(r.preset ? { preset: r.preset } : {}), ...(r.custom ? { custom: r.custom } : {}), ...(r.aiAuto ? { aiAuto: r.aiAuto } : {}), ...(r.taskOrg ? { taskOrg: r.taskOrg } : {}), ...(r.aiLevel && r.aiLevel !== "normal" ? { aiLevel: r.aiLevel } : {}), ...(r.comms ? { comms: true } : {}) };
 }
 
 /**
  * 戦闘を始めるシナリオ。装備編成があれば、持ち込みと差し替えを入れて読み込み直す(サーバーが検証する。上限・兵科・参照)
  */
 export function startScenario(original: LoadedScenario, packs: PackSet, side: string, how: StartOptions = {}): ParseResult<LoadedScenario> {
+  const r = composeScenario(original, packs, side, how);
+  if (!r.ok || !how.comms) return r;
+  // 連絡の決まり(試し):シナリオの rules.comms を立てて読み込み直す(ルールパックの試しの comms が効く)
+  const { def } = r.value;
+  return buildScenario({ ...def, rules: { ...def.rules, comms: true } }, packs);
+}
+
+function composeScenario(original: LoadedScenario, packs: PackSet, side: string, how: StartOptions): ParseResult<LoadedScenario> {
   const { custom, aiAuto, preset } = how;
   // 編成の選択(史実の編成など):部隊の編制表とパックを替えて読み込み直し、それを元にする
   let scenario = original;
@@ -545,6 +558,7 @@ export function scenarioSummary(scenario: LoadedScenario): ScenarioSummary {
     ...(def.commands.length ? { commands: Object.fromEntries(def.sides.map((s) => [s.id, sideCommands(def, s.id).map((c) => ({ id: c.id, name: c.name }))])) } : {}),
     presets: Object.entries(def.presets).map(([id, p]) => ({ id, name: p.name, ...(p.description ? { description: p.description } : {}) })),
     ...(ctx.rules.tuning ? { tuning: ctx.rules.tuning } : {}),
+    ...(ctx.rules.comms?.optIn && ctx.scenario.comms !== false ? { commsTrial: true } : {}),
   };
 }
 

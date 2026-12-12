@@ -62,7 +62,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "no-art-bn-1940": {
       "name": "野砲大隊(ノルウェー1940・7.5cm)",
@@ -108,7 +109,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "no-mtn-art-bn-1940": {
       "name": "山砲大隊(ノルウェー1940・7.5cm)",
@@ -154,7 +156,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }

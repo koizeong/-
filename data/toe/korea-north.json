@@ -111,7 +111,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "porter"
+      "trains": "porter",
+      "radio": false
     },
     "kp-inf-regt-1950": {
       "name": "歩兵連隊(朝鮮人民軍1950)",
@@ -261,7 +262,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "kp-inf-bn-1950": {
       "name": "歩兵大隊(朝鮮人民軍1950)",
@@ -363,7 +365,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "kp-tank-regt-1950": {
       "name": "戦車連隊(T-34-85・朝鮮人民軍1950)",
@@ -393,7 +396,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "kp-art-bn-1950": {
       "name": "砲兵大隊(ZiS-3・朝鮮人民軍1950)",
@@ -443,7 +447,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "cn-eng-bn-1950": {
       "name": "工兵大隊(志願軍の師・1950)",
@@ -489,7 +494,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "cn-recon-coy-1950": {
       "name": "偵察中隊(志願軍の師・1950)",
@@ -527,7 +533,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }

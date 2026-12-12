@@ -348,7 +348,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "su_tank_brigade_1942": {
       "name": "戦車旅団(T-34・T-70・ソ1942)",
@@ -431,7 +432,8 @@
         "echelon": "brigade",
         "modifiers": []
       },
-      "trains": "motor"
+      "trains": "motor",
+      "radio": false
     },
     "su_kv_battalion_1942": {
       "name": "重戦車大隊(KV-1・ソ1942)",
@@ -486,7 +488,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su_antitank_regiment_1942": {
       "name": "対戦車連隊(45mm・ソ1942)",
@@ -515,7 +518,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su_artillery_battalion_1942": {
       "name": "砲兵大隊(ZiS-3・ソ1942)",
@@ -547,7 +551,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }

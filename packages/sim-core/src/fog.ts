@@ -1,4 +1,4 @@
-import { commsDelayMinutes, commsGapM } from "./comms.js";
+import { activeComms, commsDelayMinutes, commsGapM, hasRadio } from "./comms.js";
 import type { SeaStopReason } from "./sea/turn-stop.js";
 import type { Squadrons } from "./sea/squadron.js";
 import type { TaskForces } from "./sea/taskforce.js";
@@ -563,7 +563,7 @@ function supportOf(units: readonly Unit[], ctx: SimContext): { support?: NonNull
     const toe = ctx.toes.toes[u.toe];
     if (!toe) continue;
     const recon = toe.elements.find((e) => e.recon)?.recon;
-    const comms = ctx.rules.comms && !toe.naval && !toe.ship && !toe.air ? { ...(toe.radio ? { radio: true } : {}), gapM: Math.round(commsGapM(u, units, ctx)), delayMin: Math.round(commsDelayMinutes(u, units, ctx)) } : undefined;
+    const comms = activeComms(ctx) && !toe.naval && !toe.ship && !toe.air ? { ...(hasRadio(u.toe, ctx) ? { radio: true } : {}), gapM: Math.round(commsGapM(u, units, ctx)), delayMin: Math.round(commsDelayMinutes(u, units, ctx)) } : undefined;
     if (toe.trains || recon || comms) out[u.id] = { ...(toe.trains ? { trains: toe.trains } : {}), ...(recon ? { recon } : {}), ...(comms ? { comms } : {}) };
   }
   return Object.keys(out).length ? { support: out } : {};

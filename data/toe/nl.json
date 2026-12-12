@@ -84,7 +84,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "nl-art-1940": {
       "name": "野砲大隊(オランダ1940・8 Staal)",
@@ -130,7 +131,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }

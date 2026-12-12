@@ -97,6 +97,21 @@ export function previewFireObservation(
   return "unobserved";
 }
 
+/**
+ * 要請する前の見込み:観測射撃になるとき、修正が連絡(伝令)で何分遅れそうか。
+ * 見えている敵を見つけた部隊は霧の内では分からないので、目標にいちばん近い自軍の陸の部隊の遅れで見積もる(連絡の決まりがなければ null)
+ */
+export function previewCommsDelay(view: Pick<SideView, "own" | "support">, target: Vec2): { unitId: string; delayMin: number } | null {
+  let best: { unitId: string; d: number; delayMin: number } | null = null;
+  for (const u of view.own) {
+    const c = view.support?.[u.id]?.comms;
+    if (!c || u.strength <= 0) continue;
+    const d = distance(u.pos, target);
+    if (!best || d < best.d) best = { unitId: u.id, d, delayMin: c.delayMin };
+  }
+  return best ? { unitId: best.unitId, delayMin: best.delayMin } : null;
+}
+
 /** 観測して撃った地点を標定した地点に加える(近くに前からあれば置き換える) */
 export function registerFired(registrations: Registrations, fired: readonly FireMission[], ctx: SimContext): Registrations {
   const obs = ctx.rules.combat.observation;

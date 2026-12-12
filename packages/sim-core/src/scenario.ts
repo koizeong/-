@@ -262,6 +262,11 @@ const ScenarioRulesObject = z
     /** 観測機(パイパー・カブ・オースターなど)で弾着観測ができる陣営。昼で飛べる天候なら、見えていない敵の上でも観測射撃になる(docs/research/observed-fire.md) */
     airObservers: z.array(z.string().min(1)).default([]),
     /**
+     * 連絡の決まり(ルールパックの comms)を使うか。true:試し(optIn)の決まりも効かせる、false:使わない、省略:ルールパックのまま
+     * (docs/research/command-comms.md)
+     */
+    comms: z.boolean().optional(),
+    /**
      * 前もって標定した地点(陣営 → 地点)。守る側が陣地の前・自陣営の目標を前もって測っておいたもの。
      * 始めから陣営の標定した地点で、そこへの砲撃は試射なしで当たる(docs/research/observed-fire.md)
      */

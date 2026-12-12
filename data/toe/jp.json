@@ -157,7 +157,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "porter"
+      "trains": "porter",
+      "radio": false
     },
     "jp-inf-bn-1941": {
       "name": "歩兵大隊(日本1941〜42)",
@@ -244,7 +245,8 @@
         "echelon": "battalion",
         "modifiers": []
       },
-      "trains": "porter"
+      "trains": "porter",
+      "radio": false
     },
     "jp-inf-regt-1944": {
       "name": "歩兵連隊(日本1944)",
@@ -405,7 +407,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "porter"
+      "trains": "porter",
+      "radio": false
     },
     "jp-tank-regt-3-1939": {
       "name": "戦車第3連隊(八九式中戦車・日本1939)",
@@ -447,7 +450,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-tank-regt-4-1939": {
       "name": "戦車第4連隊(九五式軽戦車・日本1939)",
@@ -489,7 +493,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-tank-regt-1941": {
       "name": "戦車連隊(九七式中戦車・日本1941)",
@@ -551,7 +556,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-tank-regt-1944": {
       "name": "戦車連隊(新砲塔チハ・日本1944)",
@@ -613,7 +619,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-at-bn-1944": {
       "name": "独立速射砲大隊(一式47mm・日本1944)",
@@ -659,7 +666,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-tank-regt-1945": {
       "name": "戦車連隊(三式・一式中戦車・日本1945)",
@@ -737,7 +745,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-mtn-art-bn-1941": {
       "name": "山砲兵大隊(九四式山砲・日本)",
@@ -783,7 +792,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-field-art-bn-1941": {
       "name": "野砲兵大隊(九〇式野砲・日本)",
@@ -829,7 +839,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-how-bn-105": {
       "name": "野戦重砲兵大隊(九一式十榴・日本)",
@@ -875,7 +886,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-how-bn-150": {
       "name": "野戦重砲兵大隊(九六式十五榴・日本)",
@@ -921,7 +933,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-med-mortar-bn-1944": {
       "name": "中迫撃砲大隊(150mm・日本1944)",
@@ -967,7 +980,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-spigot-bn-1944": {
       "name": "独立臼砲大隊(320mm・日本1944)",
@@ -1013,7 +1027,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-rocket-coy-1945": {
       "name": "噴進砲中隊(20cm・日本1945)",
@@ -1047,7 +1062,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-navy-battery-1945": {
       "name": "海軍の砲台(12cm 砲・日本1945)",
@@ -1081,7 +1097,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-eng-regt-1941": {
       "name": "工兵連隊(日1941)",
@@ -1143,7 +1160,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-eng-bn-1944": {
       "name": "工兵隊(大隊・日1944)",
@@ -1189,7 +1207,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-recon-regt-1941": {
       "name": "捜索連隊(日1941)",
@@ -1273,7 +1292,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-recon-1944": {
       "name": "捜索隊(日1944)",
@@ -1340,7 +1360,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-aa-1941": {
       "name": "野戦機関砲隊(日1941〜42)",
@@ -1390,7 +1411,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-aa-1944": {
       "name": "野戦機関砲隊(日1943〜45)",
@@ -1440,7 +1462,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-field-aa-bn-1941": {
       "name": "野戦高射砲大隊(日1939〜45)",
@@ -1490,7 +1513,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "jp-snlf-regt-1944": {
       "name": "陸戦隊(連隊規模・日本海軍1944)",
@@ -1654,7 +1678,8 @@
       "trains": "porter",
       "specialties": [
         "marine"
-      ]
+      ],
+      "radio": false
     }
   }
 }

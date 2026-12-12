@@ -263,7 +263,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
   if (opts.host) http.listen(opts.port, opts.host);
   else http.listen(opts.port);
   const custom = (scenario: LoadedScenario, side: string, how: StartOptions) =>
-    (how.custom || how.aiAuto || how.preset) && !opts.packs ? { ok: false as const, errors: ["このサーバーは編成の選択・装備編成を受け付けていません"] } : startScenario(scenario, opts.packs!, side, how);
+    (how.custom || how.aiAuto || how.preset || how.comms) && !opts.packs ? { ok: false as const, errors: ["このサーバーは編成の選択・装備編成を受け付けていません"] } : startScenario(scenario, opts.packs!, side, how);
 
   // ---- オンライン対戦の部屋 ----
   const rooms = new Map<string, Room>();

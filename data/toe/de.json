@@ -1096,7 +1096,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "de-panther-abt-1944": {
       "name": "戦車大隊(パンター・独1944)",
@@ -1952,7 +1953,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "de-flak88-bty-1940": {
       "name": "高射砲中隊(8.8cm・独1940)",
@@ -5139,7 +5141,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "de-aa-id-1940": {
       "name": "捜索大隊(歩兵師団・独1939〜43)",
@@ -5357,7 +5360,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "de-fla-kp-1940": {
       "name": "高射機関砲中隊(2cm・独1940〜45)",

@@ -8,6 +8,8 @@
 """
 
 import json
+
+import radio
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -338,5 +340,6 @@ class Pack:
             w.setdefault("antiAir", 0)
         n = pack_id or self.nation
         (ROOT / f"data/weapons/{n}.json").write_text(json.dumps({"id": n, "notes": w_notes, "personnelHitPoints": 0.5, "weapons": self.W, "equipment": self.E}, ensure_ascii=False, indent=2) + "\n")
+        radio.apply(self.T)
         (ROOT / f"data/toe/{n}.json").write_text(json.dumps({"id": n, "notes": t_notes, "toes": self.T}, ensure_ascii=False, indent=2) + "\n")
         print("weapons", len(self.W), "equipment", len(self.E), "toes", len(self.T), "far", self.far)

@@ -234,5 +234,8 @@ T_NOTES = (
     "対戦車連隊の定数。作り直しは tools/packs/build_ww2_1942_de_su.py"
 )
 (ROOT / "data/weapons/ww2-1942-de-su.json").write_text(json.dumps({"id": "ww2-1942-de-su", "notes": W_NOTES, "weapons": weapons}, ensure_ascii=False, indent=2) + "\n")
+import radio  # noqa: E402
+
+radio.apply(toes)
 (ROOT / "data/toe/ww2-1942-de-su.json").write_text(json.dumps({"id": "ww2-1942-de-su", "notes": T_NOTES, "toes": toes}, ensure_ascii=False, indent=2) + "\n")
 print("weapons", len(weapons), "toes", len(toes), "far", far)

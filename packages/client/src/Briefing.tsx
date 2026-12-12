@@ -5,7 +5,7 @@ import type { DevelopmentInfo, ScenarioDetail, ScenarioSummary } from "@brigade/
 import { AttachPanel, type AttachmentDraft } from "./Attach.js";
 import { useEffect, useState } from "react";
 import { restoreMenuBgm, setBgmScene } from "./bgm.js";
-import { AiLevelPicker } from "./Settings.js";
+import { AiLevelPicker, CommsTrialPicker } from "./Settings.js";
 import { OrgModal } from "./Catalog.js";
 import { CustomStartPanel } from "./CustomStart.js";
 import type { Game } from "./game.js";
@@ -196,6 +196,7 @@ export function Briefing({
           </>
         )}
         <AiLevelPicker />
+        {sc.commsTrial && <CommsTrialPicker />}
         <div className="row briefing-actions">
           {!sc.customizableSides.includes(side) && (
             <button

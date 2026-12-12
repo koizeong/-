@@ -84,7 +84,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "be-art-grp-1940": {
       "name": "野砲大隊(ベルギー1940・75mm)",
@@ -130,7 +131,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }

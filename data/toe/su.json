@@ -201,7 +201,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "su-rifle-regt-1944": {
       "name": "狙撃兵連隊(ソ1944〜45)",
@@ -422,7 +423,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "su-tank-bde-1942": {
       "name": "戦車旅団(T-34・T-70・ソ1942)",
@@ -524,7 +526,8 @@
       "symbol": {
         "echelon": "brigade",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-tank-bde-1944": {
       "name": "戦車旅団(T-34-85・ソ1944)",
@@ -826,7 +829,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-art-bn-m30": {
       "name": "榴弾砲大隊(M-30・ソ)",
@@ -876,7 +880,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-rifle-regt-1941": {
       "name": "狙撃兵連隊(ソ1941年4月)",
@@ -1077,7 +1082,8 @@
         "echelon": "regiment",
         "modifiers": []
       },
-      "trains": "horse"
+      "trains": "horse",
+      "radio": false
     },
     "su-lt-tank-bn-1941": {
       "name": "軽戦車大隊(T-26・ソ1941)",
@@ -1119,7 +1125,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-bt5-tank-bn-1939": {
       "name": "快速戦車大隊(BT-5・ソ1939)",
@@ -1161,7 +1168,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-armd-car-bn-1939": {
       "name": "装甲車大隊(BA-10・ソ1939)",
@@ -1211,7 +1219,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-bt-tank-bn-1941": {
       "name": "快速戦車大隊(BT-7・ソ1941)",
@@ -1253,7 +1262,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-art-regt-1943": {
       "name": "砲兵連隊(ZiS-3 2個大隊・M-30 1個大隊・ソ1943)",
@@ -1349,7 +1359,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-atk-regt-1943": {
       "name": "対戦車砲兵連隊(ZiS-3・ソ1943)",
@@ -1399,7 +1410,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-aa-regt-1943": {
       "name": "高射砲連隊(37mm・ソ1943)",
@@ -1437,7 +1449,8 @@
       "symbol": {
         "echelon": "regiment",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-sap-bn-1941": {
       "name": "工兵大隊(狙撃兵師団・ソ1941)",
@@ -1491,7 +1504,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-moto-bn-1941": {
       "name": "オートバイ大隊(戦車・機械化軍団・ソ1941)",
@@ -1562,7 +1576,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-sap-bn-1942": {
       "name": "工兵大隊(狙撃兵師団・ソ1942)",
@@ -1616,7 +1631,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-moto-bn-1942": {
       "name": "オートバイ大隊(戦車・機械化軍団・ソ1942)",
@@ -1687,7 +1703,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-recon-coy-1942": {
       "name": "偵察中隊(狙撃兵師団・ソ1942〜43)",
@@ -1762,7 +1779,8 @@
       "symbol": {
         "echelon": "company",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-recon-bn-1941": {
       "name": "偵察大隊(狙撃兵師団・ソ1941)",
@@ -1833,7 +1851,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-aa-bn-1941": {
       "name": "高射砲大隊(37mm・ソ1941〜45)",
@@ -1883,7 +1902,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     },
     "su-aa85-bn-1941": {
       "name": "高射砲大隊(85mm・ソ1941〜45)",
@@ -1933,7 +1953,8 @@
       "symbol": {
         "echelon": "battalion",
         "modifiers": []
-      }
+      },
+      "radio": false
     }
   }
 }
