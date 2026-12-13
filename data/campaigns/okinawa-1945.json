@@ -150,7 +150,7 @@
         "works": "trench",
         "side": "jp"
       },
-      "mapX": 125,
+      "mapX": 104,
       "mapY": 44,
       "terrain": [
         {
@@ -177,7 +177,7 @@
       "x": 82.0,
       "y": 18.9,
       "biome": "mountains",
-      "mapX": 140,
+      "mapX": 130,
       "mapY": 22
     },
     "kiyan": {
@@ -249,7 +249,7 @@
       "supply": "jp",
       "airbase": true,
       "port": true,
-      "mapX": 130,
+      "mapX": 215,
       "mapY": 215
     },
     "kerama": {
@@ -286,7 +286,7 @@
       "y": 277.5,
       "biome": "western-farmland",
       "sea": true,
-      "mapX": 90,
+      "mapX": 150,
       "mapY": 155
     },
     "sea-kyushu": {
@@ -295,7 +295,7 @@
       "y": 510.6,
       "biome": "western-farmland",
       "sea": true,
-      "mapX": 110,
+      "mapX": 200,
       "mapY": 185
     }
   },

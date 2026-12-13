@@ -25,6 +25,10 @@ const BOX_H = 84;
 const GAP = 8;
 const ITER = 1200;
 const PULL = 0.01;
+/** もとの位置でこれ以上離れた組は、東西・南北の並びを入れ替えない */
+const ORDER_PX = 16;
+/** 並べ直すときの最小の間合い */
+const ORDER_SEP = 6;
 
 /** 箱の半分の幅 */
 export const halfWidth = (label: number) => Math.max(36, (label * FONT) / 2 + GAP / 2);
@@ -73,6 +77,22 @@ export function relaxLayout(boxes: LayoutBox[], W: number, pad: number): { pos: 
       q.y += (home[i]!.y - q.y) * PULL;
       q.x = Math.min(maxX(i), Math.max(minX(i), q.x));
     }
+    // 並びを守る(ユーザー判断 2026-12:位置関係は正しく):もとの位置ではっきり東西・南北に離れた組が、
+    // ほかの組に押されて入れ替わったら、真ん中から元の向きへ並べ直す(重なりは次の回でまたほどく)
+    for (let i = 0; i < p.length; i++)
+      for (let j = i + 1; j < p.length; j++) {
+        const a = p[i]!;
+        const b = p[j]!;
+        for (const ax of ["x", "y"] as const) {
+          const h = home[j]![ax] - home[i]![ax];
+          if (Math.abs(h) < ORDER_PX) continue;
+          const s = Math.sign(h);
+          if ((b[ax] - a[ax]) * s >= ORDER_SEP) continue;
+          const mid = (a[ax] + b[ax]) / 2;
+          a[ax] = mid - (s * ORDER_SEP) / 2;
+          b[ax] = mid + (s * ORDER_SEP) / 2;
+        }
+      }
     if (!moved && it > 0) break;
   }
   // 縦は上の縁に合わせてずらし、足りない分だけ地図を高くする

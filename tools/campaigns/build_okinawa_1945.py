@@ -84,10 +84,10 @@ SEA_LINKS = [
 ]
 # 戦役地図に描く模式の位置(東が右、北が上。単位は描くためだけのもの)
 MAP_LAYOUT = {
-    "kyushu": (130, 215), "sea-kyushu": (110, 185), "sea-north": (90, 155),
+    "kyushu": (215, 215), "sea-kyushu": (200, 185), "sea-north": (150, 155),
     "kunigami": (135, 125), "iejima": (35, 128), "motobu": (75, 115), "nago": (110, 103),
-    "ishikawa": (120, 82), "hagushi": (70, 80), "kakazu": (95, 62), "naha": (45, 46), "shuri": (82, 44), "yonabaru": (125, 44),
-    "oroku": (30, 26), "kiyan": (82, 10), "chinen": (140, 22),
+    "ishikawa": (120, 82), "hagushi": (70, 80), "kakazu": (95, 62), "naha": (45, 46), "shuri": (82, 44), "yonabaru": (104, 44),
+    "oroku": (30, 26), "kiyan": (82, 10), "chinen": (130, 22),
     "kerama": (-5, 45), "sea-west": (10, 85), "sea-east": (185, 70),
 }
 # 港の補給の源は、面した海域を押さえている間だけ(渡具知の海岸の揚陸)

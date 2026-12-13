@@ -142,7 +142,7 @@
       "airbase": true,
       "port": true,
       "supplyVia": "sea-luzon",
-      "mapX": -112.0,
+      "mapX": -135.0,
       "mapY": 130.0
     },
     "negros": {
@@ -163,7 +163,7 @@
       "airbase": true,
       "port": true,
       "supplyVia": "sea-philippine",
-      "mapX": 73.0,
+      "mapX": 110.0,
       "mapY": -147.7
     },
     "sea-leyte-gulf": {
@@ -271,7 +271,7 @@
       "y": 444.0,
       "biome": "jungle",
       "sea": true,
-      "mapX": -120.5,
+      "mapX": -140.0,
       "mapY": -73.9
     }
   },

@@ -128,8 +128,8 @@
       "airbase": true,
       "port": true,
       "supplyVia": "sea-bougainville",
-      "mapX": -150.0,
-      "mapY": 150.0
+      "mapX": -215.0,
+      "mapY": 140.0
     },
     "espiritu": {
       "name": "エスピリトゥサント",
@@ -140,7 +140,7 @@
       "airbase": true,
       "port": true,
       "supplyVia": "sea-coral",
-      "mapX": 180.0,
+      "mapX": 200.0,
       "mapY": -190.0
     },
     "sea-ironbottom": {
@@ -158,7 +158,7 @@
       "y": 1320.9,
       "biome": "jungle",
       "sea": true,
-      "mapX": -100.0,
+      "mapX": -160.0,
       "mapY": 80.0
     },
     "sea-bougainville": {
@@ -167,8 +167,8 @@
       "y": 1487.4,
       "biome": "jungle",
       "sea": true,
-      "mapX": -205.0,
-      "mapY": 115.0
+      "mapX": -195.0,
+      "mapY": 160.0
     },
     "sea-rabaul": {
       "name": "ソロモン海北部(ラバウル沖)",
@@ -176,7 +176,7 @@
       "y": 1631.7,
       "biome": "jungle",
       "sea": true,
-      "mapX": -240.0,
+      "mapX": -260.0,
       "mapY": 190.0
     },
     "sea-east": {
@@ -203,7 +203,7 @@
       "y": 1043.4,
       "biome": "jungle",
       "sea": true,
-      "mapX": 200.0,
+      "mapX": 170.0,
       "mapY": -60.0
     },
     "sea-coral": {
@@ -212,7 +212,7 @@
       "y": 688.2,
       "biome": "jungle",
       "sea": true,
-      "mapX": 80.0,
+      "mapX": 140.0,
       "mapY": -170.0
     }
   },
