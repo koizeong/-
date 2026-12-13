@@ -2097,6 +2097,7 @@ export function MapView({ game }: { game: Game }) {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
 
+  const rightClick = useRef<{ x: number; y: number } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
     (e.target as Element).setPointerCapture(e.pointerId);
     const p = local(e);
@@ -2104,6 +2105,8 @@ export function MapView({ game }: { game: Game }) {
     if (e.button === 1 || e.button === 2) {
       e.preventDefault();
       drag.current = { kind: "pan", start: toWorld(cam, p.x, p.y, size.w, size.h), sx: p.x, sy: p.y, cam, shift: false };
+      // 照準中の右クリック(動かさずに離す)は取り消し
+      rightClick.current = e.button === 2 ? p : null;
       return;
     }
     pointers.current.set(e.pointerId, p);
@@ -2253,6 +2256,16 @@ export function MapView({ game }: { game: Game }) {
     if (pointers.current.size < 2) pinch.current = null;
     const d = drag.current;
     drag.current = null;
+    const rc = rightClick.current;
+    rightClick.current = null;
+    if (rc && e.button === 2 && s.targeting) {
+      const p = local(e);
+      if (Math.hypot(p.x - rc.x, p.y - rc.y) < 6) {
+        game.setTargeting(null);
+        setFireHover(null);
+        return;
+      }
+    }
     if (d?.kind === "box") {
       const p = local(e);
       const [x0, x1] = [Math.min(d.sx, p.x), Math.max(d.sx, p.x)];
@@ -2318,7 +2331,7 @@ export function MapView({ game }: { game: Game }) {
                   : "線の始めの点を押し、次に終わりの点を押して指定"
               : s.targeting.kind === "breachObstacle"
                 ? "知っている敵の障害物の上を押して、通路を開ける所を指定"
-                : "地図を押して地点を指定"}(Esc で取り消し)
+                : "地図を押して地点を指定"}(右クリックか Esc で取り消し)
           {s.targeting.kind === "fireMission" && info.fireObservation && fireHover && (
             <span data-testid="fire-preview"> ― {OBS_PREVIEW[previewFireObservation(view, fireHover, info.fireObservation)]}</span>
           )}
