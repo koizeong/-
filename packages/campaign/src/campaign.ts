@@ -614,6 +614,8 @@ export function battleScenarioFile(def: CampaignDef, state: CampaignState, battl
       // 正面幅に合わせて地図の横の広さを変える(広い平野は広く、隘路・山岳は細く)
       widthScale: frontageWidthScale(def, lineups[0]!.frontage),
       noSecrets: true,
+      // 戦役の戦闘の航空は戦役の航空隊(rules.air・battleAirForces)を使う
+      noAirForces: true,
       id: `camp:${def.id}:${state.stage}:${battle.region}`,
       name: `${region.name}の戦い(${stageDate(def, state.stage)})`,
     },

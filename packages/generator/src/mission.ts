@@ -19,6 +19,20 @@ export const GeneratorDataSchema = z.object({
   preRegister: z.object({ aheadM: z.array(z.number().positive()) }).optional(),
   rules: z.string(),
   branches: z.string(),
+  /** 地域を選んで作るときの地域(地形の傾向と編成を決める。ユーザー判断 2026-12) */
+  regions: z.array(z.object({ id: z.string(), name: z.string(), description: z.string().optional(), biome: z.string(), era: z.string() })).optional(),
+  /**
+   * 自動生成の戦場の航空司令部(両陣営に同じ数。ユーザー判断 2026-12)。機数は中の地図の数で、地図の広さで 0.5〜2 倍。
+   * packs:機種の編制表・武器のパック(編成のパックの後ろに足す)
+   */
+  airForces: z
+    .object({
+      packs: z.array(z.string()),
+      distanceM: z.number().positive(),
+      allotment: z.object({ min: z.number().min(0).max(1), max: z.number().min(0).max(1) }).optional(),
+      squadrons: z.array(z.object({ name: z.string(), toe: z.string(), aircraft: z.number().int().positive() })).min(1),
+    })
+    .optional(),
   eras: z.record(
     z.string(),
     z.object({
@@ -35,6 +49,8 @@ export const GeneratorDataSchema = z.object({
        */
       rules: z.string().optional(),
       branches: z.string().optional(),
+      /** false:航空司令部を入れない(機種の合わない時代) */
+      air: z.boolean().optional(),
       /** 引いてよい偶然の条件のカード(省略はすべて。航空支援などのない時代は絞る) */
       cards: z.array(z.string()).optional(),
       /** convoy:輸送の護衛で送り届ける部隊の編制表 */
@@ -218,6 +234,8 @@ export interface GenerateOptions {
   name?: string;
   /** 秘密の副目標を入れない */
   noSecrets?: boolean;
+  /** 航空司令部を入れない(戦役の戦闘は戦役の航空隊を使う) */
+  noAirForces?: boolean;
   /** 守る側の築城(戦役の築城した地域。カード「塹壕線」と同じ効き目を、地形と段を選んで当てる) */
   fortify?: { terrain: string; level: number; fallbackLevel: number; halfWidthM: number };
   /** 史実の地形の寄せ(戦役の地域の `terrain`)。攻める側が決まっていれば守る側の半分に、遭遇戦は真ん中に置く */
@@ -890,12 +908,45 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     if (pts.length) preRegistered[def] = pts.slice(0, obsRules.registrationMax);
   }
 
+  // 航空司令部:両陣営に同じ数。航空支援のカードを引いた陣営は倍(前の rules.air の代わり)
+  const airSpec = data.airForces;
+  const withAir = !!airSpec && !opts.noAirForces && era.air !== false && !!packs.rules[rulesId]?.airOps;
+  const airForces = withAir
+    ? era.sides.map((s) => {
+        const m = MAP_SIZES.m;
+        const scale = Math.min(2, Math.max(0.5, (size.widthM * size.heightM) / (m.widthM * m.heightM)));
+        const boost = Object.keys(air).includes(s.id) ? 2 : 1;
+        return {
+          id: `${s.id}-air`,
+          side: s.id,
+          name: `${s.name}の航空隊`,
+          bases: [{ id: "base", name: "後方の飛行場", distanceM: airSpec!.distanceM }],
+          squadrons: airSpec!.squadrons.map((q, k) => ({ id: `${s.id}-sq${k + 1}`, name: q.name, toe: q.toe, base: "base", aircraft: Math.max(2, Math.round(q.aircraft * scale)) * boost })),
+          ...(airSpec!.allotment ? { allotment: airSpec!.allotment } : {}),
+          notes: "自動生成(機種・機数は仮置き)",
+        };
+      })
+    : undefined;
+  if (airForces) {
+    // 航空支援のカードは、航空司令部のある戦場では引いた陣営の機数を倍にする
+    for (const d of drawn) {
+      if (d.card.effect.type !== "air") continue;
+      const k = cardLines.findIndex((l) => l.startsWith(d.card.name));
+      if (k >= 0) cardLines[k] = `${d.card.name}(${era.sides[d.side].name}):航空隊の機数が倍(もう片方に部隊を1つ足す)`;
+    }
+  }
+  const addPacks = (p: string | string[]) => {
+    const list = Array.isArray(p) ? [...p] : [p];
+    if (airForces) for (const x of airSpec!.packs) if (!list.includes(x)) list.push(x);
+    return list.length === 1 && !Array.isArray(p) ? list[0]! : list;
+  };
+
   const file = {
     id: opts.id ?? specId(spec),
     name: opts.name ?? `${mission.name}(${biome.name})`,
     description: `${mission.description}。${era.name}・${size.name}の地図(${size.widthM / 1000}×${size.heightM / 1000}km)・シード ${spec.seed} で自動生成した戦場。${defense ? `${era.sides[attacker].name}が攻め、${era.sides[defender].name}が守る。` : escort ? `${era.sides[defender].name}が護送し、${era.sides[attacker].name}が待ち伏せる。` : breakthrough ? `${era.sides[attacker].name}が突破し、${era.sides[defender].name}が食い止める。` : ""}${cardLines.length ? `戦場の条件:${cardLines.join("/")}。` : ""}`,
     notes: "自動生成(packages/generator)。兵力・配置・勝利条件は生成の決まり(data/generators/missions.json)による仮置き",
-    packs: { rules: rulesId, branches: branchesId, weapons: era.weapons, toe: era.toe },
+    packs: { rules: rulesId, branches: branchesId, weapons: addPacks(era.weapons), toe: addPacks(era.toe) },
     sides: era.sides.map((s) => ({ id: s.id, name: s.name })),
     time: { turnSeconds: 3600, stepSeconds: 60, startHour },
     map: biome.look ? { ...map.map, look: biome.look } : map.map,
@@ -907,7 +958,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       victory,
       weather,
       ...rulesExtra,
-      ...(Object.keys(air).length ? { air } : {}),
+      ...(airForces ? { airForces } : Object.keys(air).length ? { air } : {}),
       ...(reinforcements.length ? { reinforcements } : {}),
       ...(Object.keys(preRegistered).length ? { preRegistered } : {}),
     },

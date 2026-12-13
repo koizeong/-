@@ -191,7 +191,7 @@ export function Menu({ game }: { game: Game }) {
       {screen === "credits" && <ArtCredits />}
       {screen === "settings" && <SettingsPanel />}
       {screen === "continue" && <Continue game={game} saves={saves} onChange={() => setSaves(listSaves())} onError={setError} />}
-      {screen === "online" && scenarios && <OnlineSection game={game} scenarios={scenarios} seed="" />}
+      {screen === "online" && scenarios && <OnlineSection game={game} scenarios={scenarios} seed="" onGenerate={() => setScreen("generate")} />}
       {screen === "tutorials" && (
         <div className="tutorials">
           {tutorials.map((t) => (

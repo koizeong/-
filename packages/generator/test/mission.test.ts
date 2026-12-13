@@ -201,6 +201,24 @@ describe("夜のうちに始める(戦役の夜襲)", () => {
   });
 });
 
+describe("自動生成の戦場の航空司令部", () => {
+  it("両陣営に同じ数の航空隊が入り、読めて航空の要請が通る", () => {
+    const g = generateScenario(spec({ seed: 7 }), { ...data, cardsPerGame: [0, 0] as [number, number] }, biomes, packs);
+    const forces = (g.file.rules as { airForces: unknown }).airForces as { side: string; squadrons: { aircraft: number }[] }[];
+    expect(forces.map((f) => f.side).sort()).toEqual((g.file.sides as { id: string }[]).map((s) => s.id).sort());
+    const sum = forces.map((f) => f.squadrons.reduce((a, q) => a + q.aircraft, 0));
+    expect(sum[0]).toBe(sum[1]);
+    const r = buildScenario(g.file, packs);
+    if (!r.ok) throw new Error(r.errors.join("\n"));
+    expect(r.value.ctx.scenario.airForces.length).toBe(2);
+  });
+
+  it("戦役の戦闘(noAirForces)には入れない", () => {
+    const g = generateScenario(spec({ seed: 7 }), data, biomes, packs, { noAirForces: true });
+    expect((g.file.rules as { airForces?: unknown }).airForces).toBeUndefined();
+  });
+});
+
 describe("偶然の条件のカード", () => {
   for (const [id, card] of Object.entries(data.cards)) {
     it(`${id}(${card.name}):効き目がシナリオに入り、読めて1ターン解ける`, () => {
@@ -217,7 +235,13 @@ describe("偶然の条件のカード", () => {
       if (e.type === "darkStart") expect(sc.ctx.scenario.darkTurns).toEqual([{ from: 1, to: e.turns }]);
       if (e.type === "weather") expect(sc.ctx.scenario.weather.initial).toBe(e.initial);
       if (e.type === "ground") expect(sc.ctx.scenario.weather.ground).toMatchObject({ mud: e.mud, snow: e.snow });
-      if (e.type === "air") expect(Object.keys(sc.ctx.scenario.air)).toEqual([side]);
+      if (e.type === "air") {
+        // 航空司令部のある戦場では、引いた陣営の機数が倍
+        const forces = (g.file.rules as { airForces: unknown }).airForces as { side: string; squadrons: { aircraft: number }[] }[];
+        const total = (s: string) => forces.find((f) => f.side === s)!.squadrons.reduce((a, q) => a + q.aircraft, 0);
+        const other = forces.find((f) => f.side !== side)!.side;
+        expect(total(side)).toBe(total(other) * 2);
+      }
       if (e.type === "entrench") expect(sc.units.some((u) => u.entrenchment >= e.level)).toBe(true);
       if (e.type === "ammo") expect(sc.units.filter((u) => u.side === side).every((u) => u.ammo <= e.level + 1e-9)).toBe(true);
       if (e.type === "delay") expect(sc.ctx.scenario.reinforcements.filter((x) => x.side === side && x.turn === e.turn).length).toBe(e.count);

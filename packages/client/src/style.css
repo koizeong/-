@@ -387,6 +387,19 @@ ol.chronicle li.lost, ol.chronicle li.unitLost { color: var(--stamp); }
 .generate .dossier {
   max-width: 960px;
 }
+/* 作り方のタブ(地域を選ぶ・おまかせ・細かく決める) */
+.generate .gen-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.generate .gen-modes button[aria-selected="true"] {
+  background: #3d4a2c;
+  color: #f4efdc;
+  border-color: #3d4a2c;
+}
 
 /* 戦役(戦役地図) */
 .campaigns .campaign-card { margin: 10px 0; }
@@ -718,7 +731,7 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 }
 /* 戦場を作る:条件の行を上に、詳細(地図|説明と陣営)を残りの高さに。詳細だけスクロール */
 .menu-body > .generate { height: 100%; display: flex; flex-direction: column; }
-.menu-body > .generate > .gen-controls, .menu-body > .generate > p { flex: none; margin-top: 0; }
+.menu-body > .generate > .gen-controls, .menu-body > .generate > .gen-modes, .menu-body > .generate > p { flex: none; margin-top: 0; }
 .menu-body > .generate > .dossier { flex: 1; min-height: 0; overflow-y: auto; max-width: none; }
 @media (max-width: 1100px) { .menu-body:has(> .generate) { overflow-y: auto; } .menu-body > .generate { height: auto; } }
 /* 戦役の画面:見出しを上に、戦役地図は残りの高さいっぱい(縦横比を保って真ん中に)、右の欄だけスクロール */

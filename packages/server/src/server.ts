@@ -151,6 +151,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
           }),
           sizes: Object.entries(MAP_SIZES).map(([id, z]) => ({ id, name: z.name, widthM: z.widthM, heightM: z.heightM })),
           biomes: Object.entries(opts.biomes ?? {}).map(([id, b]) => ({ id, name: b.name, description: b.description })),
+          regions: (g?.regions ?? []).filter((r) => r.biome in (opts.biomes ?? {}) && r.era in (g?.eras ?? {})),
         }),
       );
       return;

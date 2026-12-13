@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 // オンライン対戦を画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-online.mjs [スクリーンショットの出力先]
 // 2つのブラウザで、片方が部屋を作り、もう片方が合言葉で入り、両者がターン終了して1ターン進む。片方が切断して戻る
+// GEN=1 なら、部屋を作る側は「戦場を作る」で地域(南ロシアの草原 1942年)の戦場を作り、「この戦場でオンライン対戦の部屋を作る」から作る
 import { mkdirSync } from "node:fs";
 const out = process.argv[2] ?? "test-results";
 mkdirSync(out, { recursive: true });
@@ -16,8 +17,16 @@ const open = async () => {
 const a = await open();
 const b = await open();
 
-await a.getByTestId("online-scenario").selectOption("test-symmetric");
-await a.getByTestId("online-side").selectOption("us");
+if (process.env.GEN) {
+  await a.getByTestId("online-generate").click();
+  await a.getByTestId("gen-region").selectOption("russia-1942");
+  await a.locator("canvas.map-thumb").waitFor({ timeout: 15000 });
+  await a.getByTestId("gen-online").click();
+  console.log("generated:", await a.getByTestId("online-scenario").inputValue());
+} else {
+  await a.getByTestId("online-scenario").selectOption("test-symmetric");
+  await a.getByTestId("online-side").selectOption("us");
+}
 await a.getByTestId("online-time").selectOption("180");
 await a.getByTestId("online-create").click();
 const code = (await a.getByTestId("room-code").innerText()).trim();

@@ -17,7 +17,7 @@ const TIME_LIMITS = [
  * 開始画面のオンライン対戦:部屋を作る(作戦・陣営・制限時間)、合言葉で入る、前に入った部屋に戻る。
  * 装備編成を使うなら、座る前に差し替えを選ぶ(自分の陣営の分だけ。相手の編成は霧の外で見えない)
  */
-export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios: ScenarioSummary[]; seed: string }) {
+export function OnlineSection({ game, scenarios, seed, onGenerate }: { game: Game; scenarios: ScenarioSummary[]; seed: string; onGenerate?: () => void }) {
   const [scenarioId, setScenarioId] = useState("");
   const [side, setSide] = useState("");
   const [timeLimit, setTimeLimit] = useState(0);
@@ -103,6 +103,15 @@ export function OnlineSection({ game, scenarios, seed }: { game: Game; scenarios
         同じネットワークの2〜4台で遊べます。部屋を作って合言葉を相手に伝え、人数が揃うと始まります。全員がターン終了を押すと、同時に解決します。
         指揮区分のある作戦では、1つの陣営を何人かで分けて受け持てます(2対2・4人で AI と戦う)。人のいない陣営と、受け持つ人のいない指揮区分は AI が動かします。
       </p>
+      {onGenerate && (
+        <p className="muted">
+          自動生成の戦場でも対戦できます:{" "}
+          <button onClick={onGenerate} data-testid="online-generate">
+            戦場を作る
+          </button>{" "}
+          で戦場を作り、「この戦場でオンライン対戦の部屋を作る」を押します。入る側は合言葉だけで入れます。
+        </p>
+      )}
       {desktop && <DesktopConnect />}
       {error && <p className="note">{error}</p>}
       <div className="online">
