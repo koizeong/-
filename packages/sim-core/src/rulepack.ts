@@ -663,6 +663,8 @@ export const MoraleRulesSchema = z
       .optional(),
     /** 潰走中の移動速度の倍率(統制を失い散り散りになるので足が鈍る) */
     routedSpeedMultiplier: z.number().positive(),
+    /** 潰走中の速さ(m/分)。書けば兵科・編制表・移動モードに関わらずこの徒歩の足で逃げる(地形・道路・地面・疲労は効く)。省けば routedSpeedMultiplier の倍率 */
+    routedSpeedMpm: z.number().positive().optional(),
     /** 撃たれておらず、携行備蓄があるときの士気の回復(1分あたり) */
     recoveryPerMin: z.number().min(0),
     /**

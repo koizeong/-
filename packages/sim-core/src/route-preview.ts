@@ -43,6 +43,15 @@ export function moveSpeedMps(u: Unit, toward: RoutePoint, ctx: SimContext): numb
     const zigzag = stanceOf(u, ctx.rules).naval?.speedMultiplier ?? 1;
     return base * mode * sea * formation * routed * zigzag * shipSpeedMultiplier(u, ctx) * floodingSpeedMultiplier(u, ctx) * commanderEffect(u, "speed", ctx);
   }
+  // 潰走中は兵科に関わらず同じ速さ(統制を失い、散り散りに徒歩の足で逃げる。ルールパックの morale.routedSpeedMpm)
+  const routedMpm = u.routed ? ctx.rules.morale.routedSpeedMpm : undefined;
+  if (routedMpm !== undefined) {
+    const footHere = terrainSpeed(ctx.terrain.terrainAt(u.pos), "foot", ctx);
+    const footGround = toward.onRoad ? ctx.rules.roadSpeedMultiplier : footHere > 0 ? footHere : 1;
+    const footSoil = groundSpeedMultiplier(ctx, "foot", !!toward.onRoad);
+    const footPinned = u.airPinnedSec ? (ctx.rules.airOps?.effects.pin?.speedMultiplier ?? 1) : 1;
+    return (routedMpm / 60) * footGround * footSoil * footPinned * crowdingSpeed(u, ctx) * fatigueSpeedMultiplier(u, ctx);
+  }
   const modeRatio = u.moveMode === "combat" ? ctx.rules.combatMoveSpeedRatio : 1;
   // 入れない地形(大河)の上にいるのは橋の上だけ:道路の速さ(行軍)か、ふつうの足(戦闘移動)で橋を降りる
   const here = terrainSpeed(ctx.terrain.terrainAt(u.pos), mobilityOf(u, ctx), ctx);

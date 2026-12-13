@@ -340,6 +340,7 @@
     },
     "routToFriendsNotes": "ユーザー判断 2026-12:潰走した部隊は散り散りに逃げず、8km の内の、自分より 300m 以上敵から遠い最寄りの味方の 500m 後ろまで下がる(行ける味方がいなければ敵から 3km 離れる)。距離は仮置き",
     "routedSpeedMultiplier": 0.6,
+    "routedSpeedMpm": 36,
     "recoveryPerMin": 0.002,
     "outOfStockRecoveryMultiplier": 0.3,
     "outOfStockRecoveryNotes": "ユーザー判断 2026-12:弾薬・燃料が尽きても士気は 0.3 倍でゆっくり戻る(潰走したまま補給が切れて固まらないように。仮置き)",
