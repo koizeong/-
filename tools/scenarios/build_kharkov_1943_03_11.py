@@ -23,7 +23,7 @@ from common import apply_names, formations, objective, Sketch, unit  # noqa: E40
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/scenarios/kharkov-1943-03-11.json"
 
-S = Sketch(origin=(49.93, 36.10), cols=80, rows=64)  # 20km × 16km
+S = Sketch(origin=(50.025, 36.24), cols=80, rows=64)  # 20km × 16km
 
 # 町の中の点(緯度, 経度)。ジェルジンスキー広場(今の自由広場)と南駅は町の記事の座標の概略。トラクター工場の位置は概略(TODO(要裏取り))
 PLACES = L(

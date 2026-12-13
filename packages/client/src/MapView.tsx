@@ -1434,6 +1434,33 @@ export function MapView({ game }: { game: Game }) {
       if (u) sector(u.pos, po.target, "#00838f", "斥候(報告待ち)", po.reachM);
     }
 
+    // 砲兵の射程(間接射撃の最大射程):選んでいる砲兵と、砲撃の地点を選んでいる砲兵
+    const artIds = new Set<string>();
+    if (!replaying && s.selected && info.artilleryRanges[s.selected]) artIds.add(s.selected);
+    if (!replaying && s.targeting?.kind === "fireMission") artIds.add(s.targeting.unitId);
+    for (const id of artIds) {
+      const u = view.own.find((x) => x.id === id);
+      const r = info.artilleryRanges[id];
+      if (!u || !r) continue;
+      const p = S(u.pos);
+      const rr = r * cam.scale;
+      g.save();
+      g.fillStyle = "#a3520010";
+      g.strokeStyle = "#a35200";
+      g.globalAlpha = 0.85;
+      g.lineWidth = 1.5;
+      g.setLineDash([8, 5]);
+      g.beginPath();
+      g.arc(p.x, p.y, rr, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = "#a35200";
+      g.font = "12px sans-serif";
+      g.fillText(`砲撃の射程 ${(r / 1000).toFixed(1)}km`, p.x + rr * 0.72 + 4, p.y + rr * 0.72);
+      g.restore();
+    }
+
     // 選んでいる部隊の阻止圏と射程(作戦フェイズ)
     const sel = !replaying && s.selected ? view.own.find((u) => u.id === s.selected) : undefined;
     if (sel) {
@@ -1449,7 +1476,7 @@ export function MapView({ game }: { game: Game }) {
         g.stroke();
         g.setLineDash([]);
         g.fillStyle = myColor;
-        g.fillText(`射程 ${(range / 1000).toFixed(1)}km`, p.x + range * cam.scale * 0.72, p.y - range * cam.scale * 0.72);
+        g.fillText(`${info.artilleryRanges[sel.id] ? "直射の射程" : "射程"} ${(range / 1000).toFixed(1)}km`, p.x + range * cam.scale * 0.72, p.y - range * cam.scale * 0.72);
         g.globalAlpha = 1;
       }
       if (sel.formation === "deployed" && !sel.routed && !isShip(sel) && !isAir(sel)) {

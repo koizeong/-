@@ -23,7 +23,7 @@ from common import apply_names, formations, objective, Sketch, unit  # noqa: E40
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/scenarios/korsun-1944-02-16.json"
 
-S = Sketch(origin=(49.18, 30.74), cols=128, rows=80)  # 32km × 20km
+S = Sketch(origin=(49.29, 30.915), cols=128, rows=80)  # 32km × 20km
 
 # 村(緯度, 経度)。ルイシャンカ・シェンデロフカは町の記事の座標の概略。ジュルジンツィ・ポチャピンツィ・コマロフカと239高地は概略(TODO(要裏取り))
 PLACES = L(

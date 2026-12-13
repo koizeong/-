@@ -24,7 +24,7 @@ from common import apply_names, formations, objective, Sketch, unit  # noqa: E40
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/scenarios/seelow-1945-04-16.json"
 
-S = Sketch(origin=(52.44, 14.25), cols=120, rows=80)  # 30km × 20km
+S = Sketch(origin=(52.535, 14.47), cols=120, rows=80)  # 30km × 20km
 
 # 村(緯度, 経度)。どれも町の記事の座標の概略(TODO(要裏取り):1945年の地図で確かめる)
 PLACES = L(
