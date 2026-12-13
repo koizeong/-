@@ -1229,7 +1229,57 @@ function convoyOrders(units: readonly OwnUnitView[], view: SideView, ctx: SimCon
     const heading = u.route.length > 0 && distance(u.route[u.route.length - 1]!, o) <= o.radiusM * 0.6;
     out.set(u.id, inside ? (u.route.length > 0 ? { unitId: u.id, waypoints: [] } : u.formation === "column" ? { unitId: u.id, deployAfterStop: true } : null) : heading ? null : { unitId: u.id, waypoints: [{ x: o.x, y: o.y }], moveMode: "march", deployAfterStop: true });
   }
+  // 脱出:限定的な勝利に欠かせない、全軍の大半(BREAKOUT_MIN_SHARE 以上)を出口へ送る条件(包囲からの脱出。コルスン)があれば、
+  // 出口の範囲の外の部隊はみな最寄りの出口へ向かう。敵が近ければ展開したまま進み、範囲の中の部隊は出口を守ってその場に留まる
+  for (const exits of breakoutExits(view.side, ctx)) {
+    const outside: { u: OwnUnitView; exit: (typeof exits)[number] }[] = [];
+    for (const u of units) {
+      if (out.has(u.id)) continue;
+      const near = exits.reduce((b, o) => (distance(u.pos, o) - o.radiusM < distance(u.pos, b) - b.radiusM ? o : b));
+      if (distance(u.pos, near) <= near.radiusM * 0.8) {
+        out.set(u.id, u.route.length > 0 ? { unitId: u.id, waypoints: [] } : u.formation === "column" ? { unitId: u.id, deployAfterStop: true } : null);
+        continue;
+      }
+      outside.push({ u, exit: near });
+    }
+    // 1本の道に詰まって縦隊のまま敵の線にぶつからないよう、出口へ向かう線に横並びに散らす(BREAKOUT_SPREAD_M おき)。
+    // 出口から BREAKOUT_DEPLOY_M の内(敵の線はその間にある)か、敵が近ければ展開したまま進む
+    const byExit = new Map<(typeof exits)[number], OwnUnitView[]>();
+    for (const { u, exit } of outside) byExit.set(exit, [...(byExit.get(exit) ?? []), u]);
+    for (const [exit, us] of byExit) {
+      const cx = us.reduce((s, u) => s + u.pos.x, 0) / us.length;
+      const cy = us.reduce((s, u) => s + u.pos.y, 0) / us.length;
+      const len = Math.hypot(exit.x - cx, exit.y - cy) || 1;
+      const side = { x: -(exit.y - cy) / len, y: (exit.x - cx) / len };
+      const lateral = (u: OwnUnitView) => (u.pos.x - cx) * side.x + (u.pos.y - cy) * side.y;
+      const ordered = [...us].sort((a, b) => lateral(a) - lateral(b));
+      ordered.forEach((u, i) => {
+        const off = (i - (ordered.length - 1) / 2) * BREAKOUT_SPREAD_M;
+        const dest = clampToMap({ x: exit.x + side.x * off, y: exit.y + side.y * off }, ctx);
+        const threatened = view.contacts.some((c) => !c.destroyed && distance(c.pos, u.pos) <= COMBAT_MOVE_WITHIN_M);
+        const mode = threatened || distance(u.pos, exit) <= BREAKOUT_DEPLOY_M ? "combat" : "march";
+        const heading = u.route.length > 0 && distance(u.route[u.route.length - 1]!, dest) <= 500;
+        out.set(u.id, heading && u.moveMode === mode ? null : { unitId: u.id, waypoints: [dest], moveMode: mode, deployAfterStop: true });
+      });
+    }
+  }
   return out;
+}
+
+/** 脱出とみなす出口の割合の下限(これより小さい突破の条件は、先鋒を通せばよいのでふだんの判断に任せる) */
+const BREAKOUT_MIN_SHARE = 0.4;
+/** 脱出の部隊を横に散らす間隔と、展開して進み始める出口からの距離(仮置き) */
+const BREAKOUT_SPREAD_M = 700;
+const BREAKOUT_DEPLOY_M = 9000;
+
+/** 脱出の条件の出口(条件ごとに)。限定的な勝利に欠かせない自陣営の exitShare の下限が BREAKOUT_MIN_SHARE 以上のもの */
+function breakoutExits(side: string, ctx: SimContext): { x: number; y: number; radiusM: number }[][] {
+  const v = ctx.scenario.victory[side];
+  if (!v) return [];
+  return v.conditions
+    .filter((c) => c.type === "exitShare" && (c.side === undefined || c.side === side) && (c.min ?? 0) >= BREAKOUT_MIN_SHARE && v.limited.requires.includes(c.id))
+    .map((c) => (c.type === "exitShare" ? c.objectives.map((id) => ctx.scenario.objectives.find((o) => o.id === id)).filter((o) => o !== undefined) : []))
+    .filter((l) => l.length > 0);
 }
 
 function artilleryOrder(u: OwnUnitView, a: Assessment, view: SideView, ctx: SimContext): UnitOrder | null {
