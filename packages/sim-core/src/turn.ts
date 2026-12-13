@@ -1,6 +1,7 @@
 import { advanceWires } from "./comms.js";
 import { updateSmoke } from "./blackpowder.js";
 import { updateCrowding } from "./crowding.js";
+import { updateAntiAirRoles } from "./antiair.js";
 import { addDisorder, disorderFromMove, markVolley, recoverDisorder, volleyLoaded, volleyStateAt } from "./linear.js";
 import { seededCommanders, unitCommander } from "./commanders.js";
 import { airBasePos, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
@@ -1847,6 +1848,8 @@ export function resolveTurn(
     }
     // 密集:動いた後の重なりを測り、居座った部隊に効かせる(crowding.ts)
     updateCrowding(units, ctx.stepSeconds, ctx);
+    // 高射砲の構え:近くに敵の陸の部隊が来れば地上を満の火力で撃つ(antiair.ts)
+    updateAntiAirRoles(units, ctx);
     react(tEnd, detect(tEnd));
     photograph(s, tEnd);
     scout(s, tEnd);

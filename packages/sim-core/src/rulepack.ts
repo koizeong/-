@@ -1802,6 +1802,27 @@ export const CommsRulesSchema = z.object({
   defaultRadio: z.boolean().default(false),
 });
 
+/**
+ * 防空の半径・庇護と、高射砲の対地戦闘(ユーザー判断 2026-12、docs/research/anti-aircraft.md。数値は仮置き)。
+ * radiusClasses:武器の対空の届く半径。1門あたりの対空の力が minPerGun 以上の最初の段(上から)。武器の antiAirRadiusM が先
+ * cover:半径の内の味方の部隊は、航空司令部の攻撃で受ける損害が 1 − maxReduction × (1 − e^(−F/saturation)) 倍(F = 覆う対空の力の合計。照準が乱れる)
+ * groundFire:兵科 branches の部隊(高射砲)は、ふだんは地上へ multiplier 倍の火力(防空を主に配置)。
+ *   敵の陸の部隊が fullWithinM の内に来れば満の火力で地上を撃ち、その間の対空は engagedAntiAirMultiplier 倍。
+ *   相手の陣営に飛べる航空戦力がなければ、満の火力で地上を撃つ(防空の仕事がない)
+ */
+const AntiAirRulesSchema = z.object({
+  radiusClasses: z.array(z.object({ minPerGun: z.number().min(0), radiusM: z.number().positive() })).min(1),
+  cover: z.object({ maxReduction: z.number().min(0).max(1), saturation: z.number().positive() }).optional(),
+  groundFire: z
+    .object({
+      branches: z.array(z.string()).min(1),
+      multiplier: z.number().min(0).max(1),
+      fullWithinM: z.number().min(0),
+      engagedAntiAirMultiplier: z.number().min(0).max(1).default(1),
+    })
+    .optional(),
+});
+
 export const RulePackSchema = z
   .object({
     id: z.string().min(1),
@@ -1878,6 +1899,8 @@ export const RulePackSchema = z
     air: AirRulesSchema,
     /** 空の作り直し(航空司令部・飛行隊・要請・盤上の飛行。docs/air-design.md)。省略はシナリオの airForces を使えない */
     airOps: AirOpsRulesSchema.optional(),
+    /** 防空の半径・庇護と、高射砲の対地戦闘(ユーザー判断 2026-12、docs/research/anti-aircraft.md)。省略は前の決まり */
+    antiAir: AntiAirRulesSchema.optional(),
     patrol: PatrolRulesSchema,
     /** 工兵の作業と障害物(地雷原・鉄条網・対戦車壕。docs/research/engineers.md)。省略は工兵の司令部コマンドを使えない */
     engineering: EngineeringRulesSchema.optional(),

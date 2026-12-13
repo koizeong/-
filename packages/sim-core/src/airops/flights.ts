@@ -1,4 +1,4 @@
-import { antiAirOf } from "../air.js";
+import { airCoverMultiplier, antiAirAt } from "../antiair.js";
 import { crowdingIndirectDamageTaken } from "../crowding.js";
 import { armorNow, armoredDamageFraction } from "../armor.js";
 import { formationDamageTaken, moraleStateDamageTaken, type FireResult } from "../combat.js";
@@ -488,7 +488,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     }
     if (t - f.strikeFromSec >= r.strikeMinutes * 60) continue;
     // 対空砲:攻撃している間、まわりの敵の対空の力に撃たれる
-    const flakSum = units.filter((u) => u.side !== f.side && u.strength > 0 && distance(u.pos, f.station) <= r.flakRadiusM).reduce((s, u) => s + antiAirOf(u, ctx), 0);
+    // 武器ごとの届く半径の内の分だけ(ルールパックの antiAir。なければ flakRadiusM の内の全部)
+    const flakSum = units.filter((u) => u.side !== f.side && u.strength > 0).reduce((s, u) => s + antiAirAt(u, f.station, ctx, r.flakRadiusM), 0);
     const flak = saturatedFlak(flakSum, r.flakSaturation);
     if (flak > 0) {
       const l = (flak * r.flakScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe);
@@ -594,7 +595,9 @@ function flightStrike(f: Flight, toe: Toe, units: readonly Unit[], ctx: SimConte
       moraleStateDamageTaken(t, ctx) *
       crowdingIndirectDamageTaken(t, ctx);
     const fx = ctx.rules.airOps!.effects;
-    const points = f.aircraft * fp * skill * covered * minutes * c.damageScale * fx.strikeScale * taken * rng.spread(c.damageSpread);
+    // 庇護:目標の陣営の対空の届く範囲の内では照準が乱れる(antiair.ts)
+    const cover = airCoverMultiplier(t, units, ctx, r.flakRadiusM);
+    const points = f.aircraft * fp * skill * covered * minutes * c.damageScale * fx.strikeScale * taken * cover * rng.spread(c.damageSpread);
     const frac = armoredDamageFraction(t, ctx, soft / fp, armored / fp);
     out.push({
       attackerId: `air:${f.side}`,

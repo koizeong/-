@@ -25,6 +25,11 @@ export interface Unit {
   obstacleHaltSec?: number;
   /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */
   crowding?: { sec: number; overlap: number };
+  /**
+   * 高射砲の構え(ルールパックの antiAir.groundFire。antiair.ts の updateAntiAirRoles):air = 防空が主(地上への火力が落ちる)、
+   * ground = 近くの敵の陸の部隊を撃つ(対空が落ちる)、free = 相手に飛べる航空戦力がない(どちらも満)。省略は前の決まり
+   */
+  aaRole?: "air" | "ground" | "free";
   /** 工兵資材の残り(0〜1。省略は満タン)。上限は工兵の人員 × ルールパックの engineering.storesPerEngineerT */
   engineerStores?: number;
 

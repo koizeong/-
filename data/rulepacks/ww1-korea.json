@@ -700,6 +700,15 @@
       "detectChance": 0.85
     }
   },
+  "antiAir": {
+    "radiusClasses": [
+      { "minPerGun": 0.9, "radiusM": 5000 },
+      { "minPerGun": 0.1, "radiusM": 2000 },
+      { "minPerGun": 0, "radiusM": 800 }
+    ],
+    "cover": { "maxReduction": 0.3, "saturation": 5 },
+    "groundFire": { "branches": ["anti_aircraft"], "multiplier": 0.4, "fullWithinM": 1500, "engagedAntiAirMultiplier": 0.5 }
+  },
   "patrol": {
     "perDay": 6,
     "maxRangeM": 6000,

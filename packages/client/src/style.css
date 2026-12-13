@@ -845,3 +845,12 @@ button .tuning-tag, a.button .tuning-tag { margin-left: 8px; }
 .opmap .stage-fx { animation: stage-fx-blink 0.9s ease-in-out 4; }
 @keyframes stage-fx-blink { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .opmap .sortie-line, .opmap .stage-fx { animation: none; } }
+/* 史実の損害との比べ(ユーザー判断 2026-12) */
+.history-losses { margin-top: 10px; }
+.history-losses h4 { margin: 6px 0 4px; font-size: 14px; }
+.history-losses .loss-bar { display: block; height: 5px; margin-top: 2px; margin-left: auto; border-radius: 1px; }
+.history-losses .loss-bar.hist { background: transparent; border: 1px solid; height: 3px; }
+.history-losses td.better { color: #2d6a2d; font-weight: 700; }
+.history-losses td.worse { color: var(--stamp); font-weight: 700; }
+.history-losses .small { font-size: 11px; }
+.history-losses .versus-losses { font-size: 13px; line-height: 1.7; }

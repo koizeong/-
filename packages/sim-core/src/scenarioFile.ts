@@ -82,7 +82,18 @@ export const ScenarioFileSchema = z.object({
    * このシナリオの勝利条件に当てはめた勝ち方の段階、summary は短い説明
    */
   historicalOutcome: z
-    .object({ winner: z.string().min(1).nullable(), level: z.enum(["decisive", "limited", "draw"]), summary: z.string().min(1) })
+    .object({
+      winner: z.string().min(1).nullable(),
+      level: z.enum(["decisive", "limited", "draw"]),
+      summary: z.string().min(1),
+      /**
+       * 史実の損害(ユーザー判断 2026-12。戦闘詳報で、この戦闘の損耗と比べる)。陣営ごとに、戦いに加わった戦力のうち失った割合 share
+       * (戦死・負傷・捕虜、艦は沈没・大破の割合など。ゲームの損耗=失った戦力の割合と比べられるもの)と、資料の数の書き方 text
+       */
+      losses: z.record(z.string(), z.object({ share: z.number().min(0).max(1), text: z.string().min(1) })).optional(),
+      /** 損害の数の出典と、比べるときの注意(数え方の違いなど) */
+      lossNote: z.string().optional(),
+    })
     .optional(),
   packs: z.object({
     rules: z.string(),
@@ -337,6 +348,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
   Object.keys(def.rules.preRegistered).forEach((side) => checkSide(`rules.preRegistered.${side}`, side));
   def.depots.forEach((d, i) => checkSide(`depots.${i}.side`, d.side));
   if (def.historicalOutcome?.winner) checkSide("historicalOutcome.winner", def.historicalOutcome.winner);
+  for (const side of Object.keys(def.historicalOutcome?.losses ?? {})) checkSide("historicalOutcome.losses", side);
   // 上級部隊:陣営・上の上級部隊・隷下の部隊の参照
   {
     const unitSide = new Map([...def.units.map((u) => [u.id, u.side] as const), ...def.rules.reinforcements.map((r) => [r.id, r.side] as const), ...def.rules.airborne.map((r) => [r.id, r.side] as const)]);

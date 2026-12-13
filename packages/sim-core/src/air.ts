@@ -1,4 +1,5 @@
 import { armorNow, armoredDamageFraction } from "./armor.js";
+import { antiAirAt } from "./antiair.js";
 import { crowdingIndirectDamageTaken } from "./crowding.js";
 import { formationDamageTaken, moraleStateDamageTaken, type FireResult } from "./combat.js";
 import type { SimContext } from "./context.js";
@@ -119,7 +120,8 @@ export function antiAirOf(u: Unit, ctx: SimContext): number {
 /** 地点のまわり(flak.radiusM 以内)の、side の敵の対空の力の合計 */
 export function flakPoints(side: string, at: Vec2, units: readonly Unit[], ctx: SimContext): number {
   const r = ctx.rules.air.flak.radiusM;
-  return units.filter((u) => u.side !== side && u.strength > 0 && distance(u.pos, at) <= r).reduce((s, u) => s + antiAirOf(u, ctx), 0);
+  // 武器ごとの届く半径の内の分だけ(ルールパックの antiAir。なければ flak.radiusM の内の全部)
+  return units.filter((u) => u.side !== side && u.strength > 0).reduce((s, u) => s + antiAirAt(u, at, ctx, r), 0);
 }
 
 /** 対空砲の結果:失う編隊の数と、効果の倍率 */

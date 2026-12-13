@@ -1463,6 +1463,33 @@ export function MapView({ game }: { game: Game }) {
       g.restore();
     }
 
+    // 防空の半径:選んでいる部隊が対空の部隊なら、その輪と構え(防空が主・地上を撃っている・相手に空がない)
+    {
+      const id = !replaying ? s.selected : undefined;
+      const u = id ? view.own.find((x) => x.id === id) : undefined;
+      const r = id ? info.antiAirRanges?.[id] : undefined;
+      if (u && r) {
+        const p = S(u.pos);
+        const rr = r * cam.scale;
+        g.save();
+        g.fillStyle = "#1e88e510";
+        g.strokeStyle = "#1e88e5";
+        g.globalAlpha = 0.85;
+        g.lineWidth = 1.5;
+        g.setLineDash([2, 4]);
+        g.beginPath();
+        g.arc(p.x, p.y, rr, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = "#1565c0";
+        g.font = "12px sans-serif";
+        const role = u.aaRole === "ground" ? "・地上の敵を撃っている" : u.aaRole === "free" ? "・相手に空なし" : u.aaRole === "air" ? "・防空が主" : "";
+        g.fillText(`防空の半径 ${(r / 1000).toFixed(1)}km${role}`, p.x - rr * 0.72, p.y - rr * 0.72 - 4);
+        g.restore();
+      }
+    }
+
     // 選んでいる部隊の阻止圏と射程(作戦フェイズ)
     const sel = !replaying && s.selected ? view.own.find((u) => u.id === s.selected) : undefined;
     if (sel) {

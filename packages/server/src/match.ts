@@ -28,6 +28,7 @@ import {
   resolveTurn,
   toeDirectMaxRange,
   toeIndirectMaxRange,
+  antiAirReachOf,
   toeIndirectAmmoPerMin,
   toeShellCapacityT,
   trainsFactors,
@@ -264,6 +265,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
   const air = ctx.scenario.air[side];
   const artilleryRanges: Record<string, number> = {};
   const directRanges: Record<string, number> = {};
+  const antiAirRanges: Record<string, number> = {};
   const shells: NonNullable<ScenarioInfo["shells"]> = {};
   // 盤上の部隊に加えて、後から来る増援と、マップの外で待つ空挺部隊も(降りた・着いた後に砲撃の要請や射程の表示に使う)
   const toeOf = new Map<string, string>();
@@ -275,6 +277,11 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     if (r > 0) artilleryRanges[u.id] = r;
     const dr = toeDirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons);
     if (dr > 0) directRanges[u.id] = dr;
+    // 防空の半径(高射砲・機関砲を持つ部隊だけ。歩兵の機関銃は数えない。ルールパックの antiAir がなければ出さない)
+    if (rules.antiAir) {
+      const ar = antiAirReachOf(u, ctx, rules.airOps?.flight.flakRadiusM ?? rules.air.flak.radiusM, 0.1);
+      if (ar > 0) antiAirRanges[u.id] = ar;
+    }
     // 砲弾の目安(部隊の欄・司令部の欄に「1門あたり何発・あと何時間撃てるか・1日に戻る量」を出す)
     const sh = rules.supply.shells;
     const t = ctx.toes.toes[u.toe]!;
@@ -422,6 +429,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     },
     patrolsPerDay: rules.patrol.perDay,
     artilleryRanges,
+    ...(Object.keys(antiAirRanges).length ? { antiAirRanges } : {}),
     ...(rules.supply.shells ? { shellsSeparate: true, shells } : {}),
     fireBlockedUnderFire: rules.combat.counterBattery?.blockWhenUnderFire ?? false,
     ...(rules.combat.observation && rules.combat.observedFireDelayMinutes !== undefined ? { fireSameTurn: true } : {}),

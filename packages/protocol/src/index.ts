@@ -150,7 +150,7 @@ export interface ScenarioInfo {
   /** 1日目の日付(YYYY-MM-DD。表示用。なければ日付を出さない) */
   startDate?: string;
   /** 史実の結末(結果の画面で比べる)。史実のないシナリオ(演習)にはない */
-  historicalOutcome?: { winner: string | null; level: "decisive" | "limited" | "draw"; summary: string };
+  historicalOutcome?: { winner: string | null; level: "decisive" | "limited" | "draw"; summary: string; losses?: Record<string, { share: number; text: string }> | undefined; lossNote?: string | undefined };
   turnSeconds: number;
   startHour: number;
   weatherNames: Record<string, string>;
@@ -184,6 +184,8 @@ export interface ScenarioInfo {
   patrolsPerDay: number;
   /** 自陣営の砲兵部隊の間接射撃の射程(m)。部隊ID → 射程 */
   artilleryRanges: Record<string, number>;
+  /** 自陣営の防空の部隊の対空の届く半径(m)。部隊ID → 半径(ルールパックの antiAir があるときだけ) */
+  antiAirRanges?: Record<string, number>;
   /** 砲弾を弾薬と分ける時代か(ルールパックの supply.shells)。部隊の欄に砲弾のゲージを出す */
   shellsSeparate?: boolean;
   /**

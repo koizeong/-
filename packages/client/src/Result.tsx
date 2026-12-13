@@ -7,6 +7,7 @@ import { downloadOnlineRecord, downloadRecord } from "./saves.js";
 import { conditionText } from "./victory.js";
 import { unitLabel } from "./names.js";
 import { DebriefSection } from "./Debrief.js";
+import { HistoryLosses } from "./historyLosses.js";
 
 const LEVEL: Record<string, string> = { decisive: "決定的勝利", limited: "限定的勝利", draw: "引き分け" };
 const pct = (v: number) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
@@ -83,6 +84,18 @@ export function ResultScreen({ game }: { game: Game }) {
             <p className={`versus ${myRank > histRank! ? "better" : myRank < histRank! ? "worse" : "same"}`} data-testid="versus-history">
               {versus}
             </p>
+            {h.losses && (
+              <HistoryLosses
+                sides={info.sides.map((x, i) => ({ id: x.id, name: x.name, color: SIDE_COLORS[i] ?? "#333" }))}
+                me={me}
+                losses={h.losses}
+                game={Object.fromEntries(info.sides.map((x) => [x.id, r.perSide[x.id]?.ownLoss]))}
+                note={h.lossNote}
+                myRank={myRank}
+                histRank={histRank!}
+                lopsided={h.level === "decisive"}
+              />
+            )}
           </section>
         )}
 

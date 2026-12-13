@@ -1,6 +1,7 @@
 import { screenDamageMultiplier, smokeFireMultiplier } from "./blackpowder.js";
 import { commanderEffect, commandersOf } from "./commanders.js";
 import { crowdingFirepower, crowdingIndirectDamageTaken } from "./crowding.js";
+import { antiAirGroundFireMultiplier } from "./antiair.js";
 import { isAirGroup } from "./air-groups.js";
 import type { Weapon } from "./weapon.js";
 import type { Toe } from "./toe.js";
@@ -115,6 +116,7 @@ export function firepowerFactors(a: Unit, ctx: SimContext): Factor[] {
   push(out, "commander", commanderLabel(a, ctx), commanderEffect(a, "firepower", ctx));
   push(out, "disorder", `隊形の乱れ ${pct(disorderOf(a))}`, disorderFirepowerMultiplier(a, ctx));
   push(out, "crowding", "密集(味方が射線をふさぐ)", crowdingFirepower(a, ctx));
+  push(out, "antiAirRole", "防空の配置(地上は控えめに撃つ)", antiAirGroundFireMultiplier(a, ctx));
   return out;
 }
 
