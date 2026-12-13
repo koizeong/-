@@ -898,7 +898,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     packs: { rules: rulesId, branches: branchesId, weapons: era.weapons, toe: era.toe },
     sides: era.sides.map((s) => ({ id: s.id, name: s.name })),
     time: { turnSeconds: 3600, stepSeconds: 60, startHour },
-    map: map.map,
+    map: biome.look ? { ...map.map, look: biome.look } : map.map,
     roads: map.roads,
     rules: {
       maxTurns: turns,

@@ -4,6 +4,7 @@
   "biomes": {
     "western-farmland": {
       "name": "西欧の農村",
+      "look": "farmland",
       "description": "畑と生け垣の間に村が点在し、小さな川が流れる。森は小さな塊",
       "terrain": { "open": "plain", "wood": "forest", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river" },
       "wood": 0.18,
@@ -19,6 +20,7 @@
     },
     "ardennes-winter": {
       "name": "冬のアルデンヌ",
+      "look": "farmland",
       "description": "深い森と起伏。道路は谷の村を結び、森を抜ける道は少ない",
       "terrain": { "open": "plain", "wood": "forest", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river" },
       "wood": 0.45,
@@ -35,6 +37,7 @@
     },
     "steppe": {
       "name": "ステップ",
+      "look": "steppe",
       "description": "開けた草原と麦畑。見通しがよく、機甲が走りやすい。窪地の林と村が少しある",
       "terrain": { "open": "plain", "wood": "forest", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river" },
       "wood": 0.06,
@@ -50,6 +53,7 @@
     },
     "jungle": {
       "name": "ジャングル",
+      "look": "tropical",
       "description": "密林とゴム園。道は少なく、車両は道路を外れるとほとんど進めない",
       "terrain": { "open": "plain", "wood": "jungle", "wood2": "plantation", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river" },
       "wood": 0.5,
@@ -65,7 +69,7 @@
       "roadCapacity": { "main": 120, "minor": 60 },
       "townNames": ["カンポン・バル", "スンガイ・ブシ", "ブキ・ティンギ", "タンジュン・マラン", "パシル・パンジャン", "ラワン"]
     },
-    "desert": {"name": "北アフリカの砂漠", "description": "固い砂礫の平らな荒れ地に、低い尾根と涸れ谷。森も川もなく、町はまばら。機甲がどこでも走れる(柔らかい砂の海は表さない)", "terrain": {"open": "plain", "wood": "plain", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river"}, "wood": 0, "hill": 0.07, "peak": 0, "noiseScaleM": 5000, "rivers": [0, 0], "bigRiverChance": 0, "townsPer100km2": [0.5, 1], "townCells": [1, 2], "extraRoads": 0.05, "roadCapacity": {"main": 120, "minor": 60}, "townNames": ["ビル・エル・ガビ", "シディ・オマル", "エル・アデム", "ビル・ハケイム", "アラム・ハルファ", "ガザラ", "シディ・レゼグ", "ビル・テンゲデル"]},
-    "mountains": {"name": "山岳", "description": "険しい山と深い谷。道は谷底の町を結ぶ1〜2本で、尾根は歩兵でもやっと越えられる。峻険な高地は通れない", "terrain": {"open": "plain", "wood": "forest", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river"}, "wood": 0.3, "hill": 0.35, "peak": 0.06, "noiseScaleM": 2500, "rivers": [1, 1], "bigRiverChance": 0, "townsPer100km2": [1.5, 3], "townCells": [1, 2], "extraRoads": 0.1, "roadCapacity": {"main": 100, "minor": 50}, "townNames": ["モンテ・ルンゴ", "カステル・ヌオーヴォ", "サン・ピエトロ", "ヴァッレ・アルタ", "ロッカ・ディ・セーラ", "フィエルダール", "ブレッケ", "ストルリア"]}
+    "desert": {"name": "北アフリカの砂漠", "look": "desert", "description": "固い砂礫の平らな荒れ地に、低い尾根と涸れ谷。森も川もなく、町はまばら。機甲がどこでも走れる(柔らかい砂の海は表さない)", "terrain": {"open": "plain", "wood": "plain", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river"}, "wood": 0, "hill": 0.07, "peak": 0, "noiseScaleM": 5000, "rivers": [0, 0], "bigRiverChance": 0, "townsPer100km2": [0.5, 1], "townCells": [1, 2], "extraRoads": 0.05, "roadCapacity": {"main": 120, "minor": 60}, "townNames": ["ビル・エル・ガビ", "シディ・オマル", "エル・アデム", "ビル・ハケイム", "アラム・ハルファ", "ガザラ", "シディ・レゼグ", "ビル・テンゲデル"]},
+    "mountains": {"name": "山岳", "look": "mountain", "description": "険しい山と深い谷。道は谷底の町を結ぶ1〜2本で、尾根は歩兵でもやっと越えられる。峻険な高地は通れない", "terrain": {"open": "plain", "wood": "forest", "town": "town", "hill": "hill", "peak": "impassable_high", "river": "river", "bigRiver": "large_river"}, "wood": 0.3, "hill": 0.35, "peak": 0.06, "noiseScaleM": 2500, "rivers": [1, 1], "bigRiverChance": 0, "townsPer100km2": [1.5, 3], "townCells": [1, 2], "extraRoads": 0.1, "roadCapacity": {"main": 100, "minor": 50}, "townNames": ["モンテ・ルンゴ", "カステル・ヌオーヴォ", "サン・ピエトロ", "ヴァッレ・アルタ", "ロッカ・ディ・セーラ", "フィエルダール", "ブレッケ", "ストルリア"]}
   }
 }

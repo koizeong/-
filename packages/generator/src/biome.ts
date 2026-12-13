@@ -7,6 +7,8 @@ import { z } from "zod";
 export const BiomeSchema = z.object({
   name: z.string().min(1),
   description: z.string().optional(),
+  /** 地図の絵の平地の見た目(表示だけ。地図の look) */
+  look: z.string().optional(),
   terrain: z.object({
     open: z.string(),
     wood: z.string(),

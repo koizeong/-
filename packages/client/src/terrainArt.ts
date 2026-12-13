@@ -37,12 +37,66 @@ function shade(hex: string, f: number): string {
   return `rgb(${ch((n >> 16) & 255)},${ch((n >> 8) & 255)},${ch(n & 255)})`;
 }
 
+/** 平地の見た目(地図の look)。畑の区画・草原・砂漠・水田・南方の草地・山の草地 */
+export type MapLook = "farmland" | "steppe" | "desert" | "paddy" | "tropical" | "mountain";
+const LOOKS: readonly MapLook[] = ["farmland", "steppe", "desert", "paddy", "tropical", "mountain"];
+/** 平地の地の色 */
+const PLAIN_BASE: Record<MapLook, string> = { farmland: "#e3e7c9", steppe: "#dcd8a2", desert: "#e8d5a6", paddy: "#cfe0ae", tropical: "#d3dca2", mountain: "#d6d4b0" };
+/** 平地の地の色のゆらぎの相手(大きな斑でなめらかに混ぜる:麦畑と草原・砂と砂礫・草と灌木・草と岩) */
+const PLAIN_ALT: Partial<Record<MapLook, string>> = { steppe: "#c9cf92", desert: "#d6bd8a", tropical: "#bfd08e", mountain: "#c4c2a6" };
+
+function mixHex(a: string, b: string, t: number): string {
+  const p = parseInt(a.slice(1, 7), 16);
+  const q = parseInt(b.slice(1, 7), 16);
+  const ch = (sh: number) => Math.round(((p >> sh) & 255) * (1 - t) + ((q >> sh) & 255) * t);
+  return `#${((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, "0")}`;
+}
+
+/**
+ * 同梱の作戦の平地の見た目(史実の土地柄。地図に look を書いた作戦・自動生成はそちらが先)。
+ * 書いていない作戦は西欧の畑(farmland)
+ */
+const SCENARIO_LOOKS: Record<string, MapLook> = {
+  "gazala-1942-05-27": "desert",
+  "sidi-rezegh-1941-11-21": "desert",
+  "kasserine-1943-02-19": "desert",
+  "kasserine-1943-02-20": "desert",
+  "dubno-1941-06-26": "steppe",
+  "kharkov-1943-03-11": "steppe",
+  "korsun-1944-02-16": "steppe",
+  "kursk-south-1943-07-05": "steppe",
+  "ponyri-1943-07-07": "steppe",
+  "prokhorovka-1943-07-12": "steppe",
+  "nomonhan-1939-07-03": "steppe",
+  "chipyong-ni-1951-02-13": "paddy",
+  "chongchon-1950-11-25": "paddy",
+  "imjin-1951-04-22": "paddy",
+  "inchon-1950-09-15": "paddy",
+  "slim-river-1942-01-07": "paddy",
+  "edson-ridge-1942-09-12": "tropical",
+  "peleliu-1944-09-15": "tropical",
+  "iwo-jima-1945-02-19": "tropical",
+  "iwo-suribachi-1945-02-19": "tropical",
+  "bataan-1942-04-03": "tropical",
+  "tarawa-1943-11-20": "tropical",
+  "kohima-1944-04-17": "mountain",
+};
+
+export function mapLook(scenarioId: string, look?: string): MapLook {
+  if (look && (LOOKS as readonly string[]).includes(look)) return look as MapLook;
+  return SCENARIO_LOOKS[scenarioId] ?? "farmland";
+}
+
+const WATER = new Set(["river", "large_river", "sea", "open_ocean"]);
+const SEA = new Set(["sea", "open_ocean"]);
+const HIGH = new Set(["hill", "fortified_slope", "impassable_high", "cave"]);
+
 /** 1セルのピクセル数:地図の長い辺が maxPx を超えないように(大地図 240×200 では 16) */
 export function artCellPx(cols: number, rows: number, maxPx = 4096): number {
   return Math.max(4, Math.min(32, Math.floor(maxPx / Math.max(cols, rows))));
 }
 
-export function terrainArtImage(rows: string[], legend: Record<string, string>, cellSizeM: number): HTMLCanvasElement {
+export function terrainArtImage(rows: string[], legend: Record<string, string>, cellSizeM: number, look: MapLook = "farmland"): HTMLCanvasElement {
   const h = rows.length;
   const grid = rows.map((r) => [...r].map((ch) => legend[ch] ?? ""));
   const w = grid[0]?.length ?? 0;
@@ -62,12 +116,17 @@ export function terrainArtImage(rows: string[], legend: Record<string, string>, 
   for (let r = 0; r < h; r++)
     for (let col = 0; col < w; col++) {
       const t = grid[r]![col]!;
-      const base = TERRAIN_COLORS[t] ?? "#dddddd";
+      const reef = t === "tidal_flat" && look === "tropical";
+      const base = t === "plain" ? PLAIN_BASE[look] : t === "trench" ? "#c2ad7c" : reef ? "#7fbfba" : (TERRAIN_COLORS[t] ?? "#dddddd");
+      const alt = t === "plain" ? PLAIN_ALT[look] : undefined;
       const sub = px >= 8 ? 4 : 1;
       const q = px / sub;
       for (let i = 0; i < sub; i++)
         for (let j = 0; j < sub; j++) {
-          g.fillStyle = shade(base, (smooth(col + (i + 0.5) / sub, r + (j + 0.5) / sub, 3, 1) - 0.5) * 0.12);
+          const sx = col + (i + 0.5) / sub;
+          const sy = r + (j + 0.5) / sub;
+          const b = alt ? mixHex(base, alt, Math.min(1, Math.max(0, (smooth(sx, sy, 6, 13) - 0.3) * 2.5))) : base;
+          g.fillStyle = shade(b, (smooth(sx, sy, 3, 1) - 0.5) * 0.12);
           g.fillRect(col * px + i * q, r * px + j * q, Math.ceil(q), Math.ceil(q));
         }
     }
@@ -78,7 +137,9 @@ export function terrainArtImage(rows: string[], legend: Record<string, string>, 
       const t = grid[r]![col]!;
       const x0 = col * px;
       const y0 = r * px;
-      if (t === "plain") {
+      if (t === "plain" && look !== "farmland") {
+        plainDeco(g, look, r, col, x0, y0, px);
+      } else if (t === "plain") {
         // 畑は 2×2 セル(または 1 セル)の区画ごとに色と畝の向き
         const bx = Math.floor(col / 2);
         const by = Math.floor(r / 2);
@@ -112,14 +173,14 @@ export function terrainArtImage(rows: string[], legend: Record<string, string>, 
           g.stroke();
         }
       }
-      if (t === "river" || t === "large_river" || t === "sea") {
+      if (WATER.has(t)) {
         // 岸に近い所は明るく、波の印
-        const shore = [at(r - 1, col), at(r + 1, col), at(r, col - 1), at(r, col + 1)].some((n) => n !== undefined && n !== "river" && n !== "large_river" && n !== "sea");
+        const shore = [at(r - 1, col), at(r + 1, col), at(r, col - 1), at(r, col + 1)].some((n) => n !== undefined && !WATER.has(n));
         if (shore) {
           g.fillStyle = "rgba(255,255,255,0.12)";
           g.fillRect(x0, y0, px, px);
         }
-        if (px >= 8 && h01(r, col, 3) < (t === "sea" ? 0.5 : 0.3)) {
+        if (px >= 8 && h01(r, col, 3) < (SEA.has(t) ? 0.5 : 0.3)) {
           g.strokeStyle = "rgba(255,255,255,0.45)";
           g.lineWidth = Math.max(1, px / 14);
           const cx = x0 + px * (0.25 + h01(r, col, 4) * 0.5);
@@ -198,24 +259,9 @@ export function terrainArtImage(rows: string[], legend: Record<string, string>, 
       }
     }
 
-  // 4. 塹壕線:ジグザグ
-  for (let r = 0; r < h; r++)
-    for (let col = 0; col < w; col++) {
-      if (grid[r]![col] !== "trench") continue;
-      const x0 = col * px;
-      const y0 = r * px;
-      g.strokeStyle = "rgba(60,40,20,0.8)";
-      g.lineWidth = Math.max(1, px / 10);
-      g.beginPath();
-      const z = 4;
-      for (let k = 0; k <= z; k++) {
-        const x = x0 + (k / z) * px;
-        const y = y0 + px * (k % 2 === 0 ? 0.35 : 0.65);
-        if (k === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      }
-      g.stroke();
-    }
+  // 4. 無人地帯(砲弾穴の地帯)と塹壕線
+  noMansLand(g, grid, px);
+  trenches(g, grid, px);
 
   // 5. 町:道で区切った街区と家(屋根の色)。地上 約25m の家を、入るだけ
   {
@@ -307,5 +353,343 @@ export function terrainArtImage(rows: string[], legend: Record<string, string>, 
         tree(cx, cy, rad * (0.8 + tone * 0.45), base);
       }
     }
+
+  // 7. 海岸:海・礁に面した陸は砂浜、高地なら崖、町なら岸壁。海の側に寄せ波(木の冠の上に描いて縁をそろえる)
+  coast(g, grid, px);
   return c;
+}
+
+/** 平地の飾り(西欧の畑のほか) */
+function plainDeco(g: CanvasRenderingContext2D, look: MapLook, r: number, col: number, x0: number, y0: number, px: number): void {
+  if (look === "steppe") {
+    // 大きな麦畑と草原(4×4 セルの区画)。生け垣はない
+    if (px >= 8) {
+      g.strokeStyle = "rgba(120,125,70,0.35)";
+      g.lineWidth = 1;
+      g.beginPath();
+      const n = 3;
+      for (let k = 0; k < n; k++) {
+        const cx = x0 + h01(r, col, 400 + k) * px;
+        const cy = y0 + h01(r, col, 410 + k) * px;
+        const s = px * 0.07;
+        g.moveTo(cx - s, cy + s);
+        g.lineTo(cx, cy - s);
+        g.lineTo(cx + s, cy + s);
+      }
+      g.stroke();
+    }
+    return;
+  }
+  if (look === "desert") {
+    // 砂礫の濃淡と、風の向きにそろった砂の波紋、まばらな灌木と小石
+    if (px >= 8) {
+      // 砂の波紋は砂の溜まった所(大きな斑)にだけ
+      if (smooth(col, r, 6, 31) > 0.55) {
+        g.strokeStyle = "rgba(170,130,80,0.28)";
+        g.lineWidth = 1;
+        g.beginPath();
+        for (let k = 0; k < 2; k++) {
+          const y = y0 + px * (0.3 + k * 0.4) + (h01(r, col, 420 + k) - 0.5) * px * 0.15;
+          const x = x0 + h01(r, col, 425 + k) * px * 0.3;
+          g.moveTo(x, y);
+          g.quadraticCurveTo(x + px * 0.4, y - px * 0.12, x + px * 0.8, y);
+        }
+        g.stroke();
+      }
+      if (h01(r, col, 430) < 0.45) {
+        g.fillStyle = "rgba(110,100,60,0.6)";
+        g.beginPath();
+        g.arc(x0 + h01(r, col, 431) * px, y0 + h01(r, col, 432) * px, Math.max(1, px * 0.05), 0, Math.PI * 2);
+        g.fill();
+      }
+      g.fillStyle = "rgba(120,100,80,0.45)";
+      for (let k = 0; k < 2; k++) g.fillRect(x0 + h01(r, col, 440 + k) * px, y0 + h01(r, col, 450 + k) * px, Math.max(1, px / 16), Math.max(1, px / 16));
+    }
+    return;
+  }
+  if (look === "paddy") {
+    // 水田:畦で区切った小さな田、水を張った田は青みがかる
+    const n = px >= 12 ? (h01(col, r, 465) < 0.5 ? 2 : 3) : 2;
+    const q = px / n;
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) {
+        const v = h01(col * 3 + i, r * 3 + j, 460);
+        g.fillStyle = v < 0.35 ? "rgba(120,170,185,0.18)" : v < 0.7 ? "rgba(120,160,80,0.1)" : "rgba(200,190,120,0.1)";
+        g.fillRect(x0 + i * q, y0 + j * q, q, q);
+      }
+    if (px >= 8) {
+      g.strokeStyle = "rgba(245,240,205,0.5)";
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let k = 0; k <= n; k++) {
+        g.moveTo(x0 + k * q, y0);
+        g.lineTo(x0 + k * q, y0 + px);
+        g.moveTo(x0, y0 + k * q);
+        g.lineTo(x0 + px, y0 + k * q);
+      }
+      g.stroke();
+    }
+    return;
+  }
+  if (look === "tropical") {
+    // 南方の草地(クナイ草)と灌木
+    if (px >= 8) {
+      g.strokeStyle = "rgba(110,130,60,0.4)";
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let k = 0; k < 4; k++) {
+        const cx = x0 + h01(r, col, 470 + k) * px;
+        const cy = y0 + h01(r, col, 480 + k) * px;
+        g.moveTo(cx, cy);
+        g.lineTo(cx - px * 0.05, cy - px * 0.1);
+        g.moveTo(cx, cy);
+        g.lineTo(cx + px * 0.05, cy - px * 0.1);
+      }
+      g.stroke();
+      if (h01(r, col, 490) < 0.5) {
+        g.fillStyle = "rgba(70,110,50,0.75)";
+        g.beginPath();
+        g.arc(x0 + h01(r, col, 491) * px, y0 + h01(r, col, 492) * px, Math.max(1.2, px * 0.08), 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    return;
+  }
+  // 山の草地:岩と短い草
+  if (px >= 8)
+    for (let k = 0; k < 3; k++) {
+      if (h01(r, col, 500 + k) < 0.4) continue;
+      const cx = x0 + h01(r, col, 510 + k) * px;
+      const cy = y0 + h01(r, col, 520 + k) * px;
+      const s = px * (0.04 + h01(r, col, 530 + k) * 0.05);
+      g.fillStyle = "rgba(120,115,105,0.7)";
+      g.beginPath();
+      g.moveTo(cx - s, cy + s * 0.6);
+      g.lineTo(cx - s * 0.3, cy - s);
+      g.lineTo(cx + s, cy - s * 0.2);
+      g.lineTo(cx + s * 0.6, cy + s * 0.7);
+      g.fill();
+    }
+}
+
+/** 無人地帯:砲弾穴の重なる泥の地、水のたまった穴、杭と鉄条網の切れ端 */
+function noMansLand(g: CanvasRenderingContext2D, grid: string[][], px: number): void {
+  const h = grid.length;
+  const w = grid[0]?.length ?? 0;
+  for (let r = 0; r < h; r++)
+    for (let col = 0; col < w; col++) {
+      const here = grid[r]![col]!;
+      const x0 = col * px;
+      const y0 = r * px;
+      if (here !== "cratered") {
+        // 無人地帯のすぐ外の陸にも、まばらな砲弾穴(縁をぼかす)
+        if (WATER.has(here) || here === "town" || here === "trench") continue;
+        if (!DIRS.some(([dx, dy]) => grid[r + dy]?.[col + dx] === "cratered")) continue;
+        const k2 = Math.max(1, Math.round((px / 12) ** 2));
+        for (let k = 0; k < k2; k++) {
+          if (h01(r, col, 690 + k) < 0.4) continue;
+          const rad = Math.max(1, px * (0.05 + h01(r, col, 695 + k) * 0.06));
+          g.fillStyle = "rgba(80,62,42,0.6)";
+          g.beginPath();
+          g.arc(x0 + h01(r, col, 700 + k) * px, y0 + h01(r, col, 705 + k) * px, rad, 0, Math.PI * 2);
+          g.fill();
+        }
+        continue;
+      }
+      // 掘り返された泥のむら
+      g.fillStyle = smooth(col, r, 2, 29) < 0.5 ? "rgba(90,70,45,0.18)" : "rgba(160,150,120,0.12)";
+      g.fillRect(x0, y0, px, px);
+      const n = Math.max(2, Math.min(9, Math.round((px / 7) ** 2)));
+      for (let k = 0; k < n; k++) {
+        const cx = x0 + h01(r, col, 600 + k) * px;
+        const cy = y0 + h01(r, col, 620 + k) * px;
+        const rad = Math.max(1.2, px * (0.06 + h01(r, col, 640 + k) * 0.1));
+        // 縁の盛り土(明るい)と穴(暗い)、ときどき水
+        g.fillStyle = "rgba(190,175,140,0.55)";
+        g.beginPath();
+        g.arc(cx - rad * 0.15, cy - rad * 0.15, rad * 1.15, 0, Math.PI * 2);
+        g.fill();
+        const water = h01(r, col, 660 + k) < 0.25;
+        g.fillStyle = water ? "rgba(105,120,120,0.85)" : "rgba(80,62,42,0.75)";
+        g.beginPath();
+        g.arc(cx, cy, rad, 0, Math.PI * 2);
+        g.fill();
+      }
+      // 切れた鉄条網と杭
+      if (px >= 10 && h01(r, col, 680) < 0.35) {
+        const cx = x0 + px * (0.2 + h01(r, col, 681) * 0.6);
+        const cy = y0 + px * (0.2 + h01(r, col, 682) * 0.6);
+        const len = px * 0.35;
+        const a = h01(r, col, 683) * Math.PI;
+        g.strokeStyle = "rgba(50,45,40,0.6)";
+        g.lineWidth = 1;
+        g.beginPath();
+        for (let k = 0; k <= 4; k++) {
+          const x = cx + Math.cos(a) * len * (k / 4 - 0.5);
+          const y = cy + Math.sin(a) * len * (k / 4 - 0.5);
+          if (k === 0) g.moveTo(x, y);
+          else g.lineTo(x, y + (k % 2 ? -1.5 : 1.5));
+        }
+        g.stroke();
+      }
+    }
+}
+
+const DIRS = [
+  [0, -1],
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+  [-1, -1],
+] as const;
+
+/**
+ * 塹壕線:隣の塹壕のセルへ、射撃壕の凹凸(トラバース)をつけた溝を結ぶ。土手の明るい線、待避壕の口、
+ * 無人地帯に面した側には鉄条網の帯
+ */
+function trenches(g: CanvasRenderingContext2D, grid: string[][], px: number): void {
+  const h = grid.length;
+  const w = grid[0]?.length ?? 0;
+  const isT = (r: number, c: number) => grid[r]?.[c] === "trench";
+  const trace = (ax: number, ay: number, bx: number, by: number, amp: number) => {
+    const len = Math.hypot(bx - ax, by - ay);
+    const n = Math.max(2, Math.round(len / Math.max(3, px * 0.18)));
+    const ux = (bx - ax) / len;
+    const uy = (by - ay) / len;
+    const nx = -uy * amp;
+    const ny = ux * amp;
+    g.moveTo(ax, ay);
+    for (let k = 0; k < n; k++) {
+      const s0 = (k / n) * len;
+      const s1 = ((k + 1) / n) * len;
+      const off = k % 2 === 0 ? 1 : -1;
+      g.lineTo(ax + ux * s0 + nx * off, ay + uy * s0 + ny * off);
+      g.lineTo(ax + ux * s1 + nx * off, ay + uy * s1 + ny * off);
+    }
+    g.lineTo(bx, by);
+  };
+  for (let r = 0; r < h; r++)
+    for (let col = 0; col < w; col++) {
+      if (!isT(r, col)) continue;
+      const x0 = col * px;
+      const y0 = r * px;
+      const cx = x0 + px / 2;
+      const cy = y0 + px / 2;
+      const links = DIRS.filter(([dx, dy], i) => isT(r + dy, col + dx) && (i < 4 || !(isT(r + dy, col) || isT(r, col + dx))));
+      const segs = links.length ? links : [[1, 0] as const, [-1, 0] as const];
+      for (const pass of [0, 1, 2]) {
+        g.strokeStyle = pass === 0 ? "rgba(235,222,185,0.7)" : pass === 1 ? "rgba(70,50,30,0.85)" : "rgba(35,25,15,0.5)";
+        g.lineWidth = pass === 0 ? Math.max(2, px / 5) : pass === 1 ? Math.max(1, px / 9) : Math.max(1, px / 20);
+        g.beginPath();
+        for (const [dx, dy] of segs) {
+          const ex = cx + (dx * px) / 2;
+          const ey = cy + (dy * px) / 2;
+          // 土手は溝の手前(北西)に少しずらす
+          const o = pass === 0 ? -Math.max(1, px / 14) : 0;
+          trace(cx + o, cy + o, ex + o, ey + o, px * 0.08);
+        }
+        g.stroke();
+      }
+      // 待避壕の口
+      if (px >= 10 && h01(r, col, 700) < 0.25) {
+        g.fillStyle = "rgba(30,20,12,0.85)";
+        g.fillRect(cx + px * 0.12, cy + px * 0.1, px * 0.12, px * 0.08);
+      }
+      // 無人地帯に面した側の鉄条網の帯
+      for (const [dx, dy] of DIRS.slice(0, 4)) {
+        if (grid[r + dy]?.[col + dx] !== "cratered") continue;
+        const ax = dx === 0 ? x0 : cx + (dx * px) * 0.38;
+        const ay = dy === 0 ? y0 : cy + (dy * px) * 0.38;
+        const bx = dx === 0 ? x0 + px : ax;
+        const by = dy === 0 ? y0 + px : ay;
+        g.strokeStyle = "rgba(45,40,35,0.75)";
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(ax, ay);
+        g.lineTo(bx, by);
+        const n = Math.max(2, Math.round(px / 5));
+        const s = Math.max(1, px * 0.05);
+        for (let k = 0; k <= n; k++) {
+          const x = ax + ((bx - ax) * k) / n;
+          const y = ay + ((by - ay) * k) / n;
+          g.moveTo(x - s, y - s);
+          g.lineTo(x + s, y + s);
+          g.moveTo(x + s, y - s);
+          g.lineTo(x - s, y + s);
+        }
+        g.stroke();
+      }
+    }
+}
+
+/** 海岸:海に面した陸のセルの海側の縁に、砂浜(平地・森)・崖(高地)・岸壁(町)。海の側に寄せ波 */
+function coast(g: CanvasRenderingContext2D, grid: string[][], px: number): void {
+  const h = grid.length;
+  const w = grid[0]?.length ?? 0;
+  for (let r = 0; r < h; r++)
+    for (let col = 0; col < w; col++) {
+      const t = grid[r]![col]!;
+      if (WATER.has(t) || t === "tidal_flat") continue;
+      const x0 = col * px;
+      const y0 = r * px;
+      for (const [dx, dy] of DIRS.slice(0, 4)) {
+        const n = grid[r + dy]?.[col + dx];
+        if (n === undefined || !(SEA.has(n) || n === "tidal_flat")) continue;
+        const flat = n === "tidal_flat";
+        const cliff = HIGH.has(t);
+        const quay = t === "town";
+        const band = px * (cliff ? 0.3 : quay ? 0.1 : 0.4);
+        // 海側の縁の帯の矩形
+        const bx = dx === 1 ? x0 + px - band : x0;
+        const by = dy === 1 ? y0 + px - band : y0;
+        const bw = dx === 0 ? px : band;
+        const bh = dy === 0 ? px : band;
+        if (cliff) {
+          g.fillStyle = "rgba(95,82,70,0.9)";
+          g.fillRect(bx, by, bw, bh);
+          // 崖の筋(海へ落ちる向き)
+          g.strokeStyle = "rgba(40,32,26,0.7)";
+          g.lineWidth = 1;
+          g.beginPath();
+          const k = Math.max(2, Math.round(px / 4));
+          for (let i = 0; i < k; i++) {
+            const f = (i + 0.5) / k;
+            if (dx === 0) {
+              g.moveTo(x0 + f * px, by);
+              g.lineTo(x0 + f * px + 1, by + bh);
+            } else {
+              g.moveTo(bx, y0 + f * px);
+              g.lineTo(bx + bw, y0 + f * px + 1);
+            }
+          }
+          g.stroke();
+          // 崖の上の縁(陸側)の明るい線
+          g.fillStyle = "rgba(235,225,200,0.6)";
+          if (dx === 0) g.fillRect(x0, dy === 1 ? by : by + bh - 1, px, 1);
+          else g.fillRect(dx === 1 ? bx : bx + bw - 1, y0, 1, px);
+        } else if (quay) {
+          g.fillStyle = "rgba(150,145,140,0.95)";
+          g.fillRect(bx, by, bw, bh);
+        } else {
+          g.fillStyle = "rgba(238,222,170,0.95)";
+          g.fillRect(bx, by, bw, bh);
+          // 波打ち際の濡れた砂
+          g.fillStyle = "rgba(190,170,120,0.7)";
+          const e = Math.max(1, band * 0.25);
+          if (dx === 0) g.fillRect(x0, dy === 1 ? y0 + px - e : y0, px, e);
+          else g.fillRect(dx === 1 ? x0 + px - e : x0, y0, e, px);
+        }
+        // 海の側の寄せ波(干潟・礁の側にはない)
+        if (flat) continue;
+        g.fillStyle = "rgba(255,255,255,0.55)";
+        const sx = x0 + dx * px;
+        const sy = y0 + dy * px;
+        const e2 = Math.max(1, px / 10);
+        if (dx === 0) g.fillRect(sx, dy === 1 ? sy + e2 * 0.6 : sy + px - e2 * 1.6, px, e2);
+        else g.fillRect(dx === 1 ? sx + e2 * 0.6 : sx + px - e2 * 1.6, sy, e2, px);
+      }
+    }
 }

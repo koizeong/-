@@ -12,6 +12,8 @@ export const TerrainMapSchema = z
     /** 1文字 → 地形ID(ルールパックの terrain のキー) */
     legend: z.record(z.string().length(1), z.string().min(1)),
     rows: z.array(z.string().min(1)).min(1),
+    /** 地図の絵の平地の見た目(表示だけ。ルールには関わらない):farmland・steppe・desert・paddy・tropical・mountain。省けば画面が作戦ごとに決める */
+    look: z.string().optional(),
   })
   .superRefine((m, ctx) => {
     const width = m.rows[0]?.length ?? 0;
