@@ -613,3 +613,37 @@ describe("潜水艦と特攻", () => {
   });
 
 });
+
+describe("戦役の海戦の地図の陸の地域", () => {
+  it("期待挙動:海戦の地図に入る陸の地域は島として置き名前を出す(ブーゲンビル沖ならショートランド・ブイン)。艦の始めの位置と真ん中は海のまま", async () => {
+    const { navalBattleFile } = await import("../src/naval.js");
+    const g = CampaignDefSchema.parse(json("campaigns/guadalcanal-1942.json"));
+    const s = startCampaign(g, env, 1);
+    const fleet = (side: string) => Object.entries(s.units).filter(([, u]) => u.side === side && g.regions[s.formations[u.formation]?.region ?? ""]?.sea && !u.base);
+    const us = fleet("us").slice(0, 3);
+    const jp = fleet("jp").slice(0, 3);
+    expect(us.length && jp.length).toBeTruthy();
+    const battle = {
+      id: "t",
+      region: "sea-bougainville",
+      mission: "naval" as const,
+      attacker: null,
+      sides: { us: { formations: [...new Set(us.map(([, u]) => u.formation))], units: us.map(([id]) => id) }, jp: { formations: [...new Set(jp.map(([, u]) => u.formation))], units: jp.map(([id]) => id) } },
+      from: {},
+    };
+    type F = { map: { rows: string[]; legend: Record<string, string>; cellSizeM: number; places?: { name: string; x: number; y: number }[] }; units: { x?: number; y?: number; air?: unknown }[] };
+    const f = navalBattleFile(g, s, battle, env, 1) as F;
+    const names = (f.map.places ?? []).map((p) => p.name);
+    expect(names).toContain("ショートランド・ブイン");
+    if (process.env.DUMP_NAVAL) (await import("node:fs")).writeFileSync(process.env.DUMP_NAVAL, JSON.stringify(f));
+    const at = (x: number, y: number) => f.map.legend[f.map.rows[f.map.rows.length - 1 - Math.floor(y / f.map.cellSizeM)]![Math.floor(x / f.map.cellSizeM)]!];
+    const buin = f.map.places!.find((p) => p.name === "ショートランド・ブイン")!;
+    expect(at(buin.x, buin.y)).not.toBe("sea");
+    const W = f.map.rows[0]!.length * f.map.cellSizeM;
+    const H = f.map.rows.length * f.map.cellSizeM;
+    expect(at(W / 2, H / 2)).toBe("sea");
+    for (const u of f.units) if (!u.air && u.x !== undefined) expect(at(u.x, u.y!)).toBe("sea");
+    const r = buildScenario(f, env.packs);
+    expect(r.ok ? [] : r.errors).toEqual([]);
+  });
+});

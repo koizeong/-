@@ -14,6 +14,8 @@ export const TerrainMapSchema = z
     rows: z.array(z.string().min(1)).min(1),
     /** 地図の絵の平地の見た目(表示だけ。ルールには関わらない):farmland・steppe・desert・paddy・tropical・mountain。省けば画面が作戦ごとに決める */
     look: z.string().optional(),
+    /** 地図に書く地名(表示だけ。ルールには関わらない。戦役の海戦の近くの陸の地域など) */
+    places: z.array(z.object({ name: z.string().min(1), x: z.number(), y: z.number() })).optional(),
   })
   .superRefine((m, ctx) => {
     const width = m.rows[0]?.length ?? 0;

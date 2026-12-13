@@ -954,6 +954,21 @@ export function MapView({ game }: { game: Game }) {
       g.fill();
     }
 
+    // 地名(戦役の海戦の近くの陸の地域など。表示だけ)
+    if (info.map.places?.length) {
+      g.font = "bold 13px sans-serif";
+      g.textAlign = "center";
+      g.lineWidth = 3;
+      g.strokeStyle = "rgba(255,250,235,0.85)";
+      g.fillStyle = "#3b2f1c";
+      for (const pl of info.map.places) {
+        const p = S(pl);
+        g.strokeText(pl.name, p.x, p.y + 4);
+        g.fillText(pl.name, p.x, p.y + 4);
+      }
+      g.textAlign = "left";
+    }
+
     // 目標(保持陣営の色)
     g.font = "12px sans-serif";
     for (const o of info.objectives) {

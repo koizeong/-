@@ -65,6 +65,71 @@ export function landAirUnits(def: CampaignDef, state: CampaignState, battle: Cam
  */
 /** 制海の目標の円の半径(地図の短い辺に対する割合。仮置き) */
 const SEA_CONTROL_RADIUS_SHARE = 0.25;
+/** 地図に入る陸の地域を島として描くときの半径(m。形は種で揺らす。概略で、史実の島の形ではない) */
+const ISLAND_RADIUS_M = 7000;
+/** 島で埋めない所:艦の始めの位置のまわり・制海の目標の真ん中のまわり(m) */
+const ISLAND_CLEAR_SHIP_M = 4000;
+const ISLAND_CLEAR_CENTER_M = 5000;
+/** 地域の地形の傾向 → 島の地形 */
+const ISLAND_TERRAIN: Record<string, string> = { jungle: "jungle", mountains: "hill" };
+
+/**
+ * 海戦の地図に入る陸の地域(戦役の地域のうち、この海域から実際の方位と距離の所が地図の内にあるもの)を島として置き、名前を出す。
+ * 艦の始めの位置のまわりと制海の目標の真ん中は海のまま
+ */
+export function navalLand(
+  def: CampaignDef,
+  battleRegion: string,
+  W: number,
+  H: number,
+  cell: number,
+  ships: { x: number; y: number }[],
+  hash: (k: number) => number,
+  terrainIds: Set<string>,
+): { rows: string[]; legend: Record<string, string>; places: { name: string; x: number; y: number }[] } {
+  const at = def.regions[battleRegion]!;
+  const cx = (W * cell) / 2;
+  const cy = (H * cell) / 2;
+  const grid = Array.from({ length: H }, () => Array.from({ length: W }, () => "~"));
+  const legend: Record<string, string> = { "~": "sea" };
+  const chars: Record<string, string> = { plain: ".", jungle: "j", hill: "h" };
+  const places: { name: string; x: number; y: number }[] = [];
+  Object.entries(def.regions)
+    .filter(([rid, r]) => rid !== battleRegion && !r.sea)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .forEach(([, r], k) => {
+      const px = cx + (r.x - at.x) * 1000;
+      const py = cy + (r.y - at.y) * 1000;
+      if (px < 2000 || px > W * cell - 2000 || py < 2000 || py > H * cell - 2000) return;
+      places.push({ name: r.name.split(/[(（]/)[0]!, x: Math.round(px), y: Math.round(py) });
+      const want = ISLAND_TERRAIN[r.biome] ?? "plain";
+      const terrain = terrainIds.has(want) ? want : "plain";
+      const ch = chars[terrain]!;
+      legend[ch] = terrain;
+      // 形:8つの向きの半径を種で揺らし、間はなめらかにつなぐ
+      const lobes = Array.from({ length: 8 }, (_, i) => 0.6 + 0.6 * hash(500 + k * 11 + i));
+      const reach = ISLAND_RADIUS_M * 1.2;
+      const c0 = Math.max(0, Math.floor((px - reach) / cell));
+      const c1 = Math.min(W - 1, Math.floor((px + reach) / cell));
+      const r0 = Math.max(0, Math.floor((py - reach) / cell));
+      const r1 = Math.min(H - 1, Math.floor((py + reach) / cell));
+      for (let row = r0; row <= r1; row++) {
+        for (let col = c0; col <= c1; col++) {
+          const x = (col + 0.5) * cell;
+          const y = (row + 0.5) * cell;
+          const a = ((Math.atan2(y - py, x - px) / (2 * Math.PI) + 1) % 1) * 8;
+          const i = Math.floor(a);
+          const t = a - i;
+          const lobe = lobes[i]! * (1 - t) + lobes[(i + 1) % 8]! * t;
+          if (Math.hypot(x - px, y - py) > ISLAND_RADIUS_M * lobe) continue;
+          if (Math.hypot(x - cx, y - cy) < ISLAND_CLEAR_CENTER_M) continue;
+          if (ships.some((s) => Math.hypot(x - s.x, y - s.y) < ISLAND_CLEAR_SHIP_M)) continue;
+          grid[H - 1 - row]![col] = ch; // 地図の行は北から書く
+        }
+      }
+    });
+  return { rows: grid.map((r) => r.join("")), legend, places };
+}
 
 export function navalBattleFile(def: CampaignDef, state: CampaignState, battle: CampaignBattle, env: CampaignEnv, seed: number): Record<string, unknown> {
   const n = def.naval;
@@ -156,16 +221,19 @@ export function navalBattleFile(def: CampaignDef, state: CampaignState, battle: 
     formations[`${x.wing}~wing`]!.units.push(x.id);
   }
   const region = def.regions[battle.region]!;
+  // 近くの陸の地域を島に(ブーゲンビル沖の海戦ならショートランド・ブインなど)
+  const ships = units.filter((u) => !u.air && typeof u.x === "number").map((u) => ({ x: u.x as number, y: u.y as number }));
+  const land = navalLand(def, battle.region, W, H, CELL, ships, hash, new Set(Object.keys(env.packs.rules[campaignRulesId(def, env)]?.terrain ?? {})));
   const date = state.history.length ? state.history[state.history.length - 1]!.date : def.calendar.startDate;
   return {
     id: `camp:${def.id}:${state.stage}:${battle.region}`,
     name: `${region.name}の${battle.airRaid ? "空襲" : night ? "夜戦" : "海戦"}`,
-    description: `戦役「${def.name}」の段階 ${state.stage} の海戦(${date} ごろ)。${region.name}の制海権を争う。自動で作った海だけの戦場`,
+    description: `戦役「${def.name}」の段階 ${state.stage} の海戦(${date} ごろ)。${region.name}の制海権を争う。自動で作った海の戦場(近くの陸の地域は概略の島)`,
     notes: "戦役の海戦(packages/campaign/src/naval.ts)。配置・勝敗の閾値は仮置き",
     packs: { rules: campaignRulesId(def, env), branches: env.generator.eras[def.era]?.branches ?? env.generator.branches, weapons: [...flat(era.weapons), ...n.weapons], toe: [...flat(era.toe), ...n.toe] },
     sides: def.sides.map((s) => ({ id: s.id, name: s.name })),
     time: { turnSeconds: n.turnMinutes * 60, stepSeconds: 60, startHour: night ? n.nightStartHour : 6 },
-    map: { cellSizeM: CELL, legend: { "~": "sea" }, rows: Array.from({ length: H }, () => "~".repeat(W)) },
+    map: { cellSizeM: CELL, legend: land.legend, rows: land.rows, ...(land.places.length ? { places: land.places } : {}) },
     roads: { nodes: {}, edges: [] },
     rules: {
       maxTurns: Math.max(1, Math.round((n.hours * 60) / n.turnMinutes)),
