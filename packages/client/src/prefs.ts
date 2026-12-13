@@ -17,6 +17,8 @@ export interface Prefs {
   aiLevel: "easy" | "normal" | "hard";
   /** 連絡の決まり(試し)を入れて始める(第二次大戦の作戦。新しく始める戦闘に効く) */
   commsTrial: boolean;
+  /** 地図の地形を絵で描く(試作。切ると前の単色のセル) */
+  terrainArt: boolean;
 }
 
 export const AI_LEVEL_NAMES: Record<Prefs["aiLevel"], { name: string; note: string }> = {
@@ -27,14 +29,14 @@ export const AI_LEVEL_NAMES: Record<Prefs["aiLevel"], { name: string; note: stri
 
 export const UI_SCALES = [0.9, 1, 1.1, 1.25] as const;
 
-const KEYS: { [K in keyof Prefs]: string } = { flavor: "brigade.flavor", uiScale: "brigade.uiScale", confirmEndTurn: "brigade.confirmEndTurn", aiLevel: "brigade.aiLevel", commsTrial: "brigade.commsTrial" };
-const DEFAULTS: Prefs = { flavor: true, uiScale: 1, confirmEndTurn: false, aiLevel: "normal", commsTrial: false };
+const KEYS: { [K in keyof Prefs]: string } = { flavor: "brigade.flavor", uiScale: "brigade.uiScale", confirmEndTurn: "brigade.confirmEndTurn", aiLevel: "brigade.aiLevel", commsTrial: "brigade.commsTrial", terrainArt: "brigade.terrainArt" };
+const DEFAULTS: Prefs = { flavor: true, uiScale: 1, confirmEndTurn: false, aiLevel: "normal", commsTrial: false, terrainArt: true };
 
 function read<K extends keyof Prefs>(k: K): Prefs[K] {
   try {
     const raw = localStorage.getItem(KEYS[k]);
     if (raw === null) return DEFAULTS[k];
-    if (k === "flavor") return (raw !== "off") as Prefs[K];
+    if (k === "flavor" || k === "terrainArt") return (raw !== "off") as Prefs[K];
     if (k === "confirmEndTurn" || k === "commsTrial") return (raw === "on") as Prefs[K];
     if (k === "aiLevel") return (raw === "easy" || raw === "hard" ? raw : "normal") as Prefs[K];
     const v = Number(raw);

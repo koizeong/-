@@ -13,6 +13,7 @@ import { bigSeaEvents, drawBigSeaEvents, drawShellFire, drawTorpedoWakes } from 
 import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
 import { aircraftOf, airSendDraft, sortiePlan } from "./FleetList.js";
+import { terrainArtImage } from "./terrainArt.js";
 
 /** 艦種の表示名(敵の報告に使う) */
 const SHIP_TYPE_NAMES: Record<string, string> = {
@@ -265,7 +266,8 @@ export function MapView({ game }: { game: Game }) {
   const heightM = info.map.rows.length * info.map.cellSizeM;
   const [cam, setCam] = useState<Camera>(() => fitCamera(widthM, heightM, 800, 600));
   const fitted = useRef(false);
-  const terrain = useMemo(() => terrainImage(info.map.rows, info.map.legend), [info]);
+  const [art] = usePref("terrainArt");
+  const terrain = useMemo(() => (art ? terrainArtImage(info.map.rows, info.map.legend, info.map.cellSizeM) : terrainImage(info.map.rows, info.map.legend)), [info, art]);
   const sideIndex = (side: string) => Math.max(0, info.sides.findIndex((x) => x.id === side));
   const enemyColor = SIDE_COLORS[sideIndex(info.mySide) === 0 ? 1 : 0]!;
   const myColor = SIDE_COLORS[sideIndex(info.mySide)]!;
@@ -508,7 +510,7 @@ export function MapView({ game }: { game: Game }) {
 
     // 地形
     const tl = S({ x: 0, y: heightM });
-    g.imageSmoothingEnabled = false;
+    g.imageSmoothingEnabled = art;
     g.drawImage(terrain, tl.x, tl.y, widthM * cam.scale, heightM * cam.scale);
     // 地図の外の自軍の飛行場:地図の真ん中から飛行場へ向かう線が地図の縁と交わる所に印と名前・距離
     {

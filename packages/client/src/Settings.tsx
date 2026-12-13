@@ -113,6 +113,7 @@ export function SettingsPanel({ game }: { game?: Game }) {
         <AiLevelPicker />
         <p className="muted">AI の難易度は新しく始める戦闘に効きます(続きからは始めたときの難易度)。</p>
         <CommsTrialPicker />
+        <TerrainArtPicker />
         <label className="settings-row">
           <input type="checkbox" checked={confirmEnd} onChange={(e) => setConfirmEnd(e.target.checked)} data-testid="settings-confirm-end" />
           <span>ターン終了の前に、このターンに命令していない部隊の数を確かめる</span>
@@ -183,6 +184,17 @@ export function CommsTrialPicker() {
     <label className="settings-row" data-testid="comms-trial" title="無線の少なかった軍(1941〜43年のソ連・日本・1940年の仏伊・朝鮮の北側など)の部隊は、電話線の先から離れると観測射撃の修正が伝令の分だけ遅れる。移動・姿勢の命令は遅れない">
       <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} data-testid="comms-trial-check" />
       <span>連絡の決まり(試し):無線のない部隊は、前へ出ると観測射撃の修正が遅れる</span>
+    </label>
+  );
+}
+
+/** 地図の地形を絵で描くか(試作) */
+function TerrainArtPicker() {
+  const [on, setOn] = usePref("terrainArt");
+  return (
+    <label className="settings-row" data-testid="terrain-art">
+      <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
+      <span>地図の地形を絵で描く(試作。森の木・町の家並み・高地の陰影。切ると単色のセル)</span>
     </label>
   );
 }
