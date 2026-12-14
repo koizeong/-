@@ -1,0 +1,1412 @@
+{
+  "id": "cambrai-1917-11-20",
+  "name": "カンブレー 1917年11月20〜21日(2人用 v0・概略図)",
+  "description": "戦車がはじめて大群で使われた戦い。英第3軍は試射なしの砲撃と Mark IV 戦車でヒンデンブルク線の鉄条網を押し潰し、フレスキエールの尾根とブルロンの森、サン=カンタン運河の橋を目指す。独は尾根の裏の野砲で戦車を狙い、ロシアから着いた第107師団で立て直す。32×24kmに両軍あわせて約40の旅団・連隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。史実では英は1日で約7km 進んだが、フレスキエールで止まり、ブルロンの森は取れなかった。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。第一次大戦のルールパック ww1。村の位置と線(出発線・ヒンデンブルク線の本線・支援線)は直線の概略、旅団・連隊ごとの位置・戦力・時刻の多くは TODO(要裏取り)。Mark IV は Mark V の戦車大隊の編制表で代えた(TODO(要裏取り):Mark IV の装備品)。騎兵軍団・第36師団(運河の北)は入れていない。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/cambrai-1917-11.md。作り直しは tools/scenarios/build_cambrai_1917_11_20.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "uk",
+      "name": "英軍",
+      "nation": "uk"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1917-11-20"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "R": "river",
+      "C": "cratered",
+      "X": "trench"
+    },
+    "rows": [
+      "...............................R........................HHRHHH..................",
+      "...............................R......HHHH.............HHHR.....................",
+      "...............................R.....HHHH..............HHHR.....................",
+      "...............................R.....HHH..................R.....................",
+      ".....................F.........R.....HHH..............H...R.....................",
+      "..................H..FF........R.....HHH........F....HH...R.....................",
+      ".....................F.........R.....HH.........F.........R.....................",
+      "...............................R....HH...................RR.....................",
+      "..............................RR....H....................R......................",
+      "..............................R..........................R......................",
+      "..............................R..........................R......................",
+      "..............................R..........................R......................",
+      "..............................R..........................R......................",
+      "..................F...........R.......FFFFFFF............R......................",
+      "..................F...........R......THHHFFFF............R......................",
+      ".................FFF..........R.......HHHFFFF............R......................",
+      ".................FFF..........R.......HHHFFFF......FFFFFR.......................",
+      ".................FFF..........R.......FFFFFFF.....FFFFFFR.........H.............",
+      ".................FF...........R.......FFFFFFF.....FFFFFFR.......................",
+      ".............................RR.......FFFFFFF.....FFFF.R........................",
+      ".............................R....................FFF..R........................",
+      "............................XR....................FFF..R........................",
+      ".....HHHHHHHH...............XR..................T.FFFFRRF.......................",
+      ".....HHHHHHHH................RXX...T..............FFFFRFFF......................",
+      ".....HHHHHH..................R.XX....................FRFF.......................",
+      "......H..................X...R..XX...................RR.........................",
+      "...............F........CCX.R.....XFF................R..........................",
+      "...............FF......CCCCXR......XXFHHHH..........RR..........................",
+      "..............FFFFFF.....CCCRX....HHHHHHHH........RRR.....................F...F.",
+      "..............FFFFFF......CCRXX.HHHHHTHHHH......TRR...................FFFFFF.FF.",
+      "..............FFFFFF.......CRCCXHHHHHHHH.........R.....................FFFF.....",
+      "...............FFFF.........RCCCHHHHH.HHXX.......R...T..........................",
+      ".......................T....R.CTCXX...HHHXX......R..............................",
+      "............................R..CCCXX.HHHHHXX.....RR.............................",
+      "............................RFFFFFCCXH...HHHXHHHH.R.............................",
+      "............................RFFFFFCCCXX..HHHHXXHHHR.............................",
+      "............................RFFFFF.CCCTX.HHH..XXH.R.............................",
+      "............................RFFFFF..CCCXX......XX.R.............................",
+      "......F.................FF..RFFFFF...CCCCXX......XR.............................",
+      "......FF................FF.RR.........CCCCXX.T....RX..........................FF",
+      ".....FFF................F..R............CCCXX.....RXX........................FFF",
+      ".....FFFF...............F..R............TCCCCX....R..........................FFF",
+      "......FF...............FF..R..............CCCCXX..R..........................FFF",
+      ".......................FFF.R...............CCCCXX.R...........................FF",
+      ".......................FFF.R.......HHH.......CCCXXR............HH.............FF",
+      ".......................FFF.R.......HHH........CCC..R..F.......HHH...............",
+      "..................H....FFF.R.......HHH...FF....C...R..........HHHH..............",
+      "..................HHH..FFFFR.....T.HHH..FFFF.......R.........HHHHHH.............",
+      ".......................FFF.R.......HHH...FFF.......R.........HHHH...............",
+      "...........................R.........HH............R........HH..................",
+      "......................................HH...........R.......HHH..................",
+      "......................................HH...........R.......HH...................",
+      "...................................................R..............F.............",
+      "............................................HHHHH.................F.............",
+      "..................................................................F.....H.......",
+      "............FFFFF..........................................HHH...FF.....H.......",
+      "............FFFFFFFF......................................HHHH....F....HHH......",
+      "............FFFFFFFF.......................................HHH.........HHHH.....",
+      "...........FFFFFFFF...................FF....................H..........HHHH.....",
+      "...........FFFFFFFF..........FFF......FFF..............................HHHH....."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "havrincourt": {
+        "x": 12600,
+        "y": 11000
+      },
+      "flesquieres": {
+        "x": 15000,
+        "y": 12200
+      },
+      "graincourt": {
+        "x": 14200,
+        "y": 14600
+      },
+      "ribecourt": {
+        "x": 15400,
+        "y": 9400
+      },
+      "marcoing": {
+        "x": 19400,
+        "y": 12200
+      },
+      "masnieres": {
+        "x": 21400,
+        "y": 11400
+      },
+      "bourlon_wood": {
+        "x": 16600,
+        "y": 17400
+      },
+      "bourlon": {
+        "x": 15000,
+        "y": 18200
+      },
+      "cantaing": {
+        "x": 19400,
+        "y": 15000
+      },
+      "villers_plouich": {
+        "x": 16200,
+        "y": 7400
+      },
+      "gouzeaucourt": {
+        "x": 13400,
+        "y": 5000
+      },
+      "hermies": {
+        "x": 9400,
+        "y": 11000
+      },
+      "lavacquerie": {
+        "x": 18200,
+        "y": 8200
+      },
+      "sw_bapaume": {
+        "x": 200,
+        "y": 5000
+      },
+      "s_peronne": {
+        "x": 13400,
+        "y": 200
+      },
+      "ne_cambrai": {
+        "x": 31800,
+        "y": 18200
+      },
+      "n_arras": {
+        "x": 15000,
+        "y": 23800
+      },
+      "e_edge": {
+        "x": 31800,
+        "y": 7400
+      }
+    },
+    "edges": [
+      {
+        "from": "sw_bapaume",
+        "to": "hermies",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hermies",
+        "to": "havrincourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "havrincourt",
+        "to": "flesquieres",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "flesquieres",
+        "to": "graincourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "graincourt",
+        "to": "bourlon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bourlon",
+        "to": "n_arras",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bourlon",
+        "to": "bourlon_wood",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bourlon_wood",
+        "to": "cantaing",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "cantaing",
+        "to": "ne_cambrai",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "s_peronne",
+        "to": "gouzeaucourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "gouzeaucourt",
+        "to": "villers_plouich",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "villers_plouich",
+        "to": "ribecourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ribecourt",
+        "to": "flesquieres",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ribecourt",
+        "to": "marcoing",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "marcoing",
+        "to": "masnieres",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "masnieres",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "marcoing",
+        "to": "cantaing",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "villers_plouich",
+        "to": "lavacquerie",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "lavacquerie",
+        "to": "masnieres",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "havrincourt",
+        "to": "ribecourt",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "masnieres",
+        "to": "ne_cambrai",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 22,
+    "objectives": [
+      {
+        "id": "havrincourt",
+        "name": "アヴランクール",
+        "x": 12600,
+        "y": 11000,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "flesquieres",
+        "name": "フレスキエール",
+        "x": 15000,
+        "y": 12200,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "ribecourt",
+        "name": "リベクール",
+        "x": 15400,
+        "y": 9400,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "graincourt",
+        "name": "グランクール",
+        "x": 14200,
+        "y": 14600,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "marcoing",
+        "name": "マルコワン",
+        "x": 19400,
+        "y": 12200,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "masnieres",
+        "name": "マニエール(運河の橋)",
+        "x": 21400,
+        "y": 11400,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "bourlon_wood",
+        "name": "ブルロンの森",
+        "x": 16600,
+        "y": 17400,
+        "radiusM": 1000,
+        "weight": 3,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "uk": {
+        "conditions": [
+          {
+            "id": "hold:havrincourt",
+            "type": "hold",
+            "objective": "havrincourt",
+            "points": 1
+          },
+          {
+            "id": "hold:flesquieres",
+            "type": "hold",
+            "objective": "flesquieres",
+            "points": 2
+          },
+          {
+            "id": "hold:ribecourt",
+            "type": "hold",
+            "objective": "ribecourt",
+            "points": 1
+          },
+          {
+            "id": "hold:graincourt",
+            "type": "hold",
+            "objective": "graincourt",
+            "points": 1
+          },
+          {
+            "id": "hold:marcoing",
+            "type": "hold",
+            "objective": "marcoing",
+            "points": 2
+          },
+          {
+            "id": "hold:masnieres",
+            "type": "hold",
+            "objective": "masnieres",
+            "points": 2
+          },
+          {
+            "id": "hold:bourlon_wood",
+            "type": "hold",
+            "objective": "bourlon_wood",
+            "points": 3
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.35,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 11,
+          "requires": [
+            "hold:flesquieres",
+            "hold:marcoing",
+            "hold:bourlon_wood"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:havrincourt",
+            "hold:ribecourt"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:havrincourt",
+            "type": "hold",
+            "objective": "havrincourt",
+            "points": 1
+          },
+          {
+            "id": "hold:flesquieres",
+            "type": "hold",
+            "objective": "flesquieres",
+            "points": 2
+          },
+          {
+            "id": "hold:ribecourt",
+            "type": "hold",
+            "objective": "ribecourt",
+            "points": 1
+          },
+          {
+            "id": "hold:graincourt",
+            "type": "hold",
+            "objective": "graincourt",
+            "points": 1
+          },
+          {
+            "id": "hold:marcoing",
+            "type": "hold",
+            "objective": "marcoing",
+            "points": 2
+          },
+          {
+            "id": "hold:masnieres",
+            "type": "hold",
+            "objective": "masnieres",
+            "points": 2
+          },
+          {
+            "id": "hold:bourlon_wood",
+            "type": "hold",
+            "objective": "bourlon_wood",
+            "points": 3
+          },
+          {
+            "id": "uk-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:flesquieres",
+            "hold:bourlon_wood",
+            "hold:masnieres"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:bourlon_wood"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "uk": 12,
+      "de": 8
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.5,
+      "allowed": [
+        "fog"
+      ],
+      "schedule": [
+        {
+          "turn": 5,
+          "weather": "overcast",
+          "allowed": [
+            "overcast",
+            "rain"
+          ]
+        }
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 12,
+      "hours": 14,
+      "everyTurns": 11
+    },
+    "reinforcements": [
+      {
+        "id": "de-107d-52",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 31800,
+        "y": 18200,
+        "facing": 225,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 6,
+        "name": "第52予備歩兵連隊(第107師団)"
+      },
+      {
+        "id": "de-107d-227",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 31800,
+        "y": 7400,
+        "facing": 250,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 8,
+        "name": "第227予備歩兵連隊(第107師団)"
+      },
+      {
+        "id": "de-107d-232",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 15000,
+        "y": 23800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 14,
+        "name": "第232予備歩兵連隊(第107師団)"
+      },
+      {
+        "id": "de-107d-art",
+        "side": "de",
+        "toe": "de-art-abt-1918",
+        "x": 31800,
+        "y": 18200,
+        "facing": 225,
+        "formation": "column",
+        "turn": 13,
+        "name": "第107師団の砲兵"
+      },
+      {
+        "id": "de-20d-a",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 15000,
+        "y": 23800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.6,
+        "turn": 16,
+        "name": "第20師団の連隊(ブルロンへ)"
+      },
+      {
+        "id": "uk-62d-187",
+        "side": "uk",
+        "toe": "uk-inf-bde-1918",
+        "x": 200,
+        "y": 5000,
+        "facing": 45,
+        "formation": "column",
+        "training": "regular",
+        "turn": 4,
+        "name": "第187旅団(第62師団)"
+      },
+      {
+        "id": "uk-51d-154",
+        "side": "uk",
+        "toe": "uk-inf-bde-1918",
+        "x": 200,
+        "y": 5000,
+        "facing": 45,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 5,
+        "name": "第154旅団(第51師団)"
+      },
+      {
+        "id": "uk-6d-18",
+        "side": "uk",
+        "toe": "uk-inf-bde-1918",
+        "x": 13400,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "regular",
+        "turn": 4,
+        "name": "第18旅団(第6師団)"
+      },
+      {
+        "id": "uk-29d-88",
+        "side": "uk",
+        "toe": "uk-inf-bde-1918",
+        "x": 13400,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 5,
+        "name": "第88旅団(第29師団。マルコワン・マニエールへ)"
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "wire-main-0",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 9866,
+          "y": 13588
+        },
+        "to": {
+          "x": 12266,
+          "y": 11688
+        },
+        "known": true
+      },
+      {
+        "id": "wire-main-1",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 12266,
+          "y": 11688
+        },
+        "to": {
+          "x": 14666,
+          "y": 9788
+        },
+        "known": true
+      },
+      {
+        "id": "wire-main-2",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 14666,
+          "y": 9788
+        },
+        "to": {
+          "x": 17066,
+          "y": 7888
+        },
+        "known": true
+      },
+      {
+        "id": "wire-main-3",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 17066,
+          "y": 7888
+        },
+        "to": {
+          "x": 19466,
+          "y": 5988
+        },
+        "known": true
+      },
+      {
+        "id": "wire-sup-0",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 11107,
+          "y": 15156
+        },
+        "to": {
+          "x": 13507,
+          "y": 13256
+        },
+        "known": true
+      },
+      {
+        "id": "wire-sup-1",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 13507,
+          "y": 13256
+        },
+        "to": {
+          "x": 15907,
+          "y": 11356
+        },
+        "known": true
+      },
+      {
+        "id": "wire-sup-2",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 15907,
+          "y": 11356
+        },
+        "to": {
+          "x": 18307,
+          "y": 9456
+        },
+        "known": true
+      },
+      {
+        "id": "wire-sup-3",
+        "side": "de",
+        "kind": "wire",
+        "density": "dense",
+        "from": {
+          "x": 18307,
+          "y": 9456
+        },
+        "to": {
+          "x": 20707,
+          "y": 7556
+        },
+        "known": true
+      }
+    ],
+    "preRegistered": {
+      "uk": [
+        {
+          "x": 11800,
+          "y": 12200
+        },
+        {
+          "x": 13000,
+          "y": 13800
+        },
+        {
+          "x": 13800,
+          "y": 10600
+        },
+        {
+          "x": 15000,
+          "y": 12200
+        },
+        {
+          "x": 15800,
+          "y": 9400
+        },
+        {
+          "x": 17000,
+          "y": 10600
+        },
+        {
+          "x": 17800,
+          "y": 7800
+        },
+        {
+          "x": 19000,
+          "y": 9400
+        }
+      ]
+    }
+  },
+  "units": [
+    {
+      "id": "uk-62d-185",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 10200,
+      "y": 11800,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第185旅団(第62師団)"
+    },
+    {
+      "id": "uk-62d-186",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 11000,
+      "y": 11000,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第186旅団(第62師団)"
+    },
+    {
+      "id": "uk-51d-152",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 12200,
+      "y": 10200,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第152旅団(第51師団)"
+    },
+    {
+      "id": "uk-51d-153",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 13000,
+      "y": 9400,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第153旅団(第51師団)"
+    },
+    {
+      "id": "uk-tk-g",
+      "side": "uk",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 10200,
+      "y": 11000,
+      "facing": 45,
+      "formation": "column",
+      "training": "regular",
+      "name": "戦車軍団 G 大隊(Mark IV。第62師団と)"
+    },
+    {
+      "id": "uk-tk-e",
+      "side": "uk",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 12200,
+      "y": 9400,
+      "facing": 45,
+      "formation": "column",
+      "training": "regular",
+      "name": "戦車軍団 E 大隊(Mark IV。第51師団と)"
+    },
+    {
+      "id": "uk-tk-d",
+      "side": "uk",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 11400,
+      "y": 10200,
+      "facing": 45,
+      "formation": "column",
+      "training": "regular",
+      "name": "戦車軍団 D 大隊(Mark IV)"
+    },
+    {
+      "id": "uk-4c-art1",
+      "side": "uk",
+      "toe": "uk-rfa-bde-1918",
+      "x": 9400,
+      "y": 9800,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "第4軍団の野砲旅団"
+    },
+    {
+      "id": "uk-4c-art2",
+      "side": "uk",
+      "toe": "uk-rfa-bde-1918",
+      "x": 11400,
+      "y": 8200,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "第4軍団の野砲旅団(第2)"
+    },
+    {
+      "id": "uk-6d-71",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 14600,
+      "y": 8600,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第71旅団(第6師団)"
+    },
+    {
+      "id": "uk-6d-16",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 15400,
+      "y": 7800,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第16旅団(第6師団)"
+    },
+    {
+      "id": "uk-20d-60",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 16200,
+      "y": 7000,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第60旅団(第20師団)"
+    },
+    {
+      "id": "uk-20d-61",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 17000,
+      "y": 6200,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第61旅団(第20師団)"
+    },
+    {
+      "id": "uk-12d-35",
+      "side": "uk",
+      "toe": "uk-inf-bde-1918",
+      "x": 18200,
+      "y": 5400,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第35旅団(第12師団。南の側面)"
+    },
+    {
+      "id": "uk-tk-c",
+      "side": "uk",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 14600,
+      "y": 7800,
+      "facing": 45,
+      "formation": "column",
+      "training": "regular",
+      "name": "戦車軍団 C 大隊(Mark IV。第6師団と)"
+    },
+    {
+      "id": "uk-tk-a",
+      "side": "uk",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 16600,
+      "y": 6200,
+      "facing": 45,
+      "formation": "column",
+      "training": "regular",
+      "name": "戦車軍団 A 大隊(Mark IV。第20師団と)"
+    },
+    {
+      "id": "uk-tk-f",
+      "side": "uk",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 17400,
+      "y": 5400,
+      "facing": 45,
+      "formation": "column",
+      "training": "regular",
+      "name": "戦車軍団 F 大隊(Mark IV。第12師団と)"
+    },
+    {
+      "id": "uk-3c-art1",
+      "side": "uk",
+      "toe": "uk-rfa-bde-1918",
+      "x": 13800,
+      "y": 6600,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "第3軍団の野砲旅団"
+    },
+    {
+      "id": "uk-3c-art2",
+      "side": "uk",
+      "toe": "uk-rfa-bde-1918",
+      "x": 16200,
+      "y": 4600,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "第3軍団の野砲旅団(第2)"
+    },
+    {
+      "id": "de-20lw-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 11400,
+      "y": 12600,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第20ラントヴェーア師団の連隊",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-20lw-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 12600,
+      "y": 11800,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第20ラントヴェーア師団の連隊(第2)",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-54d-84",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 13800,
+      "y": 11000,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第84予備歩兵連隊(第54師団)",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-54d-27",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15000,
+      "y": 12600,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第27予備歩兵連隊(第54師団。フレスキエールの尾根)",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-54d-art",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 15000,
+      "y": 13000,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第108野砲兵連隊の砲台(第54師団。フレスキエールの尾根の裏)"
+    },
+    {
+      "id": "de-9r-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15800,
+      "y": 9400,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第9予備師団の連隊",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-9r-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 17800,
+      "y": 7800,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第9予備師団の連隊(第2)",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-9r-c",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 17400,
+      "y": 10600,
+      "facing": 225,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第9予備師団の連隊(第3。支援線)",
+      "strength": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-20lw-art",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 13400,
+      "y": 14200,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "第20ラントヴェーア師団の砲兵"
+    },
+    {
+      "id": "de-9r-art",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 18200,
+      "y": 10600,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "第9予備師団の砲兵"
+    },
+    {
+      "id": "uk-62d-185-div-eng",
+      "side": "uk",
+      "toe": "uk-re-fd-coys-1941",
+      "x": 9000.0,
+      "y": 11400.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第62師団 師団工兵"
+    },
+    {
+      "id": "uk-62d-185-div-rec",
+      "side": "uk",
+      "toe": "uk-recce-regt-1941",
+      "x": 9000.0,
+      "y": 10200.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第62師団 師団騎兵・偵察連隊"
+    },
+    {
+      "id": "uk-51d-152-div-eng",
+      "side": "uk",
+      "toe": "uk-re-fd-coys-1941",
+      "x": 11000.0,
+      "y": 9000.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第51師団 師団工兵"
+    },
+    {
+      "id": "uk-51d-152-div-rec",
+      "side": "uk",
+      "toe": "uk-recce-regt-1941",
+      "x": 11800.0,
+      "y": 8200.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第51師団 師団騎兵・偵察連隊"
+    },
+    {
+      "id": "uk-12d-35-div-eng",
+      "side": "uk",
+      "toe": "uk-re-fd-coys-1941",
+      "x": 18600.0,
+      "y": 4200.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第12師団 師団工兵"
+    },
+    {
+      "id": "uk-12d-35-div-rec",
+      "side": "uk",
+      "toe": "uk-recce-regt-1941",
+      "x": 19400.0,
+      "y": 4600.0,
+      "facing": 45,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第12師団 師団騎兵・偵察連隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "uk-bapaume",
+      "side": "uk",
+      "nodeId": "sw_bapaume",
+      "ammoT": 900,
+      "fuelT": 120,
+      "ammoPerDayT": 300,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "uk-peronne",
+      "side": "uk",
+      "nodeId": "s_peronne",
+      "ammoT": 900,
+      "fuelT": 120,
+      "ammoPerDayT": 300,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "de-cambrai",
+      "side": "de",
+      "nodeId": "ne_cambrai",
+      "ammoT": 600,
+      "fuelT": 40,
+      "ammoPerDayT": 200,
+      "fuelPerDayT": 15
+    }
+  ],
+  "formations": {
+    "uk-3a": {
+      "name": "第3軍(ビング)",
+      "side": "uk",
+      "units": []
+    },
+    "uk-4c": {
+      "name": "第4軍団(ウリー)",
+      "side": "uk",
+      "parent": "uk-3a",
+      "units": [
+        "uk-tk-g",
+        "uk-tk-e",
+        "uk-tk-d",
+        "uk-4c-art1",
+        "uk-4c-art2"
+      ]
+    },
+    "uk-62d": {
+      "name": "第62(西ライディング)師団",
+      "side": "uk",
+      "parent": "uk-4c",
+      "units": [
+        "uk-62d-185",
+        "uk-62d-186",
+        "uk-62d-187",
+        "uk-62d-185-div-eng",
+        "uk-62d-185-div-rec"
+      ]
+    },
+    "uk-51d": {
+      "name": "第51(ハイランド)師団",
+      "side": "uk",
+      "parent": "uk-4c",
+      "units": [
+        "uk-51d-152",
+        "uk-51d-153",
+        "uk-51d-154",
+        "uk-51d-152-div-eng",
+        "uk-51d-152-div-rec"
+      ]
+    },
+    "uk-3c": {
+      "name": "第3軍団(パルトニー)",
+      "side": "uk",
+      "parent": "uk-3a",
+      "units": [
+        "uk-tk-c",
+        "uk-tk-a",
+        "uk-tk-f",
+        "uk-3c-art1",
+        "uk-3c-art2"
+      ]
+    },
+    "uk-6d": {
+      "name": "第6師団",
+      "side": "uk",
+      "parent": "uk-3c",
+      "units": [
+        "uk-6d-71",
+        "uk-6d-16",
+        "uk-6d-18"
+      ]
+    },
+    "uk-20d": {
+      "name": "第20(軽)師団",
+      "side": "uk",
+      "parent": "uk-3c",
+      "units": [
+        "uk-20d-60",
+        "uk-20d-61"
+      ]
+    },
+    "uk-12d": {
+      "name": "第12(東部)師団",
+      "side": "uk",
+      "parent": "uk-3c",
+      "units": [
+        "uk-12d-35",
+        "uk-12d-35-div-eng",
+        "uk-12d-35-div-rec"
+      ]
+    },
+    "uk-29d": {
+      "name": "第29師団",
+      "side": "uk",
+      "parent": "uk-3c",
+      "units": [
+        "uk-29d-88"
+      ]
+    },
+    "de-2a": {
+      "name": "第2軍(マルヴィッツ)",
+      "side": "de",
+      "units": []
+    },
+    "de-20lw": {
+      "name": "第20ラントヴェーア師団",
+      "side": "de",
+      "parent": "de-2a",
+      "units": [
+        "de-20lw-a",
+        "de-20lw-b",
+        "de-20lw-art"
+      ]
+    },
+    "de-54d": {
+      "name": "第54師団",
+      "side": "de",
+      "parent": "de-2a",
+      "units": [
+        "de-54d-84",
+        "de-54d-27",
+        "de-54d-art"
+      ]
+    },
+    "de-9r": {
+      "name": "第9予備師団",
+      "side": "de",
+      "parent": "de-2a",
+      "units": [
+        "de-9r-a",
+        "de-9r-b",
+        "de-9r-c",
+        "de-9r-art"
+      ]
+    },
+    "de-107d": {
+      "name": "第107師団",
+      "side": "de",
+      "parent": "de-2a",
+      "units": [
+        "de-107d-52",
+        "de-107d-227",
+        "de-107d-232",
+        "de-107d-art"
+      ]
+    },
+    "de-20d": {
+      "name": "第20師団",
+      "side": "de",
+      "parent": "de-2a",
+      "units": [
+        "de-20d-a"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "uk-4c",
+      "side": "uk",
+      "name": "第4軍団(第62・第51師団。アヴランクール・フレスキエール・ブルロン)",
+      "formations": [
+        "uk-4c"
+      ]
+    },
+    {
+      "id": "uk-3c",
+      "side": "uk",
+      "name": "第3軍団(第6・第20・第12・第29師団。リベクール・マルコワン・マニエール)",
+      "formations": [
+        "uk-3c"
+      ]
+    },
+    {
+      "id": "de-caudry",
+      "side": "de",
+      "name": "カウドリ集団の北(第20ラントヴェーア師団・第54師団・第20師団)",
+      "formations": [
+        "de-20lw",
+        "de-54d",
+        "de-20d"
+      ]
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "name": "カウドリ集団の南(第9予備師団・第107師団)",
+      "formations": [
+        "de-9r",
+        "de-107d"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "uk",
+    "level": "limited",
+    "summary": "20日、英は試射なしの砲撃と戦車でヒンデンブルク線を破り、アヴランクール・グランクール・リベクール・マルコワンを取って約7km 進んだ。フレスキエールでは第51師団が止まり、マニエールの橋は戦車の重みで落ちて運河の先へ出られなかった。21日にフレスキエールは取ったが、第107師団の着いた独はブルロンの森の前で持ちこたえた(30日の独の反撃で英は取った地の多くを失う)。"
+  }
+}
