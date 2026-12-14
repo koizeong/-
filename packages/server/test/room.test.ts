@@ -290,6 +290,7 @@ const BIG: [string, [string, string[]], [string, string[]], string, boolean?][] 
   ["iwo-jima-1945-02-19", ["us", ["us-4md", "us-28"]], ["jp", ["jp-2mb"]], "*", true],
   ["bobruisk-1944-06-24", ["su", ["su-3a", "su-65a"]], ["de", ["de-41"]], "*"],
   ["lightfoot-1942-10-23", ["br", ["br-xxx-n", "br-xiii"]], ["ax", ["ax-north"]], "*"],
+  ["chosin-1950-11-27", ["un", ["un-5m", "un-1m"]], ["cn", ["cn-58"]], "*"],
   ["mars-1942-11-25", ["su", ["su-north", "su-south"]], ["de", ["de-102"]], "*"],
   ["somme-1916-07-01", ["br", ["br-north", "br-south"]], ["de", ["de-north"]], "*"],
 ];
