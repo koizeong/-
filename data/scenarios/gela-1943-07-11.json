@@ -1,0 +1,852 @@
+{
+  "id": "gela-1943-07-11",
+  "name": "ジェーラの反撃 1943年7月11日(1人用 v0・概略図)",
+  "description": "シチリア上陸の翌朝。ヘルマン・ゲーリング師団の戦車は北と北東から、イタリアのリヴォルノ師団は西から、揚がったばかりの米第1歩兵師団の橋頭堡を海へ追い落としにかかる。米軍は砲も戦車もまだ少ないが、沖の巡洋艦と駆逐艦の艦砲が届く。18×14km、昼だけの1日。",
+  "notes": "1人用 v0(ユーザー判断 2026-12)。地名の位置・海岸線は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。レンジャーは米の1942年の歩兵連隊の3〜4割、第E機動群の R35 は M13/40 の大隊の半分で代える。艦砲射撃・勝利条件・指揮ポイント・航空は仮置き。根拠は docs/research/gela-1943-07.md。作り直しは tools/scenarios/build_gela_1943_07_11.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "de",
+      "it",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "de",
+      "it",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "アメリカ軍",
+      "nation": "us"
+    },
+    {
+      "id": "ax",
+      "name": "枢軸軍(独・伊)",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1943-07-11"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "F": "forest",
+      "T": "town",
+      "S": "sea",
+      "R": "river"
+    },
+    "rows": [
+      "HHHHHHHHH..............HH.................HHHHHHHHHHHHHHHHHHHH..........",
+      "HHHHHHHHHHHHHHHHHHHH...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......HHHHHHHHHHHHHHHHH",
+      ".............HHHHHHHHHHHHHHHHHHHH.R.............................HHHHHHHH",
+      ".............................HHH.R......................................",
+      "..............................H..R................................HH....",
+      "................................R.................................HH....",
+      "................................R.......................................",
+      "...............................RR.......................................",
+      "...............................R........................................",
+      "..............................RR........................................",
+      "..................F...........R......................FFF................",
+      ".................FFF..........R.....................FFFF................",
+      ".................FFF.........RF.....................FFFF................",
+      ".................FFFF........RFF....................FFFF................",
+      "..................FFF.......RFFF.....................FFF................",
+      "............................R.F................HHHH.....................",
+      "............................R..................HHHH.....................",
+      "...........................R............................................",
+      "...........HH....FFF.......R.HHH......................H.................",
+      "...........HHH..FFFFF......RHHHH.....................HHH................",
+      "...........HH....FFF......RRHHHH.....................HHH................",
+      "..........................R.........................HHH.................",
+      "..........................R........................HHHH.................",
+      "..........................R........................HH...................",
+      "F........................RR......................HHH....................",
+      "FF.......................R...................HHHHHHH....................",
+      "FF.......................R...................HHH.HHH....................",
+      "F........................R...................HH.........................",
+      "................TTTTT...R...................HHH....T....................",
+      "S...............TTTTT...R.................HHHHH.........................",
+      "SSSS............TTTTT...R................HHHHHH...HH...................F",
+      "SSSSSS..........TTTTT..RR................HHHHHH...HH.................FFF",
+      "SSSSSSSS........TTTTT..R.................HHHHHH...HH.................FFF",
+      "SSSSSSSSSS.............R................HHFHHHH.....................FFF.",
+      "SSSSSSSSSSSSS......................HHHHHH.F.........................FFF.",
+      "SSSSSSSSSSSSSSSS...................HHHH.............................FF..",
+      "SSSSSSSSSSSSSSSSSSSS...............HHH............................FF....",
+      "SSSSSSSSSSSSSSSSSSSSSSS............HH................FFF.........FFF....",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSS..........H................FF..........FFF....",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSS............................................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS...........................................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.........................................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.........HH............................H",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......HHH...........................H",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS......HHH............................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS...................................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.................................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..............................",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS................HHH.....",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..........HHHH...."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "gela": {
+        "x": 4625,
+        "y": 4875
+      },
+      "piano_lupo": {
+        "x": 11625,
+        "y": 2125
+      },
+      "ponte_olivo": {
+        "x": 7625,
+        "y": 10625
+      },
+      "priolo": {
+        "x": 12875,
+        "y": 5375
+      },
+      "niscemi_road": {
+        "x": 15625,
+        "y": 11875
+      },
+      "butera_road": {
+        "x": 125,
+        "y": 11875
+      },
+      "beach_e": {
+        "x": 9375,
+        "y": 1375
+      },
+      "beach_w": {
+        "x": 4125,
+        "y": 4125
+      },
+      "ne_edge": {
+        "x": 17875,
+        "y": 12625
+      },
+      "n_edge": {
+        "x": 7625,
+        "y": 13875
+      },
+      "nw_edge": {
+        "x": 125,
+        "y": 12625
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "ponte_olivo",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ponte_olivo",
+        "to": "gela",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "gela",
+        "to": "beach_w",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_edge",
+        "to": "niscemi_road",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "niscemi_road",
+        "to": "priolo",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "priolo",
+        "to": "piano_lupo",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "piano_lupo",
+        "to": "beach_e",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "piano_lupo",
+        "to": "gela",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "butera_road",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "butera_road",
+        "to": "gela",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ponte_olivo",
+        "to": "priolo",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 15,
+    "objectives": [
+      {
+        "id": "gela",
+        "name": "ジェーラの町",
+        "x": 4625,
+        "y": 4875,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "piano_lupo",
+        "name": "ピアーノ・ルーポの道の分かれ",
+        "x": 11625,
+        "y": 2125,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "beach_e",
+        "name": "東の海岸",
+        "x": 9375,
+        "y": 1375,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "ponte_olivo",
+        "name": "ポンテ・オリーヴォの飛行場",
+        "x": 7625,
+        "y": 10625,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "ax"
+      }
+    ],
+    "victory": {
+      "ax": {
+        "conditions": [
+          {
+            "id": "hold:gela",
+            "type": "hold",
+            "objective": "gela",
+            "points": 3
+          },
+          {
+            "id": "hold:piano_lupo",
+            "type": "hold",
+            "objective": "piano_lupo",
+            "points": 2
+          },
+          {
+            "id": "hold:beach_e",
+            "type": "hold",
+            "objective": "beach_e",
+            "points": 2
+          },
+          {
+            "id": "hold:ponte_olivo",
+            "type": "hold",
+            "objective": "ponte_olivo",
+            "points": 2
+          },
+          {
+            "id": "us-loss",
+            "type": "enemyLoss",
+            "min": 0.35,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:gela",
+            "hold:beach_e"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:piano_lupo",
+            "hold:ponte_olivo"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:gela",
+            "type": "hold",
+            "objective": "gela",
+            "points": 3
+          },
+          {
+            "id": "hold:piano_lupo",
+            "type": "hold",
+            "objective": "piano_lupo",
+            "points": 2
+          },
+          {
+            "id": "hold:beach_e",
+            "type": "hold",
+            "objective": "beach_e",
+            "points": 2
+          },
+          {
+            "id": "hold:ponte_olivo",
+            "type": "hold",
+            "objective": "ponte_olivo",
+            "points": 2
+          },
+          {
+            "id": "ax-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:gela",
+            "hold:piano_lupo",
+            "hold:ponte_olivo"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:gela",
+            "hold:piano_lupo"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 8,
+      "ax": 8
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.0,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.5
+    },
+    "air": {},
+    "reinforcements": [
+      {
+        "id": "us-2ad-67",
+        "side": "us",
+        "toe": "us-tank-bn-1944",
+        "x": 4125,
+        "y": 4125,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.5,
+        "turn": 8,
+        "name": "第67機甲連隊の大隊(第2機甲師団 B戦闘団。M4)"
+      },
+      {
+        "id": "us-18",
+        "side": "us",
+        "toe": "us-ir-1942",
+        "x": 9375,
+        "y": 1375,
+        "facing": 0,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.9,
+        "turn": 6,
+        "name": "第18歩兵連隊(予備から)"
+      },
+      {
+        "id": "us-32fa",
+        "side": "us",
+        "toe": "us-fa-bn-105",
+        "x": 9375,
+        "y": 1375,
+        "facing": 0,
+        "formation": "column",
+        "strength": 0.8,
+        "turn": 5,
+        "name": "第32野砲大隊"
+      },
+      {
+        "side": "us",
+        "x": 4125,
+        "y": 4125,
+        "facing": 0,
+        "turn": 9,
+        "id": "us-2ad-div-eng",
+        "toe": "us-aeb-1944",
+        "formation": "column",
+        "name": "第2機甲師団 機甲工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "us",
+        "x": 4125,
+        "y": 4125,
+        "facing": 0,
+        "turn": 9,
+        "id": "us-2ad-div-rec",
+        "toe": "us-cav-recon-sqdn-1944",
+        "formation": "column",
+        "name": "第2機甲師団 騎兵偵察大隊",
+        "training": "regular"
+      },
+      {
+        "side": "us",
+        "x": 4125,
+        "y": 4125,
+        "facing": 0,
+        "turn": 9,
+        "id": "us-2ad-div-aa",
+        "toe": "us-aaa-aw-bn-1944",
+        "formation": "column",
+        "name": "第2機甲師団 自動火器対空砲大隊",
+        "training": "regular"
+      }
+    ],
+    "naval": {
+      "us": {
+        "gunfire": {
+          "missionsPerDay": 8,
+          "weapon": "naval_gun",
+          "count": 12,
+          "rangeFromSeaM": 12000
+        }
+      }
+    },
+    "airForces": [
+      {
+        "id": "us-xii",
+        "side": "us",
+        "name": "第12航空支援軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(A-36・P-40)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 36
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "マルタ・ゴゾ・チュニジアから。仮置き"
+      },
+      {
+        "id": "ax-lf2",
+        "side": "ax",
+        "name": "第2航空艦隊(シチリア)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jabo",
+            "name": "戦闘爆撃機(Fw 190・Bf 109)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 30
+          },
+          {
+            "id": "jg",
+            "name": "戦闘機",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 30
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "沖の船を主に攻めた。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-16-1",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 12125,
+      "y": 3625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第16歩兵連隊(ピアーノ・ルーポ)",
+      "training": "veteran",
+      "strength": 0.85,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-26",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 5875,
+      "y": 6375,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第26歩兵連隊(ジェーラの北、国道117号)",
+      "training": "veteran",
+      "strength": 0.85,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-rangers",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 4125,
+      "y": 5125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "ダービー部隊(第1・第4レンジャー大隊。ジェーラの町)",
+      "training": "elite",
+      "strength": 0.35,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-505",
+      "side": "us",
+      "toe": "us-pir-1944",
+      "x": 11625,
+      "y": 4875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第505落下傘歩兵連隊の降りた兵(散らばった。ピアーノ・ルーポの北)",
+      "training": "elite",
+      "strength": 0.25
+    },
+    {
+      "id": "us-7fa",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 9125,
+      "y": 2625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第7野砲大隊(揚がったばかり)",
+      "strength": 0.6
+    },
+    {
+      "id": "us-33fa",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 5375,
+      "y": 3625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第33野砲大隊",
+      "strength": 0.6
+    },
+    {
+      "id": "us-ranger-cannon",
+      "side": "us",
+      "toe": "us-afa-bn-m7",
+      "x": 4625,
+      "y": 4375,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "レンジャーの砲(イタリアの砲を奪ったもの・第83化学迫撃大隊を代える)",
+      "strength": 0.4
+    },
+    {
+      "id": "hg-pz-w",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 8125,
+      "y": 12625,
+      "facing": 180,
+      "formation": "column",
+      "name": "ヘルマン・ゲーリング戦車連隊(西の縦隊。国道117号)",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "hg-pg",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 9125,
+      "y": 13125,
+      "facing": 180,
+      "formation": "column",
+      "name": "ヘルマン・ゲーリング装甲擲弾兵連隊",
+      "training": "green",
+      "strength": 0.8
+    },
+    {
+      "id": "hg-tiger",
+      "side": "ax",
+      "toe": "de-tiger-abt-1942",
+      "x": 15125,
+      "y": 12625,
+      "facing": 225,
+      "formation": "column",
+      "name": "第504重戦車大隊の第2中隊(ティーガー。東の縦隊)",
+      "training": "regular",
+      "strength": 0.4
+    },
+    {
+      "id": "hg-pz-e",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 16125,
+      "y": 13125,
+      "facing": 225,
+      "formation": "column",
+      "name": "ヘルマン・ゲーリング戦車連隊の大隊(東の縦隊。ニシェーミから)",
+      "training": "regular",
+      "strength": 0.4
+    },
+    {
+      "id": "hg-art",
+      "side": "ax",
+      "toe": "de-pz-art-regt-1942",
+      "x": 10875,
+      "y": 13875,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "ヘルマン・ゲーリング砲兵連隊",
+      "strength": 0.7
+    },
+    {
+      "id": "it-33",
+      "side": "ax",
+      "toe": "it-ir-1940",
+      "x": 125,
+      "y": 10875,
+      "facing": 135,
+      "formation": "column",
+      "name": "第33歩兵連隊(リヴォルノ師団)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "it-34",
+      "side": "ax",
+      "toe": "it-ir-1940",
+      "x": 125,
+      "y": 9875,
+      "facing": 135,
+      "formation": "column",
+      "name": "第34歩兵連隊(リヴォルノ師団)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "it-28art",
+      "side": "ax",
+      "toe": "it-art-regt-1942",
+      "x": 125,
+      "y": 11875,
+      "facing": 135,
+      "formation": "deployed",
+      "name": "第28砲兵連隊(リヴォルノ師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "it-mge",
+      "side": "ax",
+      "toe": "it-m13-bn-1941",
+      "x": 2875,
+      "y": 10875,
+      "facing": 180,
+      "formation": "column",
+      "name": "第E機動群(ルノー R35。M13/40 で代える)",
+      "training": "green",
+      "strength": 0.4
+    },
+    {
+      "id": "us-82-div-eng",
+      "side": "us",
+      "toe": "us-ab-eng-bn-1944",
+      "x": 12375.0,
+      "y": 3625.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第82空挺師団 空挺工兵大隊"
+    },
+    {
+      "id": "us-82-div-rec",
+      "side": "us",
+      "toe": "us-ab-recon-plt-1944",
+      "x": 13375.0,
+      "y": 4125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第82空挺師団 師団偵察小隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 13375.0,
+      "y": 2375.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-beach",
+      "side": "us",
+      "nodeId": "beach_e",
+      "ammoT": 300,
+      "fuelT": 80,
+      "ammoPerDayT": 200,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "ax-north",
+      "side": "ax",
+      "nodeId": "n_edge",
+      "ammoT": 300,
+      "fuelT": 100
+    }
+  ],
+  "formations": {
+    "us-2c": {
+      "name": "米第2軍団(ブラッドレー)",
+      "side": "us",
+      "units": [
+        "us-corps-haa-1"
+      ]
+    },
+    "us-1id": {
+      "name": "第1歩兵師団(アレン)",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-16-1",
+        "us-26",
+        "us-18",
+        "us-7fa",
+        "us-33fa",
+        "us-32fa"
+      ]
+    },
+    "us-force-x": {
+      "name": "ダービー部隊(レンジャー)",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-rangers",
+        "us-ranger-cannon"
+      ]
+    },
+    "us-82": {
+      "name": "第82空挺師団の第505落下傘歩兵連隊",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-505",
+        "us-82-div-eng",
+        "us-82-div-rec"
+      ]
+    },
+    "us-2ad": {
+      "name": "第2機甲師団 B戦闘団",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-2ad-67",
+        "us-2ad-div-eng",
+        "us-2ad-div-rec",
+        "us-2ad-div-aa"
+      ]
+    },
+    "ax-16c": {
+      "name": "イタリア第16軍団",
+      "side": "ax",
+      "units": []
+    },
+    "hg": {
+      "name": "ヘルマン・ゲーリング師団(コンラート)",
+      "side": "ax",
+      "parent": "ax-16c",
+      "units": [
+        "hg-pz-w",
+        "hg-pg",
+        "hg-tiger",
+        "hg-pz-e",
+        "hg-art"
+      ]
+    },
+    "it-livorno": {
+      "name": "リヴォルノ師団",
+      "side": "ax",
+      "parent": "ax-16c",
+      "units": [
+        "it-33",
+        "it-34",
+        "it-28art"
+      ]
+    },
+    "it-mge-f": {
+      "name": "第E機動群",
+      "side": "ax",
+      "parent": "ax-16c",
+      "units": [
+        "it-mge"
+      ]
+    }
+  },
+  "commands": [],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "ヘルマン・ゲーリング師団の戦車は海岸の砂丘の手前まで迫ったが、艦砲射撃と揚がったばかりの砲・戦車、レンジャーと第16・第26連隊に止められた。リヴォルノ師団の攻撃はジェーラの町の前で崩れた。午後、グッツォーニは攻撃をやめさせ、ヘルマン・ゲーリング師団をカルタジローネへ下げた。ポンテ・オリーヴォの飛行場は12日に米軍が取った。"
+  }
+}

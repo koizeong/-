@@ -222,7 +222,9 @@ export function planAssault(view: SideView, a: Assessment, ctx: SimContext, seed
   // 突入中の味方がいる・味方が着弾範囲に近すぎるなら撃たない
   const storming = group.some((u) => assaulting(u, ctx) && distance(u.pos, target) <= 3000);
   const tooClose = view.own.some((f) => distance(f.pos, target) < impact + DANGER_CLOSE_MARGIN_M);
-  const assembled = group.filter((u) => distance(u.pos, slots.get(u.id)!) <= ASSEMBLED_M || distance(u.pos, target) <= STAGING_M).length;
+  // 集結点の近く、または目標から集結の距離(+ASSEMBLED_M)の内にいれば集結済み。攻める顔ぶれはターンごとに入れ替わり、集結点も動くので、
+  // 集結点だけで数えると、前線に張りついた部隊がいつまでも「集結していない」ことになり砲撃を要請しなかった(ヴィミー・リッジ)
+  const assembled = group.filter((u) => distance(u.pos, slots.get(u.id)!) <= ASSEMBLED_M || distance(u.pos, target) <= STAGING_M + ASSEMBLED_M).length;
   // 包囲中は、囲んでいる間ずっと撃ち続ける(干上がらせる)
   const requestBarrage = siege
     ? !barragePending && !tooClose

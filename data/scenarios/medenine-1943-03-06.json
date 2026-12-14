@@ -1,0 +1,1040 @@
+{
+  "id": "medenine-1943-03-06",
+  "name": "メドニンの戦い 1943年3月6日(1人用 v0・概略図)",
+  "description": "ロンメルのアフリカでの最後の攻撃。第10・第15・第21装甲師団は霧の朝、マトマタの丘から東へ出て、メドニンの前の英第8軍を叩きにかかる。暗号の解読で攻撃を知ったモントゴメリーは、対戦車砲の幕を隠して待っている。装甲師団は幕を破ってタジェラ・ケールの高みを取れるか。20×16km、昼だけの1日。",
+  "notes": "1人用 v0(ユーザー判断 2026-12)。地名の位置・丘・ワディは概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。英の対戦車連隊は1944年の編制表(17ポンド砲)で代える(実際は6ポンド砲が主)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/medenine-1943-03.md。作り直しは tools/scenarios/build_medenine_1943_03_06.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "uk",
+      "it",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "uk",
+      "it",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "br",
+      "name": "イギリス軍(第8軍)",
+      "nation": "uk"
+    },
+    {
+      "id": "ax",
+      "name": "枢軸軍(独・伊)",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1943-03-06"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "T": "town",
+      "R": "river"
+    },
+    "rows": [
+      "HHHHHHHHHH......HH..............................................................",
+      "HHHHHHHHHH.....HHHH.............................................................",
+      "HHHHHHHHHH....HHHHHH............................................................",
+      "HHHHHHHHHH....HHHHHH..........................................HHHHHHHHHHH.......",
+      "HHHHHHHHHH.....HH.............................................HHHHHHHHHHH.......",
+      "HHHHHHRRHH...................................................HHHHHHHHHHHH.......",
+      "HHHHHHHRRR...................................................HHHHHHHHHHHH.......",
+      "HHHHHHHHHRR..................................................HHHHHHHHHHHH.......",
+      "HHHHHHHHHH.RR................................................HHHHHHHHHHHH.......",
+      "HHHHHHHHHH...RR..............................................HHHHHHHHHHH........",
+      "HHHHHHHHHH....RRR.................................................HHHHH.........",
+      "HHHHHHHHHH......RR.................................................HHH..........",
+      "HHHHHHHHHH........RR............................................................",
+      "HHHHHHHHHH.........RRR.HH.......................................................",
+      "HHHHHHHHHHHHHH.......RRHHH.....................................................H",
+      "HHHHHHHHHHHHHH........HRR.....................................................HH",
+      "HHHHHHHHHHHHHH.........H.RRR..................................................HH",
+      "HHHHHHHHHH.HHH..............RRRR..............................................HH",
+      "HHHHHHHHHH......................RRRR............................HHH..........RRR",
+      "HHHHHHHHHH..........................RRRRR......................HHHH.....RRRRRHHH",
+      "HHHHHHHHHH..............................RRRRR...................HH.RRRRR......HH",
+      "HHHHHHHHHH..................................RRRRR.............RRRRR...........HH",
+      "HHHHHHHHHH..............HH.....................HRRRRRH...RRRRR................HH",
+      "HHHHHHHHHH.............HHHH...................HHHHHHRRRRR..HHH................HH",
+      "HHHHHHHHHH..............H.....................HHHHHHHHH....HHH.................H",
+      "HHHHHHHHHH....................................HHHHHHHH....HHH...................",
+      "HHHHHHHHHH....................................HHHHHHHH....HHH...................",
+      "HHHHHHHHHH....................................HHHHHHHH....HHH...................",
+      "HHHHHHHHHH....................................HHHHHHH......H....................",
+      "HHHHHHHHHH....................................HHHHHHH...........................",
+      "HHHHHHHHHH....................................HHHHHHH...........................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH.....................................HH...............................",
+      "HHHHHHHHHH.....................................HHH..............................",
+      "HHHHHHHHHH.....................................HHH..............................",
+      "HHHHHHHHHH......................................H...............................",
+      "HHHHHHHHHH......................................H...............................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH...................H..................................................",
+      "HHHHHHHHHH..................HHHHH.....................T.........................",
+      "HHHHHHHHHH..................HHH.................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH........................................................TTT...........",
+      "HHHHHHHHHH........................................................TTT...........",
+      "HHHHHHHHHH........................................................TTT...........",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................",
+      "HHHHHHHHHH......................................................................"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "medenine": {
+        "x": 16875,
+        "y": 1875
+      },
+      "tadjera": {
+        "x": 12375,
+        "y": 9125
+      },
+      "metameur": {
+        "x": 13625,
+        "y": 4125
+      },
+      "road_mareth": {
+        "x": 9125,
+        "y": 14625
+      },
+      "pass": {
+        "x": 2625,
+        "y": 6875
+      },
+      "wadi": {
+        "x": 6375,
+        "y": 11875
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 6875
+      },
+      "n_edge": {
+        "x": 9125,
+        "y": 15875
+      },
+      "se_edge": {
+        "x": 19875,
+        "y": 1625
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "road_mareth",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "road_mareth",
+        "to": "tadjera",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tadjera",
+        "to": "metameur",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "metameur",
+        "to": "medenine",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "medenine",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "w_edge",
+        "to": "pass",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass",
+        "to": "metameur",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass",
+        "to": "wadi",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wadi",
+        "to": "road_mareth",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wadi",
+        "to": "tadjera",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 12,
+    "objectives": [
+      {
+        "id": "medenine",
+        "name": "メドニン",
+        "x": 16875,
+        "y": 1875,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "br"
+      },
+      {
+        "id": "tadjera",
+        "name": "タジェラ・ケールの高み",
+        "x": 12375,
+        "y": 9125,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "br"
+      },
+      {
+        "id": "metameur",
+        "name": "メタムール",
+        "x": 13625,
+        "y": 4125,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "br"
+      },
+      {
+        "id": "pass",
+        "name": "ハッルーフの峠",
+        "x": 2625,
+        "y": 6875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "ax"
+      }
+    ],
+    "victory": {
+      "ax": {
+        "conditions": [
+          {
+            "id": "hold:medenine",
+            "type": "hold",
+            "objective": "medenine",
+            "points": 3
+          },
+          {
+            "id": "hold:tadjera",
+            "type": "hold",
+            "objective": "tadjera",
+            "points": 3
+          },
+          {
+            "id": "hold:metameur",
+            "type": "hold",
+            "objective": "metameur",
+            "points": 2
+          },
+          {
+            "id": "hold:pass",
+            "type": "hold",
+            "objective": "pass",
+            "points": 1
+          },
+          {
+            "id": "br-loss",
+            "type": "enemyLoss",
+            "min": 0.15,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:tadjera",
+            "hold:metameur"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "br-loss"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "br": {
+        "conditions": [
+          {
+            "id": "hold:medenine",
+            "type": "hold",
+            "objective": "medenine",
+            "points": 3
+          },
+          {
+            "id": "hold:tadjera",
+            "type": "hold",
+            "objective": "tadjera",
+            "points": 3
+          },
+          {
+            "id": "hold:metameur",
+            "type": "hold",
+            "objective": "metameur",
+            "points": 2
+          },
+          {
+            "id": "hold:pass",
+            "type": "hold",
+            "objective": "pass",
+            "points": 1
+          },
+          {
+            "id": "ax-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 3
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:medenine",
+            "hold:tadjera",
+            "hold:metameur",
+            "ax-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:medenine",
+            "hold:tadjera"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "br": 8,
+      "ax": 9
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.7,
+      "allowed": [
+        "fog"
+      ],
+      "schedule": [
+        {
+          "turn": 4,
+          "weather": "clear",
+          "allowed": [
+            "clear",
+            "overcast"
+          ]
+        }
+      ]
+    },
+    "air": {},
+    "reinforcements": [
+      {
+        "id": "de-164",
+        "side": "ax",
+        "toe": "de-ir-1942",
+        "x": 9125,
+        "y": 15875,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.6,
+        "turn": 5,
+        "name": "第164軽師団の連隊"
+      },
+      {
+        "id": "br-guards-tk",
+        "side": "br",
+        "toe": "uk-armd-regt-1942",
+        "x": 19875,
+        "y": 1625,
+        "facing": 315,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 7,
+        "name": "第8機甲旅団の連隊(南から)"
+      },
+      {
+        "side": "ax",
+        "x": 9125,
+        "y": 15875,
+        "facing": 180,
+        "turn": 6,
+        "id": "de-164-div-eng",
+        "toe": "de-pi-bn-1940",
+        "formation": "column",
+        "name": "第164軽師団 工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "ax",
+        "x": 9125,
+        "y": 15875,
+        "facing": 180,
+        "turn": 6,
+        "id": "de-164-div-rec",
+        "toe": "de-aa-id-1940",
+        "formation": "column",
+        "name": "第164軽師団 捜索大隊",
+        "training": "regular"
+      },
+      {
+        "side": "ax",
+        "x": 9125,
+        "y": 15875,
+        "facing": 180,
+        "turn": 6,
+        "id": "de-164-div-aa",
+        "toe": "de-fla-kp-1940",
+        "formation": "column",
+        "name": "第164軽師団 高射機関砲中隊",
+        "training": "regular"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "br-daf",
+        "side": "br",
+        "name": "西方砂漠空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "kh",
+            "name": "キティホーク・ハリケーン",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 48
+          },
+          {
+            "id": "sp",
+            "name": "スピットファイア",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 24
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "霧が晴れてから。仮置き"
+      },
+      {
+        "id": "ax-fl",
+        "side": "ax",
+        "name": "アフリカ航空司令部",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jabo",
+            "name": "Bf 109・Ju 87",
+            "toe": "gen_air_dive_bomber",
+            "base": "b1",
+            "aircraft": 24
+          },
+          {
+            "id": "jg",
+            "name": "Bf 109",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 24
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "br-201g",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 12375,
+      "y": 9625,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第201近衛旅団(タジェラ・ケール)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-131",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 10875,
+      "y": 6375,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第131(クィーンズ)旅団(第7機甲師団)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-5nz",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 12375,
+      "y": 3125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "NZ 第5旅団(メドニンの西)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-154",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 10875,
+      "y": 12875,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第154旅団(第51ハイランド師団)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-atk-1",
+      "side": "br",
+      "toe": "uk-atk-regt-1944",
+      "x": 11375,
+      "y": 8875,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "対戦車砲の幕(北。第7機甲師団の対戦車連隊)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-atk-2",
+      "side": "br",
+      "toe": "uk-atk-regt-1944",
+      "x": 10125,
+      "y": 6625,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "対戦車砲の幕(中。第65対戦車連隊)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-atk-3",
+      "side": "br",
+      "toe": "uk-atk-regt-1944",
+      "x": 11375,
+      "y": 3875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "対戦車砲の幕(南。NZ 第7対戦車連隊)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "br-22-a",
+      "side": "br",
+      "toe": "uk-armd-regt-1942",
+      "x": 14625,
+      "y": 7375,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第22機甲旅団の連隊(後ろに控える)",
+      "training": "veteran"
+    },
+    {
+      "id": "br-22-b",
+      "side": "br",
+      "toe": "uk-armd-regt-1942",
+      "x": 15125,
+      "y": 5125,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第22機甲旅団の連隊(第2)",
+      "training": "veteran"
+    },
+    {
+      "id": "br-4lab",
+      "side": "br",
+      "toe": "uk-armd-regt-1942",
+      "x": 15625,
+      "y": 1875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "NZ 第4軽機甲旅団の連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "br-7art",
+      "side": "br",
+      "toe": "uk-divarty-25pdr",
+      "x": 16125,
+      "y": 6875,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第7機甲師団の砲兵"
+    },
+    {
+      "id": "br-nzart",
+      "side": "br",
+      "toe": "uk-divarty-25pdr",
+      "x": 16625,
+      "y": 2375,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "NZ 師団の砲兵"
+    },
+    {
+      "id": "br-51art",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 14125,
+      "y": 11875,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第51師団の野砲連隊"
+    },
+    {
+      "id": "de-10pz-pz",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 3125,
+      "y": 6875,
+      "facing": 90,
+      "formation": "column",
+      "name": "第7戦車連隊(第10装甲師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "de-10pz-86",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 2125,
+      "y": 6125,
+      "facing": 90,
+      "formation": "column",
+      "name": "第86装甲擲弾兵連隊(第10装甲師団)",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "de-21pz-pz",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 3875,
+      "y": 9125,
+      "facing": 90,
+      "formation": "column",
+      "name": "第5戦車連隊(第21装甲師団)",
+      "training": "veteran",
+      "strength": 0.4
+    },
+    {
+      "id": "de-21pz-104",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 3125,
+      "y": 9875,
+      "facing": 90,
+      "formation": "column",
+      "name": "第104装甲擲弾兵連隊(第21装甲師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "de-15pz-pz",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 6625,
+      "y": 12875,
+      "facing": 135,
+      "formation": "column",
+      "name": "第8戦車連隊(第15装甲師団)",
+      "training": "veteran",
+      "strength": 0.4
+    },
+    {
+      "id": "de-15pz-115",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 7625,
+      "y": 13875,
+      "facing": 135,
+      "formation": "column",
+      "name": "第115装甲擲弾兵連隊(第15装甲師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "de-90l",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 9625,
+      "y": 14625,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第90軽師団の連隊(北から)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "it-spezia",
+      "side": "ax",
+      "toe": "it-ir-1940",
+      "x": 10875,
+      "y": 15125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "スペツィア師団の連隊(北から)",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "de-art-1",
+      "side": "ax",
+      "toe": "de-pz-art-regt-1942",
+      "x": 1125,
+      "y": 8125,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "装甲師団の砲兵(第10・第21)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-art-2",
+      "side": "ax",
+      "toe": "de-pz-art-regt-1942",
+      "x": 7125,
+      "y": 14375,
+      "facing": 135,
+      "formation": "deployed",
+      "name": "装甲師団の砲兵(第15)",
+      "strength": 0.7
+    },
+    {
+      "id": "it-art",
+      "side": "ax",
+      "toe": "it-art-regt-1942",
+      "x": 8125,
+      "y": 15625,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "イタリア軍の砲兵",
+      "strength": 0.6
+    },
+    {
+      "id": "br-154-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 12375.0,
+      "y": 13375.0,
+      "facing": 315,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第51ハイランド師団 師団工兵"
+    },
+    {
+      "id": "br-154-div-rec",
+      "side": "br",
+      "toe": "uk-recce-regt-1944",
+      "x": 12125.0,
+      "y": 14125.0,
+      "facing": 315,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第51ハイランド師団 偵察連隊"
+    },
+    {
+      "id": "br-154-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 12625.0,
+      "y": 12375.0,
+      "facing": 315,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第51ハイランド師団 軽対空砲連隊"
+    },
+    {
+      "id": "br-51art-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 15625.0,
+      "y": 11875.0,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第51師団 師団工兵"
+    },
+    {
+      "id": "br-51art-div-rec",
+      "side": "br",
+      "toe": "uk-recce-regt-1944",
+      "x": 15625.0,
+      "y": 12875.0,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第51師団 偵察連隊"
+    },
+    {
+      "id": "br-51art-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 15625.0,
+      "y": 10875.0,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第51師団 軽対空砲連隊"
+    },
+    {
+      "id": "de-90l-div-eng",
+      "side": "ax",
+      "toe": "de-pi-bn-1940",
+      "x": 9125.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第90軽師団 工兵大隊"
+    },
+    {
+      "id": "de-90l-div-rec",
+      "side": "ax",
+      "toe": "de-aa-id-1940",
+      "x": 7875.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第90軽師団 捜索大隊"
+    },
+    {
+      "id": "de-90l-div-aa",
+      "side": "ax",
+      "toe": "de-fla-kp-1940",
+      "x": 9875.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第90軽師団 高射機関砲中隊"
+    },
+    {
+      "id": "ax-corps-haa-1",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 8375.0,
+      "y": 15625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "br-corps-haa-1",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 13875.0,
+      "y": 13625.0,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "br-medenine",
+      "side": "br",
+      "nodeId": "se_edge",
+      "ammoT": 500,
+      "fuelT": 200,
+      "ammoPerDayT": 200,
+      "fuelPerDayT": 80
+    },
+    {
+      "id": "ax-mareth",
+      "side": "ax",
+      "nodeId": "n_edge",
+      "ammoT": 300,
+      "fuelT": 80
+    },
+    {
+      "id": "ax-pass",
+      "side": "ax",
+      "nodeId": "w_edge",
+      "ammoT": 200,
+      "fuelT": 80
+    }
+  ],
+  "formations": {
+    "br-30c": {
+      "name": "第30軍団(リース)",
+      "side": "br",
+      "units": [
+        "br-51art",
+        "br-154",
+        "br-154-div-eng",
+        "br-154-div-rec",
+        "br-154-div-aa",
+        "br-51art-div-eng",
+        "br-51art-div-rec",
+        "br-51art-div-aa"
+      ]
+    },
+    "br-7ad": {
+      "name": "第7機甲師団",
+      "side": "br",
+      "parent": "br-30c",
+      "units": [
+        "br-131",
+        "br-22-a",
+        "br-22-b",
+        "br-7art",
+        "br-atk-1",
+        "br-atk-2"
+      ]
+    },
+    "br-201": {
+      "name": "第201近衛旅団",
+      "side": "br",
+      "parent": "br-30c",
+      "units": [
+        "br-201g"
+      ]
+    },
+    "br-nz": {
+      "name": "ニュージーランド師団(フライバーグ)",
+      "side": "br",
+      "parent": "br-30c",
+      "units": [
+        "br-5nz",
+        "br-4lab",
+        "br-nzart",
+        "br-atk-3"
+      ]
+    },
+    "br-8ab": {
+      "name": "第8機甲旅団",
+      "side": "br",
+      "parent": "br-30c",
+      "units": [
+        "br-guards-tk"
+      ]
+    },
+    "ax-dak": {
+      "name": "アフリカ軍団(クラーマー)",
+      "side": "ax",
+      "units": []
+    },
+    "de-10pz": {
+      "name": "第10装甲師団",
+      "side": "ax",
+      "parent": "ax-dak",
+      "units": [
+        "de-10pz-pz",
+        "de-10pz-86",
+        "de-art-1"
+      ]
+    },
+    "de-21pz": {
+      "name": "第21装甲師団",
+      "side": "ax",
+      "parent": "ax-dak",
+      "units": [
+        "de-21pz-pz",
+        "de-21pz-104"
+      ]
+    },
+    "de-15pz": {
+      "name": "第15装甲師団",
+      "side": "ax",
+      "parent": "ax-dak",
+      "units": [
+        "de-15pz-pz",
+        "de-15pz-115",
+        "de-art-2"
+      ]
+    },
+    "ax-north": {
+      "name": "第90軽・第164軽・スペツィア師団の一部",
+      "side": "ax",
+      "parent": "ax-dak",
+      "units": [
+        "de-90l",
+        "it-spezia",
+        "it-art",
+        "de-164",
+        "de-90l-div-eng",
+        "de-90l-div-rec",
+        "de-90l-div-aa",
+        "de-164-div-eng",
+        "de-164-div-rec",
+        "de-164-div-aa"
+      ]
+    }
+  },
+  "commands": [],
+  "historicalOutcome": {
+    "winner": "br",
+    "level": "decisive",
+    "summary": "独の装甲師団は朝の霧の中で英の陣地へ出たが、隠れた対戦車砲の幕に3度ぶつかって41〜52両を失い、夕方にメッセは攻撃をやめた。英の損害は約130人、戦車の損失はほとんどなかった。3日後、ロンメルはアフリカを去った。"
+  }
+}

@@ -374,7 +374,7 @@ describe("2人用の中規模の作戦(ユーザー判断)", () => {
 });
 
 // 1人用の作戦(ユーザー判断 2026-12:1人用・2人用・4人用を6つずつ)。指揮区分は陣営まるごと1つで、陸の地図は2人用より狭い
-const SOLO: string[] = ["hill112-1944-07-10", "kapyong-1951-04-23"];
+const SOLO: string[] = ["hill112-1944-07-10", "kapyong-1951-04-23", "gela-1943-07-11", "medenine-1943-03-06", "isurava-1942-08-26", "vimy-1917-04-09"];
 
 describe("1人用の作戦(ユーザー判断)", () => {
   const bastogne = data.scenarios.get("bastogne-1944-12")!;

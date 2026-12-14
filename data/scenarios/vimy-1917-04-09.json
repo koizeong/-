@@ -1,0 +1,975 @@
+{
+  "id": "vimy-1917-04-09",
+  "name": "ヴィミー・リッジの戦い 1917年4月9〜10日(1人用 v0・概略図)",
+  "description": "復活祭の月曜日の朝、雪とみぞれの中。カナダ軍団の4つの師団は、3週間の砲撃で砲弾穴だらけになった斜面を移動弾幕の後ろについて登り、独第6軍の3つの師団が守るヴィミーの尾根を取りにかかる。尾根の頂の145高地とテリュス、東の麓の第3線まで届くか。第一次大戦のルールパック。14×10km、2日。",
+  "notes": "1人用 v0(ユーザー判断 2026-12)。地名・尾根・線の位置は直線の概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。カナダの旅団は英の1918年の歩兵旅団で代える。坑道(地下道)と坑道の爆破は表さない。鉄条網は砲撃でほとんど切られたので置かない。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/vimy-1917-04.md。作り直しは tools/scenarios/build_vimy_1917_04_09.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "ca",
+      "name": "カナダ軍団",
+      "nation": "ca"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1917-04-09"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "C": "cratered",
+      "X": "trench"
+    },
+    "rows": [
+      "........................................................",
+      ".............................X..........................",
+      ".....................HHHHH...XX.........................",
+      ".....................HHHHHH...X.........................",
+      "...................CCHHHHHH...X.........................",
+      "................C.XCCHHHHHH...X.........................",
+      ".................CXXCHHHHHHH...XFFFFFFFFFF..............",
+      ".................CCXCHHHHHTH...XFFFFFFFFFF..............",
+      "...............T.CCXCCHHHHHH...XFFFFFFFFFF..............",
+      "..................CXXCHHHHHHH...XFF.F...................",
+      "..................CCXCCHHHHHH...X.......................",
+      "..................CCXHHHHHHHH...X.......................",
+      "..................CCXHHHHHHHHFFFXX......................",
+      "................H..CCHHHHHHHHFFF.X......................",
+      "...............HHH.CCHHHHHHHHFFF.X......................",
+      "...............HHH.CCHHHHHHHHH...XX.....................",
+      "................H...CCXCCHHHHHH..TX.....................",
+      "....................CCXCCHHHHHH...X.....................",
+      "....................C.XCCHHHHHH...X.....................",
+      "FF...................CXXCHHHHHHH.FFFFF..................",
+      "FF...................CCXCCHHHHHH.FFFFF.HHH..............",
+      ".....................CCXCCHHHHHH.FFFFF.HHHH.............",
+      "......................CXXCHHHHHHHFFFFF.HHHHHHH..........",
+      "..................T...CCXCCHHHHHHFFFFT.HHHHHHHH.........",
+      "......................CCXC.HHHTHHF..X..HHHHHHH..........",
+      "......................CCX.CHHHHHH...XX..................",
+      ".......................CCXCCHHHHHH...X..................",
+      ".......FFF.............CCXC.HHHHHH...X..................",
+      ".......FFFF............CCX.CHHHHHH......................",
+      ".......FFF..............CCXCCHHHHH......................",
+      "........................CCXCCHHHHH......................",
+      "........................C.X.............................",
+      "........................................................",
+      "........................................................",
+      "........................................................",
+      "................F.......................................",
+      "...............FFF......................................",
+      "...............FFF......................................",
+      "........................................................",
+      "..............F........................................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "hill145": {
+        "x": 5875,
+        "y": 6625
+      },
+      "pimple": {
+        "x": 5625,
+        "y": 8375
+      },
+      "thelus": {
+        "x": 7625,
+        "y": 3875
+      },
+      "farbus": {
+        "x": 9375,
+        "y": 4125
+      },
+      "vimy": {
+        "x": 8375,
+        "y": 5875
+      },
+      "neuville": {
+        "x": 4625,
+        "y": 4125
+      },
+      "souchez": {
+        "x": 3875,
+        "y": 7875
+      },
+      "givenchy": {
+        "x": 6625,
+        "y": 8125
+      },
+      "w_edge": {
+        "x": 125,
+        "y": 4125
+      },
+      "nw_edge": {
+        "x": 125,
+        "y": 9125
+      },
+      "e_edge": {
+        "x": 13875,
+        "y": 5875
+      },
+      "se_edge": {
+        "x": 13875,
+        "y": 1125
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "neuville",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "souchez",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "neuville",
+        "to": "thelus",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thelus",
+        "to": "farbus",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "souchez",
+        "to": "givenchy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "givenchy",
+        "to": "vimy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vimy",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "farbus",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "neuville",
+        "to": "hill145",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill145",
+        "to": "vimy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thelus",
+        "to": "vimy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "souchez",
+        "to": "pimple",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pimple",
+        "to": "givenchy",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 26,
+    "objectives": [
+      {
+        "id": "hill145",
+        "name": "145高地",
+        "x": 5875,
+        "y": 6625,
+        "radiusM": 500,
+        "weight": 3,
+        "initialHolder": "de"
+      },
+      {
+        "id": "pimple",
+        "name": "ピンプル",
+        "x": 5625,
+        "y": 8375,
+        "radiusM": 400,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "thelus",
+        "name": "テリュス",
+        "x": 7625,
+        "y": 3875,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "crest_s",
+        "name": "尾根の南の頂(テリュスの北)",
+        "x": 7125,
+        "y": 5125,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "ca": {
+        "conditions": [
+          {
+            "id": "hold:hill145",
+            "type": "hold",
+            "objective": "hill145",
+            "points": 3
+          },
+          {
+            "id": "hold:pimple",
+            "type": "hold",
+            "objective": "pimple",
+            "points": 1
+          },
+          {
+            "id": "hold:thelus",
+            "type": "hold",
+            "objective": "thelus",
+            "points": 2
+          },
+          {
+            "id": "hold:crest_s",
+            "type": "hold",
+            "objective": "crest_s",
+            "points": 2
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:hill145",
+            "hold:thelus",
+            "hold:crest_s",
+            "hold:pimple"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:hill145"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:hill145",
+            "type": "hold",
+            "objective": "hill145",
+            "points": 3
+          },
+          {
+            "id": "hold:pimple",
+            "type": "hold",
+            "objective": "pimple",
+            "points": 1
+          },
+          {
+            "id": "hold:thelus",
+            "type": "hold",
+            "objective": "thelus",
+            "points": 2
+          },
+          {
+            "id": "hold:crest_s",
+            "type": "hold",
+            "objective": "crest_s",
+            "points": 2
+          },
+          {
+            "id": "ca-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:hill145",
+            "hold:crest_s",
+            "hold:thelus"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:hill145"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "ca": 16,
+      "de": 10
+    },
+    "weather": {
+      "initial": "snow",
+      "changeChancePerHour": 0.05,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.4,
+      "allowed": [
+        "snow",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 14,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "reinforcements": [
+      {
+        "id": "de-111-a",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 13875,
+        "y": 5875,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 12,
+        "name": "第111歩兵師団の連隊(反撃に来た)"
+      },
+      {
+        "id": "de-111-b",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 13875,
+        "y": 1125,
+        "facing": 300,
+        "formation": "column",
+        "training": "regular",
+        "turn": 17,
+        "name": "第111歩兵師団の連隊(第2)"
+      }
+    ],
+    "preRegistered": {
+      "ca": [
+        {
+          "x": 4962,
+          "y": 7738
+        },
+        {
+          "x": 6204,
+          "y": 8121
+        },
+        {
+          "x": 7733,
+          "y": 8591
+        },
+        {
+          "x": 5462,
+          "y": 6113
+        },
+        {
+          "x": 6704,
+          "y": 6496
+        },
+        {
+          "x": 8233,
+          "y": 6966
+        },
+        {
+          "x": 5962,
+          "y": 4488
+        },
+        {
+          "x": 7204,
+          "y": 4871
+        },
+        {
+          "x": 8733,
+          "y": 5341
+        },
+        {
+          "x": 6462,
+          "y": 2863
+        },
+        {
+          "x": 7704,
+          "y": 3246
+        },
+        {
+          "x": 9233,
+          "y": 3716
+        }
+      ]
+    }
+  },
+  "units": [
+    {
+      "id": "ca-1-1",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 4243,
+      "y": 7695,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ第12旅団(第4師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-1-2",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 3478,
+      "y": 7460,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第11旅団(第4師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-1-3",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 2713,
+      "y": 7224,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第10旅団(第4師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-2-1",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 4743,
+      "y": 6070,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ第7旅団(第3師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-2-2",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 3978,
+      "y": 5835,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第8旅団(第3師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-2-3",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 3213,
+      "y": 5599,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第9旅団(第3師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-3-1",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 5243,
+      "y": 4445,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ第4旅団(第2師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-3-2",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 4478,
+      "y": 4210,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第5旅団(第2師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-3-3",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 3713,
+      "y": 3974,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第6旅団(第2師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-4-1",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 5743,
+      "y": 2820,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ第1旅団(第1師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-4-2",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 4978,
+      "y": 2585,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第2旅団(第1師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-4-3",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 4213,
+      "y": 2349,
+      "facing": 73,
+      "formation": "column",
+      "name": "カナダ第3旅団(第1師団)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-13bde",
+      "side": "ca",
+      "toe": "uk-inf-bde-1918",
+      "x": 3417,
+      "y": 3919,
+      "facing": 73,
+      "formation": "column",
+      "name": "英第13旅団(第5師団。カナダ第2師団に付く)",
+      "training": "veteran"
+    },
+    {
+      "id": "ca-mg-1",
+      "side": "ca",
+      "toe": "uk-mg-bn-1918",
+      "x": 3828,
+      "y": 6322,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ機関銃中隊の集団(北)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-mg-2",
+      "side": "ca",
+      "toe": "uk-mg-bn-1918",
+      "x": 4628,
+      "y": 3722,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ機関銃中隊の集団(南)",
+      "training": "regular"
+    },
+    {
+      "id": "ca-art-1",
+      "side": "ca",
+      "toe": "uk-rfa-bde-1918",
+      "x": 2763,
+      "y": 7062,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ軍団の野砲旅団(1)"
+    },
+    {
+      "id": "ca-art-2",
+      "side": "ca",
+      "toe": "uk-rfa-bde-1918",
+      "x": 3263,
+      "y": 5437,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ軍団の野砲旅団(2)"
+    },
+    {
+      "id": "ca-art-3",
+      "side": "ca",
+      "toe": "uk-rfa-bde-1918",
+      "x": 3663,
+      "y": 4137,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ軍団の野砲旅団(3)"
+    },
+    {
+      "id": "ca-art-4",
+      "side": "ca",
+      "toe": "uk-rfa-bde-1918",
+      "x": 4163,
+      "y": 2512,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ軍団の野砲旅団(4)"
+    },
+    {
+      "id": "ca-heavy",
+      "side": "ca",
+      "toe": "uk-rfa-bde-1918",
+      "x": 2890,
+      "y": 4610,
+      "facing": 73,
+      "formation": "deployed",
+      "name": "カナダ軍団の重砲群(4.5インチ榴弾砲で代える)"
+    },
+    {
+      "id": "de-1-1",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 5335,
+      "y": 8565,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第11バイエルン歩兵連隊(第16バイエルン歩兵師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-1-2",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6300,
+      "y": 8150,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第14バイエルン歩兵連隊(第16バイエルン歩兵師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-2-1",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 5785,
+      "y": 7102,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第261予備歩兵連隊(第79予備師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-2-2",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6850,
+      "y": 6362,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第262予備歩兵連隊(第79予備師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-2-3",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6385,
+      "y": 5152,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第263予備歩兵連隊(第79予備師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-3-1",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 6710,
+      "y": 4096,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第1バイエルン予備歩兵連隊(第1バイエルン予備師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-3-2",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 7825,
+      "y": 3194,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第3バイエルン予備歩兵連隊(第1バイエルン予備師団)",
+      "training": "regular",
+      "strength": 0.7,
+      "morale": 0.6,
+      "entrenchment": 4
+    },
+    {
+      "id": "de-res-1",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 8042,
+      "y": 6907,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第79予備師団の予備の大隊(東の麓)",
+      "training": "regular",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-pi",
+      "side": "de",
+      "toe": "de-pi-bn-1918",
+      "x": 7769,
+      "y": 5756,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "工兵大隊(坑道の工兵)",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "de-art-1",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 9076,
+      "y": 8648,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "野砲大隊(第16バイエルン師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-art-2",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 9676,
+      "y": 6698,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "野砲大隊(第79予備師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-art-3",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 10276,
+      "y": 4748,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "野砲大隊(第1バイエルン予備師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-16b-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1918",
+      "x": 10375.0,
+      "y": 9625.0,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第16バイエルン師団 工兵大隊"
+    },
+    {
+      "id": "de-16b-div-rec",
+      "side": "de",
+      "toe": "de-kav-esk-1918",
+      "x": 9625.0,
+      "y": 9625.0,
+      "facing": 253,
+      "formation": "deployed",
+      "name": "第16バイエルン師団 師団騎兵中隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "ca-neuville",
+      "side": "ca",
+      "nodeId": "w_edge",
+      "ammoT": 1200,
+      "fuelT": 50,
+      "ammoPerDayT": 400,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "de-douai",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 500,
+      "fuelT": 30,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 10
+    }
+  ],
+  "formations": {
+    "ca-corps": {
+      "name": "カナダ軍団(ビング)",
+      "side": "ca",
+      "units": [
+        "ca-mg-1",
+        "ca-mg-2",
+        "ca-heavy",
+        "ca-art-1",
+        "ca-art-2",
+        "ca-art-3",
+        "ca-art-4"
+      ]
+    },
+    "ca-4d": {
+      "name": "カナダ第4師団",
+      "side": "ca",
+      "parent": "ca-corps",
+      "units": [
+        "ca-1-1",
+        "ca-1-2",
+        "ca-1-3"
+      ]
+    },
+    "ca-3d": {
+      "name": "カナダ第3師団",
+      "side": "ca",
+      "parent": "ca-corps",
+      "units": [
+        "ca-2-1",
+        "ca-2-2",
+        "ca-2-3"
+      ]
+    },
+    "ca-2d": {
+      "name": "カナダ第2師団",
+      "side": "ca",
+      "parent": "ca-corps",
+      "units": [
+        "ca-3-1",
+        "ca-3-2",
+        "ca-3-3",
+        "ca-13bde"
+      ]
+    },
+    "ca-1d": {
+      "name": "カナダ第1師団(カリー)",
+      "side": "ca",
+      "parent": "ca-corps",
+      "units": [
+        "ca-4-1",
+        "ca-4-2",
+        "ca-4-3"
+      ]
+    },
+    "de-vimy": {
+      "name": "ヴィミー集団(第1バイエルン予備軍団)",
+      "side": "de",
+      "units": [
+        "de-pi"
+      ]
+    },
+    "de-16b": {
+      "name": "第16バイエルン歩兵師団",
+      "side": "de",
+      "parent": "de-vimy",
+      "units": [
+        "de-1-1",
+        "de-1-2",
+        "de-art-1",
+        "de-16b-div-eng",
+        "de-16b-div-rec"
+      ]
+    },
+    "de-79r": {
+      "name": "第79予備師団",
+      "side": "de",
+      "parent": "de-vimy",
+      "units": [
+        "de-2-1",
+        "de-2-2",
+        "de-2-3",
+        "de-res-1",
+        "de-art-2"
+      ]
+    },
+    "de-1br": {
+      "name": "第1バイエルン予備師団",
+      "side": "de",
+      "parent": "de-vimy",
+      "units": [
+        "de-3-1",
+        "de-3-2",
+        "de-art-3"
+      ]
+    },
+    "de-111": {
+      "name": "第111歩兵師団",
+      "side": "de",
+      "parent": "de-vimy",
+      "units": [
+        "de-111-a",
+        "de-111-b"
+      ]
+    }
+  },
+  "commands": [],
+  "historicalOutcome": {
+    "winner": "ca",
+    "level": "decisive",
+    "summary": "移動弾幕の後ろについたカナダ軍団は初日に尾根の大半とテリュスを取り、東の麓の線まで出た。尾根でいちばん高い145高地は10日の朝、北の端のピンプルは12日に落ちた。カナダ軍団の死傷は約10,600人(戦死約3,600人)。"
+  }
+}

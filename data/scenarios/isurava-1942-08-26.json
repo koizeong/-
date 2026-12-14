@@ -1,0 +1,600 @@
+{
+  "id": "isurava-1942-08-26",
+  "name": "イスラヴァの戦い 1942年8月26〜29日(1人用 v0・概略図)",
+  "description": "ニューギニアのココダ道。オーエン・スタンレー山脈を越えてポートモレスビーへ向かう南海支隊を、疲れきった民兵の第39大隊と着いたばかりの第21旅団がイスラヴァの山道で止める。東の脇道のアブアリが崩れれば後ろのアロラへの道が開く。12×13kmの山地の密林、4日間。道は人の歩く山道だけで、運べる量は少ない。",
+  "notes": "1人用 v0(ユーザー判断 2026-12)。地名の位置・川・尾根は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。豪の大隊は英の1941年の歩兵大隊で代える。雨と病気は戦力・士気で表す。勝利条件・指揮ポイント・補給量は仮置き。航空は置かない。根拠は docs/research/isurava-1942-08.md。作り直しは tools/scenarios/build_isurava_1942_08_26.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "ww2-pacific",
+      "uk",
+      "jp"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "ww2-pacific",
+      "uk",
+      "jp"
+    ]
+  },
+  "sides": [
+    {
+      "id": "au",
+      "name": "オーストラリア軍",
+      "nation": "uk"
+    },
+    {
+      "id": "jp",
+      "name": "日本軍(南海支隊)",
+      "nation": "jp"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1942-08-26"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "J": "jungle",
+      "H": "hill",
+      "R": "river",
+      "T": "town"
+    },
+    "rows": [
+      "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJJJJRJJJJJJJJJJJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHJJJJJRJJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHJJJJJRJJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHHJJJJJRJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHHJJJJJRJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJHHHHJJJJJRJJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHJJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJHHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHTJJJJJRJJJJJTHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHJJJJJJRRJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHJJJJJJJRJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHJJJJJJJRJJJJJHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHHJJJJJJRJJJJHHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHHJJJJJJRJJJJHHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJHHHHJJJJJJRJJJJHHHHJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHJJJJJJRJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHHJJJJJRJJJJHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHHJJJJJRJJJHHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJHHHHJJJJJRJJJHHHHJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHJJJJJRJJJHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHJJJJJRJJJHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHJJJJTRJJJHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHJJJJRJJJJHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHJJJJRJJJJHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHJJJJRJJJJHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHHJJJRJJJHHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJHHHHJJJRJJJHHHHJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJRJJJHHHJJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJRJJJHHHJJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJRJJJHHHJJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJRJJJHHHJJJJJJJJJJJJJJJ",
+      "JJJJJJJJJJJJJJJJJJJJHHHJJJJJJJHHHJJJJJJJJJJJJJJJ"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "isurava": {
+        "x": 5125,
+        "y": 7625
+      },
+      "rest_house": {
+        "x": 5625,
+        "y": 5875
+      },
+      "alola": {
+        "x": 6625,
+        "y": 2625
+      },
+      "abuari": {
+        "x": 8125,
+        "y": 7625
+      },
+      "deniki": {
+        "x": 4625,
+        "y": 11375
+      },
+      "missiri": {
+        "x": 8625,
+        "y": 10875
+      },
+      "n_edge": {
+        "x": 4625,
+        "y": 12875
+      },
+      "ne_edge": {
+        "x": 8625,
+        "y": 12875
+      },
+      "s_edge": {
+        "x": 6625,
+        "y": 125
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "deniki",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "deniki",
+        "to": "isurava",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "isurava",
+        "to": "rest_house",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "rest_house",
+        "to": "alola",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "alola",
+        "to": "s_edge",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "ne_edge",
+        "to": "missiri",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "missiri",
+        "to": "abuari",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "abuari",
+        "to": "alola",
+        "capacityTPerHour": 10
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 51,
+    "objectives": [
+      {
+        "id": "isurava",
+        "name": "イスラヴァ",
+        "x": 5125,
+        "y": 7625,
+        "radiusM": 400,
+        "weight": 2,
+        "initialHolder": "au"
+      },
+      {
+        "id": "rest_house",
+        "name": "イスラヴァの休憩所",
+        "x": 5625,
+        "y": 5875,
+        "radiusM": 400,
+        "weight": 2,
+        "initialHolder": "au"
+      },
+      {
+        "id": "abuari",
+        "name": "アブアリ",
+        "x": 8125,
+        "y": 7625,
+        "radiusM": 400,
+        "weight": 1,
+        "initialHolder": "au"
+      },
+      {
+        "id": "alola",
+        "name": "アロラ",
+        "x": 6625,
+        "y": 2625,
+        "radiusM": 400,
+        "weight": 3,
+        "initialHolder": "au"
+      }
+    ],
+    "victory": {
+      "jp": {
+        "conditions": [
+          {
+            "id": "hold:isurava",
+            "type": "hold",
+            "objective": "isurava",
+            "points": 2
+          },
+          {
+            "id": "hold:rest_house",
+            "type": "hold",
+            "objective": "rest_house",
+            "points": 2
+          },
+          {
+            "id": "hold:abuari",
+            "type": "hold",
+            "objective": "abuari",
+            "points": 1
+          },
+          {
+            "id": "hold:alola",
+            "type": "hold",
+            "objective": "alola",
+            "points": 3
+          },
+          {
+            "id": "au-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:isurava",
+            "hold:rest_house",
+            "hold:alola"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:isurava",
+            "hold:rest_house"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "au": {
+        "conditions": [
+          {
+            "id": "hold:isurava",
+            "type": "hold",
+            "objective": "isurava",
+            "points": 2
+          },
+          {
+            "id": "hold:rest_house",
+            "type": "hold",
+            "objective": "rest_house",
+            "points": 2
+          },
+          {
+            "id": "hold:abuari",
+            "type": "hold",
+            "objective": "abuari",
+            "points": 1
+          },
+          {
+            "id": "hold:alola",
+            "type": "hold",
+            "objective": "alola",
+            "points": 3
+          },
+          {
+            "id": "jp-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:isurava",
+            "hold:alola",
+            "jp-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:rest_house",
+            "hold:alola"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "au": 6,
+      "jp": 6
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.06,
+      "minHoursBetweenChanges": 3,
+      "improveChance": 0.4,
+      "allowed": [
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 13,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "reinforcements": [
+      {
+        "id": "au-2-14",
+        "side": "au",
+        "toe": "uk-inf-bn-1941",
+        "x": 6625,
+        "y": 125,
+        "facing": 0,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.8,
+        "turn": 9,
+        "name": "第2/14大隊(第21旅団。先に着いた中隊から)"
+      },
+      {
+        "id": "au-2-14b",
+        "side": "au",
+        "toe": "uk-inf-bn-1941",
+        "x": 6625,
+        "y": 125,
+        "facing": 0,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.3,
+        "turn": 29,
+        "name": "第2/14大隊の残り"
+      },
+      {
+        "id": "jp-41-2",
+        "side": "jp",
+        "toe": "jp_infantry_battalion_1941",
+        "x": 8625,
+        "y": 12875,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.7,
+        "ammo": 0.6,
+        "turn": 28,
+        "name": "歩兵第41連隊 第2大隊(東の脇道へ)"
+      },
+      {
+        "id": "jp-41-3",
+        "side": "jp",
+        "toe": "jp_infantry_battalion_1941",
+        "x": 4625,
+        "y": 12875,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.7,
+        "ammo": 0.6,
+        "turn": 41,
+        "name": "歩兵第41連隊 第3大隊"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "au-39",
+      "side": "au",
+      "toe": "uk-inf-bn-1941",
+      "x": 5125,
+      "y": 7625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第39大隊(民兵。疲れきっている)",
+      "training": "regular",
+      "strength": 0.55,
+      "morale": 0.6,
+      "entrenchment": 2
+    },
+    {
+      "id": "au-53",
+      "side": "au",
+      "toe": "uk-inf-bn-1941",
+      "x": 8125,
+      "y": 7625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第53大隊(民兵。アブアリ)",
+      "training": "green",
+      "strength": 0.6,
+      "entrenchment": 2
+    },
+    {
+      "id": "au-2-16",
+      "side": "au",
+      "toe": "uk-inf-bn-1941",
+      "x": 5625,
+      "y": 5875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2/16大隊(第21旅団。休憩所で予備)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "au-pib",
+      "side": "au",
+      "toe": "uk-inf-bn-1941",
+      "x": 7625,
+      "y": 4875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "パプア歩兵大隊の残り(斥候)",
+      "training": "regular",
+      "strength": 0.15
+    },
+    {
+      "id": "jp-144-1",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1941",
+      "x": 4875,
+      "y": 10375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "歩兵第144連隊 第1大隊",
+      "training": "veteran",
+      "strength": 0.7,
+      "ammo": 0.6
+    },
+    {
+      "id": "jp-144-2",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1941",
+      "x": 8375,
+      "y": 10625,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "歩兵第144連隊 第2大隊(東の脇道)",
+      "training": "veteran",
+      "strength": 0.7,
+      "ammo": 0.6
+    },
+    {
+      "id": "jp-144-3",
+      "side": "jp",
+      "toe": "jp_infantry_battalion_1941",
+      "x": 4125,
+      "y": 11375,
+      "facing": 180,
+      "formation": "column",
+      "name": "歩兵第144連隊 第3大隊",
+      "training": "veteran",
+      "strength": 0.7,
+      "ammo": 0.6
+    },
+    {
+      "id": "jp-55art",
+      "side": "jp",
+      "toe": "jp-mtn-art-bn-1941",
+      "x": 4875,
+      "y": 11625,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "山砲兵第55連隊の大隊(一部)",
+      "strength": 0.4
+    },
+    {
+      "id": "jp-15eng",
+      "side": "jp",
+      "toe": "jp-eng-regt-1941",
+      "x": 5375,
+      "y": 12125,
+      "facing": 180,
+      "formation": "column",
+      "name": "独立工兵第15連隊(一部)",
+      "training": "regular",
+      "strength": 0.3
+    }
+  ],
+  "depots": [
+    {
+      "id": "au-alola",
+      "side": "au",
+      "nodeId": "s_edge",
+      "ammoT": 60,
+      "fuelT": 0,
+      "ammoPerDayT": 20
+    },
+    {
+      "id": "jp-kokoda",
+      "side": "jp",
+      "nodeId": "n_edge",
+      "ammoT": 50,
+      "fuelT": 0,
+      "ammoPerDayT": 15
+    }
+  ],
+  "formations": {
+    "au-maroubra": {
+      "name": "マルーブラ部隊(ポッツ)",
+      "side": "au",
+      "units": []
+    },
+    "au-30": {
+      "name": "第30旅団",
+      "side": "au",
+      "parent": "au-maroubra",
+      "units": [
+        "au-39",
+        "au-53",
+        "au-pib"
+      ]
+    },
+    "au-21": {
+      "name": "第21旅団",
+      "side": "au",
+      "parent": "au-maroubra",
+      "units": [
+        "au-2-16",
+        "au-2-14",
+        "au-2-14b"
+      ]
+    },
+    "jp-nankai": {
+      "name": "南海支隊(堀井少将)",
+      "side": "jp",
+      "units": [
+        "jp-55art",
+        "jp-15eng"
+      ]
+    },
+    "jp-144": {
+      "name": "歩兵第144連隊(楠瀬大佐)",
+      "side": "jp",
+      "parent": "jp-nankai",
+      "units": [
+        "jp-144-1",
+        "jp-144-2",
+        "jp-144-3"
+      ]
+    },
+    "jp-41": {
+      "name": "歩兵第41連隊(矢沢大佐)",
+      "side": "jp",
+      "parent": "jp-nankai",
+      "units": [
+        "jp-41-2",
+        "jp-41-3"
+      ]
+    }
+  },
+  "commands": [],
+  "historicalOutcome": {
+    "winner": "jp",
+    "level": "limited",
+    "summary": "26日から歩兵第144連隊が攻め、第2/14・第2/16大隊が少しずつ着いて第39大隊と入れ替わった。第53大隊はアブアリで崩れかけ、29日には第2/14大隊の陣地が破られかけた。30日、ポッツはアロラへ、さらに南へ下がった。南海支隊は道を進んだが、時間と兵を失った。"
+  }
+}
