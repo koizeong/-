@@ -1,0 +1,1085 @@
+{
+  "id": "mont-ormel-1944-08-20",
+  "name": "モン・トルメルとファレーズ包囲の口 1944年8月20〜21日(2人用 v0・概略図)",
+  "description": "ファレーズ包囲の最後の口。ポーランド第1機甲師団が262高地(マチュガ)とシャンボワで口をふさぎ、包囲の中の独第7軍の残りは東へ抜けようとする。外からは第2SS装甲軍団が262高地を攻めて口をこじ開ける。どれだけの独兵が逃れ、ポーランド軍はカナダ軍が来るまで尾根を守り抜けるか。32×28kmのノルマンディーの生垣の丘。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。村・尾根・川の位置は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。ポーランド・カナダの部隊は英の1944年の編制表で代える。勝敗は独が東の出口へ抜けた割合(exitShare)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/mont-ormel-1944-08.md。作り直しは tools/scenarios/build_mont_ormel_1944_08_20.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "uk",
+      "de",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "uk",
+      "de",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "al",
+      "name": "連合軍",
+      "nation": "uk"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1944-08-20"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "R": "river"
+    },
+    "rows": [
+      "....H..................................FFF.....FFF..............................",
+      "............................FF.........FFF....FFFF..............................",
+      "............................FF.........FFF....FFFF..............................",
+      "H..........................FFFF.........FF................................FF....",
+      "HH..........................F..........FF...............................FFFFF...",
+      "HH.FFF......F..........................FF...................F..........FFFFFFF..",
+      "....FF......F...........................F..............................FFFFFFFF.",
+      "...................HH.....F...F........................................FFFFFFFFF",
+      ".................HHHH.........FHH......................................FFFFFFFFF",
+      "...............HHHHHH..........HHH......FF.....HHHHH....................FFFFFFFF",
+      "F................HHHHH........FHH.......F......HHHHH......................FFF...",
+      "FF................HHHH..FFFF.FFFF..............HHHHH............HH..............",
+      "FFF.....................FFFFFFFFF..............HHHHHF...........HHHHH...........",
+      "HHFFF...........HFFFF..FFFFFFF.FF............F..HHHH.FF.H.......HHHH............",
+      "HFFFF.............F....FFFFFFF..F...........TTT..HHFFFF.......FFHHHH............",
+      "..F...............F....FFF.FF...............TTT.......FFF.....FFFFF.............",
+      ".......HHH.............FFFFFFF.............FTTT........FF....FFFFFF...........F.",
+      ".......HHH....FFF........FFFFF............FFHF..............FFFFFFFF..........F.",
+      "........H......FF..........FFF.............FFF..............FFFFFFF.............",
+      "............FF..FF......................H...F...............FFFF................",
+      "FFFF........FFFFFF.....................HHH.........FHHHHH...F...................",
+      "FFFFF...F....FFFFFF........HH..FH......HH........HHHHHHHHH..F...................",
+      ".FFFFFF.....FFFFFF.........HH...H...............HHHHHHHHHH..F...................",
+      "....FFFF...FFF..FF.........HH...H...............H..HHH..H.......................",
+      ".....FFFHF.FFFFFFF....H.F...................FFFHHHHHHH.....HH...........F.......",
+      "......FHHFFF.FFFFF....HHHH..................FFFHHHHHHH.....HH..........FFFF....H",
+      "......F.H.....FFF.......F....................FF...HHH..................FFF.....H",
+      "..FF..F.........F...............H.........F........HH...............FF..H......H",
+      "...F.F.....R................F..HH.......FF..........................FFFFF......H",
+      "...FFF......R..............FF..H....HH.FFF...........................FFFF.....HH",
+      "....F.......RR..............FF..........FF..H.....................FFFFFF......H.",
+      "....F........R..............FF........HHHHH.H.....................FFFFF.........",
+      ".............RR.......................HHHHH.............H..........FFF..........",
+      "............F.R......................HHHHHH.....F..................HH...........",
+      "............F..R.....................HHHHHH.............H.......................",
+      "FFF.....F...HFFRR....................HHHHHH.................F...................",
+      "FFF........FHH..R...F...........F....HHHHHH.....H...................F.....HH....",
+      "FF........FFHH.TTT.FF..HHH.....FFF...HHHHH.....HHH..................F....HHHHH..",
+      "..........FFHF.TTT.FF...........F..T.HHHHH.FFFFFFF..................F.......F...",
+      "..........FFFF.TTTRFF......................FFFFFFF..........F.......F...........",
+      "...........FFFF...FRFF.....................FFFFFFF......HH..FF..................",
+      "...........FFFF...FFRFF....................FFFFFFF.....HHHHFFF....HH............",
+      "...........FFFF.....RR.....................FFFFFFF.....HHHH........HH...........",
+      "...........FFFF......RR....................FFFFFFF.....H............H...........",
+      "...........FFF........TRHHH........FF......FFFFFFF.........HHH.....HHH..........",
+      "FF.........FHHH........RRHH........FFF..................FF.HHH.....HHHHHH.......",
+      "F..........FFF.........HHRR........FFF.....................HHH.....HHH..H.......",
+      "............F..........HHHRR......................HHH......HHH......H...........",
+      "......................HHHH.RTTTHH......FFF........HHHHHH....HH..................",
+      "...FF..............HHHHH...FTTTHHF.....FFF.....FFFHHHHHH......................HH",
+      "....................H.......TTTRH......FFFF.....F..HHHH.........................",
+      "................................RR......HFFFF.......................H...........",
+      "................FFF..............RR.....HFFFF...H...................HH..........",
+      "HH..............FFF................R....H.FFFF..H..FF..............H............",
+      ".........................................FFFF...H..FF...........................",
+      "................................H.......FFFFF.......................H...........",
+      "....................H...........H......FFFFFF...HHH................FFF..........",
+      "....................HH..........H......FFFFFF...HHHHH..............FFF......FF..",
+      "....................HH......................F...HHHHH..............FF...........",
+      "....................F...........................................................",
+      "...................FFF.........FF..............................................F",
+      "....H.F............FFF....FFFFFFHH.............................................F",
+      "F..................F...........FHF.............................................F",
+      "F..............................FF...........HH..................................",
+      "................................H.........HHHH..........FF......................",
+      "...........FF..........FF......HHH.......HHHHH.........FFF..........H...........",
+      "........................F......HH..........HHH.........FF.......................",
+      "................F...............H...........HHH.............HHH...............F.",
+      "................HH..H.......................HHH.............HH.FFFF...FFFFF...FF",
+      "..F.....F.......HHHHH..........................HHH.........HH..FFFFF..FFFFFF...."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "hill262": {
+        "x": 16200,
+        "y": 14600
+      },
+      "hill262s": {
+        "x": 15800,
+        "y": 13400
+      },
+      "coudehard": {
+        "x": 14200,
+        "y": 12600
+      },
+      "chambois": {
+        "x": 11800,
+        "y": 8200
+      },
+      "stlambert": {
+        "x": 9000,
+        "y": 10200
+      },
+      "trun": {
+        "x": 6600,
+        "y": 12600
+      },
+      "vimoutiers": {
+        "x": 18200,
+        "y": 21800
+      },
+      "exit": {
+        "x": 30200,
+        "y": 15400
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 12600
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 6200
+      },
+      "n_edge": {
+        "x": 21400,
+        "y": 27800
+      },
+      "nw_edge": {
+        "x": 8600,
+        "y": 27800
+      },
+      "s_edge": {
+        "x": 11800,
+        "y": 200
+      },
+      "e_edge": {
+        "x": 31800,
+        "y": 15400
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "trun",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "trun",
+        "to": "stlambert",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stlambert",
+        "to": "chambois",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "chambois",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chambois",
+        "to": "coudehard",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stlambert",
+        "to": "coudehard",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "coudehard",
+        "to": "hill262s",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill262s",
+        "to": "hill262",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill262",
+        "to": "vimoutiers",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vimoutiers",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "coudehard",
+        "to": "exit",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill262",
+        "to": "exit",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "exit",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chambois",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "trun",
+        "to": "nw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "vimoutiers",
+        "to": "exit",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 31,
+    "objectives": [
+      {
+        "id": "hill262",
+        "name": "262高地(マチュガ)",
+        "x": 16200,
+        "y": 14600,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "al"
+      },
+      {
+        "id": "hill262s",
+        "name": "262高地の南の頂",
+        "x": 15800,
+        "y": 13400,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "al"
+      },
+      {
+        "id": "chambois",
+        "name": "シャンボワ",
+        "x": 11800,
+        "y": 8200,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "al"
+      },
+      {
+        "id": "coudehard",
+        "name": "クードアール",
+        "x": 14200,
+        "y": 12600,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "exit",
+        "name": "東の出口",
+        "x": 30200,
+        "y": 15400,
+        "radiusM": 1500,
+        "weight": 0,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:hill262",
+            "type": "hold",
+            "objective": "hill262",
+            "points": 2
+          },
+          {
+            "id": "hold:hill262s",
+            "type": "hold",
+            "objective": "hill262s",
+            "points": 1
+          },
+          {
+            "id": "hold:chambois",
+            "type": "hold",
+            "objective": "chambois",
+            "points": 2
+          },
+          {
+            "id": "hold:coudehard",
+            "type": "hold",
+            "objective": "coudehard",
+            "points": 1
+          },
+          {
+            "id": "out55",
+            "type": "exitShare",
+            "objectives": [
+              "exit"
+            ],
+            "min": 0.55,
+            "points": 4
+          },
+          {
+            "id": "out40",
+            "type": "exitShare",
+            "objectives": [
+              "exit"
+            ],
+            "min": 0.4,
+            "points": 3
+          },
+          {
+            "id": "reach:de-2ss-pz",
+            "type": "unitReach",
+            "unit": "de-2ss-pz",
+            "objective": "hill262s",
+            "points": 0
+          },
+          {
+            "id": "reach:de-2ss-df",
+            "type": "unitReach",
+            "unit": "de-2ss-df",
+            "objective": "coudehard",
+            "points": 0
+          },
+          {
+            "id": "reach:de-9ss-pz",
+            "type": "unitReach",
+            "unit": "de-9ss-pz",
+            "objective": "hill262",
+            "points": 0
+          },
+          {
+            "id": "reach:de-9ss-gr",
+            "type": "unitReach",
+            "unit": "de-9ss-gr",
+            "objective": "hill262",
+            "points": 0
+          },
+          {
+            "id": "reach:de-9ss-b",
+            "type": "unitReach",
+            "unit": "de-9ss-b",
+            "objective": "hill262s",
+            "points": 0
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "out55"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "out40"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "al": {
+        "conditions": [
+          {
+            "id": "hold:hill262",
+            "type": "hold",
+            "objective": "hill262",
+            "points": 2
+          },
+          {
+            "id": "hold:hill262s",
+            "type": "hold",
+            "objective": "hill262s",
+            "points": 1
+          },
+          {
+            "id": "hold:chambois",
+            "type": "hold",
+            "objective": "chambois",
+            "points": 2
+          },
+          {
+            "id": "hold:coudehard",
+            "type": "hold",
+            "objective": "coudehard",
+            "points": 1
+          },
+          {
+            "id": "deny",
+            "type": "exitShare",
+            "objectives": [
+              "exit"
+            ],
+            "side": "de",
+            "max": 0.4,
+            "points": 4
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "deny",
+            "hold:hill262",
+            "hold:chambois"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "deny"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "al": 14,
+      "de": 16
+    },
+    "weather": {
+      "initial": "overcast",
+      "changeChancePerHour": 0.04,
+      "minHoursBetweenChanges": 5,
+      "improveChance": 0.5,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 16,
+      "hours": 9,
+      "everyTurns": 16
+    },
+    "reinforcements": [
+      {
+        "id": "ca-gg",
+        "side": "al",
+        "toe": "uk-armd-regt-sherman-1944",
+        "x": 8600,
+        "y": 27800,
+        "facing": 150,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 21,
+        "name": "カナダ・グレナディア近衛連隊(第4機甲師団。21日)"
+      },
+      {
+        "id": "ca-lw",
+        "side": "al",
+        "toe": "uk-inf-bn-1944",
+        "x": 8600,
+        "y": 27800,
+        "facing": 150,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 21,
+        "name": "リンカーン・アンド・ウェランド連隊(第4機甲師団)"
+      },
+      {
+        "id": "us-358",
+        "side": "al",
+        "toe": "us-ir-1944",
+        "x": 11800,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 7,
+        "name": "米第358歩兵連隊(第90歩兵師団)"
+      },
+      {
+        "id": "de-9ss-b",
+        "side": "de",
+        "toe": "de-pzgr-bn-1944",
+        "x": 21400,
+        "y": 27800,
+        "facing": 200,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.4,
+        "turn": 7,
+        "name": "第9SS装甲師団の残りの大隊"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "al-2taf",
+        "side": "al",
+        "name": "英第2戦術航空軍(タイフーン)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "タイフーン・スピットファイアの戦闘爆撃機",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 48
+          }
+        ],
+        "allotment": {
+          "min": 0.3,
+          "max": 0.5
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "pl-2ar",
+      "side": "al",
+      "toe": "uk-armd-regt-sherman-1944",
+      "x": 16200,
+      "y": 14600,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "ポーランド第2機甲連隊(マチュガ)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "pl-24l",
+      "side": "al",
+      "toe": "uk-armd-regt-sherman-1944",
+      "x": 15800,
+      "y": 13400,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "ポーランド第24槍騎兵連隊(マチュガの南)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "pl-8bn",
+      "side": "al",
+      "toe": "uk-inf-bn-1944",
+      "x": 15400,
+      "y": 14600,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "ポーランド第8歩兵大隊(マチュガ)",
+      "training": "regular",
+      "strength": 0.7,
+      "entrenchment": 1
+    },
+    {
+      "id": "pl-9bn",
+      "side": "al",
+      "toe": "uk-inf-bn-1944",
+      "x": 16600,
+      "y": 15400,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ポーランド第9歩兵大隊(マチュガの北)",
+      "training": "regular",
+      "strength": 0.7,
+      "entrenchment": 1
+    },
+    {
+      "id": "pl-art",
+      "side": "al",
+      "toe": "uk-field-regt-25pdr",
+      "x": 16600,
+      "y": 15000,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "ポーランド第1自動車化砲兵連隊の一部(弾が細い)",
+      "training": "regular",
+      "strength": 0.5,
+      "ammo": 0.5
+    },
+    {
+      "id": "pl-atk",
+      "side": "al",
+      "toe": "uk-atk-regt-1944",
+      "x": 16200,
+      "y": 14200,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "ポーランド第1対戦車連隊の中隊",
+      "training": "regular",
+      "strength": 0.4
+    },
+    {
+      "id": "pl-10ms",
+      "side": "al",
+      "toe": "uk-recce-regt-1944",
+      "x": 11800,
+      "y": 9000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "ポーランド第10騎馬狙撃兵連隊(シャンボワ)",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "pl-10dr",
+      "side": "al",
+      "toe": "uk-inf-bn-1944",
+      "x": 11800,
+      "y": 8200,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "ポーランド第10竜騎兵大隊(シャンボワ)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-359",
+      "side": "al",
+      "toe": "us-ir-1944",
+      "x": 11000,
+      "y": 7400,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "米第359歩兵連隊(第90歩兵師団。シャンボワの南)",
+      "training": "regular",
+      "strength": 0.7,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-90art",
+      "side": "al",
+      "toe": "us-fa-bn-105",
+      "x": 11800,
+      "y": 5000,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第90歩兵師団の砲兵大隊",
+      "training": "regular"
+    },
+    {
+      "id": "ca-sar",
+      "side": "al",
+      "toe": "uk-armd-regt-sherman-1944",
+      "x": 9000,
+      "y": 10200,
+      "facing": 225,
+      "formation": "deployed",
+      "name": "サウス・アルバータ連隊とアーガイル・サザランドの中隊(サン=ランベール)",
+      "training": "regular",
+      "strength": 0.5
+    },
+    {
+      "id": "de-3fj",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 3800,
+      "y": 11000,
+      "facing": 90,
+      "formation": "column",
+      "name": "第3降下猟兵師団の残り(マインドル)",
+      "training": "veteran",
+      "strength": 0.4,
+      "morale": 0.6
+    },
+    {
+      "id": "de-353",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 3000,
+      "y": 9400,
+      "facing": 90,
+      "formation": "column",
+      "name": "第353歩兵師団の残り",
+      "training": "veteran",
+      "strength": 0.3,
+      "morale": 0.6
+    },
+    {
+      "id": "de-84",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 2600,
+      "y": 13000,
+      "facing": 90,
+      "formation": "column",
+      "name": "第84歩兵師団の残り",
+      "training": "veteran",
+      "strength": 0.25,
+      "morale": 0.6
+    },
+    {
+      "id": "de-12ss",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 3800,
+      "y": 14200,
+      "facing": 90,
+      "formation": "column",
+      "name": "第12SS装甲師団の残り(ヒトラーユーゲント)",
+      "training": "veteran",
+      "strength": 0.4,
+      "morale": 0.6
+    },
+    {
+      "id": "de-1ss",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 1400,
+      "y": 12200,
+      "facing": 90,
+      "formation": "column",
+      "name": "第1SS装甲師団の残り",
+      "training": "veteran",
+      "strength": 0.35,
+      "morale": 0.6
+    },
+    {
+      "id": "de-10ss",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 1800,
+      "y": 8200,
+      "facing": 90,
+      "formation": "column",
+      "name": "第10SS装甲師団の残り",
+      "training": "veteran",
+      "strength": 0.35,
+      "morale": 0.6
+    },
+    {
+      "id": "de-116",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 1000,
+      "y": 10200,
+      "facing": 90,
+      "formation": "column",
+      "name": "第116装甲師団の戦車の残り",
+      "training": "veteran",
+      "strength": 0.3,
+      "morale": 0.6
+    },
+    {
+      "id": "de-2pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 600,
+      "y": 12600,
+      "facing": 90,
+      "formation": "column",
+      "name": "第2装甲師団の戦車の残り",
+      "training": "veteran",
+      "strength": 0.3,
+      "morale": 0.6
+    },
+    {
+      "id": "de-277",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 1400,
+      "y": 15400,
+      "facing": 90,
+      "formation": "column",
+      "name": "第277歩兵師団の残り",
+      "training": "veteran",
+      "strength": 0.25,
+      "morale": 0.6
+    },
+    {
+      "id": "de-7art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 1000,
+      "y": 11400,
+      "facing": 90,
+      "formation": "column",
+      "name": "第7軍の砲兵の残り",
+      "training": "veteran",
+      "strength": 0.3,
+      "morale": 0.6
+    },
+    {
+      "id": "de-2ss-pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 19400,
+      "y": 24200,
+      "facing": 200,
+      "formation": "column",
+      "name": "第2SS装甲師団(ダス・ライヒ)の戦車",
+      "training": "veteran",
+      "strength": 0.35
+    },
+    {
+      "id": "de-2ss-df",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 17800,
+      "y": 24600,
+      "facing": 200,
+      "formation": "column",
+      "name": "第2SS装甲師団 デア・フューラー連隊",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "de-9ss-pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 21400,
+      "y": 23800,
+      "facing": 210,
+      "formation": "column",
+      "name": "第9SS装甲師団(ホーエンシュタウフェン)の戦車",
+      "training": "veteran",
+      "strength": 0.3
+    },
+    {
+      "id": "de-9ss-gr",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 22600,
+      "y": 24200,
+      "facing": 210,
+      "formation": "column",
+      "name": "第9SS装甲師団の装甲擲弾兵",
+      "training": "veteran",
+      "strength": 0.45
+    },
+    {
+      "id": "de-2ss-pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 20200.0,
+      "y": 25400.0,
+      "facing": 200,
+      "formation": "column",
+      "training": "veteran",
+      "name": "ダス・ライヒ 工兵大隊"
+    },
+    {
+      "id": "de-2ss-pz-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 19000.0,
+      "y": 25800.0,
+      "facing": 200,
+      "formation": "column",
+      "training": "veteran",
+      "name": "ダス・ライヒ 装甲偵察大隊"
+    },
+    {
+      "id": "de-2ss-pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 21000.0,
+      "y": 25000.0,
+      "facing": 200,
+      "formation": "column",
+      "training": "veteran",
+      "name": "ダス・ライヒ 混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 20600.0,
+      "y": 27000.0,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "al-south",
+      "side": "al",
+      "nodeId": "s_edge",
+      "ammoT": 300,
+      "fuelT": 150,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "al-nw",
+      "side": "al",
+      "nodeId": "nw_edge",
+      "ammoT": 300,
+      "fuelT": 150,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "de-north",
+      "side": "de",
+      "nodeId": "n_edge",
+      "ammoT": 150,
+      "fuelT": 60,
+      "ammoPerDayT": 40,
+      "fuelPerDayT": 15
+    }
+  ],
+  "formations": {
+    "al-21ag": {
+      "name": "連合軍(第21軍集団と米第12軍集団)",
+      "side": "al",
+      "units": []
+    },
+    "pl-1ad": {
+      "name": "ポーランド第1機甲師団(マチェク)",
+      "side": "al",
+      "parent": "al-21ag",
+      "units": []
+    },
+    "pl-mac": {
+      "name": "マチュガの戦闘団",
+      "side": "al",
+      "parent": "pl-1ad",
+      "units": [
+        "pl-2ar",
+        "pl-24l",
+        "pl-8bn",
+        "pl-9bn",
+        "pl-art",
+        "pl-atk"
+      ]
+    },
+    "pl-cha": {
+      "name": "シャンボワの戦闘団",
+      "side": "al",
+      "parent": "pl-1ad",
+      "units": [
+        "pl-10ms",
+        "pl-10dr"
+      ]
+    },
+    "us-90": {
+      "name": "米第90歩兵師団",
+      "side": "al",
+      "parent": "al-21ag",
+      "units": [
+        "us-359",
+        "us-358",
+        "us-90art"
+      ]
+    },
+    "ca-4ad": {
+      "name": "カナダ第4機甲師団",
+      "side": "al",
+      "parent": "al-21ag",
+      "units": [
+        "ca-sar",
+        "ca-gg",
+        "ca-lw"
+      ]
+    },
+    "de-7a": {
+      "name": "第7軍(ハウサー)の残り",
+      "side": "de",
+      "units": [
+        "de-3fj",
+        "de-353",
+        "de-84",
+        "de-12ss",
+        "de-1ss",
+        "de-10ss",
+        "de-116",
+        "de-2pz",
+        "de-277",
+        "de-7art"
+      ]
+    },
+    "de-2ssk": {
+      "name": "第2SS装甲軍団(ビットリヒ)",
+      "side": "de",
+      "units": [
+        "de-2ss-pz",
+        "de-2ss-df",
+        "de-9ss-pz",
+        "de-9ss-gr",
+        "de-9ss-b",
+        "de-2ss-pz-div-eng",
+        "de-2ss-pz-div-rec",
+        "de-2ss-pz-div-aa"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "al-maczuga",
+      "side": "al",
+      "name": "マチュガの戦闘団(ポーランド第1機甲師団の主力)",
+      "formations": [
+        "pl-mac"
+      ]
+    },
+    {
+      "id": "al-chambois",
+      "side": "al",
+      "name": "シャンボワとサン=ランベール(ポーランドの戦闘団・米第90歩兵師団・カナダ第4機甲師団)",
+      "formations": [
+        "pl-cha",
+        "us-90",
+        "ca-4ad"
+      ]
+    },
+    {
+      "id": "de-pocket",
+      "side": "de",
+      "name": "包囲の中(第7軍の残り)",
+      "formations": [
+        "de-7a"
+      ]
+    },
+    {
+      "id": "de-relief",
+      "side": "de",
+      "name": "第2SS装甲軍団(外からの救援)",
+      "formations": [
+        "de-2ssk"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "20日、内と外からの攻撃でポーランド軍の脇に回廊が開き、包囲の中の多くの兵が東へ逃れた。ポーランド軍はマチュガで囲まれながら尾根を守り抜き、21日の夕方にカナダ第4機甲師団と手をつないで包囲を閉じた。逃れた兵の数・包囲に残った兵の数は資料で大きく割れる(TODO(要裏取り))。"
+  }
+}

@@ -1,0 +1,1201 @@
+{
+  "id": "messines-1917-06-07",
+  "name": "メシーヌの戦い 1917年6月7〜8日(2人用 v0・概略図)",
+  "description": "6月7日 03:10、メシーヌ尾根の下に掘った19の坑道の爆薬が一度に爆ぜる。英第2軍の3つの軍団は移動弾幕の後ろについて、ヴィトシャーテとメシーヌの村が乗る尾根へ登り、午後には尾根の東のオーストタヴェルネ線を目指す。独の反撃師団は間に合うか。第一次大戦のルールパック。32×24km、2日。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。尾根・線の位置は概略、独の師団の顔ぶれ・位置・戦力・時刻の多くは TODO(要裏取り)。英の旅団は英の1918年の歩兵旅団で代える(1師団の先頭の旅団を1つの駒)。坑道の爆破と砲撃は独の第1線の連隊の始めの戦力・士気で表す。勝利条件・指揮ポイント・補給量は仮置き。根拠は docs/research/messines-1917-06.md。作り直しは tools/scenarios/build_messines_1917_06_07.py。",
+  "packs": {
+    "rules": "ww1",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "uk",
+      "de"
+    ]
+  },
+  "sides": [
+    {
+      "id": "br",
+      "name": "英第2軍",
+      "nation": "uk"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 3,
+    "startDate": "1917-06-07"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "C": "cratered",
+      "X": "trench"
+    },
+    "rows": [
+      "................................................................................",
+      "............F.................................FFF...............................",
+      "...............................................FFFF............................H",
+      "........FF.............HHH..................FF.FFFF............................H",
+      "F......FFF..............HH..........H........FFFFFF............................H",
+      "F...F..FF...........H.............HH...........FFFF.............................",
+      ".................................................FF.............................",
+      "................................................................................",
+      "........................................H.................................F.....",
+      "......H................................HHH..................F.............FF....",
+      "........................................H.......................................",
+      "................................................................................",
+      "......................................................F.........................",
+      "...............FF.....................................F.........................",
+      "..........H....FF.....................................FFH.......H...............",
+      ".......................................................FH.....HHHH.............F",
+      "........................................................H.....HHH...............",
+      "..............................FFF...CCXC.X..............H.................H.....",
+      "FF.........................FFFHH....CCX..X.................................H....",
+      "FFF......FFF.............FFFFFHH.FFFCXHHHX.................................HH...",
+      "FFF.......................FFFFHFFFFFCXHHHX..................................H...",
+      "..F...........................FFFF..CXHTH.X.....................................",
+      "....................................CXHHH..X....................................",
+      "....................................CXHHH...XX...................FF.............",
+      "...................................CCXHHH....XX..................FF.............",
+      "...........................HHHHHHH.CXXHHH.....XX................................",
+      "...........................HHHHHHH.CXCHHH....T.XX...............................",
+      "...........................HHHHHHHFCXCHHH.......X...............................",
+      "..............F............HHHHHHHFCXCTHHH..FF..XX..................H...........",
+      ".........FFFFFF............HHTHHHHFCXXHHHH..FF...X.................HHH..........",
+      "..............F............HHHHHHHF.CXCHHH..FF...XX................HH...........",
+      "H..........................HHHHHHH..CXXHHH........X.............................",
+      ".....................................CXHHH........X.............................",
+      "........................FF...........CXHHH.........X......HHH..FFF....FF........",
+      ".....................................CXHTHX........X......HHH...FFFF.....FFFF...",
+      ".................................FFFFFFFHHX.........X......HH....FFFF.....FFF...",
+      "..............................H..FFFFFFFHHX.........X............FFF............",
+      "..............................H..FFFFFFFHHXX......T..X..........F...............",
+      "..............................H..FFFFFFFX..XF...................................",
+      "..........H..............HH......FFFFFFFXC.XFFF.................................",
+      "..............................H..FFFFFFF....F...................................",
+      ".............................HH..FFFFFFF................H.......................",
+      "..............................H.........................H.......................",
+      "..............HH............F.H.......................FFH.......................",
+      "..............HH............F.H.......................FHH.......................",
+      "..............H.............FH.H......................HH........................",
+      "..............H.............F.H............................................F....",
+      "............................F.H...........................................FF....",
+      "................................................................................",
+      "........................................H.......................................",
+      "................F...............................................................",
+      "...............................H..........................................FFFF..",
+      "..............................H.................................................",
+      "....H....FF...................H.................................................",
+      ".........FFF....................................................................",
+      "......H.........................................................................",
+      "................................................................................",
+      "................................................................................",
+      "........................................................F.......FF..............",
+      ".......................................................FFFF.....FFFFF..........."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "messines": {
+        "x": 16200,
+        "y": 10200
+      },
+      "wytschaete": {
+        "x": 15400,
+        "y": 12600
+      },
+      "crest": {
+        "x": 16200,
+        "y": 11800
+      },
+      "oosttaverne": {
+        "x": 18200,
+        "y": 13400
+      },
+      "steloi": {
+        "x": 15800,
+        "y": 15400
+      },
+      "ploeg": {
+        "x": 15400,
+        "y": 8600
+      },
+      "kemmel": {
+        "x": 11800,
+        "y": 12200
+      },
+      "warneton": {
+        "x": 20200,
+        "y": 9000
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 12200
+      },
+      "nw_edge": {
+        "x": 200,
+        "y": 22200
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 2200
+      },
+      "e_edge": {
+        "x": 31800,
+        "y": 13400
+      },
+      "se_edge": {
+        "x": 31800,
+        "y": 9000
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "kemmel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kemmel",
+        "to": "wytschaete",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "steloi",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "steloi",
+        "to": "wytschaete",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wytschaete",
+        "to": "crest",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "crest",
+        "to": "messines",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "ploeg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ploeg",
+        "to": "messines",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "messines",
+        "to": "warneton",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "warneton",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "wytschaete",
+        "to": "oosttaverne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "oosttaverne",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "steloi",
+        "to": "oosttaverne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "crest",
+        "to": "oosttaverne",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 36,
+    "objectives": [
+      {
+        "id": "wytschaete",
+        "name": "ヴィトシャーテ",
+        "x": 15400,
+        "y": 12600,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "messines",
+        "name": "メシーヌ",
+        "x": 16200,
+        "y": 10200,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "crest",
+        "name": "尾根の頂",
+        "x": 16200,
+        "y": 11800,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "steloi",
+        "name": "サン=テロワ",
+        "x": 15800,
+        "y": 15400,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "br": {
+        "conditions": [
+          {
+            "id": "hold:wytschaete",
+            "type": "hold",
+            "objective": "wytschaete",
+            "points": 2
+          },
+          {
+            "id": "hold:messines",
+            "type": "hold",
+            "objective": "messines",
+            "points": 2
+          },
+          {
+            "id": "hold:crest",
+            "type": "hold",
+            "objective": "crest",
+            "points": 2
+          },
+          {
+            "id": "hold:steloi",
+            "type": "hold",
+            "objective": "steloi",
+            "points": 1
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:wytschaete",
+            "hold:messines",
+            "hold:crest",
+            "hold:steloi"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:wytschaete",
+            "hold:messines"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:wytschaete",
+            "type": "hold",
+            "objective": "wytschaete",
+            "points": 2
+          },
+          {
+            "id": "hold:messines",
+            "type": "hold",
+            "objective": "messines",
+            "points": 2
+          },
+          {
+            "id": "hold:crest",
+            "type": "hold",
+            "objective": "crest",
+            "points": 2
+          },
+          {
+            "id": "hold:steloi",
+            "type": "hold",
+            "objective": "steloi",
+            "points": 1
+          },
+          {
+            "id": "br-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:wytschaete",
+            "hold:messines",
+            "hold:crest"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:crest"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "br": 28,
+      "de": 18
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 19,
+      "hours": 7,
+      "everyTurns": 18
+    },
+    "reinforcements": [
+      {
+        "id": "de-1gr-a",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 31800,
+        "y": 13400,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 11,
+        "name": "第1近衛予備師団の連隊(反撃)"
+      },
+      {
+        "id": "de-1gr-b",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 31800,
+        "y": 9000,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 12,
+        "name": "第1近衛予備師団の連隊(反撃・第2)"
+      },
+      {
+        "id": "de-24-a",
+        "side": "de",
+        "toe": "de-ir-1918",
+        "x": 31800,
+        "y": 13400,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 22,
+        "name": "第24師団の連隊(8日)"
+      },
+      {
+        "id": "de-art-r",
+        "side": "de",
+        "toe": "de-art-abt-1918",
+        "x": 31800,
+        "y": 13400,
+        "facing": 270,
+        "formation": "column",
+        "strength": 0.8,
+        "turn": 13,
+        "name": "反撃師団の砲兵"
+      },
+      {
+        "id": "br-az-4a",
+        "side": "br",
+        "toe": "uk-inf-bde-1918",
+        "x": 200,
+        "y": 12200,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 7,
+        "name": "第12オーストラリア旅団(第4オーストラリア師団)"
+      },
+      {
+        "id": "br-az-4b",
+        "side": "br",
+        "toe": "uk-inf-bde-1918",
+        "x": 200,
+        "y": 2200,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 7,
+        "name": "第13オーストラリア旅団(第4オーストラリア師団)"
+      },
+      {
+        "id": "br-ix-11",
+        "side": "br",
+        "toe": "uk-inf-bde-1918",
+        "x": 200,
+        "y": 12200,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "turn": 8,
+        "name": "第33旅団(第11師団)"
+      },
+      {
+        "id": "br-x-24",
+        "side": "br",
+        "toe": "uk-inf-bde-1918",
+        "x": 200,
+        "y": 22200,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "turn": 8,
+        "name": "第17旅団(第24師団)"
+      }
+    ],
+    "preRegistered": {
+      "br": [
+        {
+          "x": 15340,
+          "y": 15880
+        },
+        {
+          "x": 16540,
+          "y": 15880
+        },
+        {
+          "x": 18040,
+          "y": 15880
+        },
+        {
+          "x": 15020,
+          "y": 13880
+        },
+        {
+          "x": 16220,
+          "y": 13880
+        },
+        {
+          "x": 17720,
+          "y": 13880
+        },
+        {
+          "x": 14700,
+          "y": 12600
+        },
+        {
+          "x": 15900,
+          "y": 12600
+        },
+        {
+          "x": 17400,
+          "y": 12600
+        },
+        {
+          "x": 15340,
+          "y": 11320
+        },
+        {
+          "x": 16540,
+          "y": 11320
+        },
+        {
+          "x": 18040,
+          "y": 11320
+        },
+        {
+          "x": 15980,
+          "y": 9320
+        },
+        {
+          "x": 17180,
+          "y": 9320
+        },
+        {
+          "x": 18680,
+          "y": 9320
+        }
+      ]
+    }
+  },
+  "units": [
+    {
+      "id": "br-x-47",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 14436,
+      "y": 16552,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第140旅団(第47(ロンドン)師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-x-41",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 14276,
+      "y": 15432,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第122旅団(第41師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-x-23",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 14116,
+      "y": 14312,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第69旅団(第23師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-ix-19",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 13956,
+      "y": 13624,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第58旅団(第19(ウェスタン)師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-ix-16",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 13796,
+      "y": 12984,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第47旅団(第16(アイルランド)師団)",
+      "training": "veteran"
+    },
+    {
+      "id": "br-ix-36",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 13828,
+      "y": 12344,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第107旅団(第36(アルスター)師団)",
+      "training": "veteran"
+    },
+    {
+      "id": "br-az-25",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 14212,
+      "y": 11576,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第74旅団(第25師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-az-nz",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 14596,
+      "y": 10664,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "ニュージーランド第2旅団(ニュージーランド師団)",
+      "training": "veteran"
+    },
+    {
+      "id": "br-az-3a",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 15044,
+      "y": 9096,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第9オーストラリア旅団(第3オーストラリア師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-x-41b",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 12976,
+      "y": 15432,
+      "facing": 90,
+      "formation": "column",
+      "name": "第124旅団(第41師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-ix-16b",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 12496,
+      "y": 12984,
+      "facing": 90,
+      "formation": "column",
+      "name": "第49旅団(第16(アイルランド)師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-ix-36b",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 12528,
+      "y": 12344,
+      "facing": 90,
+      "formation": "column",
+      "name": "第109旅団(第36(アルスター)師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-az-nzb",
+      "side": "br",
+      "toe": "uk-inf-bde-1918",
+      "x": 13296,
+      "y": 10664,
+      "facing": 90,
+      "formation": "column",
+      "name": "ニュージーランド第3旅団(ニュージーランド師団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-tk-a",
+      "side": "br",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 12860,
+      "y": 13240,
+      "facing": 90,
+      "formation": "column",
+      "name": "戦車軍団の大隊(Mark IV。北)",
+      "training": "green",
+      "strength": 0.6
+    },
+    {
+      "id": "br-tk-b",
+      "side": "br",
+      "toe": "uk-tank-bn-mk5-1918",
+      "x": 13500,
+      "y": 11000,
+      "facing": 90,
+      "formation": "column",
+      "name": "戦車軍団の大隊(Mark IV。南)",
+      "training": "green",
+      "strength": 0.6
+    },
+    {
+      "id": "br-mg-x",
+      "side": "br",
+      "toe": "uk-mg-bn-1918",
+      "x": 13480,
+      "y": 14760,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第10軍団の機関銃中隊の集団",
+      "training": "regular"
+    },
+    {
+      "id": "br-mg-az",
+      "side": "br",
+      "toe": "uk-mg-bn-1918",
+      "x": 13960,
+      "y": 10440,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2アンザック軍団の機関銃中隊の集団",
+      "training": "regular"
+    },
+    {
+      "id": "br-art-1",
+      "side": "br",
+      "toe": "uk-rfa-bde-1918",
+      "x": 12272,
+      "y": 16104,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2軍の野砲旅団(1)"
+    },
+    {
+      "id": "br-art-2",
+      "side": "br",
+      "toe": "uk-rfa-bde-1918",
+      "x": 11952,
+      "y": 14008,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2軍の野砲旅団(2)"
+    },
+    {
+      "id": "br-art-3",
+      "side": "br",
+      "toe": "uk-rfa-bde-1918",
+      "x": 11632,
+      "y": 12728,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2軍の野砲旅団(3)"
+    },
+    {
+      "id": "br-art-4",
+      "side": "br",
+      "toe": "uk-rfa-bde-1918",
+      "x": 12176,
+      "y": 11448,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2軍の野砲旅団(4)"
+    },
+    {
+      "id": "br-art-5",
+      "side": "br",
+      "toe": "uk-rfa-bde-1918",
+      "x": 12816,
+      "y": 9544,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2軍の野砲旅団(5)"
+    },
+    {
+      "id": "br-heavy",
+      "side": "br",
+      "toe": "uk-rfa-bde-1918",
+      "x": 10700,
+      "y": 12600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2軍の重砲群(4.5インチ榴弾砲で代える)"
+    },
+    {
+      "id": "de-1-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15340,
+      "y": 15880,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第204歩兵師団の第1線の連隊",
+      "training": "regular",
+      "strength": 0.4,
+      "morale": 0.3,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-1-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 16540,
+      "y": 15880,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第204歩兵師団の尾根の連隊",
+      "training": "regular",
+      "strength": 0.6,
+      "morale": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-2-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15020,
+      "y": 13880,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第35歩兵師団の第1線の連隊",
+      "training": "regular",
+      "strength": 0.4,
+      "morale": 0.3,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-2-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 16220,
+      "y": 13880,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第35歩兵師団の尾根の連隊",
+      "training": "regular",
+      "strength": 0.6,
+      "morale": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-3-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 14700,
+      "y": 12600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第2歩兵師団の第1線の連隊",
+      "training": "regular",
+      "strength": 0.4,
+      "morale": 0.3,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-3-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15900,
+      "y": 12600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第2歩兵師団の尾根の連隊",
+      "training": "regular",
+      "strength": 0.6,
+      "morale": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-4-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15340,
+      "y": 11320,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第40歩兵師団の第1線の連隊",
+      "training": "regular",
+      "strength": 0.4,
+      "morale": 0.3,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-4-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 16540,
+      "y": 11320,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第40歩兵師団の尾根の連隊",
+      "training": "regular",
+      "strength": 0.6,
+      "morale": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-5-a",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 15980,
+      "y": 9320,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第3バイエルン歩兵師団の第1線の連隊",
+      "training": "regular",
+      "strength": 0.4,
+      "morale": 0.3,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-5-b",
+      "side": "de",
+      "toe": "de-ir-1918",
+      "x": 17180,
+      "y": 9320,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第3バイエルン歩兵師団の尾根の連隊",
+      "training": "regular",
+      "strength": 0.6,
+      "morale": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-art-1",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 19180,
+      "y": 14760,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "ヴィトシャーテ集団の砲兵(1)",
+      "strength": 0.5
+    },
+    {
+      "id": "de-art-2",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 18700,
+      "y": 12600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "ヴィトシャーテ集団の砲兵(2)",
+      "strength": 0.5
+    },
+    {
+      "id": "de-art-3",
+      "side": "de",
+      "toe": "de-art-abt-1918",
+      "x": 19660,
+      "y": 10440,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "ヴィトシャーテ集団の砲兵(3)",
+      "strength": 0.5
+    },
+    {
+      "id": "de-pi",
+      "side": "de",
+      "toe": "de-pi-bn-1918",
+      "x": 17200,
+      "y": 12600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "工兵大隊",
+      "training": "regular",
+      "strength": 0.6
+    }
+  ],
+  "depots": [
+    {
+      "id": "br-kemmel",
+      "side": "br",
+      "nodeId": "w_edge",
+      "ammoT": 1500,
+      "fuelT": 60,
+      "ammoPerDayT": 500,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "de-warneton",
+      "side": "de",
+      "nodeId": "se_edge",
+      "ammoT": 400,
+      "fuelT": 30,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 10
+    },
+    {
+      "id": "de-east",
+      "side": "de",
+      "nodeId": "e_edge",
+      "ammoT": 300,
+      "fuelT": 20,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 10
+    }
+  ],
+  "formations": {
+    "br-2a": {
+      "name": "英第2軍(プルーマー)",
+      "side": "br",
+      "units": []
+    },
+    "br-x": {
+      "name": "第10軍団(モーランド)",
+      "side": "br",
+      "parent": "br-2a",
+      "units": [
+        "br-x-47",
+        "br-x-41",
+        "br-x-41b",
+        "br-x-23",
+        "br-x-24",
+        "br-mg-x"
+      ]
+    },
+    "br-ix": {
+      "name": "第9軍団(ハミルトン=ゴードン)",
+      "side": "br",
+      "parent": "br-2a",
+      "units": [
+        "br-ix-19",
+        "br-ix-16",
+        "br-ix-16b",
+        "br-ix-36",
+        "br-ix-36b",
+        "br-ix-11",
+        "br-tk-a"
+      ]
+    },
+    "br-az": {
+      "name": "第2アンザック軍団(ゴドリー)",
+      "side": "br",
+      "parent": "br-2a",
+      "units": [
+        "br-az-25",
+        "br-az-nz",
+        "br-az-nzb",
+        "br-az-3a",
+        "br-az-4a",
+        "br-az-4b",
+        "br-tk-b",
+        "br-mg-az"
+      ]
+    },
+    "br-arty": {
+      "name": "第2軍の砲兵",
+      "side": "br",
+      "parent": "br-2a",
+      "units": [
+        "br-art-1",
+        "br-art-2",
+        "br-art-3",
+        "br-art-4",
+        "br-art-5",
+        "br-heavy"
+      ]
+    },
+    "de-gw": {
+      "name": "ヴィトシャーテ集団(第9予備軍団)",
+      "side": "de",
+      "units": [
+        "de-art-1",
+        "de-art-2",
+        "de-art-3",
+        "de-pi"
+      ]
+    },
+    "de-204": {
+      "name": "第204歩兵師団",
+      "side": "de",
+      "parent": "de-gw",
+      "units": [
+        "de-1-a",
+        "de-1-b"
+      ]
+    },
+    "de-35": {
+      "name": "第35歩兵師団",
+      "side": "de",
+      "parent": "de-gw",
+      "units": [
+        "de-2-a",
+        "de-2-b"
+      ]
+    },
+    "de-2": {
+      "name": "第2歩兵師団",
+      "side": "de",
+      "parent": "de-gw",
+      "units": [
+        "de-3-a",
+        "de-3-b"
+      ]
+    },
+    "de-40": {
+      "name": "第40歩兵師団",
+      "side": "de",
+      "parent": "de-gw",
+      "units": [
+        "de-4-a",
+        "de-4-b"
+      ]
+    },
+    "de-3b": {
+      "name": "第3バイエルン歩兵師団",
+      "side": "de",
+      "parent": "de-gw",
+      "units": [
+        "de-5-a",
+        "de-5-b"
+      ]
+    },
+    "de-res": {
+      "name": "反撃師団(第1近衛予備・第24師団)",
+      "side": "de",
+      "parent": "de-gw",
+      "units": [
+        "de-1gr-a",
+        "de-1gr-b",
+        "de-24-a",
+        "de-art-r"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "br-north",
+      "side": "br",
+      "name": "第10軍団と第9軍団(北と真ん中。ヴィトシャーテ)",
+      "formations": [
+        "br-x",
+        "br-ix"
+      ]
+    },
+    {
+      "id": "br-anzac",
+      "side": "br",
+      "name": "第2アンザック軍団と軍の砲兵(南。メシーヌ)",
+      "formations": [
+        "br-az",
+        "br-arty"
+      ]
+    },
+    {
+      "id": "de-north",
+      "side": "de",
+      "name": "ヴィトシャーテ集団の北(第204・第35・第2師団)",
+      "formations": [
+        "de-204",
+        "de-35",
+        "de-2"
+      ]
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "name": "ヴィトシャーテ集団の南と反撃師団(第40・第3バイエルン・第1近衛予備・第24師団)",
+      "formations": [
+        "de-40",
+        "de-3b",
+        "de-res"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "br",
+    "level": "decisive",
+    "summary": "19の坑道の爆破の後、英第2軍は朝のうちに尾根の頂とヴィトシャーテ・メシーヌを取り、午後にはオーストタヴェルネ線へ出た。独の反撃は尾根を取り戻せなかった。英の損害は攻撃の数日で約2万5千人、独は約2万5千人(うち捕虜約7千人)とされる(TODO(要裏取り))。"
+  }
+}
