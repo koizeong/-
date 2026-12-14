@@ -1,0 +1,1111 @@
+{
+  "id": "uranus-serafimovich-1942-11-19",
+  "name": "天王星作戦・セラフィモヴィチの橋頭堡 1942年11月19〜20日(2人用 v0・概略図)",
+  "description": "スターリングラードの包囲の始まり。霧と雪の朝、80分の砲撃の後、第5戦車軍はドン川の南の橋頭堡からルーマニア第3軍の陣地を攻める。狙撃兵が第1線を割れば、第1・第26戦車軍団が穴へ入って南のペレラゾフスキーへ向かう。ルーマニア軍は、予備の第1機甲師団と独第22装甲師団の反撃まで持ちこたえられるか。ルーマニア軍は独の編制表を未熟・戦力6〜8割で代える。36×28kmに両軍あわせて約35の連隊・旅団。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置・ドン川・線は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。ルーマニア軍は独の編制表で代える。勝利条件・指揮ポイント・補給量は仮置き。霧と雪で航空は飛ばない。根拠は docs/research/uranus-serafimovich-1942-11.md。作り直しは tools/scenarios/build_uranus_serafimovich_1942_11_19.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "su"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "su"
+    ]
+  },
+  "sides": [
+    {
+      "id": "su",
+      "name": "ソ連軍",
+      "nation": "su"
+    },
+    {
+      "id": "ax",
+      "name": "枢軸軍(ルーマニア軍・独軍)",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1942-11-19"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "F": "forest",
+      "R": "river",
+      "W": "large_river",
+      "T": "town"
+    },
+    "rows": [
+      "...............................HHH.....................................FFF................",
+      "WWWWWWWW.......................................WWWWWWWWWWWWWWWWWWWWWWWWWWF................",
+      ".......WWWWWWWWWWWWWW............WWWWWWWWWWWWWWW........................WWWWWWWWWWWWWWWWWW",
+      "....................WWWWWWWWWWWWWW..FFFFFF................................................",
+      "................H..................FFFFFFFF...............................................",
+      "................H..................FFFFFFFF...............................................",
+      "...................................FFFFFFFF...............................................",
+      "...................................FFFFF..................................................",
+      "...................................FFF....................................................",
+      "....................................FF....................................................",
+      "..........................................................................................",
+      ".......................HHH..............H.................................................",
+      "......................HHHHH..........HHHHH................................................",
+      ".....................HHHHHH........HHHHHHHH...............................................",
+      "....................HHHHHHH.........HHHHHHH...............................................",
+      "....................HHHHHHH..........HHHHHH...............................................",
+      "...................HHHHHHH............HHHH................................................",
+      "................HHHHHHHHHH............FHHH................................................",
+      "................HHHHHHHHH.............FFFF................................................",
+      "................HH..................FFFFF.................................................",
+      "...................................HFFF...................................................",
+      "...................................HFFF...................................................",
+      "..................................HHFF....................................................",
+      "............................HHHHHHHHH.....................................................",
+      "...........................HHHHHHHHHH......................FF.............................",
+      "...........................HHHHHHHHHH.....................................................",
+      "................R..........HHHHHHHHHH........................................R............",
+      "........F.......R..........HHHHHHHHH.........................................R............",
+      "......FFFFF.....RR.........HHHHHHHH..........................................R..HH........",
+      "......FFFFF......R.........HHHHHHHF..........................................R.HHH........",
+      "......FFFFF......R..........HHHHHHF..........................................R..HH........",
+      "......FFFF.......R............HHHH...........................................R............",
+      "......FFFF.......R...........................................................R............",
+      ".......FF.........R..........................................................R............",
+      ".......FFF........R..........................................................R............",
+      "......FFFF........R.....................HHHHHHH.........................H....R............",
+      "..HHH.FFFFF..H....R.....................HHHHHHHHHH.....................HHHH..R............",
+      ".HHHHHFFFFF..H....R.....................HHHHHHHHHH.....................HHHHHHRH...........",
+      "HHHHH.FFFFF........R........................HHHHHH.....................HHHH..R............",
+      "HHHH..FFFFF........R.........................................................R............",
+      "HHHH...FFFF........R.........................................................R............",
+      "HHHH...FFFF........R.........................................................R............",
+      "HHH....FFFF........RR........................................................R............",
+      "HHH....FFFF.....T...R...................................................T....R............",
+      "HH....FFFFF.........R........................................................R............",
+      "HH....FFFFF.........R.......................................................RR............",
+      "HH.....FFFF.........RR..................................................FF..R.............",
+      ".....................R................................................FFFFF.R.............",
+      "...............HHH...R..............................................FFFFFFF.R.............",
+      "................HH...R.............................................FFFFFFFFRR.............",
+      ".......HHH...........R.............................................FFFFFFF.R..............",
+      "......HHHHHHH.........R..............T................................FFFF.R..............",
+      "......HHHHHHHH........R................HHH.................................R..............",
+      "......HHHHHHHH........R................HHHH...............................RR..............",
+      "......HHHHHHHH........R................HHH................................R...............",
+      ".......HHHH............R..................................................R...............",
+      ".......................R..................................................R...............",
+      ".......................R.................................................RR...............",
+      "...............................................HHHHHH....................R................",
+      "..............................................HHHHHHH....................R................",
+      ".......HHH....................................HHHHHHH.....................................",
+      "......HHHHH...................................HHHHHHH.....................................",
+      ".......HHH....................................HHHHHHH.....................................",
+      "..............................................HHHHHH............F.........................",
+      "...............................................................FFF........................",
+      "...............................................................FFF........................",
+      "...............................................................FHF........................",
+      "..................................HH...........................HHH........................",
+      "...............................HHHHHH..........................HHHH.......................",
+      "..............................HHHHHHH..........................HHHH.............FF......F."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "bridgehead": {
+        "x": 18200,
+        "y": 24600
+      },
+      "line_w": {
+        "x": 12200,
+        "y": 19400
+      },
+      "line_e": {
+        "x": 23800,
+        "y": 19400
+      },
+      "second": {
+        "x": 18200,
+        "y": 13000
+      },
+      "crossroads": {
+        "x": 15000,
+        "y": 7400
+      },
+      "road_s": {
+        "x": 19400,
+        "y": 1400
+      },
+      "village_w": {
+        "x": 6600,
+        "y": 10600
+      },
+      "village_e": {
+        "x": 29000,
+        "y": 10600
+      },
+      "n_edge": {
+        "x": 18200,
+        "y": 25800
+      },
+      "s_edge": {
+        "x": 19400,
+        "y": 200
+      },
+      "se_edge": {
+        "x": 35800,
+        "y": 2200
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 3000
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "bridgehead",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bridgehead",
+        "to": "line_w",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bridgehead",
+        "to": "line_e",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "line_w",
+        "to": "second",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "line_e",
+        "to": "second",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "second",
+        "to": "crossroads",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "crossroads",
+        "to": "road_s",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "road_s",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "line_w",
+        "to": "village_w",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "village_w",
+        "to": "crossroads",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "line_e",
+        "to": "village_e",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "village_e",
+        "to": "road_s",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "se_edge",
+        "to": "village_e",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "village_w",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "n_edge",
+        "to": "bridgehead",
+        "capacityTPerHour": 60
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 21,
+    "objectives": [
+      {
+        "id": "bridgehead",
+        "name": "セラフィモヴィチの橋頭堡",
+        "x": 18200,
+        "y": 24600,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "su"
+      },
+      {
+        "id": "line_w",
+        "name": "第1線(西)",
+        "x": 12200,
+        "y": 19400,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "line_e",
+        "name": "第1線(東)",
+        "x": 23800,
+        "y": 19400,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "second",
+        "name": "第2線の高み",
+        "x": 18200,
+        "y": 13000,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "crossroads",
+        "name": "南の道の分かれ",
+        "x": 15000,
+        "y": 7400,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "road_s",
+        "name": "ペレラゾフスキーへの道",
+        "x": 19400,
+        "y": 1400,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "ax"
+      }
+    ],
+    "victory": {
+      "su": {
+        "conditions": [
+          {
+            "id": "hold:bridgehead",
+            "type": "hold",
+            "objective": "bridgehead",
+            "points": 1
+          },
+          {
+            "id": "hold:line_w",
+            "type": "hold",
+            "objective": "line_w",
+            "points": 1
+          },
+          {
+            "id": "hold:line_e",
+            "type": "hold",
+            "objective": "line_e",
+            "points": 1
+          },
+          {
+            "id": "hold:second",
+            "type": "hold",
+            "objective": "second",
+            "points": 2
+          },
+          {
+            "id": "hold:crossroads",
+            "type": "hold",
+            "objective": "crossroads",
+            "points": 2
+          },
+          {
+            "id": "hold:road_s",
+            "type": "hold",
+            "objective": "road_s",
+            "points": 3
+          },
+          {
+            "id": "ax-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:second",
+            "hold:crossroads",
+            "hold:road_s"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:second"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "ax": {
+        "conditions": [
+          {
+            "id": "hold:bridgehead",
+            "type": "hold",
+            "objective": "bridgehead",
+            "points": 1
+          },
+          {
+            "id": "hold:line_w",
+            "type": "hold",
+            "objective": "line_w",
+            "points": 1
+          },
+          {
+            "id": "hold:line_e",
+            "type": "hold",
+            "objective": "line_e",
+            "points": 1
+          },
+          {
+            "id": "hold:second",
+            "type": "hold",
+            "objective": "second",
+            "points": 2
+          },
+          {
+            "id": "hold:crossroads",
+            "type": "hold",
+            "objective": "crossroads",
+            "points": 2
+          },
+          {
+            "id": "hold:road_s",
+            "type": "hold",
+            "objective": "road_s",
+            "points": 3
+          },
+          {
+            "id": "su-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:line_w",
+            "hold:line_e",
+            "hold:second"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:second",
+            "hold:road_s"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "su": 14,
+      "ax": 12
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.04,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.3,
+      "allowed": [
+        "fog"
+      ],
+      "schedule": [
+        {
+          "turn": 5,
+          "weather": "snow",
+          "allowed": [
+            "snow",
+            "overcast",
+            "fog"
+          ]
+        }
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 11,
+      "hours": 14,
+      "everyTurns": 11
+    },
+    "reinforcements": [
+      {
+        "id": "de-22pz-pz204",
+        "side": "ax",
+        "toe": "de-pz-regt-1942",
+        "x": 35800,
+        "y": 2200,
+        "facing": 315,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.3,
+        "fuel": 0.5,
+        "turn": 7,
+        "name": "第204戦車連隊(第22装甲師団)"
+      },
+      {
+        "id": "de-22pz-129",
+        "side": "ax",
+        "toe": "de-schuetzen-regt-1942",
+        "x": 35800,
+        "y": 2200,
+        "facing": 315,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.4,
+        "fuel": 0.5,
+        "turn": 8,
+        "name": "第129装甲擲弾兵連隊(第22装甲師団)"
+      },
+      {
+        "id": "ro-1ad-pz",
+        "side": "ax",
+        "toe": "de-pz-abt-1940-38t",
+        "x": 200,
+        "y": 3000,
+        "facing": 45,
+        "formation": "column",
+        "training": "green",
+        "strength": 0.8,
+        "turn": 7,
+        "name": "ルーマニア第1機甲師団の第1戦車連隊(R-2=35(t))"
+      },
+      {
+        "id": "ro-1ad-inf",
+        "side": "ax",
+        "toe": "de-schuetzen-regt-1942",
+        "x": 200,
+        "y": 3000,
+        "facing": 45,
+        "formation": "column",
+        "training": "green",
+        "strength": 0.6,
+        "turn": 9,
+        "name": "ルーマニア第1機甲師団の自動車化歩兵"
+      },
+      {
+        "id": "ro-15",
+        "side": "ax",
+        "toe": "de-ir-1942",
+        "x": 19400,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "green",
+        "strength": 0.6,
+        "turn": 13,
+        "name": "ルーマニア第15歩兵師団の連隊(南から)"
+      },
+      {
+        "id": "su-8cc",
+        "side": "su",
+        "toe": "su-rifle-regt-1942",
+        "x": 18200,
+        "y": 25800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 12,
+        "name": "第8騎兵軍団の騎兵師団"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "ro-14-a",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 10600,
+      "y": 20200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第14歩兵師団の連隊(第1)",
+      "strength": 0.7,
+      "entrenchment": 2,
+      "training": "green"
+    },
+    {
+      "id": "ro-14-b",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 14200,
+      "y": 20200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第14歩兵師団の連隊(第2)",
+      "strength": 0.7,
+      "entrenchment": 2,
+      "training": "green"
+    },
+    {
+      "id": "ro-14-c",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 12200,
+      "y": 16200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第14歩兵師団の連隊(予備)",
+      "strength": 0.6,
+      "entrenchment": 1,
+      "training": "green"
+    },
+    {
+      "id": "ro-9",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 5000,
+      "y": 19400,
+      "facing": 30,
+      "formation": "deployed",
+      "name": "ルーマニア第9歩兵師団の連隊(西の隣)",
+      "strength": 0.6,
+      "entrenchment": 2,
+      "training": "green"
+    },
+    {
+      "id": "ro-14-art",
+      "side": "ax",
+      "toe": "de-art-abt-lefh18",
+      "x": 13800,
+      "y": 14200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第14歩兵師団の砲兵",
+      "strength": 0.7,
+      "training": "green"
+    },
+    {
+      "id": "ro-5-a",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 21800,
+      "y": 20200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第5歩兵師団の連隊(第1)",
+      "strength": 0.7,
+      "entrenchment": 2,
+      "training": "green"
+    },
+    {
+      "id": "ro-5-b",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 25400,
+      "y": 20200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第5歩兵師団の連隊(第2)",
+      "strength": 0.7,
+      "entrenchment": 2,
+      "training": "green"
+    },
+    {
+      "id": "ro-5-c",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 23800,
+      "y": 16200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第5歩兵師団の連隊(予備)",
+      "strength": 0.6,
+      "entrenchment": 1,
+      "training": "green"
+    },
+    {
+      "id": "ro-5-art",
+      "side": "ax",
+      "toe": "de-art-abt-lefh18",
+      "x": 22200,
+      "y": 14200,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第5歩兵師団の砲兵",
+      "strength": 0.7,
+      "training": "green"
+    },
+    {
+      "id": "ro-at",
+      "side": "ax",
+      "toe": "de-pzjg-abt-1940",
+      "x": 18200,
+      "y": 13400,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア軍の対戦車砲の大隊(37mm・47mm)",
+      "strength": 0.6,
+      "training": "green"
+    },
+    {
+      "id": "ro-corps-art",
+      "side": "ax",
+      "toe": "de-art-abt-sfh18",
+      "x": 18200,
+      "y": 10600,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ルーマニア第3軍の重砲の大隊",
+      "strength": 0.6,
+      "training": "green"
+    },
+    {
+      "id": "su-47g-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 11400,
+      "y": 23400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第47親衛狙撃兵師団(第1)",
+      "strength": 0.9
+    },
+    {
+      "id": "su-47g-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 14200,
+      "y": 23800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第47親衛狙撃兵師団(第2)",
+      "strength": 0.9
+    },
+    {
+      "id": "su-119-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 18200,
+      "y": 23800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第119狙撃兵師団(第1)",
+      "strength": 0.9
+    },
+    {
+      "id": "su-119-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 20200,
+      "y": 23400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第119狙撃兵師団(第2)",
+      "strength": 0.9
+    },
+    {
+      "id": "su-14g-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 23000,
+      "y": 23400,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第14親衛狙撃兵師団(第1)",
+      "strength": 0.9
+    },
+    {
+      "id": "su-14g-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 25800,
+      "y": 23800,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第14親衛狙撃兵師団(第2)",
+      "strength": 0.9
+    },
+    {
+      "id": "su-1tc-89",
+      "side": "su",
+      "toe": "su_tank_brigade_1942",
+      "x": 13800,
+      "y": 25800,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第89戦車旅団(第1戦車軍団)"
+    },
+    {
+      "id": "su-1tc-117",
+      "side": "su",
+      "toe": "su_tank_brigade_1942",
+      "x": 15000,
+      "y": 25800,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第117戦車旅団(第1戦車軍団)"
+    },
+    {
+      "id": "su-1tc-159",
+      "side": "su",
+      "toe": "su_tank_brigade_1942",
+      "x": 16600,
+      "y": 25800,
+      "facing": 180,
+      "formation": "column",
+      "training": "green",
+      "name": "第159戦車旅団(第1戦車軍団)"
+    },
+    {
+      "id": "su-26tc-19",
+      "side": "su",
+      "toe": "su_tank_brigade_1942",
+      "x": 20200,
+      "y": 25800,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第19戦車旅団(第26戦車軍団)"
+    },
+    {
+      "id": "su-26tc-157",
+      "side": "su",
+      "toe": "su_tank_brigade_1942",
+      "x": 21800,
+      "y": 25800,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第157戦車旅団(第26戦車軍団)"
+    },
+    {
+      "id": "su-26tc-216",
+      "side": "su",
+      "toe": "su_tank_brigade_1942",
+      "x": 23000,
+      "y": 25800,
+      "facing": 180,
+      "formation": "column",
+      "training": "green",
+      "name": "第216戦車旅団(第26戦車軍団)"
+    },
+    {
+      "id": "su-art1",
+      "side": "su",
+      "toe": "su_artillery_battalion_1942",
+      "x": 12200,
+      "y": 25400,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第5戦車軍の砲兵(76mm・122mm)"
+    },
+    {
+      "id": "su-art2",
+      "side": "su",
+      "toe": "su_artillery_battalion_1942",
+      "x": 23800,
+      "y": 25400,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第5戦車軍の砲兵(第2)"
+    },
+    {
+      "id": "su-art3",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 18200,
+      "y": 26200,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "最高司令部予備の砲兵(122mm 榴弾砲)"
+    },
+    {
+      "id": "su-1tc-f-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 15000.0,
+      "y": 27400.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1戦車軍団 工兵大隊"
+    },
+    {
+      "id": "su-1tc-f-div-rec",
+      "side": "su",
+      "toe": "su-moto-bn-1942",
+      "x": 13800.0,
+      "y": 26600.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-1tc-f-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 15800.0,
+      "y": 27400.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第1戦車軍団 高射砲大隊"
+    },
+    {
+      "id": "su-26tc-f-div-eng",
+      "side": "su",
+      "toe": "su-sap-bn-1942",
+      "x": 22200.0,
+      "y": 27000.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第26戦車軍団 工兵大隊"
+    },
+    {
+      "id": "su-26tc-f-div-rec",
+      "side": "su",
+      "toe": "su-moto-bn-1942",
+      "x": 21400.0,
+      "y": 27000.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第26戦車軍団 オートバイ大隊"
+    },
+    {
+      "id": "su-26tc-f-div-aa",
+      "side": "su",
+      "toe": "su-aa-bn-1941",
+      "x": 23400.0,
+      "y": 26600.0,
+      "facing": 180,
+      "formation": "column",
+      "training": "regular",
+      "name": "第26戦車軍団 高射砲大隊"
+    },
+    {
+      "id": "su-corps-haa-1",
+      "side": "su",
+      "toe": "su-aa85-bn-1941",
+      "x": 14600.0,
+      "y": 27400.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "su-don",
+      "side": "su",
+      "nodeId": "n_edge",
+      "ammoT": 700,
+      "fuelT": 300,
+      "ammoPerDayT": 250,
+      "fuelPerDayT": 120
+    },
+    {
+      "id": "ax-south",
+      "side": "ax",
+      "nodeId": "s_edge",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 30
+    }
+  ],
+  "formations": {
+    "su-5ta": {
+      "name": "第5戦車軍(ロマネンコ)",
+      "side": "su",
+      "units": [
+        "su-corps-haa-1"
+      ]
+    },
+    "su-1tc-f": {
+      "name": "第1戦車軍団(ブトコフ)",
+      "side": "su",
+      "parent": "su-5ta",
+      "units": [
+        "su-1tc-89",
+        "su-1tc-117",
+        "su-1tc-159",
+        "su-1tc-f-div-eng",
+        "su-1tc-f-div-rec",
+        "su-1tc-f-div-aa"
+      ]
+    },
+    "su-26tc-f": {
+      "name": "第26戦車軍団(ロジン)",
+      "side": "su",
+      "parent": "su-5ta",
+      "units": [
+        "su-26tc-19",
+        "su-26tc-157",
+        "su-26tc-216",
+        "su-26tc-f-div-eng",
+        "su-26tc-f-div-rec",
+        "su-26tc-f-div-aa"
+      ]
+    },
+    "su-west": {
+      "name": "第47親衛・第119狙撃兵師団",
+      "side": "su",
+      "parent": "su-5ta",
+      "units": [
+        "su-47g-a",
+        "su-47g-b",
+        "su-119-a",
+        "su-119-b",
+        "su-8cc"
+      ]
+    },
+    "su-east": {
+      "name": "第14親衛狙撃兵師団",
+      "side": "su",
+      "parent": "su-5ta",
+      "units": [
+        "su-14g-a",
+        "su-14g-b"
+      ]
+    },
+    "su-art-f": {
+      "name": "第5戦車軍の砲兵",
+      "side": "su",
+      "parent": "su-5ta",
+      "units": [
+        "su-art1",
+        "su-art2",
+        "su-art3"
+      ]
+    },
+    "ro-3a": {
+      "name": "ルーマニア第3軍(ドゥミトレスク)",
+      "side": "ax",
+      "units": [
+        "ro-at",
+        "ro-corps-art"
+      ]
+    },
+    "ro-2c-f": {
+      "name": "ルーマニア第2軍団",
+      "side": "ax",
+      "parent": "ro-3a",
+      "units": [
+        "ro-14-a",
+        "ro-14-b",
+        "ro-14-c",
+        "ro-9",
+        "ro-14-art",
+        "ro-15"
+      ]
+    },
+    "ro-1ad-f": {
+      "name": "ルーマニア第1機甲師団",
+      "side": "ax",
+      "parent": "ro-3a",
+      "units": [
+        "ro-1ad-pz",
+        "ro-1ad-inf"
+      ]
+    },
+    "ro-5c-f": {
+      "name": "ルーマニア第5軍団",
+      "side": "ax",
+      "parent": "ro-3a",
+      "units": [
+        "ro-5-a",
+        "ro-5-b",
+        "ro-5-c",
+        "ro-5-art"
+      ]
+    },
+    "de-22pz-f": {
+      "name": "第22装甲師団(第48装甲軍団)",
+      "side": "ax",
+      "units": [
+        "de-22pz-pz204",
+        "de-22pz-129"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "su-1tc",
+      "side": "su",
+      "name": "第1戦車軍団と第47親衛・第119狙撃兵師団(西)",
+      "formations": [
+        "su-1tc-f",
+        "su-west"
+      ]
+    },
+    {
+      "id": "su-26tc",
+      "side": "su",
+      "name": "第26戦車軍団と第14親衛狙撃兵師団・砲兵(東)",
+      "formations": [
+        "su-26tc-f",
+        "su-east",
+        "su-art-f"
+      ]
+    },
+    {
+      "id": "ro-2c",
+      "side": "ax",
+      "name": "ルーマニア第2軍団と第1機甲師団(西)",
+      "formations": [
+        "ro-2c-f",
+        "ro-1ad-f"
+      ]
+    },
+    {
+      "id": "ro-5c",
+      "side": "ax",
+      "name": "ルーマニア第5軍団と独第22装甲師団(東)",
+      "formations": [
+        "ro-5c-f",
+        "de-22pz-f"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "su",
+    "level": "decisive",
+    "summary": "19日、霧と雪の中の砲撃の後、狙撃兵師団はルーマニア軍の第1線を割り、昼すぎに第1・第26戦車軍団が穴へ入った。ルーマニア第1機甲師団と独第22装甲師団の反撃は戦車軍団を止められず、第26戦車軍団はペレラゾフスキーへ進んだ。ルーマニア第3軍の第2・第5軍団は崩れ、一部はラスポピンスカヤで囲まれた。23日に第6軍の包囲が閉じた。"
+  }
+}
