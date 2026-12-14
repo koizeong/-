@@ -1,0 +1,1198 @@
+{
+  "id": "yelnya-1941-08-30",
+  "name": "エリニャの突出部 1941年8月30日〜9月1日(2人用 v0・概略図)",
+  "description": "スモレンスクの戦いの終わり。独第4軍がデスナ川へ向けて張り出したエリニャの突出部を、ジューコフの予備方面軍の第24軍が両肩から攻め、中の独第20軍団を囲もうとする。陣地にこもった独の歩兵師団と砲は、数で勝る赤軍の攻撃に耐えられるか。36×30kmに両軍あわせて約35の連隊・師団。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。突出部の形は半円の概略、師団の顔ぶれ・位置・戦力・時刻の多くは TODO(要裏取り)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/yelnya-1941-08.md。作り直しは tools/scenarios/build_yelnya_1941_08_30.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "su",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "su",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "su",
+      "name": "ソ連軍",
+      "nation": "su"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1941-08-30"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "R": "river"
+    },
+    "rows": [
+      "................F....H.....HHFFFFFFFFF..........................FFFFF......FFR..FF........",
+      "...................FFFF....FFHHF.FFFFF...HHH.....................FFF.......FFRFFFFF.......",
+      "...FFFF............FFFF....FFHHH...FFF..HHHH.....................FFF.......FFRFFFFF.......",
+      "...FF..............FFFF.......H...FFF....HHH.....................FFF.......FFRFFFF........",
+      ".................FFFFF..........FFF.......HH..............................FFFRFFFF........",
+      ".....................F..........FF.....................................FFFFFFRFFF.........",
+      "......................................................H.F..............FFFFFRRFF.H........",
+      "..............................FF...................FFFFFFF............FFFFFFRFFF.HH.......",
+      ".......................FF....FFF..................FFFFFFFF............FFFFFFRFFF.HHHHHH...",
+      ".............................FFF......HHHHH........FFFFFFF............FFFFFFRFFF..........",
+      "...........................FFFFF......HHHHH..........HHH..............FFFFF.R.............",
+      "..............FFF..........FFFFF......HHHHH..........HHH...............FFF..R.............",
+      "FFF..........FFFFFFF.......FFFF.......HHHHH...........HH....................R.............",
+      "FFF........FFFFFFFFFFF..............H.HHHHH.............HHHHF...............R.............",
+      "FFF........FFFFFFFFFFF.............HHH..................HHHHFHH.............R.............",
+      "FFF........FFFFFFFFFFF...................................HHFF...............R.............",
+      "FFF.......FFFFFFFFFF.......FF...........R...................................R.............",
+      ".........FF...FFFFFF......FFFFFFFFFFFFFFRHHH................................R.............",
+      ".....FFFF......FFFFF......FFFF..FFFFFFFFRHHH..........FFFF..................R............F",
+      "....FFFF.......FFFFFFF.....FF.....FFFFFFRHHH.........FF....................R.............F",
+      "....FFFF........FFFFFF.....FF......FFFFFRHHH.......FFFF.T..................R............FF",
+      ".....FFFF.......FFFFFF.....F......FFFFFFR..........FFFF....................R............FF",
+      ".....FFFF.........F.....FF.......FFFFFF.R..........FFFFF...................R..........FFFF",
+      "......FFFFF............FFF........FFF....R.........FFFF....................R..........FFFF",
+      "..........FFF..........FFFF..HHHH........R.........FF......................R..........FFFF",
+      "..........FFFF.........FFFFHHHHHH........R.................HHH.............R..........FFFF",
+      "..........FFFF.........FFFHHHHHHH........R................HHHH........F....R..........FFFF",
+      "..........FFFF.........FFFHHHHHHH........R.................HHH.............R..........FFFF",
+      "......................FFFFHHHHHHH........R..................HH.............R...........FFF",
+      ".....................FFF.FHHHHHH.........R.................................R...........FFF",
+      "HHHH............F..FFFFF..HHHHHH.........R..FFFFF...........HHH..FFF.......R..H.........FF",
+      ".HHH............FF.FFFFF.....HHH.......FFRFFFFFFFF.........HHHH..FFF...HH..R..H...........",
+      ".HHH............F..FFFFF.....HH........FFRFFFFFFFF.........HHHHH.FFF...HH..R..............",
+      "HHHH..................F.......H.........FRFFFFFFFF.........HHHH.FFFF.......R.HHH..........",
+      "HHHH.....................................R..FFFFFFF..............FF........R.HHHH...H.....",
+      "HHHH.....................................RR..FFFFFFF.......................R.HHHH..HHH....",
+      "...H.......FF.......HH......FFF..TTTTT....R..FFFFFFF..............H........R.HHHH.HHHH....",
+      ".....FFFFFFFF.....HHHH......FHHHHTTTTT....R...FFFF...............HHHH.FFFFFR.HHHH.HHHHH...",
+      ".....FFFFFFFF....HHHHH......HHHHHTTTTT....R...FFFF.............T.HHHH.FFFFFR.HHH...HHHH...",
+      ".....FFFFFFFF....HHHHH......FFHHHTTTTT....R....FFF...............HHHH.FFFFR..HHH...HHH....",
+      "...H.FFFFFFFF.....HHH........FFFFTTTTT....R....FFFFFFFFF.........HHH...FFFR..HHH....H.....",
+      "..HH.FFFFFFFFF...FF..........FFF..........R.......FFFFFF..................RF..............",
+      "HHHH.FFFFFFFFFFFFFF.......................R...............................R...............",
+      "HHHH.FFFFFFFFFFFFF........................R...............................R...............",
+      "HHHFFFFFFFFFFFFFFF.........................R..............................R.....F.........",
+      "FF....FFFFFFFFFFF..........................R..............................R...............",
+      "FF........FFFFFFF.........................FR................HH............R...............",
+      "FF........................................FR................HHH...........R...............",
+      "FF........................................FR................HH............R...............",
+      "...........................................RR.............................R...............",
+      "............................................R.....FF......................R...............",
+      "............................................R.....FF......................R...............",
+      "............................................R.............................R........HHH....",
+      "............................................R...............H.............R........HHH....",
+      "............................................R...............H.............R........HHHH...",
+      ".....FFF.....................FFF............RR..............HF............R.......HHHHH...",
+      ".....FFFF........FFF.......FFFFF.........HHH.R..........T..HHFF...........R.......HHHHH...",
+      ".....FFF..................................H..R............................R........HHH....",
+      ".....FFF.....................................R...........................R................",
+      ".........................................................................R................",
+      "...................................FFF...................................R................",
+      "...................................FFF....H.................HHHHHH.......R....F...........",
+      ".........................FH........FFF...HHH..........F....HHHHHHHH......R...FFF..........",
+      ".......................FFFF........FFF....H...........F.....HHHHHHH......R...FFF..........",
+      "......................FFFFFF..............FF......................H......R................",
+      ".........FF..........FF..FFFF...........T.FFFF...........................R.F..............",
+      ".......FFFF.........FF....FFFFF...........FFFFF...........FFFF...........RF...............",
+      ".....FFFFFFFFF..FFFFFF.HHHFFFFFF.........HHHHFFF..F......FFFFFFFFFFFFFFFFR..........HHH..H",
+      ".....FFFFFFFHFF.FFFFFFHHHHFFFFFF........HHHHHFFFFFFF.....FFFFFFFFFFFFFFFFR.........HHHH..H",
+      "....FFFFFFFFFFFFFFFFF..HHHFFFFFF........FHHHHFFFFFFF......FFFFFFFFFFFFFFRFF..............H",
+      "....FFFFFFFFFFFFFFFF....H..FFF..........FFFFFFFFFFF........FHFFFF...FFFFRFFF..............",
+      "...FFFFFFFFF.FFFFFF.....................FFFF...............FHH..........R.FF..............",
+      "..FFFFFFFFFFFFFFFFF.....................FFFF............................R.................",
+      "..FFFFFFFFFFFF...FFFFF..................................................R.................",
+      "..FFFFFFFFFFF....FFFFFF..........................................HHHHH..R................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "yelnya": {
+        "x": 14200,
+        "y": 14600
+      },
+      "n_shoulder": {
+        "x": 16110,
+        "y": 25433
+      },
+      "s_shoulder": {
+        "x": 16110,
+        "y": 3767
+      },
+      "tip": {
+        "x": 25200,
+        "y": 14600
+      },
+      "ne": {
+        "x": 22626,
+        "y": 21671
+      },
+      "se": {
+        "x": 22626,
+        "y": 7529
+      },
+      "rail": {
+        "x": 8200,
+        "y": 16100
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 14600
+      },
+      "e_edge": {
+        "x": 35800,
+        "y": 14600
+      },
+      "ne_edge": {
+        "x": 33000,
+        "y": 29800
+      },
+      "se_edge": {
+        "x": 33000,
+        "y": 200
+      },
+      "n_edge": {
+        "x": 14200,
+        "y": 29800
+      },
+      "s_edge": {
+        "x": 14200,
+        "y": 200
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "rail",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rail",
+        "to": "yelnya",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yelnya",
+        "to": "tip",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tip",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yelnya",
+        "to": "n_shoulder",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "n_shoulder",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yelnya",
+        "to": "s_shoulder",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "s_shoulder",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "n_shoulder",
+        "to": "ne",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne",
+        "to": "tip",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tip",
+        "to": "se",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "se",
+        "to": "s_shoulder",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "se",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 45,
+    "objectives": [
+      {
+        "id": "yelnya",
+        "name": "エリニャ",
+        "x": 14200,
+        "y": 14600,
+        "radiusM": 900,
+        "weight": 3,
+        "initialHolder": "de"
+      },
+      {
+        "id": "n_shoulder",
+        "name": "北の肩",
+        "x": 16110,
+        "y": 25433,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "s_shoulder",
+        "name": "南の肩",
+        "x": 16110,
+        "y": 3767,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "tip",
+        "name": "突出部の先",
+        "x": 25200,
+        "y": 14600,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "rail",
+        "name": "エリニャの西の鉄道の分かれ",
+        "x": 8200,
+        "y": 16100,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "su": {
+        "conditions": [
+          {
+            "id": "hold:yelnya",
+            "type": "hold",
+            "objective": "yelnya",
+            "points": 3
+          },
+          {
+            "id": "hold:n_shoulder",
+            "type": "hold",
+            "objective": "n_shoulder",
+            "points": 2
+          },
+          {
+            "id": "hold:s_shoulder",
+            "type": "hold",
+            "objective": "s_shoulder",
+            "points": 2
+          },
+          {
+            "id": "hold:tip",
+            "type": "hold",
+            "objective": "tip",
+            "points": 1
+          },
+          {
+            "id": "hold:rail",
+            "type": "hold",
+            "objective": "rail",
+            "points": 2
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.35,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:yelnya",
+            "hold:n_shoulder",
+            "hold:s_shoulder"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:tip"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:yelnya",
+            "type": "hold",
+            "objective": "yelnya",
+            "points": 3
+          },
+          {
+            "id": "hold:n_shoulder",
+            "type": "hold",
+            "objective": "n_shoulder",
+            "points": 2
+          },
+          {
+            "id": "hold:s_shoulder",
+            "type": "hold",
+            "objective": "s_shoulder",
+            "points": 2
+          },
+          {
+            "id": "hold:tip",
+            "type": "hold",
+            "objective": "tip",
+            "points": 1
+          },
+          {
+            "id": "hold:rail",
+            "type": "hold",
+            "objective": "rail",
+            "points": 2
+          },
+          {
+            "id": "su-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:yelnya",
+            "hold:n_shoulder",
+            "hold:s_shoulder",
+            "hold:tip"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:yelnya",
+            "hold:n_shoulder",
+            "hold:s_shoulder"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "su": 14,
+      "de": 12
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.04,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 14,
+      "hours": 9,
+      "everyTurns": 16
+    },
+    "reinforcements": [
+      {
+        "id": "su-303",
+        "side": "su",
+        "toe": "su-rifle-regt-1941",
+        "x": 33000,
+        "y": 29800,
+        "facing": 225,
+        "formation": "column",
+        "training": "green",
+        "strength": 0.7,
+        "turn": 15,
+        "name": "第303狙撃兵師団(北東から)"
+      },
+      {
+        "id": "su-art2",
+        "side": "su",
+        "toe": "su-art-bn-m30",
+        "x": 35800,
+        "y": 14600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 15,
+        "name": "第24軍の砲兵(増援)"
+      },
+      {
+        "id": "de-263",
+        "side": "de",
+        "toe": "de-ir-1939",
+        "x": 200,
+        "y": 14600,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.7,
+        "turn": 18,
+        "name": "第263歩兵師団の連隊(西から)"
+      },
+      {
+        "id": "de-art-w",
+        "side": "de",
+        "toe": "de-art-abt-lefh18",
+        "x": 200,
+        "y": 14600,
+        "facing": 90,
+        "formation": "column",
+        "strength": 0.8,
+        "turn": 32,
+        "name": "第4軍の砲兵(増援)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "su-vvs",
+        "side": "su",
+        "name": "予備方面軍の航空隊",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "il2",
+            "name": "Il-2・旧式の攻撃機",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 30
+          },
+          {
+            "id": "fi",
+            "name": "戦闘機(I-16・MiG-3)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 40
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "仮置き"
+      },
+      {
+        "id": "de-lf2",
+        "side": "de",
+        "name": "第2航空艦隊の一部",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "stg",
+            "name": "Ju 87",
+            "toe": "gen_air_dive_bomber",
+            "base": "b1",
+            "aircraft": 30
+          },
+          {
+            "id": "jg",
+            "name": "Bf 109",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 30
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "主力は南(キエフ)へ回っていた。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "su-107-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 14200,
+      "y": 27100,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第107狙撃兵師団(第1)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-107-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 18475,
+      "y": 26346,
+      "facing": 200,
+      "formation": "deployed",
+      "name": "第107狙撃兵師団(第2)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-100-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 22235,
+      "y": 24176,
+      "facing": 220,
+      "formation": "deployed",
+      "name": "第100狙撃兵師団(第1)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-100-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 25025,
+      "y": 20850,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "第100狙撃兵師団(第2)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-103",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 26700,
+      "y": 14600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第103狙撃兵師団",
+      "training": "green",
+      "strength": 0.8
+    },
+    {
+      "id": "su-19-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 25025,
+      "y": 8350,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "第19狙撃兵師団(第1)",
+      "training": "green",
+      "strength": 0.8
+    },
+    {
+      "id": "su-19-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 22235,
+      "y": 5024,
+      "facing": 320,
+      "formation": "deployed",
+      "name": "第19狙撃兵師団(第2)",
+      "training": "green",
+      "strength": 0.8
+    },
+    {
+      "id": "su-120-a",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 18475,
+      "y": 2854,
+      "facing": 340,
+      "formation": "deployed",
+      "name": "第120狙撃兵師団(第1)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-120-b",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 14200,
+      "y": 2100,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第120狙撃兵師団(第2)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-309",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 10965,
+      "y": 2526,
+      "facing": 15,
+      "formation": "deployed",
+      "name": "第309狙撃兵師団",
+      "training": "green",
+      "strength": 0.8
+    },
+    {
+      "id": "su-102td-a",
+      "side": "su",
+      "toe": "su-bt-tank-bn-1941",
+      "x": 20539,
+      "y": 28195,
+      "facing": 205,
+      "formation": "column",
+      "name": "第102戦車師団の戦車(BT)",
+      "training": "green",
+      "strength": 0.6
+    },
+    {
+      "id": "su-102td-b",
+      "side": "su",
+      "toe": "su-lt-tank-bn-1941",
+      "x": 25160,
+      "y": 25560,
+      "facing": 225,
+      "formation": "column",
+      "name": "第102戦車師団の戦車(T-26)",
+      "training": "green",
+      "strength": 0.5
+    },
+    {
+      "id": "su-106md",
+      "side": "su",
+      "toe": "su-rifle-regt-1941",
+      "x": 21950,
+      "y": 1177,
+      "facing": 330,
+      "formation": "column",
+      "name": "第106自動車化師団",
+      "training": "green",
+      "strength": 0.6
+    },
+    {
+      "id": "su-art-n",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 22200,
+      "y": 28456,
+      "facing": 210,
+      "formation": "deployed",
+      "name": "第24軍の砲兵(北。122mm)"
+    },
+    {
+      "id": "su-art-c",
+      "side": "su",
+      "toe": "su_artillery_battalion_1942",
+      "x": 30200,
+      "y": 14600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第24軍の砲兵(東。76mm)"
+    },
+    {
+      "id": "su-art-s",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 22200,
+      "y": 744,
+      "facing": 330,
+      "formation": "deployed",
+      "name": "第24軍の砲兵(南。122mm)"
+    },
+    {
+      "id": "su-art-rgk",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 28922,
+      "y": 23100,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "最高司令部予備の砲兵連隊(152mm を 122mm で代える)"
+    },
+    {
+      "id": "de-78-a",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 15106,
+      "y": 24960,
+      "facing": 5,
+      "formation": "deployed",
+      "name": "第78歩兵師団(第1)",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-78-b",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 19400,
+      "y": 23607,
+      "facing": 30,
+      "formation": "deployed",
+      "name": "第78歩兵師団(第2)",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-15-a",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 22719,
+      "y": 20565,
+      "facing": 55,
+      "formation": "deployed",
+      "name": "第15歩兵師団(第1)",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-15-b",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 24442,
+      "y": 16406,
+      "facing": 80,
+      "formation": "deployed",
+      "name": "第15歩兵師団(第2)",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-137-a",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 24246,
+      "y": 11908,
+      "facing": 105,
+      "formation": "deployed",
+      "name": "第137歩兵師団(第1)",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-137-b",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 22167,
+      "y": 7915,
+      "facing": 130,
+      "formation": "deployed",
+      "name": "第137歩兵師団(第2)",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-268",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 18595,
+      "y": 5174,
+      "facing": 155,
+      "formation": "deployed",
+      "name": "第268歩兵師団",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-292",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 14563,
+      "y": 4206,
+      "facing": 178,
+      "formation": "deployed",
+      "name": "第292歩兵師団",
+      "training": "veteran",
+      "strength": 0.75,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-art-n",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 17641,
+      "y": 19515,
+      "facing": 35,
+      "formation": "deployed",
+      "name": "砲兵(北。第78・第15師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-art-c",
+      "side": "de",
+      "toe": "de-art-abt-sfh18",
+      "x": 19700,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の重砲(150mm)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-art-s",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 17641,
+      "y": 9685,
+      "facing": 145,
+      "formation": "deployed",
+      "name": "砲兵(南。第137・第268師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-stug",
+      "side": "de",
+      "toe": "de-stug-abt-1941",
+      "x": 17200,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第202突撃砲大隊(予備)",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "de-res",
+      "side": "de",
+      "toe": "de-ir-1939",
+      "x": 14200,
+      "y": 14600,
+      "facing": 90,
+      "formation": "column",
+      "name": "第20軍団の予備の連隊(エリニャ)",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "de-78-f-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 16200.0,
+      "y": 20600.0,
+      "facing": 35,
+      "formation": "deployed",
+      "name": "第15師団 工兵大隊"
+    },
+    {
+      "id": "de-78-f-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 15800.0,
+      "y": 19800.0,
+      "facing": 35,
+      "formation": "deployed",
+      "name": "第15師団 捜索大隊"
+    },
+    {
+      "id": "de-78-f-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 17400.0,
+      "y": 21400.0,
+      "facing": 35,
+      "formation": "deployed",
+      "name": "第15師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-137-f-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 16600.0,
+      "y": 8600.0,
+      "facing": 145,
+      "formation": "deployed",
+      "name": "第268師団 工兵大隊"
+    },
+    {
+      "id": "de-137-f-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 17400.0,
+      "y": 7800.0,
+      "facing": 145,
+      "formation": "deployed",
+      "name": "第268師団 捜索大隊"
+    },
+    {
+      "id": "de-137-f-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 15800.0,
+      "y": 9000.0,
+      "facing": 145,
+      "formation": "deployed",
+      "name": "第268師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 15800.0,
+      "y": 21800.0,
+      "facing": 35,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "su-east",
+      "side": "su",
+      "nodeId": "e_edge",
+      "ammoT": 600,
+      "fuelT": 150,
+      "ammoPerDayT": 200,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "su-ne",
+      "side": "su",
+      "nodeId": "ne_edge",
+      "ammoT": 300,
+      "fuelT": 80,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "su-se",
+      "side": "su",
+      "nodeId": "se_edge",
+      "ammoT": 300,
+      "fuelT": 80,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "de-west",
+      "side": "de",
+      "nodeId": "w_edge",
+      "ammoT": 500,
+      "fuelT": 100,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 30
+    }
+  ],
+  "formations": {
+    "su-24a": {
+      "name": "第24軍(ラクーチン)",
+      "side": "su",
+      "units": []
+    },
+    "su-n-f": {
+      "name": "北の組",
+      "side": "su",
+      "parent": "su-24a",
+      "units": [
+        "su-107-a",
+        "su-107-b",
+        "su-100-a",
+        "su-100-b",
+        "su-303"
+      ]
+    },
+    "su-102-f": {
+      "name": "第102戦車師団",
+      "side": "su",
+      "parent": "su-24a",
+      "units": [
+        "su-102td-a",
+        "su-102td-b",
+        "su-art-n",
+        "su-art-rgk"
+      ]
+    },
+    "su-s-f": {
+      "name": "南と東の組",
+      "side": "su",
+      "parent": "su-24a",
+      "units": [
+        "su-103",
+        "su-19-a",
+        "su-19-b",
+        "su-120-a",
+        "su-120-b",
+        "su-309",
+        "su-106md"
+      ]
+    },
+    "su-art-f": {
+      "name": "第24軍の砲兵",
+      "side": "su",
+      "parent": "su-24a",
+      "units": [
+        "su-art-c",
+        "su-art-s",
+        "su-art2"
+      ]
+    },
+    "de-20k": {
+      "name": "第20軍団(マテルナ)",
+      "side": "de",
+      "units": [
+        "de-corps-haa-1"
+      ]
+    },
+    "de-78-f": {
+      "name": "第78歩兵師団",
+      "side": "de",
+      "parent": "de-20k",
+      "units": [
+        "de-78-a",
+        "de-78-b",
+        "de-art-n",
+        "de-78-f-div-eng",
+        "de-78-f-div-rec",
+        "de-78-f-div-aa"
+      ]
+    },
+    "de-15-f": {
+      "name": "第15歩兵師団",
+      "side": "de",
+      "parent": "de-20k",
+      "units": [
+        "de-15-a",
+        "de-15-b"
+      ]
+    },
+    "de-137-f": {
+      "name": "第137歩兵師団",
+      "side": "de",
+      "parent": "de-20k",
+      "units": [
+        "de-137-a",
+        "de-137-b",
+        "de-art-s",
+        "de-137-f-div-eng",
+        "de-137-f-div-rec",
+        "de-137-f-div-aa"
+      ]
+    },
+    "de-268-f": {
+      "name": "第268歩兵師団",
+      "side": "de",
+      "parent": "de-20k",
+      "units": [
+        "de-268"
+      ]
+    },
+    "de-292-f": {
+      "name": "第292歩兵師団",
+      "side": "de",
+      "parent": "de-20k",
+      "units": [
+        "de-292"
+      ]
+    },
+    "de-corps-f": {
+      "name": "第20軍団の直轄",
+      "side": "de",
+      "parent": "de-20k",
+      "units": [
+        "de-art-c",
+        "de-stug",
+        "de-res",
+        "de-263",
+        "de-art-w"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "su-north",
+      "side": "su",
+      "name": "北の組(第107・第100狙撃兵師団・第102戦車師団)",
+      "formations": [
+        "su-n-f",
+        "su-102-f"
+      ]
+    },
+    {
+      "id": "su-south",
+      "side": "su",
+      "name": "南と東の組(第19・第120・第103・第309狙撃兵師団・砲兵)",
+      "formations": [
+        "su-s-f",
+        "su-art-f"
+      ]
+    },
+    {
+      "id": "de-north",
+      "side": "de",
+      "name": "突出部の北半分(第78・第15歩兵師団)",
+      "formations": [
+        "de-78-f",
+        "de-15-f"
+      ]
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "name": "突出部の南半分(第137・第268・第292歩兵師団)",
+      "formations": [
+        "de-137-f",
+        "de-268-f",
+        "de-292-f",
+        "de-corps-f"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "su",
+    "level": "limited",
+    "summary": "8月30日からの第24軍の攻撃は、陣地にこもった独の歩兵師団に大きな損害を出しながら少しずつ両肩を押した。9月5〜6日、独軍は突出部を捨てて退き、6日に第24軍はエリニャに入った。中の独軍は囲めなかった。8月30日〜9月8日の赤軍の損害は約3万2千人と見積もられる。"
+  }
+}

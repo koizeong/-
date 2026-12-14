@@ -1,0 +1,996 @@
+{
+  "id": "el-guettar-1943-03-23",
+  "name": "エル・ゲッタールの戦い 1943年3月23〜24日(2人用 v0・概略図)",
+  "description": "チュニジア。ガベスへの道を東へ進もうとするパットンの第2軍団に、夜明け前、独第10装甲師団とイタリアのチェンタウロ師団が東の峠から反撃する。戦車は谷の道を下り、装甲擲弾兵は第18歩兵連隊の336高地へ。米の第1歩兵師団は、戦車駆逐大隊と砲兵で谷を守り抜けるか。32×28kmに両軍あわせて約25の連隊・大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置・山塊は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。第601戦車駆逐大隊の M3 は M10 の大隊の7割で代える。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/el-guettar-1943-03.md。作り直しは tools/scenarios/build_el_guettar_1943_03_23.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "ww2-1944-us-de",
+      "us",
+      "de",
+      "it",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "ww2-1944-us-de",
+      "us",
+      "de",
+      "it",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "アメリカ軍",
+      "nation": "us"
+    },
+    {
+      "id": "ax",
+      "name": "枢軸軍(独・伊)",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 4,
+    "startDate": "1943-03-23"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "X": "impassable_high",
+      "T": "town",
+      "R": "river"
+    },
+    "rows": [
+      "...............................................HHH..............................",
+      "...............................................HH...............................",
+      "...........HH...................................H.........................HH....",
+      "..........HHHH...................................................HHHHHH...HH....",
+      "...........HHH....................................................HH......HH....",
+      "HHHHHHHHHHHHHH.............................................................HH...",
+      "HHHHHHHHHHHHHHHHHHH........................................................HHHH.",
+      "HHHHHHHHHHHHHHHHHHHHHHHH........................................................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............................................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....................",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........",
+      "...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...",
+      "........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "........................HH..........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".......................................................HHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".............................................................HRHHHHHHHHHHHHHHHHH",
+      ".................................................HHH..........R...HHHHHHHHHHHHHH",
+      ".............................................................RR.........HHHHHHHH",
+      ".............................................................R..................",
+      ".............................................H...............R..................",
+      ".............................................................R..................",
+      "...........................TTT..........HHHH................RR..................",
+      "...........................TTT.........HHHH.................R...................",
+      "...........................TTT.........H....................R...................",
+      "............................................................R...................",
+      "............................................................R...................",
+      "................................................HHH.........R...................",
+      "................................................HHH.........RH..................",
+      "................................................HHH........RHHH.................",
+      "...........................................................RHH..................",
+      "...........................................................R....................",
+      "...........................................................R..................H.",
+      "...........................................................R.................HHH",
+      "........................................................................HHHHHHHH",
+      "..............................................................HHHHHHHHHHHHHHHHHH",
+      ".....................................................HHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "..........................................HH...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "..............................HH.........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".............................HHH.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHXXX",
+      "...........HH................HHH.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXX",
+      "..........HHHH..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXXXXXXX",
+      ".........................HHHHHHHHHHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      ".....................HHHHHHHHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      ".................HHHHHHHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..",
+      "...............HHHHHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.............",
+      "..............XHHHHHHHHHHHHHHHHHHXXXXXXXXXXXXXXXXXXXX...........................",
+      "..............XHHHHHHHHHHHHHHHXXXXXXXXXXXX......................................",
+      "..............XHHHHHHHHHHHXXXXXXXXXXXX..........................................",
+      "..............XHHHHHHHXXXXXXXXXXXX..............................................",
+      "..............XXXXXXXXXXXXXXXXX.................................................",
+      "..............XXXXXXXXXXXXX.................................H...................",
+      "..............XXXXXXXXX.........................................................",
+      "..........................................................HH..H.................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      ".......................................................................HHHH.....",
+      ".....................................................HHH..............HHHHHHHH..",
+      ".....................................................HHH..............HHHHHHHHHH"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "el_guettar": {
+        "x": 11400,
+        "y": 14600
+      },
+      "hill336": {
+        "x": 19800,
+        "y": 12600
+      },
+      "guns": {
+        "x": 17000,
+        "y": 15800
+      },
+      "berda": {
+        "x": 21400,
+        "y": 9000
+      },
+      "orbata": {
+        "x": 17800,
+        "y": 19400
+      },
+      "pass_e": {
+        "x": 29800,
+        "y": 10600
+      },
+      "keddab": {
+        "x": 24200,
+        "y": 14200
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 17800
+      },
+      "e_edge": {
+        "x": 31800,
+        "y": 10600
+      },
+      "se_edge": {
+        "x": 31800,
+        "y": 7800
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "el_guettar",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "el_guettar",
+        "to": "guns",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "guns",
+        "to": "keddab",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "keddab",
+        "to": "pass_e",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass_e",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "el_guettar",
+        "to": "hill336",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill336",
+        "to": "keddab",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill336",
+        "to": "berda",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "berda",
+        "to": "pass_e",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pass_e",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "guns",
+        "to": "orbata",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 29,
+    "objectives": [
+      {
+        "id": "el_guettar",
+        "name": "エル・ゲッタール",
+        "x": 11400,
+        "y": 14600,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "hill336",
+        "name": "336高地",
+        "x": 19800,
+        "y": 12600,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "guns",
+        "name": "道の北の砲兵陣地",
+        "x": 17000,
+        "y": 15800,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "berda",
+        "name": "ジェベル・ベルダの斜面",
+        "x": 21400,
+        "y": 9000,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "keddab",
+        "name": "ケダブの涸れ川",
+        "x": 24200,
+        "y": 14200,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "ax"
+      }
+    ],
+    "victory": {
+      "ax": {
+        "conditions": [
+          {
+            "id": "hold:el_guettar",
+            "type": "hold",
+            "objective": "el_guettar",
+            "points": 2
+          },
+          {
+            "id": "hold:hill336",
+            "type": "hold",
+            "objective": "hill336",
+            "points": 3
+          },
+          {
+            "id": "hold:guns",
+            "type": "hold",
+            "objective": "guns",
+            "points": 2
+          },
+          {
+            "id": "hold:berda",
+            "type": "hold",
+            "objective": "berda",
+            "points": 1
+          },
+          {
+            "id": "hold:keddab",
+            "type": "hold",
+            "objective": "keddab",
+            "points": 1
+          },
+          {
+            "id": "us-loss",
+            "type": "enemyLoss",
+            "min": 0.12,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:hill336",
+            "hold:guns",
+            "hold:el_guettar"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "us-loss"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:el_guettar",
+            "type": "hold",
+            "objective": "el_guettar",
+            "points": 2
+          },
+          {
+            "id": "hold:hill336",
+            "type": "hold",
+            "objective": "hill336",
+            "points": 3
+          },
+          {
+            "id": "hold:guns",
+            "type": "hold",
+            "objective": "guns",
+            "points": 2
+          },
+          {
+            "id": "hold:berda",
+            "type": "hold",
+            "objective": "berda",
+            "points": 1
+          },
+          {
+            "id": "hold:keddab",
+            "type": "hold",
+            "objective": "keddab",
+            "points": 1
+          },
+          {
+            "id": "ax-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:hill336",
+            "hold:guns",
+            "hold:keddab",
+            "ax-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:hill336",
+            "hold:guns"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 12,
+      "ax": 12
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.02,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 16,
+      "hours": 11,
+      "everyTurns": 14
+    },
+    "reinforcements": [
+      {
+        "id": "de-10-pz7b",
+        "side": "ax",
+        "toe": "de-pz-regt-1942",
+        "x": 31800,
+        "y": 10600,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.25,
+        "turn": 11,
+        "name": "第7戦車連隊の残り(夕方の攻撃)"
+      },
+      {
+        "id": "de-kg",
+        "side": "ax",
+        "toe": "de-schuetzen-regt-1942",
+        "x": 31800,
+        "y": 7800,
+        "facing": 290,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.6,
+        "turn": 19,
+        "name": "独の戦闘団(24日)"
+      },
+      {
+        "id": "us-1ad",
+        "side": "us",
+        "toe": "us-tank-bn-1942-lee",
+        "x": 200,
+        "y": 17800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.4,
+        "turn": 19,
+        "name": "第1機甲師団の戦車大隊の一部(ガフサから)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "us-xii",
+        "side": "us",
+        "name": "第12航空支援軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(P-39・P-40・A-20)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 48
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "仮置き"
+      },
+      {
+        "id": "ax-fl",
+        "side": "ax",
+        "name": "チュニジアの独空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "stg",
+            "name": "Ju 87",
+            "toe": "gen_air_dive_bomber",
+            "base": "b1",
+            "aircraft": 24
+          },
+          {
+            "id": "jg",
+            "name": "Bf 109・Fw 190",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 30
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-18",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 19800,
+      "y": 12600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第18歩兵連隊(336高地)",
+      "training": "veteran",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-18-3",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 21400,
+      "y": 9000,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "第18歩兵連隊の第3大隊(ヨーク。ジェベル・ベルダの斜面)",
+      "training": "veteran",
+      "strength": 0.35,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-16",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 19800,
+      "y": 17800,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第16歩兵連隊(道の北)",
+      "training": "veteran",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-26",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 13400,
+      "y": 16200,
+      "facing": 90,
+      "formation": "column",
+      "name": "第26歩兵連隊(後ろ)",
+      "training": "veteran"
+    },
+    {
+      "id": "us-rangers",
+      "side": "us",
+      "toe": "us-ir-1942",
+      "x": 15000,
+      "y": 20200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第1レンジャー大隊(ジェベル・オルバタ)",
+      "training": "elite",
+      "strength": 0.3
+    },
+    {
+      "id": "us-601td",
+      "side": "us",
+      "toe": "us-td-bn-m10",
+      "x": 18600,
+      "y": 15000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第601戦車駆逐大隊(M3 75mm。M10 で代える)",
+      "training": "regular",
+      "strength": 0.7
+    },
+    {
+      "id": "us-899td",
+      "side": "us",
+      "toe": "us-td-bn-m10",
+      "x": 14600,
+      "y": 15800,
+      "facing": 90,
+      "formation": "column",
+      "name": "第899戦車駆逐大隊(M10)",
+      "training": "green"
+    },
+    {
+      "id": "us-32fa",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 17000,
+      "y": 15800,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第32野砲大隊",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-5fa",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 16200,
+      "y": 16600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第5野砲大隊(155mm)",
+      "training": "regular"
+    },
+    {
+      "id": "us-7fa",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 15000,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第7野砲大隊",
+      "training": "regular"
+    },
+    {
+      "id": "us-33fa",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 12600,
+      "y": 17000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第33野砲大隊",
+      "training": "regular"
+    },
+    {
+      "id": "us-17fa",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 10600,
+      "y": 15800,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第17野砲連隊の大隊(155mm。第2軍団)",
+      "training": "regular"
+    },
+    {
+      "id": "de-10-pz7",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 29800,
+      "y": 11000,
+      "facing": 270,
+      "formation": "column",
+      "name": "第7戦車連隊(第10装甲師団。約50両)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "de-10-86",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 29000,
+      "y": 10200,
+      "facing": 270,
+      "formation": "column",
+      "name": "第86装甲擲弾兵連隊(336高地へ)",
+      "training": "veteran",
+      "strength": 0.7
+    },
+    {
+      "id": "de-10-69",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 30600,
+      "y": 11800,
+      "facing": 270,
+      "formation": "column",
+      "name": "第69装甲擲弾兵連隊",
+      "training": "veteran",
+      "strength": 0.7
+    },
+    {
+      "id": "de-10-pzjg",
+      "side": "ax",
+      "toe": "de-pzjg-abt-1942",
+      "x": 31000,
+      "y": 11400,
+      "facing": 270,
+      "formation": "column",
+      "name": "第90戦車駆逐大隊(マルダー)",
+      "training": "veteran",
+      "strength": 0.7
+    },
+    {
+      "id": "de-10-art",
+      "side": "ax",
+      "toe": "de-pz-art-regt-1942",
+      "x": 31800,
+      "y": 10600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第90砲兵連隊(第10装甲師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "it-7bers",
+      "side": "ax",
+      "toe": "it-ir-1940",
+      "x": 29000,
+      "y": 10600,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "第7ベルサリエリ連隊(チェンタウロ師団。ジェベル・ベルダへ)",
+      "training": "regular",
+      "strength": 0.7
+    },
+    {
+      "id": "it-cent-art",
+      "side": "ax",
+      "toe": "it-art-regt-1942",
+      "x": 31000,
+      "y": 9000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第131砲兵連隊(チェンタウロ師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "it-cent-tk",
+      "side": "ax",
+      "toe": "it-m13-bn-1941",
+      "x": 30200,
+      "y": 9400,
+      "facing": 270,
+      "formation": "column",
+      "name": "第31戦車連隊の大隊(チェンタウロ師団)",
+      "training": "regular",
+      "strength": 0.5
+    },
+    {
+      "id": "us-1id-s-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 15400.0,
+      "y": 16200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-1id-s-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 15000.0,
+      "y": 15000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-1id-s-div-aa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 15800.0,
+      "y": 17000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1歩兵師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "de-10pz-f-div-eng",
+      "side": "ax",
+      "toe": "de-pi-bn-1940",
+      "x": 31400.0,
+      "y": 10600.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第10装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-10pz-f-div-rec",
+      "side": "ax",
+      "toe": "de-aa-1942",
+      "x": 31400.0,
+      "y": 11400.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第10装甲師団 偵察大隊"
+    },
+    {
+      "id": "de-10pz-f-div-aa",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 31400.0,
+      "y": 9400.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第10装甲師団 混成高射砲大隊"
+    },
+    {
+      "id": "ax-corps-haa-1",
+      "side": "ax",
+      "toe": "de-flak-abt-1944",
+      "x": 31400.0,
+      "y": 10200.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 13800.0,
+      "y": 16600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-gafsa",
+      "side": "us",
+      "nodeId": "w_edge",
+      "ammoT": 600,
+      "fuelT": 200,
+      "ammoPerDayT": 250,
+      "fuelPerDayT": 80
+    },
+    {
+      "id": "ax-gabes",
+      "side": "ax",
+      "nodeId": "e_edge",
+      "ammoT": 400,
+      "fuelT": 120,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 40
+    }
+  ],
+  "formations": {
+    "us-2c": {
+      "name": "米第2軍団(パットン)",
+      "side": "us",
+      "units": [
+        "us-17fa"
+      ]
+    },
+    "us-1id": {
+      "name": "第1歩兵師団(アレン)",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-corps-haa-1"
+      ]
+    },
+    "us-1id-n": {
+      "name": "第1歩兵師団の北の連隊",
+      "side": "us",
+      "parent": "us-1id",
+      "units": [
+        "us-16",
+        "us-26"
+      ]
+    },
+    "us-1id-s": {
+      "name": "第1歩兵師団の南の連隊",
+      "side": "us",
+      "parent": "us-1id",
+      "units": [
+        "us-18",
+        "us-18-3",
+        "us-rangers",
+        "us-1id-s-div-eng",
+        "us-1id-s-div-rec",
+        "us-1id-s-div-aa"
+      ]
+    },
+    "us-art": {
+      "name": "第1歩兵師団の砲兵",
+      "side": "us",
+      "parent": "us-1id",
+      "units": [
+        "us-32fa",
+        "us-5fa",
+        "us-7fa",
+        "us-33fa"
+      ]
+    },
+    "us-td": {
+      "name": "戦車駆逐大隊",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-601td",
+        "us-899td"
+      ]
+    },
+    "us-1ad-f": {
+      "name": "第1機甲師団",
+      "side": "us",
+      "parent": "us-2c",
+      "units": [
+        "us-1ad"
+      ]
+    },
+    "de-10pz-f": {
+      "name": "第10装甲師団(フォン・ブロイヒ)",
+      "side": "ax",
+      "units": [
+        "de-10-pz7",
+        "de-10-86",
+        "de-10-69",
+        "de-10-pzjg",
+        "de-10-art",
+        "de-10-pz7b",
+        "de-10pz-f-div-eng",
+        "de-10pz-f-div-rec",
+        "de-10pz-f-div-aa"
+      ]
+    },
+    "it-cent-f": {
+      "name": "チェンタウロ師団",
+      "side": "ax",
+      "units": [
+        "it-7bers",
+        "it-cent-art",
+        "it-cent-tk"
+      ]
+    },
+    "de-kg-f": {
+      "name": "独の戦闘団",
+      "side": "ax",
+      "units": [
+        "de-kg"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-north",
+      "side": "us",
+      "name": "第16・第26歩兵連隊と師団砲兵・戦車駆逐大隊(道とその北)",
+      "formations": [
+        "us-1id-n",
+        "us-art",
+        "us-td"
+      ]
+    },
+    {
+      "id": "us-south",
+      "side": "us",
+      "name": "第18歩兵連隊とレンジャー(336高地とジェベル・ベルダ)",
+      "formations": [
+        "us-1id-s",
+        "us-1ad-f"
+      ]
+    },
+    {
+      "id": "de-10pz",
+      "side": "ax",
+      "name": "第10装甲師団",
+      "formations": [
+        "de-10pz-f"
+      ]
+    },
+    {
+      "id": "it-cent",
+      "side": "ax",
+      "name": "チェンタウロ師団と独の戦闘団",
+      "formations": [
+        "it-cent-f",
+        "de-kg-f"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "第10装甲師団の戦車は谷を下って砲兵陣地に迫り、装甲擲弾兵は336高地の一部を取ったが、戦車駆逐大隊・砲兵・地雷原に止められ、約30両を失って退いた。夕方の2度目の攻撃も砲兵に崩れた。第601戦車駆逐大隊は31両のうち21両を失った。"
+  }
+}
