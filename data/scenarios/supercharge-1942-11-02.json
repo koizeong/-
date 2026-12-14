@@ -1,0 +1,1176 @@
+{
+  "id": "supercharge-1942-11-02",
+  "name": "スーパーチャージ作戦・テル・エル・アッカキル 1942年11月2〜3日(2人用 v0・概略図)",
+  "description": "第二次エル・アラメインの戦いの10日目。第8軍は北の突出部から最後の突破に出る。夜の歩兵の前進の後、第9機甲旅団は夜明け前にラフマンの道の向こうの 8.8cm 砲と対戦車砲の幕へ突っ込む。続く第1機甲師団と、燃料も弾も乏しいアフリカ軍団・イタリア軍の戦車が、テル・エル・アッカキルのまわりで撃ち合う。英は幕を破れるか、枢軸は道の線を保てるか。32×28kmに両軍あわせて約35の旅団・連隊・大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置・地雷原は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/supercharge-1942-11.md。作り直しは tools/scenarios/build_supercharge_1942_11_02.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "uk",
+      "it",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "uk",
+      "it",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "br",
+      "name": "英連邦軍",
+      "nation": "uk"
+    },
+    {
+      "id": "ax",
+      "name": "枢軸軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1942-11-02"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "S": "sea"
+    },
+    "rows": [
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "........HHHHHHHHHHHHHHHH..............................................HH........",
+      "SSSSSSS.HHHHHHHHHHHHHHH..............................................HHHH.......",
+      ".......SSSSSSSSSSSSSHH...............................................HHH........",
+      "...................SSSSSSSSSSSSSSSS..................................HHH........",
+      "...................................SSSSSSSSSSSSSSSSSS...........................",
+      ".....................................................SSSSSSSSSSSSSSSSSS.........",
+      ".......................................................................SSSSSSSSS",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "H..................................HHH.............HHH..........................",
+      "HH.................................HHH...........HHH............................",
+      "HH...........................HHH...HHH..........................................",
+      "HH..............................................................................",
+      "HH..............................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      ".................................................HHHH...........................",
+      "................................................HHHHH...........................",
+      "................................................HHHHHH..........................",
+      "................................................HHHHHH..........................",
+      "................................................HHHHH...........................",
+      ".................................................HHHH...........................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      "................................................................................",
+      ".........HHH.......................HH.......HHH.................................",
+      "........HHHHH.................HHHHHHHHHH.HHHHHHH................................",
+      "........HHHHH...............HHHHHHHHHHHHHHHHHHHHH..............................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "tel": {
+        "x": 14600,
+        "y": 12600
+      },
+      "rahman_n": {
+        "x": 15400,
+        "y": 15800
+      },
+      "rahman_s": {
+        "x": 15400,
+        "y": 10200
+      },
+      "salient": {
+        "x": 18200,
+        "y": 13800
+      },
+      "kidney": {
+        "x": 20600,
+        "y": 12600
+      },
+      "ghazal": {
+        "x": 7400,
+        "y": 19000
+      },
+      "abd_rahman": {
+        "x": 12200,
+        "y": 22600
+      },
+      "thompson": {
+        "x": 22200,
+        "y": 20200
+      },
+      "w_axis": {
+        "x": 200,
+        "y": 17000
+      },
+      "sw_axis": {
+        "x": 200,
+        "y": 4200
+      },
+      "e_br": {
+        "x": 31800,
+        "y": 12600
+      },
+      "ne_br": {
+        "x": 31800,
+        "y": 18600
+      }
+    },
+    "edges": [
+      {
+        "from": "w_axis",
+        "to": "ghazal",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ghazal",
+        "to": "abd_rahman",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "abd_rahman",
+        "to": "rahman_n",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rahman_n",
+        "to": "tel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tel",
+        "to": "rahman_s",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ghazal",
+        "to": "tel",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_axis",
+        "to": "rahman_s",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rahman_n",
+        "to": "salient",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tel",
+        "to": "salient",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "salient",
+        "to": "kidney",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kidney",
+        "to": "e_br",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thompson",
+        "to": "ne_br",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thompson",
+        "to": "kidney",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "abd_rahman",
+        "to": "thompson",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 26,
+    "objectives": [
+      {
+        "id": "tel",
+        "name": "テル・エル・アッカキル",
+        "x": 14600,
+        "y": 12600,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "rahman_n",
+        "name": "ラフマンの道(北)",
+        "x": 15400,
+        "y": 15800,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "rahman_s",
+        "name": "ラフマンの道(南)",
+        "x": 15400,
+        "y": 10200,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "ax"
+      },
+      {
+        "id": "salient",
+        "name": "スーパーチャージの突出部の先",
+        "x": 18200,
+        "y": 13800,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "br"
+      },
+      {
+        "id": "kidney",
+        "name": "キドニー尾根",
+        "x": 20600,
+        "y": 12600,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "br"
+      },
+      {
+        "id": "ghazal",
+        "name": "ガザル駅",
+        "x": 7400,
+        "y": 19000,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "ax"
+      }
+    ],
+    "victory": {
+      "br": {
+        "conditions": [
+          {
+            "id": "hold:tel",
+            "type": "hold",
+            "objective": "tel",
+            "points": 3
+          },
+          {
+            "id": "hold:rahman_n",
+            "type": "hold",
+            "objective": "rahman_n",
+            "points": 2
+          },
+          {
+            "id": "hold:rahman_s",
+            "type": "hold",
+            "objective": "rahman_s",
+            "points": 2
+          },
+          {
+            "id": "hold:salient",
+            "type": "hold",
+            "objective": "salient",
+            "points": 2
+          },
+          {
+            "id": "hold:kidney",
+            "type": "hold",
+            "objective": "kidney",
+            "points": 2
+          },
+          {
+            "id": "hold:ghazal",
+            "type": "hold",
+            "objective": "ghazal",
+            "points": 1
+          },
+          {
+            "id": "ax-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 3
+          }
+        ],
+        "decisive": {
+          "minPoints": 12,
+          "requires": [
+            "hold:tel",
+            "hold:rahman_s",
+            "ax-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 7,
+          "requires": [
+            "hold:salient",
+            "ax-loss"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "ax": {
+        "conditions": [
+          {
+            "id": "hold:tel",
+            "type": "hold",
+            "objective": "tel",
+            "points": 3
+          },
+          {
+            "id": "hold:rahman_n",
+            "type": "hold",
+            "objective": "rahman_n",
+            "points": 2
+          },
+          {
+            "id": "hold:rahman_s",
+            "type": "hold",
+            "objective": "rahman_s",
+            "points": 2
+          },
+          {
+            "id": "hold:salient",
+            "type": "hold",
+            "objective": "salient",
+            "points": 2
+          },
+          {
+            "id": "hold:kidney",
+            "type": "hold",
+            "objective": "kidney",
+            "points": 2
+          },
+          {
+            "id": "hold:ghazal",
+            "type": "hold",
+            "objective": "ghazal",
+            "points": 1
+          },
+          {
+            "id": "br-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:salient"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:tel",
+            "hold:rahman_n",
+            "hold:rahman_s"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "br": 14,
+      "ax": 14
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.02,
+      "minHoursBetweenChanges": 8,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 14,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "reinforcements": [
+      {
+        "id": "br-8ab",
+        "side": "br",
+        "toe": "uk-armd-bde-1942",
+        "x": 31800,
+        "y": 12600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 5,
+        "name": "第8機甲旅団(第10機甲師団)"
+      },
+      {
+        "id": "br-7ad-22ab",
+        "side": "br",
+        "toe": "uk-armd-bde-1942",
+        "x": 31800,
+        "y": 12600,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.9,
+        "turn": 15,
+        "name": "第22機甲旅団(第7機甲師団)"
+      },
+      {
+        "id": "br-5ind",
+        "side": "br",
+        "toe": "uk-inf-bde-1942",
+        "x": 31800,
+        "y": 12600,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 21,
+        "name": "第5インド旅団(第4インド師団)"
+      },
+      {
+        "id": "it-ariete",
+        "side": "ax",
+        "toe": "it-m13-bn-1941",
+        "x": 200,
+        "y": 4200,
+        "facing": 30,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "fuel": 0.5,
+        "ammo": 0.7,
+        "turn": 12,
+        "name": "第132戦車連隊(アリエテ)"
+      },
+      {
+        "id": "it-ariete2",
+        "side": "ax",
+        "toe": "it-m13-bn-1941",
+        "x": 200,
+        "y": 4200,
+        "facing": 30,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "fuel": 0.5,
+        "ammo": 0.7,
+        "turn": 16,
+        "name": "第132戦車連隊の第2の大隊(アリエテ)"
+      },
+      {
+        "id": "de-90l-b",
+        "side": "ax",
+        "toe": "de-schuetzen-regt-1942",
+        "x": 200,
+        "y": 17000,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.5,
+        "fuel": 0.5,
+        "ammo": 0.7,
+        "turn": 8,
+        "name": "第90軽師団の第2の連隊"
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "ax-mines-track",
+        "side": "ax",
+        "kind": "minefield",
+        "mines": "mixed",
+        "density": "light",
+        "from": {
+          "x": 15800,
+          "y": 9400
+        },
+        "to": {
+          "x": 16200,
+          "y": 16200
+        },
+        "known": false
+      }
+    ],
+    "airForces": [
+      {
+        "id": "br-daf",
+        "side": "br",
+        "name": "砂漠空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 60000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "bb",
+            "name": "軽爆撃機(ボストン・ボルチモア)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(ハリケーン・キティホーク)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "ftr",
+            "name": "戦闘機(スピットファイア・ハリケーン)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 60
+          }
+        ],
+        "allotment": {
+          "min": 0.15,
+          "max": 0.3
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      },
+      {
+        "id": "ax-lf",
+        "side": "ax",
+        "name": "アフリカ航空司令部・イタリア第5航空隊",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "stuka",
+            "name": "急降下爆撃機(Ju 87)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 20
+          },
+          {
+            "id": "jg",
+            "name": "戦闘機(Bf 109・MC.202)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 40
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "ax-88a",
+      "side": "ax",
+      "toe": "de-flak88-bty-1940",
+      "x": 15000,
+      "y": 13000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "8.8cm 高射砲の中隊(テルの北)",
+      "entrenchment": 2
+    },
+    {
+      "id": "ax-88b",
+      "side": "ax",
+      "toe": "de-flak88-bty-1940",
+      "x": 15000,
+      "y": 11400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "8.8cm 高射砲の中隊(テルの南)",
+      "entrenchment": 2
+    },
+    {
+      "id": "ax-pak1",
+      "side": "ax",
+      "toe": "de-pzjg-abt-1942",
+      "x": 15400,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第33戦車駆逐大隊(第15装甲師団)",
+      "entrenchment": 2,
+      "strength": 0.6
+    },
+    {
+      "id": "ax-pak2",
+      "side": "ax",
+      "toe": "de-pzjg-abt-1942",
+      "x": 15000,
+      "y": 10600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第39戦車駆逐大隊(第21装甲師団)",
+      "entrenchment": 2,
+      "strength": 0.6
+    },
+    {
+      "id": "de-15pz-pz8",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 13000,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第8戦車連隊(第15装甲師団)",
+      "strength": 0.35,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "de-15pz-115",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 14600,
+      "y": 15000,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第115装甲擲弾兵連隊(第15装甲師団)",
+      "strength": 0.4,
+      "entrenchment": 1,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "de-21pz-pz5",
+      "side": "ax",
+      "toe": "de-pz-regt-1942",
+      "x": 12600,
+      "y": 11800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5戦車連隊(第21装甲師団)",
+      "strength": 0.45,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "de-21pz-104",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 14200,
+      "y": 10600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第104装甲擲弾兵連隊(第21装甲師団)",
+      "strength": 0.4,
+      "entrenchment": 1,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "de-90l",
+      "side": "ax",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 14200,
+      "y": 18600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第90軽師団の連隊(北)",
+      "strength": 0.5,
+      "entrenchment": 1,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "de-164",
+      "side": "ax",
+      "toe": "de-ir-1942",
+      "x": 17800,
+      "y": 20200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第164軽師団の残り(北の突出部の前)",
+      "strength": 0.35,
+      "entrenchment": 2,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "it-litt",
+      "side": "ax",
+      "toe": "it-m13-bn-1941",
+      "x": 13000,
+      "y": 15800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第133戦車連隊の残り(リットリオ)",
+      "strength": 0.5,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "it-trieste",
+      "side": "ax",
+      "toe": "it-ir-1940",
+      "x": 15000,
+      "y": 16600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "トリエステ自動車化師団の連隊",
+      "strength": 0.6,
+      "entrenchment": 1,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "it-trieste-tk",
+      "side": "ax",
+      "toe": "it-m13-bn-1941",
+      "x": 12200,
+      "y": 16200,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "トリエステの戦車大隊",
+      "strength": 0.5,
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "de-art",
+      "side": "ax",
+      "toe": "de-pz-art-regt-1942",
+      "x": 10200,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "アフリカ軍団の砲兵",
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "it-art",
+      "side": "ax",
+      "toe": "it-art-regt-1942",
+      "x": 10200,
+      "y": 16600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "イタリア第20軍団の砲兵",
+      "fuel": 0.5,
+      "ammo": 0.7
+    },
+    {
+      "id": "br-151",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 18200,
+      "y": 15400,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第151旅団(ダラム軽歩兵。第50師団から)",
+      "strength": 0.7,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-152",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 18200,
+      "y": 12200,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第152旅団(シーフォース・キャメロン。第51ハイランド師団から)",
+      "strength": 0.7,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-9ab-3h",
+      "side": "br",
+      "toe": "uk-armd-regt-1942",
+      "x": 19400,
+      "y": 14200,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第3軽騎兵連隊(第9機甲旅団)"
+    },
+    {
+      "id": "br-9ab-rwy",
+      "side": "br",
+      "toe": "uk-armd-regt-1942",
+      "x": 19800,
+      "y": 13400,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "ロイヤル・ウィルトシャー・ヨーマンリー(第9機甲旅団)"
+    },
+    {
+      "id": "br-9ab-wy",
+      "side": "br",
+      "toe": "uk-armd-regt-1942",
+      "x": 19800,
+      "y": 12600,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "ウォリックシャー・ヨーマンリー(第9機甲旅団)"
+    },
+    {
+      "id": "br-23ab",
+      "side": "br",
+      "toe": "uk-valentine-bn-1942",
+      "x": 20600,
+      "y": 14600,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第8王立戦車連隊(第23機甲旅団。ヴァレンタイン)",
+      "strength": 0.8
+    },
+    {
+      "id": "br-nz-art",
+      "side": "br",
+      "toe": "uk-divarty-25pdr",
+      "x": 22600,
+      "y": 13800,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第2ニュージーランド師団砲兵と配属の野砲連隊"
+    },
+    {
+      "id": "br-1ad-2ab",
+      "side": "br",
+      "toe": "uk-armd-bde-1942",
+      "x": 21800,
+      "y": 13000,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第2機甲旅団(第1機甲師団)"
+    },
+    {
+      "id": "br-1ad-7mb",
+      "side": "br",
+      "toe": "uk-motor-bde-1942",
+      "x": 21400,
+      "y": 12200,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第7自動車化旅団(第1機甲師団)"
+    },
+    {
+      "id": "br-1ad-art",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 23800,
+      "y": 12600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第1機甲師団砲兵の野砲連隊"
+    },
+    {
+      "id": "br-10c-art",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 24200,
+      "y": 15000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第10軍団の野砲連隊"
+    },
+    {
+      "id": "br-9au-20",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 21400,
+      "y": 19800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "豪第20旅団(第9師団)",
+      "strength": 0.6,
+      "entrenchment": 2
+    },
+    {
+      "id": "br-9au-26",
+      "side": "br",
+      "toe": "uk-inf-bde-1942",
+      "x": 22600,
+      "y": 18600,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "豪第26旅団(第9師団)",
+      "strength": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "ax-xx-div-eng",
+      "side": "ax",
+      "toe": "it-genio-bn-1940",
+      "x": 9800.0,
+      "y": 16600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "アリエテ装甲師団 師団工兵大隊"
+    },
+    {
+      "id": "ax-xx-div-rec",
+      "side": "ax",
+      "toe": "it-recon-1942",
+      "x": 9800.0,
+      "y": 15400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "アリエテ装甲師団 捜索群"
+    },
+    {
+      "id": "ax-xx-div-aa",
+      "side": "ax",
+      "toe": "it-aa-bty-1940",
+      "x": 10200.0,
+      "y": 17400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "アリエテ装甲師団 20mm 対空砲中隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "br-east",
+      "side": "br",
+      "nodeId": "e_br",
+      "ammoT": 900,
+      "fuelT": 500,
+      "ammoPerDayT": 300,
+      "fuelPerDayT": 200
+    },
+    {
+      "id": "ax-west",
+      "side": "ax",
+      "nodeId": "w_axis",
+      "ammoT": 300,
+      "fuelT": 40,
+      "ammoPerDayT": 80,
+      "fuelPerDayT": 10
+    }
+  ],
+  "formations": {
+    "br-8a": {
+      "name": "第8軍(モントゴメリー)",
+      "side": "br",
+      "units": []
+    },
+    "br-nz-f": {
+      "name": "第2ニュージーランド師団(フライバーグ)と配属の旅団",
+      "side": "br",
+      "parent": "br-8a",
+      "units": [
+        "br-151",
+        "br-152",
+        "br-9ab-3h",
+        "br-9ab-rwy",
+        "br-9ab-wy",
+        "br-23ab",
+        "br-nz-art",
+        "br-5ind"
+      ]
+    },
+    "br-9au": {
+      "name": "豪第9師団(モースヘッド)",
+      "side": "br",
+      "parent": "br-8a",
+      "units": [
+        "br-9au-20",
+        "br-9au-26"
+      ]
+    },
+    "br-x-f": {
+      "name": "第10軍団(ラムズデン)",
+      "side": "br",
+      "parent": "br-8a",
+      "units": [
+        "br-1ad-2ab",
+        "br-1ad-7mb",
+        "br-1ad-art",
+        "br-10c-art",
+        "br-8ab",
+        "br-7ad-22ab"
+      ]
+    },
+    "ax-pzaa": {
+      "name": "アフリカ装甲軍(ロンメル)",
+      "side": "ax",
+      "units": []
+    },
+    "ax-dak-f": {
+      "name": "ドイツ・アフリカ軍団(フォン・トーマ)",
+      "side": "ax",
+      "parent": "ax-pzaa",
+      "units": [
+        "de-15pz-pz8",
+        "de-15pz-115",
+        "de-21pz-pz5",
+        "de-21pz-104",
+        "de-art"
+      ]
+    },
+    "ax-screen": {
+      "name": "ラフマンの道の対戦車砲の幕",
+      "side": "ax",
+      "parent": "ax-pzaa",
+      "units": [
+        "ax-88a",
+        "ax-88b",
+        "ax-pak1",
+        "ax-pak2"
+      ]
+    },
+    "ax-xx": {
+      "name": "イタリア第20軍団(リットリオ・トリエステ・アリエテ)",
+      "side": "ax",
+      "parent": "ax-pzaa",
+      "units": [
+        "it-litt",
+        "it-trieste",
+        "it-trieste-tk",
+        "it-art",
+        "it-ariete",
+        "it-ariete2",
+        "ax-xx-div-eng",
+        "ax-xx-div-rec",
+        "ax-xx-div-aa"
+      ]
+    },
+    "ax-north": {
+      "name": "第90軽師団・第164軽師団",
+      "side": "ax",
+      "parent": "ax-pzaa",
+      "units": [
+        "de-90l",
+        "de-90l-b",
+        "de-164"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "br-nz",
+      "side": "br",
+      "name": "フライバーグの指揮(第151・第152旅団・第9機甲旅団)と豪第9師団",
+      "formations": [
+        "br-nz-f",
+        "br-9au"
+      ]
+    },
+    {
+      "id": "br-x",
+      "side": "br",
+      "name": "第10軍団(第1機甲師団と後続の機甲旅団)",
+      "formations": [
+        "br-x-f"
+      ]
+    },
+    {
+      "id": "ax-dak",
+      "side": "ax",
+      "name": "アフリカ軍団と対戦車砲の幕(テル・ラフマンの道の南)",
+      "formations": [
+        "ax-dak-f",
+        "ax-screen"
+      ]
+    },
+    {
+      "id": "ax-it",
+      "side": "ax",
+      "name": "イタリア第20軍団と第90・第164軽師団(ラフマンの道の北)",
+      "formations": [
+        "ax-xx",
+        "ax-north"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "br",
+    "level": "limited",
+    "summary": "2日の夜明け前、第9機甲旅団はラフマンの道の向こうの対戦車砲の幕へ突っ込み、戦車の大半を失ったが幕に穴を開けた。第1機甲師団はテル・エル・アッカキルのまわりでアフリカ軍団と撃ち合い、枢軸の戦車は大きく減った。テルは3日まで枢軸が保ったが、ロンメルは退くほかなくなり、3〜4日の夜にアフリカ軍団は尾根から退いた。"
+  }
+}
