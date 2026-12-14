@@ -1,0 +1,1328 @@
+{
+  "id": "stalingrad-factories-1942-10-14",
+  "name": "スターリングラードの工場地区 1942年10月14〜15日(2人用 v0・概略図)",
+  "description": "スターリングラードの3度目の総攻撃。第8航空軍団の爆撃の後、第6軍は第14装甲・第305・第389歩兵師団で北の工場地区を攻める。トラクター工場を守る第37親衛狙撃兵師団の前で、独はヴォルガ川の岸まで抜けて第62軍を割れるか。ソ連は廃墟の工場と、ヴォルガ川の東岸の砲兵と、夜の渡しで持ちこたえる。30×26kmに両軍あわせて約35の連隊・大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。工場・川岸・町並みの位置は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/stalingrad-factories-1942-10.md。作り直しは tools/scenarios/build_stalingrad_factories_1942_10_14.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "su",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "su",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    },
+    {
+      "id": "su",
+      "name": "ソ連軍",
+      "nation": "su"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1942-10-14"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "W": "large_river",
+      "T": "town"
+    },
+    "rows": [
+      "HHHH.H......HHHHHHHHHH..............H......HHH..HHHHHH..........WWWW.HHHHH.",
+      "HHHH............H..HHH.....................HHHHHHHHHHH..........WWWW...HH..",
+      "HH..................HHH.....H...............HHHHHH.HHHH.........WWWW....H..",
+      "HH.........................HHH.................HHH.HHHH........WWWW........",
+      "HH.....................HH..HHH.................HHHH...H........WWWW........",
+      "...........................HHH.................HHHH...........WWWW.........",
+      "...........................HHH..................HHH...........WWWW.........",
+      "........HH.........HH.......HH................................WWWW.........",
+      "......HHHHH........HHH.......H.....HH...........H............WWWW..........",
+      "......HHHH.........HH.............................H..........WWWW..........",
+      ".......HHH..........H.............................H.........WWWW...........",
+      "..HH....H...................................................WWWW...........",
+      "..HHHH..............................................TTTTT..WWWWW...........",
+      "...HHH..............H..............................TTTTTT..WWWW............",
+      "...HHH........HHHHHHH..............................TTTTTT.WWWWW............",
+      "...HHHHHHH....HH....H.................HHHH.........TTTTTT.WWWW.............",
+      "...HHHHHHHHH..H................HHHH..HHHHH........TTTTTTTWWWWW..........HH.",
+      "...HHHHHHHHHHHH................HHHH...HHHH........TTTTTTTWWWW..............",
+      "...........HHH...HHH.HH........HHHH...H..........TTTTTTTWWWWW......HH......",
+      "............H.....HHHHHH........HHH...HH.........TTTTTTTWWWW......HHHH.....",
+      "..................HHHHHHH.....H.......HHH.......TTTTTTTWWWW......HHHHH.....",
+      "................HHHHHHHH......H......HHH.......TTTTTTTWWWWW.......HH.......",
+      "................HH...................HH........TTTTTTTWWWW.................",
+      "......................................H.......TTTTTTTWWWWW.................",
+      ".......................................HH....TTTTTTTTWWWW.H................",
+      "...........................TTT..............TTTTTTTTWWWWW.H................",
+      "....HH.....................TTT..............TTTTTTTTWWWW...................",
+      "...HHH.....................TTT.............TTTTTTTT.WWWW............H......",
+      "...HHH.....................................TTTTTTT.WWWW.............H......",
+      "...HHH....................................TTTTTTTT.WWWW....................",
+      "...HHH...................................TTTTTTTT.WWWW........HHHH.........",
+      "...HHH..............H..................HHTTTTTTT..WWWWHHHH....HHHH.........",
+      "....HH............HHHH.................HHTTTTTTTH.WWWHHHHH.......HH.....HHH",
+      "...HHH..............H..................HTTTTTTT...WWWHHHHH.....HHHH.....H..",
+      "....H...................................TTTTTTT...WWW............H.........",
+      "........................................TTTTTT...WWWW...................H..",
+      ".......................................TTTTTTT...WWWW........HH.........H..",
+      ".......................................TTTTTT....WWW.........H..........HH.",
+      ".......................................TTTTTT....WWW...................HHH.",
+      "...HHHHHH......................HHH.....HHHTTT....WWWHHHHH..............HHHH",
+      "..HHHHHHH.....H...............HHHHH....HHHTT.....WWWHHHHHH...............HH",
+      "..HHHHHH.......................HHHHH..THHHTT.....WWWHHHHHH.............HHH.",
+      "H.....H...........................HHHHTTTTTT....WWWW...HH..............HHH.",
+      "...................HHH.............HHHTTTTTT....WWWW....................H..",
+      "...................HHH..............HHTTTTTT....WWW........................",
+      "..................HHHH..............HHTTTTT.....WWW........................",
+      "..................HHHH...............HTTTTTT....WWW...TTT..................",
+      "....................H.................TTTTTT....WWW.HHTTT..................",
+      "....................................H.TTTTTT....WWW.HHTTT..................",
+      "......................................TTTTTT...WWWW.HH.....................",
+      ".......................................TTTTTT..WWWW.H......................",
+      ".......................................TTTTTT..WWWW.H......................",
+      ".......................................TTTTTTH.WWW..HH.....................",
+      ".......................................TTTTTTH.WWW..H......................",
+      "..............H.........................TTTTTH.WWW.........................",
+      ".............H..........................TTTTT..WWW.........................",
+      "............HH......................H..HTTTTT..WWW......................HH.",
+      ".......................................HHH.....WWW.........................",
+      ".......................................HHHH....WWW.........................",
+      "........................H..............HHHH....WWW..................H......",
+      "...HH...................H.......H......HHH.....WWW......H...........H......",
+      "...HH...................H..............HH......WWW......H...........H......",
+      "...............................................WWW.........................",
+      "HH..................H..........................WWW.....HH..................",
+      "HH..................H..........................WWW....HHHH................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "stz": {
+        "x": 19800,
+        "y": 14600
+      },
+      "volga_n": {
+        "x": 21000,
+        "y": 14600
+      },
+      "barrikady": {
+        "x": 18200,
+        "y": 12600
+      },
+      "red_october": {
+        "x": 17400,
+        "y": 11000
+      },
+      "mamayev": {
+        "x": 16200,
+        "y": 9800
+      },
+      "landing": {
+        "x": 18600,
+        "y": 10600
+      },
+      "spartanovka": {
+        "x": 21800,
+        "y": 17800
+      },
+      "rynok": {
+        "x": 22600,
+        "y": 20200
+      },
+      "gorodishche": {
+        "x": 11400,
+        "y": 15400
+      },
+      "east_bank": {
+        "x": 22200,
+        "y": 7000
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 15400
+      },
+      "nw_edge": {
+        "x": 200,
+        "y": 24200
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 3000
+      },
+      "e_edge": {
+        "x": 29800,
+        "y": 7000
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "gorodishche",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "gorodishche",
+        "to": "stz",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "gorodishche",
+        "to": "barrikady",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "spartanovka",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stz",
+        "to": "volga_n",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stz",
+        "to": "barrikady",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "barrikady",
+        "to": "red_october",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "red_october",
+        "to": "mamayev",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "red_october",
+        "to": "landing",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stz",
+        "to": "spartanovka",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "spartanovka",
+        "to": "rynok",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sw_edge",
+        "to": "mamayev",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "east_bank",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "east_bank",
+        "to": "landing",
+        "capacityTPerHour": 10
+      },
+      {
+        "from": "east_bank",
+        "to": "volga_n",
+        "capacityTPerHour": 4
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 22,
+    "objectives": [
+      {
+        "id": "stz",
+        "name": "トラクター工場",
+        "x": 19800,
+        "y": 14600,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "su"
+      },
+      {
+        "id": "volga_n",
+        "name": "トラクター工場の東の岸",
+        "x": 21000,
+        "y": 14600,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "su"
+      },
+      {
+        "id": "barrikady",
+        "name": "バリカディ工場",
+        "x": 18200,
+        "y": 12600,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "su"
+      },
+      {
+        "id": "red_october",
+        "name": "赤い十月工場",
+        "x": 17400,
+        "y": 11000,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "su"
+      },
+      {
+        "id": "landing",
+        "name": "第62軍の渡し場",
+        "x": 18600,
+        "y": 10600,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "su"
+      },
+      {
+        "id": "mamayev",
+        "name": "ママイの丘",
+        "x": 16200,
+        "y": 9800,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "su"
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:stz",
+            "type": "hold",
+            "objective": "stz",
+            "points": 3
+          },
+          {
+            "id": "hold:volga_n",
+            "type": "hold",
+            "objective": "volga_n",
+            "points": 2
+          },
+          {
+            "id": "hold:barrikady",
+            "type": "hold",
+            "objective": "barrikady",
+            "points": 2
+          },
+          {
+            "id": "hold:red_october",
+            "type": "hold",
+            "objective": "red_october",
+            "points": 1
+          },
+          {
+            "id": "hold:landing",
+            "type": "hold",
+            "objective": "landing",
+            "points": 2
+          },
+          {
+            "id": "hold:mamayev",
+            "type": "hold",
+            "objective": "mamayev",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.5,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:stz",
+            "hold:volga_n",
+            "hold:barrikady"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:stz"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "su": {
+        "conditions": [
+          {
+            "id": "hold:stz",
+            "type": "hold",
+            "objective": "stz",
+            "points": 3
+          },
+          {
+            "id": "hold:volga_n",
+            "type": "hold",
+            "objective": "volga_n",
+            "points": 2
+          },
+          {
+            "id": "hold:barrikady",
+            "type": "hold",
+            "objective": "barrikady",
+            "points": 2
+          },
+          {
+            "id": "hold:red_october",
+            "type": "hold",
+            "objective": "red_october",
+            "points": 1
+          },
+          {
+            "id": "hold:landing",
+            "type": "hold",
+            "objective": "landing",
+            "points": 2
+          },
+          {
+            "id": "hold:mamayev",
+            "type": "hold",
+            "objective": "mamayev",
+            "points": 1
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:stz",
+            "hold:barrikady",
+            "hold:landing"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:stz",
+            "hold:landing"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 20,
+      "su": 14
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 11,
+      "hours": 13,
+      "everyTurns": 12
+    },
+    "reinforcements": [
+      {
+        "id": "su-138rd",
+        "side": "su",
+        "toe": "su-rifle-regt-1942",
+        "x": 18600,
+        "y": 10600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.5,
+        "turn": 12,
+        "name": "第138狙撃兵師団の第1梯団(夜に渡った)"
+      },
+      {
+        "id": "su-37g-repl",
+        "side": "su",
+        "toe": "su-rifle-regt-1942",
+        "x": 18600,
+        "y": 10600,
+        "facing": 270,
+        "formation": "column",
+        "training": "green",
+        "strength": 0.3,
+        "turn": 12,
+        "name": "夜に渡った補充(第37親衛の工兵・訓練大隊)"
+      },
+      {
+        "id": "de-24pz-pz24",
+        "side": "de",
+        "toe": "de-pz-regt-1942",
+        "x": 200,
+        "y": 15400,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.3,
+        "turn": 6,
+        "name": "第24戦車連隊(第24装甲師団)"
+      },
+      {
+        "id": "de-389-545",
+        "side": "de",
+        "toe": "de-ir-1942",
+        "x": 200,
+        "y": 24200,
+        "facing": 110,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.5,
+        "turn": 12,
+        "name": "第545歩兵連隊(第389歩兵師団)"
+      },
+      {
+        "id": "de-24pz-26",
+        "side": "de",
+        "toe": "de-schuetzen-regt-1942",
+        "x": 200,
+        "y": 15400,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.35,
+        "turn": 13,
+        "name": "第26装甲擲弾兵連隊(第24装甲師団)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "de-air",
+        "side": "de",
+        "name": "第8航空軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 90000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "sb",
+            "name": "急降下爆撃機(Ju 87)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "ft",
+            "name": "戦闘機(Bf 109)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 30
+          }
+        ],
+        "allotment": {
+          "min": 0.35,
+          "max": 0.6
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      },
+      {
+        "id": "su-air",
+        "side": "su",
+        "name": "第8航空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "sh",
+            "name": "襲撃機(Il-2)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 30
+          },
+          {
+            "id": "ft",
+            "name": "戦闘機(Yak-1・LaGG-3)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 30
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "de-14pz-pz36",
+      "side": "de",
+      "toe": "de-pz-regt-1942",
+      "x": 15000,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第36戦車連隊(第14装甲師団)",
+      "strength": 0.35
+    },
+    {
+      "id": "de-14pz-103",
+      "side": "de",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 15400,
+      "y": 15400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第103装甲擲弾兵連隊(第14装甲師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-14pz-108",
+      "side": "de",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 15400,
+      "y": 13800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第108装甲擲弾兵連隊(第14装甲師団)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-389-544",
+      "side": "de",
+      "toe": "de-ir-1942",
+      "x": 16200,
+      "y": 16200,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第544歩兵連隊(第389歩兵師団)",
+      "strength": 0.5
+    },
+    {
+      "id": "de-389-546",
+      "side": "de",
+      "toe": "de-ir-1942",
+      "x": 17000,
+      "y": 17400,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第546歩兵連隊(第389歩兵師団)",
+      "strength": 0.5
+    },
+    {
+      "id": "de-stug244",
+      "side": "de",
+      "toe": "de_stug_battalion_1942",
+      "x": 14600,
+      "y": 15400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第244突撃砲大隊",
+      "strength": 0.6
+    },
+    {
+      "id": "de-pi-north",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 15000,
+      "y": 15800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "工兵大隊(北の攻め)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-305-576",
+      "side": "de",
+      "toe": "de-ir-1942",
+      "x": 15000,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第576歩兵連隊(第305歩兵師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-305-577",
+      "side": "de",
+      "toe": "de-ir-1942",
+      "x": 15000,
+      "y": 12600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第577歩兵連隊(第305歩兵師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-305-578",
+      "side": "de",
+      "toe": "de-ir-1942",
+      "x": 14600,
+      "y": 11800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第578歩兵連隊(第305歩兵師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-24pz-21",
+      "side": "de",
+      "toe": "de-schuetzen-regt-1942",
+      "x": 14200,
+      "y": 10600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第21装甲擲弾兵連隊(第24装甲師団)",
+      "strength": 0.35
+    },
+    {
+      "id": "de-100j",
+      "side": "de",
+      "toe": "de-ir-1942",
+      "x": 13400,
+      "y": 9800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第100猟兵師団の連隊(ママイの丘の西)",
+      "strength": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-stug245",
+      "side": "de",
+      "toe": "de_stug_battalion_1942",
+      "x": 13800,
+      "y": 12600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第245突撃砲大隊",
+      "strength": 0.5
+    },
+    {
+      "id": "de-art1",
+      "side": "de",
+      "toe": "de-art-abt-sfh18",
+      "x": 11400,
+      "y": 15400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第51軍団の重砲の大隊"
+    },
+    {
+      "id": "de-art2",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 11800,
+      "y": 13000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第305歩兵師団砲兵の大隊"
+    },
+    {
+      "id": "de-art3",
+      "side": "de",
+      "toe": "de-art-abt-lefh18",
+      "x": 12200,
+      "y": 16200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第389歩兵師団砲兵の大隊"
+    },
+    {
+      "id": "de-werfer",
+      "side": "de",
+      "toe": "de-werfer-regt-1943",
+      "x": 10600,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第2ネーベルヴェルファー連隊"
+    },
+    {
+      "id": "su-37g-109",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 18200,
+      "y": 14600,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第109親衛狙撃兵連隊(第37親衛狙撃兵師団)",
+      "strength": 0.5,
+      "entrenchment": 2,
+      "morale": 0.5
+    },
+    {
+      "id": "su-37g-114",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 18600,
+      "y": 15400,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第114親衛狙撃兵連隊(第37親衛狙撃兵師団)",
+      "strength": 0.5,
+      "entrenchment": 2,
+      "morale": 0.5
+    },
+    {
+      "id": "su-37g-118",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17800,
+      "y": 13400,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第118親衛狙撃兵連隊(第37親衛狙撃兵師団)",
+      "strength": 0.4,
+      "entrenchment": 2,
+      "morale": 0.5
+    },
+    {
+      "id": "su-112rd",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 19400,
+      "y": 15000,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第112狙撃兵師団(トラクター工場の中)",
+      "strength": 0.35,
+      "entrenchment": 2,
+      "morale": 0.6
+    },
+    {
+      "id": "su-84tb",
+      "side": "su",
+      "toe": "su-tank-bde-1942",
+      "x": 19000,
+      "y": 14200,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第84戦車旅団(埋めた戦車)",
+      "strength": 0.4,
+      "entrenchment": 2,
+      "morale": 0.6
+    },
+    {
+      "id": "su-124rb",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 20600,
+      "y": 17800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第124狙撃兵旅団(ゴロホフ集団。スパルタノフカ)",
+      "strength": 0.6,
+      "entrenchment": 2
+    },
+    {
+      "id": "su-149rb",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 21800,
+      "y": 19800,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第149狙撃兵旅団(ゴロホフ集団。ルイノク)",
+      "strength": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "su-308rd",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17400,
+      "y": 12600,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第308狙撃兵師団(グルチエフ。バリカディ工場)",
+      "strength": 0.4,
+      "entrenchment": 3
+    },
+    {
+      "id": "su-95rd",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17800,
+      "y": 13000,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第95狙撃兵師団(バリカディの北)",
+      "strength": 0.4,
+      "entrenchment": 2
+    },
+    {
+      "id": "su-193rd",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17000,
+      "y": 11400,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第193狙撃兵師団(赤い十月の前)",
+      "strength": 0.4,
+      "entrenchment": 3
+    },
+    {
+      "id": "su-39g",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17400,
+      "y": 10600,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第39親衛狙撃兵師団(赤い十月工場)",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "su-284rd",
+      "side": "su",
+      "toe": "su-rifle-regt-1942",
+      "x": 17000,
+      "y": 9800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第284狙撃兵師団(ママイの丘の東の斜面)",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "su-art1",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 23800,
+      "y": 13000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "東岸の砲兵集団(122mm 榴弾砲)"
+    },
+    {
+      "id": "su-art2",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 23000,
+      "y": 9800,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "東岸の砲兵集団(122mm 榴弾砲。第2)"
+    },
+    {
+      "id": "su-art3",
+      "side": "su",
+      "toe": "su_artillery_battalion_1942",
+      "x": 25400,
+      "y": 16200,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "東岸の砲兵集団(76mm・重砲)"
+    },
+    {
+      "id": "de-14pz-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 13800.0,
+      "y": 15400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第14装甲師団 偵察大隊"
+    },
+    {
+      "id": "de-14pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 13400.0,
+      "y": 14600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第14装甲師団 混成高射砲大隊"
+    },
+    {
+      "id": "de-389-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 13800.0,
+      "y": 17400.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第389歩兵師団 工兵大隊"
+    },
+    {
+      "id": "de-389-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 13400.0,
+      "y": 16600.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第389歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-389-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 14200.0,
+      "y": 18200.0,
+      "facing": 110,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第389歩兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-305-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 12600.0,
+      "y": 12200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第305歩兵師団 工兵大隊"
+    },
+    {
+      "id": "de-305-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 12600.0,
+      "y": 11400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第305歩兵師団 捜索大隊"
+    },
+    {
+      "id": "de-305-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 12200.0,
+      "y": 13400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第305歩兵師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-24pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 13000.0,
+      "y": 9800.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第24装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-24pz-div-rec",
+      "side": "de",
+      "toe": "de-aa-1942",
+      "x": 13400.0,
+      "y": 9000.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第24装甲師団 偵察大隊"
+    },
+    {
+      "id": "de-24pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 12600.0,
+      "y": 10600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第24装甲師団 混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 12200.0,
+      "y": 15800.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "de-corps-haa-2",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 11000.0,
+      "y": 12200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-west",
+      "side": "de",
+      "nodeId": "w_edge",
+      "ammoT": 400,
+      "fuelT": 150,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "su-east",
+      "side": "su",
+      "nodeId": "e_edge",
+      "ammoT": 400,
+      "fuelT": 40,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 10
+    }
+  ],
+  "formations": {
+    "de-6a": {
+      "name": "第6軍(パウルス)",
+      "side": "de",
+      "units": []
+    },
+    "de-li": {
+      "name": "第51軍団(ザイドリッツ)",
+      "side": "de",
+      "parent": "de-6a",
+      "units": [
+        "de-corps-haa-1",
+        "de-corps-haa-2"
+      ]
+    },
+    "de-14pz": {
+      "name": "第14装甲師団(ハイム)",
+      "side": "de",
+      "parent": "de-li",
+      "units": [
+        "de-14pz-pz36",
+        "de-14pz-103",
+        "de-14pz-108",
+        "de-stug244",
+        "de-pi-north",
+        "de-14pz-div-rec",
+        "de-14pz-div-aa"
+      ]
+    },
+    "de-389": {
+      "name": "第389歩兵師団(イェネッケ)",
+      "side": "de",
+      "parent": "de-li",
+      "units": [
+        "de-389-544",
+        "de-389-546",
+        "de-389-545",
+        "de-389-div-eng",
+        "de-389-div-rec",
+        "de-389-div-aa"
+      ]
+    },
+    "de-305": {
+      "name": "第305歩兵師団(オッペンレンダー)",
+      "side": "de",
+      "parent": "de-li",
+      "units": [
+        "de-305-576",
+        "de-305-577",
+        "de-305-578",
+        "de-stug245",
+        "de-305-div-eng",
+        "de-305-div-rec",
+        "de-305-div-aa"
+      ]
+    },
+    "de-24pz": {
+      "name": "第24装甲師団と第100猟兵師団",
+      "side": "de",
+      "parent": "de-li",
+      "units": [
+        "de-24pz-21",
+        "de-24pz-pz24",
+        "de-24pz-26",
+        "de-100j",
+        "de-24pz-div-eng",
+        "de-24pz-div-rec",
+        "de-24pz-div-aa"
+      ]
+    },
+    "de-li-art": {
+      "name": "第51軍団の砲兵",
+      "side": "de",
+      "parent": "de-li",
+      "units": [
+        "de-art1",
+        "de-art2",
+        "de-art3",
+        "de-werfer"
+      ]
+    },
+    "su-62a": {
+      "name": "第62軍(チュイコフ)",
+      "side": "su",
+      "units": []
+    },
+    "su-37g": {
+      "name": "第37親衛狙撃兵師団(ジョルデフ)",
+      "side": "su",
+      "parent": "su-62a",
+      "units": [
+        "su-37g-109",
+        "su-37g-114",
+        "su-37g-118",
+        "su-37g-repl"
+      ]
+    },
+    "su-north-f": {
+      "name": "第112狙撃兵師団と第84戦車旅団",
+      "side": "su",
+      "parent": "su-62a",
+      "units": [
+        "su-112rd",
+        "su-84tb"
+      ]
+    },
+    "su-gorokhov": {
+      "name": "ゴロホフ集団",
+      "side": "su",
+      "parent": "su-62a",
+      "units": [
+        "su-124rb",
+        "su-149rb"
+      ]
+    },
+    "su-south-f": {
+      "name": "第62軍の南(バリカディ・赤い十月・ママイの丘)",
+      "side": "su",
+      "parent": "su-62a",
+      "units": [
+        "su-308rd",
+        "su-95rd",
+        "su-193rd",
+        "su-39g",
+        "su-284rd",
+        "su-138rd"
+      ]
+    },
+    "su-art": {
+      "name": "ヴォルガ川の東岸の砲兵集団",
+      "side": "su",
+      "parent": "su-62a",
+      "units": [
+        "su-art1",
+        "su-art2",
+        "su-art3"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "de-north",
+      "side": "de",
+      "name": "第14装甲・第389歩兵師団(トラクター工場・ヴォルガ川の岸)",
+      "formations": [
+        "de-14pz",
+        "de-389"
+      ]
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "name": "第305歩兵・第24装甲・第100猟兵師団と軍団砲兵(バリカディ工場・赤い十月工場)",
+      "formations": [
+        "de-305",
+        "de-24pz",
+        "de-li-art"
+      ]
+    },
+    {
+      "id": "su-north",
+      "side": "su",
+      "name": "第37親衛・第112狙撃兵師団・第84戦車旅団・ゴロホフ集団(トラクター工場・北)",
+      "formations": [
+        "su-37g",
+        "su-north-f",
+        "su-gorokhov"
+      ]
+    },
+    {
+      "id": "su-south",
+      "side": "su",
+      "name": "第308・第95・第193・第39親衛・第284狙撃兵師団と東岸の砲兵(バリカディ・赤い十月・渡し場)",
+      "formations": [
+        "su-south-f",
+        "su-art"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "14日、爆撃と砲撃の後、第14装甲師団と第305歩兵師団の戦闘団は第37親衛狙撃兵師団の連隊の境を破り、夜までにトラクター工場を抜けてヴォルガ川の岸に出た。第62軍は南北に割られ、ゴロホフ集団はスパルタノフカで孤立した。第37親衛狙撃兵師団はほぼ全滅した。バリカディ工場と赤い十月工場は落ちず、東岸の砲兵と夜の渡しで第62軍は持ちこたえた。"
+  }
+}

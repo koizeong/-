@@ -132,6 +132,15 @@ describe("総攻撃の段取り", () => {
     expect(p!.via.size).toBeGreaterThan(0);
   });
 
+  it("岸の目標(包囲の輪の位置が川の上に落ちる)は包囲せず、正面から攻める", () => {
+    // 町の東 300m から先を大河にする(スターリングラードの工場地区のヴォルガ川の岸)
+    const terrain = Object.create(weightOnly.terrain) as typeof weightOnly.terrain;
+    terrain.terrainAt = (p) => (p.x > center.x + 300 ? "large_river" : weightOnly.terrain.terrainAt(p));
+    const riverside = { ...weightOnly, terrain };
+    const v = viewForSide(strongVsOne(), "us");
+    expect(planAssault(v, assess(v, riverside), riverside, 1)?.mode).toBe("assault");
+  });
+
   it("敵の勝利条件に欠かせない目標は包囲しない(見えている守備隊が1部隊でも、大きな守備隊がいるとみなす)", () => {
     expect(plan(strongVsOne()).p?.mode).toBe("assault");
   });

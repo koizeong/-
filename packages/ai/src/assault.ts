@@ -111,6 +111,23 @@ export function assumedGarrison(o: Vec2 & { id?: string }, side: string, a: Asse
   return Math.max(enemyNeeds ? REQUIRED_GARRISON : 0.7, threatNear(o, a.threats, GARRISON_WITHIN_M));
 }
 
+/**
+ * 包囲の輪の位置(下の割り当てと同じ置き方)のどれかが水(川・海)の上なら、囲めない。岸の目標を囲もうとすると、
+ * 輪の位置へ行けない部隊が川の手前で行き来するだけになり、包囲が閉じないまま時間が尽きる(スターリングラードの工場地区の
+ * ヴォルガ川の岸)。そのときは正面攻撃にする
+ */
+function ringOnWater(group: readonly OwnUnitView[], target: Vec2, ctx: SimContext): boolean {
+  const from = centroid(group.map((u) => u.pos));
+  if (!from || group.length === 0) return false;
+  const base = Math.atan2(from.x - target.x, from.y - target.y);
+  for (let i = 0; i < group.length; i++) {
+    const t = base + (i * 2 * Math.PI) / group.length;
+    const p = clampToMap({ x: target.x + Math.sin(t) * SIEGE_RING_M, y: target.y + Math.cos(t) * SIEGE_RING_M }, ctx);
+    if (ctx.rules.terrain[ctx.terrain.terrainAt(p)]?.water) return true;
+  }
+  return false;
+}
+
 export function planAssault(view: SideView, a: Assessment, ctx: SimContext, seed = 0): AssaultPlan | null {
   // 敵の損耗を狙う陣営は、目標より敵を削るのが先(準備砲撃からの突撃は別の候補で行う)
   if (a.attritionDrive > 0) return null;
@@ -149,7 +166,11 @@ export function planAssault(view: SideView, a: Assessment, ctx: SimContext, seed
   const power = siegeGroup.reduce((s, u) => s + u.strength * u.morale, 0);
   const threshold = SIEGE_RATIO + (hash01(`${seed}:${view.side}:${target.id}`) - 0.5) * SIEGE_RATIO_SPREAD;
   const siege =
-    siegeGroup.length >= SIEGE_MIN_UNITS && remaining >= SIEGE_MIN_TURNS && garrison(target) <= SIEGE_MAX_GARRISON && power / garrison(target) >= threshold;
+    siegeGroup.length >= SIEGE_MIN_UNITS &&
+    remaining >= SIEGE_MIN_TURNS &&
+    garrison(target) <= SIEGE_MAX_GARRISON &&
+    power / garrison(target) >= threshold &&
+    !ringOnWater(siegeGroup, target, ctx);
   // 加える部隊:目標に近い順に、必要な数だけ
   const size = siege ? siegeGroup.length : needed(target);
   const group = near.slice(0, size).sort((p, q) => (p.id < q.id ? -1 : 1));
