@@ -1,0 +1,756 @@
+{
+  "id": "kapyong-1951-04-23",
+  "name": "加平の戦い 1951年4月23〜25日(1人用 v0・概略図)",
+  "description": "志願軍の春季攻勢。韓国第6師団が崩れて加平川の谷を退き、英連邦第27旅団が谷の出口をふさぐ。オーストラリアの大隊は504高地、カナダの大隊は677高地。夜ごとに攻め寄せる志願軍第118師団から、谷を2晩守り抜けるか。夜は1時間ごとの暗い時間。16×14kmの山地。",
+  "notes": "1人用 v0(ユーザー判断 2026-12)。地名・高地の位置・川は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。英連邦の大隊は英の1944年の歩兵大隊、韓国第6師団は韓国の歩兵連隊で代える。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/kapyong-1951-04.md。作り直しは tools/scenarios/build_kapyong_1951_04_23.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "uk",
+      "korea-north",
+      "korea-south",
+      "su",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "uk",
+      "korea-north",
+      "korea-south",
+      "su",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "un",
+      "name": "国連軍",
+      "nation": "uk"
+    },
+    {
+      "id": "cn",
+      "name": "中国人民志願軍",
+      "nation": "cn"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 20,
+    "startDate": "1951-04-23"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "M": "hill",
+      "F": "forest",
+      "R": "river",
+      "T": "town",
+      "P": "plain"
+    },
+    "rows": [
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTTTPPRPPHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTTTPPRPPHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTTTPPRPHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRRPHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPRPHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRRPHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPRPHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRRHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPRPHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPMMMMMHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHHHPPPRPPMMMMMHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHHPPPRRPHMMMMMHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHHPPPRPPHMMMMMHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHHPPPRPPHMMMMMHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHMMMMMMMHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPRRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPRRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHPPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHPPRRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHPPTTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHPPPTTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHPPRTTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHPPRPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHPPRPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "h504": {
+        "x": 9875,
+        "y": 9125
+      },
+      "h677": {
+        "x": 5875,
+        "y": 8625
+      },
+      "valley": {
+        "x": 8125,
+        "y": 5875
+      },
+      "kapyong": {
+        "x": 7125,
+        "y": 1375
+      },
+      "chuktun": {
+        "x": 8875,
+        "y": 13125
+      },
+      "ford": {
+        "x": 8375,
+        "y": 7625
+      },
+      "n_edge": {
+        "x": 8875,
+        "y": 13875
+      },
+      "s_edge": {
+        "x": 7125,
+        "y": 125
+      },
+      "nw_edge": {
+        "x": 125,
+        "y": 13125
+      },
+      "ne_edge": {
+        "x": 15875,
+        "y": 12125
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "chuktun",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chuktun",
+        "to": "ford",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ford",
+        "to": "valley",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "valley",
+        "to": "kapyong",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kapyong",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "h677",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "h677",
+        "to": "valley",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_edge",
+        "to": "h504",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "h504",
+        "to": "ford",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 44,
+    "objectives": [
+      {
+        "id": "h504",
+        "name": "504高地",
+        "x": 9875,
+        "y": 9125,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "h677",
+        "name": "677高地",
+        "x": 5875,
+        "y": 8625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "valley",
+        "name": "谷の出口",
+        "x": 8125,
+        "y": 5875,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "un"
+      },
+      {
+        "id": "kapyong",
+        "name": "加平の町",
+        "x": 7125,
+        "y": 1375,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "un"
+      }
+    ],
+    "victory": {
+      "cn": {
+        "conditions": [
+          {
+            "id": "hold:h504",
+            "type": "hold",
+            "objective": "h504",
+            "points": 2
+          },
+          {
+            "id": "hold:h677",
+            "type": "hold",
+            "objective": "h677",
+            "points": 2
+          },
+          {
+            "id": "hold:valley",
+            "type": "hold",
+            "objective": "valley",
+            "points": 3
+          },
+          {
+            "id": "hold:kapyong",
+            "type": "hold",
+            "objective": "kapyong",
+            "points": 2
+          },
+          {
+            "id": "un-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:valley",
+            "hold:kapyong"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:valley"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "un": {
+        "conditions": [
+          {
+            "id": "hold:h504",
+            "type": "hold",
+            "objective": "h504",
+            "points": 2
+          },
+          {
+            "id": "hold:h677",
+            "type": "hold",
+            "objective": "h677",
+            "points": 2
+          },
+          {
+            "id": "hold:valley",
+            "type": "hold",
+            "objective": "valley",
+            "points": 3
+          },
+          {
+            "id": "hold:kapyong",
+            "type": "hold",
+            "objective": "kapyong",
+            "points": 2
+          },
+          {
+            "id": "cn-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:valley",
+            "hold:h677",
+            "hold:kapyong"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:valley",
+            "hold:kapyong"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "un": 8,
+      "cn": 8
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "reinforcements": [
+      {
+        "id": "cn-60-a",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 15875,
+        "y": 12125,
+        "facing": 225,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 7,
+        "name": "第60師団の連隊(東から)"
+      },
+      {
+        "id": "cn-60-b",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 125,
+        "y": 13125,
+        "facing": 135,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 23,
+        "name": "第120師団の連隊(西から)"
+      },
+      {
+        "id": "un-5cav",
+        "side": "un",
+        "toe": "us-inf-bn-1950",
+        "x": 7125,
+        "y": 125,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "turn": 17,
+        "name": "米第5騎兵連隊の大隊(第1騎兵師団)"
+      },
+      {
+        "side": "cn",
+        "x": 15875,
+        "y": 12125,
+        "facing": 225,
+        "turn": 8,
+        "id": "cn-60-a-div-eng",
+        "toe": "cn-eng-bn-1950",
+        "formation": "column",
+        "name": "第60師団 工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "cn",
+        "x": 15875,
+        "y": 12125,
+        "facing": 225,
+        "turn": 8,
+        "id": "cn-60-a-div-rec",
+        "toe": "cn-recon-coy-1950",
+        "formation": "column",
+        "name": "第60師団 偵察中隊",
+        "training": "regular"
+      },
+      {
+        "side": "cn",
+        "x": 125,
+        "y": 13125,
+        "facing": 135,
+        "turn": 24,
+        "id": "cn-60-b-div-eng",
+        "toe": "cn-eng-bn-1950",
+        "formation": "column",
+        "name": "第120師団 工兵大隊",
+        "training": "regular"
+      },
+      {
+        "side": "cn",
+        "x": 125,
+        "y": 13125,
+        "facing": 135,
+        "turn": 24,
+        "id": "cn-60-b-div-rec",
+        "toe": "cn-recon-coy-1950",
+        "formation": "column",
+        "name": "第120師団 偵察中隊",
+        "training": "regular"
+      },
+      {
+        "side": "un",
+        "x": 7125,
+        "y": 125,
+        "facing": 0,
+        "turn": 18,
+        "id": "un-5cav-div-eng",
+        "toe": "us-ecb-1944",
+        "formation": "column",
+        "name": "第1騎兵師団 工兵戦闘大隊",
+        "training": "regular"
+      },
+      {
+        "side": "un",
+        "x": 7125,
+        "y": 125,
+        "facing": 0,
+        "turn": 18,
+        "id": "un-5cav-div-rec",
+        "toe": "us-recon-coy-1950",
+        "formation": "column",
+        "name": "第1騎兵師団 偵察中隊",
+        "training": "regular"
+      },
+      {
+        "side": "un",
+        "x": 7125,
+        "y": 125,
+        "facing": 0,
+        "turn": 18,
+        "id": "un-5cav-div-aa",
+        "toe": "us-aaa-aw-bn-1944",
+        "formation": "column",
+        "name": "第1騎兵師団 自動火器対空砲大隊",
+        "training": "regular"
+      }
+    ],
+    "darkTurns": [
+      {
+        "from": 1,
+        "to": 10
+      },
+      {
+        "from": 24,
+        "to": 34
+      }
+    ],
+    "airForces": [
+      {
+        "id": "un-5af",
+        "side": "un",
+        "name": "米第5空軍(近接航空支援)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(F-80・F-51・コルセア)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 48
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "un-3rar",
+      "side": "un",
+      "toe": "uk-inf-bn-1944",
+      "x": 9875,
+      "y": 9125,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第3大隊オーストラリア連隊(504高地)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "un-2ppcli",
+      "side": "un",
+      "toe": "uk-inf-bn-1944",
+      "x": 5875,
+      "y": 8625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第2大隊プリンセス・パトリシア軽歩兵(677高地)",
+      "training": "regular",
+      "entrenchment": 2
+    },
+    {
+      "id": "un-1mx",
+      "side": "un",
+      "toe": "uk-inf-bn-1944",
+      "x": 8125,
+      "y": 5875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第1大隊ミドルセックス(谷の出口)",
+      "training": "veteran",
+      "entrenchment": 2
+    },
+    {
+      "id": "un-16nz",
+      "side": "un",
+      "toe": "uk-field-regt-25pdr",
+      "x": 7625,
+      "y": 3625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "ニュージーランド第16野砲連隊(25ポンド砲)",
+      "training": "regular"
+    },
+    {
+      "id": "un-72tk",
+      "side": "un",
+      "toe": "us-tank-bn-1950-e8",
+      "x": 8125,
+      "y": 8125,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "米第72戦車大隊 A中隊(谷の中)",
+      "training": "regular",
+      "strength": 0.3
+    },
+    {
+      "id": "un-213fa",
+      "side": "un",
+      "toe": "us-fa-bn-155",
+      "x": 6125,
+      "y": 2625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "米の砲兵大隊(第9軍団の155mm)",
+      "training": "regular",
+      "strength": 0.5
+    },
+    {
+      "id": "un-rok-19",
+      "side": "un",
+      "toe": "rok-inf-regt-1950",
+      "x": 8375,
+      "y": 11875,
+      "facing": 180,
+      "formation": "column",
+      "name": "韓国第6師団 第19連隊(退却中)",
+      "training": "green",
+      "strength": 0.4,
+      "morale": 0.35
+    },
+    {
+      "id": "un-rok-2",
+      "side": "un",
+      "toe": "rok-inf-regt-1950",
+      "x": 6625,
+      "y": 12625,
+      "facing": 180,
+      "formation": "column",
+      "name": "韓国第6師団 第2連隊(退却中)",
+      "training": "green",
+      "strength": 0.35,
+      "morale": 0.3
+    },
+    {
+      "id": "cn-352",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 10125,
+      "y": 13875,
+      "facing": 180,
+      "formation": "column",
+      "name": "第352連隊(第118師団)",
+      "training": "veteran",
+      "strength": 0.8
+    },
+    {
+      "id": "cn-353",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 7125,
+      "y": 13875,
+      "facing": 180,
+      "formation": "column",
+      "name": "第353連隊(第118師団)",
+      "training": "veteran",
+      "strength": 0.8
+    },
+    {
+      "id": "cn-354",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 4375,
+      "y": 13875,
+      "facing": 180,
+      "formation": "column",
+      "name": "第354連隊(第118師団)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "cn-118-art",
+      "side": "cn",
+      "toe": "kp-art-bn-1950",
+      "x": 8375,
+      "y": 13875,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第118師団の砲兵(迫撃砲・山砲)",
+      "training": "regular",
+      "strength": 0.5
+    }
+  ],
+  "depots": [
+    {
+      "id": "un-kapyong",
+      "side": "un",
+      "nodeId": "s_edge",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "cn-north",
+      "side": "cn",
+      "nodeId": "n_edge",
+      "ammoT": 120,
+      "fuelT": 10,
+      "ammoPerDayT": 40,
+      "fuelPerDayT": 5
+    }
+  ],
+  "formations": {
+    "un-9c": {
+      "name": "米第9軍団",
+      "side": "un",
+      "units": [
+        "un-213fa",
+        "un-72tk",
+        "un-5cav",
+        "un-5cav-div-eng",
+        "un-5cav-div-rec",
+        "un-5cav-div-aa"
+      ]
+    },
+    "un-27": {
+      "name": "英連邦第27旅団(バーク)",
+      "side": "un",
+      "parent": "un-9c",
+      "units": [
+        "un-3rar",
+        "un-2ppcli",
+        "un-1mx",
+        "un-16nz"
+      ]
+    },
+    "un-rok6": {
+      "name": "韓国第6師団",
+      "side": "un",
+      "parent": "un-9c",
+      "units": [
+        "un-rok-19",
+        "un-rok-2"
+      ]
+    },
+    "cn-40a": {
+      "name": "志願軍第40軍",
+      "side": "cn",
+      "units": [
+        "cn-60-a",
+        "cn-60-b",
+        "cn-60-a-div-eng",
+        "cn-60-a-div-rec",
+        "cn-60-b-div-eng",
+        "cn-60-b-div-rec"
+      ]
+    },
+    "cn-118": {
+      "name": "第118師団",
+      "side": "cn",
+      "parent": "cn-40a",
+      "units": [
+        "cn-352",
+        "cn-353",
+        "cn-354",
+        "cn-118-art"
+      ]
+    }
+  },
+  "commands": [],
+  "historicalOutcome": {
+    "winner": "un",
+    "level": "limited",
+    "summary": "23日の夜から第118師団が攻め、3 RAR は504高地で一晩もちこたえて24日の夕方に谷へ戦いながら下がった。2 PPCLI は677高地で囲まれて24〜25日の夜を踏みとどまり、25日の午後に道が開いて救われた。谷は破られず、志願軍の攻勢は鈍った。"
+  }
+}

@@ -155,3 +155,24 @@ def depot(did, side, node, ammo, fuel, ammo_per_day=None, fuel_per_day=None):
 
 def count(units, reinforcements, side):
     return sum(1 for u in units if u["side"] == side) + sum(1 for u in reinforcements if u["side"] == side)
+
+
+class Hourly:
+    """1ターン1時間を通しで(夜も1時間ごと。暗い時間はシナリオの darkTurns で書く。bigmap の夜1ターンは使わない)"""
+
+    def __init__(self, date, start_hour, turns):
+        self.date, self.start_hour, self.max_turns = date, start_hour, turns
+
+    def turn(self, day, hour):
+        """day 日目(1始まり)の hour 時のターン番号"""
+        return 1 + (day - 1) * 24 + hour - self.start_hour
+
+    def night(self):
+        return None
+
+    def time(self):
+        return L([("turnSeconds", 3600), ("stepSeconds", 60), ("startHour", self.start_hour), ("startDate", self.date)])
+
+    def dark(self, spans):
+        """spans:[((日, 時), (日, 時)), …] を darkTurns に"""
+        return [L([("from", self.turn(*a)), ("to", self.turn(*b))]) for a, b in spans]

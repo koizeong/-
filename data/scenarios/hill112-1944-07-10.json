@@ -1,0 +1,1092 @@
+{
+  "id": "hill112-1944-07-10",
+  "name": "ジュピター作戦・112高地 1944年7月10〜11日(1人用 v0・概略図)",
+  "description": "カーンの南西、オドン川とオルヌ川の間の112高地。第43(ウェセックス)歩兵師団はチャーチル戦車とともに、第10SS装甲師団が守る高地の頂と、東のエテルヴィル・マルトを攻める。頂を取っても、南の斜面から見下ろすティーガーと第9SS装甲師団の反撃に耐えられるか。英・独とも大隊、16×12km。",
+  "notes": "1人用 v0(ユーザー判断 2026-12)。地名の位置・川・森は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。第8軍団の中砲は25ポンド砲の連隊で代える。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/hill112-1944-07.md。作り直しは tools/scenarios/build_hill112_1944_07_10.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "de",
+      "uk",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "de",
+      "uk",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "br",
+      "name": "イギリス軍",
+      "nation": "uk"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1944-07-10"
+  },
+  "map": {
+    "cellSizeM": 250,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "F": "forest",
+      "R": "river",
+      "T": "town"
+    },
+    "rows": [
+      "...FFFFF....HH...............................HHHHHHHF...........",
+      "...FFFFFF.....................................HHHHHFR...........",
+      "...FFFFFF.....................................HHHHHFR...........",
+      "..FFFFFF.................................HHH..HHHHH.R...........",
+      "FFF.FFFF.................................HHHHH......R...........",
+      "FF...FFF.................................HHHHH......R...........",
+      "FF...FFF.................................HHHH......R............",
+      "FF....F........................................HHHHR............",
+      ".........................................RR....HHHHR............",
+      ".....................................RRRR......HHHHR............",
+      "HH........FFFF....................RRRR............HR.....H......",
+      "HHH.......FFFFF...HHH......HHH.TTTR................RH...HH......",
+      "HH........FFFF.............H.RRTTT.................R............",
+      "...........................RRR.TTT.................R............",
+      ".........................RR........................R............",
+      "......F................RR.........................R.............",
+      ".....FFFF............RR.........T.................R.............",
+      "....FFFFF..........RR..................TTT........R...F.........",
+      ".....FFFF........RRR...................TTT........R.............",
+      ".....FFF........RR..FF.................TTT........R.............",
+      "......F.......RR..THHHHHHHHH......................R.............",
+      ".............RR....HHHHHHHHH......................R.............",
+      "...........RR....FFHHHHHHHHH................FFFFFFR.............",
+      ".........RR......FFHHHHHHHHH................FFFFFFR.............",
+      ".......RRR.......FFHHHHFFFHH.......TTT......FFFFFR..............",
+      "......RR.........FFHHHHFFFHH.......TTT......FFF..R..............",
+      "....RR............FHHHHFFFHH.......TTT......FF...R..............",
+      "..RRR..............HHHHHHHHH.....................R..............",
+      "FRR........FFF....HHHHHHHHHH.....................R..............",
+      "FF.........FFFF..HHH..........H..................R....H........F",
+      "FF.........FFF................H..................R....H........F",
+      "F.................T.............................TR....HH........",
+      ".................................................R....HH........",
+      "...................................FHF..........R...............",
+      "...................................HHH..........R..F............",
+      "...........................H.......HHH..........R..FF...........",
+      "...................................HHH..........R...............",
+      "...................................FFF..........R...............",
+      "............HH.....................FFF..........R.....FFF.......",
+      "............H...........H...........F..........FR.....HHFF......",
+      ".....................F..HH.....................FRF...HHHHF......",
+      "....................FFF.HH.....................FRR..HHHHHHF.....",
+      "...............................................FFR...HHHHH..F...",
+      "............HH...................................R..........FFFF",
+      "...........HHHH..................................R............FF",
+      "............H....................................R.............F",
+      "HHHHF............................................R..............",
+      "HHHHHFF......................HHH....H..........................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "hill112": {
+        "x": 5875,
+        "y": 5875
+      },
+      "baron": {
+        "x": 4625,
+        "y": 6875
+      },
+      "fontaine": {
+        "x": 8125,
+        "y": 7875
+      },
+      "eterville": {
+        "x": 10125,
+        "y": 7375
+      },
+      "maltot": {
+        "x": 9125,
+        "y": 5625
+      },
+      "esquay": {
+        "x": 4625,
+        "y": 4125
+      },
+      "feuguerolles": {
+        "x": 12125,
+        "y": 4125
+      },
+      "verson": {
+        "x": 8125,
+        "y": 8875
+      },
+      "n_edge": {
+        "x": 8125,
+        "y": 11875
+      },
+      "nw_edge": {
+        "x": 125,
+        "y": 10625
+      },
+      "s_edge": {
+        "x": 5875,
+        "y": 125
+      },
+      "se_edge": {
+        "x": 13625,
+        "y": 125
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "verson",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "verson",
+        "to": "fontaine",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "fontaine",
+        "to": "eterville",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "eterville",
+        "to": "maltot",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "maltot",
+        "to": "feuguerolles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "baron",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "baron",
+        "to": "hill112",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill112",
+        "to": "maltot",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill112",
+        "to": "esquay",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "esquay",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "fontaine",
+        "to": "hill112",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "baron",
+        "to": "fontaine",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "feuguerolles",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "maltot",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 35,
+    "objectives": [
+      {
+        "id": "hill112",
+        "name": "112高地の頂",
+        "x": 5875,
+        "y": 5875,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "de"
+      },
+      {
+        "id": "eterville",
+        "name": "エテルヴィル",
+        "x": 10125,
+        "y": 7375,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "fontaine",
+        "name": "フォンテーヌ=エトゥプフール",
+        "x": 8125,
+        "y": 7875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "maltot",
+        "name": "マルト",
+        "x": 9125,
+        "y": 5625,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "baron",
+        "name": "バロン=シュル=オドン",
+        "x": 4625,
+        "y": 6875,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "br"
+      }
+    ],
+    "victory": {
+      "br": {
+        "conditions": [
+          {
+            "id": "hold:hill112",
+            "type": "hold",
+            "objective": "hill112",
+            "points": 3
+          },
+          {
+            "id": "hold:eterville",
+            "type": "hold",
+            "objective": "eterville",
+            "points": 1
+          },
+          {
+            "id": "hold:fontaine",
+            "type": "hold",
+            "objective": "fontaine",
+            "points": 1
+          },
+          {
+            "id": "hold:maltot",
+            "type": "hold",
+            "objective": "maltot",
+            "points": 2
+          },
+          {
+            "id": "hold:baron",
+            "type": "hold",
+            "objective": "baron",
+            "points": 1
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.35,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:hill112",
+            "hold:maltot"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:hill112"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:hill112",
+            "type": "hold",
+            "objective": "hill112",
+            "points": 3
+          },
+          {
+            "id": "hold:eterville",
+            "type": "hold",
+            "objective": "eterville",
+            "points": 1
+          },
+          {
+            "id": "hold:fontaine",
+            "type": "hold",
+            "objective": "fontaine",
+            "points": 1
+          },
+          {
+            "id": "hold:maltot",
+            "type": "hold",
+            "objective": "maltot",
+            "points": 2
+          },
+          {
+            "id": "hold:baron",
+            "type": "hold",
+            "objective": "baron",
+            "points": 1
+          },
+          {
+            "id": "br-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:hill112",
+            "hold:maltot",
+            "hold:eterville"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:hill112"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "br": 10,
+      "de": 9
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.04,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 18,
+      "hours": 7,
+      "everyTurns": 18
+    },
+    "reinforcements": [
+      {
+        "id": "de-9ss-19",
+        "side": "de",
+        "toe": "de-pzgr-bn-1944",
+        "x": 5875,
+        "y": 125,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 7,
+        "name": "第19SS装甲擲弾兵連隊の大隊(第9SS装甲師団)"
+      },
+      {
+        "id": "de-9ss-20",
+        "side": "de",
+        "toe": "de-pzgr-bn-1944",
+        "x": 13625,
+        "y": 125,
+        "facing": 330,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 10,
+        "name": "第20SS装甲擲弾兵連隊の大隊(第9SS装甲師団)"
+      },
+      {
+        "id": "de-9ss-pz",
+        "side": "de",
+        "toe": "de-pz4-abt-1944",
+        "x": 5875,
+        "y": 125,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 12,
+        "name": "第9SS戦車連隊の大隊(第9SS装甲師団)"
+      },
+      {
+        "id": "de-102-2",
+        "side": "de",
+        "toe": "de-tiger-abt-1943",
+        "x": 5875,
+        "y": 125,
+        "facing": 0,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.5,
+        "turn": 19,
+        "name": "第102SS重戦車大隊の第2中隊(11日の朝の反撃)"
+      },
+      {
+        "id": "br-46-a",
+        "side": "br",
+        "toe": "uk-inf-bn-1944",
+        "x": 8125,
+        "y": 11875,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "turn": 20,
+        "name": "第46(ハイランド)旅団の大隊(第15師団から)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "br-2taf",
+        "side": "br",
+        "name": "第2戦術空軍(第83群)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 60000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "typhoon",
+            "name": "タイフーン",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 72
+          },
+          {
+            "id": "spitfire",
+            "name": "スピットファイア",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 72
+          },
+          {
+            "id": "recce",
+            "name": "写真偵察",
+            "toe": "gen_air_recon",
+            "base": "b1",
+            "aircraft": 12
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。仮置き"
+      },
+      {
+        "id": "de-lf3",
+        "side": "de",
+        "name": "第3航空艦隊(第2戦闘機軍団)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jg",
+            "name": "戦闘機(Fw 190・Bf 109)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 40
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "連合の制空のため昼はほとんど飛べなかった。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "br-4soml",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 5375,
+      "y": 7375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第4サマセット軽歩兵大隊(第129旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-4wilts",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 6375,
+      "y": 7375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第4ウィルトシャー大隊(第129旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-5wilts",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 5875,
+      "y": 8125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第5ウィルトシャー大隊(第129旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-5dorset",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 9125,
+      "y": 8875,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第5ドーセット大隊(第130旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-4dorset",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 9875,
+      "y": 8875,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第4ドーセット大隊(第130旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-7hamps",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 8375,
+      "y": 9375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第7ハンプシャー大隊(第130旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-7soml",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 6375,
+      "y": 9375,
+      "facing": 180,
+      "formation": "column",
+      "name": "第7サマセット軽歩兵大隊(第214旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-1worcs",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 7375,
+      "y": 9625,
+      "facing": 180,
+      "formation": "column",
+      "name": "第1ウスターシャー大隊(第214旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-5dcli",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 5375,
+      "y": 9875,
+      "facing": 180,
+      "formation": "column",
+      "name": "第5コーンウォール公軽歩兵大隊(第214旅団)",
+      "training": "regular"
+    },
+    {
+      "id": "br-7rtr",
+      "side": "br",
+      "toe": "uk-churchill-regt-1944",
+      "x": 6875,
+      "y": 8125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第7王立戦車連隊(第31戦車旅団。チャーチル)",
+      "training": "regular"
+    },
+    {
+      "id": "br-9rtr",
+      "side": "br",
+      "toe": "uk-churchill-regt-1944",
+      "x": 9625,
+      "y": 8625,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第9王立戦車連隊(第31戦車旅団。チャーチル)",
+      "training": "regular"
+    },
+    {
+      "id": "br-44rtr",
+      "side": "br",
+      "toe": "uk-armd-regt-sherman-1944",
+      "x": 4375,
+      "y": 9375,
+      "facing": 180,
+      "formation": "column",
+      "name": "第44王立戦車連隊(第4機甲旅団。シャーマン)",
+      "training": "veteran"
+    },
+    {
+      "id": "br-94fd",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 6875,
+      "y": 10125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第94野砲連隊(第43師団砲兵)"
+    },
+    {
+      "id": "br-112fd",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 8625,
+      "y": 10375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第112野砲連隊(第43師団砲兵)"
+    },
+    {
+      "id": "br-179fd",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 5125,
+      "y": 10375,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第179野砲連隊(第43師団砲兵)"
+    },
+    {
+      "id": "br-agra",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 7625,
+      "y": 10875,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第8軍団の砲兵群(中砲を25ポンド砲で代える)"
+    },
+    {
+      "id": "br-59atk",
+      "side": "br",
+      "toe": "uk-atk-regt-1944",
+      "x": 7375,
+      "y": 9125,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第59対戦車連隊(第43師団)"
+    },
+    {
+      "id": "de-21-1",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 5375,
+      "y": 6125,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第21SS装甲擲弾兵連隊の第1大隊(112高地)",
+      "training": "regular",
+      "entrenchment": 2
+    },
+    {
+      "id": "de-21-2",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 6875,
+      "y": 6625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第21SS装甲擲弾兵連隊の第2大隊(高地の東の斜面)",
+      "training": "regular",
+      "entrenchment": 2
+    },
+    {
+      "id": "de-21-3",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 4875,
+      "y": 4625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第21SS装甲擲弾兵連隊の第3大隊(エスケ)",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "de-22-1",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 9875,
+      "y": 7375,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第22SS装甲擲弾兵連隊の第1大隊(エテルヴィル)",
+      "training": "regular",
+      "entrenchment": 2,
+      "strength": 0.7
+    },
+    {
+      "id": "de-22-2",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 8875,
+      "y": 5625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第22SS装甲擲弾兵連隊の第2大隊(マルト)",
+      "training": "regular",
+      "entrenchment": 2
+    },
+    {
+      "id": "de-22-3",
+      "side": "de",
+      "toe": "de-pzgr-bn-1944",
+      "x": 7875,
+      "y": 7625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第22SS装甲擲弾兵連隊の第3大隊(フォンテーヌ)",
+      "training": "regular",
+      "entrenchment": 1,
+      "strength": 0.6
+    },
+    {
+      "id": "de-10pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 6875,
+      "y": 4625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第10SS戦車連隊の第2大隊(IV号)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "de-102",
+      "side": "de",
+      "toe": "de-tiger-abt-1943",
+      "x": 5875,
+      "y": 3875,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第102SS重戦車大隊(ティーガー)",
+      "training": "veteran"
+    },
+    {
+      "id": "de-10art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 7625,
+      "y": 2625,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第10SS砲兵連隊"
+    },
+    {
+      "id": "de-werfer",
+      "side": "de",
+      "toe": "de-werfer-regt-1943",
+      "x": 9125,
+      "y": 2375,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第8ネーベルヴェルファー旅団の連隊"
+    },
+    {
+      "id": "de-10pzjg",
+      "side": "de",
+      "toe": "de-pak-abt-1944",
+      "x": 8375,
+      "y": 4375,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第10SS戦車駆逐大隊",
+      "training": "regular"
+    },
+    {
+      "id": "br-94fd-div-eng",
+      "side": "br",
+      "toe": "uk-re-fd-coys-1944",
+      "x": 6875.0,
+      "y": 11375.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第43師団 師団工兵"
+    },
+    {
+      "id": "br-94fd-div-rec",
+      "side": "br",
+      "toe": "uk-recce-regt-1944",
+      "x": 5875.0,
+      "y": 11375.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第43師団 偵察連隊"
+    },
+    {
+      "id": "br-94fd-div-aa",
+      "side": "br",
+      "toe": "uk-laa-regt-1944",
+      "x": 7875.0,
+      "y": 11625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第43師団 軽対空砲連隊"
+    },
+    {
+      "id": "de-10ss-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 7625.0,
+      "y": 4125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第10SS装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-10ss-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 8625.0,
+      "y": 4125.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第10SS装甲師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-10ss-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 6625.0,
+      "y": 3875.0,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第10SS装甲師団 混成高射砲大隊"
+    },
+    {
+      "id": "br-corps-haa-1",
+      "side": "br",
+      "toe": "uk-haa-regt-1941",
+      "x": 6625.0,
+      "y": 11625.0,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "軍団の重対空砲連隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 7375.0,
+      "y": 2625.0,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "br-odon",
+      "side": "br",
+      "nodeId": "n_edge",
+      "ammoT": 700,
+      "fuelT": 200,
+      "ammoPerDayT": 300,
+      "fuelPerDayT": 80
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "nodeId": "s_edge",
+      "ammoT": 350,
+      "fuelT": 90,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 30
+    }
+  ],
+  "formations": {
+    "br-8c": {
+      "name": "第8軍団(オコナー)",
+      "side": "br",
+      "units": [
+        "br-agra"
+      ]
+    },
+    "br-43": {
+      "name": "第43(ウェセックス)歩兵師団(トーマス)",
+      "side": "br",
+      "parent": "br-8c",
+      "units": [
+        "br-94fd",
+        "br-112fd",
+        "br-179fd",
+        "br-59atk",
+        "br-94fd-div-eng",
+        "br-94fd-div-rec",
+        "br-94fd-div-aa"
+      ]
+    },
+    "br-129": {
+      "name": "第129歩兵旅団",
+      "side": "br",
+      "parent": "br-43",
+      "units": [
+        "br-4soml",
+        "br-4wilts",
+        "br-5wilts"
+      ]
+    },
+    "br-130": {
+      "name": "第130歩兵旅団",
+      "side": "br",
+      "parent": "br-43",
+      "units": [
+        "br-5dorset",
+        "br-4dorset",
+        "br-7hamps"
+      ]
+    },
+    "br-214": {
+      "name": "第214歩兵旅団",
+      "side": "br",
+      "parent": "br-43",
+      "units": [
+        "br-7soml",
+        "br-1worcs",
+        "br-5dcli"
+      ]
+    },
+    "br-31tb": {
+      "name": "第31戦車旅団",
+      "side": "br",
+      "parent": "br-8c",
+      "units": [
+        "br-7rtr",
+        "br-9rtr"
+      ]
+    },
+    "br-4ab": {
+      "name": "第4機甲旅団",
+      "side": "br",
+      "parent": "br-8c",
+      "units": [
+        "br-44rtr"
+      ]
+    },
+    "br-46": {
+      "name": "第46(ハイランド)旅団",
+      "side": "br",
+      "parent": "br-8c",
+      "units": [
+        "br-46-a"
+      ]
+    },
+    "de-2sspk": {
+      "name": "第2SS装甲軍団(ビットリヒ)",
+      "side": "de",
+      "units": [
+        "de-102",
+        "de-102-2",
+        "de-werfer",
+        "de-corps-haa-1"
+      ]
+    },
+    "de-10ss": {
+      "name": "第10SS装甲師団「フルンツベルク」(ハルメル)",
+      "side": "de",
+      "parent": "de-2sspk",
+      "units": [
+        "de-10pz",
+        "de-10art",
+        "de-10pzjg",
+        "de-10ss-div-eng",
+        "de-10ss-div-rec",
+        "de-10ss-div-aa"
+      ]
+    },
+    "de-21": {
+      "name": "第21SS装甲擲弾兵連隊",
+      "side": "de",
+      "parent": "de-10ss",
+      "units": [
+        "de-21-1",
+        "de-21-2",
+        "de-21-3"
+      ]
+    },
+    "de-22": {
+      "name": "第22SS装甲擲弾兵連隊",
+      "side": "de",
+      "parent": "de-10ss",
+      "units": [
+        "de-22-1",
+        "de-22-2",
+        "de-22-3"
+      ]
+    },
+    "de-9ss": {
+      "name": "第9SS装甲師団「ホーエンシュタウフェン」",
+      "side": "de",
+      "parent": "de-2sspk",
+      "units": [
+        "de-9ss-19",
+        "de-9ss-20",
+        "de-9ss-pz"
+      ]
+    }
+  },
+  "commands": [],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "第130旅団は朝のうちにエテルヴィルを取ったが、マルトは何度も持ち主が替わって独の手に残った。第129旅団は高地の北の斜面で止まり、夜に頂の森へ入った第5コーンウォール公軽歩兵大隊は11日の朝、ティーガーと第10SS装甲師団の反撃で壊滅した。第43師団の損害は約2,000人。頂は8月4日まで独の手にあった。"
+  }
+}

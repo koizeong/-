@@ -372,3 +372,20 @@ describe("2人用の中規模の作戦(ユーザー判断)", () => {
     }, 60000);
   }
 });
+
+// 1人用の作戦(ユーザー判断 2026-12:1人用・2人用・4人用を6つずつ)。指揮区分は陣営まるごと1つで、陸の地図は2人用より狭い
+const SOLO: string[] = ["hill112-1944-07-10", "kapyong-1951-04-23"];
+
+describe("1人用の作戦(ユーザー判断)", () => {
+  const bastogne = data.scenarios.get("bastogne-1944-12")!;
+  const area = (d: typeof bastogne.def) => d.map.rows.length * [...d.map.rows[0]!].length * d.map.cellSizeM ** 2;
+  for (const id of SOLO) {
+    const sc = data.scenarios.get(id)!;
+    it(`${id}:両軍とも指揮区分は1つで、地図はバストーニュより狭く、部隊は12以上`, () => {
+      expect(sc, id).toBeDefined();
+      for (const side of sc.def.sides.map((x) => x.id)) expect(sideCommands(sc.def, side)).toHaveLength(1);
+      expect(area(sc.def) / area(bastogne.def)).toBeLessThan(1);
+      expect([...sc.def.units, ...sc.def.rules.reinforcements, ...sc.def.rules.airborne].length).toBeGreaterThanOrEqual(12);
+    });
+  }
+});
