@@ -1,0 +1,999 @@
+{
+  "id": "meiktila-1945-03-18",
+  "name": "メイクテーラの飛行場の争奪 1945年3月18〜19日(2人用 v0・概略図)",
+  "description": "英第14軍がビルマの日本軍の補給の要メイクテーラを奪った後の反攻。日本軍の第18師団と第49師団が町を囲み、空輸の命綱の飛行場を狙う。第17インド師団は町と飛行場を守り、シャーマンの戦車旅団で囲みを叩けるか。32×28kmの乾いた平野。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。町・湖・飛行場の位置は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/meiktila-1945-03.md。作り直しは tools/scenarios/build_meiktila_1945_03_18.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "uk",
+      "jp",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "uk",
+      "jp",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "br",
+      "name": "英連邦軍",
+      "nation": "uk"
+    },
+    {
+      "id": "jp",
+      "name": "日本軍",
+      "nation": "jp"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1945-03-18"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "R": "river",
+      "H": "hill",
+      "W": "large_river"
+    },
+    "rows": [
+      "FFFFFFF..............F................FF..FFFFFF......HFF.....................FF",
+      "..FF...........FF.............H.......F....FFFFF...........FF...................",
+      "..FF...........FF............................FFF..FFF....FFFFF..................",
+      "..FFF..........F...................HH.........FF.FFFF...HHHFFFF.......F.........",
+      "..FFFF........FFF.............F....HH........HF..FFFF....FFFFFF.................",
+      "...FFFF.......FFFF............F....HH.........F..FFFF.....FFFFF.........FFF.....",
+      "...............FF........FFF..F...............FFFFFFF...................FFFF....",
+      "................F........FFFFFFFF...........FFFFFFFF..............FFFF.FFFFFF...",
+      "................F......FFFFFFFFFF...........FFFFFFF...............FFFFFFFFFFF...",
+      "................F...FF.FFF.FFFHHF...........FFFFFFH..............FFFFFFFFFFF....",
+      "...............F......FFFF..................FFFFFFF...............FF.FFFFFFF....",
+      "..............F.......F.....................FFFFF...............................",
+      "..............................................F.................................",
+      ".................................................HHH............................",
+      ".................................................HHH............................",
+      "......................................F...........H.....FF......................",
+      "................F.......................................FFF.....................",
+      "............F..FFF..F...FFFF......FF.....................FF.....................",
+      ".........F.FFFFFFF..F.FFFFFF.....FFFF...........FFFFF....FFFFFF.......F.........",
+      ".........FFF.FFF......FFFFFF.....FFF............FFFFFF...FFFFFFF....FFF.........",
+      ".........FFFFFFF......FFFFFF.....FFF............FFFFFF....FFFFFFF...F...........",
+      "............FF.........FFFF....WWWWW............................................",
+      "...............................WWWWWW...........................................",
+      "...............................WWWWWW................................HHHHH......",
+      "...............................WWWWWWW................................HHHHH.....",
+      "...............................WWWWWWW................................HHHHHH....",
+      "................................WWWWWWW..................................HHH....",
+      "................................WWWWWWW...................................HH....",
+      ".................................WWWWWWW...................................HH...",
+      "................................FWWWWWWW................F..................HH...",
+      "...................FF.............WWWWWW...................................HH...",
+      "........F..........FFF............WWWWWW..................................HHH...",
+      "........FF.........FFF............WWWWWW.FF...............................HH....",
+      "F......FFF.........FFFF..........FFWWTTTTTFFF.............................H.....",
+      "FFFF.FFFFFFF........FF.......T....FWWTTTTTHFF...................HHH.......H...HH",
+      "FFFF.FFFFFF........................FFTTTTTH..FF.................HHH..........HHH",
+      "FFF................FFF.............WWTTTTT......................H.............HH",
+      "....H..............FFF............WWWTTTTTFFF...................H...............",
+      ".......HH..........FFFFFF........WWWWWWW...............F........H..........FF...",
+      "..H....HHH.........FFFFFF.......WWWWWWWW...............F.........HH.......FFF...",
+      "......HHHH.........FFFFF.......WWWWWWWWW..................................FFF...",
+      "....................FFF........WWWWWWWW.........................................",
+      "...................FFF.........WWWWWWW......................F...................",
+      "..............FFH..FFF........WWWWWWWF..T.F.......H........FFF..................",
+      "..............FHHFFFF.........WWWWWWWFF..........HHH.......FFFF.................",
+      "..............HHHFFFF.........WWWWWW.FF..........HHH..H....FFFF.................",
+      "..............HHHFF...........WWWWWW.FF...F......HHH........FFF.................",
+      "..............HHH.............WWWWW....FFFF.HHH...H...........FFFFF..HH.........",
+      "H.............HH..............WWWWWHH..FFFF.HHHHHHH...........FFFFFF.HH.........",
+      "HHH...........HH..................HHH..FFF...HHHHHHH....H.....FFFFF..HHH........",
+      "HHH...........HH..................HHH..FFF...H.HHHH............FFFFF............",
+      "H............HHHH.................HHH..FF...H...................................",
+      "..............HHH..................H............................................",
+      "....F..........HH....HH..........................HH....................FF.......",
+      "...............HH...HHHHHF......................HHH.......................F.....",
+      "......F.............H..FFH.........HH...H.......H.FF............H........FFFF...",
+      "........................FFF.........H...H.........F......................FFFF...",
+      ".........................FF...........HHH.......FFF.......................FFF...",
+      "..............HH.........FF............HHH......FFFFF.....................HHFF..",
+      "....HHH.......HHH........FF............HHHH.....FF.FF.....FFF...........HHHHFFF.",
+      "......H.......HHH.......FFFF....................FFFF........F............HHFFFF.",
+      "..............HHH......FFFFFF...............FFF...F........................FFF..",
+      ".....FF...............FFFFFFFF..............FFF.................................",
+      "...FFFFF..HHH........FFFFF.FFF.............FFFF.................................",
+      "..FFFFF...HHH......FFFFFFFFFFFFFFF..F.......FFF.................................",
+      ".FFFFF.....HH......FFFFF.FFFFFFFFFFFFF.......FF.................................",
+      "..F.................F......FFF.FFFFFFF.........................................F",
+      ".......HH...........H.......F.....FFFF........................................FF",
+      ".....HHHHHHH.....................FFFF........................................FFF",
+      ".....HHHHHHHHH.HH................FFHH..................FF.................F..FFF"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "town": {
+        "x": 15800,
+        "y": 13800
+      },
+      "airfield": {
+        "x": 19800,
+        "y": 14600
+      },
+      "north": {
+        "x": 17400,
+        "y": 16600
+      },
+      "south": {
+        "x": 16200,
+        "y": 10600
+      },
+      "west": {
+        "x": 11800,
+        "y": 14200
+      },
+      "thazi": {
+        "x": 26600,
+        "y": 13000
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 13800
+      },
+      "e_edge": {
+        "x": 31800,
+        "y": 13000
+      },
+      "n_edge": {
+        "x": 13800,
+        "y": 27800
+      },
+      "s_edge": {
+        "x": 15800,
+        "y": 200
+      },
+      "ne_edge": {
+        "x": 31800,
+        "y": 26200
+      },
+      "se_edge": {
+        "x": 29000,
+        "y": 200
+      }
+    },
+    "edges": [
+      {
+        "from": "w_edge",
+        "to": "west",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "west",
+        "to": "town",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "town",
+        "to": "airfield",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "airfield",
+        "to": "thazi",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "thazi",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "town",
+        "to": "north",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "north",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "town",
+        "to": "south",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "south",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "airfield",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "south",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 25,
+    "objectives": [
+      {
+        "id": "town",
+        "name": "メイクテーラの町",
+        "x": 15800,
+        "y": 13800,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "br"
+      },
+      {
+        "id": "airfield",
+        "name": "飛行場",
+        "x": 19800,
+        "y": 14600,
+        "radiusM": 900,
+        "weight": 3,
+        "initialHolder": "br"
+      },
+      {
+        "id": "north",
+        "name": "北の湖のほとり",
+        "x": 17400,
+        "y": 16600,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "br"
+      },
+      {
+        "id": "south",
+        "name": "南の道の分かれ",
+        "x": 16200,
+        "y": 10600,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "br"
+      },
+      {
+        "id": "thazi",
+        "name": "タージーへの道",
+        "x": 26600,
+        "y": 13000,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "jp"
+      }
+    ],
+    "victory": {
+      "jp": {
+        "conditions": [
+          {
+            "id": "hold:town",
+            "type": "hold",
+            "objective": "town",
+            "points": 3
+          },
+          {
+            "id": "hold:airfield",
+            "type": "hold",
+            "objective": "airfield",
+            "points": 3
+          },
+          {
+            "id": "hold:north",
+            "type": "hold",
+            "objective": "north",
+            "points": 1
+          },
+          {
+            "id": "hold:south",
+            "type": "hold",
+            "objective": "south",
+            "points": 1
+          },
+          {
+            "id": "hold:thazi",
+            "type": "hold",
+            "objective": "thazi",
+            "points": 1
+          },
+          {
+            "id": "br-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:airfield",
+            "hold:town"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:airfield"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "br": {
+        "conditions": [
+          {
+            "id": "hold:town",
+            "type": "hold",
+            "objective": "town",
+            "points": 3
+          },
+          {
+            "id": "hold:airfield",
+            "type": "hold",
+            "objective": "airfield",
+            "points": 3
+          },
+          {
+            "id": "hold:north",
+            "type": "hold",
+            "objective": "north",
+            "points": 1
+          },
+          {
+            "id": "hold:south",
+            "type": "hold",
+            "objective": "south",
+            "points": 1
+          },
+          {
+            "id": "hold:thazi",
+            "type": "hold",
+            "objective": "thazi",
+            "points": 1
+          },
+          {
+            "id": "jp-loss",
+            "type": "enemyLoss",
+            "min": 0.35,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:town",
+            "hold:airfield",
+            "jp-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:town",
+            "hold:airfield"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "br": 10,
+      "jp": 10
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.02,
+      "minHoursBetweenChanges": 8,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 13,
+      "hours": 12,
+      "everyTurns": 13
+    },
+    "reinforcements": [
+      {
+        "id": "jp-214",
+        "side": "jp",
+        "toe": "jp-inf-regt-1944",
+        "x": 31800,
+        "y": 26200,
+        "facing": 225,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.4,
+        "turn": 9,
+        "name": "歩兵第214連隊(第33師団。北東から)"
+      },
+      {
+        "id": "jp-14tk",
+        "side": "jp",
+        "toe": "jp-tank-regt-1944",
+        "x": 29000,
+        "y": 200,
+        "facing": 315,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.25,
+        "turn": 15,
+        "name": "戦車第14連隊の残り"
+      },
+      {
+        "id": "br-9bde",
+        "side": "br",
+        "toe": "uk-inf-bn-1944",
+        "x": 200,
+        "y": 13800,
+        "facing": 90,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.8,
+        "turn": 16,
+        "name": "第9インド旅団の大隊(第5インド師団。空輸で着いた)"
+      },
+      {
+        "id": "br-art-c",
+        "side": "br",
+        "toe": "uk-field-regt-25pdr",
+        "x": 200,
+        "y": 13800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.5,
+        "turn": 16,
+        "name": "空輸の砲兵(TODO(要裏取り))"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "br-221g",
+        "side": "br",
+        "name": "第221航空群(近接航空支援)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "ハリケーン・サンダーボルトの戦闘爆撃機",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 36
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "br-48-a",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 17400,
+      "y": 16600,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第48インド旅団の大隊(町の北)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-48-b",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 17400,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第48インド旅団の大隊(町の東)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-48-c",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 15800,
+      "y": 13800,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第48インド旅団の大隊(予備)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-63-a",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 16200,
+      "y": 10600,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第63インド旅団の大隊(町の南)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-63-b",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 11800,
+      "y": 14200,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第63インド旅団の大隊(町の西)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-63-c",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 15800,
+      "y": 13000,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第63インド旅団の大隊(予備)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "br-99-a",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 19800,
+      "y": 15400,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "第99インド旅団の大隊(飛行場の北)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 2
+    },
+    {
+      "id": "br-99-b",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 19800,
+      "y": 13800,
+      "facing": 135,
+      "formation": "deployed",
+      "name": "第99インド旅団の大隊(飛行場の南)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 2
+    },
+    {
+      "id": "br-99-c",
+      "side": "br",
+      "toe": "uk-inf-bn-1944",
+      "x": 21400,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第99インド旅団の大隊(飛行場の東)",
+      "training": "veteran",
+      "strength": 0.8,
+      "entrenchment": 2
+    },
+    {
+      "id": "br-probyn",
+      "side": "br",
+      "toe": "uk-armd-regt-sherman-1944",
+      "x": 17000,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "プロビンズ・ホース(第255インド戦車旅団。シャーマン)",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "br-deccan",
+      "side": "br",
+      "toe": "uk-armd-regt-sherman-1944",
+      "x": 16600,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "ロイヤル・デカン・ホース(第255インド戦車旅団。シャーマン)",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "br-16cav",
+      "side": "br",
+      "toe": "uk-ac-regt-1944",
+      "x": 17400,
+      "y": 13000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第16軽騎兵(装甲車)",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "br-art-a",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 15000,
+      "y": 13800,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "師団砲兵の野砲連隊(25ポンド砲)",
+      "training": "veteran",
+      "strength": 0.8
+    },
+    {
+      "id": "br-art-b",
+      "side": "br",
+      "toe": "uk-field-regt-25pdr",
+      "x": 16200,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "師団砲兵の野砲連隊(25ポンド砲)",
+      "training": "veteran",
+      "strength": 0.8
+    },
+    {
+      "id": "jp-55",
+      "side": "jp",
+      "toe": "jp-inf-regt-1944",
+      "x": 20200,
+      "y": 20600,
+      "facing": 200,
+      "formation": "column",
+      "name": "歩兵第55連隊(第18師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "jp-56",
+      "side": "jp",
+      "toe": "jp-inf-regt-1944",
+      "x": 25400,
+      "y": 18600,
+      "facing": 230,
+      "formation": "column",
+      "name": "歩兵第56連隊(第18師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "jp-114",
+      "side": "jp",
+      "toe": "jp-inf-regt-1944",
+      "x": 15000,
+      "y": 21800,
+      "facing": 180,
+      "formation": "column",
+      "name": "歩兵第114連隊(第18師団)",
+      "training": "veteran",
+      "strength": 0.4
+    },
+    {
+      "id": "jp-106",
+      "side": "jp",
+      "toe": "jp-inf-regt-1944",
+      "x": 23400,
+      "y": 7400,
+      "facing": 330,
+      "formation": "column",
+      "name": "歩兵第106連隊(第49師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "jp-168",
+      "side": "jp",
+      "toe": "jp-inf-regt-1944",
+      "x": 18200,
+      "y": 6200,
+      "facing": 0,
+      "formation": "column",
+      "name": "歩兵第168連隊(第49師団)",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "jp-153",
+      "side": "jp",
+      "toe": "jp-inf-regt-1944",
+      "x": 26600,
+      "y": 9400,
+      "facing": 300,
+      "formation": "column",
+      "name": "歩兵第153連隊(第49師団)",
+      "training": "veteran",
+      "strength": 0.4
+    },
+    {
+      "id": "jp-18art",
+      "side": "jp",
+      "toe": "jp-mtn-art-bn-1941",
+      "x": 22600,
+      "y": 20200,
+      "facing": 210,
+      "formation": "deployed",
+      "name": "山砲兵第18連隊の大隊",
+      "training": "veteran",
+      "strength": 0.7
+    },
+    {
+      "id": "jp-49art",
+      "side": "jp",
+      "toe": "jp-field-art-bn-1941",
+      "x": 25000,
+      "y": 7400,
+      "facing": 320,
+      "formation": "deployed",
+      "name": "野砲兵第49連隊の大隊",
+      "training": "regular",
+      "strength": 0.7
+    },
+    {
+      "id": "jp-heavy",
+      "side": "jp",
+      "toe": "jp-how-bn-150",
+      "x": 27400,
+      "y": 16600,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "軍の重砲(15cm 榴弾砲。飛行場を撃つ)",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "jp-at",
+      "side": "jp",
+      "toe": "jp-at-bn-1944",
+      "x": 25000,
+      "y": 16200,
+      "facing": 240,
+      "formation": "deployed",
+      "name": "独立速射砲大隊",
+      "training": "regular",
+      "strength": 0.6
+    },
+    {
+      "id": "jp-eng",
+      "side": "jp",
+      "toe": "jp-eng-bn-1944",
+      "x": 24200,
+      "y": 19000,
+      "facing": 220,
+      "formation": "column",
+      "name": "工兵第12連隊の一部(第18師団)",
+      "training": "regular",
+      "strength": 0.6
+    }
+  ],
+  "depots": [
+    {
+      "id": "br-town",
+      "side": "br",
+      "nodeId": "town",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 30
+    },
+    {
+      "id": "jp-east",
+      "side": "jp",
+      "nodeId": "e_edge",
+      "ammoT": 150,
+      "fuelT": 20,
+      "ammoPerDayT": 50,
+      "fuelPerDayT": 5
+    },
+    {
+      "id": "jp-north",
+      "side": "jp",
+      "nodeId": "ne_edge",
+      "ammoT": 100,
+      "fuelT": 10,
+      "ammoPerDayT": 30,
+      "fuelPerDayT": 5
+    }
+  ],
+  "formations": {
+    "br-4c": {
+      "name": "第4軍団(メサーヴィ)",
+      "side": "br",
+      "units": []
+    },
+    "br-17": {
+      "name": "第17インド師団(カウアン)",
+      "side": "br",
+      "parent": "br-4c",
+      "units": []
+    },
+    "br-48-f": {
+      "name": "第48インド旅団",
+      "side": "br",
+      "parent": "br-17",
+      "units": [
+        "br-48-a",
+        "br-48-b",
+        "br-48-c"
+      ]
+    },
+    "br-63-f": {
+      "name": "第63インド旅団",
+      "side": "br",
+      "parent": "br-17",
+      "units": [
+        "br-63-a",
+        "br-63-b",
+        "br-63-c"
+      ]
+    },
+    "br-99-f": {
+      "name": "第99インド旅団",
+      "side": "br",
+      "parent": "br-17",
+      "units": [
+        "br-99-a",
+        "br-99-b",
+        "br-99-c"
+      ]
+    },
+    "br-art-f": {
+      "name": "第17インド師団の砲兵",
+      "side": "br",
+      "parent": "br-17",
+      "units": [
+        "br-art-a",
+        "br-art-b",
+        "br-art-c"
+      ]
+    },
+    "br-255-f": {
+      "name": "第255インド戦車旅団",
+      "side": "br",
+      "parent": "br-4c",
+      "units": [
+        "br-probyn",
+        "br-deccan",
+        "br-16cav"
+      ]
+    },
+    "br-9-f": {
+      "name": "第9インド旅団(空輸)",
+      "side": "br",
+      "parent": "br-4c",
+      "units": [
+        "br-9bde"
+      ]
+    },
+    "jp-33a": {
+      "name": "第33軍(本多)",
+      "side": "jp",
+      "units": []
+    },
+    "jp-18-f": {
+      "name": "第18師団",
+      "side": "jp",
+      "parent": "jp-33a",
+      "units": [
+        "jp-55",
+        "jp-56",
+        "jp-114",
+        "jp-18art",
+        "jp-eng"
+      ]
+    },
+    "jp-49-f": {
+      "name": "第49師団",
+      "side": "jp",
+      "parent": "jp-33a",
+      "units": [
+        "jp-106",
+        "jp-168",
+        "jp-153",
+        "jp-49art",
+        "jp-14tk"
+      ]
+    },
+    "jp-army-f": {
+      "name": "軍の直轄",
+      "side": "jp",
+      "parent": "jp-33a",
+      "units": [
+        "jp-heavy",
+        "jp-at"
+      ]
+    },
+    "jp-33-f": {
+      "name": "第33師団の連隊",
+      "side": "jp",
+      "parent": "jp-33a",
+      "units": [
+        "jp-214"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "br-town",
+      "side": "br",
+      "name": "町の守り(第48・第63インド旅団と師団砲兵)",
+      "formations": [
+        "br-48-f",
+        "br-63-f",
+        "br-art-f"
+      ]
+    },
+    {
+      "id": "br-strike",
+      "side": "br",
+      "name": "飛行場と打撃部隊(第99インド旅団・第255インド戦車旅団)",
+      "formations": [
+        "br-99-f",
+        "br-255-f",
+        "br-9-f"
+      ]
+    },
+    {
+      "id": "jp-18d",
+      "side": "jp",
+      "name": "第18師団と軍の砲兵",
+      "formations": [
+        "jp-18-f",
+        "jp-army-f"
+      ]
+    },
+    {
+      "id": "jp-49d",
+      "side": "jp",
+      "name": "第49師団と第33師団の連隊",
+      "formations": [
+        "jp-49-f",
+        "jp-33-f"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "br",
+    "level": "decisive",
+    "summary": "18日、飛行場は日本軍の砲と歩兵に脅かされて使えなくなったが、第17インド師団は町を守り抜き、戦車と歩兵を町の外へ出して日本軍を叩き続けた。3月28日ごろ日本軍は囲みを解いて退き、イラワジ会戦の負けが決まった。"
+  }
+}

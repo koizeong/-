@@ -1,0 +1,875 @@
+{
+  "id": "unsan-1950-11-01",
+  "name": "雲山の戦い 1950年11月1〜2日(2人用 v0・概略図)",
+  "description": "鴨緑江を目指した国連軍の西の先頭。雲山のまわりの韓国第1師団と米第8騎兵連隊を、夕暮れから志願軍第39軍が囲む。夜の山から攻め寄せる志願軍は町の南の道を断てるか。国連軍は道を守って南へ抜けられるか。夜は1時間ごとの暗い時間。32×28kmの山地。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。雲山の位置・川・道は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/unsan-1950-11.md。作り直しは tools/scenarios/build_unsan_1950_11_01.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "su",
+      "korea-north",
+      "korea-south",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "su",
+      "korea-north",
+      "korea-south",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "un",
+      "name": "国連軍",
+      "nation": "us"
+    },
+    {
+      "id": "cn",
+      "name": "中国人民志願軍",
+      "nation": "cn"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 15,
+    "startDate": "1950-11-01"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "P": "plain",
+      "F": "forest",
+      "R": "river",
+      "T": "town"
+    },
+    "rows": [
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPTTTTTPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPTTTTTPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPTTTTTPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPTTTTTPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPTTTTTPHHHHHHHHHHHHHHHHHHHHHHHHPPPPPHHHHHHH",
+      "HHHHHHHPPPPPPPPPPPPHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHPPPPPPRRRPHHHHHHH",
+      "HHHHHHHPRRRRRRRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPPRRRRRPPPPHHHHHHH",
+      "HHHHHHHPPPPPPPPPPRRRRRRRRRRRRRRRRRPPPPPPPPPPPPPPPPPRRRRRRRRRRRRRPPPPPPHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPRRRRRRRRRRRRRRRRRRPPPPPPPPPPPPPHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPTTTPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPTTTPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPTTTPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "unsan": {
+        "x": 16200,
+        "y": 15800
+      },
+      "ford": {
+        "x": 16600,
+        "y": 13400
+      },
+      "roadblock": {
+        "x": 15000,
+        "y": 11400
+      },
+      "yongsan": {
+        "x": 13400,
+        "y": 5000
+      },
+      "north": {
+        "x": 14600,
+        "y": 19400
+      },
+      "east": {
+        "x": 20200,
+        "y": 17400
+      },
+      "bugle": {
+        "x": 18600,
+        "y": 8600
+      },
+      "n_edge": {
+        "x": 14600,
+        "y": 27800
+      },
+      "s_edge": {
+        "x": 13400,
+        "y": 200
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 17800
+      },
+      "e_edge": {
+        "x": 31800,
+        "y": 17400
+      },
+      "se_edge": {
+        "x": 31800,
+        "y": 5800
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "north",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "north",
+        "to": "unsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "unsan",
+        "to": "ford",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ford",
+        "to": "roadblock",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "roadblock",
+        "to": "yongsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yongsan",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "w_edge",
+        "to": "unsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "e_edge",
+        "to": "east",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "east",
+        "to": "unsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "roadblock",
+        "to": "bugle",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bugle",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 30,
+    "objectives": [
+      {
+        "id": "unsan",
+        "name": "雲山の町",
+        "x": 16200,
+        "y": 15800,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "ford",
+        "name": "南面川の渡り",
+        "x": 16600,
+        "y": 13400,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "un"
+      },
+      {
+        "id": "roadblock",
+        "name": "町の南の道の分かれ",
+        "x": 15000,
+        "y": 11400,
+        "radiusM": 500,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "yongsan",
+        "name": "龍山洞",
+        "x": 13400,
+        "y": 5000,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "un"
+      },
+      {
+        "id": "east",
+        "name": "東の高地",
+        "x": 20200,
+        "y": 17400,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "un"
+      }
+    ],
+    "victory": {
+      "cn": {
+        "conditions": [
+          {
+            "id": "hold:unsan",
+            "type": "hold",
+            "objective": "unsan",
+            "points": 2
+          },
+          {
+            "id": "hold:ford",
+            "type": "hold",
+            "objective": "ford",
+            "points": 1
+          },
+          {
+            "id": "hold:roadblock",
+            "type": "hold",
+            "objective": "roadblock",
+            "points": 2
+          },
+          {
+            "id": "hold:yongsan",
+            "type": "hold",
+            "objective": "yongsan",
+            "points": 2
+          },
+          {
+            "id": "hold:east",
+            "type": "hold",
+            "objective": "east",
+            "points": 1
+          },
+          {
+            "id": "un-loss",
+            "type": "enemyLoss",
+            "min": 0.35,
+            "points": 3
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "hold:unsan",
+            "un-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": []
+        },
+        "urgency": 1.0
+      },
+      "un": {
+        "conditions": [
+          {
+            "id": "hold:unsan",
+            "type": "hold",
+            "objective": "unsan",
+            "points": 2
+          },
+          {
+            "id": "hold:ford",
+            "type": "hold",
+            "objective": "ford",
+            "points": 1
+          },
+          {
+            "id": "hold:roadblock",
+            "type": "hold",
+            "objective": "roadblock",
+            "points": 2
+          },
+          {
+            "id": "hold:yongsan",
+            "type": "hold",
+            "objective": "yongsan",
+            "points": 2
+          },
+          {
+            "id": "hold:east",
+            "type": "hold",
+            "objective": "east",
+            "points": 1
+          },
+          {
+            "id": "cn-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          },
+          {
+            "id": "un-intact",
+            "type": "ownLoss",
+            "max": 0.35,
+            "points": 1
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:unsan",
+            "hold:roadblock",
+            "hold:yongsan",
+            "un-intact"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:roadblock",
+            "hold:yongsan",
+            "un-intact"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "un": 10,
+      "cn": 10
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "reinforcements": [
+      {
+        "id": "un-5cav-1",
+        "side": "un",
+        "toe": "us-inf-bn-1950",
+        "x": 31800,
+        "y": 5800,
+        "facing": 300,
+        "formation": "column",
+        "training": "regular",
+        "turn": 17,
+        "name": "第5騎兵連隊 第1大隊(救援)"
+      },
+      {
+        "id": "un-5cav-2",
+        "side": "un",
+        "toe": "us-inf-bn-1950",
+        "x": 13400,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "turn": 19,
+        "name": "第5騎兵連隊 第2大隊(救援)"
+      },
+      {
+        "id": "un-61fa",
+        "side": "un",
+        "toe": "us-fa-bn-105",
+        "x": 13400,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "turn": 19,
+        "name": "第61野砲大隊"
+      },
+      {
+        "id": "cn-349",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 14600,
+        "y": 27800,
+        "facing": 180,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 6,
+        "name": "第117師団の連隊(北から)"
+      },
+      {
+        "id": "cn-350",
+        "side": "cn",
+        "toe": "cn-inf-regt-1950",
+        "x": 31800,
+        "y": 17400,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 11,
+        "name": "第117師団の連隊(東から)"
+      }
+    ],
+    "darkTurns": [
+      {
+        "from": 3,
+        "to": 16
+      },
+      {
+        "from": 28,
+        "to": 31
+      }
+    ],
+    "airForces": [
+      {
+        "id": "un-5af",
+        "side": "un",
+        "name": "米第5空軍(近接航空支援)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(F-80・F-51)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 32
+          }
+        ],
+        "allotment": {
+          "min": 0.2,
+          "max": 0.4
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "un-8cav-1",
+      "side": "un",
+      "toe": "us-inf-bn-1950",
+      "x": 14600,
+      "y": 19400,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第8騎兵連隊 第1大隊(北の高地)",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-8cav-2",
+      "side": "un",
+      "toe": "us-inf-bn-1950",
+      "x": 13800,
+      "y": 17800,
+      "facing": 315,
+      "formation": "deployed",
+      "name": "第8騎兵連隊 第2大隊(北西の高地)",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "un-8cav-3",
+      "side": "un",
+      "toe": "us-inf-bn-1950",
+      "x": 16600,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第8騎兵連隊 第3大隊(南面川の南)",
+      "training": "regular"
+    },
+    {
+      "id": "un-99fa",
+      "side": "un",
+      "toe": "us-fa-bn-105",
+      "x": 15400,
+      "y": 14600,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第99野砲大隊",
+      "training": "regular"
+    },
+    {
+      "id": "un-70tk",
+      "side": "un",
+      "toe": "us-tank-bn-1950-e8",
+      "x": 16200,
+      "y": 15000,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "第70戦車大隊の中隊",
+      "training": "regular",
+      "strength": 0.25
+    },
+    {
+      "id": "un-rok-15",
+      "side": "un",
+      "toe": "rok-inf-regt-1950",
+      "x": 20200,
+      "y": 17400,
+      "facing": 45,
+      "formation": "deployed",
+      "name": "韓国第15連隊(東の高地)",
+      "training": "green",
+      "strength": 0.8,
+      "morale": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok-12",
+      "side": "un",
+      "toe": "rok-inf-regt-1950",
+      "x": 18600,
+      "y": 21800,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "韓国第12連隊(北東の高地)",
+      "training": "green",
+      "strength": 0.8,
+      "morale": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok-11",
+      "side": "un",
+      "toe": "rok-inf-regt-1950",
+      "x": 10200,
+      "y": 16600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "韓国第11連隊(西の高地)",
+      "training": "green",
+      "strength": 0.8,
+      "morale": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "un-rok-art",
+      "side": "un",
+      "toe": "us-fa-bn-105",
+      "x": 17000,
+      "y": 13000,
+      "facing": 0,
+      "formation": "deployed",
+      "name": "韓国第1師団の砲兵(米の砲兵大隊で代える)",
+      "training": "green",
+      "strength": 0.6
+    },
+    {
+      "id": "cn-346",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 17000,
+      "y": 24600,
+      "facing": 180,
+      "formation": "column",
+      "name": "第346連隊(第116師団)",
+      "training": "veteran",
+      "strength": 1.0
+    },
+    {
+      "id": "cn-347",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 23000,
+      "y": 20600,
+      "facing": 225,
+      "formation": "column",
+      "name": "第347連隊(第116師団)",
+      "training": "veteran",
+      "strength": 1.0
+    },
+    {
+      "id": "cn-348",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 13400,
+      "y": 25000,
+      "facing": 180,
+      "formation": "column",
+      "name": "第348連隊(第116師団)",
+      "training": "veteran",
+      "strength": 1.0
+    },
+    {
+      "id": "cn-343",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 5000,
+      "y": 10600,
+      "facing": 90,
+      "formation": "column",
+      "name": "第343連隊(第115師団。南へ回る)",
+      "training": "veteran",
+      "strength": 1.0
+    },
+    {
+      "id": "cn-344",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 5000,
+      "y": 17400,
+      "facing": 90,
+      "formation": "column",
+      "name": "第344連隊(第115師団)",
+      "training": "veteran",
+      "strength": 1.0
+    },
+    {
+      "id": "cn-345",
+      "side": "cn",
+      "toe": "cn-inf-regt-1950",
+      "x": 24600,
+      "y": 14200,
+      "facing": 270,
+      "formation": "column",
+      "name": "第345連隊(第115師団。東から)",
+      "training": "veteran",
+      "strength": 1.0
+    },
+    {
+      "id": "cn-116-art",
+      "side": "cn",
+      "toe": "kp-art-bn-1950",
+      "x": 18600,
+      "y": 23800,
+      "facing": 180,
+      "formation": "deployed",
+      "name": "第116師団の砲兵(迫撃砲・山砲)",
+      "training": "regular",
+      "strength": 0.5
+    },
+    {
+      "id": "cn-115-art",
+      "side": "cn",
+      "toe": "kp-art-bn-1950",
+      "x": 5800,
+      "y": 15000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第115師団の砲兵(迫撃砲・山砲)",
+      "training": "regular",
+      "strength": 0.5
+    }
+  ],
+  "depots": [
+    {
+      "id": "un-south",
+      "side": "un",
+      "nodeId": "s_edge",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 40
+    },
+    {
+      "id": "cn-north",
+      "side": "cn",
+      "nodeId": "n_edge",
+      "ammoT": 120,
+      "fuelT": 10,
+      "ammoPerDayT": 40,
+      "fuelPerDayT": 5
+    }
+  ],
+  "formations": {
+    "un-1c": {
+      "name": "米第1軍団",
+      "side": "un",
+      "units": []
+    },
+    "un-1cd": {
+      "name": "第1騎兵師団",
+      "side": "un",
+      "parent": "un-1c",
+      "units": []
+    },
+    "un-8cav-f": {
+      "name": "第8騎兵連隊",
+      "side": "un",
+      "parent": "un-1cd",
+      "units": [
+        "un-8cav-1",
+        "un-8cav-2",
+        "un-8cav-3",
+        "un-99fa",
+        "un-70tk"
+      ]
+    },
+    "un-5cav-f": {
+      "name": "第5騎兵連隊",
+      "side": "un",
+      "parent": "un-1cd",
+      "units": [
+        "un-5cav-1",
+        "un-5cav-2",
+        "un-61fa"
+      ]
+    },
+    "un-rok1": {
+      "name": "韓国第1師団(白善燁)",
+      "side": "un",
+      "parent": "un-1c",
+      "units": [
+        "un-rok-15",
+        "un-rok-12",
+        "un-rok-11",
+        "un-rok-art"
+      ]
+    },
+    "cn-39a": {
+      "name": "志願軍第39軍",
+      "side": "cn",
+      "units": []
+    },
+    "cn-116": {
+      "name": "第116師団",
+      "side": "cn",
+      "parent": "cn-39a",
+      "units": [
+        "cn-346",
+        "cn-347",
+        "cn-348",
+        "cn-116-art"
+      ]
+    },
+    "cn-115": {
+      "name": "第115師団",
+      "side": "cn",
+      "parent": "cn-39a",
+      "units": [
+        "cn-343",
+        "cn-344",
+        "cn-345",
+        "cn-115-art"
+      ]
+    },
+    "cn-117": {
+      "name": "第117師団",
+      "side": "cn",
+      "parent": "cn-39a",
+      "units": [
+        "cn-349",
+        "cn-350"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "un-cav",
+      "side": "un",
+      "name": "第1騎兵師団(第8騎兵連隊と救援の第5騎兵連隊)",
+      "formations": [
+        "un-8cav-f",
+        "un-5cav-f"
+      ]
+    },
+    {
+      "id": "un-rok",
+      "side": "un",
+      "name": "韓国第1師団",
+      "formations": [
+        "un-rok1"
+      ]
+    },
+    {
+      "id": "cn-116c",
+      "side": "cn",
+      "name": "第116師団と第117師団",
+      "formations": [
+        "cn-116",
+        "cn-117"
+      ]
+    },
+    {
+      "id": "cn-115c",
+      "side": "cn",
+      "name": "第115師団",
+      "formations": [
+        "cn-115"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "cn",
+    "level": "decisive",
+    "summary": "1日の夕方から志願軍第39軍が雲山を囲み、韓国第15連隊が崩れて第8騎兵連隊の側面が開いた。第1・第2大隊は町の南の道の封鎖で大きな損害を出し、第3大隊は南面川の南で囲まれた。救援の第5騎兵連隊は封鎖を破れず退いた。第8騎兵連隊は600人以上を失ったとされる。"
+  }
+}
