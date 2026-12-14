@@ -288,6 +288,7 @@ const BIG: [string, [string, string[]], [string, string[]], string, boolean?][] 
   ["chongchon-1950-11-25", ["un", ["un-2id", "un-25id"]], ["cn", ["cn-38"]], "*"],
   ["goodwood-1944-07-18", ["de", ["de-21pz", "de-lah"]], ["br", ["br-11ad"]], "*"],
   ["iwo-jima-1945-02-19", ["us", ["us-4md", "us-28"]], ["jp", ["jp-2mb"]], "*", true],
+  ["cobra-1944-07-25", ["us", ["us-viii", "us-xix"]], ["de", ["de-84w"]], "*"],
   ["bobruisk-1944-06-24", ["su", ["su-3a", "su-65a"]], ["de", ["de-41"]], "*"],
   ["lightfoot-1942-10-23", ["br", ["br-xxx-n", "br-xiii"]], ["ax", ["ax-north"]], "*"],
   ["chosin-1950-11-27", ["un", ["un-5m", "un-1m"]], ["cn", ["cn-58"]], "*"],

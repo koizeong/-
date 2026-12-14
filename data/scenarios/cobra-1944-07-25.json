@@ -1,0 +1,1636 @@
+{
+  "id": "cobra-1944-07-25",
+  "name": "コブラ作戦 1944年7月25〜26日(4人用・大地図 v0・概略図)",
+  "description": "ノルマンディーの生垣の戦いを破る米第1軍の突破。サン=ロー〜ペリエの道の南を重爆撃機が絨毯爆撃し、第7軍団の歩兵が枠を越え、2つの機甲師団がマリニーとサン=ジルの道の分かれを抜けて南と南西へ走る。崩れかけの独第7軍は穴をふさぎ、クタンスへの道を守れるか。60×50km、2日。米・独とも4つの指揮区分で、4人(2対2)・4人で AI と・2人で始めて残りは味方の AI でも遊べる。",
+  "notes": "4人用・大地図 v0(ユーザー判断 2026-12)。前線・町・川の位置は概略、部隊の位置・戦力・時刻の多くは TODO(要裏取り)。絨毯爆撃は枠の中の装甲教導師団と第5降下猟兵師団の始めの戦力・士気で表す(味方の米への誤爆は表さない)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/cobra-1944-07.md。作り直しは tools/scenarios/build_cobra_1944_07_25.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "de",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "us",
+      "de",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "米軍",
+      "nation": "us"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 9,
+    "startDate": "1944-07-25"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "H": "hill",
+      "R": "river"
+    },
+    "rows": [
+      "HF.........FFFF..............FFFF.....................FFFF.HHH........................................................FFFFF........FFFFFFF..FFHHHHHH..",
+      "H..........FFF...............FFFF.........................F.H..........FF.............................................FF..............FF.....FHHHHHHHH",
+      "...........FFFF.............FFFFF.........................FFFF........FFFF..................................................................HHHFFHHHHH",
+      "...........FFFF.............FFFFFF........................FFFFF.......FFFF................F.................................................HHHFFFHHHH",
+      "...........FFFF............FFFFFFFFFF.....................FFFFF.......FFFF................F...............................FFF..............HHHHFFFHHHH",
+      "...........FFFF............FFFFFFF.........................FFFFF......FFFFTTT.............F.................................................HHHF.FFHHH",
+      "FF.HHHHH...FFFFF............FFFFFF..........................FFFF......FFFFTTT............FFFFF...............................................F.......H",
+      "FFHHHHHH...FFFFF............FFFFFF....R.........F...............FFFFF..FF.TTT...........FFFFFFF.......R.........................FF...................H",
+      "FHHHHHHH....................FFFFFFF..FRR........FF..............FFFF...................FFFFFFFF.......R......................FFFFFF...................",
+      "HHHHHHH.....................FFFFFFFF.FFRF....FFFFFFF........HHHHHHHH..................FFFFFFFFF.......R.....................FFFFHHF...FFF.............",
+      "HHHHHHH.....................FFFFFFFF.FFRRF..FFFFFFFFFFF.....HHHHHHHHH.................FFFFFFFFFF......R....................FFFFFHHF...FFFFF...........",
+      "FHHF.........................FFFFFFFFFFFR...FFFFFFFFFFF.......HHHHHHH.................FFFFFFFFFF......RR...................FFFFFFFF...FFF.............",
+      "FFFF..............FF..............FFFFF.R...FFFFFFFF............HHHHH...................FFFFFFFFFF.....R...................FFFFFFFF....F..............",
+      "..FF.............FFFF....................R..FFFFFFFF................HH....................FF...FFFF....R..................FFFFFFFF....................",
+      ".................FFFF....................R..FFFFFFFF.................H...FF....................FFFF....R................FFFFFFFFFF....................",
+      "................FFFFF....................RR..FFFFFFF.................FFFFFF....................FFFF....R..............FFFFFFFFFFFF........F....HHH...F",
+      "................FFFFF.....................R..FFFFFF..................FFFFFF....................FFFF....RF........FFFFFFFFFF.FFFFFF.......FFF...HHH...F",
+      "...............FFFFF......................RR.FFFFFF..................FFFFFF...................FFFFFFF..RF.........FFF.FFFFFFFFFFF.........F....HHH...F",
+      "...............FFFF........................R..FFFFF...........F......FFFFFFF.................FFFFFFFFFFRF...............FFFFFFFF.....................F",
+      "............HHHFHHHH....F................FFRF.................FF.....FFFFFFF............FFFFFFFFFFFFFFFRF................FFFF.....................HH..",
+      "...........FHHHHHHHH....FF...............FFFR...............FFFF.....FFFFFF............FFFFFFFFFHFFFFFFRR................FFFF.........................",
+      "...........FHHHHHHHH....FF.........HHHHH.FFFR..............FFFFFF...FFFFFFF.........FFFFFFFFFFFHHHFFF...R..............FHH.....................HHH....",
+      "..........FFFHHHHHHH....FFF.......HHHHHHFFFFFR........H....FFFFFFFFFFFFFFF.........FFFFFFFFFFFFHHHHF....R...........FFFHHH....................FHHHF...",
+      "..........FFHHHHHHHH...FFFF...HH..HHHHHH.FFFF.R.....................FFFFFF..........FFFFFFFFFFFFHHFFF...R...........FFFFHH....................FHHHF...",
+      "..........FHHHHH......FFFFF.HHHH..........H...RR.....................FFFFF.............FFFFFFFFFFFFFFFFFR............FFFF.....................FHHH....",
+      "..........FHHHHF.....FFFFFF.HHH..........HHHHHHRR....................FFFFF..................FFFFFFFFFFFFR........................F..H.........FHHFF...",
+      "..........FHHHFFFFFFFFFFFFF..............HHHHHH.R.....................FFFF.........HH.....FFFFFFFFFFFFFFR.......................FFF.HH........FHHFFFFF",
+      "..........FHHHFFFFFFFFFFFFF..............HHHHHHH.R....F...............FFF..........HH....FFFF.FFFFFFFFFFRF......................FFFFHHF.....HHHHHFFFFF",
+      "..F.......F.HHFFFFFFFF...F..............HHHHHHHHHRR..FF...............FFF................FFFF.FFFFFFFFFFRF......................FFFFHHF..HHHHHHHHHFFFF",
+      "..F......FFFHFFFFFFFFF.T.F...............HHHH.....RR..F...............FF.................FFFF..FFFFFFFFFRR.......................FFFFFF..HHHHHHHHFFFFF",
+      "..FF.....FFFFFFFFFFFFF...F.........................R......................................FF.......FFFFFFR.......................FF..FFHHHHH..FFFFFFFF",
+      "..FF.....FFFFFFFFFFFFFFFF...................................H........................................FFF.R.............................HHHHH......FFFF",
+      "..FFF....FFFFFFFFFFFFFF...............................................FFFF...............................R..................FFF....................FFF",
+      "...FFFFF......FFFFFFFF.............HHH...............................FFFFF.........FFF..........H........R.................FFFFF.........FFF.......FFF",
+      "....FFFF......FFFFFFF..............HHH............H...F..............FFFFF.........FFFF........HH........R.................FFFFF.........FFF........FF",
+      "....FFFF......FFFFFFF..............HHH................F..............FFFFF.........FFF.........HH........R.................FFFFFF........FF.........FF",
+      ".....FFF...FFFFFFFFF.................................FFF.............FFFF.........FFF....................RFFFF..............FFFFFF..................HH",
+      ".....FFFFFFFFFFFFFF..........................TTT.....FFF.............F........FFFF.......FF.............FRFFFF...............FFFFFF................HHH",
+      "....FFFFFFFFFFFF.......................HHHHH.TTT.....FFF....................FFFFF........FFF........FFFFFRFFFFF..............FFFFFFFFF..........HHHHHH",
+      "H...FFFFFFFFFFFF...............HHH.FFFFHHHHH.TTT....FFFF..........FF........FFFF..........FF.........FFFFRFFFFF.............FFFFFFFFFF.........HHHHHH.",
+      "H...FFFFFFFFFFFF............HHHHHH.FFFFHHHHH.......FFFFF..........FF........FFFF..........F..........FFFFRFFFFFF...........FFFFFFFFFFF.........HHHHHH.",
+      "H..FFFFFFFFFFFFF.......FFF...HHHHH.FFF.HHHHH.......FFFFF.........FFF........FFFF..........FF.........FFFFRFFFFFF...........FFFFFFFFFFF..........HHHHH.",
+      "...FFFFFFFFFFFFF......FFFFF.......................FFFF.FFF......FFFF..........FF........FFFFF........FFFFRFFFFF............FFF.FFFFFFF................",
+      "..FFFFFF...FFFFF.....FFFFFFF........H.............FFF...FFFF.FFFFFFF...................FFFFFFF.......FFFFRFFFFF..................FFF...............FFF",
+      "FFFFF......FFFFF.....FFFFFF.........HH............FFFF.FFFFFFFFFFFFF...................FFFFFFFFFHH.......RFFFFFF.................FFFFF.........FFFFFFF",
+      "FFFF........F........FFFFFF........HHH............FFFFFFFFF...FFFFFF....................FFFFFFFHHH.......R.FFFFFF.................FFFFF........FFFFFFF",
+      "FFFF.................FFFFFF........HHH............FFFFFFFFF...FFFFFF....................FFFFFFFHHH.......R.FFFFFFFF...............FFFFF.......FFFFFFFF",
+      "FFFF.................FFFFFF.........HH............FFFFFFFFF...FFFFFF....................FFFFFFFFHFF......R.FFFFFF.................FFFF........FFFFFFFF",
+      "FFF..................FFFFF..........................FFFFFFFFFFFFFFF...........................FFFFF......R.HHH................................FFFFFFFF",
+      "...............FF.....FFFF...........................FFFFFFFF...FFF.................FF.........FFFFFFFFF.RHHHH...............................FFFFFFFFF",
+      "............H...F...FF..............F...............FFFFFFFFF..FFFFF...............FFF..........FFFFFFFFFRHHHH...............................FFFFFFFFF",
+      "FF.........HHH...HHHFF...........FFFFF..............FFFFFFFFFFFFFFFF..............FFF..............FFFFFFRFHHH.....................................FFF",
+      "FF....H....HHH...HHHFF..........FFFFFF..............FFFFFFFFFFFFFFFF.............FFFF..............FFFFFFRFHHH.........HH..........................FFF",
+      "FF....H.....HH...HHHFF...........FFFFF..............FFFFFFFF..FFFFFF.............FF................FFFFFFR.FHH.........HH...........................FF",
+      ".................HHFFF...........FFFFF...............FFFFFF.....FFFF............FFF.T...........FFFFFFFF.R..H..........HH.......................H....F",
+      "......HHHHHH........FF................................FFFFF.......F..........FFFFHF........T....FFFFFFF..R............................................",
+      "......HHHHHHH......FFFF.......................FFFF...FFFFFF..................FFFFHF................FF....R............................................",
+      "........HHHH....FFFFFFFFFF...................FFFFFFFFFFFFFFFF...............FFHFFF.HH..................TTT..........................................HH",
+      "........HHHH....FFFFFFFFFF...................FFFFFFFFFFFF..FFF..............FHHHF..HHH.................TTT..............F...........................HH",
+      ".........HHHHH..FFFFFFFFFF...................FF..FFFFFFF...FFF..............FHHHF..HHH.................TTT...........................................H",
+      ".........HHHHH..FFFFFFFFFF.................................FFF.............FFHHHFF.HHH...................R............................................",
+      "..........HHHHH.......HHHH..............F...................F.................HHFF.HHH..T................R..........................FFF...............",
+      "F..........HHHH......HHHHHH..............FFF................................T.HHF...H....................RR.........................FFF...............",
+      "FF.................HHHHH.................FHHH.................................HHH........FFFF.............RFFF....HH................FFF...............",
+      "FFF..............HHHHHH..................FHHHH..............................HHHHH........FFFFF............RFFF...HHHH...............FFF...............",
+      "FFF..............HHHHH...................FFHHF..............................HHHHH........FFFFF.HHH........RFFF....HHH..............FFFF...............",
+      "FFF.............HHHH.......HHHH..........FFFFF.............................FHHHHH............HHHHH........RFFFF.....H..............FFFF...H...........",
+      "................HHHH........HHH.........FFFFFF.............................FHHHH.............HHHHH........RFFFF........FFF........FHHFF..HHH..........",
+      "................HHHHH..................FF.............F....................FHHHH........T...HHHHHH........RFFF.........FFFF.......FHHHF..HHHH.........",
+      "...........FFFFFHHHHH..................FF......HHHH..FFFFF..................FHHH..........HHH.............R.FF.........FFFF........HHHHHHHHH..........",
+      "..........FFFFFFHHHHH..................FF......HHHH...FFFF..................FHHHF........HHH..............R.F..........FFFF........HHHHHHHHH..........",
+      "..........FFFFFFFHHHH...........................HH...FFFFF...................HHHH........HHHH.............RRFF.........FFFF........HHHHHHHHH..........",
+      ".........FFFFFFFF....................................FFFFF...................HHHH.......H...HH.............RFF.........FFF........FHHHH.HHHH....H.....",
+      "............F........................................FFFFF.....F.....FF......HHHH.....HHH...HH.......HH....R.........HH...........HHHH...HHH...FHH....",
+      "............H.......................H..................FFFF...FF....FFFFFFF..HHHH.....HHHHHHH..FFF...HHH...R.........HHH.....FFFF.HHHHH...H....FFFFFFF",
+      "...........HHH.........FFFFF........HHTTT................FFFFF...FFFFFFFHHF.HHHH.......HHHHHHFFFFFF..HHHH..R.........HHHHH..FFFFF..HHHHH.......FFFFFFF",
+      "...........HHH........FFFFFF........HHTTT................FFFFF...FFFFFFFHHHHHHHH........HHHHHFFFFFF..HHHHH.R..........HHHH.FFFFFF..HHHHH.......FFFFFFF",
+      "...........HH.........FFFFFF.......HHHTTT.................FFFF...FFFFFFFFFF..HHH.......HHHHH.FFFFFF..HHHHH.R..........HHH...FFFFF..HHHHH.......FFFFFFF",
+      "..........H............FFFFF.......HHH............................F...FFFFF.........FFHHHH.....FFFF..HHHHH.R.................FFFF..HHHH.........FFFFFF",
+      ".......FF...............FFFF.......HH..............................................FFFHHH............HHHH..R..................FFF..HHH...HH..........F",
+      "FFFFFFFFF...........................H..............................................FFFFH.............HHH...R.......................HHH....H...........",
+      "FFFFFFFFF..............HHH..........................................T............FFFFFFF.............FF....RR.........................................",
+      "HFFFFFFFF.............HHHH..........F.....F...................................FFFFFFFFFFF...........FFF.....T.........................................",
+      "HHFFFFFFF..............HHH..........F.....F.....................................FFFFFFFFF.............F.....R.........................................",
+      "HHHFFFFFF...............H................FFF.....................................FFFFFFFFF..FFF.............R.........................................",
+      "HHH......................................FFFF....................................FFFFFFFFFFFFFF.............R..........HH.............................",
+      "HH.............................FF.......FFFFF.....................................FFFFFFFFFFFFFFFF..........R....FFFFFFHH.............................",
+      "HH..........F................FFFF.....FFFFHH.........HHH..............FFFFF........FFFFFFFFFFFFFFFFFF.......R...FFFFFFFFHF....F.....H.................",
+      "H..........FF...............FFFFF.....FFFFHHH........HHH....F.........FFFFFF........FFFFFFFFFFFFFFFFFF.....FRFFFFFFFFFFFFFF..FF.....H.....F..........F",
+      "............HH..............FFFFF......FFFHHH........HHH....F.........FFFFF..........FFFFFFFFFFFFFFFF.......RFFFFFFFFFFFFFF..FFF....H.................",
+      "...........HHH...............FFF......................................FFFF............FFFFFFFFFF............R.FFFF.FFFFFFFF.FFFF......................",
+      "...........HHHH.................................FFFFFFF..............FFF..............FFFF.FFFF.............RRFFF...FFFFFFF..FFF....F.................",
+      "...........HHHH.................................FFFFFFFF..............F...............FFFF..FF...............R.......FFFHFF........FHF................",
+      "FFFF.......HHH..................................F..FFFFF...............FF...........HFFFFFFF....HHHH.........R........FHHHF........HHHH........FFFFF..",
+      "FFFFF......HHH..................................F...FFFF...............FF..........FHHFFFFFF...HHHHH.........R........FHHHHF......FHHHH........FFFFF..",
+      "FFFF.......HHH......................................FFFF...............FF..........FHHFFFFFF....HHHH........FR........FHHHF.......FHHHH........FFFFF..",
+      "FFF.......HHHH......................................FFFF...........................FHH......FF..............FR.......FFHHHF........FFF................",
+      "FFF.......HHHHH.....................................FFF............................FHH......FFF.............FR......FFFHHHF..FFF...FFF................",
+      "FFF........HHHH.....................................FFFF...........................FHF......FFFFFFF.........FR....FFFFFHHHFFFFFFF..FFF....F...........",
+      "FFF..........HHHH..................................HHHHH...........................FFFF...HFFFFFFFFFFFFFFFF..R...FFFFFFHHHFFFFFFFFFFFFFFFFFF..........",
+      "FF............HHHH................................HHHHHHH.........H................FFFF..HHFFFFFFFFFFFFFFFF..R..FFFFFFHHHHFFFFFFFFFFFFFFFFFF..........",
+      "FFF..........HHHHHH................................HHHHH...........................FFF....HFFFFFFFFFFFFFFFF..R..FFFFFFHHHHFFFFFFFFFFFFFFFFFF..........",
+      "FFF......F.HHHHHHHHH................................FFFFF..........................FFF.......FFFFFFFF....F....R..FFFFHHHHHFFFFFFFFF..FFFFFFF..........",
+      "FFF.....FFFHHHHHHHHH................................FFFFFFF.......F..............HHHHH.......HHFFF............R..FFFHHHHHHFFF...FF....FFFFFFF.........",
+      "FFF..HHHFFFHHHHHHHHH...HHH..........................FFFFFFF......FHH.............HHHHH........H...............R..FHHHHHHHHFFF.........FFFFFFF.........",
+      "FFFF.HHHHHHFFFHHHHFF...HHH...........................FFFFFFFFFFFFHHHHH............HHHHH.......................R..HHHHHHHHH.............FFFFF..........",
+      "FFFFFHHHHHHFFFFHHFF...HHHH............................FF..FFFFFFFHHHHHH...........HHHHHH......................R.HHHHHHHHHH.............FFFFF..........",
+      "FFFFFHHHHHHFFFFFFFF...HHHH............................FF..FFFFFFHHHHHH.............HHHH.......................R.HHHHHHHHHH.............FFFFF..........",
+      "FFFF.HHH.FFF.FFFFHHHHH....................................FFFFFHH..................HHH..FFFFF...H.............R..HHHH...............FFFFFFFF..........",
+      "FFFF.FFF......FFFFHHH......................................FFFHHH...................H..FFFFFFFFFFF............RF.HHH...............FFFFFF.......H.....",
+      "FFFFFFFF......FFFFFFF...F............................FFFFF....HHH...........FFFF......FFFFFFFFFFFFF..FFFFFF...R...HH..............FFFFFFF......HHH....",
+      "FFFFF..........FFFFFFFFFFF..........FFFF...........FFFFFFFF...HHHH...FFF.FFFFFFFFF.....FFFFFFFFFFFFFFFFFFFFFFFR........HHH.......FFFFFFF......HHHH...F",
+      "HFFFF...........FFFFFFFFFF.........FFFFFFF......FFFFFFFFFFF..HHHHHH..FFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFFFFFF.R......HHHHH......FFFFFFF.....HHHHHF..F",
+      "HFFFF...........FFFFFFFFFF..........FFFFFF......FFFFFFFFFFF...HHH.....FFFFFFFFFFFFF......FFFFFFFFFFFFFFFFFFFFF.R......HHHHH......FFFFFFF......HHHHF..F",
+      "FFFF...............FFFFFFF............FFFF.........FFFFFFF....HH.........FFFFFFFFFFFF.............FFFFFFFFFFF..R......HHHHH......FFFFF....FFFFFHHHFF..",
+      "FFF..................FFFFF.............FFFF........FFFFFF..................FFFFFFFFFFF.............FFFFFF......R.......HHHHH.............FFFFFFFHHFF..",
+      ".......................FF...............FFFF.......FFFFFF...................FFFFFFFFFF.............FFFFF.......R........HH...............FFFFFFFFFF...",
+      ".........................................FFF.......FFFFFFF.............HH....FFFFFFFFFF.............FFFF.......RFFFF..........H..........FFFFFFFFF....",
+      ".........................................FFF.......FFFFFFF............HHHH...FFFHHHFFFF.............FFFF......FFFFFF.........HHHH.......FFFFFFFFFF....",
+      ".........................................FFF.......FFFFFF.............HHHH...FFFHHFFFFF..............FFF......FFFFFF..........HHH.......FFFFFFFFFF....",
+      "........................................FFFF.....FFFFFFFF..................HFFFFHHFFFF..................................................FFFFFFFFFF....",
+      ".....................FHH........H......FFFFF...FFFFFFFFF..................HHHFFFHHFF...........FF....................F..................FFFFFFFF......",
+      ".....................HHHHHHHHHHH......FFFFFF..FFFFFFFFFF................FFFHHH.HHFF...........FFFF........FFFFF.........................FFFFFFF.......",
+      "H...........H...FFFFFHHH.HHHHHHH..FFFFF.....FFFFFFFFFFFF...............FHFFF.HHHHFF...........FFFFF......FFFFFF..HHH...FFF..............FFFFFF....F...",
+      "HH.........HH..FFFFFHHHH.HHHHHHHFFFFFFF.....FFFFFFFFFFFF...............HHHFF.HHHHFF...........FFHFFF....FFFFFFFFHHHH...FFF..............FFFFF....FFF.."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "stlo": {
+        "x": 41800,
+        "y": 26600
+      },
+      "periers": {
+        "x": 18600,
+        "y": 34600
+      },
+      "lessay": {
+        "x": 9400,
+        "y": 38200
+      },
+      "marigny": {
+        "x": 30600,
+        "y": 25000
+      },
+      "stgilles": {
+        "x": 35400,
+        "y": 25400
+      },
+      "canisy": {
+        "x": 35400,
+        "y": 22600
+      },
+      "chapelle": {
+        "x": 33800,
+        "y": 28200
+      },
+      "coutances": {
+        "x": 15800,
+        "y": 19400
+      },
+      "tessy": {
+        "x": 43400,
+        "y": 17000
+      },
+      "cerisy": {
+        "x": 27400,
+        "y": 17400
+      },
+      "hebecrevon": {
+        "x": 36600,
+        "y": 27800
+      },
+      "carentan": {
+        "x": 30200,
+        "y": 47400
+      },
+      "n_edge": {
+        "x": 30200,
+        "y": 49800
+      },
+      "nw_edge": {
+        "x": 12200,
+        "y": 49800
+      },
+      "ne_edge": {
+        "x": 52200,
+        "y": 49800
+      },
+      "s_edge": {
+        "x": 35400,
+        "y": 200
+      },
+      "sw_edge": {
+        "x": 15800,
+        "y": 200
+      },
+      "se_edge": {
+        "x": 47400,
+        "y": 200
+      },
+      "e_edge": {
+        "x": 59800,
+        "y": 17000
+      }
+    },
+    "edges": [
+      {
+        "from": "n_edge",
+        "to": "carentan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "carentan",
+        "to": "periers",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "carentan",
+        "to": "stlo",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "lessay",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "lessay",
+        "to": "periers",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "periers",
+        "to": "marigny",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "periers",
+        "to": "coutances",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "lessay",
+        "to": "coutances",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stlo",
+        "to": "hebecrevon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hebecrevon",
+        "to": "stgilles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chapelle",
+        "to": "marigny",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chapelle",
+        "to": "hebecrevon",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "marigny",
+        "to": "stgilles",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stgilles",
+        "to": "canisy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "marigny",
+        "to": "cerisy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "cerisy",
+        "to": "coutances",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "canisy",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "coutances",
+        "to": "sw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "stlo",
+        "to": "tessy",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tessy",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tessy",
+        "to": "e_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_edge",
+        "to": "stlo",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "marigny",
+        "to": "coutances",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "canisy",
+        "to": "tessy",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 28,
+    "objectives": [
+      {
+        "id": "marigny",
+        "name": "マリニー",
+        "x": 30600,
+        "y": 25000,
+        "radiusM": 800,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "stgilles",
+        "name": "サン=ジル",
+        "x": 35400,
+        "y": 25400,
+        "radiusM": 800,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "canisy",
+        "name": "カニジー",
+        "x": 35400,
+        "y": 22600,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "chapelle",
+        "name": "ラ・シャペル=アン=ジュジェ",
+        "x": 33800,
+        "y": 28200,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "periers",
+        "name": "ペリエ",
+        "x": 18600,
+        "y": 34600,
+        "radiusM": 800,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "coutances",
+        "name": "クタンス",
+        "x": 15800,
+        "y": 19400,
+        "radiusM": 900,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "stlo",
+        "name": "サン=ロー",
+        "x": 41800,
+        "y": 26600,
+        "radiusM": 900,
+        "weight": 1,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:marigny",
+            "type": "hold",
+            "objective": "marigny",
+            "points": 2
+          },
+          {
+            "id": "hold:stgilles",
+            "type": "hold",
+            "objective": "stgilles",
+            "points": 2
+          },
+          {
+            "id": "hold:canisy",
+            "type": "hold",
+            "objective": "canisy",
+            "points": 1
+          },
+          {
+            "id": "hold:chapelle",
+            "type": "hold",
+            "objective": "chapelle",
+            "points": 1
+          },
+          {
+            "id": "hold:periers",
+            "type": "hold",
+            "objective": "periers",
+            "points": 1
+          },
+          {
+            "id": "hold:coutances",
+            "type": "hold",
+            "objective": "coutances",
+            "points": 2
+          },
+          {
+            "id": "hold:stlo",
+            "type": "hold",
+            "objective": "stlo",
+            "points": 1
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 11,
+          "requires": [
+            "hold:marigny",
+            "hold:stgilles",
+            "hold:canisy",
+            "hold:periers",
+            "hold:coutances"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:marigny",
+            "hold:stgilles"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:marigny",
+            "type": "hold",
+            "objective": "marigny",
+            "points": 2
+          },
+          {
+            "id": "hold:stgilles",
+            "type": "hold",
+            "objective": "stgilles",
+            "points": 2
+          },
+          {
+            "id": "hold:canisy",
+            "type": "hold",
+            "objective": "canisy",
+            "points": 1
+          },
+          {
+            "id": "hold:chapelle",
+            "type": "hold",
+            "objective": "chapelle",
+            "points": 1
+          },
+          {
+            "id": "hold:periers",
+            "type": "hold",
+            "objective": "periers",
+            "points": 1
+          },
+          {
+            "id": "hold:coutances",
+            "type": "hold",
+            "objective": "coutances",
+            "points": 2
+          },
+          {
+            "id": "hold:stlo",
+            "type": "hold",
+            "objective": "stlo",
+            "points": 1
+          },
+          {
+            "id": "us-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:marigny",
+            "hold:stgilles",
+            "hold:coutances"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:coutances"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 30,
+      "de": 24
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.04,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 13,
+      "hours": 9,
+      "everyTurns": 16
+    },
+    "reinforcements": [
+      {
+        "id": "de-2pz-pz",
+        "side": "de",
+        "toe": "de-pz-regt-1944",
+        "x": 59800,
+        "y": 17000,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.6,
+        "turn": 18,
+        "name": "第2装甲師団 第3戦車連隊"
+      },
+      {
+        "id": "de-2pz-gr",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 47400,
+        "y": 200,
+        "facing": 300,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.6,
+        "turn": 20,
+        "name": "第2装甲師団 第304装甲擲弾兵連隊"
+      },
+      {
+        "id": "de-353-b",
+        "side": "de",
+        "toe": "de-gr-1944",
+        "x": 15800,
+        "y": 200,
+        "facing": 30,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.4,
+        "turn": 10,
+        "name": "第353歩兵師団の残り"
+      },
+      {
+        "id": "us-4-b",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 30200,
+        "y": 49800,
+        "facing": 180,
+        "formation": "column",
+        "training": "veteran",
+        "turn": 7,
+        "name": "第4歩兵師団 第22歩兵連隊"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "us-9af",
+        "side": "us",
+        "name": "米第9空軍(第9戦術航空軍団)",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "P-47 戦闘爆撃機",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 20
+          },
+          {
+            "id": "fi",
+            "name": "P-51・P-38",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 48
+          }
+        ],
+        "allotment": {
+          "min": 0.4,
+          "max": 0.6
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。重爆撃機の絨毯爆撃は始めの状態で表す"
+      },
+      {
+        "id": "de-3lf",
+        "side": "de",
+        "name": "第3航空艦隊",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 250000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fi",
+            "name": "Bf 109・Fw 190",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 24
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-79-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 7073,
+      "y": 39448,
+      "facing": 216,
+      "formation": "deployed",
+      "name": "第79歩兵師団の連隊(レセ)",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-8-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 11942,
+      "y": 36928,
+      "facing": 186,
+      "formation": "deployed",
+      "name": "第8歩兵師団の連隊",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-90-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 17279,
+      "y": 36395,
+      "facing": 186,
+      "formation": "deployed",
+      "name": "第90歩兵師団の連隊(ペリエの北)",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-83-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 21426,
+      "y": 34883,
+      "facing": 204,
+      "formation": "deployed",
+      "name": "第83歩兵師団の連隊",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-79-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 9109,
+      "y": 40452,
+      "facing": 216,
+      "formation": "column",
+      "name": "第79歩兵師団の連隊(第2)",
+      "training": "regular"
+    },
+    {
+      "id": "us-8-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 13208,
+      "y": 38812,
+      "facing": 186,
+      "formation": "column",
+      "name": "第8歩兵師団の連隊(第2)",
+      "training": "regular"
+    },
+    {
+      "id": "us-90-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 19323,
+      "y": 38036,
+      "facing": 204,
+      "formation": "column",
+      "name": "第90歩兵師団の連隊(第2)",
+      "training": "regular"
+    },
+    {
+      "id": "us-83-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 23230,
+      "y": 36260,
+      "facing": 204,
+      "formation": "column",
+      "name": "第83歩兵師団の連隊(第2)",
+      "training": "regular"
+    },
+    {
+      "id": "us-viii-art",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 13407,
+      "y": 40802,
+      "facing": 186,
+      "formation": "deployed",
+      "name": "第8軍団の砲兵大隊(まとめ)"
+    },
+    {
+      "id": "us-viii-art2",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 21335,
+      "y": 39867,
+      "facing": 204,
+      "formation": "deployed",
+      "name": "第8軍団の155mm 砲兵大隊"
+    },
+    {
+      "id": "us-9-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 26640,
+      "y": 33392,
+      "facing": 204,
+      "formation": "deployed",
+      "name": "第9歩兵師団 第47歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-9-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 27964,
+      "y": 32871,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第9歩兵師団 第60歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-4-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 30538,
+      "y": 32115,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第4歩兵師団 第8歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-30-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 33111,
+      "y": 31358,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第30歩兵師団 第117歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-30-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 34646,
+      "y": 30910,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第30歩兵師団 第120歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-vii-art1",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 28867,
+      "y": 35941,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第9歩兵師団の砲兵大隊"
+    },
+    {
+      "id": "us-vii-art2",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 34014,
+      "y": 34428,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第30歩兵師団の砲兵大隊"
+    },
+    {
+      "id": "us-vii-art3",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 31723,
+      "y": 36144,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "第7軍団の155mm 砲兵大隊"
+    },
+    {
+      "id": "us-2ad-a",
+      "side": "us",
+      "toe": "us-cc-1944",
+      "x": 34669,
+      "y": 34756,
+      "facing": 196,
+      "formation": "column",
+      "name": "第2機甲師団 A 戦闘コマンド",
+      "training": "veteran"
+    },
+    {
+      "id": "us-2ad-b",
+      "side": "us",
+      "toe": "us-cc-1944",
+      "x": 35662,
+      "y": 34468,
+      "facing": 196,
+      "formation": "column",
+      "name": "第2機甲師団 B 戦闘コマンド",
+      "training": "veteran"
+    },
+    {
+      "id": "us-3ad-a",
+      "side": "us",
+      "toe": "us-cc-1944",
+      "x": 29523,
+      "y": 36270,
+      "facing": 196,
+      "formation": "column",
+      "name": "第3機甲師団 A 戦闘コマンド",
+      "training": "veteran"
+    },
+    {
+      "id": "us-3ad-b",
+      "side": "us",
+      "toe": "us-cc-1944",
+      "x": 30552,
+      "y": 35967,
+      "facing": 196,
+      "formation": "column",
+      "name": "第3機甲師団 B 戦闘コマンド",
+      "training": "veteran"
+    },
+    {
+      "id": "us-1-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 28494,
+      "y": 36572,
+      "facing": 196,
+      "formation": "column",
+      "name": "第1歩兵師団 第18歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-1-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 30552,
+      "y": 35967,
+      "facing": 196,
+      "formation": "column",
+      "name": "第1歩兵師団 第16歩兵連隊",
+      "training": "veteran"
+    },
+    {
+      "id": "us-vii-art4",
+      "side": "us",
+      "toe": "us-armd-divarty-1944",
+      "x": 32893,
+      "y": 36321,
+      "facing": 196,
+      "formation": "deployed",
+      "name": "機甲師団の砲兵"
+    },
+    {
+      "id": "us-35-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 39481,
+      "y": 28696,
+      "facing": 184,
+      "formation": "deployed",
+      "name": "第35歩兵師団の連隊(サン=ローの東)",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-29-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 44834,
+      "y": 28339,
+      "facing": 184,
+      "formation": "deployed",
+      "name": "第29歩兵師団の連隊",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-28-a",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 50182,
+      "y": 27541,
+      "facing": 189,
+      "formation": "deployed",
+      "name": "第28歩兵師団の連隊",
+      "training": "regular",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-35-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 40685,
+      "y": 30620,
+      "facing": 184,
+      "formation": "column",
+      "name": "第35歩兵師団の連隊(第2)",
+      "training": "regular"
+    },
+    {
+      "id": "us-29-b",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 46261,
+      "y": 30194,
+      "facing": 189,
+      "formation": "column",
+      "name": "第29歩兵師団の連隊(第2)",
+      "training": "regular"
+    },
+    {
+      "id": "us-xix-art",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 45100,
+      "y": 32330,
+      "facing": 184,
+      "formation": "deployed",
+      "name": "第19軍団の砲兵大隊(まとめ)"
+    },
+    {
+      "id": "de-243",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 6492,
+      "y": 38634,
+      "facing": 36,
+      "formation": "deployed",
+      "name": "第243歩兵師団の残り(レセ)",
+      "training": "regular",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-91",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 10241,
+      "y": 36093,
+      "facing": 6,
+      "formation": "deployed",
+      "name": "第91空輸師団の残り",
+      "training": "regular",
+      "strength": 0.5,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-77",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 13968,
+      "y": 35620,
+      "facing": 6,
+      "formation": "deployed",
+      "name": "第77歩兵師団の残り",
+      "training": "regular",
+      "strength": 0.45,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-17ss-a",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 17704,
+      "y": 35247,
+      "facing": 6,
+      "formation": "deployed",
+      "name": "第17SS装甲擲弾兵師団 第37連隊",
+      "training": "veteran",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-17ss-b",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 20482,
+      "y": 34104,
+      "facing": 24,
+      "formation": "deployed",
+      "name": "第17SS装甲擲弾兵師団 第38連隊",
+      "training": "veteran",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-2ss-gr",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 22676,
+      "y": 32447,
+      "facing": 24,
+      "formation": "deployed",
+      "name": "第2SS装甲師団 デア・フューラー連隊",
+      "training": "veteran",
+      "strength": 0.65,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-2ss-pz",
+      "side": "de",
+      "toe": "de-pz-regt-1944",
+      "x": 18794,
+      "y": 31685,
+      "facing": 24,
+      "formation": "deployed",
+      "name": "第2SS装甲師団 第2SS戦車連隊(ダス・ライヒ)",
+      "training": "veteran",
+      "strength": 0.65
+    },
+    {
+      "id": "de-17ss-stug",
+      "side": "de",
+      "toe": "de-stug-brigade-1944",
+      "x": 16447,
+      "y": 33463,
+      "facing": 6,
+      "formation": "deployed",
+      "name": "第17SS突撃砲大隊",
+      "training": "veteran",
+      "strength": 0.5
+    },
+    {
+      "id": "de-84-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 13530,
+      "y": 31242,
+      "facing": 6,
+      "formation": "deployed",
+      "name": "第84軍団の砲兵",
+      "strength": 0.6
+    },
+    {
+      "id": "de-lehr-a",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 27372,
+      "y": 30857,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "装甲教導師団 第901装甲擲弾兵連隊(爆撃の枠の中)",
+      "training": "veteran",
+      "strength": 0.4,
+      "morale": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-lehr-b",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 30460,
+      "y": 29949,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "装甲教導師団 第902装甲擲弾兵連隊(爆撃の枠の中)",
+      "training": "veteran",
+      "strength": 0.4,
+      "morale": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-lehr-pz",
+      "side": "de",
+      "toe": "de-pz-lehr-130-1944",
+      "x": 28436,
+      "y": 28772,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "装甲教導師団 第130戦車連隊",
+      "training": "veteran",
+      "strength": 0.4,
+      "morale": 0.5
+    },
+    {
+      "id": "de-5fj-a",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 24794,
+      "y": 31924,
+      "facing": 24,
+      "formation": "deployed",
+      "name": "第5降下猟兵師団 第14降下猟兵連隊(装甲教導に付く)",
+      "training": "green",
+      "strength": 0.45,
+      "morale": 0.5,
+      "entrenchment": 2
+    },
+    {
+      "id": "de-275",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 27731,
+      "y": 26373,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "第275歩兵師団(軍の予備。装甲教導の後ろ)",
+      "training": "regular",
+      "strength": 0.5
+    },
+    {
+      "id": "de-lehr-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 27872,
+      "y": 26853,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "装甲教導師団の砲兵",
+      "strength": 0.4,
+      "morale": 0.5
+    },
+    {
+      "id": "de-352",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 36187,
+      "y": 28494,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "第352歩兵師団の残り(ヴィール川の西)",
+      "training": "regular",
+      "strength": 0.35,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-353",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 32835,
+      "y": 28520,
+      "facing": 16,
+      "formation": "deployed",
+      "name": "第353歩兵師団の戦闘団",
+      "training": "regular",
+      "strength": 0.45,
+      "entrenchment": 1
+    },
+    {
+      "id": "de-3fj-a",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 41556,
+      "y": 27555,
+      "facing": 4,
+      "formation": "deployed",
+      "name": "第3降下猟兵師団 第5降下猟兵連隊",
+      "training": "veteran",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-3fj-b",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 45787,
+      "y": 27232,
+      "facing": 9,
+      "formation": "deployed",
+      "name": "第3降下猟兵師団 第9降下猟兵連隊",
+      "training": "veteran",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-3fj-c",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 50024,
+      "y": 26554,
+      "facing": 9,
+      "formation": "deployed",
+      "name": "第3降下猟兵師団 第8降下猟兵連隊",
+      "training": "veteran",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-2fj-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 44468,
+      "y": 22851,
+      "facing": 4,
+      "formation": "deployed",
+      "name": "第2降下猟兵軍団の砲兵",
+      "strength": 0.6
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-north",
+      "side": "us",
+      "nodeId": "n_edge",
+      "ammoT": 1500,
+      "fuelT": 600,
+      "ammoPerDayT": 500,
+      "fuelPerDayT": 200
+    },
+    {
+      "id": "us-nw",
+      "side": "us",
+      "nodeId": "nw_edge",
+      "ammoT": 600,
+      "fuelT": 250,
+      "ammoPerDayT": 200,
+      "fuelPerDayT": 80
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "nodeId": "s_edge",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 30
+    },
+    {
+      "id": "de-se",
+      "side": "de",
+      "nodeId": "se_edge",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 30
+    }
+  ],
+  "formations": {
+    "us-1a": {
+      "name": "米第1軍(ブラッドレー)",
+      "side": "us",
+      "units": []
+    },
+    "us-viii-k": {
+      "name": "第8軍団(ミドルトン)",
+      "side": "us",
+      "parent": "us-1a",
+      "units": [
+        "us-79-a",
+        "us-79-b",
+        "us-8-a",
+        "us-8-b",
+        "us-90-a",
+        "us-90-b",
+        "us-83-a",
+        "us-83-b",
+        "us-viii-art",
+        "us-viii-art2"
+      ]
+    },
+    "us-vii-k": {
+      "name": "第7軍団(コリンズ)",
+      "side": "us",
+      "parent": "us-1a",
+      "units": []
+    },
+    "us-9": {
+      "name": "第9歩兵師団",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-9-a",
+        "us-9-b"
+      ]
+    },
+    "us-4": {
+      "name": "第4歩兵師団",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-4-a",
+        "us-4-b"
+      ]
+    },
+    "us-30": {
+      "name": "第30歩兵師団",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-30-a",
+        "us-30-b"
+      ]
+    },
+    "us-vii-arty": {
+      "name": "第7軍団の砲兵",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-vii-art1",
+        "us-vii-art2",
+        "us-vii-art3",
+        "us-vii-art4"
+      ]
+    },
+    "us-2ad": {
+      "name": "第2機甲師団",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-2ad-a",
+        "us-2ad-b"
+      ]
+    },
+    "us-3ad": {
+      "name": "第3機甲師団",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-3ad-a",
+        "us-3ad-b"
+      ]
+    },
+    "us-1": {
+      "name": "第1歩兵師団",
+      "side": "us",
+      "parent": "us-vii-k",
+      "units": [
+        "us-1-a",
+        "us-1-b"
+      ]
+    },
+    "us-xix-k": {
+      "name": "第19軍団(コーレット)",
+      "side": "us",
+      "parent": "us-1a",
+      "units": [
+        "us-35-a",
+        "us-35-b",
+        "us-29-a",
+        "us-29-b",
+        "us-28-a",
+        "us-xix-art"
+      ]
+    },
+    "de-7a": {
+      "name": "独第7軍(ハウサー)",
+      "side": "de",
+      "units": []
+    },
+    "de-84": {
+      "name": "第84軍団(フォン・ヒョルティッツ)",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-243",
+        "de-91",
+        "de-77",
+        "de-17ss-a",
+        "de-17ss-b",
+        "de-17ss-stug",
+        "de-84-art"
+      ]
+    },
+    "de-2ssd": {
+      "name": "第2SS装甲師団(ダス・ライヒ)",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-2ss-gr",
+        "de-2ss-pz"
+      ]
+    },
+    "de-353d": {
+      "name": "第353歩兵師団",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-353",
+        "de-353-b"
+      ]
+    },
+    "de-lehrd": {
+      "name": "装甲教導師団(バイエルライン)",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-lehr-a",
+        "de-lehr-b",
+        "de-lehr-pz",
+        "de-lehr-art",
+        "de-5fj-a"
+      ]
+    },
+    "de-275d": {
+      "name": "第275歩兵師団",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-275"
+      ]
+    },
+    "de-2fjk": {
+      "name": "第2降下猟兵軍団(マインドル)",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-352",
+        "de-3fj-a",
+        "de-3fj-b",
+        "de-3fj-c",
+        "de-2fj-art"
+      ]
+    },
+    "de-pzres": {
+      "name": "東から来る第2装甲師団",
+      "side": "de",
+      "parent": "de-7a",
+      "units": [
+        "de-2pz-pz",
+        "de-2pz-gr"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-viii",
+      "side": "us",
+      "name": "第8軍団(西。ペリエ・レセからクタンスへ)",
+      "formations": [
+        "us-viii-k"
+      ]
+    },
+    {
+      "id": "us-vii-inf",
+      "side": "us",
+      "name": "第7軍団の歩兵(第9・第4・第30歩兵師団。枠を越える)",
+      "formations": [
+        "us-9",
+        "us-4",
+        "us-30",
+        "us-vii-arty"
+      ]
+    },
+    {
+      "id": "us-vii-arm",
+      "side": "us",
+      "name": "第7軍団の突破の部隊(第2・第3機甲師団・第1歩兵師団)",
+      "formations": [
+        "us-2ad",
+        "us-3ad",
+        "us-1"
+      ]
+    },
+    {
+      "id": "us-xix",
+      "side": "us",
+      "name": "第19軍団(東。サン=ローとヴィール川)",
+      "formations": [
+        "us-xix-k"
+      ]
+    },
+    {
+      "id": "de-84w",
+      "side": "de",
+      "name": "第84軍団の西(第243・第91・第77師団・第17SS装甲擲弾兵師団)",
+      "formations": [
+        "de-84"
+      ]
+    },
+    {
+      "id": "de-2ss",
+      "side": "de",
+      "name": "第2SS装甲師団と第353歩兵師団",
+      "formations": [
+        "de-2ssd",
+        "de-353d"
+      ]
+    },
+    {
+      "id": "de-lehr",
+      "side": "de",
+      "name": "装甲教導師団と第5降下猟兵師団・第275歩兵師団(爆撃の枠)",
+      "formations": [
+        "de-lehrd",
+        "de-275d"
+      ]
+    },
+    {
+      "id": "de-2fj",
+      "side": "de",
+      "name": "第2降下猟兵軍団と東から来る第2装甲師団",
+      "formations": [
+        "de-2fjk",
+        "de-pzres"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "limited",
+    "summary": "25日の絨毯爆撃(一部は米の味方に落ちた)の後、第7軍団の歩兵は枠を越えたが初日の前進は数キロにとどまった。26日に第1歩兵師団と機甲師団が入り、サン=ジルを抜けてマリニーに迫った。装甲教導師団はほとんど戦えなくなり、27日からは機甲師団が南と南西へ走って、28日には第8軍団がクタンスに入った(この作戦は26日の夜まで)。"
+  }
+}
