@@ -288,6 +288,10 @@ const BIG: [string, [string, string[]], [string, string[]], string, boolean?][] 
   ["chongchon-1950-11-25", ["un", ["un-2id", "un-25id"]], ["cn", ["cn-38"]], "*"],
   ["goodwood-1944-07-18", ["de", ["de-21pz", "de-lah"]], ["br", ["br-11ad"]], "*"],
   ["iwo-jima-1945-02-19", ["us", ["us-4md", "us-28"]], ["jp", ["jp-2mb"]], "*", true],
+  ["bobruisk-1944-06-24", ["su", ["su-3a", "su-65a"]], ["de", ["de-41"]], "*"],
+  ["lightfoot-1942-10-23", ["br", ["br-xxx-n", "br-xiii"]], ["ax", ["ax-north"]], "*"],
+  ["mars-1942-11-25", ["su", ["su-north", "su-south"]], ["de", ["de-102"]], "*"],
+  ["somme-1916-07-01", ["br", ["br-north", "br-south"]], ["de", ["de-north"]], "*"],
 ];
 
 describe("4人用の大地図(ユーザー判断)", () => {

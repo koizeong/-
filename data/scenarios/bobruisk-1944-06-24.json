@@ -1,0 +1,1630 @@
+{
+  "id": "bobruisk-1944-06-24",
+  "name": "ボブルイスク攻勢 1944年6月24〜26日(4人用・大地図 v0・概略図)",
+  "description": "バグラチオン作戦の南の翼。ロコソフスキーの第1白ロシア方面軍は、北のロガチョフの西と南のベレジナ川の西岸の2か所から独第9軍を破り、ベレジナ川のほとりの要塞の町ボブルイスクを囲もうとする。独第9軍のただ1つの予備は弱った第20装甲師団。2つの戦車軍団の挟み撃ちは閉じるか。64×64kmの森と沼の平野、3日。ソ連・独とも4つの指揮区分で、4人(2対2)・4人で AI と・2人で始めて残りは味方の AI でも遊べる。",
+  "notes": "4人用・大地図 v0(ユーザー判断 2026-12)。前線・川・町の位置は概略、部隊の顔ぶれ(師団の番号)・位置・戦力・時刻の多くは TODO(要裏取り)。ソ連の狙撃兵師団は1944年の狙撃兵連隊の編制表を1師団の駒にする。沼は森で代える。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/bobruisk-1944-06.md。作り直しは tools/scenarios/build_bobruisk_1944_06_24.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "de",
+      "su",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "de",
+      "su",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "su",
+      "name": "ソ連軍",
+      "nation": "su"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1944-06-24"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "T": "town",
+      "F": "forest",
+      "R": "river",
+      "W": "large_river",
+      "M": "tidal_flat",
+      "H": "hill"
+    },
+    "rows": [
+      "....W...........FFFFFF.....FFFFFFFFFFFFFFFF.................FFFFFFFFHHHHHHFF........FFFFFFFFFFFFFFFFF.....................................R..FFFFFFF............",
+      "....WW............FFFFFF.....FFFFFFFFFF.....................FFFFFFFFFFFHHHFF........FFFFFFFFFFFFFFF.......................................R..FFFFFF.............",
+      ".....W............FFFFFFFFF...FFFFFFF........................FF...FFFFFFFFFFF........FFFFFFFF.FFFF.........................................R..FFFFF.............",
+      ".....W............FFFFFFFFF...FFFFFF................................FFFFFFFF..........FFFFF................................................R..FFFFF............F",
+      "......W...........FFFFFFFFF....FFFF.............F...................FFFFFFFF..........FFFFF................................................R..FFFFF...........FF",
+      "......W...........FFFFFFFFF....................FFFF.................FFFFFFFF...........FFF....................FFFFF........................RRFFFFFF...........FF",
+      "......WW..........FFFFFFFFFF..................FFFFFFF......T........FFFFFFFF...........FFF...................FFFFFF.........HHH.............RFFFFFF...........FF",
+      ".......W..........FFFFFFFFFF..................FFFFFFFF..............FFFFFFFF...........FFF......F...........FFFFFFF........HHHH.............RFFFFFFF..........FF",
+      ".......WW.........FFFFFFFFF...................FFFFFFFF..............FFFFFFFF............F.......F............FFFFFF........HHHH.............RRFFFFF...........FF",
+      "........W.........FFFFFFFFF...................FFFFFFFF.............FFFFFFFFF....................F............FFFFFF.........H...............FRFFFFF..........FFF",
+      "........W.........FFFFFFF..........FF..........FFFFFFF.............FFFFFFFF.....................F.............FFFF.........................FFRFFFFF.........FFFF",
+      ".........W..........FF............FFFF............FFFF............FFFFFFFFF...............................................................FFFRFFFF..........FFFF",
+      ".........W........................FFFFFF...........FFF............FFFFFFFFF...........................................................FFFFFFFFR.............FFFF",
+      ".........WW........................FFFFFFFF.........FF........FFFFFFFFFFFFFF...................................FFFFF..................FFFFFFF.R..............FFF",
+      "..........W....................HHH...FFFFFFF.........FFFF....FFFFFFFFFFFFFFF..................................FFFFFFFF................FFFFFF..R.................",
+      "..........W....................HHHH..FFFFFFF.........FFFFF...FFFFFFFFFFFFFFFF.................................FFFFFFFF................FFFFFF..RR...............H",
+      "...........W...................HHH...FFFFFFF..........FFFFF..FFFFFFFFFFFFFFF..................................FFFFFFFF................FFFFF....R...............H",
+      "...........W....................F.....FFFFF............FFFFFFFFFFFFFFFFFFFFF..................................FFFFF..................FFFFFF....R...............H",
+      "...........WW..................FFF.....................FFFFFFFFFFFFF...........................................FFF.....FFF..........FFFFFFF....R................",
+      "............W.................FFFF.....................FFFFFFFFFFF.............FF......................FFF.....FFF.....FFF.........FFFFFFF.....RR...............",
+      "FFFFF.......WW..........F.....FFFFF....................FFFF....................FF......................FFFF....FFF.....FFF.......FFFFFF.........R...............",
+      "FFFFFF.......W.....FFFF.....FFFFFFF.............F.......F.............................................FFFFF.....F......FFFFFFFFFFFFFF...........R...............",
+      "FFFFFF.......WW...FFFFF....FFFFFFFF............FFF....................................................FFFFF.....F......FFFFFFFFFFFFF............R...............",
+      "FFFFFFF.......W...FFFFF....FFFFFFFF............FFF....................................................FFFFF.....F....FF..FFFFFFFFFFF............R...............",
+      "FFFFFF........WW..FFFFF....FFFFFFFF............FFF....................................................FFFFF.....F........FFFFFFFFFFF.............R..............",
+      "FFF............W.FFFFFFF...FFFFFFFF...........FFFF....................................................FFFFF.....FF........FFFFFFFFFFF............R.............F",
+      "........FFFFFFFWFFFFFFFFF....FFFFFF...........FFFFF...................................................FFFFF....FFF..........FFFFFFFFFF...........R.............F",
+      ".......FFFFFFFFFWFFFFF........FFFFF..........FFFFFF....................................................FFF.....FFF...........FFFFFFHHFF..........R............FF",
+      ".......FFFFFFFFFWFFF............FF..........FFFFFFF..........................FF........................FFF.....FFF...........FFFFFFFFFF..........RR............F",
+      "HH.....FFFFFFFFFFWF.......................FFFFFFFFF.........................FFFF.......................FFF.....FFF...........FFFHFFFFF............R............F",
+      "HHH...FFFFFFFFHHHWF....................FFFFFFFFFFFFF.......................FFFFFFF.....................FFF.....FFF...........FFHHHFFF.............R..F..........",
+      "HHH...FFFFFFFFHHHHW...................FFFFFFFFFFFFFF.......................FFFFFFF.....................FFF.....FFF...........FHHHHFFF.............R.FF..........",
+      "H.....FFFFFFFFTTTTT...................FFFFFFFFFFFFFF.......................FFFFFFF......................F......FFF...........FFHHHFFF.............RRFF..........",
+      "...........FFFTTTTTW...HHH............FFFFFFFFFFFFFF.......................FFFFFFFF...........................FFFF...........FFFFFFFFFFFFF.........R......FFFF..",
+      "...FF.......HHTTTTTW....HH............FFFFFFFFFFFFFFF......................FFFFFFFF.........................FFF....F........FFFFFFFFFFFFFFF........R...FFFFFFFF.",
+      "FFFFF......HHHTTTTTWW.T.HH.....FFF....FFFFFFFFFFFFFFF.....................FFFFFFFFF.........................FFF...FFF.......FFFFFFFFFFFFFFFF.......R...FFFFFFFF.",
+      "FFFFF......HHHTTTTTFW...HH....FFFFF...FFFFFFFFFFFFFFF.....................FFFFFFFFFF.........................FFFFFFFF.........FFFFFFFFFFFFFF.......R...FFFFFFFFF",
+      "FFFFF........FFFFFFFWFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFF..........HHH.......FFFFFFFFFF..........................FFFFF................FFFFFFFFF........R..FFFFFFFFF",
+      "FFFFF.HHHH...FFHHHFFFWFFFFFFFFF...FFFFFFFFF..FFFFFFFFFF........HHHHH.......FFFFFFFFFF.......FFFFFFFF..........FFFFF................FFFFFFFFF........R...FFFFFFFF",
+      "FFFFFHHHHHH..FFHHHFFFWFFFFFFFFF...FFFFFFFFF..FFFFFFFFFF........HHHHH.......FFFFFFFFFF.......FFFFFFFF..........FFFFF................FFFFFFFFF........R...FFFFFFFF",
+      "FFFFF.HHHHH..FFHHHFFFWWFFFFFFFF...FFFFFFFFFFFFFFFFFFFFFF.......HHHH........FFFFFFFFFF.......FFFFFFFF..........FFFFF................FFFFFFFFF........R...FFFFFFFF",
+      "FFFF...HHHHH..FFFFFFFFWFFFFFF.....FFFFF...FFFFFFFFFFFFFFF..................FFFFFFFFFF........FFFFFF.............F...................FFFFFFFF........RR..FFFFFFFF",
+      "FFFF......HHHHFFFFFFFFWHHFF.........F.....FFFFF...FFFFFFF..................FFFFFFFFF.........FFFFFF.................................FFFFFFFF.........R.........F",
+      "FFFF......HHH.FFFFFFFHWWHF.................FFF.....FFFFFF...................FFFFFFFF.........FFFFFF.................................FFFFFFFF.........R..........",
+      "FFFF...FFF.HH.FFFFFFFFFWFFF.................FF...............................FFFFFF..........FFFFFF..................................FFFFFFF.........R..........",
+      "FFFF..FFFFFFFFFFFFFFFFFWFFF....................................FFFF............FFF...........FFFFFFF..................................FFFFFF.........R..........",
+      "FFFFFFFFFFFFFFFFFF...FFFWFF..................................FFFFFF.................H........FFHHHFFF..................................FFFFFF.........R.........",
+      "..FFFFFFFFFFFFFFFF....FFWFFF.................................FFFFFF................HHH.......FFHHHHFF..................................FFFFFF.........R.........",
+      "T.FFFFFFFFFFFFFF......FFWWFF.................................FFFFFFF...............HHH.......FFHHHFFF..................................FFFFFF.........R....T....",
+      "..FFFFFF.FFFFF.........FFWF..................................FFFFFFF...............HHH.......FFFFFFFF..................................FFFF.............FF......",
+      "FFFFFF..................FW.....................FF.............FFFFFFF...........FF.HHH.......FFFFFFFFF................................................FFFFFFFFFF",
+      "FFFFF.....................W................FFFFFFF............FFFFFFFFFFFF......FF.HH........FFFFFFFFFFFF.............................................FFFFFFFFFF",
+      "FFFF......................W................FFFFFFF..............FFFFFFFFFFF..................FFFFFFFFFFFFF...........................................FFFFFFFFFFF",
+      "FFFF......................WW.FFFFFFFFFF....FFFFFFF..................FFFFFFF...................FFFFFFFFFFFF...........................................FFFFFFFFFFF",
+      "FFF........................WFFFFFFFFFFFFFF....FFFF..................FFFFFFF...................FFFFFFFFFF.FF..................................HHHHH...FFFFFFFFFFF",
+      "FFF.....H..................WFFFFFFFFFFFFFF....FFFF..................FFFFFFF...................FFFFFFFFF...FF................................HHHHHH...FFFFFFFFFFF",
+      "FFF........................WWFFFFFFFFFFFFFF....FFF..................FFFFFFFF..................FFFFFFFFFF.FFF................................HHHHHH...FFFFFFFFFFF",
+      "FFFF........................WFFFFFFFFFFFFFFF.........................FFFFFFF.................FFFFFFFFFFFFFFF.................................HHHHH..FFFFFFFFFFFF",
+      "FFFF........................W..FFFFFFFFFFFFFF.........................FFFFF.................FFFFFFFFFFFFFFF...................................HHHH.FFFFFFFFFFFFF",
+      "FFFFF..............FFFF......W......FFFFFFFFF...........................F..............FFFFFFFF........FFF..................................FFFHHH.FF...........",
+      "FFFFFF........FFFFFFFFFFFFF..W....FFFFFFFFFFF..........................................FFFFF................................................FFFFFFFF............",
+      "FFFFFFFFFFFF.FFFFFFFFFFFFFFFFWWFFFFFFFFFFFFF.........FFFFF.............................FFFF...............................HHHHH............FFFFFFFFF............",
+      "FFFFFFFFFFFF.FFFFFFFFFFFFFFFFFWFFFFFFFFFFFFF.........FFFFFF............................FFF................................HHHHHHHH.........FFFFFFFFF............",
+      "FFFFFFFFFFFF.FFFFFFFFFFFFFFFFFWFFFFFFFFFFFF..........FFFFFFF...........................FFF................................HHHHHHHH.........FFFFFFFFF............",
+      "FFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFWFFFFFFFFFFF..........FFFFFFF..........................FFFF................................HHHHHHHH.........FFFFFFFFF............",
+      "FFFFFFFFFFF...FFFFFFFFFFFFFFFFFWFFFFFFFFFFF..........FFFFFF..........................FFFFF................................HHHHHHH..........FFFFFFFF.............",
+      "FFFFFFFFFFF.......FFFFFFFFFFFFFWWFF...FFFFF..........FFFFFF.........................FFFFFFFF...............................HHH.FFF.........FFFFFFFF.............",
+      "FFFFFFFF...........FFFF..FFFFFFFWF.....FFF............FFFFF.........................FFFF.FFFFF.................FFFFFFF......H..FFF.............FF...............",
+      "FFFFFF..............FFF...FFFFFFW.....................FFFF.................................FFFFFFF............FFFFFFFFFF........F......................FF......F",
+      "HFFFFF...............FF...FFF...WW............................................................FFFFF...........FFFFFFFFFFFFF............................FFF...FFF",
+      "HHFFFF..........H.....FFFF.......W............................................................FFFFF...........FFFFFFFFFFFFF...............................FHFFFF",
+      "HHFFFF.........HH.....FFFF.......W............................................................FFFFF..........FFHHHHHFFFFFFF...............................FHHFFF",
+      "HHFFFF............................W...........................................................FFFFF...........FFFFFFFFFFFFF...............................FHHFFF",
+      "HHFFFFF...........................W............................................................FFF............FFFFFFFFFFFFF................................HFFFF",
+      "..FFFFFFFF.....................FFFWF..........................................................................FFFFFFFF........................................FF",
+      "....FFFFFF....................FFFFFWF.........................................................................FFFFFFFF..........................................",
+      ".......FFF....................FFFFFWF..........................................FFF............................FFFFFFF.........................FFFFF.............",
+      ".............................FFFFFFWF.....................FFFFFFFF............FFFFF................H.........FFFFFFF......................FFFFFFFFFF............",
+      "............FF..............FFFFFFFFW....................FFFFFFFFFF..........FFFFFFFF...........HHHHH.......FFFFFFF..........FFFFF.....FFFFFFFFFFFFF............",
+      "...........FFFF.............FFFFFFFFW....................FFFFFFFFFFF........FFFFFFFFF..........HHHHHH.......FFFFHFF.........FFFFFF....FFFFFFFFFFFFFF............",
+      "............FF..............FFFFFFFFW.....................FFFFFFFFF..........FFFFFFFF...........HHHHH.......FFFFFFF..........FFFFF.....FFFFFFFFFFFFF............",
+      "............................FFFFFFF.WW........................FFFFF.............FF..........................FFFFFF.............FF......FFFFFFFFFFFF.............",
+      "...........................FFFFFF....W.........................FFF..........................................FF............................FFFFF........FFF......",
+      "..........................FFFFF......W..........................F.......................................HH.F...............................FF..........FFFF.....",
+      ".......................FFFFFFF.......W.................................................................HHHF.............H.............................FFFFFF....",
+      "......................FFFFFFFF........W................................................................HHH.............HHHH...........................FFFFFFF...",
+      "................H.....FFFFFFFF........W............................................................FFFFHHH............HHHHHHH........................FFFFFFFF...",
+      "...............HHH...FFFFFFFF.........W..........................................................FFFFFHHH.............HHHHHHHH......................FFFFFFFFFF..",
+      "................H.....FFFFFFF..........W.......................................................FFFFFFFHHH..............HHHHHHH.......................FFFFFFFF...",
+      "......................FFFFFFF..........W......................................................FFFFFFFFHHH.................HHH...................................",
+      "......................FFFFFFFF.........W.....................................................FFFFFFFFFHHHF.............................FFF......................",
+      "......................FFFFFFFF.........WW....................................................FFFFFFF..HHH..............................FFFF.....................",
+      "................F....FFFFFFFFFFFFFFFFFF.W.FFFF.................................FFF............FFFFF.....H...FF.......................FFFFFFF....................",
+      "..............FFFFFFFFFFFFFFFFFFFFFFFFFFWFFFF.................................FFFFF............FFFF.........FFFF.FFF...........FFFFFFFFFFFFF....................",
+      "FF............FFFFFFFFFFFFFFFFFFFFFFFFFFWWFF....F............................FFFFFF............FFFF........FFFFHHFFFF.........FFFFFFFFFFFFFF....................",
+      "FFF...........FFFFFFFFFFFFFFFFFFFFFFFFFFHWFF....F............................FFFFFFF...........FFFF........FFFHHHHFFF.........FFFFFFFFFFFFFF....................",
+      "FFF...........FFFFFFFFFFFFFFFFFFFFFFFFFFFWFF.........FF......................FFFFFFF............FF.........FFFHHHHFFF.........FFFFFFFFFFFFFF....................",
+      "FF............FFFFFFFFFFFFFFFFFFFFFFFFFFFWFF........FFFFFF...................FFFFFF........................HHFFFFFFFF........FFFFFFFFFFFFFFF....................",
+      "F..................FFFFFFFFFFFFFFFFFFFFFFFWFF......FFFFFFFF..................FFFFFF........................HHHFFFFFFFF......FFFFFFFFFFFFFFF.....................",
+      "................HHHH......FFFFFFFFFFFFFFFFWFF......FFFFFFFFF.................FFFFF.....FFF.................HHFFFFFFFFFFF.FFFFFFFFFFFF.FFFFF.....................",
+      ".......FFFF....HHHH........FFFFFFFFFFFFFFFWFFF....FFFFFFFFFFFFFFFF.....FFFFF.........FFFFFFF................FFFFFFFFFFFFFFFFFFFFFFFFF...F..............FFFFFFFFF",
+      "......FFFFF....HHH............FFFFFFFFFFFFWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFHFFF.........FFFFFFF.................FFFFFFFFFFFFFFFFFFFFFFFF................FFFFFFFFFFF",
+      ".....FFFFFF....HHH.............FFFFFFFFFFFFWFFFFFFFFFFFHHHFFFFFFFFFFFFFHHHFF.........FFFFFFF............H.....FFFFFFFFFFFFFFFFFFFFFFFF.............FF...FFFFFFFF",
+      "....FFFFFFF....HHH.............FFFF.FFFFFFFWFFFFFFFFFFFHHHFFFFFFFFFFFFFHHHFF.........FFFFFFF............H.....FFFFFFFFFFFFFFFFFFFFFFFF............FFF.T.FFFFFFFF",
+      "....FFFFFFF....HH..............FFFF..FFFFFFWWFFFFFFFFFFFHFFFFFFFFFFFFFFHHHFF.........FFFFFFF.................FFFFFFFFFFFFFFFFFFFFFFFFF.............FF...FFFFFFFF",
+      "....FFFFFFF...................FFFFF..FFFFFFFWFFFFFFFFFFFFFFFFFFFFFFFFFFHHHF.........FFFFFFF.................FFFFFFFFFFFFFFFFFFFFFFFFFF.............FFFFFFFFFFFFF",
+      "...FFFFFFF....................FFFFF..FFFFFFFW.FFFFFFFFFFFFFF.....FFFFF.HHH..........FFFFFF..................FFFFFFFFFF.......FFFFFFFF..............FFFFFFFFFFFFF",
+      "FFFFFFFFFF....................FFFFFF.FFFFFFFW.....FFFFFFFFF.............HH........FFFFFFF..................FFFFFFFFFF..........FFFFF................FFFF..FFFFFF",
+      "FFFFFFFFFF...................FFFFFFFFFFFFFFF.W.......FFFFF.....................FFFFFF.......................FFFFFFFFF...............................HFF...FFFFF.",
+      "FFFF.FFFFFF.........FFFFFFFFFFFFFFFFFFFFFFFF.W.................................FFFF..........................FFFFFFFF...........................H.........FFFFF.",
+      "FFF...FFFFFFF......FFFFFFFFFFFFFFFFFFFFFFFFF.W.FFF.............................FFFF...........................FFFFFFF..........................HHHH.....FFFFFF..",
+      "FFF....FFFFFFF.....FFFFFFFFFFFFFFFFFFFFFFFFF..WFFF.............................FFFF.....H.....................FFFFFFF..........................HHHH....FFFFFFF..",
+      "FFF....FFFFFFF.....FFFFFFFFFFFFFFFFFFFFFFFFF..W.F..............................FFFF...........................FFFFFFF..........................HHHHH....FFFFFF..",
+      "FFFF..FFFFFFFF.....FFFFFFFFFFFFFFFFFFFFFFFF...W...............................FFFFF..........................FFFFFFFF..........................HHHHHH...........",
+      "FFFFFFFFFFFFF......FFFFFFFFFFFFFFFFFFFFFFFF....W.............................FFFFFF.........................FFFFFFFFF..........................HHHHHH...........",
+      "FFFFFFFFFFFFF......FFFFFFFFFFFFF.FFFFFFFFFF....W............................FFFFFFFF.......................FFFFFFFFFFF............................HHH...........",
+      "FFFFFFFFFFFFF......FFFFFFFFFFF.....FFFFFFFF....W...........................FFFFFFFFFF......................FFFFF.FFFFF.........................FFFF.............",
+      "FFFFFFFFFFFFF......FFFFFFFFFF........FFFFFF.....W...........................FFFFFFFFFF......................FFFF.FFFFFF........................FFFFF............",
+      "FFFFFFF..FFFF......FFFFFFFFF.........FFFFFFF....W............................FFFFFFFFFF................HH......FFFFFFFFFFF.....HHH............FFFFFFF...........",
+      "FFFFF....FFFF......FFFFFFFFF.........FFFFFFF....W............................FFFFFFFFFF...............HHH......FFFFFFFFFFF.....HHHHH..........FFFFFFF...........",
+      "FFFF.....FFFF.......FFFFFFFF.........FFFFFFF....WW...........................FFFFFFFFFFFF..............HH........FFFFFFFFFF....HHHH...........FFFFFFF...........",
+      "FFF..................FFFFFF..........FFFFFFFF....W...................FF......FFFFFFFFFFFFF.............HH...........FFFFFFF....................FFFFF............",
+      "FFF...................FFFFF..........FFFFFFFFF...W...................FFFFF....FFFFFFFFFFFF...........................FFFFFF.....................................",
+      "FFF....................FFF..........FFFFFFFFFF...WW..................FFFFFF....FFFFFFFFFFFF...........................FFFF......................H...............",
+      "FF..................................FFFFFFFFFF....W..................FFFFF........FFFFFFFFF...........................FFFF......................H...............",
+      "FF..................................FFFFFFFFFF....W.FFFFF............FFFFF.........FFFFFFFFF..........................FFFFF.....................................",
+      "FF..................................FFFFFFFFFF....WWFFFHHHFF.........FFFFF..........FFFFHFFFFFFFFF....................FFFFFF.................H................FF",
+      "F...................................FFFFFFFFFF.....WFFHHHHFFF.........FFFF..........FFFHHHFFFFFFFF.....................FFFFF................HHH...............FF",
+      "FF..................................FFFFFFFFFF...T.WFFFHHHFFF.........FFFF..........FFFFHFFFFFFFFF.....................FFFFF................HH................FF",
+      "FFF..................................FFFFFFFFF.....FWFFFFFFFF..........FF...........FFFFFFFFFF...............................................................FF.",
+      "FFFF.................................FFFFFFFFF.....FWWFFFFFFF.......................FFFFFFFFF................................................................F..",
+      "HHHF.................................FFFFFFFF......FFWFFFFFFF.......................FFFFFFFFF......FF...........................................................",
+      "HHHF.................................FFFFFFFF.......FFWFFFFFFFF.....................FFFFFFFF........FF.........................FFF.....FFF......................",
+      "HHFF.................................FFFFFFF........FFWWFFFFFFFFFFFF................FFFFFFF..........FFFFFFFF.....FF...........FFFF...FFFFF.....................",
+      "HFFF.........FFFF....................FFFFFFF........FFFWFFFFFFFFFFFF................FFFFFFF...........FFFFFFFFF...FFF.........FFFFFFFFFFFFFF....F...............",
+      "HFFF.........FFFFF...................FFFFFF.........FFFFWFFFFFFFHFFF................FFFFFFF...........FFFFFFFFF...FFF.........FFFFFFFFFFFFFFF.FFFF..............",
+      "HFFF.........FFFFFF.......T..........FFFFFF..........FFFWWFFFFFFFFFF................FFFFFFF...........FFFFFFFFF...FF..........FFFFFFFFFFFFFFFFFFFF..............",
+      "FFFF..........FFFFF....................FFFF..........FFFFWFFFFFFFFF.................FFF...............FFFFFFFFFFF..............FFFFFFFFFFFFFFFFFFFF.............",
+      "FFFF..........FFFFF...................................FFFFW...FFFFF.................F..................FFFFFFFFFF.................FFFFFFFFFFFFFFFFF............F",
+      "FFFFF.........FFFFFF..................................FFFF.W...FFF........................................FFFFFFF.................FFFFFFFFFFFFFFFFFF..........FF",
+      "FFFFF.........FFFFFFFF.................................FFF.WW.............................................FFFFFFF.................FFFFFFFFFFFFFFFFFF..........FF",
+      "FFFFF..........FFFFFFFFFFFFF...........................FFF..W..........FFFFFF.............................FFFFFFFF................FFFFFFFFFFFFFFFFFF..........FF",
+      "FFFFFF.........FFFFFFFFFFFFF..........................FFF....W.......FFFFFFFF.............................FFFFFFFFF................FFFFFFFFFFFFFFFF..........FFF",
+      "FFFFFF..........FFFFFFFFFFFF.........................FF......WW......FFFFFFFF...................FFF.....FFFFFFFFFFF................FFFFFFFFFFFFFFFF..........FFF",
+      "FFFFFF.........FFFFFFFFFFFFF.........................F........W......FFFFFFFF..................FFFF..........FFFFFF.................FFFFFFFFFFFFFFF.........FFFF",
+      "FFFFFF.........FFFFFFFFFFFFFFF.................................W.....FFFFFFFF..................FFF....................................FFFFFFFFFFFFFF........FFFF",
+      "FFFFFF..........FFFFFFFFFFFFFFFFFF.............................WW....FFFFFFF...................FFF.........................................FFFFFFFFFF......FFFFF",
+      "FFFFFF...............FFFFFFFFFFFFFF.............................W....FFFFFF...................FFFFF................................................FF.......FFFF",
+      "FFFFFF..................FFFFFFFFFFF.............................FWFFFFFFFFF...................FFFFF.........................................................FFFF",
+      "FFFFFF......................FFFFFFFFFF.........................FFWWFFFFFFFFF..................FFFFF.........................................................FFFF",
+      "FFFFFF.......................FFFFFFFFFFFF......................FFFWFFFFFFFFF..................FFFFF.....H....................................................FFF",
+      "FFFFFF.......................FFFFFFFFFFFFF.....................FFFFFFFFFFFFF.................FFFFFF.....HH...................................................FFF",
+      "FFFFFF.......................FFFFFFFFFFFF......................FFFFFFFFFFFFF..................FFFFF..........................................................FFF",
+      "FFFFFF.......................FFFFFFFFFF.......................FFFFFFFFFFFFFFF.................FFFFF.............................................................",
+      "FFFFF.......................FFFFFFFFFF.......................FFFFFFFFFF...FFF...................................................................................",
+      "FFFFF.....FFFF..............FFFFFFFFFF..................FFFFFFFFFFFFFF.....FFF..................................................................................",
+      "FFFFFFF..FFFFF..............FFFFFFFFFF.......FFFFF....FFHFFFFFFFFFFFF......FFF........................................................................FFFF......",
+      "FFFFFFFFFFFFF...............FFFFFFFFF.......FFFFFFFFFFFHHHFFFFFFFFFFF......FFFFFFFFF..................................................................FFFFF.....",
+      "FFFFFFFFFFF..................FFFFFFF.......FFFFFFFFFFFFHHHFFFFFFFFFF........FFFFFFFF..................................................................FFFFFF....",
+      "FFFFFFFFFFF..................FFFFFFF.......FFFFFFFFFFFHHHHFFFFFFFFFF........FFFFFFFFF.................................................................FFFFFF...."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "bobruisk": {
+        "x": 6600,
+        "y": 50200
+      },
+      "titovka": {
+        "x": 9000,
+        "y": 49800
+      },
+      "parichi": {
+        "x": 19800,
+        "y": 12600
+      },
+      "rogachev": {
+        "x": 62200,
+        "y": 44600
+      },
+      "zhlobin": {
+        "x": 60200,
+        "y": 22600
+      },
+      "kirovsk": {
+        "x": 23800,
+        "y": 61400
+      },
+      "ozarichi": {
+        "x": 10600,
+        "y": 9400
+      },
+      "glusha": {
+        "x": 200,
+        "y": 44600
+      },
+      "staryedorogi": {
+        "x": 200,
+        "y": 61400
+      },
+      "e_edge": {
+        "x": 63800,
+        "y": 44600
+      },
+      "se_edge": {
+        "x": 63800,
+        "y": 22600
+      },
+      "s_edge": {
+        "x": 10600,
+        "y": 200
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 3000
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 44600
+      },
+      "nw_edge": {
+        "x": 200,
+        "y": 63800
+      },
+      "n_edge": {
+        "x": 23800,
+        "y": 63800
+      }
+    },
+    "edges": [
+      {
+        "from": "e_edge",
+        "to": "rogachev",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rogachev",
+        "to": "titovka",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "titovka",
+        "to": "bobruisk",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bobruisk",
+        "to": "glusha",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "glusha",
+        "to": "w_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bobruisk",
+        "to": "staryedorogi",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "staryedorogi",
+        "to": "nw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bobruisk",
+        "to": "kirovsk",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kirovsk",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "se_edge",
+        "to": "zhlobin",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "zhlobin",
+        "to": "titovka",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "zhlobin",
+        "to": "parichi",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "parichi",
+        "to": "bobruisk",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "parichi",
+        "to": "ozarichi",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ozarichi",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ozarichi",
+        "to": "sw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ozarichi",
+        "to": "glusha",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rogachev",
+        "to": "kirovsk",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 55,
+    "objectives": [
+      {
+        "id": "bobruisk",
+        "name": "ボブルイスク",
+        "x": 6600,
+        "y": 50200,
+        "radiusM": 1200,
+        "weight": 3,
+        "initialHolder": "de"
+      },
+      {
+        "id": "titovka",
+        "name": "ティトフカの橋",
+        "x": 9000,
+        "y": 49800,
+        "radiusM": 800,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "parichi",
+        "name": "パリチ",
+        "x": 19800,
+        "y": 12600,
+        "radiusM": 900,
+        "weight": 2,
+        "initialHolder": "de"
+      },
+      {
+        "id": "glusha",
+        "name": "グルシャへの道(西)",
+        "x": 200,
+        "y": 44600,
+        "radiusM": 1000,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "kirovsk",
+        "name": "キロフスク(北)",
+        "x": 23800,
+        "y": 61400,
+        "radiusM": 1000,
+        "weight": 1,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "su": {
+        "conditions": [
+          {
+            "id": "hold:bobruisk",
+            "type": "hold",
+            "objective": "bobruisk",
+            "points": 3
+          },
+          {
+            "id": "hold:titovka",
+            "type": "hold",
+            "objective": "titovka",
+            "points": 2
+          },
+          {
+            "id": "hold:parichi",
+            "type": "hold",
+            "objective": "parichi",
+            "points": 2
+          },
+          {
+            "id": "hold:glusha",
+            "type": "hold",
+            "objective": "glusha",
+            "points": 1
+          },
+          {
+            "id": "hold:kirovsk",
+            "type": "hold",
+            "objective": "kirovsk",
+            "points": 1
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.45,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:bobruisk",
+            "hold:titovka",
+            "hold:parichi"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:parichi",
+            "hold:titovka"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:bobruisk",
+            "type": "hold",
+            "objective": "bobruisk",
+            "points": 3
+          },
+          {
+            "id": "hold:titovka",
+            "type": "hold",
+            "objective": "titovka",
+            "points": 2
+          },
+          {
+            "id": "hold:parichi",
+            "type": "hold",
+            "objective": "parichi",
+            "points": 2
+          },
+          {
+            "id": "hold:glusha",
+            "type": "hold",
+            "objective": "glusha",
+            "points": 1
+          },
+          {
+            "id": "hold:kirovsk",
+            "type": "hold",
+            "objective": "kirovsk",
+            "points": 1
+          },
+          {
+            "id": "su-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 8,
+          "requires": [
+            "hold:bobruisk",
+            "hold:titovka",
+            "hold:parichi"
+          ]
+        },
+        "limited": {
+          "minPoints": 4,
+          "requires": [
+            "hold:bobruisk"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "su": 30,
+      "de": 24
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 18,
+      "hours": 6,
+      "everyTurns": 19
+    },
+    "reinforcements": [
+      {
+        "id": "su-1mc",
+        "side": "su",
+        "toe": "su-tank-bde-1944",
+        "x": 63800,
+        "y": 22600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 23,
+        "name": "第1機械化軍団の旅団(第48軍の後ろから)"
+      },
+      {
+        "id": "su-1mc-b",
+        "side": "su",
+        "toe": "su-rifle-regt-1944",
+        "x": 63800,
+        "y": 22600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 24,
+        "name": "第1機械化軍団の機械化旅団"
+      },
+      {
+        "id": "su-105rc",
+        "side": "su",
+        "toe": "su-rifle-regt-1944",
+        "x": 10600,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.85,
+        "turn": 21,
+        "name": "第65軍の第105狙撃兵軍団の師団"
+      },
+      {
+        "id": "su-3a-r3",
+        "side": "su",
+        "toe": "su-rifle-regt-1944",
+        "x": 63800,
+        "y": 44600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 21,
+        "name": "第3軍の狙撃兵師団(予備)"
+      },
+      {
+        "id": "de-12pz",
+        "side": "de",
+        "toe": "de-pz4-abt-1944",
+        "x": 200,
+        "y": 63800,
+        "facing": 135,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.6,
+        "turn": 44,
+        "name": "第12装甲師団の先頭(北西から。TODO(要裏取り):着いた時刻)"
+      },
+      {
+        "id": "de-12pz-gr",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 200,
+        "y": 63800,
+        "facing": 135,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.6,
+        "turn": 46,
+        "name": "第12装甲師団の装甲擲弾兵連隊"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "su-16va",
+        "side": "su",
+        "name": "第16航空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "il2",
+            "name": "Il-2 攻撃機",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 96
+          },
+          {
+            "id": "fi",
+            "name": "戦闘機(Yak-9・La-5)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 72
+          }
+        ],
+        "allotment": {
+          "min": 0.4,
+          "max": 0.6
+        },
+        "notes": "機数・出撃数は TODO(要裏取り)。仮置き"
+      },
+      {
+        "id": "de-6lf",
+        "side": "de",
+        "name": "第6航空艦隊",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 200000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fi",
+            "name": "Bf 109・Fw 190",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 24
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "仮置き"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "su-3a-1",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 54493,
+      "y": 58859,
+      "facing": 273,
+      "formation": "deployed",
+      "name": "第3軍の狙撃兵師団(1)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-3a-2",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 54235,
+      "y": 54217,
+      "facing": 273,
+      "formation": "deployed",
+      "name": "第3軍の狙撃兵師団(2)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-3a-3",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 53977,
+      "y": 49575,
+      "facing": 273,
+      "formation": "deployed",
+      "name": "第3軍の狙撃兵師団(3)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-3a-4",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 53613,
+      "y": 44925,
+      "facing": 275,
+      "formation": "deployed",
+      "name": "第3軍の狙撃兵師団(4)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-3a-5",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 53204,
+      "y": 40294,
+      "facing": 275,
+      "formation": "deployed",
+      "name": "第3軍の狙撃兵師団(5)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-3a-r1",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 56284,
+      "y": 55034,
+      "facing": 273,
+      "formation": "column",
+      "name": "第3軍の狙撃兵師団(第2梯団 1)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-3a-r2",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 55687,
+      "y": 45675,
+      "facing": 275,
+      "formation": "column",
+      "name": "第3軍の狙撃兵師団(第2梯団 2)",
+      "training": "regular",
+      "strength": 0.8
+    },
+    {
+      "id": "su-9tk-1",
+      "side": "su",
+      "toe": "su-tank-bde-1944",
+      "x": 57678,
+      "y": 53094,
+      "facing": 273,
+      "formation": "column",
+      "name": "第9戦車軍団の戦車旅団(1)",
+      "training": "regular"
+    },
+    {
+      "id": "su-9tk-2",
+      "side": "su",
+      "toe": "su-tank-bde-1944",
+      "x": 57523,
+      "y": 50309,
+      "facing": 273,
+      "formation": "column",
+      "name": "第9戦車軍団の戦車旅団(2)",
+      "training": "regular"
+    },
+    {
+      "id": "su-9tk-3",
+      "side": "su",
+      "toe": "su-tank-bde-1944",
+      "x": 57345,
+      "y": 47396,
+      "facing": 275,
+      "formation": "column",
+      "name": "第9戦車軍団の戦車旅団(3)",
+      "training": "regular"
+    },
+    {
+      "id": "su-3a-art1",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 57282,
+      "y": 54979,
+      "facing": 273,
+      "formation": "deployed",
+      "name": "第3軍の砲兵(1)"
+    },
+    {
+      "id": "su-3a-art2",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 56846,
+      "y": 47439,
+      "facing": 275,
+      "formation": "deployed",
+      "name": "第3軍の砲兵(2)"
+    },
+    {
+      "id": "su-48a-1",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 52714,
+      "y": 34736,
+      "facing": 275,
+      "formation": "deployed",
+      "name": "第48軍の狙撃兵師団(1)",
+      "training": "regular",
+      "strength": 0.75
+    },
+    {
+      "id": "su-48a-2",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 51329,
+      "y": 29249,
+      "facing": 285,
+      "formation": "deployed",
+      "name": "第48軍の狙撃兵師団(2)",
+      "training": "regular",
+      "strength": 0.75
+    },
+    {
+      "id": "su-48a-3",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 49929,
+      "y": 23849,
+      "facing": 285,
+      "formation": "deployed",
+      "name": "第48軍の狙撃兵師団(3)",
+      "training": "regular",
+      "strength": 0.75
+    },
+    {
+      "id": "su-48a-r1",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 53265,
+      "y": 28747,
+      "facing": 285,
+      "formation": "column",
+      "name": "第48軍の狙撃兵師団(第2梯団)",
+      "training": "regular",
+      "strength": 0.75
+    },
+    {
+      "id": "su-48a-art",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 54233,
+      "y": 28496,
+      "facing": 285,
+      "formation": "deployed",
+      "name": "第48軍の砲兵"
+    },
+    {
+      "id": "su-48a-sp",
+      "side": "su",
+      "toe": "su-sp-regt-su76",
+      "x": 53481,
+      "y": 31573,
+      "facing": 285,
+      "formation": "deployed",
+      "name": "第48軍の自走砲連隊(SU-76)",
+      "training": "regular"
+    },
+    {
+      "id": "su-65a-1",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 33277,
+      "y": 15031,
+      "facing": 327,
+      "formation": "deployed",
+      "name": "第65軍の狙撃兵師団(1)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-65a-2",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 28594,
+      "y": 12000,
+      "facing": 327,
+      "formation": "deployed",
+      "name": "第65軍の狙撃兵師団(2)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-65a-3",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 23910,
+      "y": 8970,
+      "facing": 327,
+      "formation": "deployed",
+      "name": "第65軍の狙撃兵師団(3)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-65a-4",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 18524,
+      "y": 7198,
+      "facing": 351,
+      "formation": "deployed",
+      "name": "第65軍の狙撃兵師団(4)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-65a-5",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 13008,
+      "y": 6362,
+      "facing": 351,
+      "formation": "deployed",
+      "name": "第65軍の狙撃兵師団(5)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-65a-r1",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 28119,
+      "y": 9311,
+      "facing": 327,
+      "formation": "column",
+      "name": "第65軍の狙撃兵師団(第2梯団 1)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-65a-r2",
+      "side": "su",
+      "toe": "su-rifle-regt-1944",
+      "x": 18823,
+      "y": 5220,
+      "facing": 351,
+      "formation": "column",
+      "name": "第65軍の狙撃兵師団(第2梯団 2)",
+      "training": "regular",
+      "strength": 0.85
+    },
+    {
+      "id": "su-1gtk-1",
+      "side": "su",
+      "toe": "su-tank-bde-1944",
+      "x": 28934,
+      "y": 8052,
+      "facing": 327,
+      "formation": "column",
+      "name": "第1親衛戦車軍団の戦車旅団(1)",
+      "training": "veteran"
+    },
+    {
+      "id": "su-1gtk-2",
+      "side": "su",
+      "toe": "su-tank-bde-1944",
+      "x": 25811,
+      "y": 6031,
+      "facing": 327,
+      "formation": "column",
+      "name": "第1親衛戦車軍団の戦車旅団(2)",
+      "training": "veteran"
+    },
+    {
+      "id": "su-1gtk-3",
+      "side": "su",
+      "toe": "su-tank-bde-1944",
+      "x": 20887,
+      "y": 4016,
+      "facing": 351,
+      "formation": "column",
+      "name": "第1親衛戦車軍団の戦車旅団(3)",
+      "training": "veteran"
+    },
+    {
+      "id": "su-65a-art1",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 28662,
+      "y": 8471,
+      "facing": 327,
+      "formation": "deployed",
+      "name": "第65軍の砲兵(1)"
+    },
+    {
+      "id": "su-65a-art2",
+      "side": "su",
+      "toe": "su-art-bn-m30",
+      "x": 18973,
+      "y": 4232,
+      "facing": 351,
+      "formation": "deployed",
+      "name": "第65軍の砲兵(2)"
+    },
+    {
+      "id": "de-35k-1",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 53446,
+      "y": 59848,
+      "facing": 93,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(1)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-2",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 53137,
+      "y": 54278,
+      "facing": 93,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(2)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-3",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 52827,
+      "y": 48708,
+      "facing": 93,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(3)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-4",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 52354,
+      "y": 43169,
+      "facing": 95,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(4)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-5",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 51863,
+      "y": 37612,
+      "facing": 95,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(5)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-6",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 50965,
+      "y": 32226,
+      "facing": 105,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(6)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-7",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 49564,
+      "y": 26825,
+      "facing": 105,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(7)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-8",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 46791,
+      "y": 23200,
+      "facing": 154,
+      "formation": "deployed",
+      "name": "第35軍団の歩兵連隊(8)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-35k-stug",
+      "side": "de",
+      "toe": "de-stug-brigade-1944",
+      "x": 50431,
+      "y": 48841,
+      "facing": 93,
+      "formation": "deployed",
+      "name": "第35軍団の突撃砲旅団",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "de-35k-art1",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 48692,
+      "y": 53594,
+      "facing": 93,
+      "formation": "deployed",
+      "name": "第35軍団の砲兵(北)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-35k-art2",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 46239,
+      "y": 31530,
+      "facing": 105,
+      "formation": "deployed",
+      "name": "第35軍団の砲兵(南)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-41k-1",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 38427,
+      "y": 19137,
+      "facing": 154,
+      "formation": "deployed",
+      "name": "第41装甲軍団の歩兵連隊(1)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-41k-2",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 32680,
+      "y": 15955,
+      "facing": 147,
+      "formation": "deployed",
+      "name": "第41装甲軍団の歩兵連隊(2)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-41k-3",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 27215,
+      "y": 12419,
+      "facing": 147,
+      "formation": "deployed",
+      "name": "第41装甲軍団の歩兵連隊(3)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-41k-4",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 21751,
+      "y": 8883,
+      "facing": 147,
+      "formation": "deployed",
+      "name": "第41装甲軍団の歩兵連隊(4)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-41k-5",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 15601,
+      "y": 7868,
+      "facing": 171,
+      "formation": "deployed",
+      "name": "第41装甲軍団の歩兵連隊(5)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-41k-6",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 9166,
+      "y": 6893,
+      "facing": 171,
+      "formation": "deployed",
+      "name": "第41装甲軍団の歩兵連隊(6)",
+      "training": "regular",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-41k-art1",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 27948,
+      "y": 18133,
+      "facing": 147,
+      "formation": "deployed",
+      "name": "第41装甲軍団の砲兵(東)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-41k-art2",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 13103,
+      "y": 11939,
+      "facing": 171,
+      "formation": "deployed",
+      "name": "第41装甲軍団の砲兵(西)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-41k-pak",
+      "side": "de",
+      "toe": "de-pak-abt-1944",
+      "x": 23841,
+      "y": 12499,
+      "facing": 147,
+      "formation": "deployed",
+      "name": "軍の対戦車大隊",
+      "strength": 0.6
+    },
+    {
+      "id": "de-20pz-pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 21800,
+      "y": 40200,
+      "facing": 90,
+      "formation": "column",
+      "name": "第20装甲師団の戦車大隊(弱った)",
+      "training": "veteran",
+      "strength": 0.6
+    },
+    {
+      "id": "de-20pz-gr1",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 20600,
+      "y": 41400,
+      "facing": 90,
+      "formation": "column",
+      "name": "第20装甲師団の装甲擲弾兵連隊(1)",
+      "training": "veteran",
+      "strength": 0.55
+    },
+    {
+      "id": "de-20pz-gr2",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 23400,
+      "y": 39000,
+      "facing": 90,
+      "formation": "column",
+      "name": "第20装甲師団の装甲擲弾兵連隊(2)",
+      "training": "veteran",
+      "strength": 0.55
+    },
+    {
+      "id": "de-bob",
+      "side": "de",
+      "toe": "de-gr-1944",
+      "x": 6600,
+      "y": 50200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "ボブルイスクの守備隊(要塞司令官)",
+      "training": "green",
+      "strength": 0.6,
+      "entrenchment": 3
+    },
+    {
+      "id": "de-9a-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 11800,
+      "y": 47000,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第9軍の砲兵(ボブルイスクの東)",
+      "strength": 0.6
+    }
+  ],
+  "depots": [
+    {
+      "id": "su-east",
+      "side": "su",
+      "nodeId": "e_edge",
+      "ammoT": 1200,
+      "fuelT": 400,
+      "ammoPerDayT": 400,
+      "fuelPerDayT": 120
+    },
+    {
+      "id": "su-south",
+      "side": "su",
+      "nodeId": "s_edge",
+      "ammoT": 1000,
+      "fuelT": 300,
+      "ammoPerDayT": 300,
+      "fuelPerDayT": 100
+    },
+    {
+      "id": "de-west",
+      "side": "de",
+      "nodeId": "w_edge",
+      "ammoT": 400,
+      "fuelT": 100,
+      "ammoPerDayT": 100,
+      "fuelPerDayT": 20
+    },
+    {
+      "id": "de-nw",
+      "side": "de",
+      "nodeId": "nw_edge",
+      "ammoT": 300,
+      "fuelT": 80,
+      "ammoPerDayT": 80,
+      "fuelPerDayT": 20
+    }
+  ],
+  "formations": {
+    "su-1bf": {
+      "name": "第1白ロシア方面軍(ロコソフスキー)",
+      "side": "su",
+      "units": []
+    },
+    "su-3ak": {
+      "name": "第3軍(ゴルバトフ)",
+      "side": "su",
+      "parent": "su-1bf",
+      "units": [
+        "su-3a-1",
+        "su-3a-2",
+        "su-3a-3",
+        "su-3a-4",
+        "su-3a-5",
+        "su-3a-r1",
+        "su-3a-r2",
+        "su-3a-art1",
+        "su-3a-art2",
+        "su-3a-r3"
+      ]
+    },
+    "su-9tkk": {
+      "name": "第9戦車軍団",
+      "side": "su",
+      "parent": "su-1bf",
+      "units": [
+        "su-9tk-1",
+        "su-9tk-2",
+        "su-9tk-3"
+      ]
+    },
+    "su-48ak": {
+      "name": "第48軍(ロマネンコ)",
+      "side": "su",
+      "parent": "su-1bf",
+      "units": [
+        "su-48a-1",
+        "su-48a-2",
+        "su-48a-3",
+        "su-48a-r1",
+        "su-48a-art",
+        "su-48a-sp"
+      ]
+    },
+    "su-65ak": {
+      "name": "第65軍(バトフ)",
+      "side": "su",
+      "parent": "su-1bf",
+      "units": [
+        "su-65a-1",
+        "su-65a-2",
+        "su-65a-3",
+        "su-65a-4",
+        "su-65a-5",
+        "su-65a-r1",
+        "su-65a-r2",
+        "su-65a-art1",
+        "su-65a-art2",
+        "su-105rc"
+      ]
+    },
+    "su-1gtkk": {
+      "name": "第1親衛戦車軍団(パノフ)",
+      "side": "su",
+      "parent": "su-1bf",
+      "units": [
+        "su-1gtk-1",
+        "su-1gtk-2",
+        "su-1gtk-3"
+      ]
+    },
+    "su-1mck": {
+      "name": "第1機械化軍団",
+      "side": "su",
+      "parent": "su-1bf",
+      "units": [
+        "su-1mc",
+        "su-1mc-b"
+      ]
+    },
+    "de-9a": {
+      "name": "独第9軍(ヨルダン)",
+      "side": "de",
+      "units": []
+    },
+    "de-35kn": {
+      "name": "第35軍団の北半分",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-35k-1",
+        "de-35k-2",
+        "de-35k-3",
+        "de-35k-4",
+        "de-35k-stug",
+        "de-35k-art1"
+      ]
+    },
+    "de-35ks": {
+      "name": "第35軍団の南半分",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-35k-5",
+        "de-35k-6",
+        "de-35k-7",
+        "de-35k-8",
+        "de-35k-art2"
+      ]
+    },
+    "de-9aart": {
+      "name": "第9軍の砲兵",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-9a-art"
+      ]
+    },
+    "de-41kk": {
+      "name": "第41装甲軍団(ホフマイスター)",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-41k-1",
+        "de-41k-2",
+        "de-41k-3",
+        "de-41k-4",
+        "de-41k-5",
+        "de-41k-6",
+        "de-41k-art1",
+        "de-41k-art2",
+        "de-41k-pak"
+      ]
+    },
+    "de-20pzd": {
+      "name": "第20装甲師団",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-20pz-pz",
+        "de-20pz-gr1",
+        "de-20pz-gr2"
+      ]
+    },
+    "de-bobf": {
+      "name": "ボブルイスクの守備隊",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-bob"
+      ]
+    },
+    "de-12pzd": {
+      "name": "第12装甲師団",
+      "side": "de",
+      "parent": "de-9a",
+      "units": [
+        "de-12pz",
+        "de-12pz-gr"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "su-3a",
+      "side": "su",
+      "name": "第3軍(北。ロガチョフの西からボブルイスクの東へ)",
+      "formations": [
+        "su-3ak"
+      ]
+    },
+    {
+      "id": "su-9tk",
+      "side": "su",
+      "name": "第9戦車軍団と第48軍(北の突破と真ん中)",
+      "formations": [
+        "su-9tkk",
+        "su-48ak"
+      ]
+    },
+    {
+      "id": "su-65a",
+      "side": "su",
+      "name": "第65軍(南。ベレジナ川の西岸からボブルイスクへ)",
+      "formations": [
+        "su-65ak"
+      ]
+    },
+    {
+      "id": "su-1gtk",
+      "side": "su",
+      "name": "第1親衛戦車軍団と第1機械化軍団",
+      "formations": [
+        "su-1gtkk",
+        "su-1mck"
+      ]
+    },
+    {
+      "id": "de-35n",
+      "side": "de",
+      "name": "第35軍団の北半分",
+      "formations": [
+        "de-35kn"
+      ]
+    },
+    {
+      "id": "de-35s",
+      "side": "de",
+      "name": "第35軍団の南半分と軍の砲兵",
+      "formations": [
+        "de-35ks",
+        "de-9aart"
+      ]
+    },
+    {
+      "id": "de-41",
+      "side": "de",
+      "name": "第41装甲軍団",
+      "formations": [
+        "de-41kk"
+      ]
+    },
+    {
+      "id": "de-res",
+      "side": "de",
+      "name": "第20装甲師団・ボブルイスクの守備隊・第12装甲師団",
+      "formations": [
+        "de-20pzd",
+        "de-bobf",
+        "de-12pzd"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "su",
+    "level": "decisive",
+    "summary": "北の第3軍は第35軍団をベレジナ川へ追い詰め、南の第65軍と第1親衛戦車軍団は第41装甲軍団を破ってボブルイスクへ回り込んだ。27日には2つの軍団がボブルイスクの東で包囲され、29日にボブルイスクは落ちた。独の損害は戦死約5万・捕虜約2万、包囲から逃れたのは8千〜1万2千とする資料がある。"
+  }
+}
