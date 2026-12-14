@@ -23,6 +23,10 @@ export interface Unit {
   landingSec?: number;
   /** 障害物(地雷原・鉄条網・対戦車壕)で止まっている残り(秒)。この間は動けない(engineering.ts) */
   obstacleHaltSec?: number;
+  /** 伏撃を受けた混乱の残り(秒)。この間は火力が combat.ambush.firepowerMultiplier 倍 */
+  ambushedSec?: number;
+  /** 伏撃を受けて殺傷地帯で止まっている残り(秒)。この間は動けない */
+  ambushHaltSec?: number;
   /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */
   crowding?: { sec: number; overlap: number };
   /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { counterattackMultiplier, createUnit, detectionRange, holdingZones, reconSignature, resolveTurn, stanceSignature, updateFatigue, updateMorale, type GameState } from "../src/index.js";
+import { counterattackMultiplier, createUnit, firepowerFactors, detectionRange, holdingZones, reconSignature, resolveTurn, stanceSignature, updateFatigue, updateMorale, type GameState } from "../src/index.js";
 import { ger, inf, rules, state, unitOf, wideCtx } from "./helpers.js";
 
 const AMBUSH = rules.stances.ambush!;
@@ -166,5 +166,49 @@ describe("条件付き命令(ユーザー判断で陸の選択肢を入れ替え
     expect(hit.events.some((e) => e.type === "conditionalTriggered" && e.unitId === "a")).toBe(true);
     const quiet = resolveTurn(state(inf("a", 3000, 2000, { formation: "deployed" }), ger("g", 9000, 9000)), [order], wideCtx);
     expect(quiet.events.some((e) => e.type === "conditionalTriggered")).toBe(false);
+  });
+});
+
+describe("伏撃を受けた混乱(combat.ambush。ユーザー判断 2026-12)", () => {
+  const AM = rules.combat.ambush!;
+  /** 森林の縁(5950, 5150)で伏撃する部隊の、撃ち始める距離の内に敵を置いて1ターン */
+  function sprung(formation: "column" | "deployed", where: "forest" | "plain" = "forest") {
+    const [x, y] = where === "forest" ? [5950, 5150] : [3000, 2000];
+    const s = state(inf("d", x, y, { stance: "ambush", formation: "deployed", facing: 90 }), ger("g", x + 150, where === "forest" ? 5000 : y, { formation, facing: 270 }));
+    const r = resolveTurn(s, [], wideCtx);
+    const hit = r.events.find((e) => e.type === "ambushed" && e.unitId === "g") as { morale: number } | undefined;
+    return { r, hit, sprung: r.events.some((e) => e.type === "ambushSprung" && e.unitId === "d") };
+  }
+
+  it("期待挙動:気づいていなかった縦隊は、伏撃の初撃で士気を一度に失う", () => {
+    const { hit, sprung: ok } = sprung("column");
+    expect(ok).toBe(true);
+    expect(hit!.morale).toBeCloseTo(AM.moraleLoss);
+  });
+
+  it("期待挙動:展開した部隊も混乱するが、縦隊の deployedShare 倍だけ", () => {
+    const { hit } = sprung("deployed");
+    expect(hit!.morale).toBeCloseTo(AM.moraleLoss * AM.deployedShare);
+  });
+
+  it("撃ち手を見つけていた部隊(平地の伏撃)は混乱しない", () => {
+    const { hit } = sprung("column", "plain");
+    expect(hit).toBeUndefined();
+  });
+
+  it("混乱の間は火力が落ちる(補正の札に出る)", () => {
+    const u = createUnit(ger("g", 1000, 1000, { formation: "deployed" }));
+    expect(firepowerFactors(u, wideCtx).some((f) => f.id === "ambushed")).toBe(false);
+    u.ambushedSec = 60;
+    expect(firepowerFactors(u, wideCtx).find((f) => f.id === "ambushed")?.value).toBeCloseTo(AM.firepowerMultiplier);
+  });
+
+  it("期待挙動:伏撃を受けた部隊は、しばらく殺傷地帯で止まる(同じ命令でも伏撃のない所より進まない)", () => {
+    const go = (stance: string) => {
+      const s = state(inf("d", 5950, 5150, { stance, formation: "deployed", facing: 90, ...(stance === "ambush" ? {} : { revealed: true }) }), ger("g", 6100, 5000, { formation: "deployed", facing: 270 }));
+      const r = resolveTurn(s, [{ unitId: "g", waypoints: [{ x: 9000, y: 5000 }], moveMode: "combat" }], wideCtx);
+      return unitOf(r.state, "g").pos.x;
+    };
+    expect(go("ambush")).toBeLessThan(go("standard"));
   });
 });

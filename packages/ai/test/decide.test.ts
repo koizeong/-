@@ -96,6 +96,62 @@ describe("AIの判断", () => {
     expect(ambushCase(0, { x: 0, y: 500 })?.stance ?? "standard").not.toBe("ambush");
   });
 
+  it("敵がまだ見えていなくても、来る向き(敵の持つ目標)が正面の近くなら、町の守備隊は先に伏撃に入る(ユーザー判断 2026-12)", () => {
+    const preset = (facing: number) => {
+      const v = symCtx.scenario.victory.us!;
+      const ctx: SimContext = {
+        ...symCtx,
+        scenario: { ...symCtx.scenario, victory: { ...symCtx.scenario.victory, us: { ...v, limited: { ...v.limited, requires: [] } } } },
+      };
+      const units = symUnits().filter((u) => u.id === "us-inf1" || u.id === "de-inf1");
+      const s = startScenario(units.map(createUnit), 1, ctx, symDepots);
+      s.objectives.center = "us";
+      // 北の交差点(中央の 3km 北)は敵が持っている。敵の部隊は見えない遠く
+      s.objectives.north = "de";
+      const center = ctx.scenario.objectives.find((o) => o.id === "center")!;
+      const us = unitById(s, "us-inf1");
+      us.pos = { x: center.x, y: center.y };
+      us.facing = facing;
+      us.formation = "deployed";
+      unitById(s, "de-inf1").pos = { x: 9500, y: 9800 };
+      const view = viewForSide(s, "us");
+      expect(view.contacts).toEqual([]);
+      return decide(view, ctx).orders.find((x) => x.unitId === "us-inf1");
+    };
+    expect(preset(0)?.stance).toBe("ambush");
+    // 来る向きが背後なら入らない
+    expect(preset(180)?.stance ?? "standard").not.toBe("ambush");
+  });
+
+  /** us-inf1 が西の外れ(森の帯の手前)から中央の町へ向かう。中央の持ち主を holder にする */
+  const approachCenter = (holder: "de" | null) => {
+    const units = symUnits().filter((u) => u.id === "us-inf1" || u.id === "de-inf1");
+    const s = startScenario(units.map(createUnit), 1, symCtx, symDepots);
+    s.objectives.center = holder;
+    s.objectives.north = "us";
+    s.objectives.south = "us";
+    const us = unitById(s, "us-inf1");
+    us.pos = { x: 1000, y: 5125 };
+    us.facing = 90;
+    us.formation = "column";
+    // 敵は見えない遠く
+    unitById(s, "de-inf1").pos = { x: 9500, y: 9500 };
+    const o = decide(viewForSide(s, "us"), symCtx).orders.find((x) => x.unitId === "us-inf1");
+    return o;
+  };
+
+  it("攻め手は、敵の持つ目標の近くの森を縦隊で抜けない(伏撃への用心。ユーザー判断 2026-12)", () => {
+    const o = approachCenter("de");
+    expect(o?.waypoints?.length).toBeGreaterThan(0);
+    expect(o?.moveMode).toBe("combat");
+  });
+
+  it("敵の気配がなければ、森の手前でも行軍(縦隊)で進む", () => {
+    const o = approachCenter(null);
+    expect(o?.waypoints?.length).toBeGreaterThan(0);
+    expect(o?.moveMode).toBe("march");
+  });
+
   it("伏撃している部隊を動かすときは、姿勢も動ける姿勢に戻す", () => {
     const s = symStart(1);
     const u = unitById(s, "us-inf1");
@@ -601,9 +657,11 @@ describe("後手からの一撃と予備", () => {
   });
 
   it("前進してきた敵が近くに見えれば、前のターンに動かなかった部隊が反撃に出る(姿勢は変えない)", () => {
-    // 反撃の判断だけを見るため、目標の価値を0にする(目標を守る・奪う候補と比べないように)
+    // 反撃の判断だけを見るため、目標の価値を0にする(目標を守る・奪う候補と比べないように)。
+    // 縦隊の受ける損害は前の1.5倍のまま(2.0倍では前進してきた縦隊が1ターンで潰走し、反撃ではなく追撃になる)
     const ctx: SimContext = {
       ...symCtx,
+      rules: { ...symCtx.rules, combat: { ...symCtx.rules.combat, formationDamageTaken: { ...symCtx.rules.combat.formationDamageTaken, column: 1.5 } } },
       scenario: {
         ...symCtx.scenario,
         objectives: symCtx.scenario.objectives.map((o) => ({ ...o, weight: 0 })),
@@ -621,7 +679,7 @@ describe("後手からの一撃と予備", () => {
       g.formation = "deployed";
       g.strength = 0.8;
       // 1ターン進めて見えている状態にし、de-inf1 が前のターンに動いたことにする(記録はターン終了時)
-      const seen = resolveTurn(s, enemyMoved ? [{ unitId: "de-inf1", waypoints: [{ x: 2000, y: 9300 }] }] : [], ctx).state;
+      const seen = resolveTurn(s, enemyMoved ? [{ unitId: "de-inf1", waypoints: [{ x: 2000, y: 9300 }]}] : [], ctx).state;
       unitById(seen, "us-inf1").movedLastTurn = false;
       const v = viewForSide(seen, "us");
       const o = decide(v, ctx, { caution: 0.5, noise: 0 }).orders.find((x) => x.unitId === "us-inf1");

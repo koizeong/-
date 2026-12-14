@@ -108,7 +108,8 @@ describe("伏撃", () => {
 
   it("隠れた状態から撃ち始めると、最初の数分は火力が上がる。撃ったターンは露呈し、撃たずに1ターン過ごすとまた隠れる", () => {
     // 近づいてくる敵を、伏撃で待ち構える
-    const s0 = state(inf("amb", 1000, 2000, { stance: "ambush", formation: "deployed", facing: 90 }), ger("g", 1500, 2000, { formation: "deployed", facing: 270 }));
+    // 撃ち始める距離(holdFireBeyondM)の内に置く
+    const s0 = state(inf("amb", 1000, 2000, { stance: "ambush", formation: "deployed", facing: 90 }), ger("g", 1000 + AMBUSH.holdFireBeyondM! - 50, 2000, { formation: "deployed", facing: 270 }));
     const r = resolveTurn(s0, [], wideCtx);
     const hits = r.events.filter((e) => e.unitId === "g" && e.type === "hit") as { t: number; strength: number }[];
     const first = hits[0]!;

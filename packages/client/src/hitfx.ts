@@ -18,6 +18,7 @@ const BIG_OUT: Record<Exclude<ReplayHitMark["kind"], "hit">, string> = {
   routed: "敵潰走!",
   surrendered: "敵投降!",
   overrun: "蹂躙!",
+  ambushed: "伏撃!",
 };
 
 const BIG_IN: Record<Exclude<ReplayHitMark["kind"], "hit">, string> = {
@@ -25,6 +26,7 @@ const BIG_IN: Record<Exclude<ReplayHitMark["kind"], "hit">, string> = {
   routed: "潰走!",
   surrendered: "投降!",
   overrun: "蹂躙された!",
+  ambushed: "伏撃された!",
 };
 
 /** 敵に与えた損害の文字(戦力の割合で3段階) */

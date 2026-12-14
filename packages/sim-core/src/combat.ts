@@ -116,6 +116,7 @@ export function firepowerFactors(a: Unit, ctx: SimContext): Factor[] {
   push(out, "commander", commanderLabel(a, ctx), commanderEffect(a, "firepower", ctx));
   push(out, "disorder", `隊形の乱れ ${pct(disorderOf(a))}`, disorderFirepowerMultiplier(a, ctx));
   push(out, "crowding", "密集(味方が射線をふさぐ)", crowdingFirepower(a, ctx));
+  if (a.ambushedSec && rules.combat.ambush) push(out, "ambushed", "伏撃を受けた混乱", rules.combat.ambush.firepowerMultiplier);
   push(out, "antiAirRole", "防空の配置(地上は控えめに撃つ)", antiAirGroundFireMultiplier(a, ctx));
   return out;
 }

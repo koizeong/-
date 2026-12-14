@@ -634,6 +634,20 @@ export const CombatRulesSchema = z.object({
       durationMinutes: z.number().positive(),
     })
     .optional(),
+  /**
+   * 伏撃を受けた混乱(ユーザー判断 2026-12。省略は混乱なし)。隠れた伏撃の部隊(姿勢の revealOnFire)の初撃を、
+   * それを見つけていなかった陸の部隊が受けると、士気を一度に moraleLoss 失い、shockMinutes の間は火力が firepowerMultiplier 倍、
+   * haltMinutes の間は動けない(殺傷地帯に閉じ込められる)。縦隊・展開中でない(展開した)部隊は、どれも deployedShare 倍だけ効く
+   */
+  ambush: z
+    .object({
+      moraleLoss: z.number().min(0).max(1),
+      shockMinutes: z.number().min(0),
+      firepowerMultiplier: z.number().min(0).max(1),
+      haltMinutes: z.number().min(0),
+      deployedShare: z.number().min(0).max(1),
+    })
+    .optional(),
 });
 
 export const MoraleRulesSchema = z

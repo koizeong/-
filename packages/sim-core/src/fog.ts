@@ -259,7 +259,7 @@ export interface ReplayHitMark {
   y: number;
   /** out:敵が損害を受けた(自軍の戦果) in:自軍が損害を受けた */
   dir: "out" | "in";
-  kind: "hit" | "destroyed" | "routed" | "surrendered" | "overrun";
+  kind: "hit" | "destroyed" | "routed" | "surrendered" | "overrun" | "ambushed";
   /** 失った戦力の割合(hit だけ。敵は段階の代表値) */
   loss?: number;
   /** 盤上の航空隊(撃墜の言い方にする) */
@@ -452,7 +452,7 @@ export function replayForSide(result: TurnResult, side: string): SideReplay {
       if (w) { w.loss += -e.strength; continue; }
       const at = markAt(e.unitId, e.t);
       if (at) windows.set(key, { t: e.t, ...at, dir, loss: -e.strength, air });
-    } else if (e.type === "destroyed" || e.type === "routed" || e.type === "surrendered" || e.type === "overrun") {
+    } else if (e.type === "destroyed" || e.type === "routed" || e.type === "surrendered" || e.type === "overrun" || e.type === "ambushed") {
       const at = markAt(e.unitId, e.t);
       if (at) hitMarks.push({ t: e.t, ...at, dir, kind: e.type, ...(air ? { air: true as const } : {}) });
     }

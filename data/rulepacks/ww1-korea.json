@@ -124,7 +124,7 @@
     "damageSpread": 0.15,
     "combatMoveFirepowerMultiplier": 0.7,
     "formationDamageTaken": {
-      "column": 1.5,
+      "column": 2.0,
       "deploying": 1.3,
       "deployed": 1.0
     },
@@ -230,6 +230,13 @@
       "damageMultiplier": 1.5,
       "moraleMultiplier": 1.5,
       "durationMinutes": 15
+    },
+    "ambush": {
+      "moraleLoss": 0.15,
+      "shockMinutes": 15,
+      "firepowerMultiplier": 0.5,
+      "haltMinutes": 10,
+      "deployedShare": 0.5
     }
   },
   "landing": {
@@ -522,7 +529,7 @@
     },
     "ambush": {
       "name": "伏撃",
-      "notes": "動かずに潜む:森林・町・密林では近くまで見つからないが、平地では見破られる(見つかる距離0.3倍 × 地形の掩蔽。森林・町0.4)。斥候・航空偵察には確率で見つかる。敵が500m以内に入るまで撃たず(撃たれたら撃ち返す)、隠れたまま撃ち始めると5分は火力2倍。気づかず踏み込む行軍の縦隊に強い。側面・背後を突かれると損害1.5倍。撃ったターンは露呈する",
+      "notes": "動かずに潜む:森林・町・密林では近くまで見つからないが、平地では見破られる(見つかる距離0.3倍 × 地形の掩蔽。森林・町0.4)。斥候・航空偵察には確率で見つかる。敵が250m以内(殺傷地帯)に入るまで撃たず(撃たれたら撃ち返す)、隠れたまま撃ち始めると5分は火力3倍。気づいていなかった敵は伏撃を受けて混乱する(士気−15%、15分は火力半分、10分は動けない。展開した部隊は半分だけ)。気づかず踏み込む行軍の縦隊に強い。側面・背後を突かれると損害1.5倍。撃ったターンは露呈する。数値は仮置き",
       "entrenchmentCapModifier": 0,
       "visionMultiplier": 1.0,
       "signatureMultiplier": 0.3,
@@ -534,9 +541,9 @@
       "immobile": true,
       "flankRearDamageTakenMultiplier": 1.5,
       "revealOnFire": true,
-      "openingFireMultiplier": 2.0,
+      "openingFireMultiplier": 3.0,
       "openingFireMinutes": 5,
-      "holdFireBeyondM": 500
+      "holdFireBeyondM": 250
     },
     "reserve": {
       "name": "予備",

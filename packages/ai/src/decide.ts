@@ -114,6 +114,16 @@ const LAST_STAND_THREAT_M = 2000;
 const AMBUSH_WATCH_M = 4000;
 /** 伏撃に入るのは、まだこの距離より近くに敵がいないとき(撃ち合いが始まってからでは遅い) */
 const AMBUSH_TOO_CLOSE_M = 700;
+/** 敵がまだ見えていなくても、敵の重心(見えた敵・敵の目標から見積もる)がこの距離の内で正面にあれば、森・町の守備隊は先に伏撃に入る(ユーザー判断 2026-12。仮置き) */
+const AMBUSH_EXPECT_M = 6000;
+/** 攻め手の用心:行き先までの道筋のうち、知っている敵・敵の持つ目標からこの距離の内に伏撃の効く森・町があれば、縦隊にせず展開したまま進む(ユーザー判断 2026-12。仮置き) */
+const SUSPECT_COVER_ENEMY_M = 5000;
+/** 道筋から脇へ、この距離までの森・町を「怪しい掩蔽」とみなす */
+const SUSPECT_COVER_SIDE_M = 300;
+/** 道筋を調べる間隔 */
+const SUSPECT_COVER_STEP_M = 250;
+/** 道筋のうち、今の位置からこの距離までを調べる(すぐ先の森だけ。遠い森は次のターンに改めて見る。遠くから展開すると1ターン止まって遅れる。仮置き) */
+const SUSPECT_COVER_AHEAD_M = 3000;
 /** 側面攻撃の対象にする敵の距離 */
 const ENGAGE_WITHIN_M = 4000;
 /** 制空権がこの割合を下回っていれば、制空任務を多めに出す */
@@ -351,7 +361,7 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
     // 待ち伏せ:伏撃の姿勢でまだ撃っていない部隊は、近くに知っている敵か敵の持つ目標があれば、その場で待つ(下がるときを除く)。
     // 撃って居場所が知れたら(revealed)、次のターンから動ける(ヴィレル=ボカージュのティーガーは、待ち伏せを捨てて縦隊で出ていった)
     if (holdsAmbush(u, action, a, view, ctx)) continue;
-    const o = toOrder(u, action, a, ctx, view.phase === "night");
+    const o = toOrder(u, action, a, view, ctx, view.phase === "night");
     if (o) planned.push({ order: o, priority: priorityOf(o, action) });
   }
   // 候補のない部隊(pool に残らない)は命令を出さない
@@ -845,7 +855,7 @@ function holdsAmbush(u: OwnUnitView, action: Action, a: Assessment, view: SideVi
 const VERSUS_STANCE_M = 600;
 const VERSUS_STANCE_MAX = 0.5;
 
-function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext, night: boolean): UnitOrder | null {
+function toOrder(u: OwnUnitView, action: Action, a: Assessment, view: SideView, ctx: SimContext, night: boolean): UnitOrder | null {
   const nearestEnemy = nearestThreat(action.dest, a.threats);
   const enemyDir = nearestEnemy?.pos ?? a.enemyCentroid;
   const facing = bearing(action.dest, enemyDir);
@@ -854,7 +864,9 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext,
   const enemyClose =
     u.suppression > 0.05 ||
     a.threats.some((c) => distance(c.pos, u.pos) < COMBAT_MOVE_WITHIN_M || distance(c.pos, action.dest) < COMBAT_MOVE_WITHIN_M) ||
-    (action.kind === "seize" && !!action.enemyHeld && distance(action.dest, u.pos) < COMBAT_MOVE_WITHIN_M);
+    (action.kind === "seize" && !!action.enemyHeld && distance(action.dest, u.pos) < COMBAT_MOVE_WITHIN_M) ||
+    // 伏撃への用心:敵の近くの森・町を縦隊で抜けない(朝鮮の軍隅里の「ガントレット」。縦隊は伏撃の初撃で大きく崩れる)
+    (action.kind !== "withdraw" && suspectCoverOnWay(u.pos, action.dest, a, view, ctx));
 
   const arrived = distance(u.pos, action.dest) <= ARRIVED_M;
   // 死守は連発すると全軍の士気の回復が遅くなるので、勝利条件に欠かせない目標を守っていて、
@@ -1203,11 +1215,51 @@ function wantsAmbush(u: OwnUnitView, action: Action, a: Assessment, ctx: SimCont
     if (seenAt >= st.holdFireBeyondM) return null;
   }
   const watching = a.threats.filter((c) => distance(c.pos, u.pos) <= AMBUSH_WATCH_M);
-  if (watching.length === 0) return null;
+  // 敵がまだ見えていなくても、来る向き(敵の重心)が近くの正面なら、先に伏撃に入っておく(切り替えに1ターンかかるので、見えてからでは遅い)
+  if (watching.length === 0) {
+    const expected = distance(a.enemyCentroid, u.pos) <= AMBUSH_EXPECT_M && attackAspect(u.pos, u.facing, a.enemyCentroid, ctx.rules.facing) === "front";
+    return expected ? id : null;
+  }
   const inAmbush = u.stance === id || u.pendingStance === id;
   if (!inAmbush && watching.some((c) => distance(c.pos, u.pos) < AMBUSH_TOO_CLOSE_M)) return null;
   const allInFront = watching.every((c) => attackAspect(u.pos, u.facing, c.pos, ctx.rules.facing) === "front");
   return allInFront ? id : null;
+}
+
+/** 伏撃が決まる地形か(隠れた伏撃の部隊の見つかる距離が、撃ち始める距離より短い) */
+function ambushCoverAt(p: Vec2, ctx: SimContext): boolean {
+  const st = Object.values(ctx.rules.stances).find((s) => s.revealOnFire && s.immobile && s.openingFireMultiplier > 1);
+  if (!st || st.holdFireBeyondM === undefined) return false;
+  const terrain = ctx.rules.terrain[ctx.terrain.terrainAt(p)];
+  if (!terrain) return false;
+  return ctx.rules.detection.baseRangeM * terrain.concealment * st.signatureMultiplier * terrain.ambushCover < st.holdFireBeyondM;
+}
+
+/**
+ * 攻め手の用心:今の位置から行き先までの直線の道筋(SUSPECT_COVER_AHEAD_M まで)のうち、知っている敵・敵の持つ目標から SUSPECT_COVER_ENEMY_M の内の所に、
+ * 伏撃の効く森・町(脇 SUSPECT_COVER_SIDE_M まで)があるか。あれば縦隊で進まない
+ */
+function suspectCoverOnWay(from: Vec2, to: Vec2, a: Assessment, view: SideView, ctx: SimContext): boolean {
+  const anchors: Vec2[] = [
+    ...a.threats.filter((c) => !c.destroyed).map((c) => c.pos),
+    ...ctx.scenario.objectives.filter((o) => !!view.objectives[o.id] && view.objectives[o.id] !== view.side).map((o) => ({ x: o.x, y: o.y })),
+  ];
+  if (anchors.length === 0) return false;
+  const len = distance(from, to);
+  const n = Math.max(1, Math.ceil(Math.min(len, SUSPECT_COVER_AHEAD_M) / SUSPECT_COVER_STEP_M));
+  const reach = len > 0 ? Math.min(1, SUSPECT_COVER_AHEAD_M / len) : 1;
+  const ux = len > 0 ? (to.x - from.x) / len : 0;
+  const uy = len > 0 ? (to.y - from.y) / len : 0;
+  for (let i = 1; i <= n; i++) {
+    const p = { x: from.x + ((to.x - from.x) * reach * i) / n, y: from.y + ((to.y - from.y) * reach * i) / n };
+    if (!anchors.some((q) => distance(p, q) <= SUSPECT_COVER_ENEMY_M)) continue;
+    for (const side of [0, -SUSPECT_COVER_SIDE_M, SUSPECT_COVER_SIDE_M]) {
+      const q = { x: p.x - uy * side, y: p.y + ux * side };
+      if (q.x < 0 || q.y < 0 || q.x >= ctx.terrain.widthM || q.y >= ctx.terrain.heightM) continue;
+      if (ambushCoverAt(q, ctx)) return true;
+    }
+  }
+  return false;
 }
 
 /**

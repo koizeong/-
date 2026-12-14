@@ -87,7 +87,8 @@ describe("潰走", () => {
   });
 
   it("伏撃・死守の部隊も、潰走すれば姿勢が崩れて退却する(伏撃へ切替中に潰走しても、その場に縛られない)", () => {
-    for (const setup of [(u: ReturnType<typeof unitOf>) => (u.stance = "ambush"), (u: ReturnType<typeof unitOf>) => (u.pendingStance = "ambush")]) {
+    // 森林の中で隠れたままだと撃ち合いが始まらないので、撃って露呈した後とする
+    for (const setup of [(u: ReturnType<typeof unitOf>) => ((u.stance = "ambush"), (u.revealed = true)), (u: ReturnType<typeof unitOf>) => (u.pendingStance = "ambush")]) {
       const s = brink();
       setup(unitOf(s, "a"));
       const r1 = resolveTurn(s, [], wideCtx);

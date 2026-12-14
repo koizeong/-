@@ -334,6 +334,10 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "stormed"; success: boolean }
   /** 敵の阻止圏に包囲されている(ターン終了時。士気を失う) */
   | { t: number; unitId: string; type: "landed" }
+  /** 伏撃を受けた(見つけていなかった敵に隠れた所から撃たれた。士気を morale 失った)。相手のIDは霧のため載せない */
+  | { t: number; unitId: string; type: "ambushed"; morale: number }
+  /** 伏撃が決まった(この部隊が隠れた所から撃ち始め、気づいていなかった敵を撃った。hits=混乱させた敵の数) */
+  | { t: number; unitId: string; type: "ambushSprung"; hits: number }
   | { t: number; unitId: string; type: "encircled"; morale: number; cause?: "ring" | "trapped" | "isolated" }
   /** 潰走中に包囲され、投降した(ターン終了時。このあと除去される) */
   | { t: number; unitId: string; type: "surrendered" }
@@ -1510,6 +1514,8 @@ export function resolveTurn(
       if (!u) continue;
       u.torpedoSecUsed = (u.torpedoSecUsed ?? 0) + ctx.stepSeconds;
     }
+    // 伏撃の初撃:隠れたまま撃った部隊に、それを見つけていなかった陸の部隊が撃たれると混乱する(combat.ambush)
+    springAmbushes(results, byId, t, ctx, events);
     // 撃った部隊は位置が露呈する(伏撃の見つかりにくさが消える)。初撃の時刻を覚えておく
     for (const id of firers) {
       // 前のターンに撃った魚雷の斉射は、撃った艦が沈んだ後も走る(当たりの撃ち手はもういない)
@@ -1781,6 +1787,15 @@ export function resolveTurn(
       if (u.obstacleHaltSec) {
         if (u.obstacleHaltSec > ctx.stepSeconds) u.obstacleHaltSec -= ctx.stepSeconds;
         else delete u.obstacleHaltSec;
+      }
+      // 伏撃を受けた混乱と、殺傷地帯での足止め
+      if (u.ambushedSec) {
+        if (u.ambushedSec > ctx.stepSeconds) u.ambushedSec -= ctx.stepSeconds;
+        else delete u.ambushedSec;
+      }
+      if (u.ambushHaltSec) {
+        if (u.ambushHaltSec > ctx.stepSeconds) u.ambushHaltSec -= ctx.stepSeconds;
+        else delete u.ambushHaltSec;
       }
     }
     zones = holdingZones(units, ctx);
@@ -2219,6 +2234,8 @@ export function resolveTurn(
   function moveAlongRoute(u: Unit, dt: number, tEnd: number) {
     // 障害物で止まっている(地雷を探り、道を探している)
     if (u.obstacleHaltSec && u.obstacleHaltSec > 0) return;
+    // 伏撃を受けて殺傷地帯で止まっている
+    if (u.ambushHaltSec && u.ambushHaltSec > 0) return;
     // 並行移動は向きを保ったままずれる。陣地は失わない(動いたうちに入れない)
     const shift = isShift(u);
     if (shift) {
@@ -2875,4 +2892,31 @@ function decideResult(base: VictoryResult, sides: readonly string[], wiped: read
 function withSub(u: Unit, ctx: SimContext): Unit {
   if (ctx.toes.toes[u.toe]?.ship?.type === "submarine") u.sub = initialSubState();
   return u;
+}
+
+/**
+ * 伏撃の初撃(ルールパックの combat.ambush)。このステップに、隠れたまま(revealed でない・姿勢の revealOnFire)撃ち始めた部隊の目標のうち、
+ * 撃ち手を見つけていなかった陸の部隊は、士気を一度に失い、しばらく火力が落ちて動けなくなる。縦隊・展開中でない部隊は deployedShare 倍
+ */
+function springAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string, Unit>, t: number, ctx: SimContext, events: TurnEvent[]): void {
+  const am = ctx.rules.combat.ambush;
+  if (!am) return;
+  const sprung = new Map<string, number>();
+  const hit = new Set<string>();
+  for (const r of results) {
+    const a = byId.get(r.attackerId);
+    const target = byId.get(r.targetId);
+    if (!a || !target || a.revealed || !stanceOf(a, ctx.rules).revealOnFire) continue;
+    if (hit.has(target.id) || target.strength <= 0 || isNaval(target, ctx) || isAirGroup(target, ctx)) continue;
+    if (detectionLevel(target, a, ctx) > 0) continue;
+    hit.add(target.id);
+    const share = target.formation === "deployed" ? am.deployedShare : 1;
+    const loss = Math.min(target.morale, am.moraleLoss * share);
+    target.morale -= loss;
+    if (am.shockMinutes > 0) target.ambushedSec = Math.max(target.ambushedSec ?? 0, am.shockMinutes * 60 * share);
+    if (am.haltMinutes > 0) target.ambushHaltSec = Math.max(target.ambushHaltSec ?? 0, am.haltMinutes * 60 * share);
+    events.push({ t, unitId: target.id, type: "ambushed", morale: loss });
+    sprung.set(a.id, (sprung.get(a.id) ?? 0) + 1);
+  }
+  for (const [id, n] of sprung) events.push({ t, unitId: id, type: "ambushSprung", hits: n });
 }

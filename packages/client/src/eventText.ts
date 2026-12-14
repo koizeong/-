@@ -31,6 +31,10 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が取りつかれたまま崩れ、逃げ遅れ・捕虜を出した`;
     case "landed":
       return `${u} が上陸した`;
+    case "ambushed":
+      return `${u} が伏撃を受けた(士気 −${Math.round(e.morale * 100)}%。混乱してしばらく動けない)`;
+    case "ambushSprung":
+      return `${u} の伏撃が決まった(気づいていなかった敵 ${e.hits} 部隊)`;
     case "encircled":
       return `${u} が${e.cause === "isolated" ? "孤立している(補給切れ・弾薬なし)" : e.cause === "trapped" ? "潰走して逃げ場を失った" : "包囲されている"}(士気 ${Math.round(e.morale * 100)}%)`;
     case "surrendered":
