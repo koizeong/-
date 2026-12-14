@@ -1,0 +1,1018 @@
+{
+  "id": "naktong-bulge-1950-08-17",
+  "name": "洛東江突出部・オボンニ稜線 1950年8月17〜18日(2人用 v0・概略図)",
+  "description": "釜山円陣の西の端。朝鮮人民軍第4師団は洛東江を渡って川の曲がりに橋頭堡を作り、霊山に迫った。米第8軍は予備の海兵旅団と第9連隊を投じ、海兵隊はオボンニ稜線を、第24師団はクローバーリーフ高地を攻める。32×24kmに両軍あわせて約25の大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。史実では17日の攻めは高い代価を払い、18日に橋頭堡が崩れて人民軍は川の西へ退いた。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置・川の曲がりは概略、大隊ごとの位置・戦力・時刻の多くは TODO(要裏取り)。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/naktong-bulge-1950-08.md。作り直しは tools/scenarios/build_naktong_bulge_1950_08_17.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "us",
+      "su",
+      "korea-north",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "us",
+      "su",
+      "korea-north",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "国連軍",
+      "nation": "us"
+    },
+    {
+      "id": "kp",
+      "name": "朝鮮人民軍",
+      "nation": "kp"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1950-08-17"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "W": "large_river",
+      "T": "town",
+      "F": "forest"
+    },
+    "rows": [
+      ".........................HHHHHH......W..HHHHHHHHHH.................HHHH.........",
+      ".........................HHHHHH.....W......HHHHHHHH...............HHFHHHH...HH..",
+      ".......HHHHHHH.............HHH.....W........HHHHHHH.................F.HHHH.HHHH.",
+      "......HHHHHHHH..........F..HHH....WW...........HHHH.................F.HHHHHHHHHH",
+      "......HHHHHHH...........F..HHH...WW...........HHHH..................FFHHHHHHHHHH",
+      "....................H...F.HH.HH..W............HH...........FF.HHH..FFHHHHHH.F.HH",
+      "H...............F..HHHHHHHHHHHH.W.....F.......H............HHHHHHH.HHHHHHH.FF.HH",
+      "HHH.............FF.HHHHHHHHHHHHW......FF............FF.....HHHHHHHHHHHHHH.FF...H",
+      "H...............F..HHHHHHHHHHHWW...................FF......HHHHHHHHHHHHHH......H",
+      "......................HHHHHHHWW...............HHHH.FF......HHHHHHHHH.HHH........",
+      ".............................W................HHHHH.F.......HHHHHHHH.HHHHH......",
+      "....................F.......WW.................HHHHHHH......HHHHHHHH.HHHHH......",
+      "....................F.......W.................HHHHH..........HHHHH..HHHHH.......",
+      "............................W.................HHHH...........HHHH...H...........",
+      "...HHHH...HHHHHHHH.........WW..HH...............................................",
+      "F.HHHHH...HHHHHHHHH........WHHHHHH......................FFFFFF..................",
+      "..HHHHH...HHHHHHHHH........WH..HHH.........................FF...................",
+      "HHH...HHHHHHHHHHHHH.......W.....HHH....................HH.....HHHH..............",
+      "HH......HHHHHHHHHHHH.HH...W............................HHH....HHHH.....FFFFFF...",
+      "HH........HHHHHHHHHH.HHHH.W............FFF.............HHH....HHHH....FFFFFFFFFH",
+      "HH........HHHHHHHHHHHH...W.............FFF.............HHH.....HHH..............",
+      "..........HHHHH....HHH...W.............FFF..H........HHHH......HHH..............",
+      ".........HHHHH.FF..HHH...W.............FFF..H........HH........HHH..............",
+      "........HHHHHHFFF.HHHH..WW..F.....H....FFFF.H........HH........HHH..............",
+      ".........HHHHH.....HHH..W......HHHH.....F...H..................HHH..........H..H",
+      "..........HHH.......H...W......HHH..........H...F......HHH..............HHHHHHHH",
+      "..........HHHH.........HW......HHH........HHH...FF....HHHHH.............HHHHHHHH",
+      "..........HHHH......F.HWWH............HHHHHHH...FF.FF.HHHHHH.............HHHHHHH",
+      "...........HH..........WHH............HHHHH.........F.HHHHHH..........HHHHHHHHH.",
+      ".......................WHH............HHH..............HHHHH......H...HH...HHH..",
+      "HH.....................WW............HHHH..............HHHHHHH..............H...",
+      "HH......................W..HHH.......HHHH.............HHHHHHHH..............HH..",
+      "H.......................W..........THHHHH...........T.HHHHHHHHH.............HH..",
+      "....H...................WW..........HHHH..............HHHHHHHHHHHHH..........HH.",
+      "....................H....W......H...HHHH...........HHH....HHHHHHHHH......FFFHHHH",
+      "..H...FFFF.....FFF.......W..........HHHF....FF....HHHH....HHHHHHHHH.....FFFFHHHH",
+      "........F.........HHHH...WW......T.........FF.....HHHHH...HHHHHHHHH.......F...HH",
+      "....HH.HHHH.......HHHHH.F.W.................F.....HHHHH....HHHH.................",
+      "....HH.HHHH.......HHHHHHFHWHHHF....................HHHHHHH.HHH.........HH.......",
+      "....HH.HHH...HH...HHHHHHHHHWHHF...........F...........HHHH..H..........HHH......",
+      "...HHHHHHH.HHHH...HHHHHHHHHHWH................FFF......HHH..H.........HHHH......",
+      "..HHHHH....HHHH.........H....W................FFFFH....HHHH...........HHHH......",
+      "...HHH.....HHHH...............W.........F.....FFF......HHH............HHHHHHHHH.",
+      "...HHHFF...HHHH...............WW....F..FF...HHH.....H..HHH............HHHHHHHHHH",
+      "...HH.......HHH................WW......FF..............HHHH...........HHHH.HHHH.",
+      "..HHH.....F.....................WW.....FF..............HHHH.....F...HHH.........",
+      "...HHHHHH........................WW...................HHHH..H......HHH..........",
+      "...HHHHHHH........................WW.................HHHHH..H......HHH..........",
+      "...HHHHHHH.........................WW................HHHHH..H..FF...H...........",
+      "..HH.HH.............................WW..H.......HHHH.HHHHH....FFF...............",
+      "HHHH.................................WWHHH......HHHHHHHHH..HHH..........H...H...",
+      "HHHH............F.........HHHHH...FF...WHHH..FFHHHHHHHHHH..HHH..........HHHHH...",
+      "HHH......................HHHH...........WH....FFHH....H...HHHH..........HHHHHH..",
+      "HH....H.......F.........HHH.............HW.....FH.........HHHHF.H...H...HHHHHHH.",
+      "........................H...............H.WW....FF..........HHH...HHHHHHHHH...HH",
+      "F.........HHF...F.......H..........HHH..H...WWW.FFFFF........HH...HHHHHHHHH...HH",
+      "..........HHF......................HH...H.....WWWW...........HH....HHHHHHHH....H",
+      "..............H...................HHHH...........WWW.......HHHH.......HHHH......",
+      "...............HHH..........F..HHHHHHH........H.....WWW....HHHH........HH.......",
+      "...............HHH.........FFFHHHHHHHHH.......H.......WW..HHHH.........HF......."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "obongni": {
+        "x": 15400,
+        "y": 11000
+      },
+      "cloverleaf": {
+        "x": 15800,
+        "y": 12600
+      },
+      "tugok": {
+        "x": 14200,
+        "y": 11000
+      },
+      "ohang_hill": {
+        "x": 13000,
+        "y": 13800
+      },
+      "ferry": {
+        "x": 10600,
+        "y": 13800
+      },
+      "yongsan": {
+        "x": 21000,
+        "y": 11000
+      },
+      "pugong": {
+        "x": 13400,
+        "y": 9400
+      },
+      "miryang_road": {
+        "x": 27000,
+        "y": 11400
+      },
+      "e_miryang": {
+        "x": 31800,
+        "y": 11400
+      },
+      "ne_edge": {
+        "x": 31800,
+        "y": 22200
+      },
+      "se_edge": {
+        "x": 31800,
+        "y": 2200
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 13800
+      }
+    },
+    "edges": [
+      {
+        "from": "e_miryang",
+        "to": "miryang_road",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "miryang_road",
+        "to": "yongsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yongsan",
+        "to": "obongni",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "obongni",
+        "to": "tugok",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "yongsan",
+        "to": "cloverleaf",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "cloverleaf",
+        "to": "ohang_hill",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ohang_hill",
+        "to": "ferry",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tugok",
+        "to": "ferry",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tugok",
+        "to": "pugong",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ne_edge",
+        "to": "yongsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "se_edge",
+        "to": "yongsan",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ferry",
+        "to": "w_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "ferry",
+        "to": "w_edge",
+        "capacityTPerHour": 8
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 30,
+    "objectives": [
+      {
+        "id": "obongni",
+        "name": "オボンニ稜線",
+        "x": 15400,
+        "y": 11000,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "kp"
+      },
+      {
+        "id": "cloverleaf",
+        "name": "クローバーリーフ高地",
+        "x": 15800,
+        "y": 12600,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "kp"
+      },
+      {
+        "id": "ohang_hill",
+        "name": "オハン高地",
+        "x": 13000,
+        "y": 13800,
+        "radiusM": 600,
+        "weight": 2,
+        "initialHolder": "kp"
+      },
+      {
+        "id": "tugok",
+        "name": "トゥゴク",
+        "x": 14200,
+        "y": 11000,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "kp"
+      },
+      {
+        "id": "ferry",
+        "name": "オハンの渡し",
+        "x": 10600,
+        "y": 13800,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "kp"
+      },
+      {
+        "id": "yongsan",
+        "name": "霊山(ヨンサン)",
+        "x": 21000,
+        "y": 11000,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:obongni",
+            "type": "hold",
+            "objective": "obongni",
+            "points": 3
+          },
+          {
+            "id": "hold:cloverleaf",
+            "type": "hold",
+            "objective": "cloverleaf",
+            "points": 3
+          },
+          {
+            "id": "hold:ohang_hill",
+            "type": "hold",
+            "objective": "ohang_hill",
+            "points": 2
+          },
+          {
+            "id": "hold:tugok",
+            "type": "hold",
+            "objective": "tugok",
+            "points": 1
+          },
+          {
+            "id": "hold:ferry",
+            "type": "hold",
+            "objective": "ferry",
+            "points": 2
+          },
+          {
+            "id": "hold:yongsan",
+            "type": "hold",
+            "objective": "yongsan",
+            "points": 3
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.4,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 11,
+          "requires": [
+            "hold:obongni",
+            "hold:cloverleaf",
+            "hold:ferry"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:obongni",
+            "hold:cloverleaf"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "kp": {
+        "conditions": [
+          {
+            "id": "hold:obongni",
+            "type": "hold",
+            "objective": "obongni",
+            "points": 3
+          },
+          {
+            "id": "hold:cloverleaf",
+            "type": "hold",
+            "objective": "cloverleaf",
+            "points": 3
+          },
+          {
+            "id": "hold:ohang_hill",
+            "type": "hold",
+            "objective": "ohang_hill",
+            "points": 2
+          },
+          {
+            "id": "hold:tugok",
+            "type": "hold",
+            "objective": "tugok",
+            "points": 1
+          },
+          {
+            "id": "hold:ferry",
+            "type": "hold",
+            "objective": "ferry",
+            "points": 2
+          },
+          {
+            "id": "hold:yongsan",
+            "type": "hold",
+            "objective": "yongsan",
+            "points": 3
+          },
+          {
+            "id": "us-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:yongsan"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:cloverleaf"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 12,
+      "kp": 8
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.7,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 15,
+      "hours": 9,
+      "everyTurns": 16
+    },
+    "reinforcements": [
+      {
+        "id": "kp-tk",
+        "side": "kp",
+        "toe": "kp-tank-regt-1950",
+        "x": 200,
+        "y": 13800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.12,
+        "turn": 12,
+        "name": "第105機甲師団の T-34(数両)"
+      },
+      {
+        "id": "kp-4d-repl2",
+        "side": "kp",
+        "toe": "kp-inf-bn-1950",
+        "x": 200,
+        "y": 13800,
+        "facing": 90,
+        "formation": "column",
+        "training": "green",
+        "strength": 0.5,
+        "turn": 15,
+        "name": "夜に渡った補充兵の大隊"
+      },
+      {
+        "id": "us-24d-19b",
+        "side": "us",
+        "toe": "us-inf-bn-1950",
+        "x": 31800,
+        "y": 22200,
+        "facing": 230,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.7,
+        "turn": 5,
+        "name": "第19歩兵連隊の第2の大隊(第24歩兵師団)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "us-air",
+        "side": "us",
+        "name": "第1海兵航空団・第5空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 100000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(F4U コルセア)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 40
+          },
+          {
+            "id": "fb2",
+            "name": "戦闘爆撃機(F-51)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 40
+          }
+        ],
+        "allotment": {
+          "min": 0.15,
+          "max": 0.35
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "kp-4d-18-1",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 15400,
+      "y": 11000,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第18連隊の大隊(オボンニ稜線)",
+      "strength": 0.9,
+      "entrenchment": 3
+    },
+    {
+      "id": "kp-4d-18-2",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 15000,
+      "y": 10600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第18連隊の大隊(オボンニ稜線の南)",
+      "strength": 0.9,
+      "entrenchment": 3
+    },
+    {
+      "id": "kp-4d-16-1",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 15800,
+      "y": 12600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第16連隊の大隊(クローバーリーフ高地)",
+      "strength": 0.9,
+      "entrenchment": 3
+    },
+    {
+      "id": "kp-4d-16-2",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 13000,
+      "y": 13800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第16連隊の大隊(オハン高地)",
+      "strength": 0.9,
+      "entrenchment": 3
+    },
+    {
+      "id": "kp-4d-5-1",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 14200,
+      "y": 11000,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5連隊の大隊(トゥゴク)",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "kp-4d-5-2",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 13400,
+      "y": 9400,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第5連隊の大隊(プゴンニ)",
+      "strength": 0.5,
+      "entrenchment": 1
+    },
+    {
+      "id": "kp-4d-18-3",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 14600,
+      "y": 11800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第18連隊の大隊(稜線の後ろ)",
+      "strength": 0.8,
+      "entrenchment": 2
+    },
+    {
+      "id": "kp-4d-16-3",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 14200,
+      "y": 13000,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第16連隊の大隊(高地の間)",
+      "strength": 0.8,
+      "entrenchment": 2
+    },
+    {
+      "id": "kp-4d-repl",
+      "side": "kp",
+      "toe": "kp-inf-bn-1950",
+      "x": 13400,
+      "y": 12600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "南で集めた補充兵の大隊",
+      "strength": 0.5
+    },
+    {
+      "id": "kp-4d-art",
+      "side": "kp",
+      "toe": "kp-art-bn-1950",
+      "x": 11800,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第4師団の砲兵の大隊(渡した砲)",
+      "strength": 0.6
+    },
+    {
+      "id": "kp-4d-art2",
+      "side": "kp",
+      "toe": "kp-art-bn-1950",
+      "x": 8600,
+      "y": 14200,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第4師団の砲兵の大隊(川の西)",
+      "strength": 0.7
+    },
+    {
+      "id": "usmc-5-2",
+      "side": "us",
+      "toe": "usmc-bn-1950",
+      "x": 20200,
+      "y": 11000,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵連隊 第2大隊"
+    },
+    {
+      "id": "usmc-5-1",
+      "side": "us",
+      "toe": "usmc-bn-1950",
+      "x": 21000,
+      "y": 11800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵連隊 第1大隊"
+    },
+    {
+      "id": "usmc-5-3",
+      "side": "us",
+      "toe": "usmc-bn-1950",
+      "x": 21800,
+      "y": 10200,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第5海兵連隊 第3大隊(予備)"
+    },
+    {
+      "id": "usmc-1tk",
+      "side": "us",
+      "toe": "us-tank-bn-1950-m26",
+      "x": 22200,
+      "y": 11000,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第1戦車大隊 A 中隊(M26)",
+      "strength": 0.3
+    },
+    {
+      "id": "usmc-11-1",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 23400,
+      "y": 11000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "第11海兵連隊 第1大隊(105mm)"
+    },
+    {
+      "id": "us-2d-9-1",
+      "side": "us",
+      "toe": "us-inf-bn-1950",
+      "x": 20200,
+      "y": 13000,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第9歩兵連隊 第1大隊(第2歩兵師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "us-2d-9-2",
+      "side": "us",
+      "toe": "us-inf-bn-1950",
+      "x": 20200,
+      "y": 13800,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第9歩兵連隊 第2大隊(第2歩兵師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "us-24d-19",
+      "side": "us",
+      "toe": "us-inf-bn-1950",
+      "x": 19000,
+      "y": 14600,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第19歩兵連隊の大隊(第24歩兵師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "us-24d-34",
+      "side": "us",
+      "toe": "us-inf-bn-1950",
+      "x": 18200,
+      "y": 15400,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第34歩兵連隊の大隊(第24歩兵師団)",
+      "strength": 0.5
+    },
+    {
+      "id": "us-24d-21",
+      "side": "us",
+      "toe": "us-inf-bn-1950",
+      "x": 19400,
+      "y": 8600,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第21歩兵連隊の大隊(第24歩兵師団。南の側面)",
+      "strength": 0.6
+    },
+    {
+      "id": "us-24d-art",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 23000,
+      "y": 12600,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第24歩兵師団砲兵の野砲兵大隊(105mm)"
+    },
+    {
+      "id": "us-24d-art2",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 25000,
+      "y": 11800,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第24歩兵師団砲兵の野砲兵大隊(155mm)"
+    },
+    {
+      "id": "us-2d-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 21800.0,
+      "y": 13800.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-2d-div-rec",
+      "side": "us",
+      "toe": "us-recon-coy-1950",
+      "x": 21400.0,
+      "y": 14600.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 偵察中隊"
+    },
+    {
+      "id": "us-2d-div-aa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 21800.0,
+      "y": 12600.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "green",
+      "name": "第2歩兵師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "us-24d-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 22600.0,
+      "y": 12600.0,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第24歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-24d-div-rec",
+      "side": "us",
+      "toe": "us-recon-coy-1950",
+      "x": 22200.0,
+      "y": 13800.0,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第24歩兵師団 偵察中隊"
+    },
+    {
+      "id": "us-24d-div-aa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 22600.0,
+      "y": 11800.0,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第24歩兵師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 23800.0,
+      "y": 12600.0,
+      "facing": 230,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-miryang",
+      "side": "us",
+      "nodeId": "e_miryang",
+      "ammoT": 700,
+      "fuelT": 300,
+      "ammoPerDayT": 250,
+      "fuelPerDayT": 100
+    },
+    {
+      "id": "kp-west",
+      "side": "kp",
+      "nodeId": "w_edge",
+      "ammoT": 150,
+      "fuelT": 20,
+      "ammoPerDayT": 50,
+      "fuelPerDayT": 5
+    }
+  ],
+  "formations": {
+    "us-8a": {
+      "name": "第8軍(ウォーカー)",
+      "side": "us",
+      "units": [
+        "us-corps-haa-1"
+      ]
+    },
+    "usmc-1pb": {
+      "name": "第1臨時海兵旅団(クレイグ)",
+      "side": "us",
+      "parent": "us-8a",
+      "units": [
+        "usmc-5-1",
+        "usmc-5-2",
+        "usmc-5-3",
+        "usmc-1tk",
+        "usmc-11-1"
+      ]
+    },
+    "us-24d": {
+      "name": "第24歩兵師団(チャーチ)",
+      "side": "us",
+      "parent": "us-8a",
+      "units": [
+        "us-24d-19",
+        "us-24d-19b",
+        "us-24d-34",
+        "us-24d-21",
+        "us-24d-art",
+        "us-24d-art2",
+        "us-24d-div-eng",
+        "us-24d-div-rec",
+        "us-24d-div-aa"
+      ]
+    },
+    "us-2d": {
+      "name": "第2歩兵師団の第9連隊戦闘団",
+      "side": "us",
+      "parent": "us-8a",
+      "units": [
+        "us-2d-9-1",
+        "us-2d-9-2",
+        "us-2d-div-eng",
+        "us-2d-div-rec",
+        "us-2d-div-aa"
+      ]
+    },
+    "kp-4d": {
+      "name": "朝鮮人民軍第4師団(李権武)",
+      "side": "kp",
+      "units": []
+    },
+    "kp-4d-16": {
+      "name": "第16連隊",
+      "side": "kp",
+      "parent": "kp-4d",
+      "units": [
+        "kp-4d-16-1",
+        "kp-4d-16-2",
+        "kp-4d-16-3"
+      ]
+    },
+    "kp-4d-18": {
+      "name": "第18連隊",
+      "side": "kp",
+      "parent": "kp-4d",
+      "units": [
+        "kp-4d-18-1",
+        "kp-4d-18-2",
+        "kp-4d-18-3"
+      ]
+    },
+    "kp-4d-5": {
+      "name": "第5連隊",
+      "side": "kp",
+      "parent": "kp-4d",
+      "units": [
+        "kp-4d-5-1",
+        "kp-4d-5-2",
+        "kp-4d-repl",
+        "kp-4d-repl2"
+      ]
+    },
+    "kp-4d-sup": {
+      "name": "第4師団の砲兵と配属の戦車",
+      "side": "kp",
+      "parent": "kp-4d",
+      "units": [
+        "kp-4d-art",
+        "kp-4d-art2",
+        "kp-tk"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-mar",
+      "side": "us",
+      "name": "第1臨時海兵旅団(オボンニ稜線)",
+      "formations": [
+        "usmc-1pb"
+      ]
+    },
+    {
+      "id": "us-24d",
+      "side": "us",
+      "name": "第24歩兵師団と第9連隊(クローバーリーフ高地・オハン高地)",
+      "formations": [
+        "us-24d",
+        "us-2d"
+      ]
+    },
+    {
+      "id": "kp-north",
+      "side": "kp",
+      "name": "第16連隊・砲兵・戦車(クローバーリーフ高地・オハン高地・渡し)",
+      "formations": [
+        "kp-4d-16",
+        "kp-4d-sup"
+      ]
+    },
+    {
+      "id": "kp-south",
+      "side": "kp",
+      "name": "第18・第5連隊(オボンニ稜線・トゥゴク)",
+      "formations": [
+        "kp-4d-18",
+        "kp-4d-5"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "decisive",
+    "summary": "17日、海兵隊はオボンニ稜線に攻めかかって大きな損害を出し、夕方には人民軍の T-34 を撃破した。第9・第19・第34連隊はクローバーリーフ高地とオハン高地を攻めた。18日、稜線と高地は落ち、橋頭堡は崩れた。第4師団は重火器の多くを捨てて19日に川の西へ退いた。"
+  }
+}
