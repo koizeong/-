@@ -1,0 +1,1307 @@
+{
+  "id": "mortain-1944-08-07",
+  "name": "モルタンの反撃 1944年8月7〜8日(2人用 v0・概略図)",
+  "description": "リュティヒ作戦。独の装甲師団4つが夜のうちにモルタンから西へ打って出て、アヴランシュへの道を断とうとする。米第30歩兵師団はサン=バルテルミーで踏みとどまり、314高地の大隊は囲まれたまま砲兵を呼び続ける。霧が晴れればタイフーンが来る。36×32kmに両軍あわせて約30の連隊・大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。史実では独軍は7日のうちに止まり、314高地は12日に救われた。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。村の位置は概略、ボカージュは森で表した自動の概略。連隊ごとの位置・戦力・時刻・戦車の数の多くは TODO(要裏取り)。第823戦車駆逐大隊(牽引の3インチ砲)は M10 の大隊で代えた。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/mortain-1944-08.md。作り直しは tools/scenarios/build_mortain_1944_08_07.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "de",
+      "us",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1944-us-de",
+      "de",
+      "us",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    },
+    {
+      "id": "us",
+      "name": "米軍",
+      "nation": "us"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 5,
+    "startDate": "1944-08-07"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "F": "forest",
+      "H": "hill",
+      "R": "river",
+      "T": "town"
+    },
+    "rows": [
+      "...............HHH......F......FFFFFH.......H.......FFFF.FFFFFFF........H..FFF..H...HH....",
+      "........................F......FFFF.........FF................FFFF.FFF.HH...........H.....",
+      "FF.....................HHFFFFFF........FFFFFFFF................FHHHFFF.HHH................",
+      "FFF....................HHHFFFFF........FFFFFFF......HHHHH......HHHHFFF.HHH.............FFF",
+      "FF..............F.......H.FF.FF........FFFFFF.......HHHH.......HHHFFFF..H...............F.",
+      "...............FF.................F.H.FFFFF...........H.....F...H.FFFF........F...........",
+      "...............FFFFFFF...........FFFHF.FFF..................F......FFFF...FFFFFFFFF.......",
+      "....H..........FFFFFFF...........FFFF...F...............H...F......FFFFF..FFFFFFFFFF...FFF",
+      "...............FFFFFFF.........FFFFFHF..................H...........FFFF..FFFFF..FFFFFFFFF",
+      "...FF..........FFFFFFFF.......FFFF.HHFFF............................FFFFFFF.F......FFFFFF.",
+      "...FFF.........FFFFF.FFFHFF..FFFFFFFHFF............FF..................FFF........HHFFFF..",
+      "...FFF......HHHHHFFF..FFHHHFFFFFFFFFFF.HH..........FHH.........FFF.....FFF.......HHHHHHF..",
+      "...FFF......HH.HHFF....FFF.FFFFFFFFFFF..H...........F..........FFF.....FFF........HHHHH...",
+      "...FFF......H...H......FFF.....FFFFFFF......F...................F.......F...........HHH...",
+      "...FFF..........H.............HFFFF.........F.......................................F.....",
+      "...FFF.........HHH....F.......HHFFF.................................................F.....",
+      "H..FFFF.........H.............HFFFF.........F...H............RR....................FFF....",
+      "HH.FFFF.................F..........HH.......F..HHH........RRR...FFF................FFF....",
+      "HHHFFFHHH..............FFF.........HHH.........HHH....RRRR..FF.HHHF..................FF...",
+      "HHHHHHHH...............FFFFF.......HHHH..FHHH...H..RRRR....FFFHHHHF....HHHH..........FFFF.",
+      "HH.FFFFF...............FFFFF........HHH..FF.HH.HRRRR.........F.HHH........................",
+      "RRRRRRRRRRRR..T.FF....FFFFF.........HHH.FFF.HRRRR..........T....H..................FF.....",
+      "........FFFFRRRRRRRRRRRRRRR.....FFFFFF..HFRRR.T.....FFFFH..........................FFF.HHH",
+      "........FFFFFFFFFFFFHH...FRRRRRRRRFFFFFRRR.HH......FFFFFHFF.......................FFFF.HHH",
+      "........FFFF.FFFFFFFHHF........FFFRRRRRHHH.........FFFFFHFF.........H..............FFF..HH",
+      "H.....FF.........FFFHHF.......F....FFF.HHH.....HH..FFF.FFF.........HHH......F.....FFF....H",
+      "FFFF.FFF....................FF......F..H........HFFFFFF............HHH....FFFF......F...HH",
+      "FFFFFFFFHHHH...............FFF.T.FF....H.T......FFFFFFF.............HH....FFFF..........HH",
+      "FFFFFF......................FF...FF.............HFFFFFF.............HH....FFFF............",
+      ".FFFF..............F.FF.......FFFF......H......HH..FFFFFF.......F.H........FF.............",
+      "..FFF......FFF.....FFFFFFF......F......FF.......HH..FFFFF.......F......FFF.FFF............",
+      ".FFF......FFFF......FFFFFF..........HH.FFF......HHHHFFFFF......F....HHHFFF.FFFF...........",
+      "..FFF......FFF.........FFF.............FFF..T...HHHFFFFF...............FFFFF..............",
+      ".....F..................................F.........FFFFF................HHFF...............",
+      "........H...........HHHHHH.....................FFFFFFFF.H...HHH.......HHHFF........FFF....",
+      ".......HHHH....HHHHHHHHHHH..............H......FFFF...FHHH.HHH......FFHHHF.........FFF....",
+      ".......FHHH.....HHHHHHHHHH.....................FFFF.T...H.HHHHH.....FFFFF..........FFFF...",
+      "........F..........HHHHFF......................FFF........HHHHH.....FF..F...F......FFFFFF.",
+      "....HFFFFF.........HHHFFFF.....................FF.......FFHHHHH.....F...F..FFF.....FFFF...",
+      "...HHHFFFFFF.......FHFFFFF...........F.......FFF.......FFFHHHHH..........FFFFF......HF....",
+      "...HHHFFFFFFF......HHFFFFF.........FFF...................FHHHHH.....F.....FFFF............",
+      "...HHH...FFFF......HHHFF...........FFFF................THHHHH...F...F...................F.",
+      ".........FFFF.......HFF............FFFF.................HHHHH...F......................FFF",
+      "........F..FF.......FFF...........FFFFF................HHHHHH...F.........HH............FF",
+      "....F...............FFF...........FFFFF.....H...........HHHHH.............HHH...........FF",
+      "..FFFFF.............FFF...............F.....H...........HHHHH...............H.F...........",
+      "..FFFFF.H..........FFF...........FF...........FFFFFFH......FF.............FFFFFFF.........",
+      "..FFFFFHHH......H..FFF.....FFFFFFFFH........FFFFFF.........FFFHHH........FFFFFFFFF........",
+      "...FFFF.H..........FFF.....FFFFF...HH.........FFFF.T.F.....FFF.HH...H....FFFFFFFFF........",
+      "....FFFFF...........F........FF................FFF...F.........HHH..H.....FFFFF..........F",
+      "....................F.......F.......H...........FFFFFFFFFFFF.FFHHHF.H......FFF......H.FFFF",
+      ".............FF............FF.......H............FFFFFFFFFFFFFFFHHHH........FF....HHHHHHFF",
+      "............................F.......F.............FFFFFFFF....FFHHH..........F....HHHHHHFF",
+      ".......FF.....................F...FFFF.........F.FFFFF...........FFF..............HHHHFF..",
+      "........F...........FFHH.F.......FFFFF........FFHHFFFF......H.....FFFF.........FF..HHH....",
+      "...HHH..F...........FHHFFF.....FFFFFFFF.H.....FHHHHFFF......H.....FFFF.....T...FF...HH....",
+      "........F...........FFFFFFF....FFFFFFFF.......FFFHHFFF......H......FHF..........F...H.....",
+      "RRRR..FF............FF.FFFFFFFF....FFFF...F....FFFFFFF..............HH....................",
+      "H...RRRRRRR.........FF.FHFFFFFF....FFFFFFFFF..FFFFFFFF..........F...H.......FFF...........",
+      "HH.........RRRRRRR..FF.HHHFFFFF....FFFFFFFFFFFFF.FFFFF..........F......HHH.FFFF...........",
+      "............F....RRRRRRRRH...F.....FFF.FFFF...FFFFFFF...........F.......H..FFFF...........",
+      "............F.........FFRRRTRRRRRRRRR.....F....FFFFFFF..................H..........F......",
+      "...............F......FFFF...........RRRRRRRRRRRFFFFFF......H...........H...H.....FFFFF...",
+      "..............FFF.....FFFFFF..........HHHH....FFRRRRRF......HH.....FFHHH.HHHHFF...FFFFF...",
+      "..............FFF.....FFFFF.......H..HHHH......FFFFFRRRRR...HH.....FF.....H..FF....FFFF...",
+      "......................FFFF.......HHHHHHHH......FFF.FFF...RRRRR...............FF.....FFFFFF",
+      ".........FFFF........FFFFF.......HHHHHH.....F......FFF.....HHRRR....H......FFFF.......FFFF",
+      ".......FFFFFF........FFFFFF......HHHHHH....FF......FHF.....HH.......HH.....FFFF........FFF",
+      "F.......FFFFFF......FFFFFF........HH................HF.....HHH.............FFFF........FFF",
+      "FF........FFFF.....FFFF.................FFF................HHH............FF..............",
+      "F..........FFF....FFHFF.................FF..................HH.FFF..........F.............",
+      "F..........FFF....FFHFF.................FF....FFH...........HH.FFFF.........F...........FF",
+      "F..........FFFF...FFHFF.................FF.....................FFFF.......................",
+      "FF.........FFFF....FFFF...HHH....................................FF...FF.FF...............",
+      "FFFFFF.....FFF.....FFFFFFFHHHH..H...H.....HH.H........FFHH............FFFFF...............",
+      "FFFFFF..H.FF.......FFFFFFFHHHHHHHH.HHHHHF.HHHH........FHHHF.........F..FFF................",
+      "FFFFFF.............FFFFFFF..HHH....HHHHH...HHH........FHHH.............FFF................",
+      "FF..FF.............FFFF.....F...F.HHHH......H...F...FFF...............FF.FFFF......HH.....",
+      ".......FF..........FFFF.........F...H..........FFF........................FFFF.HHH........",
+      "..F....FFF.........FFFF.........F.............FFFFFF...................HHH.FFF.HHH........"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "mortain": {
+        "x": 22200,
+        "y": 15400
+      },
+      "hill314": {
+        "x": 23400,
+        "y": 14600
+      },
+      "st_barth": {
+        "x": 21000,
+        "y": 17400
+      },
+      "juvigny": {
+        "x": 17800,
+        "y": 19000
+      },
+      "mesnil_tove": {
+        "x": 16600,
+        "y": 21000
+      },
+      "mesnil_adelee": {
+        "x": 12600,
+        "y": 21000
+      },
+      "cherence": {
+        "x": 18600,
+        "y": 23000
+      },
+      "romagny": {
+        "x": 20600,
+        "y": 12600
+      },
+      "st_hilaire": {
+        "x": 11000,
+        "y": 7400
+      },
+      "sourdeval": {
+        "x": 23800,
+        "y": 23400
+      },
+      "barenton": {
+        "x": 30200,
+        "y": 9800
+      },
+      "brecey": {
+        "x": 5800,
+        "y": 23400
+      },
+      "w_avranches": {
+        "x": 200,
+        "y": 23400
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 7400
+      },
+      "nw_edge": {
+        "x": 200,
+        "y": 30600
+      },
+      "ne_vire": {
+        "x": 35800,
+        "y": 30600
+      },
+      "e_domfront": {
+        "x": 35800,
+        "y": 15400
+      },
+      "se_edge": {
+        "x": 35800,
+        "y": 5000
+      },
+      "s_edge": {
+        "x": 11000,
+        "y": 200
+      }
+    },
+    "edges": [
+      {
+        "from": "w_avranches",
+        "to": "brecey",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "brecey",
+        "to": "mesnil_adelee",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mesnil_adelee",
+        "to": "mesnil_tove",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mesnil_tove",
+        "to": "cherence",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "cherence",
+        "to": "sourdeval",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sourdeval",
+        "to": "ne_vire",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "nw_edge",
+        "to": "brecey",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mesnil_tove",
+        "to": "juvigny",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "juvigny",
+        "to": "st_barth",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_barth",
+        "to": "mortain",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mortain",
+        "to": "e_domfront",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mortain",
+        "to": "romagny",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "romagny",
+        "to": "st_hilaire",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_hilaire",
+        "to": "sw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_hilaire",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "mortain",
+        "to": "barenton",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "barenton",
+        "to": "se_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "barenton",
+        "to": "e_domfront",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "juvigny",
+        "to": "mesnil_adelee",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "st_hilaire",
+        "to": "juvigny",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "sourdeval",
+        "to": "mortain",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill314",
+        "to": "mortain",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 33,
+    "objectives": [
+      {
+        "id": "hill314",
+        "name": "314高地",
+        "x": 23400,
+        "y": 14600,
+        "radiusM": 600,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "mortain",
+        "name": "モルタン",
+        "x": 22200,
+        "y": 15400,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "st_barth",
+        "name": "サン=バルテルミー",
+        "x": 21000,
+        "y": 17400,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "juvigny",
+        "name": "ジュヴィニー=ル=テルトル",
+        "x": 17800,
+        "y": 19000,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "us"
+      },
+      {
+        "id": "mesnil_adelee",
+        "name": "ル・メニル=アドレ(アヴランシュへの道)",
+        "x": 12600,
+        "y": 21000,
+        "radiusM": 800,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "st_hilaire",
+        "name": "サン=ティレール=デュ=アルクエ(ブルターニュへの道)",
+        "x": 11000,
+        "y": 7400,
+        "radiusM": 900,
+        "weight": 2,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:hill314",
+            "type": "hold",
+            "objective": "hill314",
+            "points": 3
+          },
+          {
+            "id": "hold:mortain",
+            "type": "hold",
+            "objective": "mortain",
+            "points": 1
+          },
+          {
+            "id": "hold:st_barth",
+            "type": "hold",
+            "objective": "st_barth",
+            "points": 2
+          },
+          {
+            "id": "hold:juvigny",
+            "type": "hold",
+            "objective": "juvigny",
+            "points": 2
+          },
+          {
+            "id": "hold:mesnil_adelee",
+            "type": "hold",
+            "objective": "mesnil_adelee",
+            "points": 3
+          },
+          {
+            "id": "hold:st_hilaire",
+            "type": "hold",
+            "objective": "st_hilaire",
+            "points": 2
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:mesnil_adelee",
+            "hold:hill314"
+          ]
+        },
+        "limited": {
+          "minPoints": 7,
+          "requires": [
+            "hold:juvigny",
+            "hold:st_barth"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:hill314",
+            "type": "hold",
+            "objective": "hill314",
+            "points": 3
+          },
+          {
+            "id": "hold:mortain",
+            "type": "hold",
+            "objective": "mortain",
+            "points": 1
+          },
+          {
+            "id": "hold:st_barth",
+            "type": "hold",
+            "objective": "st_barth",
+            "points": 2
+          },
+          {
+            "id": "hold:juvigny",
+            "type": "hold",
+            "objective": "juvigny",
+            "points": 2
+          },
+          {
+            "id": "hold:mesnil_adelee",
+            "type": "hold",
+            "objective": "mesnil_adelee",
+            "points": 3
+          },
+          {
+            "id": "hold:st_hilaire",
+            "type": "hold",
+            "objective": "st_hilaire",
+            "points": 2
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:hill314",
+            "hold:mesnil_adelee",
+            "hold:st_barth"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:hill314",
+            "hold:mesnil_adelee"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 12,
+      "us": 12
+    },
+    "weather": {
+      "initial": "fog",
+      "changeChancePerHour": 0.02,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.7,
+      "allowed": [
+        "fog"
+      ],
+      "schedule": [
+        {
+          "turn": 7,
+          "weather": "clear",
+          "allowed": [
+            "clear",
+            "overcast"
+          ]
+        }
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 17,
+      "hours": 8,
+      "everyTurns": 17
+    },
+    "reinforcements": [
+      {
+        "id": "de-1ss-2",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 35800,
+        "y": 30600,
+        "facing": 250,
+        "formation": "column",
+        "training": "elite",
+        "strength": 0.7,
+        "turn": 5,
+        "name": "第2SS 装甲擲弾兵連隊(第1SS 装甲師団)"
+      },
+      {
+        "id": "de-1ss-pz2",
+        "side": "de",
+        "toe": "de-pz4-abt-1944",
+        "x": 35800,
+        "y": 15400,
+        "facing": 260,
+        "formation": "column",
+        "training": "elite",
+        "strength": 0.6,
+        "turn": 6,
+        "name": "第1SS 戦車連隊の一部(IV号)"
+      },
+      {
+        "id": "de-116pz-60",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 35800,
+        "y": 30600,
+        "facing": 230,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.6,
+        "turn": 10,
+        "name": "第60装甲擲弾兵連隊(第116装甲師団)"
+      },
+      {
+        "id": "de-17ss-kg",
+        "side": "de",
+        "toe": "de-pzgr-regt-1944",
+        "x": 35800,
+        "y": 5000,
+        "facing": 290,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.5,
+        "turn": 4,
+        "name": "第17SS 装甲擲弾兵師団の戦闘団"
+      },
+      {
+        "id": "us-3ad-ccb",
+        "side": "us",
+        "toe": "us-cc-1944",
+        "x": 200,
+        "y": 30600,
+        "facing": 120,
+        "formation": "column",
+        "training": "regular",
+        "turn": 6,
+        "name": "第3機甲師団 B 戦闘団"
+      },
+      {
+        "id": "us-4d-12",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 200,
+        "y": 30600,
+        "facing": 120,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.8,
+        "turn": 8,
+        "name": "第12歩兵連隊(第4歩兵師団)"
+      },
+      {
+        "id": "us-4d-art",
+        "side": "us",
+        "toe": "us-fa-bn-105",
+        "x": 200,
+        "y": 30600,
+        "facing": 120,
+        "formation": "column",
+        "turn": 5,
+        "name": "第4歩兵師団砲兵の野砲兵大隊(105mm)"
+      },
+      {
+        "id": "us-35d-320",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 11000,
+        "y": 200,
+        "facing": 20,
+        "formation": "column",
+        "training": "regular",
+        "turn": 10,
+        "name": "第320歩兵連隊(第35歩兵師団)"
+      },
+      {
+        "id": "us-35d-137",
+        "side": "us",
+        "toe": "us-ir-1944",
+        "x": 11000,
+        "y": 200,
+        "facing": 20,
+        "formation": "column",
+        "training": "regular",
+        "turn": 19,
+        "name": "第137歩兵連隊(第35歩兵師団)"
+      },
+      {
+        "id": "us-35d-art",
+        "side": "us",
+        "toe": "us-fa-bn-105",
+        "x": 200,
+        "y": 7400,
+        "facing": 60,
+        "formation": "column",
+        "turn": 11,
+        "name": "第35歩兵師団砲兵の野砲兵大隊(105mm)"
+      },
+      {
+        "id": "us-2ad-cca",
+        "side": "us",
+        "toe": "us-cc-1944",
+        "x": 200,
+        "y": 7400,
+        "facing": 60,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.8,
+        "turn": 20,
+        "name": "第2機甲師団 A 戦闘団(バラントンの方へ)"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "al-2taf",
+        "side": "us",
+        "name": "英第2戦術航空軍・米第9空軍",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 80000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "fb",
+            "name": "戦闘爆撃機(タイフーン)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 120
+          },
+          {
+            "id": "fb2",
+            "name": "戦闘爆撃機(P-47)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 60
+          },
+          {
+            "id": "ftr",
+            "name": "戦闘機(P-51・スピットファイア)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 60
+          }
+        ],
+        "allotment": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      },
+      {
+        "id": "de-lf3",
+        "side": "de",
+        "name": "第3航空艦隊",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 150000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "jg",
+            "name": "戦闘機(Bf 109・Fw 190)",
+            "toe": "gen_air_fighter",
+            "base": "b1",
+            "aircraft": 40
+          }
+        ],
+        "allotment": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "notes": "機数は仮置き。独の戦闘機は飛行場を出たところで連合の戦闘機に阻まれた。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "de-2pz-3pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 17800,
+      "y": 21000,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第3戦車連隊(第2装甲師団。IV号)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-2pz-304",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 18200,
+      "y": 21800,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第304装甲擲弾兵連隊(第2装甲師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-2pz-2",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 19800,
+      "y": 19800,
+      "facing": 230,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第2装甲擲弾兵連隊(第2装甲師団)",
+      "strength": 0.8
+    },
+    {
+      "id": "de-2pz-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 21800,
+      "y": 22600,
+      "facing": 250,
+      "formation": "deployed",
+      "name": "第74装甲砲兵連隊(第2装甲師団)"
+    },
+    {
+      "id": "de-1ss-pz",
+      "side": "de",
+      "toe": "de-panther-abt-1944",
+      "x": 22600,
+      "y": 18200,
+      "facing": 250,
+      "formation": "column",
+      "training": "elite",
+      "name": "第1SS 戦車連隊の一部(パンター)",
+      "strength": 0.6
+    },
+    {
+      "id": "de-2ss-df",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 25000,
+      "y": 16600,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "SS 装甲擲弾兵連隊「デア・フューラー」(第2SS 装甲師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-2ss-d",
+      "side": "de",
+      "toe": "de-pzgr-regt-1944",
+      "x": 24600,
+      "y": 12600,
+      "facing": 290,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "SS 装甲擲弾兵連隊「ドイッチュラント」(第2SS 装甲師団)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-2ss-pz",
+      "side": "de",
+      "toe": "de-pz4-abt-1944",
+      "x": 26600,
+      "y": 14600,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第2SS 戦車連隊の一部(IV号)",
+      "strength": 0.7
+    },
+    {
+      "id": "de-2ss-art",
+      "side": "de",
+      "toe": "de-art-regt-1944",
+      "x": 28200,
+      "y": 15000,
+      "facing": 260,
+      "formation": "deployed",
+      "name": "第2SS 装甲砲兵連隊(第2SS 装甲師団)"
+    },
+    {
+      "id": "us-30d-120-2",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 23400,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第120歩兵連隊 第2大隊(314高地)",
+      "strength": 0.35,
+      "entrenchment": 3
+    },
+    {
+      "id": "us-30d-120",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 19000,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第120歩兵連隊(第2大隊を除く)",
+      "strength": 0.65,
+      "entrenchment": 1
+    },
+    {
+      "id": "us-30d-117",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 20200,
+      "y": 17400,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第117歩兵連隊(サン=バルテルミー)",
+      "entrenchment": 1
+    },
+    {
+      "id": "us-30d-119",
+      "side": "us",
+      "toe": "us-ir-1944",
+      "x": 14200,
+      "y": 21000,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第119歩兵連隊(師団の予備)",
+      "strength": 0.9
+    },
+    {
+      "id": "us-823td",
+      "side": "us",
+      "toe": "us-td-bn-m10",
+      "x": 19400,
+      "y": 16600,
+      "facing": 60,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第823戦車駆逐大隊(牽引の3インチ砲。M10 で代えた)",
+      "strength": 0.8
+    },
+    {
+      "id": "us-30d-art1",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 15800,
+      "y": 17000,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "第30歩兵師団砲兵の野砲兵大隊(105mm)"
+    },
+    {
+      "id": "us-30d-art2",
+      "side": "us",
+      "toe": "us-fa-bn-105",
+      "x": 15400,
+      "y": 15000,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "第30歩兵師団砲兵の野砲兵大隊(105mm・第2)"
+    },
+    {
+      "id": "us-30d-art3",
+      "side": "us",
+      "toe": "us-fa-bn-155",
+      "x": 13400,
+      "y": 18200,
+      "facing": 60,
+      "formation": "deployed",
+      "name": "第30歩兵師団砲兵の野砲兵大隊(155mm)"
+    },
+    {
+      "id": "de-2pz-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 19800.0,
+      "y": 22600.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第2装甲師団 工兵大隊"
+    },
+    {
+      "id": "de-2pz-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 19000.0,
+      "y": 23000.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第2装甲師団 装甲偵察大隊"
+    },
+    {
+      "id": "de-2pz-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 21000.0,
+      "y": 22200.0,
+      "facing": 270,
+      "formation": "column",
+      "training": "veteran",
+      "name": "第2装甲師団 混成高射砲大隊"
+    },
+    {
+      "id": "de-1ss-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 24200.0,
+      "y": 18600.0,
+      "facing": 250,
+      "formation": "column",
+      "training": "elite",
+      "name": "ライプシュタンダルテ 工兵大隊"
+    },
+    {
+      "id": "de-1ss-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 23800.0,
+      "y": 19400.0,
+      "facing": 250,
+      "formation": "column",
+      "training": "elite",
+      "name": "ライプシュタンダルテ 装甲偵察大隊"
+    },
+    {
+      "id": "de-1ss-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 24200.0,
+      "y": 17800.0,
+      "facing": 250,
+      "formation": "column",
+      "training": "elite",
+      "name": "ライプシュタンダルテ 混成高射砲大隊"
+    },
+    {
+      "id": "de-2ss-div-eng",
+      "side": "de",
+      "toe": "de-pi-bn-1944",
+      "x": 27400.0,
+      "y": 14200.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 工兵大隊"
+    },
+    {
+      "id": "de-2ss-div-rec",
+      "side": "de",
+      "toe": "de-pz-aa-1944",
+      "x": 27800.0,
+      "y": 15400.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 装甲偵察大隊"
+    },
+    {
+      "id": "de-2ss-div-aa",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 27400.0,
+      "y": 13400.0,
+      "facing": 250,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "ダス・ライヒ 混成高射砲大隊"
+    },
+    {
+      "id": "us-30d-div-eng",
+      "side": "us",
+      "toe": "us-ecb-1944",
+      "x": 16200.0,
+      "y": 16200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第30歩兵師団 工兵戦闘大隊"
+    },
+    {
+      "id": "us-30d-div-rec",
+      "side": "us",
+      "toe": "us-cav-recon-troop",
+      "x": 16600.0,
+      "y": 15400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第30歩兵師団 騎兵偵察中隊"
+    },
+    {
+      "id": "us-30d-div-aa",
+      "side": "us",
+      "toe": "us-aaa-aw-bn-1944",
+      "x": 15800.0,
+      "y": 17400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第30歩兵師団 自動火器対空砲大隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 20200.0,
+      "y": 24200.0,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    },
+    {
+      "id": "us-corps-haa-1",
+      "side": "us",
+      "toe": "us-aaa-gun-bn-1944",
+      "x": 14600.0,
+      "y": 15800.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-domfront",
+      "side": "de",
+      "nodeId": "e_domfront",
+      "ammoT": 500,
+      "fuelT": 200,
+      "ammoPerDayT": 120,
+      "fuelPerDayT": 50
+    },
+    {
+      "id": "de-vire",
+      "side": "de",
+      "nodeId": "ne_vire",
+      "ammoT": 300,
+      "fuelT": 120,
+      "ammoPerDayT": 80,
+      "fuelPerDayT": 30
+    },
+    {
+      "id": "us-avranches",
+      "side": "us",
+      "nodeId": "w_avranches",
+      "ammoT": 900,
+      "fuelT": 400,
+      "ammoPerDayT": 250,
+      "fuelPerDayT": 100
+    },
+    {
+      "id": "us-st-hilaire",
+      "side": "us",
+      "nodeId": "sw_edge",
+      "ammoT": 500,
+      "fuelT": 200,
+      "ammoPerDayT": 150,
+      "fuelPerDayT": 60
+    }
+  ],
+  "formations": {
+    "de-5pza": {
+      "name": "第5装甲軍(エーベルバッハ集団)",
+      "side": "de",
+      "units": []
+    },
+    "de-47pzk": {
+      "name": "第47装甲軍団",
+      "side": "de",
+      "parent": "de-5pza",
+      "units": [
+        "de-corps-haa-1"
+      ]
+    },
+    "de-2pz": {
+      "name": "第2装甲師団",
+      "side": "de",
+      "parent": "de-47pzk",
+      "units": [
+        "de-2pz-3pz",
+        "de-2pz-304",
+        "de-2pz-2",
+        "de-2pz-art",
+        "de-2pz-div-eng",
+        "de-2pz-div-rec",
+        "de-2pz-div-aa"
+      ]
+    },
+    "de-1ss": {
+      "name": "第1SS 装甲師団「ライプシュタンダルテ」",
+      "side": "de",
+      "parent": "de-47pzk",
+      "units": [
+        "de-1ss-pz",
+        "de-1ss-2",
+        "de-1ss-pz2",
+        "de-1ss-div-eng",
+        "de-1ss-div-rec",
+        "de-1ss-div-aa"
+      ]
+    },
+    "de-116pz": {
+      "name": "第116装甲師団",
+      "side": "de",
+      "parent": "de-47pzk",
+      "units": [
+        "de-116pz-60"
+      ]
+    },
+    "de-2ss": {
+      "name": "第2SS 装甲師団「ダス・ライヒ」",
+      "side": "de",
+      "parent": "de-5pza",
+      "units": [
+        "de-2ss-df",
+        "de-2ss-d",
+        "de-2ss-pz",
+        "de-2ss-art",
+        "de-2ss-div-eng",
+        "de-2ss-div-rec",
+        "de-2ss-div-aa"
+      ]
+    },
+    "de-17ss": {
+      "name": "第17SS 装甲擲弾兵師団",
+      "side": "de",
+      "parent": "de-5pza",
+      "units": [
+        "de-17ss-kg"
+      ]
+    },
+    "us-7c": {
+      "name": "第7軍団",
+      "side": "us",
+      "units": [
+        "us-corps-haa-1"
+      ]
+    },
+    "us-30d": {
+      "name": "第30歩兵師団",
+      "side": "us",
+      "parent": "us-7c",
+      "units": [
+        "us-30d-120-2",
+        "us-30d-120",
+        "us-30d-117",
+        "us-30d-119",
+        "us-823td",
+        "us-30d-art1",
+        "us-30d-art2",
+        "us-30d-art3",
+        "us-30d-div-eng",
+        "us-30d-div-rec",
+        "us-30d-div-aa"
+      ]
+    },
+    "us-3ad": {
+      "name": "第3機甲師団",
+      "side": "us",
+      "parent": "us-7c",
+      "units": [
+        "us-3ad-ccb"
+      ]
+    },
+    "us-4d": {
+      "name": "第4歩兵師団",
+      "side": "us",
+      "parent": "us-7c",
+      "units": [
+        "us-4d-12",
+        "us-4d-art"
+      ]
+    },
+    "us-35d": {
+      "name": "第35歩兵師団",
+      "side": "us",
+      "parent": "us-7c",
+      "units": [
+        "us-35d-320",
+        "us-35d-137",
+        "us-35d-art"
+      ]
+    },
+    "us-2ad": {
+      "name": "第2機甲師団",
+      "side": "us",
+      "parent": "us-7c",
+      "units": [
+        "us-2ad-cca"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "de-north",
+      "side": "de",
+      "name": "北の攻め(第47装甲軍団:第2装甲師団・第1SS 装甲師団・第116装甲師団)",
+      "formations": [
+        "de-47pzk"
+      ]
+    },
+    {
+      "id": "de-south",
+      "side": "de",
+      "name": "南の攻め(第2SS 装甲師団・第17SS 装甲擲弾兵師団)",
+      "formations": [
+        "de-2ss",
+        "de-17ss"
+      ]
+    },
+    {
+      "id": "us-30d",
+      "side": "us",
+      "name": "第30歩兵師団(314高地・サン=バルテルミー・師団の予備)",
+      "formations": [
+        "us-30d"
+      ]
+    },
+    {
+      "id": "us-7c",
+      "side": "us",
+      "name": "第7軍団の手当て(第3機甲師団 B 戦闘団・第4歩兵師団・第35歩兵師団・第2機甲師団 A 戦闘団)",
+      "formations": [
+        "us-3ad",
+        "us-4d",
+        "us-35d",
+        "us-2ad"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "us",
+    "level": "decisive",
+    "summary": "独軍はモルタンの町を取り、第2装甲師団はル・メニル=アドレの近くまで進んだが、サン=バルテルミーの第117連隊と、霧の晴れた昼からのタイフーンの攻撃、第3機甲師団 B 戦闘団・第4歩兵師団の寄せで7日のうちに止まった。314高地の大隊は囲まれたまま砲兵を呼び続け、12日に第35歩兵師団に救われた。攻めの失敗で独軍はファレーズの包囲へ深く入り込んだ。"
+  }
+}
