@@ -1,0 +1,1069 @@
+{
+  "id": "maleme-1941-05-20",
+  "name": "クレタ島・マレメとガラタス 1941年5月20〜21日(2人用 v0・概略図)",
+  "description": "メルクール作戦の初日。降下猟兵はグライダーと落下傘でマレメの飛行場と監獄の谷に降りるが、重火器は投下箱の中でばらばら。ニュージーランドの大隊は107高地と飛行場を守る。飛行場を取れば、21日に山岳猟兵の輸送機が降りてくる。36×24km(北は海)に両軍あわせて約25の大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。史実では第22大隊は20日の夜に107高地を捨て、21日に独が飛行場を押さえた。",
+  "notes": "2人用 v0(ユーザー判断 2026-12)。地名の位置・海岸線は概略、大隊ごとの位置・戦力・時刻の多くは TODO(要裏取り)。降下猟兵の大隊は1944年の降下猟兵連隊の編制表の割合、ニュージーランドの大隊は英の1941年の歩兵大隊、ギリシャの連隊も英の歩兵大隊で代えた。21日のラムケ集団と第100山岳猟兵連隊は空挺降下で選んだ地点へ降りる。勝利条件・指揮ポイント・補給量・航空は仮置き。根拠は docs/research/maleme-1941-05.md。作り直しは tools/scenarios/build_maleme_1941_05_20.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "uk",
+      "air-generic"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "ww2-1942-de-su",
+      "de",
+      "uk",
+      "air-generic"
+    ]
+  },
+  "sides": [
+    {
+      "id": "de",
+      "name": "ドイツ軍",
+      "nation": "de"
+    },
+    {
+      "id": "al",
+      "name": "連合軍",
+      "nation": "uk"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 7,
+    "startDate": "1941-05-20"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "S": "sea",
+      "H": "hill",
+      "R": "river",
+      "T": "town",
+      "F": "forest"
+    },
+    "rows": [
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "H.......SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "H.......H..........SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "H................T.HHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "...................HHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "...............FF.......FF......SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "H...........FF.FHF.......F.R....H....SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "H...........F..FFF.........R...HHHT....FFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.....",
+      "HH.............FFF.........R..FHHH....FFFF...F....SSSSSSSSSSSSSSSSSSSSSSSSSSSS.....HHH....",
+      "HH.....HH......FHFF........R...HHH........FFFF.T...FFFF.........F..................HHH....",
+      "HH.FFF.HH......FHHF.....H..R...FFFF.......FFHF....FFHFF.........HH..........H.......HH....",
+      "H..FFF..H......FHHF........R...FFFF...T...FHHF....FFFF..........FFF....T....H.............",
+      "...FFF........FFFFFFF.....R....FFF......HHHHHH.....FF.....F......FFFF...........F.........",
+      "...FFF........FFFFFFFF....R...FFFF......FFHHHHH.F.........FFF.....FFF...........FF........",
+      "...FFF..........FFFFFF....R.FFFFFF....H.FFHHHHHFFF........FFFF....FFF.HH.......FFF......H.",
+      "...FFF...........FFFFF....R.FFFFFF....H.FFHHHHH...........FFFF.T...FF..HH......FHF........",
+      "...FFF..HH........FF.FF...R.F.......F.....................FFFF.HHH.....HH...FFFFHH........",
+      "...FHH................HHH.R.........F..........FFF.....FFFFFFF.HHHH........FFFFF..........",
+      "...FHHH...............HHHHR.........F..........FFF.....FFFFFFF.HHHH........FFFFF..........",
+      "...HHH................HHHFR.........F..........FFF.....FFF.FF....HHH.......FFFF...........",
+      "...HHH......F.......H...FFR....................FFF..............HHHHHH....................",
+      "...HHH.....FFFF.........FFR............HHHHHH...FF.............FFF..H.....................",
+      "...HHHH....FFFFFF.......FFR............HHHHHH...FFFHHH........FFFF.....................HHH",
+      "....H......FFFFFF.........R............HHHH.....FF.HHHHFFF.....FFF..............FF.....HHH",
+      "..........................R........HH...H......FF..HHHHFFF......................FF.....HHH",
+      ".......FF.......FF........R........HHH..H......FF...HHHFF...........F.........HH....H..HHH",
+      ".....FFFF.......FFFFF.....R........FHHFF.HF....FF.T.HH..............F.HHHH...HHHH..HHH.HHH",
+      "...FFFFFF........FF.......R.........FFF...F....FF...HHH.H.............HHH.....HH...HHHHHH.",
+      "..FFFFFFF.................R....................FFFFFF.HHH.....................H........H..",
+      ".FFFF...F.............HH........H...........H..HHHF.....H.........HHHHH.....H...........H.",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "...HHHHHHHHHHHH.....F..HHHH........HHH..F......................HH..FFF...................."
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "airfield": {
+        "x": 12200,
+        "y": 14600
+      },
+      "hill107": {
+        "x": 13000,
+        "y": 13800
+      },
+      "bridge": {
+        "x": 11000,
+        "y": 14600
+      },
+      "pirgos": {
+        "x": 13800,
+        "y": 14200
+      },
+      "modhion": {
+        "x": 15400,
+        "y": 12600
+      },
+      "platanias": {
+        "x": 19000,
+        "y": 13400
+      },
+      "galatas": {
+        "x": 25400,
+        "y": 11000
+      },
+      "prison": {
+        "x": 22600,
+        "y": 8600
+      },
+      "alikianos": {
+        "x": 20200,
+        "y": 6600
+      },
+      "chania": {
+        "x": 28600,
+        "y": 12600
+      },
+      "kolymbari": {
+        "x": 7000,
+        "y": 15800
+      },
+      "w_kastelli": {
+        "x": 200,
+        "y": 13800
+      },
+      "e_suda": {
+        "x": 35800,
+        "y": 12600
+      }
+    },
+    "edges": [
+      {
+        "from": "w_kastelli",
+        "to": "kolymbari",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "kolymbari",
+        "to": "bridge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "bridge",
+        "to": "airfield",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "airfield",
+        "to": "pirgos",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hill107",
+        "to": "pirgos",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "pirgos",
+        "to": "modhion",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "modhion",
+        "to": "platanias",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "platanias",
+        "to": "galatas",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "galatas",
+        "to": "chania",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "chania",
+        "to": "e_suda",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "prison",
+        "to": "galatas",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "prison",
+        "to": "alikianos",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "alikianos",
+        "to": "modhion",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "prison",
+        "to": "chania",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 28,
+    "objectives": [
+      {
+        "id": "airfield",
+        "name": "マレメの飛行場",
+        "x": 12200,
+        "y": 14600,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "al"
+      },
+      {
+        "id": "hill107",
+        "name": "107高地",
+        "x": 13000,
+        "y": 13800,
+        "radiusM": 500,
+        "weight": 3,
+        "initialHolder": "al"
+      },
+      {
+        "id": "bridge",
+        "name": "タヴロニティス川の橋",
+        "x": 11000,
+        "y": 14600,
+        "radiusM": 400,
+        "weight": 1,
+        "initialHolder": "de"
+      },
+      {
+        "id": "pirgos",
+        "name": "ピルゴス",
+        "x": 13800,
+        "y": 14200,
+        "radiusM": 500,
+        "weight": 1,
+        "initialHolder": "al"
+      },
+      {
+        "id": "platanias",
+        "name": "プラタニアス",
+        "x": 19000,
+        "y": 13400,
+        "radiusM": 700,
+        "weight": 1,
+        "initialHolder": "al"
+      },
+      {
+        "id": "galatas",
+        "name": "ガラタス",
+        "x": 25400,
+        "y": 11000,
+        "radiusM": 700,
+        "weight": 2,
+        "initialHolder": "al"
+      },
+      {
+        "id": "prison",
+        "name": "監獄の谷",
+        "x": 22600,
+        "y": 8600,
+        "radiusM": 800,
+        "weight": 1,
+        "initialHolder": "de"
+      }
+    ],
+    "victory": {
+      "de": {
+        "conditions": [
+          {
+            "id": "hold:airfield",
+            "type": "hold",
+            "objective": "airfield",
+            "points": 3
+          },
+          {
+            "id": "hold:hill107",
+            "type": "hold",
+            "objective": "hill107",
+            "points": 3
+          },
+          {
+            "id": "hold:bridge",
+            "type": "hold",
+            "objective": "bridge",
+            "points": 1
+          },
+          {
+            "id": "hold:pirgos",
+            "type": "hold",
+            "objective": "pirgos",
+            "points": 1
+          },
+          {
+            "id": "hold:platanias",
+            "type": "hold",
+            "objective": "platanias",
+            "points": 1
+          },
+          {
+            "id": "hold:galatas",
+            "type": "hold",
+            "objective": "galatas",
+            "points": 2
+          },
+          {
+            "id": "hold:prison",
+            "type": "hold",
+            "objective": "prison",
+            "points": 1
+          },
+          {
+            "id": "enemy-loss",
+            "type": "enemyLoss",
+            "min": 0.3,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:airfield",
+            "hold:hill107",
+            "hold:galatas"
+          ]
+        },
+        "limited": {
+          "minPoints": 6,
+          "requires": [
+            "hold:airfield",
+            "hold:hill107"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "al": {
+        "conditions": [
+          {
+            "id": "hold:airfield",
+            "type": "hold",
+            "objective": "airfield",
+            "points": 3
+          },
+          {
+            "id": "hold:hill107",
+            "type": "hold",
+            "objective": "hill107",
+            "points": 3
+          },
+          {
+            "id": "hold:bridge",
+            "type": "hold",
+            "objective": "bridge",
+            "points": 1
+          },
+          {
+            "id": "hold:pirgos",
+            "type": "hold",
+            "objective": "pirgos",
+            "points": 1
+          },
+          {
+            "id": "hold:platanias",
+            "type": "hold",
+            "objective": "platanias",
+            "points": 1
+          },
+          {
+            "id": "hold:galatas",
+            "type": "hold",
+            "objective": "galatas",
+            "points": 2
+          },
+          {
+            "id": "hold:prison",
+            "type": "hold",
+            "objective": "prison",
+            "points": 1
+          },
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.5,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:airfield",
+            "hold:hill107",
+            "hold:galatas"
+          ]
+        },
+        "limited": {
+          "minPoints": 5,
+          "requires": [
+            "hold:airfield",
+            "hold:galatas"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "de": 12,
+      "al": 12
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.01,
+      "minHoursBetweenChanges": 8,
+      "improveChance": 0.8,
+      "allowed": [
+        "clear"
+      ]
+    },
+    "air": {},
+    "night": {
+      "turn": 14,
+      "hours": 10,
+      "everyTurns": 15
+    },
+    "reinforcements": [
+      {
+        "id": "de-sr-hq",
+        "side": "de",
+        "toe": "de-fjr-1944",
+        "x": 200,
+        "y": 13800,
+        "facing": 90,
+        "formation": "column",
+        "training": "elite",
+        "strength": 0.15,
+        "turn": 9,
+        "name": "突撃連隊の残り(カステリからの寄せ集め)"
+      },
+      {
+        "id": "au-2-7",
+        "side": "al",
+        "toe": "uk-inf-bn-1941",
+        "x": 35800,
+        "y": 12600,
+        "facing": 270,
+        "formation": "column",
+        "training": "veteran",
+        "strength": 0.8,
+        "turn": 17,
+        "name": "第2/7大隊(オーストラリア。スダ湾から)"
+      },
+      {
+        "id": "uk-welch",
+        "side": "al",
+        "toe": "uk-inf-bn-1941",
+        "x": 35800,
+        "y": 12600,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 10,
+        "name": "第1ウェルチ連隊大隊(クレタ守備隊の予備)"
+      }
+    ],
+    "airborne": [
+      {
+        "id": "de-fj-ramcke",
+        "side": "de",
+        "toe": "de-fjr-1944",
+        "availableFromTurn": 24,
+        "name": "降下猟兵の補充の部隊(ラムケ集団)",
+        "training": "elite"
+      },
+      {
+        "id": "de-5geb-100",
+        "side": "de",
+        "toe": "de-geb-jr-1939",
+        "availableFromTurn": 25,
+        "name": "第100山岳猟兵連隊(第5山岳師団。輸送機で着陸)",
+        "training": "veteran"
+      }
+    ],
+    "airForces": [
+      {
+        "id": "de-8fk",
+        "side": "de",
+        "name": "第8航空軍団",
+        "bases": [
+          {
+            "id": "b1",
+            "name": "飛行場",
+            "distanceM": 120000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "stuka",
+            "name": "急降下爆撃機(Ju 87)",
+            "toe": "gen_air_attack",
+            "base": "b1",
+            "aircraft": 80
+          },
+          {
+            "id": "jg",
+            "name": "戦闘機(Bf 109・Bf 110)",
+            "toe": "gen_air_fighter_bomber",
+            "base": "b1",
+            "aircraft": 80
+          }
+        ],
+        "allotment": {
+          "min": 0.15,
+          "max": 0.35
+        },
+        "notes": "機数は仮置き。TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "de-sr-1",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 11800,
+      "y": 13800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "突撃連隊 第1大隊(グライダー。コッホ)",
+      "strength": 0.2,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-sr-2",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 9800,
+      "y": 13800,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "突撃連隊 第2大隊(タヴロニティス川の西)",
+      "strength": 0.3,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-sr-3",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 15000,
+      "y": 13000,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "突撃連隊 第3大隊(ピルゴスの東)",
+      "strength": 0.12,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-sr-4",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 9400,
+      "y": 14600,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "突撃連隊 第4大隊(重火器。タヴロニティス川の西)",
+      "strength": 0.25,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-3fj-1",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 23400,
+      "y": 8600,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第3降下猟兵連隊 第1大隊",
+      "strength": 0.25,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-3fj-2",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 21800,
+      "y": 7800,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第3降下猟兵連隊 第2大隊",
+      "strength": 0.25,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-3fj-3",
+      "side": "de",
+      "toe": "de-fjr-1944",
+      "x": 24600,
+      "y": 9400,
+      "facing": 0,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第3降下猟兵連隊 第3大隊(ガラタスの南に散った)",
+      "strength": 0.15,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "de-fj-pi",
+      "side": "de",
+      "toe": "de-pi-bn-1940",
+      "x": 20600,
+      "y": 6600,
+      "facing": 30,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "降下工兵大隊(アリキアノス)",
+      "strength": 0.6,
+      "ammo": 0.5,
+      "indirectAmmo": 0.3,
+      "fuel": 0.2
+    },
+    {
+      "id": "nz-5b-22",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 13000,
+      "y": 13800,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第22大隊(アンドリュー。107高地と飛行場)",
+      "entrenchment": 2
+    },
+    {
+      "id": "nz-5b-21",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 13000,
+      "y": 12200,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第21大隊(107高地の南)",
+      "strength": 0.8,
+      "entrenchment": 2
+    },
+    {
+      "id": "nz-5b-23",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 14200,
+      "y": 13000,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第23大隊(ダスカリアナ)",
+      "entrenchment": 2
+    },
+    {
+      "id": "nz-5b-28",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 19000,
+      "y": 13400,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第28(マオリ)大隊(プラタニアス)",
+      "entrenchment": 2
+    },
+    {
+      "id": "nz-5b-eng",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 15400,
+      "y": 12600,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第7野戦工兵中隊ほか(歩兵として。モディオン)",
+      "strength": 0.5,
+      "entrenchment": 1
+    },
+    {
+      "id": "uk-7rtr-det",
+      "side": "al",
+      "toe": "uk-matilda-bn-1941",
+      "x": 13000,
+      "y": 14200,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "第7王立戦車連隊の分遣(マチルダ2両)",
+      "strength": 0.06
+    },
+    {
+      "id": "uk-aa-maleme",
+      "side": "al",
+      "toe": "uk-laa-regt-1941",
+      "x": 12600,
+      "y": 14600,
+      "facing": 300,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "飛行場の軽対空砲(ボフォース)",
+      "strength": 0.3,
+      "entrenchment": 1
+    },
+    {
+      "id": "nz-5b-art",
+      "side": "al",
+      "toe": "uk-field-regt-25pdr",
+      "x": 16200,
+      "y": 12600,
+      "facing": 300,
+      "formation": "deployed",
+      "name": "第27砲兵中隊ほか(鹵獲したイタリア・フランスの野砲。25ポンド砲で代えた)",
+      "strength": 0.3
+    },
+    {
+      "id": "nz-10b-cav",
+      "side": "al",
+      "toe": "uk-recce-regt-1941",
+      "x": 24200,
+      "y": 9000,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "regular",
+      "name": "師団騎兵(歩兵として。第10旅団)",
+      "strength": 0.4,
+      "entrenchment": 1
+    },
+    {
+      "id": "nz-10b-comp",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 23800,
+      "y": 10200,
+      "facing": 180,
+      "formation": "deployed",
+      "training": "green",
+      "name": "混成大隊(砲兵・輸送兵。第10旅団)",
+      "strength": 0.6,
+      "entrenchment": 1
+    },
+    {
+      "id": "gr-6r",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 25800,
+      "y": 8200,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "green",
+      "name": "ギリシャ第6連隊(弾薬が少ない)",
+      "strength": 0.6,
+      "ammo": 0.3
+    },
+    {
+      "id": "gr-8r",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 19400,
+      "y": 7400,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "green",
+      "name": "ギリシャ第8連隊(アリキアノスの近く)",
+      "strength": 0.6,
+      "ammo": 0.4
+    },
+    {
+      "id": "nz-4b-18",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 26600,
+      "y": 11400,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第18大隊(第4旅団)",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "nz-4b-19",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 27000,
+      "y": 10200,
+      "facing": 210,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第19大隊(第4旅団)",
+      "strength": 0.8,
+      "entrenchment": 1
+    },
+    {
+      "id": "nz-4b-20",
+      "side": "al",
+      "toe": "uk-inf-bn-1941",
+      "x": 29800,
+      "y": 13000,
+      "facing": 270,
+      "formation": "deployed",
+      "training": "veteran",
+      "name": "第20大隊(第4旅団。ハニアの西)",
+      "strength": 0.9
+    },
+    {
+      "id": "nz-div-art",
+      "side": "al",
+      "toe": "uk-field-regt-25pdr",
+      "x": 27400,
+      "y": 12200,
+      "facing": 210,
+      "formation": "deployed",
+      "name": "ニュージーランド師団の砲兵(寄せ集めの野砲)",
+      "strength": 0.4
+    },
+    {
+      "id": "de-7fl-div-rec",
+      "side": "de",
+      "toe": "de-aa-id-1940",
+      "x": 15800.0,
+      "y": 10600.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第7航空師団 捜索大隊"
+    },
+    {
+      "id": "de-7fl-div-aa",
+      "side": "de",
+      "toe": "de-fla-kp-1940",
+      "x": 15800.0,
+      "y": 9400.0,
+      "facing": 90,
+      "formation": "deployed",
+      "training": "elite",
+      "name": "第7航空師団 高射機関砲中隊"
+    },
+    {
+      "id": "de-corps-haa-1",
+      "side": "de",
+      "toe": "de-flak-abt-1944",
+      "x": 14200.0,
+      "y": 10200.0,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "軍団の混成高射砲大隊"
+    }
+  ],
+  "depots": [
+    {
+      "id": "de-kastelli",
+      "side": "de",
+      "nodeId": "w_kastelli",
+      "ammoT": 120,
+      "fuelT": 10,
+      "ammoPerDayT": 60,
+      "fuelPerDayT": 5
+    },
+    {
+      "id": "al-suda",
+      "side": "al",
+      "nodeId": "e_suda",
+      "ammoT": 500,
+      "fuelT": 60,
+      "ammoPerDayT": 80,
+      "fuelPerDayT": 10
+    }
+  ],
+  "formations": {
+    "de-7fl": {
+      "name": "第7航空師団(シュトゥデント)",
+      "side": "de",
+      "units": [
+        "de-7fl-div-rec",
+        "de-7fl-div-aa"
+      ]
+    },
+    "de-sr": {
+      "name": "突撃連隊(マインドル)",
+      "side": "de",
+      "parent": "de-7fl",
+      "units": [
+        "de-sr-1",
+        "de-sr-2",
+        "de-sr-3",
+        "de-sr-4",
+        "de-sr-hq",
+        "de-fj-ramcke"
+      ]
+    },
+    "de-3fj": {
+      "name": "第3降下猟兵連隊(ハイドリヒ)",
+      "side": "de",
+      "parent": "de-7fl",
+      "units": [
+        "de-3fj-1",
+        "de-3fj-2",
+        "de-3fj-3",
+        "de-fj-pi"
+      ]
+    },
+    "de-5geb": {
+      "name": "第5山岳師団",
+      "side": "de",
+      "parent": "de-7fl",
+      "units": [
+        "de-5geb-100"
+      ]
+    },
+    "uk-crete": {
+      "name": "クレタ守備隊(フライバーグ)",
+      "side": "al",
+      "units": [
+        "uk-7rtr-det",
+        "uk-aa-maleme",
+        "uk-welch",
+        "au-2-7"
+      ]
+    },
+    "nz-2d": {
+      "name": "ニュージーランド師団(パティック)",
+      "side": "al",
+      "parent": "uk-crete",
+      "units": [
+        "nz-div-art"
+      ]
+    },
+    "nz-5b": {
+      "name": "ニュージーランド第5旅団(ハーゲスト)",
+      "side": "al",
+      "parent": "nz-2d",
+      "units": [
+        "nz-5b-22",
+        "nz-5b-21",
+        "nz-5b-23",
+        "nz-5b-28",
+        "nz-5b-eng",
+        "nz-5b-art"
+      ]
+    },
+    "nz-4b": {
+      "name": "ニュージーランド第4旅団(インギリス)",
+      "side": "al",
+      "parent": "nz-2d",
+      "units": [
+        "nz-4b-18",
+        "nz-4b-19",
+        "nz-4b-20"
+      ]
+    },
+    "nz-10b": {
+      "name": "ニュージーランド第10旅団(キッペンバーガー)",
+      "side": "al",
+      "parent": "nz-2d",
+      "units": [
+        "nz-10b-cav",
+        "nz-10b-comp",
+        "gr-6r",
+        "gr-8r"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "de-west",
+      "side": "de",
+      "name": "西集団(突撃連隊。マレメ)と増援",
+      "formations": [
+        "de-sr",
+        "de-5geb"
+      ]
+    },
+    {
+      "id": "de-mitte",
+      "side": "de",
+      "name": "中央集団(第3降下猟兵連隊。監獄の谷)",
+      "formations": [
+        "de-3fj"
+      ]
+    },
+    {
+      "id": "al-5b",
+      "side": "al",
+      "name": "ニュージーランド第5旅団(マレメ〜プラタニアス)",
+      "formations": [
+        "nz-5b",
+        "uk-crete"
+      ]
+    },
+    {
+      "id": "al-gal",
+      "side": "al",
+      "name": "ガラタスとハニア(ニュージーランド第4・第10旅団・ギリシャ軍)",
+      "formations": [
+        "nz-4b",
+        "nz-10b"
+      ]
+    }
+  ],
+  "historicalOutcome": {
+    "winner": "de",
+    "level": "limited",
+    "summary": "20日、突撃連隊の第3大隊はニュージーランドの陣地の上に降りてほとんど全滅し、監獄の谷の第3降下猟兵連隊もガラタスを取れなかった。しかし第22大隊は中隊どうしの連絡を失い、夜に107高地を捨てた。21日、独は高地と飛行場を押さえ、山岳猟兵の輸送機が降り始めた。22日の第20・第28大隊の逆襲は飛行場に届かず、クレタ島の戦いはここで決まった。"
+  }
+}
