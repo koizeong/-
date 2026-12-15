@@ -338,8 +338,6 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "ambushed"; morale: number }
   /** 伏撃が決まった(この部隊が隠れた所から撃ち始め、気づいていなかった敵を撃った。hits=混乱させた敵の数) */
   | { t: number; unitId: string; type: "ambushSprung"; hits: number }
-  /** 前衛の偵察が伏撃に気づいていたので、撃たれても混乱しなかった(combat.ambush.screenBranches) */
-  | { t: number; unitId: string; type: "ambushForewarned" }
   /** 強襲の姿勢の敵と撃ち合い、伏撃が崩された(combat.ambush.broken) */
   | { t: number; unitId: string; type: "ambushBroken" }
   | { t: number; unitId: string; type: "encircled"; morale: number; cause?: "ring" | "trapped" | "isolated" }
@@ -2933,13 +2931,7 @@ function springAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string
     if (hit.has(target.id) || target.strength <= 0 || isNaval(target, ctx) || isAirGroup(target, ctx)) continue;
     if (detectionLevel(target, a, ctx) > 0) continue;
     hit.add(target.id);
-    // 前衛:撃たれた部隊の前(伏撃の側)に味方の偵察の部隊がいれば、伏撃に気づいていた(混乱しない)
-    if (screenedBy(target, a, byId, ctx)) {
-      events.push({ t, unitId: target.id, type: "ambushForewarned" });
-      continue;
-    }
-    const organic = (ctx.toes.toes[target.toe]?.elements ?? []).some((e) => !!e.recon) ? am.organicReconShare : 1;
-    const share = (target.formation === "deployed" ? am.deployedShare : 1) * organic;
+    const share = target.formation === "deployed" ? am.deployedShare : 1;
     if (share <= 0) continue;
     const loss = Math.min(target.morale, am.moraleLoss * share);
     target.morale -= loss;
@@ -2949,22 +2941,6 @@ function springAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string
     sprung.set(a.id, (sprung.get(a.id) ?? 0) + 1);
   }
   for (const [id, n] of sprung) events.push({ t, unitId: id, type: "ambushSprung", hits: n });
-}
-
-/** 撃たれた部隊 target の前(伏撃の部隊 ambusher の側)combat.ambush.screenM の内に、味方の前衛の兵科(screenBranches)の展開した部隊がいるか */
-function screenedBy(target: Unit, ambusher: Unit, byId: ReadonlyMap<string, Unit>, ctx: SimContext): boolean {
-  const am = ctx.rules.combat.ambush;
-  if (!am || am.screenM <= 0 || am.screenBranches.length === 0) return false;
-  const toAmb = distance(target.pos, ambusher.pos);
-  for (const f of byId.values()) {
-    if (f.id === target.id || f.side !== target.side || f.strength <= 0 || f.routed || !am.screenBranches.includes(f.branch)) continue;
-    // 縦隊で先頭を走っている偵察は見張っていない(展開して前を探っている偵察だけが前衛)
-    if (f.formation === "column") continue;
-    if (distance(f.pos, target.pos) > am.screenM) continue;
-    // 前にいる:伏撃の部隊へ、撃たれた部隊より近い
-    if (distance(f.pos, ambusher.pos) < toAmb) return true;
-  }
-  return false;
 }
 
 /**

@@ -647,13 +647,6 @@ export const CombatRulesSchema = z.object({
       haltMinutes: z.number().min(0),
       deployedShare: z.number().min(0).max(1),
       /**
-       * 前衛(ユーザー判断 2026-12):撃たれた部隊の前(伏撃の部隊の側)screenM の内に、味方の screenBranches の部隊(偵察)がいれば、
-       * 伏撃に気づいていたものとして混乱しない(初撃の火力は効く)。編制表に偵察の要素(recon)を持つ部隊は organicReconShare 倍だけ混乱する
-       */
-      screenBranches: z.array(z.string()).default([]),
-      screenM: z.number().min(0).default(0),
-      organicReconShare: z.number().min(0).max(1).default(1),
-      /**
        * 強襲で伏撃を崩す(ユーザー判断 2026-12):伏撃の姿勢の部隊が assaultStances の姿勢の敵と撃ち合うと、broken.minutes の間、
        * 初撃の火力の上乗せを失い、火力が broken.firepowerMultiplier 倍・受ける損害が broken.damageTakenMultiplier 倍になる
        * (隠れた射点が押し包まれ、射界の狭い伏撃の陣地のまま戦うことになる)

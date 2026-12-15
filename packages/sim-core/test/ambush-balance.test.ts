@@ -16,36 +16,9 @@ function spring(c: SimContext = wideCtx, ...extra: Parameters<typeof ger>[]) {
 }
 
 describe("伏撃の釣り合い", () => {
-  it("期待挙動:前に味方の偵察の部隊(前衛)がいれば、撃たれても伏撃に気づいていて混乱しない", () => {
-    const bare = spring();
-    expect(bare.events.some((e) => e.type === "ambushed" && e.unitId === "g")).toBe(true);
-    const screened = spring(wideCtx, ["r", 6050, 5000, { branch: "recon", formation: "deployed", facing: 270 }]);
-    expect(screened.events.some((e) => e.type === "ambushed" && e.unitId === "g")).toBe(false);
-    expect(screened.events.some((e) => e.type === "ambushForewarned" && e.unitId === "g")).toBe(true);
-  });
-
-  it("縦隊で走っている前衛の兵科の部隊は前衛にならない(展開して前を探っている部隊だけ)", () => {
-    // 偵察は自分で伏撃を見つけて展開してしまうので、前衛の兵科を歩兵に替えて決まりだけを確かめる
-    const c: SimContext = { ...wideCtx, rules: { ...wideCtx.rules, combat: { ...wideCtx.rules.combat, ambush: { ...AM, screenBranches: ["infantry"] } } } };
-    const col = spring(c, ["r", 6050, 5000, { formation: "column", facing: 270 }]);
-    expect(col.events.some((e) => e.type === "ambushForewarned")).toBe(false);
-    const dep = spring(c, ["r", 6050, 5000, { formation: "deployed", facing: 270 }]);
-    expect(dep.events.some((e) => e.type === "ambushForewarned" && e.unitId === "g")).toBe(true);
-  });
-
-  it("後ろにいる偵察の部隊は前衛にならない", () => {
-    const r = spring(wideCtx, ["r", 7000, 5000, { branch: "recon", formation: "deployed", facing: 270 }]);
+  it("偵察の部隊が近くにいても、撃たれた部隊が伏撃を見つけていなければ混乱する(見えているかどうかだけで決まる。ユーザー判断 2026-12)", () => {
+    const r = spring(wideCtx, ["r", 6050, 5000, { branch: "recon", formation: "deployed", facing: 270 }]);
     expect(r.events.some((e) => e.type === "ambushed" && e.unitId === "g")).toBe(true);
-  });
-
-  it("期待挙動:連隊の中に偵察小隊を持つ部隊は、受ける混乱が organicReconShare 倍", () => {
-    const toe = wideCtx.toes.toes["infantry_regiment"]!;
-    const withRecon: SimContext = {
-      ...wideCtx,
-      toes: { ...wideCtx.toes, toes: { ...wideCtx.toes.toes, infantry_regiment: { ...toe, elements: toe.elements.map((e, i) => (i === 0 ? { ...e, recon: "motor" as const } : e)) } } },
-    };
-    const hit = spring(withRecon).events.find((e) => e.type === "ambushed" && e.unitId === "g") as { morale: number } | undefined;
-    expect(hit!.morale).toBeCloseTo(AM.moraleLoss * AM.organicReconShare);
   });
 
   it("期待挙動:強襲の姿勢の敵と撃ち合うと、伏撃は崩れる(火力が落ち、受ける損害が増える)", () => {

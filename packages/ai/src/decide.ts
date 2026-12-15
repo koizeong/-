@@ -873,7 +873,7 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, view: SideView, 
     a.threats.some((c) => distance(c.pos, u.pos) < COMBAT_MOVE_WITHIN_M || distance(c.pos, action.dest) < COMBAT_MOVE_WITHIN_M) ||
     (action.kind === "seize" && !!action.enemyHeld && distance(action.dest, u.pos) < COMBAT_MOVE_WITHIN_M) ||
     // 伏撃への用心:敵の近くの森・町を縦隊で抜けない(朝鮮の軍隅里の「ガントレット」。縦隊は伏撃の初撃で大きく崩れる)。
-    // 遠い森は、手前まで行軍で寄って展開する(下の stopShort)。前に味方の偵察の幕があれば用心しない
+    // 遠い森は、手前まで行軍で寄って展開する(下の stopShort)
     (coverAhead !== null && coverAhead <= SUSPECT_COVER_DEPLOY_M);
   // 怪しい掩蔽が遠い:その手前で止まって展開する
   const stopShort = !enemyClose && !night && coverAhead !== null ? along(u.pos, action.dest, coverAhead - SUSPECT_COVER_STOP_SHORT_M) : null;
@@ -1260,7 +1260,6 @@ function ambushCoverAt(p: Vec2, ctx: SimContext): boolean {
 /**
  * 攻め手の用心:今の位置から行き先までの直線の道筋(SUSPECT_COVER_AHEAD_M まで)のうち、知っている敵・敵の持つ目標から SUSPECT_COVER_ENEMY_M の内の所に、
  * 伏撃の効く森・町(脇 SUSPECT_COVER_SIDE_M まで)があれば、いちばん近いものまでの距離(m)。なければ null。
- * 前(怪しい所へ近いほう)の SCREEN の内に味方の偵察の部隊(ルールパックの combat.ambush.screenBranches)がいれば、前衛が見張っているので null
  */
 function suspectCoverOnWay(u: OwnUnitView, to: Vec2, a: Assessment, view: SideView, ctx: SimContext): number | null {
   const from = u.pos;
@@ -1280,22 +1279,10 @@ function suspectCoverOnWay(u: OwnUnitView, to: Vec2, a: Assessment, view: SideVi
     for (const side of [0, -SUSPECT_COVER_SIDE_M, SUSPECT_COVER_SIDE_M]) {
       const q = { x: p.x - uy * side, y: p.y + ux * side };
       if (q.x < 0 || q.y < 0 || q.x >= ctx.terrain.widthM || q.y >= ctx.terrain.heightM) continue;
-      if (ambushCoverAt(q, ctx)) return screenedAhead(u, p, view, ctx) ? null : distance(from, p);
+      if (ambushCoverAt(q, ctx)) return distance(from, p);
     }
   }
   return null;
-}
-
-/** 展開した味方の偵察の部隊が、u より怪しい所 p に近い所で、u から幕の距離(combat.ambush.screenM)の内にいるか */
-function screenedAhead(u: OwnUnitView, p: Vec2, view: SideView, ctx: SimContext): boolean {
-  const amb = ctx.rules.combat.ambush;
-  if (!amb || amb.screenM <= 0 || amb.screenBranches.length === 0) return false;
-  if (amb.screenBranches.includes(u.branch)) return false;
-  const mine = distance(u.pos, p);
-  return view.own.some(
-    (f) =>
-      f.id !== u.id && f.strength > 0 && !f.routed && f.formation !== "column" && amb.screenBranches.includes(f.branch) && distance(f.pos, u.pos) <= amb.screenM && distance(f.pos, p) < mine,
-  );
 }
 
 /** from から to へ向かって d メートル進んだ点 */

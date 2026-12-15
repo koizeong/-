@@ -123,12 +123,10 @@ describe("AIの判断", () => {
     expect(preset(180)?.stance ?? "standard").not.toBe("ambush");
   });
 
-  /** us-inf1 が西(x)から中央の町へ向かう。中央の持ち主を holder にする。recon を渡すと、その位置に味方の偵察の部隊を置く */
-  const approachCenter = (holder: "de" | null, x = 1750, recon?: number) => {
+  /** us-inf1 が西(x)から中央の町へ向かう。中央の持ち主を holder にする */
+  const approachCenter = (holder: "de" | null, x = 1750) => {
     const units = symUnits().filter((u) => u.id === "us-inf1" || u.id === "de-inf1");
-    if (recon !== undefined) units.push({ id: "us-rcn", side: "us", branch: "recon", toe: "recon_squadron", pos: { x: recon, y: 5125 }, facing: 90, stance: "standard" });
     const s = startScenario(units.map(createUnit), 1, symCtx, symDepots);
-    if (recon !== undefined) unitById(s, "us-rcn").formation = "deployed";
     s.objectives.center = holder;
     s.objectives.north = "us";
     s.objectives.south = "us";
@@ -155,12 +153,6 @@ describe("AIの判断", () => {
     // 中央の町(x=4875)まで行かず、手前で止まる
     expect(o!.waypoints![0]!.x).toBeGreaterThan(1500);
     expect(o!.waypoints![0]!.x).toBeLessThan(3500);
-  });
-
-  it("期待挙動:前に味方の偵察の部隊(前衛)がいれば、森の手前でも行軍で進む", () => {
-    const o = approachCenter("de", 1750, 2500);
-    expect(o?.moveMode).toBe("march");
-    expect(o!.waypoints![0]!.x).toBeCloseTo(4875, 0);
   });
 
   it("敵の気配がなければ、森の手前でも行軍(縦隊)で進む", () => {
