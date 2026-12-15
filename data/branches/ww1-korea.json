@@ -44,6 +44,9 @@
       "visionMultiplier": 1,
       "holdingMultiplier": 0.3,
       "directDamageTakenMultiplier": 2,
+      "deployMultiplier": 0.75,
+      "marchOnly": true,
+      "packUpMinutes": 15,
       "symbol": "artillery"
     },
     "sp_artillery": {
@@ -54,6 +57,7 @@
       "holdingMultiplier": 0.3,
       "directDamageTakenMultiplier": 1.5,
       "deployMultiplier": 0.25,
+      "packUpMinutes": 5,
       "symbol": "artillery"
     },
     "engineer": {

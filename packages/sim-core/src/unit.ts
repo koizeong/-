@@ -27,6 +27,10 @@ export interface Unit {
   ambushedSec?: number;
   /** 伏撃を受けて殺傷地帯で止まっている残り(秒)。この間は動けない */
   ambushHaltSec?: number;
+  /** 伏撃が強襲で崩された残りの秒(combat.ambush.broken。伏撃の側) */
+  ambushBrokenSec?: number;
+  /** 砲を前車につなぐ(撤収)残りの秒。この間は動かず撃てない(兵科の packUpMinutes) */
+  limberSec?: number;
   /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */
   crowding?: { sec: number; overlap: number };
   /**

@@ -75,6 +75,27 @@
 
 勝敗はどれも変わらない。縦隊で撃たれる場面の多いアラクールで、米の損耗が3〜5%増える程度。
 
+## 6. 攻める側の釣り合いと砲兵の陣地転換(ユーザー判断 2026-12)
+
+伏撃を強くすると、守る側だけが得をする。伏撃を仕掛けられるのはふつう守る側で、攻める側は用心して展開したまま(遅く)進むことになり、二重に不利になる。そこで攻める側の手を足した。数値はすべて仮置き。
+
+| 手 | 決まり | 値 |
+|---|---|---|
+| A 前衛の偵察 | 撃たれた部隊の前(伏撃の部隊の側)`combat.ambush.screenM` の内に味方の偵察の兵科(`screenBranches`)がいれば、気づいていて混乱しない(出来事 `ambushForewarned`)。初撃の上乗せは残る | 1.5km・`recon` |
+| A' 連隊の偵察小隊 | 編制表に偵察の要素(`recon`)を持つ部隊は、混乱が `organicReconShare` 倍 | 0.5 |
+| B 手前で展開 | AI の用心:怪しい森・町が `SUSPECT_COVER_DEPLOY_M` より近ければ展開したまま進む。遠ければ、その `SUSPECT_COVER_STOP_SHORT_M` 手前まで行軍で寄って止まり、展開する。調べる先は 6km に広げた。前(怪しい所の側)に味方の偵察の部隊がいれば用心しない | 1.5km・1km |
+| C 軽い陣地 | 伏撃の姿勢の陣地の上限を2段下げる(隠れるための急ごしらえ。陣地で固めたいなら標準・死守で) | −2 |
+| E 強襲で崩す | 強襲・突撃隊形(`assaultStances`)の敵と撃ち合った伏撃の部隊は、`broken.minutes` の間、初撃の上乗せを失い、火力 `firepowerMultiplier` 倍・受ける損害 `damageTakenMultiplier` 倍(出来事 `ambushBroken`)。隠れた火点に正面から突っ込んで撃ちすくめ、肉薄で潰す扱い | 15分・0.7・1.3 |
+
+砲兵の陣地転換(兵科パックの `marchOnly`・`packUpMinutes`・`deployMultiplier`):
+
+- 牽引の砲兵(`artillery`)は戦闘移動できない。動くときはいつも前車につないだ縦隊(`moveModeFor`)。展開した砲兵は撤収 15 分が済むまで動き出さず、その間は撃てない(撤収の間は縦隊扱い)。陣地進入(展開)は1ターンの 0.75 倍=45 分
+- 自走砲兵(`sp_artillery`)は撤収 5 分・陣地進入は今までどおり 1/4 ターン(15分)
+- 前は展開した牽引の砲兵が戦闘移動(毎分75m)で動き、止まればすぐ撃てた。これが速すぎた
+- 重砲(155mm 以上)の陣地進入はもっと長いが、今は兵科で分けていない
+- AI は敵と接している間、砲兵を半分ずつ交互に前へ出す(躍進。展開して止まっている砲兵が半分を割るほどには前へ出さない。下がるのは別)
+- TODO(要裏取り):撤収・陣地進入の分数。出典の候補は FM 6-101(The Field Artillery Battery)・FM 6-75(105-mm Howitzer Towed の運用)・FM 6-20(Fire Support in Combined Arms Operations)、第二次大戦の各国の砲兵の操典
+
 ## 出典
 
 - [Human Factors In Warfare: Surprise(The Dupuy Institute)](https://dupuyinstitute.org/2017/07/13/human-factors-in-warfare-surprise/)

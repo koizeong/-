@@ -123,15 +123,16 @@ describe("AIの判断", () => {
     expect(preset(180)?.stance ?? "standard").not.toBe("ambush");
   });
 
-  /** us-inf1 が西の外れ(森の帯の手前)から中央の町へ向かう。中央の持ち主を holder にする */
-  const approachCenter = (holder: "de" | null) => {
+  /** us-inf1 が西(x)から中央の町へ向かう。中央の持ち主を holder にする。recon を渡すと、その位置に味方の偵察の部隊を置く */
+  const approachCenter = (holder: "de" | null, x = 1750, recon?: number) => {
     const units = symUnits().filter((u) => u.id === "us-inf1" || u.id === "de-inf1");
+    if (recon !== undefined) units.push({ id: "us-rcn", side: "us", branch: "recon", toe: "recon_squadron", pos: { x: recon, y: 5125 }, facing: 90, stance: "standard" });
     const s = startScenario(units.map(createUnit), 1, symCtx, symDepots);
     s.objectives.center = holder;
     s.objectives.north = "us";
     s.objectives.south = "us";
     const us = unitById(s, "us-inf1");
-    us.pos = { x: 1000, y: 5125 };
+    us.pos = { x, y: 5125 };
     us.facing = 90;
     us.formation = "column";
     // 敵は見えない遠く
@@ -144,6 +145,21 @@ describe("AIの判断", () => {
     const o = approachCenter("de");
     expect(o?.waypoints?.length).toBeGreaterThan(0);
     expect(o?.moveMode).toBe("combat");
+  });
+
+  it("期待挙動:怪しい森がまだ遠ければ、手前まで行軍で寄って止まり展開する(遠くから展開して遅れない)", () => {
+    const o = approachCenter("de", 1000);
+    expect(o?.moveMode).toBe("march");
+    expect(o?.deployAfterStop).toBe(true);
+    // 中央の町(x=4875)まで行かず、手前で止まる
+    expect(o!.waypoints![0]!.x).toBeGreaterThan(1500);
+    expect(o!.waypoints![0]!.x).toBeLessThan(3500);
+  });
+
+  it("期待挙動:前に味方の偵察の部隊(前衛)がいれば、森の手前でも行軍で進む", () => {
+    const o = approachCenter("de", 1750, 2500);
+    expect(o?.moveMode).toBe("march");
+    expect(o!.waypoints![0]!.x).toBeCloseTo(4875, 0);
   });
 
   it("敵の気配がなければ、森の手前でも行軍(縦隊)で進む", () => {
@@ -831,5 +847,43 @@ describe("待ち伏せを捨てない", () => {
 
   it("期待挙動:撃って居場所が知れた後は、待ち伏せを解いて動ける", () => {
     expect(ambusher(true)).toBeDefined();
+  });
+});
+
+describe("砲兵の躍進(ユーザー判断 2026-12)", () => {
+  // 砲の射程を 3km に縮めた文脈(試験の地図は 10km 四方で、もとの射程では全域が届く)
+  const shortCtx: SimContext = {
+    ...symCtx,
+    weapons: {
+      ...symCtx.weapons,
+      weapons: Object.fromEntries(
+        Object.entries(symCtx.weapons.weapons).map(([k, w]) => [k, w.indirect ? { ...w, bands: w.bands.map((b) => ({ ...b, maxRangeM: Math.min(b.maxRangeM, 3000) })) } : w]),
+      ),
+    },
+  };
+  /** 西の端に展開した米の砲兵 n 個。東の独の歩兵を、そばの米の歩兵が見ている(砲の射程の外) */
+  const guns = (n: number) => {
+    const base = symUnits().find((u) => u.id === "us-art")!;
+    const units = [
+      ...Array.from({ length: n }, (_, i) => ({ ...base, id: `us-art${i}`, pos: { x: 300, y: 3000 + i * 800 } })),
+      ...symUnits().filter((u) => u.id === "de-inf1" || u.id === "us-inf1"),
+    ];
+    const s = startScenario(units.map(createUnit), 1, shortCtx, symDepots);
+    for (const u of s.units) if (u.side === "us") u.formation = "deployed";
+    unitById(s, "de-inf1").pos = { x: 9000, y: 5000 };
+    unitById(s, "us-inf1").pos = { x: 8000, y: 5000 };
+    const r = resolveTurn(s, [], shortCtx);
+    const view = viewForSide(r.state, "us");
+    expect(view.contacts.some((c) => !c.destroyed)).toBe(true);
+    return decide(view, shortCtx).orders.filter((o) => o.unitId.startsWith("us-art") && (o.waypoints?.length ?? 0) > 0);
+  };
+
+  it("期待挙動:敵と接している間、砲兵は半分ずつ前へ出る(残りは陣地で撃ち続ける)", () => {
+    expect(guns(2)).toHaveLength(1);
+    expect(guns(4)).toHaveLength(2);
+  });
+
+  it("砲兵が1つだけなら、躍進はせずに前へ出る", () => {
+    expect(guns(1)).toHaveLength(1);
   });
 });

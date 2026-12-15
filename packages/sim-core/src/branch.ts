@@ -32,6 +32,13 @@ export const BranchSchema = z.object({
   entrenchmentRateMultiplier: z.number().positive().default(1),
   /** 陣地(1段以上)にいる敵への肉薄で、力の比に掛ける倍率(省略は1。工兵は爆薬・火炎放射器で陣地を崩す) */
   fortifiedAssaultMultiplier: z.number().positive().default(1),
+  /**
+   * 展開したままでは動けない(省略は false。ユーザー判断 2026-12:牽引砲は前車につながないと動かせない)。
+   * 戦闘移動を命じても行軍(縦隊)で動く
+   */
+  marchOnly: z.boolean().default(false),
+  /** 展開した隊形から動き出すときの撤収(砲を前車につなぐ)の分(省略は0)。この間は動かず撃てない。展開の途中なら進んだ割合だけ */
+  packUpMinutes: z.number().min(0).default(0),
   /** 弾着観測をするときの試射の長さの倍率(省略は1。偵察は速い。docs/research/observed-fire.md) */
   fireObserverMultiplier: z.number().positive().default(1),
   /** 地図に描く兵科記号(NATO式の枠の中の印)。省略は infantry */
@@ -66,4 +73,9 @@ export function deploySecondsOf(
   let landing = 1;
   if (u.landingSec && u.toe) for (const n of ctx.toes?.toes[u.toe]?.specialties ?? []) landing *= ctx.rules?.specialties?.[n]?.landingDeployMultiplier ?? 1;
   return (ctx.deploySeconds ?? ctx.rules?.time?.deploySeconds ?? ctx.turnSeconds) * (ctx.branches.branches[u.branch]?.deployMultiplier ?? 1) * landing;
+}
+
+/** 兵科の決まりを当てはめた移動モード(展開したまま動けない兵科は行軍だけ) */
+export function moveModeFor<M extends string>(branch: string, mode: M, ctx: { branches: { branches: Record<string, { marchOnly?: boolean } | undefined> } }): M | "march" {
+  return ctx.branches.branches[branch]?.marchOnly ? "march" : mode;
 }

@@ -122,8 +122,12 @@ const SUSPECT_COVER_ENEMY_M = 5000;
 const SUSPECT_COVER_SIDE_M = 300;
 /** 道筋を調べる間隔 */
 const SUSPECT_COVER_STEP_M = 250;
-/** 道筋のうち、今の位置からこの距離までを調べる(すぐ先の森だけ。遠い森は次のターンに改めて見る。遠くから展開すると1ターン止まって遅れる。仮置き) */
-const SUSPECT_COVER_AHEAD_M = 3000;
+/** 道筋のうち、今の位置からこの距離までを調べる(仮置き) */
+const SUSPECT_COVER_AHEAD_M = 6000;
+/** 怪しい掩蔽がこの距離より近ければ、展開したまま(戦闘移動で)進む。遠ければ手前まで行軍で寄って展開する(ユーザー判断 2026-12。遠くから展開すると遅れるため。仮置き) */
+const SUSPECT_COVER_DEPLOY_M = 1500;
+/** 手前まで寄るとき、怪しい掩蔽からこの距離の所で止まって展開する(仮置き) */
+const SUSPECT_COVER_STOP_SHORT_M = 1000;
 /** 側面攻撃の対象にする敵の距離 */
 const ENGAGE_WITHIN_M = 4000;
 /** 制空権がこの割合を下回っていれば、制空任務を多めに出す */
@@ -294,9 +298,11 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
   const convoy = convoyOrders(units, view, ctx);
   for (const o of convoy.values()) if (o) planned.push({ order: o, priority: 2 });
 
-  // 砲兵は別扱い
-  for (const u of units.filter((x) => isArtillery(x, ctx) && !convoy.has(x.id))) {
-    const o = artilleryOrder(u, a, view, ctx);
+  // 砲兵は別扱い。敵と接している間は、半分ずつ交互に前へ出る(躍進。残りの半分は陣地で撃ち続ける)
+  const guns = units.filter((x) => isArtillery(x, ctx) && !convoy.has(x.id));
+  const leap = { inBattery: guns.filter((x) => x.formation === "deployed" && x.route.length === 0).length, keep: Math.ceil(guns.length / 2) };
+  for (const u of guns) {
+    const o = artilleryOrder(u, a, view, ctx, guns.length >= 2 && a.threats.length > 0 ? leap : null);
     if (o) planned.push({ order: o, priority: 1 });
   }
 
@@ -859,14 +865,18 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, view: SideView, 
   const nearestEnemy = nearestThreat(action.dest, a.threats);
   const enemyDir = nearestEnemy?.pos ?? a.enemyCentroid;
   const facing = bearing(action.dest, enemyDir);
+  const coverAhead = action.kind !== "withdraw" ? suspectCoverOnWay(u, action.dest, a, view, ctx) : null;
   // 撃たれている(制圧を受けている)部隊は、敵が見えていなくても敵の近くにいる(町の中・霧の中)。縦隊で動くと撃ち返せず損害が大きい
   // 敵が持っている目標を近くまで取りに行くときは、守備隊が見えていなくても(生け垣・森の陰)展開したまま進む(縦隊で守備隊にぶつかると撃ち返せない)
   const enemyClose =
     u.suppression > 0.05 ||
     a.threats.some((c) => distance(c.pos, u.pos) < COMBAT_MOVE_WITHIN_M || distance(c.pos, action.dest) < COMBAT_MOVE_WITHIN_M) ||
     (action.kind === "seize" && !!action.enemyHeld && distance(action.dest, u.pos) < COMBAT_MOVE_WITHIN_M) ||
-    // 伏撃への用心:敵の近くの森・町を縦隊で抜けない(朝鮮の軍隅里の「ガントレット」。縦隊は伏撃の初撃で大きく崩れる)
-    (action.kind !== "withdraw" && suspectCoverOnWay(u.pos, action.dest, a, view, ctx));
+    // 伏撃への用心:敵の近くの森・町を縦隊で抜けない(朝鮮の軍隅里の「ガントレット」。縦隊は伏撃の初撃で大きく崩れる)。
+    // 遠い森は、手前まで行軍で寄って展開する(下の stopShort)。前に味方の偵察の幕があれば用心しない
+    (coverAhead !== null && coverAhead <= SUSPECT_COVER_DEPLOY_M);
+  // 怪しい掩蔽が遠い:その手前で止まって展開する
+  const stopShort = !enemyClose && !night && coverAhead !== null ? along(u.pos, action.dest, coverAhead - SUSPECT_COVER_STOP_SHORT_M) : null;
 
   const arrived = distance(u.pos, action.dest) <= ARRIVED_M;
   // 死守は連発すると全軍の士気の回復が遅くなるので、勝利条件に欠かせない目標を守っていて、
@@ -943,7 +953,16 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, view: SideView, 
   const order: UnitOrder = { unitId: u.id };
   // 夜は、目的地つきの命令を出さないと動かないので、同じ目的地でも出し直す
   const goingThere = !night && u.route.length > 0 && distance(u.route[u.route.length - 1]!, action.dest) <= ARRIVED_M;
-  if (arrived) {
+  if (stopShort && !arrived) {
+    // 手前で止まって展開する(すでにそこへ向かっていれば出し直さない)
+    const there = u.route.length > 0 && distance(u.route[u.route.length - 1]!, stopShort) <= 300;
+    if (!there) {
+      order.waypoints = [stopShort];
+      order.facingOnArrival = bearing(stopShort, action.dest);
+      order.moveMode = "march";
+      order.deployAfterStop = true;
+    }
+  } else if (arrived) {
     if (u.route.length > 0) order.waypoints = [];
     if (u.formation === "column") order.deployAfterStop = true;
   } else if (!goingThere) {
@@ -960,6 +979,9 @@ function toOrder(u: OwnUnitView, action: Action, a: Assessment, view: SideView, 
         ? "march"
         : "combat";
     order.deployAfterStop = action.kind !== "withdraw";
+  } else if (coverAhead !== null && enemyClose && u.moveMode === "march") {
+    // 行軍のまま怪しい森に近づいた:展開して進む
+    order.moveMode = "combat";
   }
   // 接近の隊形(ルールパックの姿勢の approach。ナポレオン戦争の大隊の縦隊):敵が接敵の距離より遠い間は、この隊形で速く寄り、
   // 近づいてから横隊(既定の姿勢)・突撃縦隊に替える。横隊のまま遠くから進むと遅く、向きを変えるたびに正面の変換で止まる
@@ -1237,14 +1259,16 @@ function ambushCoverAt(p: Vec2, ctx: SimContext): boolean {
 
 /**
  * 攻め手の用心:今の位置から行き先までの直線の道筋(SUSPECT_COVER_AHEAD_M まで)のうち、知っている敵・敵の持つ目標から SUSPECT_COVER_ENEMY_M の内の所に、
- * 伏撃の効く森・町(脇 SUSPECT_COVER_SIDE_M まで)があるか。あれば縦隊で進まない
+ * 伏撃の効く森・町(脇 SUSPECT_COVER_SIDE_M まで)があれば、いちばん近いものまでの距離(m)。なければ null。
+ * 前(怪しい所へ近いほう)の SCREEN の内に味方の偵察の部隊(ルールパックの combat.ambush.screenBranches)がいれば、前衛が見張っているので null
  */
-function suspectCoverOnWay(from: Vec2, to: Vec2, a: Assessment, view: SideView, ctx: SimContext): boolean {
+function suspectCoverOnWay(u: OwnUnitView, to: Vec2, a: Assessment, view: SideView, ctx: SimContext): number | null {
+  const from = u.pos;
   const anchors: Vec2[] = [
     ...a.threats.filter((c) => !c.destroyed).map((c) => c.pos),
     ...ctx.scenario.objectives.filter((o) => !!view.objectives[o.id] && view.objectives[o.id] !== view.side).map((o) => ({ x: o.x, y: o.y })),
   ];
-  if (anchors.length === 0) return false;
+  if (anchors.length === 0) return null;
   const len = distance(from, to);
   const n = Math.max(1, Math.ceil(Math.min(len, SUSPECT_COVER_AHEAD_M) / SUSPECT_COVER_STEP_M));
   const reach = len > 0 ? Math.min(1, SUSPECT_COVER_AHEAD_M / len) : 1;
@@ -1256,15 +1280,31 @@ function suspectCoverOnWay(from: Vec2, to: Vec2, a: Assessment, view: SideView, 
     for (const side of [0, -SUSPECT_COVER_SIDE_M, SUSPECT_COVER_SIDE_M]) {
       const q = { x: p.x - uy * side, y: p.y + ux * side };
       if (q.x < 0 || q.y < 0 || q.x >= ctx.terrain.widthM || q.y >= ctx.terrain.heightM) continue;
-      if (ambushCoverAt(q, ctx)) return true;
+      if (ambushCoverAt(q, ctx)) return screenedAhead(u, p, view, ctx) ? null : distance(from, p);
     }
   }
-  return false;
+  return null;
 }
 
-/**
- * 砲兵:前線から下がった位置に陣取る。撃てる目標があれば動かない。
- */
+/** 味方の偵察の部隊が、u より怪しい所 p に近い所で、u から幕の距離(combat.ambush.screenM)の内にいるか */
+function screenedAhead(u: OwnUnitView, p: Vec2, view: SideView, ctx: SimContext): boolean {
+  const amb = ctx.rules.combat.ambush;
+  if (!amb || amb.screenM <= 0 || amb.screenBranches.length === 0) return false;
+  if (amb.screenBranches.includes(u.branch)) return false;
+  const mine = distance(u.pos, p);
+  return view.own.some(
+    (f) => f.id !== u.id && f.strength > 0 && !f.routed && amb.screenBranches.includes(f.branch) && distance(f.pos, u.pos) <= amb.screenM && distance(f.pos, p) < mine,
+  );
+}
+
+/** from から to へ向かって d メートル進んだ点 */
+function along(from: Vec2, to: Vec2, d: number): Vec2 {
+  const len = distance(from, to);
+  if (len <= 0) return from;
+  const k = Math.min(1, Math.max(0, d / len));
+  return { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k };
+}
+
 /**
  * 護送する部隊の命令:送り届ける先(目標)へ、行軍で向かう(着いたら止まって展開する)。
  * 着いていて止まっているなら命令を出さない。戻り値は部隊ID → 命令(すでに向かっていれば命令なしの部隊も入れる)
@@ -1334,7 +1374,11 @@ function breakoutExits(side: string, ctx: SimContext): { x: number; y: number; r
     .filter((l) => l.length > 0);
 }
 
-function artilleryOrder(u: OwnUnitView, a: Assessment, view: SideView, ctx: SimContext): UnitOrder | null {
+/**
+ * 砲兵:前線から下がった位置に陣取る。撃てる目標があれば動かない。
+ * leap があれば躍進:陣地で撃てる砲兵(展開して止まっている)が keep を下回るほどには前へ出さない(下がるのは別)
+ */
+function artilleryOrder(u: OwnUnitView, a: Assessment, view: SideView, ctx: SimContext, leap: { inBattery: number; keep: number } | null): UnitOrder | null {
   const range = toeIndirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons);
   // 撃てる目標:見えている敵と、敵が押さえている目標(霧で敵が見えなくなるたびに陣地を変えると、撃てない時間ばかりになる)
   const enemyHeld = ctx.scenario.objectives.filter((o) => {
@@ -1354,6 +1398,10 @@ function artilleryOrder(u: OwnUnitView, a: Assessment, view: SideView, ctx: SimC
   // 敵が近すぎれば下がり、遠すぎれば前へ(敵から射程の半分の距離へ)
   const dest = tooClose ? awayFrom(u.pos, a.enemyCentroid, 3000, ctx) : toward(a.enemyCentroid, a.rear, range * 0.5, ctx);
   if (u.route.length > 0 && distance(u.route[u.route.length - 1]!, dest) <= 500) return null;
+  if (!tooClose && leap && u.formation === "deployed" && u.route.length === 0) {
+    if (leap.inBattery - 1 < leap.keep) return null;
+    leap.inBattery -= 1;
+  }
   return { unitId: u.id, waypoints: [dest], moveMode: "march", deployAfterStop: true, facingOnArrival: bearing(dest, a.enemyCentroid) };
 }
 

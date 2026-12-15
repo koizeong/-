@@ -23,7 +23,7 @@ import { applyTorpedo, gunsLeft, stepHull, type DamageEvent } from "./sea/damage
 import { sideOf as seaSideOf, squadronMembers, squadronOfShip } from "./sea/squadron.js";
 import type { SeaOrder } from "./sea/orders.js";
 export type { SeaStopReason } from "./sea/turn-stop.js";
-import { deploySecondsOf } from "./branch.js";
+import { deploySecondsOf, moveModeFor } from "./branch.js";
 import { advanceNavalFormation, flagshipOf, isNaval, isShip, squadronIdOf, squadronShips, squadronUpkeep, stationPoint } from "./naval.js";
 import { trainingOf } from "./training.js";
 import { resolveAssaults } from "./assault.js";
@@ -338,6 +338,10 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "ambushed"; morale: number }
   /** 伏撃が決まった(この部隊が隠れた所から撃ち始め、気づいていなかった敵を撃った。hits=混乱させた敵の数) */
   | { t: number; unitId: string; type: "ambushSprung"; hits: number }
+  /** 前衛の偵察が伏撃に気づいていたので、撃たれても混乱しなかった(combat.ambush.screenBranches) */
+  | { t: number; unitId: string; type: "ambushForewarned" }
+  /** 強襲の姿勢の敵と撃ち合い、伏撃が崩された(combat.ambush.broken) */
+  | { t: number; unitId: string; type: "ambushBroken" }
   | { t: number; unitId: string; type: "encircled"; morale: number; cause?: "ring" | "trapped" | "isolated" }
   /** 潰走中に包囲され、投降した(ターン終了時。このあと除去される) */
   | { t: number; unitId: string; type: "surrendered" }
@@ -1356,7 +1360,7 @@ export function resolveTurn(
     // 伏撃の初撃:隠れた状態から撃ち始めてから一定時間は火力が上がる
     const opening = (a: Unit) => {
       const st = stanceOf(a, ctx.rules);
-      if (st.openingFireMultiplier === 1) return 1;
+      if (st.openingFireMultiplier === 1 || a.ambushBrokenSec) return 1;
       const since = openingSince.get(a.id);
       if (since === undefined) return a.revealed ? 1 : st.openingFireMultiplier;
       return t - since < st.openingFireMinutes * 60 ? st.openingFireMultiplier : 1;
@@ -1516,6 +1520,8 @@ export function resolveTurn(
     }
     // 伏撃の初撃:隠れたまま撃った部隊に、それを見つけていなかった陸の部隊が撃たれると混乱する(combat.ambush)
     springAmbushes(results, byId, t, ctx, events);
+    // 強襲の姿勢の敵と撃ち合った伏撃の部隊は、伏撃が崩される(combat.ambush.broken)
+    breakAmbushes(results, byId, t, ctx, events);
     // 撃った部隊は位置が露呈する(伏撃の見つかりにくさが消える)。初撃の時刻を覚えておく
     for (const id of firers) {
       // 前のターンに撃った魚雷の斉射は、撃った艦が沈んだ後も走る(当たりの撃ち手はもういない)
@@ -1797,6 +1803,10 @@ export function resolveTurn(
         if (u.ambushHaltSec > ctx.stepSeconds) u.ambushHaltSec -= ctx.stepSeconds;
         else delete u.ambushHaltSec;
       }
+      if (u.ambushBrokenSec) {
+        if (u.ambushBrokenSec > ctx.stepSeconds) u.ambushBrokenSec -= ctx.stepSeconds;
+        else delete u.ambushBrokenSec;
+      }
     }
     zones = holdingZones(units, ctx);
     // 航空隊:基地に乗ったまま・飛んで行き先へ・攻撃・帰投(飛べない天候・夜なら帰投)
@@ -2018,9 +2028,22 @@ export function resolveTurn(
       }
     }
 
-    if (wantsMove && u.moveMode === "march") {
+    // 展開したままでは動けない兵科(牽引砲)は、戦闘移動を命じられていても行軍で動く
+    if (wantsMove && moveModeFor(u.branch, u.moveMode, ctx) === "march") {
+      // 撤収:展開した(展開の途中の)砲を前車につなぐ間は動かない(兵科の packUpMinutes。展開の途中なら進んだ割合だけ)
+      const packUp = (ctx.branches.branches[u.branch]?.packUpMinutes ?? 0) * 60;
+      if (packUp > 0 && u.formation !== "column") {
+        const done = u.formation === "deployed" ? 1 : Math.min(1, u.deployProgressSec / Math.max(1, deploySecondsOf(u, ctx)));
+        if (done > 0) u.limberSec = packUp * done;
+      }
       // 行軍を始めると自動で縦隊になる(展開中なら展開を放棄)
       setFormation(u, "column", tEnd - dt);
+      if (u.limberSec && u.limberSec > 0) {
+        u.limberSec -= dt;
+        if (u.limberSec <= 0) delete u.limberSec;
+        markMoved(u, tEnd);
+        return;
+      }
       moveAlongRoute(u, dt, tEnd);
       return;
     }
@@ -2910,7 +2933,14 @@ function springAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string
     if (hit.has(target.id) || target.strength <= 0 || isNaval(target, ctx) || isAirGroup(target, ctx)) continue;
     if (detectionLevel(target, a, ctx) > 0) continue;
     hit.add(target.id);
-    const share = target.formation === "deployed" ? am.deployedShare : 1;
+    // 前衛:撃たれた部隊の前(伏撃の側)に味方の偵察の部隊がいれば、伏撃に気づいていた(混乱しない)
+    if (screenedBy(target, a, byId, ctx)) {
+      events.push({ t, unitId: target.id, type: "ambushForewarned" });
+      continue;
+    }
+    const organic = (ctx.toes.toes[target.toe]?.elements ?? []).some((e) => !!e.recon) ? am.organicReconShare : 1;
+    const share = (target.formation === "deployed" ? am.deployedShare : 1) * organic;
+    if (share <= 0) continue;
     const loss = Math.min(target.morale, am.moraleLoss * share);
     target.morale -= loss;
     if (am.shockMinutes > 0) target.ambushedSec = Math.max(target.ambushedSec ?? 0, am.shockMinutes * 60 * share);
@@ -2919,4 +2949,39 @@ function springAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string
     sprung.set(a.id, (sprung.get(a.id) ?? 0) + 1);
   }
   for (const [id, n] of sprung) events.push({ t, unitId: id, type: "ambushSprung", hits: n });
+}
+
+/** 撃たれた部隊 target の前(伏撃の部隊 ambusher の側)combat.ambush.screenM の内に、味方の前衛の兵科(screenBranches)の部隊がいるか */
+function screenedBy(target: Unit, ambusher: Unit, byId: ReadonlyMap<string, Unit>, ctx: SimContext): boolean {
+  const am = ctx.rules.combat.ambush;
+  if (!am || am.screenM <= 0 || am.screenBranches.length === 0) return false;
+  const toAmb = distance(target.pos, ambusher.pos);
+  for (const f of byId.values()) {
+    if (f.id === target.id || f.side !== target.side || f.strength <= 0 || f.routed || !am.screenBranches.includes(f.branch)) continue;
+    if (distance(f.pos, target.pos) > am.screenM) continue;
+    // 前にいる:伏撃の部隊へ、撃たれた部隊より近い
+    if (distance(f.pos, ambusher.pos) < toAmb) return true;
+  }
+  return false;
+}
+
+/**
+ * 強襲で伏撃を崩す(combat.ambush.broken):このステップの撃ち合いで、伏撃の姿勢(revealOnFire)の部隊と、
+ * 強襲の姿勢(assaultStances)の敵が撃ち合えば(どちらが撃っても)、伏撃の部隊はしばらく初撃の上乗せを失い、火力が落ち、受ける損害が増える
+ */
+function breakAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string, Unit>, t: number, ctx: SimContext, events: TurnEvent[]): void {
+  const am = ctx.rules.combat.ambush;
+  if (!am?.broken || am.broken.minutes <= 0 || am.assaultStances.length === 0) return;
+  const sec = am.broken.minutes * 60;
+  const mark = (amb: Unit | undefined, by: Unit | undefined) => {
+    if (!amb || !by || amb.strength <= 0 || !stanceOf(amb, ctx.rules).revealOnFire || !am.assaultStances.includes(by.stance)) return;
+    if (!amb.ambushBrokenSec) events.push({ t, unitId: amb.id, type: "ambushBroken" });
+    amb.ambushBrokenSec = sec;
+  };
+  for (const r of results) {
+    const a = byId.get(r.attackerId);
+    const tg = byId.get(r.targetId);
+    mark(tg, a);
+    mark(a, tg);
+  }
 }

@@ -117,6 +117,7 @@ export function firepowerFactors(a: Unit, ctx: SimContext): Factor[] {
   push(out, "disorder", `隊形の乱れ ${pct(disorderOf(a))}`, disorderFirepowerMultiplier(a, ctx));
   push(out, "crowding", "密集(味方が射線をふさぐ)", crowdingFirepower(a, ctx));
   if (a.ambushedSec && rules.combat.ambush) push(out, "ambushed", "伏撃を受けた混乱", rules.combat.ambush.firepowerMultiplier);
+  if (a.ambushBrokenSec && rules.combat.ambush?.broken) push(out, "ambushBroken", "伏撃を強襲で崩された", rules.combat.ambush.broken.firepowerMultiplier);
   push(out, "antiAirRole", "防空の配置(地上は控えめに撃つ)", antiAirGroundFireMultiplier(a, ctx));
   return out;
 }
@@ -148,6 +149,7 @@ export function damageTakenFactors(t: Unit, ctx: SimContext): Factor[] {
   push(out, "branch", br.name, br.directDamageTakenMultiplier, true);
   push(out, "commander", commanderLabel(t, ctx), commanderEffect(t, "damageTaken", ctx));
   push(out, "disorder", `隊形の乱れ ${pct(disorderOf(t))}`, disorderDamageTakenMultiplier(t, ctx));
+  if (t.ambushBrokenSec && rules.combat.ambush?.broken) push(out, "ambushBroken", "伏撃を強襲で崩された", rules.combat.ambush.broken.damageTakenMultiplier);
   const crowd = crowdingIndirectDamageTaken(t, ctx);
   if (Math.abs(crowd - 1) > 1e-9) out.push({ id: "crowding", label: "密集(砲撃・空襲の的)", value: crowd, indirectOnly: true });
   return out;

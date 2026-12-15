@@ -1,4 +1,4 @@
-import { deploySecondsOf } from "./branch.js";
+import { deploySecondsOf, moveModeFor } from "./branch.js";
 import { specialtySpeedMultiplier } from "./specialty.js";
 import { crowdingSpeed } from "./crowding.js";
 import { commanderEffect } from "./commanders.js";
@@ -124,7 +124,7 @@ export function previewMove(
 ): RoutePreview {
   const horizon = opts.horizonTurns ?? 12;
   const slowBelow = opts.slowBelow ?? 0.35;
-  const u: Unit = { ...unit, pos: { ...unit.pos }, moveMode: order.moveMode ?? unit.moveMode };
+  const u: Unit = { ...unit, pos: { ...unit.pos }, moveMode: moveModeFor(unit.branch, order.moveMode ?? unit.moveMode, ctx) };
   const mobility = mobilityOf(u, ctx);
   const route = planRoute(u.pos, order.waypoints, u.moveMode, ctx, mobility, u.side);
   const empty: RoutePreview = {
