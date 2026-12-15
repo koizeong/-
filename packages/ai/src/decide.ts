@@ -125,9 +125,9 @@ const SUSPECT_COVER_STEP_M = 250;
 /** 道筋のうち、今の位置からこの距離までを調べる(仮置き) */
 const SUSPECT_COVER_AHEAD_M = 6000;
 /** 怪しい掩蔽がこの距離より近ければ、展開したまま(戦闘移動で)進む。遠ければ手前まで行軍で寄って展開する(ユーザー判断 2026-12。遠くから展開すると遅れるため。仮置き) */
-const SUSPECT_COVER_DEPLOY_M = 1500;
+const SUSPECT_COVER_DEPLOY_M = 2000;
 /** 手前まで寄るとき、怪しい掩蔽からこの距離の所で止まって展開する(仮置き) */
-const SUSPECT_COVER_STOP_SHORT_M = 1000;
+const SUSPECT_COVER_STOP_SHORT_M = 1500;
 /** 側面攻撃の対象にする敵の距離 */
 const ENGAGE_WITHIN_M = 4000;
 /** 制空権がこの割合を下回っていれば、制空任務を多めに出す */
@@ -1286,14 +1286,15 @@ function suspectCoverOnWay(u: OwnUnitView, to: Vec2, a: Assessment, view: SideVi
   return null;
 }
 
-/** 味方の偵察の部隊が、u より怪しい所 p に近い所で、u から幕の距離(combat.ambush.screenM)の内にいるか */
+/** 展開した味方の偵察の部隊が、u より怪しい所 p に近い所で、u から幕の距離(combat.ambush.screenM)の内にいるか */
 function screenedAhead(u: OwnUnitView, p: Vec2, view: SideView, ctx: SimContext): boolean {
   const amb = ctx.rules.combat.ambush;
   if (!amb || amb.screenM <= 0 || amb.screenBranches.length === 0) return false;
   if (amb.screenBranches.includes(u.branch)) return false;
   const mine = distance(u.pos, p);
   return view.own.some(
-    (f) => f.id !== u.id && f.strength > 0 && !f.routed && amb.screenBranches.includes(f.branch) && distance(f.pos, u.pos) <= amb.screenM && distance(f.pos, p) < mine,
+    (f) =>
+      f.id !== u.id && f.strength > 0 && !f.routed && f.formation !== "column" && amb.screenBranches.includes(f.branch) && distance(f.pos, u.pos) <= amb.screenM && distance(f.pos, p) < mine,
   );
 }
 

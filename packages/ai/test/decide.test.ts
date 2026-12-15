@@ -128,6 +128,7 @@ describe("AIの判断", () => {
     const units = symUnits().filter((u) => u.id === "us-inf1" || u.id === "de-inf1");
     if (recon !== undefined) units.push({ id: "us-rcn", side: "us", branch: "recon", toe: "recon_squadron", pos: { x: recon, y: 5125 }, facing: 90, stance: "standard" });
     const s = startScenario(units.map(createUnit), 1, symCtx, symDepots);
+    if (recon !== undefined) unitById(s, "us-rcn").formation = "deployed";
     s.objectives.center = holder;
     s.objectives.north = "us";
     s.objectives.south = "us";

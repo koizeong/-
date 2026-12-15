@@ -24,6 +24,15 @@ describe("伏撃の釣り合い", () => {
     expect(screened.events.some((e) => e.type === "ambushForewarned" && e.unitId === "g")).toBe(true);
   });
 
+  it("縦隊で走っている前衛の兵科の部隊は前衛にならない(展開して前を探っている部隊だけ)", () => {
+    // 偵察は自分で伏撃を見つけて展開してしまうので、前衛の兵科を歩兵に替えて決まりだけを確かめる
+    const c: SimContext = { ...wideCtx, rules: { ...wideCtx.rules, combat: { ...wideCtx.rules.combat, ambush: { ...AM, screenBranches: ["infantry"] } } } };
+    const col = spring(c, ["r", 6050, 5000, { formation: "column", facing: 270 }]);
+    expect(col.events.some((e) => e.type === "ambushForewarned")).toBe(false);
+    const dep = spring(c, ["r", 6050, 5000, { formation: "deployed", facing: 270 }]);
+    expect(dep.events.some((e) => e.type === "ambushForewarned" && e.unitId === "g")).toBe(true);
+  });
+
   it("後ろにいる偵察の部隊は前衛にならない", () => {
     const r = spring(wideCtx, ["r", 7000, 5000, { branch: "recon", formation: "deployed", facing: 270 }]);
     expect(r.events.some((e) => e.type === "ambushed" && e.unitId === "g")).toBe(true);

@@ -2951,13 +2951,15 @@ function springAmbushes(results: readonly FireResult[], byId: ReadonlyMap<string
   for (const [id, n] of sprung) events.push({ t, unitId: id, type: "ambushSprung", hits: n });
 }
 
-/** 撃たれた部隊 target の前(伏撃の部隊 ambusher の側)combat.ambush.screenM の内に、味方の前衛の兵科(screenBranches)の部隊がいるか */
+/** 撃たれた部隊 target の前(伏撃の部隊 ambusher の側)combat.ambush.screenM の内に、味方の前衛の兵科(screenBranches)の展開した部隊がいるか */
 function screenedBy(target: Unit, ambusher: Unit, byId: ReadonlyMap<string, Unit>, ctx: SimContext): boolean {
   const am = ctx.rules.combat.ambush;
   if (!am || am.screenM <= 0 || am.screenBranches.length === 0) return false;
   const toAmb = distance(target.pos, ambusher.pos);
   for (const f of byId.values()) {
     if (f.id === target.id || f.side !== target.side || f.strength <= 0 || f.routed || !am.screenBranches.includes(f.branch)) continue;
+    // 縦隊で先頭を走っている偵察は見張っていない(展開して前を探っている偵察だけが前衛)
+    if (f.formation === "column") continue;
     if (distance(f.pos, target.pos) > am.screenM) continue;
     // 前にいる:伏撃の部隊へ、撃たれた部隊より近い
     if (distance(f.pos, ambusher.pos) < toAmb) return true;
