@@ -7,7 +7,7 @@ import { frontCoverage, frontOf } from "./frontage.js";
 import { bearing, distance, type Vec2 } from "./geometry.js";
 import type { Rng } from "./rng.js";
 import { observationFactors, type FireObservation } from "./observation.js";
-import { effectiveStance, stanceOf } from "./stance.js";
+import { ambushCoverAt, ambushStanceId, effectiveStance, stanceOf } from "./stance.js";
 import { toeFire, toeHitPoints, toeIndirectAmmoPerMin,
   toeShellCapacityT, toeIndirectMaxRange, weaponEffectAgainst } from "./toe.js";
 import { formationDamageTaken, moraleStateDamageTaken, suppressionFirepowerMultiplier, type FireResult } from "./combat.js";
@@ -208,12 +208,34 @@ export type HqCommand =
   | {
       side: string;
       /**
+       * 伏撃班を出す(ユーザー判断 2026-12、docs/research/ambush.md の7):陸の部隊 unitId から戦力の一部(combat.ambush.team.share)を分けて、
+       * target(部隊から rangeM の内の、隠れられる森・町など)に出す。着くと伏撃の姿勢で待ち、撃ち合いの後に親へ戻る。指揮ポイントを1つ使う
+       */
+      type: "ambushTeam";
+      unitId: string;
+      target: Vec2;
+    }
+  | {
+      side: string;
+      /**
        * 撤退:脱出路(シナリオの escapeRoutes。開いたターンから)にいて、近くに敵のいない自軍の部隊 unitId を、
        * このターンの終わりに戦場から去らせる(戦力を保ったまま)。1部隊でも撤退した陣営は負け(相手の決定的勝利)になる。夜も頼める
        */
       type: "retreat";
       unitId: string;
     };
+
+/** このターンに出す伏撃班(ターンの始めに親から分けて出す) */
+export interface AmbushTeamOrder {
+  side: string;
+  unitId: string;
+  target: Vec2;
+}
+
+/** 伏撃班の駒の ID(親の ID から決める。1部隊に1つまで) */
+export function ambushTeamId(parentId: string): string {
+  return `${parentId}~ambush`;
+}
 
 /** このターンに頼まれた撤退(ターンの終わりに実行する) */
 export interface Retreat {
@@ -482,8 +504,10 @@ export function scheduleHqCommands(
   patrols: Patrol[];
   retreats: Retreat[];
   engineerOrders: EngineerOrder[];
+  ambushTeams: AmbushTeamOrder[];
   rejected: RejectedHqCommand[];
 } {
+  const ambushTeams: AmbushTeamOrder[] = [];
   const engineerOrders: EngineerOrder[] = [];
   const retreats: Retreat[] = [];
   const patrols: Patrol[] = [];
@@ -528,6 +552,8 @@ export function scheduleHqCommands(
         ? validateEngineer(c, units, obstacles, engineerOrders, ctx, pontoons)
         : c.type === "retreat"
         ? validateRetreat(c, units, retreats, currentTurn, ctx)
+        : c.type === "ambushTeam"
+        ? validateAmbushTeam(c, units, ambushTeams, ctx)
         : c.type === "demolishBridge" || c.type === "repairBridge"
         ? validateBridge(c, units, bridgeStates, bridgeWorks, ctx)
         : c.type === "patrol"
@@ -564,7 +590,9 @@ export function scheduleHqCommands(
       rejected.push({ command: c, reason: "指揮ポイントが足りません" });
       continue;
     }
-    if (c.type === "retreat") {
+    if (c.type === "ambushTeam") {
+      ambushTeams.push({ side: c.side, unitId: c.unitId, target: { ...c.target } });
+    } else if (c.type === "retreat") {
       retreats.push({ side: c.side, unitId: c.unitId });
     } else if (c.type === "demolishBridge" || c.type === "repairBridge") {
       bridgeWorks.push({ side: c.side, kind: c.type === "demolishBridge" ? "demolish" : "repair", bridgeId: c.bridgeId });
@@ -589,7 +617,7 @@ export function scheduleHqCommands(
       airMissions.push({ side: c.side, kind: c.type, target: { ...c.target }, turn: currentTurn + 1, ...escort });
     }
   }
-  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, rejected };
+  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, ambushTeams, rejected };
 }
 
 /** 撤退できる脱出路(その陣営の、開いている脱出路で、地点から半径以内のもの) */
@@ -774,6 +802,44 @@ function validateAir(
   const usable = c.type === "airStrike" || c.type === "interdiction" ? !!cfg?.strike : c.type === "airDrop" ? !!cfg?.airlift : !!cfg?.fighters;
   if (!usable) return "この陣営は使えません";
   return poolShortage(c.type, "escort" in c ? c.escort : undefined, left, ctx, c.side);
+}
+
+/**
+ * 伏撃班を出せない理由(出せれば null)。陸の部隊(艦・航空隊・砲兵のように土地を押さえない兵科は除く)で、潰走しておらず、
+ * 伏撃班をまだ出していないこと。地点は部隊から rangeM の内の、地図の中の隠れられる地形(ambushCoverAt)
+ */
+export function ambushTeamError(
+  side: string,
+  unitId: string,
+  target: Vec2,
+  units: ReadonlyMap<string, Unit>,
+  ctx: SimContext,
+  queued: readonly AmbushTeamOrder[] = [],
+): string | null {
+  const rule = ctx.rules.combat.ambush?.team;
+  if (!rule || !ambushStanceId(ctx.rules)) return "この時代のルールでは伏撃班を出せません";
+  const u = units.get(unitId);
+  if (!u || u.strength <= 0) return "存在しない部隊です";
+  if (u.side !== side) return "自陣営の部隊ではありません";
+  if (u.ambushTeam) return "伏撃班からはさらに出せません";
+  const toe = ctx.toes.toes[u.toe];
+  const branch = ctx.branches.branches[u.branch];
+  if (!toe || toe.ship || toe.air || toe.naval || !branch || branch.marchOnly || branch.holdingMultiplier < 1) return "この部隊は伏撃班を出せません(歩兵・機甲などの戦う部隊だけ)";
+  if (u.routed) return "潰走中の部隊からは出せません";
+  if (u.strength < 0.2) return "戦力が少なすぎて伏撃班を出せません";
+  const teamId = ambushTeamId(unitId);
+  if (queued.some((q) => q.unitId === unitId) || [...units.values()].some((x) => x.id === teamId && x.strength > 0 && !x.ambushTeam?.merged)) {
+    return "この部隊はもう伏撃班を出しています";
+  }
+  const { x, y } = target;
+  if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > ctx.terrain.widthM || y > ctx.terrain.heightM) return "地点が地図の外です";
+  if (distance(u.pos, target) > rule.rangeM) return `部隊から ${Math.round(rule.rangeM / 100) / 10}km の内で選んでください`;
+  if (!ambushCoverAt(target, ctx)) return "隠れられる地形(森・町など)を選んでください";
+  return null;
+}
+
+function validateAmbushTeam(c: Extract<HqCommand, { type: "ambushTeam" }>, units: ReadonlyMap<string, Unit>, queued: readonly AmbushTeamOrder[], ctx: SimContext): string | null {
+  return ambushTeamError(c.side, c.unitId, c.target, units, ctx, queued);
 }
 
 function validatePatrol(c: Extract<HqCommand, { type: "patrol" }>, units: ReadonlyMap<string, Unit>, queued: readonly Patrol[], left: number, ctx: SimContext): string | null {

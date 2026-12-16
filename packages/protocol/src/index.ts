@@ -670,6 +670,7 @@ export const HqCommandSchema = z.union([
   z.object({ side: z.string(), type: z.literal("demolishBridge"), bridgeId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("repairBridge"), bridgeId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("retreat"), unitId: z.string().max(200) }),
+  z.object({ side: z.string(), type: z.literal("ambushTeam"), unitId: z.string().max(200), target: Vec2Schema }),
   // 工兵(docs/research/engineers.md)
   z.object({ side: z.string(), type: z.literal("layMines"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, mines: z.enum(["at", "ap", "mixed"]), density: z.enum(["light", "standard", "dense"]).optional() }),
   z.object({ side: z.string(), type: z.literal("buildObstacle"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, obstacle: z.enum(["wire", "ditch"]) }),

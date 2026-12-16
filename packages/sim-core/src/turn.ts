@@ -76,6 +76,7 @@ import {
 } from "./hq.js";
 import { updateMorale } from "./morale.js";
 import { planRoute, routeCrossesKnownObstacle, terrainSpeed, type RoutePoint } from "./pathfinding.js";
+import { ambushTeamUpkeep, mergeAmbushTeam, noteAmbushTeamFire, spawnAmbushTeam, type AmbushTeamEvent } from "./ambush-team.js";
 import { moveSpeedMps } from "./route-preview.js";
 import { cloneObstacle, clonePontoon, engineerManpower, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
 import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, withPontoons, type BridgeStates } from "./bridges.js";
@@ -259,6 +260,7 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "stanceChanged"; from: string; to: string }
   /** 盤上の航空隊の発進・攻撃の始まり・帰投・再発進の準備・喪失・目標を見失った */
   | AirEvent
+  | AmbushTeamEvent
   /** 部隊の指揮官が倒れた(戦死・負傷) */
   | { t: number; unitId: string; type: "commanderLost"; commanderId: string; name: string }
   /** 艦艇の戦隊の陣形を変え終わった */
@@ -854,6 +856,17 @@ export function resolveTurn(
     u.route = [];
     delete u.pursuing;
   }
+  // 伏撃班:親から戦力を分けて、地点へ歩かせる(夜も動く)
+  const teamEvents: AmbushTeamEvent[] = [];
+  for (const o of scheduled.ambushTeams) {
+    const parent = byId.get(o.unitId);
+    const made = parent && spawnAmbushTeam(o, parent, ctx, state.time);
+    if (!made) continue;
+    units.push(made.team);
+    byId.set(made.team.id, made.team);
+    teamEvents.push(made.event);
+    if (night) (ctx.nightActors as Set<string> | undefined)?.add(made.team.id);
+  }
   // 艦砲射撃:このターンに着弾するのは前のターンまでに予約した分(夜は撃たない。要請の時点で弾いているが念のため)
   const activeNaval = night ? [] : state.navalMissions.filter((m) => m.turn === state.turn);
   const laterNaval = state.navalMissions.filter((m) => m.turn > state.turn);
@@ -1103,7 +1116,7 @@ export function resolveTurn(
   // 空襲の時間帯(ミッションごとに乱数を1回)
   const strikes = flying.filter((m) => m.kind === "airStrike" || m.kind === "interdiction").map((m) => ({ m, window: strikeWindow(ctx, m.side, rng) }));
 
-  const events: TurnEvent[] = [];
+  const events: TurnEvent[] = [...teamEvents];
   events.push(...launchEvents(airBefore, units, state.time));
   const airGroupEvents = (e: AirEvent) => events.push(e);
   const tracks: Record<string, TrackPoint[]> = {};
@@ -1520,6 +1533,7 @@ export function resolveTurn(
     springAmbushes(results, byId, t, ctx, events);
     // 強襲の姿勢の敵と撃ち合った伏撃の部隊は、伏撃が崩される(combat.ambush.broken)
     breakAmbushes(results, byId, t, ctx, events);
+    noteAmbushTeamFire(results, byId, t);
     // 撃った部隊は位置が露呈する(伏撃の見つかりにくさが消える)。初撃の時刻を覚えておく
     for (const id of firers) {
       // 前のターンに撃った魚雷の斉射は、撃った艦が沈んだ後も走る(当たりの撃ち手はもういない)
@@ -1758,6 +1772,8 @@ export function resolveTurn(
     const eventsBefore = events.length;
     const shotsBefore = shots.length;
     const strengthBefore = new Map(units.map((u) => [u.id, u.strength]));
+    // 伏撃班:着いたら伏撃に入り、撃ち合いの後・親が離れたら親に戻る
+    if (ctx.rules.combat.ambush?.team) events.push(...ambushTeamUpkeep(units, byId, tEnd - ctx.stepSeconds, ctx));
     // 煙幕:古い雲は消え、煙幕を張っている艦は今の位置に雲を残す
     if (smokeRule) {
       for (const c of smoke) c.leftSec -= ctx.stepSeconds;
@@ -2566,8 +2582,17 @@ export function resolveTurn(
 
   // 戦力0の部隊を除去する。その瞬間を見ていた陣営には撃破を伝え、見ていなければゴーストのまま
   // 元の隊に戻った分遣は、損耗ではないので撃破として扱わずに除く
-  for (const u of units.filter((x) => x.air?.merged)) for (const si of Object.values(intel)) delete si.entries[u.id];
-  const destroyed = units.filter((u) => u.strength <= 0 && !u.air?.merged);
+  // 親に戻った伏撃班も同じ(戦果は親の部隊に数える)
+  for (const u of units.filter((x) => x.air?.merged || x.ambushTeam?.merged)) for (const si of Object.values(intel)) delete si.entries[u.id];
+  for (const u of units.filter((x) => x.ambushTeam?.merged)) {
+    const c = ledger[u.id];
+    if (!c) continue;
+    const p = (ledger[u.ambushTeam!.of] ??= { side: c.side, dealt: 0, kills: 0 });
+    p.dealt += c.dealt;
+    p.kills += c.kills;
+    delete ledger[u.id];
+  }
+  const destroyed = units.filter((u) => u.strength <= 0 && !u.air?.merged && !u.ambushTeam?.merged);
   // 死守していた部隊を失うと、その陣営の全部隊の士気が下がる
   for (const u of destroyed.filter((x) => stanceOf(x, ctx.rules).lastStand)) {
     for (const f of units) if (f.side === u.side && f.strength > 0) f.morale = Math.max(0, f.morale - ls.lossMoraleShock);
@@ -2813,6 +2838,24 @@ export function resolveTurn(
     updateForecasts(airOps, state.turn + 1, weather, ctx, rng.getState());
   }
 
+  // 試合が終わるなら、まだ出ている伏撃班を親に戻す(戦役へ持ち越すのは親の部隊だけ)
+  if ((result && (state.turn < ctx.scenario.maxTurns || !boundary)) || (boundary && state.turn + 1 > ctx.scenario.maxTurns)) {
+    const live = new Map(survivors.map((u) => [u.id, u]));
+    for (let i = survivors.length - 1; i >= 0; i--) {
+      const u = survivors[i]!;
+      const parent = u.ambushTeam ? live.get(u.ambushTeam.of) : undefined;
+      if (!parent) continue;
+      mergeAmbushTeam(u, parent);
+      survivors.splice(i, 1);
+      const c = ledger[u.id];
+      if (c) {
+        const p = (ledger[parent.id] ??= { side: c.side, dealt: 0, kills: 0 });
+        p.dealt += c.dealt;
+        p.kills += c.kills;
+        delete ledger[u.id];
+      }
+    }
+  }
   return {
     state: {
       turn: boundary ? state.turn + 1 : state.turn,

@@ -28,7 +28,8 @@ export function escapePlan(view: SideView, ctx: SimContext): EscapePlan | null {
   const orders: UnitOrder[] = [];
   const hq: HqCommand[] = [];
   const hold: string[] = [];
-  for (const u of [...view.own].filter((x) => x.strength > 0).sort((x, y) => (x.id < y.id ? -1 : 1))) {
+  // 伏撃班は命令を受けない(撤退の命令は親に。班は親が離れると戻る)
+  for (const u of [...view.own].filter((x) => x.strength > 0 && !x.ambushTeam).sort((x, y) => (x.id < y.id ? -1 : 1))) {
     const route = [...routes].sort((p, q) => distance(escapeTarget(p, u.pos, ctx), u.pos) - distance(escapeTarget(q, u.pos, ctx), u.pos))[0]!;
     const near = enemies.some((c) => distance(c.pos, u.pos) <= enemyClearM);
     if (onEscapeRoute(route, u.pos, ctx)) {

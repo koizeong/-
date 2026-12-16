@@ -38,7 +38,7 @@ export function pressOrders(view: SideView, a: Assessment, ctx: SimContext, skip
   if (!ctx.rules.combat.assault || view.phase === "night" || a.preserveDrive >= PRESS_MAX_PRESERVE) return out;
   const m = ctx.rules.morale;
   const contacts = new Map(view.contacts.filter((c) => c.currentLevel > 0 && !c.destroyed && !c.routed).map((c) => [c.contactId, c]));
-  for (const u of [...view.own].sort((x, y) => (x.id < y.id ? -1 : 1))) {
+  for (const u of [...view.own].filter((x) => !x.ambushTeam).sort((x, y) => (x.id < y.id ? -1 : 1))) {
     if (skip.has(u.id) || u.routed || u.strength < PRESS_MIN_STRENGTH || u.suppression >= PRESS_MAX_SUPPRESSION || u.morale < m.shakenBelow) continue;
     if (u.formation !== "deployed" || isArtilleryUnit(u, ctx)) continue;
     // 自陣営の目標を守っている部隊・固い陣地にいる部隊は、持ち場を離れて詰めない(守り手が飛び出すと陣地の輪に穴があく)

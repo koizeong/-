@@ -298,6 +298,7 @@ function validate(o: UnitOrder, units: Map<string, Unit>, rules: RulePack, seen:
   if (seen.has(o.unitId)) return "同じ部隊への命令が重複しています";
   const u = units.get(o.unitId)!;
   if (u.routed) return "潰走中のため命令を受け付けません";
+  if (u.ambushTeam) return "伏撃班には命令できません(撃ち合いの後に元の部隊へ戻ります)";
   const body = validateBody(o, rules);
   if (body) return body;
   const allowed = o.stance !== undefined ? rules.stances[o.stance]!.branches : undefined;

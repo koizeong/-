@@ -1,6 +1,7 @@
-import { buildScenario, createUnit, requiredObjectives, resolveTurn, startScenario, viewForSide, type GameState, type SimContext } from "@brigade/sim-core";
+import { ambushCoverAt, buildScenario, createUnit, requiredObjectives, resolveTurn, startScenario, viewForSide, type GameState, type SimContext, type UnitOrder } from "@brigade/sim-core";
+import { ambushTeamCommands } from "../src/ambush-team.js";
 import { describe, expect, it } from "vitest";
-import { loadPacks, loadScenarioJson, unwrap } from "../../sim-core/test/helpers.js";
+import { ger, inf, loadPacks, loadScenarioJson, state, unwrap, wideCtx } from "../../sim-core/test/helpers.js";
 import { assess } from "../src/assess.js";
 import { decide } from "../src/index.js";
 import { symCtx, symDepots, symStart, symUnits } from "./fixtures.js";
@@ -68,7 +69,9 @@ describe("AIの判断", () => {
   });
 
   /** 勝利条件に欠かせない目標がない文脈で、中央を守る us-inf1(向き facing)と、offset の位置の de-inf1 */
-  const ambushCase = (facing: number, offset: { x: number; y: number }) => {
+  const ambushCase = (facing: number, offset: { x: number; y: number }, toe = "infantry_battalion") => decideAmbush(facing, offset, toe).order;
+  /** ambushCase の命令と司令部コマンド。toe で守る部隊の編制表(伏撃の姿勢は大隊以下だけ) */
+  const decideAmbush = (facing: number, offset: { x: number; y: number }, toe: string) => {
     const v = symCtx.scenario.victory.us!;
     const ctx: SimContext = {
       ...symCtx,
@@ -82,13 +85,38 @@ describe("AIの判断", () => {
     us.pos = { x: center.x, y: center.y };
     us.facing = facing;
     us.formation = "deployed";
+    us.toe = toe;
     unitById(s, "de-inf1").pos = { x: center.x + offset.x, y: center.y + offset.y };
     const seen = resolveTurn(s, [], ctx).state;
-    return decide(viewForSide(seen, "us"), ctx).orders.find((x) => x.unitId === "us-inf1");
+    const d = decide(viewForSide(seen, "us"), ctx);
+    return { order: d.orders.find((x) => x.unitId === "us-inf1"), hq: d.hqCommands };
   };
 
-  it("目標を守っていて、敵が正面から近づいてくれば伏撃で待ち構える", () => {
+  it("目標を守っていて、敵が正面から近づいてくれば伏撃で待ち構える(大隊)", () => {
     expect(ambushCase(0, { x: 0, y: 1500 })?.stance).toBe("ambush");
+  });
+
+  it("伏撃の姿勢を取れない連隊は、その場で守る間に、敵の来る向きの森・町へ伏撃班を出す(ユーザー判断 2026-12)", () => {
+    // 試験の地図(wideCtx):x 5000〜6000・y 5000〜6000 が森林、y=5000 に東西の幹線。連隊は森の南、敵は森の北東(森に隠れない所)
+    const teamCase = (enemyY: number, planned: { order: UnitOrder }[] = []) => {
+      const s = state(inf("d", 5500, 4200, { formation: "deployed", facing: 0 }), ger("g", 5500 + (enemyY - 4200) * 0.75, enemyY, { formation: "deployed", facing: 210 }));
+      const view = viewForSide(resolveTurn(s, [], wideCtx).state, "us");
+      return ambushTeamCommands(view, assess(view, wideCtx), wideCtx, planned);
+    };
+    const team = teamCase(6300)[0];
+    expect(team?.type === "ambushTeam" && team.unitId).toBe("d");
+    // 地点は森の中で、道(y=5000)が殺傷地帯に入る所
+    if (team?.type === "ambushTeam") {
+      expect(ambushCoverAt(team.target, wideCtx)).toBe(true);
+      expect(wideCtx.roads.distanceToRoad(team.target)).toBeLessThanOrEqual(250);
+    }
+    // 動く部隊は出さない(離れれば班はすぐ戻る)。敵が近すぎれば出さない(歩いて出ると捕まる)
+    expect(teamCase(6300, [{ order: { unitId: "d", waypoints: [{ x: 5500, y: 3000 }] } }])).toEqual([]);
+    expect(teamCase(5300)).toEqual([]);
+    // 大隊は姿勢の伏撃を使うので出さない
+    const s = state(inf("d", 5500, 4200, { formation: "deployed", facing: 0, toe: "infantry_battalion" }), ger("g", 7075, 6300, { formation: "deployed", facing: 210 }));
+    const view = viewForSide(resolveTurn(s, [], wideCtx).state, "us");
+    expect(ambushTeamCommands(view, assess(view, wideCtx), wideCtx, [])).toEqual([]);
   });
 
   it("敵が側面にいれば伏撃しない(側面・背後に弱いため)。撃ち合う距離まで来ていても今から伏撃には入らない", () => {
@@ -113,6 +141,7 @@ describe("AIの判断", () => {
       us.pos = { x: center.x, y: center.y };
       us.facing = facing;
       us.formation = "deployed";
+      us.toe = "infantry_battalion";
       unitById(s, "de-inf1").pos = { x: 9500, y: 9800 };
       const view = viewForSide(s, "us");
       expect(view.contacts).toEqual([]);

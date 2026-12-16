@@ -193,14 +193,16 @@ export const StanceRulesSchema = StanceEffectsSchema.extend({
   /** この姿勢を取れる兵科(省略はすべての兵科)。兵科専用の姿勢(機甲の突撃隊形・歩兵の全周防御など) */
   branches: z.array(z.string().min(1)).optional(),
   /**
-   * この姿勢を取れる部隊の条件(浸透戦術。ユーザー判断 2026-12)。training=取れる練度(training.levels のキー)。
+   * この姿勢を取れる部隊の条件(浸透戦術・伏撃。ユーザー判断 2026-12)。training=取れる練度(training.levels のキー)。
    * equipment=編制表の要素の装備品のうち categories(装備品の種類)が、人員100人あたり perHundred 以上。
    * specialties=編制表の特技のどれかを持てば、装備品の条件の代わりになる(人員・装備品で書いていない汎用の編制表)。
-   * 練度は必ず満たし、装備品か特技のどちらかを満たす。省略は条件なし
+   * 練度・規模は書いたものを必ず満たし、装備品か特技を書いたときはどちらかを満たす。省略は条件なし
    */
   requires: z
     .object({
-      training: z.array(z.string().min(1)).min(1),
+      training: z.array(z.string().min(1)).min(1).optional(),
+      /** 取れる規模(編制表の symbol.echelon。伏撃は大隊以下だけ=ユーザー判断 2026-12)。省略は規模を問わない */
+      echelons: z.array(z.enum(["company", "battalion", "regiment", "brigade"])).min(1).optional(),
       equipment: z.object({ categories: z.array(z.string().min(1)).min(1), perHundred: z.number().min(0) }).optional(),
       specialties: z.array(z.string().min(1)).optional(),
     })
@@ -652,6 +654,19 @@ export const CombatRulesSchema = z.object({
        * (隠れた射点が押し包まれ、射界の狭い伏撃の陣地のまま戦うことになる)
        */
       assaultStances: z.array(z.string()).default([]),
+      /**
+       * 伏撃班(ユーザー判断 2026-12、docs/research/ambush.md の7):司令部コマンドで、陸の部隊から戦力の share を分けて、rangeM の内の
+       * 隠れられる地形(伏撃の姿勢で見つかる距離が撃ち始める距離より短い所)に出す。指揮ポイントを1つ使い、1部隊に1つまで。
+       * 着くと伏撃の姿勢で待ち、撃ち合いを始めて returnAfterMinutes 経つか、親が leashM より離れる・潰走すると親に戻る(戦力を足し戻す)
+       */
+      team: z
+        .object({
+          share: z.number().gt(0).lt(1),
+          rangeM: z.number().positive(),
+          returnAfterMinutes: z.number().positive(),
+          leashM: z.number().positive(),
+        })
+        .optional(),
       broken: z
         .object({
           minutes: z.number().min(0),

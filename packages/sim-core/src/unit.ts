@@ -29,6 +29,12 @@ export interface Unit {
   ambushHaltSec?: number;
   /** 伏撃が強襲で崩された残りの秒(combat.ambush.broken。伏撃の側) */
   ambushBrokenSec?: number;
+  /**
+   * 伏撃班(ユーザー判断 2026-12、docs/research/ambush.md の7):親の部隊 of から戦力の一部を分けて、隠れられる地形の地点 at に出した見えない分遣。
+   * 命令は受けず、着くと伏撃の姿勢で待ち、撃ち始めて(撃たれて)combat.ambush.team.returnAfterMinutes 経つか、親が離れる・潰走すると親に戻る。
+   * firedSec は撃ち合いを始めた時刻(秒)、merged は親に戻った(このターンの終わりに盤から除く。損耗ではない)
+   */
+  ambushTeam?: { of: string; at: Vec2; firedSec?: number; merged?: boolean };
   /** 砲を前車につなぐ(撤収)残りの秒。この間は動かず撃てない(兵科の packUpMinutes) */
   limberSec?: number;
   /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */
@@ -333,6 +339,7 @@ export function cloneUnit(u: Unit): Unit {
     ...(u.sub ? { sub: { ...u.sub, contact: { ...u.sub.contact } } } : {}),
     ...(u.asw ? { asw: { ...u.asw } } : {}),
     ...(u.wireEnd ? { wireEnd: { ...u.wireEnd } } : {}),
+    ...(u.ambushTeam ? { ambushTeam: { ...u.ambushTeam, at: { ...u.ambushTeam.at } } } : {}),
     ...(u.shells ? { shells: Object.fromEntries(Object.entries(u.shells).map(([k, v]) => [k, { ...v }])) } : {}),
   };
 }

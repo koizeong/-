@@ -30,7 +30,9 @@ import {
   type SeaOrder,
   type Vec2,
   stanceRequirementError,
+  ambushCoverAt,
 } from "@brigade/sim-core";
+import { ambushTeamCommands } from "./ambush-team.js";
 import { ASSAULT_STANCE, assaultRole, assumedGarrison, DANGER_CLOSE_MARGIN_M, planAssault, type AssaultPlan, type AssaultRole } from "./assault.js";
 import { assess, awayFrom, clampToMap, directRange, nearestThreat, threatNear, type Assessment } from "./assess.js";
 import { breakoutPoint, exposureFactor } from "./exposure.js";
@@ -53,6 +55,8 @@ export interface AiConfig {
   press?: boolean;
   /** 防勢の陣営の陣地の堅守(holdfast.ts)。省略は使う */
   holdFast?: boolean;
+  /** 伏撃の姿勢を取れない大きな部隊が、守っている間に伏撃班を出す(ambush-team.ts。既定は使う) */
+  ambushTeams?: boolean;
   /** 行き先で味方と重なりすぎる命令を横へずらす(密集。spacing.ts)。省略は使う */
   spacing?: boolean;
   /** 海戦の任務部隊の配備を使う(sea.ts の taskForceOrders)。省略は使う */
@@ -291,7 +295,8 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
   const front = frontLine(view.own, a.threats, a.enemyCentroid, ctx, (u) => isArtillery(u, ctx), (u) => frontageOf(u as Unit, ctx));
   // 揺らぎはシード・ターン・陣営から決まる(同じ入力なら同じ決定)
   const rng = Rng.fromSeed(hash(`${seed}:${view.turn}:${view.side}`));
-  const units = [...view.own].filter((u) => u.strength > 0 && !u.routed).sort((x, y) => (x.id < y.id ? -1 : 1));
+  // 伏撃班は命令を受けない(撃ち合いの後に親へ戻る)
+  const units = [...view.own].filter((u) => u.strength > 0 && !u.routed && !u.ambushTeam).sort((x, y) => (x.id < y.id ? -1 : 1));
   const planned: { order: UnitOrder; priority: number }[] = [];
 
   // 護送する部隊(勝利条件の unitReach)は、ほかの判断をせずに送り届ける先へ向かう
@@ -386,6 +391,7 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
     night ? [] : navalCommands(view, a, ctx),
     patrolCommands(view, a, ctx),
     bridgeCommands(view, a, ctx),
+    config.ambushTeams === false ? [] : ambushTeamCommands(view, a, ctx, planned),
   ]);
   // 攻め気:押している撃ち合いの相手には、肉薄の姿勢で詰める(護送する部隊は除く。決めた命令に重ねる)
   for (const [id, o] of config.press === false ? [] : pressOrders(view, a, ctx, new Set(convoy.keys()))) {
@@ -1228,7 +1234,8 @@ function assaultAfterBarrage(u: OwnUnitView, ready: number, a: Assessment, view:
  */
 function wantsAmbush(u: OwnUnitView, action: Action, a: Assessment, ctx: SimContext, arrived: boolean): string | null {
   const id = Object.entries(ctx.rules.stances).find(([, s]) => s.revealOnFire && s.immobile && s.openingFireMultiplier > 1)?.[0];
-  if (!id || action.kind !== "hold" || !arrived || u.formation === "column") return null;
+  // 伏撃の姿勢を取れない大きな部隊(連隊・旅団)は、司令部コマンドの伏撃班で(ambush-team.ts)
+  if (!id || action.kind !== "hold" || !arrived || u.formation === "column" || stanceRequirementError(u, id, ctx)) return null;
   // 伏撃が決まる地形か(ユーザー判断で、平地の伏撃は見破られる):隠れた見つかる距離が撃ち始める距離より短い所だけ
   const st = ctx.rules.stances[id]!;
   const terrain = ctx.rules.terrain[ctx.terrain.terrainAt(u.pos)];
@@ -1248,14 +1255,6 @@ function wantsAmbush(u: OwnUnitView, action: Action, a: Assessment, ctx: SimCont
   return allInFront ? id : null;
 }
 
-/** 伏撃が決まる地形か(隠れた伏撃の部隊の見つかる距離が、撃ち始める距離より短い) */
-function ambushCoverAt(p: Vec2, ctx: SimContext): boolean {
-  const st = Object.values(ctx.rules.stances).find((s) => s.revealOnFire && s.immobile && s.openingFireMultiplier > 1);
-  if (!st || st.holdFireBeyondM === undefined) return false;
-  const terrain = ctx.rules.terrain[ctx.terrain.terrainAt(p)];
-  if (!terrain) return false;
-  return ctx.rules.detection.baseRangeM * terrain.concealment * st.signatureMultiplier * terrain.ambushCover < st.holdFireBeyondM;
-}
 
 /**
  * 攻め手の用心:今の位置から行き先までの直線の道筋(SUSPECT_COVER_AHEAD_M まで)のうち、知っている敵・敵の持つ目標から SUSPECT_COVER_ENEMY_M の内の所に、

@@ -64,15 +64,40 @@ export function stanceRequirementError(u: { training?: string | undefined; toe: 
   const req = st?.requires;
   if (!st || !req) return null;
   const level = u.training ?? ctx.rules.training.default;
-  if (!req.training.includes(level)) {
+  if (req.training && !req.training.includes(level)) {
     const names = req.training.map((t) => ctx.rules.training.levels[t]?.name ?? t).join("・");
     return `${st.name}は練度が${names}の部隊だけが取れます`;
   }
   const toe = ctx.toes.toes[u.toe];
   if (!toe) return `${st.name}を取れません`;
+  if (req.echelons) {
+    const ech = toe.symbol?.echelon;
+    if (!ech || !req.echelons.includes(ech)) {
+      const names = req.echelons.map((e) => ECHELON_NAMES[e]).join("・");
+      return `${st.name}は${names}の規模の部隊だけが取れます(大きな部隊は司令部コマンドの伏撃班で)`;
+    }
+  }
+  if (!req.equipment && !req.specialties) return null;
   if (req.specialties?.some((s) => toe.specialties?.includes(s))) return null;
   if (req.equipment && equipmentPerHundred(toe, req.equipment.categories) >= req.equipment.perHundred - 1e-9) return null;
   return req.equipment ? `${st.name}は、突撃に向く装備品(人員100人あたり${req.equipment.perHundred}以上)のある部隊だけが取れます` : `${st.name}を取れません`;
+}
+
+const ECHELON_NAMES: Record<string, string> = { company: "中隊", battalion: "大隊", regiment: "連隊", brigade: "旅団" };
+
+/** 伏撃の姿勢(撃つと露呈し、動かず、初撃が強い姿勢)の ID。ないルールパックは undefined */
+export function ambushStanceId(rules: SimContext["rules"]): string | undefined {
+  return Object.entries(rules.stances).find(([, s]) => s.revealOnFire && s.immobile && s.openingFireMultiplier > 1)?.[0];
+}
+
+/** 伏撃が決まる地形か:伏撃の姿勢で隠れた部隊の見つかる距離が、撃ち始める距離より短い所(平地の伏撃は見破られる) */
+export function ambushCoverAt(p: { x: number; y: number }, ctx: Pick<SimContext, "rules" | "terrain">): boolean {
+  const id = ambushStanceId(ctx.rules);
+  const st = id ? ctx.rules.stances[id] : undefined;
+  if (!st || st.holdFireBeyondM === undefined) return false;
+  const terrain = ctx.rules.terrain[ctx.terrain.terrainAt(p)];
+  if (!terrain) return false;
+  return ctx.rules.detection.baseRangeM * terrain.concealment * st.signatureMultiplier * terrain.ambushCover < st.holdFireBeyondM;
 }
 
 /** 編制表の、指定した種類の装備品の人員100人あたりの数(人員で書いていない編制表は0) */

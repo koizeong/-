@@ -56,11 +56,11 @@ export function engineerPlan(view: SideView, a: Assessment, ctx: SimContext): En
   const rules = ctx.rules.engineering;
   if (!rules) return plan;
   const engineers = view.own
-    .filter((u) => u.strength > 0 && !u.routed && u.branch === "engineer" && engineerManpower(u as never, ctx) > 0)
+    .filter((u) => u.strength > 0 && !u.routed && !u.ambushTeam && u.branch === "engineer" && engineerManpower(u as never, ctx) > 0)
     .sort((p, q) => (p.id < q.id ? -1 : 1));
   // 工兵の兵科でない部隊(常設の工兵小隊・配属した工兵中隊のある歩兵・機甲)は、すぐ前の知っている敵の障害物の啓開だけ
   const helpers = view.own
-    .filter((u) => u.strength > 0 && !u.routed && u.branch !== "engineer" && engineerManpower(u as never, ctx, "breach") > 0)
+    .filter((u) => u.strength > 0 && !u.routed && !u.ambushTeam && u.branch !== "engineer" && engineerManpower(u as never, ctx, "breach") > 0)
     .sort((p, q) => (p.id < q.id ? -1 : 1));
   if (engineers.length === 0 && helpers.length === 0) return plan;
   const working = new Set((view.engineerWorks ?? []).map((w) => w.unitId));
