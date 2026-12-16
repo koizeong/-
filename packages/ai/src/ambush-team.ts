@@ -14,6 +14,7 @@ import {
   type Vec2,
 } from "@brigade/sim-core";
 import { isArtilleryUnit } from "./assault.js";
+import { defensiveSide } from "./holdfast.js";
 import type { Assessment } from "./assess.js";
 
 /**
@@ -41,6 +42,8 @@ export function ambushTeamCommands(view: SideView, a: Assessment, ctx: SimContex
   const rule = ctx.rules.combat.ambush?.team;
   const stanceId = ambushStanceId(ctx.rules);
   if (!rule || !stanceId || a.threats.length + ctx.scenario.objectives.length === 0) return [];
+  // 守る陣営だけが出す(攻める側は止まって待つ間に出しては戻すだけになる。ユーザー判断 2026-12、docs/research/ambush.md の7.1)
+  if (!defensiveSide(ctx, view.side)) return [];
   const moving = new Set(planned.filter((p) => (p.order.waypoints?.length ?? 0) > 0 || p.order.pursue != null).map((p) => p.order.unitId));
   const units = new Map(view.own.map((u) => [u.id, u as unknown as Unit]));
   const out: HqCommand[] = [];

@@ -96,27 +96,35 @@ describe("AIの判断", () => {
     expect(ambushCase(0, { x: 0, y: 1500 })?.stance).toBe("ambush");
   });
 
-  it("伏撃の姿勢を取れない連隊は、その場で守る間に、敵の来る向きの森・町へ伏撃班を出す(ユーザー判断 2026-12)", () => {
-    // 試験の地図(wideCtx):x 5000〜6000・y 5000〜6000 が森林、y=5000 に東西の幹線。連隊は森の南、敵は森の北東(森に隠れない所)
-    const teamCase = (enemyY: number, planned: { order: UnitOrder }[] = []) => {
+  it("伏撃の姿勢を取れない連隊は、守る陣営なら、敵の来る向きの森・町へ伏撃班を出す(ユーザー判断 2026-12)", () => {
+    // 試験の地図(wideCtx):x 5000〜6000・y 5000〜6000 が森林、y=5000 に東西の幹線。連隊は森の南の町を守り、敵は森の北東(森に隠れない所)
+    const goal = () => ({ conditions: [{ id: "h", type: "hold", objective: "t", points: 1 }], decisive: { minPoints: 1, requires: [] }, limited: { minPoints: 1, requires: [] } }) as unknown as SimContext["scenario"]["victory"][string];
+    const ctxFor = (holder: string): SimContext => ({
+      ...wideCtx,
+      scenario: { ...wideCtx.scenario, objectives: [{ id: "t", name: "町", x: 5500, y: 4200, radiusM: 500, weight: 1, initialHolder: holder }] as SimContext["scenario"]["objectives"], victory: { us: goal(), de: goal() } },
+    });
+    const defend = ctxFor("us");
+    const teamCase = (enemyY: number, planned: { order: UnitOrder }[] = [], ctx = defend) => {
       const s = state(inf("d", 5500, 4200, { formation: "deployed", facing: 0 }), ger("g", 5500 + (enemyY - 4200) * 0.75, enemyY, { formation: "deployed", facing: 210 }));
-      const view = viewForSide(resolveTurn(s, [], wideCtx).state, "us");
-      return ambushTeamCommands(view, assess(view, wideCtx), wideCtx, planned);
+      const view = viewForSide(resolveTurn(s, [], ctx).state, "us");
+      return ambushTeamCommands(view, assess(view, ctx), ctx, planned);
     };
     const team = teamCase(6300)[0];
     expect(team?.type === "ambushTeam" && team.unitId).toBe("d");
     // 地点は森の中で、道(y=5000)が殺傷地帯に入る所
     if (team?.type === "ambushTeam") {
-      expect(ambushCoverAt(team.target, wideCtx)).toBe(true);
-      expect(wideCtx.roads.distanceToRoad(team.target)).toBeLessThanOrEqual(250);
+      expect(ambushCoverAt(team.target, defend)).toBe(true);
+      expect(defend.roads.distanceToRoad(team.target)).toBeLessThanOrEqual(250);
     }
+    // 攻める陣営(目標を始めは敵が持つ)は出さない。止まって待つ間に出しては戻すだけになる
+    expect(teamCase(6300, [], ctxFor("de"))).toEqual([]);
     // 動く部隊は出さない(離れれば班はすぐ戻る)。敵が近すぎれば出さない(歩いて出ると捕まる)
     expect(teamCase(6300, [{ order: { unitId: "d", waypoints: [{ x: 5500, y: 3000 }] } }])).toEqual([]);
     expect(teamCase(5300)).toEqual([]);
     // 大隊は姿勢の伏撃を使うので出さない
     const s = state(inf("d", 5500, 4200, { formation: "deployed", facing: 0, toe: "infantry_battalion" }), ger("g", 7075, 6300, { formation: "deployed", facing: 210 }));
-    const view = viewForSide(resolveTurn(s, [], wideCtx).state, "us");
-    expect(ambushTeamCommands(view, assess(view, wideCtx), wideCtx, [])).toEqual([]);
+    const view = viewForSide(resolveTurn(s, [], defend).state, "us");
+    expect(ambushTeamCommands(view, assess(view, defend), defend, [])).toEqual([]);
   });
 
   it("敵が側面にいれば伏撃しない(側面・背後に弱いため)。撃ち合う距離まで来ていても今から伏撃には入らない", () => {
