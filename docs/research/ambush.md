@@ -22,6 +22,33 @@
   - 伏撃の殺傷地帯は数百 m の近さである。
   - 縦隊は撃ち返せないまま止められると崩れる。
 
+### 2.1 伏撃の規模(資料で確かめた範囲。2026-12)
+
+AWM・Army の公刊戦史(koreanwaronline.com の写し)のページは、この環境の通信では開けなかった。
+次の数字は検索で引けた資料の要約から取った。資料ごとに割れる数字は幅で書く。
+
+| 規模 | 例 | 伏せた側 | 長さ・時間 | 損害 |
+|---|---|---|---|---|
+| 小隊〜中隊 | 米軍の教範の「近い伏撃・遠い伏撃」 | 小隊・分隊 | 近い伏撃は手榴弾の届く内(投げられるのは平均 35m ほど) | — |
+| 中隊(大隊の一部) | ゲマス(マレー、1942年1月14日 16時ごろ) | 豪第2/30大隊の B 中隊(ダフィー大尉)。大隊の残りは後ろ | 自転車の部隊を約250人通した後、橋を爆破して撃ち始め、約20分で退いた | 日本軍は資料で 400〜1000人と割れる(中隊の見積もり約600)。B 中隊は帰り道に戦死1・負傷9 |
+| 戦車の中隊 | ヴィレル=ボカージュ(1944年6月13日) | 第101SS重戦車大隊の中隊(定数12両のうち約6両) | 15分足らず | 英の戦車13〜14両・対戦車砲2・輸送車両13〜15両(数字は資料で割れる) |
+| 師団の縦隊を道ごと | ラーテ街道(1940年1月1〜7日) | フィンランド第9師団 | ソ連の第44師団は道の上に 20 マイル(約32km)以上伸び、モッティ(寸断)で小分けにされた | ソ連の損害は資料で大きく割れる(捕虜約1300・長く言われた約17000)。TODO(要裏取り):talvisota.fi・Trotter『A Frozen Hell』 |
+| 師団の縦隊を道ごと | 軍隅里の「ガントレット」(1950年11月30日) | 道の両側の高地に少なくとも志願軍の連隊2つ | 封鎖の長さは回想で 7 マイル(約11km)。ほかの資料では確かめられない | 米第2歩兵師団はその朝だけで約3000人(回想では4000人)、第二次攻勢の合計で約5000人 |
+| 師団の縦隊を道ごと | 横城(1951年2月11〜15日) | 志願軍の第197師団ほか。夜中に約300人の一隊が支援部隊21の陣地を突く | 12日 3時ごろから撤退、横城の北の狭い谷の道が唯一の退路 | 国連の損害は資料で約1万2000人(米 約1900・韓 約9800)、装備は砲14門・対戦車砲5門・トラック68台ほか |
+
+読み取れること:
+- 1回の伏撃で撃つのは中隊1つほど、撃ち合いは十数分〜20分ほどで終わる。ゲマスの B 中隊も大隊のうちの1中隊だった。
+- 撃ち始めは殺傷地帯に入れてから。ゲマスは先頭を通してから撃ち、ヴィレル=ボカージュは縦隊の横から撃った。
+- ゲマスの B 中隊は、電話線が切られて(資料で割れる。故障という説もある)砲兵を呼べなかった。伏撃の後の砲撃がつながらないことはある。
+- 師団の縦隊が崩れた例(ラーテ街道・軍隅里・横城)は、1回の伏撃ではない。道の封鎖、高地からの撃ち続け、寸断、包囲が数時間〜数日続いたものである。
+- ゲームへの当てはめ:
+  - 今の決まり(撃ち始め 250m・混乱 15分・初撃 5分)は、中隊の伏撃1回の大きさに合う。
+  - 大隊・連隊の駒の伏撃は、正面のどこかで中隊が撃つ扱いになる。
+  - 師団の縦隊の壊滅は、伏撃の強さを上げて表すものではない。今ある阻止圏・縦隊の損害2倍・包囲と投降が重なって起きるものとする。
+- TODO(要裏取り):
+  - ゲマスの数字は AWM の記事「Gemencheh bridge」と英の公式報告(London Gazette 38215 号の付録)で確かめる。
+  - 軍隅里・横城は Mossman『Ebb and Flow』(Army の公刊戦史)の6章・14章と、Appleman『Disaster in Korea』で確かめる。
+
 ## 3. 決まり(仮置き。`data/rulepacks/ww1-korea.json`、`ww1.json` は作り直し)
 
 | 項目 | 前 | 後 | 理由 |
@@ -139,3 +166,15 @@
 - [Dupuy's Verities: Surprise(The Dupuy Institute)](https://dupuyinstitute.org/2019/04/08/dupuys-verities-surprise/)
 - [The Gauntlet: America's Korean War catastrophe(Asia Times)](https://asiatimes.com/2020/06/the-gauntlet-americas-korean-war-catastrophe/)
 - [Battle of Kunu-ri(HistoryRise)](https://historyrise.com/article/battle-of-kunu-ri-the-harsh-retreat-amid-cold-and-snow/)
+- [The Second Retreat of the United Nations Command(Encyclopedia.com)](https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/second-retreat-united-nations-command)
+- [Voices from the Korean War(erenow.org。回想)](https://erenow.org/ww/voices-from-the-korean-war/31.php)
+- [Battle of Gemas(Wikipedia)](https://en.wikipedia.org/wiki/Battle_of_Gemas)
+- [Gemencheh bridge(Australian War Memorial。この環境では開けず)](https://www.awm.gov.au/articles/blog/gemencheh-bridge)
+- [Gemas Memorial(豪退役軍人省)](https://www.dva.gov.au/recognition-and-commemoration/memorials/memorials-asia-pacific/malaysia/gemas-memorial-also-known-230-battalion-memorial)
+- [英の公式報告(London Gazette 38215 号)](https://thegazette.co.uk/London/issue/38215/supplement/1298/data.pdf)
+- [Battle of Villers-Bocage(Wikipedia)](https://en.wikipedia.org/wiki/Battle_of_Villers-Bocage)
+- [Battle of Raate Road(Wikipedia)](https://en.wikipedia.org/wiki/Battle_of_Raate_Road)
+- [The Battle of Raate Road 1940(talvisota.fi)](https://talvisota.fi/en/battles/north-finland-group/the-battle-of-raate-road-1940/)
+- [Battle of Hoengsong(Wikipedia)](https://en.wikipedia.org/wiki/Battle_of_Hoengsong)
+- [Ebb and Flow(US Army CMH。目次)](https://www.army.mil/cmh-pg/books/korea/ebb/fm.htm)
+- [React to ambush(battle drill。Boise State)](https://boisestate.edu/sps-militaryscience/wp-content/uploads/sites/123/2014/04/reactotambush.pdf)
