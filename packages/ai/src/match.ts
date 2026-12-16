@@ -74,8 +74,9 @@ export function runMatch(start: GameState, ctx: SimContext, ais: Record<string, 
       if (side) rejected[side]!++;
     }
     for (const c of r.rejectedHqCommands) rejected[c.command.side] = (rejected[c.command.side] ?? 0) + 1;
-    for (const u of r.state.units) if (!first.has(u.id)) first.set(u.id, u.strength);
-    for (const u of [...r.state.units, ...r.destroyed]) seen.set(u.id, u.side);
+    // 伏撃班は元の部隊の戦力を分けたもの。部隊として数えない(戻ると盤からいなくなるが、失ったのではない)
+    for (const u of r.state.units) if (!first.has(u.id) && !u.ambushTeam) first.set(u.id, u.strength);
+    for (const u of [...r.state.units, ...r.destroyed]) if (!u.ambushTeam) seen.set(u.id, u.side);
     for (const e of r.events) {
       if (e.type === "withdrawn") withdrawn.set(e.unitId, state.units.find((u) => u.id === e.unitId)?.strength ?? 0);
       if (e.type !== "routed") continue;
