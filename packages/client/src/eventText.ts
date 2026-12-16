@@ -35,6 +35,10 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が伏撃を受けた(士気 −${Math.round(e.morale * 100)}%。混乱してしばらく動けない)`;
     case "ambushSprung":
       return `${u} の伏撃が決まった(気づいていなかった敵 ${e.hits} 部隊)`;
+    case "ambushTeamOut":
+      return `${u} が森・町へ伏撃に出た`;
+    case "ambushTeamReturned":
+      return `${u} が元の部隊へ戻った`;
     case "ambushBroken":
       return `${u} の伏撃が強襲で崩された(しばらく火力が落ち、損害が増える)`;
     case "encircled":

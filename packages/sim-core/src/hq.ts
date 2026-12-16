@@ -808,6 +808,13 @@ function validateAir(
  * 伏撃班を出せない理由(出せれば null)。陸の部隊(艦・航空隊・砲兵のように土地を押さえない兵科は除く)で、潰走しておらず、
  * 伏撃班をまだ出していないこと。地点は部隊から rangeM の内の、地図の中の隠れられる地形(ambushCoverAt)
  */
+/** 編制表・兵科から見て伏撃班を出せる部隊か(陸の戦う部隊。砲兵・艦・航空隊は出せない) */
+export function ambushTeamCapable(toeId: string, branchId: string, ctx: SimContext): boolean {
+  const toe = ctx.toes.toes[toeId];
+  const branch = ctx.branches.branches[branchId];
+  return !!toe && !toe.ship && !toe.air && !toe.naval && !!branch && !branch.marchOnly && branch.holdingMultiplier >= 1;
+}
+
 export function ambushTeamError(
   side: string,
   unitId: string,
@@ -822,9 +829,7 @@ export function ambushTeamError(
   if (!u || u.strength <= 0) return "存在しない部隊です";
   if (u.side !== side) return "自陣営の部隊ではありません";
   if (u.ambushTeam) return "伏撃班からはさらに出せません";
-  const toe = ctx.toes.toes[u.toe];
-  const branch = ctx.branches.branches[u.branch];
-  if (!toe || toe.ship || toe.air || toe.naval || !branch || branch.marchOnly || branch.holdingMultiplier < 1) return "この部隊は伏撃班を出せません(歩兵・機甲などの戦う部隊だけ)";
+  if (!ambushTeamCapable(u.toe, u.branch, ctx)) return "この部隊は伏撃班を出せません(歩兵・機甲などの戦う部隊だけ)";
   if (u.routed) return "潰走中の部隊からは出せません";
   if (u.strength < 0.2) return "戦力が少なすぎて伏撃班を出せません";
   const teamId = ambushTeamId(unitId);

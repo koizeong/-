@@ -182,6 +182,11 @@ export interface ScenarioInfo {
   frontage: { byToe: Record<string, number>; reducedBelowStrength: number; reducedMultiplier: number };
   /** 斥候の1日の回数(陣営ごと) */
   patrolsPerDay: number;
+  /**
+   * 伏撃班(司令部コマンド ambushTeam):killZoneM は撃ち始める距離。部隊から rangeM の内の隠れられる地形(coverTerrains)へ戦力の share を出す。
+   * units は出せる自陣営の部隊。ルールパックにないときはない
+   */
+  ambushTeam?: { rangeM: number; killZoneM: number; share: number; returnAfterMinutes: number; leashM: number; coverTerrains: string[]; units: string[] };
   /** 自陣営の砲兵部隊の間接射撃の射程(m)。部隊ID → 射程 */
   artilleryRanges: Record<string, number>;
   /** 自陣営の防空の部隊の対空の届く半径(m)。部隊ID → 半径(ルールパックの antiAir があるときだけ) */

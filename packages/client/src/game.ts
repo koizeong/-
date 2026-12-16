@@ -38,11 +38,18 @@ export interface OnlineState {
  * 受け持ちの分からない部隊(分遣した航空隊など)は元の部隊の ID で決め、それでも分からなければ出せる(サーバーが確かめる)
  */
 export function controls(p: Pick<GameState, "online" | "info">, unitId: string): boolean {
+  // 伏撃班は命令を受けない(着けば伏撃し、撃ち合いの後に元の部隊へ戻る)
+  if (isAmbushTeam(unitId)) return false;
   const mine = p.online?.commands;
   const map = p.info?.unitCommands;
   if (!mine || !map) return true;
   const c = map[unitId] ?? map[unitId.split("~")[0]!];
   return c === undefined || mine.includes(c);
+}
+
+/** 連隊・旅団から分けて出した伏撃班か(ID は 元の部隊~ambush) */
+export function isAmbushTeam(unitId: string): boolean {
+  return unitId.endsWith("~ambush");
 }
 
 /** 部隊の指揮区分の名前(仲間の受け持ちを見せる) */
@@ -59,6 +66,8 @@ export type Targeting =
   | { kind: "navalGunfire" }
   | { kind: "airRecon" }
   | { kind: "patrol"; unitId: string }
+  /** 伏撃班:連隊・旅団から、地図で押した森・町へ戦力の一部を出す */
+  | { kind: "ambushTeam"; unitId: string }
   | { kind: "airStrike"; escort: number }
   | { kind: "interdiction"; escort: number }
   | { kind: "airSuperiority" }
@@ -674,7 +683,8 @@ export function useGame() {
           ...p.hq.filter(
             (x) =>
               !(c.type === "fireMission" && x.type === "fireMission" && x.unitId === c.unitId) &&
-              !(c.type === "closeAirSupport" && x.type === "closeAirSupport" && x.unitId === c.unitId),
+              !(c.type === "closeAirSupport" && x.type === "closeAirSupport" && x.unitId === c.unitId) &&
+              !(c.type === "ambushTeam" && x.type === "ambushTeam" && x.unitId === c.unitId),
           ),
           c,
         ],

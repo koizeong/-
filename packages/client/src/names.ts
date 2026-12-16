@@ -9,6 +9,9 @@ export function setUnitNames(n: Record<string, string> | undefined): void {
 }
 
 export function unitLabel(id: string): string {
+  // 連隊・旅団から分けて出した伏撃班:「元の部隊 伏撃班」
+  const a = /^(.*)~ambush$/.exec(id);
+  if (a) return `${unitLabel(a[1]!)} 伏撃班`;
   // 航空隊から分けて出した隊(分遣):「元の隊 の分遣N」
   const m = /^(.*)~(\d+)$/.exec(id);
   if (m) return `${unitLabel(m[1]!)} 分遣${m[2]}`;

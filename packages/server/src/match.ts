@@ -56,6 +56,9 @@ import {
   firstMismatch,
   stateChecksum,
   stanceRequirementError,
+  ambushTeamCapable,
+  ambushCoverTerrains,
+  ambushStanceId,
 } from "@brigade/sim-core";
 
 /**
@@ -428,6 +431,21 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
       reducedMultiplier: rules.frontage.reducedMultiplier,
     },
     patrolsPerDay: rules.patrol.perDay,
+    ...(rules.combat.ambush?.team && ambushCoverTerrains(rules).length
+      ? {
+          ambushTeam: {
+            rangeM: rules.combat.ambush.team.rangeM,
+            killZoneM: rules.stances[ambushStanceId(rules) ?? ""]?.holdFireBeyondM ?? 0,
+            share: rules.combat.ambush.team.share,
+            returnAfterMinutes: rules.combat.ambush.team.returnAfterMinutes,
+            leashM: rules.combat.ambush.team.leashM,
+            coverTerrains: ambushCoverTerrains(rules),
+            units: [...def.units, ...def.rules.reinforcements, ...def.rules.airborne]
+              .filter((u) => u.side === side && ambushTeamCapable(u.toe, u.branch ?? ctx.toes.toes[u.toe]?.branch ?? "", ctx))
+              .map((u) => u.id),
+          },
+        }
+      : {}),
     artilleryRanges,
     ...(Object.keys(antiAirRanges).length ? { antiAirRanges } : {}),
     ...(rules.supply.shells ? { shellsSeparate: true, shells } : {}),

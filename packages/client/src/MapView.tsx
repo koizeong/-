@@ -14,6 +14,7 @@ import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
 import { aircraftOf, airSendDraft, sortiePlan } from "./FleetList.js";
 import { mapLook, terrainArtImage } from "./terrainArt.js";
+import { ambushTeamPointError } from "./ambushTeam.js";
 
 /** 艦種の表示名(敵の報告に使う) */
 const SHIP_TYPE_NAMES: Record<string, string> = {
@@ -1133,6 +1134,23 @@ export function MapView({ game }: { game: Game }) {
         ring(c.target, info.ranges.interdictionRadiusM, "#e67e22", "補給線への攻撃(要請中・次ターン)");
         continue;
       }
+      if (c.type === "ambushTeam") {
+        // 出す伏撃班:部隊から地点への点線と、殺傷地帯の輪
+        const u = view.own.find((x) => x.id === c.unitId);
+        if (u) {
+          const a = S(u.pos);
+          const b = S(c.target);
+          g.strokeStyle = "#2e7d32";
+          g.setLineDash([2, 3]);
+          g.beginPath();
+          g.moveTo(a.x, a.y);
+          g.lineTo(b.x, b.y);
+          g.stroke();
+          g.setLineDash([]);
+        }
+        ring(c.target, info.ambushTeam?.killZoneM ?? 0, "#2e7d32", "伏撃班(このターン)");
+        continue;
+      }
       if (c.type === "patrol") {
         const u = view.own.find((x) => x.id === c.unitId);
         if (u) {
@@ -1438,6 +1456,19 @@ export function MapView({ game }: { game: Game }) {
       }
     }
 
+    // 伏撃班の地点を選んでいる間は、出せる範囲を示す
+    if (s.targeting?.kind === "ambushTeam" && info.ambushTeam) {
+      const src = view.own.find((x) => x.id === (s.targeting as { unitId: string }).unitId);
+      if (src) {
+        const p = S(src.pos);
+        g.strokeStyle = "#2e7d32";
+        g.setLineDash([6, 4]);
+        g.beginPath();
+        g.arc(p.x, p.y, info.ambushTeam.rangeM * cam.scale, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+      }
+    }
     // 斥候の地点を選んでいる間は、出す部隊から届く範囲を示す
     if (s.targeting?.kind === "patrol") {
       const src = view.own.find((x) => x.id === (s.targeting as { unitId: string }).unitId);
@@ -2149,6 +2180,12 @@ export function MapView({ game }: { game: Game }) {
       else if (t.kind === "airSuperiority") game.addHq({ side: info.mySide, type: "airSuperiority", target: world });
       else if (t.kind === "airStrike" || t.kind === "interdiction") game.addHq({ side: info.mySide, type: t.kind, target: world, ...(t.escort ? { escort: t.escort } : {}) });
       else if (t.kind === "patrol") game.addHq({ side: info.mySide, type: "patrol", unitId: t.unitId, target: world });
+      else if (t.kind === "ambushTeam") {
+        // 隠れられない地形・遠すぎる地点は受け付けず、選び直してもらう
+        const src = view.own.find((u) => u.id === t.unitId);
+        if (src && !ambushTeamPointError(info, src.pos, world)) game.addHq({ side: info.mySide, type: "ambushTeam", unitId: t.unitId, target: world });
+        else game.setTargeting(t);
+      }
       else if (t.kind === "airRequest")
         game.addHq({ side: info.mySide, type: "airRequest", force: t.force, kind: t.request, target: world, ...(t.turn !== undefined ? { turn: t.turn } : {}), ...(t.unitId ? { unitId: t.unitId } : {}) });
       else if (t.kind === "engineerLine") {

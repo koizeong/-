@@ -91,6 +91,16 @@ export function ambushStanceId(rules: SimContext["rules"]): string | undefined {
 }
 
 /** 伏撃が決まる地形か:伏撃の姿勢で隠れた部隊の見つかる距離が、撃ち始める距離より短い所(平地の伏撃は見破られる) */
+/** 伏撃班が隠れられる地形の ID(地形だけで決まる。画面で地点を選ぶときに使う) */
+export function ambushCoverTerrains(rules: SimContext["rules"]): string[] {
+  const id = ambushStanceId(rules);
+  const st = id ? rules.stances[id] : undefined;
+  if (!st || st.holdFireBeyondM === undefined) return [];
+  return Object.entries(rules.terrain)
+    .filter(([, t]) => rules.detection.baseRangeM * t.concealment * st.signatureMultiplier * t.ambushCover < st.holdFireBeyondM!)
+    .map(([tid]) => tid);
+}
+
 export function ambushCoverAt(p: { x: number; y: number }, ctx: Pick<SimContext, "rules" | "terrain">): boolean {
   const id = ambushStanceId(ctx.rules);
   const st = id ? ctx.rules.stances[id] : undefined;

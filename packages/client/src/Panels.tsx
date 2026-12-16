@@ -6,7 +6,7 @@ import type { AttachmentInfo, ScenarioInfo } from "@brigade/protocol";
 import { OrgModal } from "./Catalog.js";
 import { SquadronControls, stopReasonText } from "./Squadron.js";
 import { AirGroupControls, ShipStatus } from "./FleetList.js";
-import { commandName, commandPointsOf, controls, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, hasContent, REPLAY_SPEEDS, type Game } from "./game.js";
+import { commandName, commandPointsOf, controls, isAmbushTeam, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, hasContent, REPLAY_SPEEDS, type Game } from "./game.js";
 import { SettingsModal } from "./Settings.js";
 import { getPref } from "./prefs.js";
 import { clockOf } from "./geo.js";
@@ -397,7 +397,7 @@ export function UnitList({ game }: { game: Game }) {
             <span className="muted">
               {pct(u.strength)} {u.routed ? "潰走" : stateText(u, info)}
               {s.orders[u.id] ? " ●" : ""}
-              {!controls(s, u.id) ? `(仲間:${commandName(s, u.id)})` : ""}
+              {isAmbushTeam(u.id) ? "(伏撃班)" : !controls(s, u.id) ? `(仲間:${commandName(s, u.id)})` : ""}
             </span>
           </li>
         ))}
@@ -553,7 +553,12 @@ export function UnitPanel({ game }: { game: Game }) {
         </button>
       </h3>
       {orgOpen && <OrgModal toeId={u.toe} strength={u.strength} title={`${label(u.id)}の編制`} onClose={() => setOrgOpen(false)} />}
-      {!mine &&
+      {isAmbushTeam(u.id) && info.ambushTeam && (
+        <p className="note" data-testid="unit-ambush-team">
+          {label(u.id.replace(/~ambush$/, ""))}から分けて出した伏撃班です。着くと伏撃の姿勢を取り、撃ち合ってから {info.ambushTeam.returnAfterMinutes} 分たつか、元の部隊が{(info.ambushTeam.leashM / 1000).toFixed(0)}km より離れる・どちらかが潰走すると元の部隊へ戻ります。命令は出せません。
+        </p>
+      )}
+      {!mine && !isAmbushTeam(u.id) &&
         (() => {
           // 人の座らない指揮区分は味方の AI が動かす(仲間の席が AI に引き継がれているときも)
           const cid = info.unitCommands?.[u.id] ?? info.unitCommands?.[u.id.split("~")[0]!];
@@ -989,6 +994,36 @@ export function HqPanel({ game }: { game: Game }) {
         斥候{s.selected ? `:${label(s.selected)}` : "(部隊を選んでください)"}(残り {patrolsLeft})
       </button>
       )}
+      {info.ambushTeam && info.ambushTeam.units.length > 0 && (() => {
+        // 伏撃班:伏撃の姿勢を取れない連隊・旅団などが、戦力の一部を森・町へ出す
+        const rule = info.ambushTeam;
+        const u = view.own.find((x) => x.id === s.selected);
+        const out = !!u && view.own.some((x) => x.id === `${u.id}~ambush` && x.strength > 0);
+        const queued = !!u && s.hq.some((c) => c.type === "ambushTeam" && c.unitId === u.id);
+        const why = !u
+          ? ""
+          : !rule.units.includes(u.id) || u.id.endsWith("~ambush")
+            ? "(この部隊は出せない)"
+            : u.routed
+              ? "(潰走中)"
+              : u.strength < 0.2
+                ? "(戦力が少ない)"
+                : out
+                  ? "(出している)"
+                  : queued
+                    ? "(頼んだ)"
+                    : "";
+        return (
+          <button
+            data-testid="ambush-team"
+            onClick={() => u && game.setTargeting({ kind: "ambushTeam", unitId: u.id })}
+            disabled={!u || why !== "" || (info.commandPoints !== null && game.commandPointsUsed >= info.commandPoints)}
+            title={`選んでいる部隊の戦力の ${Math.round(rule.share * 100)}% を伏撃班に分け、部隊から ${(rule.rangeM / 1000).toFixed(1)}km の内の隠れられる地形(森・町など)へ出します(指揮ポイント1)。班は着くと伏撃の姿勢を取り、${rule.killZoneM}m まで引きつけて撃ちます。撃ち合ってから ${rule.returnAfterMinutes} 分たつか、元の部隊が離れる・どちらかが潰走すると元の部隊へ戻ります。班には命令できません。大隊・中隊は伏撃の姿勢をそのまま取れます。`}
+          >
+            伏撃班{u ? `:${label(u.id)}${why}` : "(部隊を選んでください)"}
+          </button>
+        );
+      })()}
       {!nextNight && info.air.fighters && (
         <button
           onClick={() => game.setTargeting({ kind: "airRecon" })}
@@ -1067,6 +1102,8 @@ export function HqPanel({ game }: { game: Game }) {
                           ? "航空偵察"
                           : c.type === "patrol"
                             ? `斥候 ${label(c.unitId)}(このターン)`
+                          : c.type === "ambushTeam"
+                            ? `伏撃班 ${label(c.unitId)}(このターン)`
                             : c.type === "demolishBridge"
                               ? `橋の爆破 ${bridgeName(c.bridgeId, info)}(このターンの終わり)`
                               : c.type === "repairBridge"
