@@ -46,6 +46,15 @@ rp["combat"]["indirectEntrenchmentDamageTaken"] = [1, 1, 1, 1, 0.35, 0.2]
 rp["combat"]["combatMoveFirepowerMultiplier"] = 0.5
 # 陣地への肉薄:塹壕陣地・坑道陣地に取りつくのに要る力の比を 2.5・3 → 3・3.5 に(仮置き TODO(要裏取り))
 rp["combat"]["assault"]["entrenchmentRatioMultiplier"] = [1, 1, 1.5, 2, 3, 3.5]
+# 立って前進する歩兵(ユーザー判断 2026-12):1916〜18年の攻撃は、歩兵が横隊で立って無人地帯を歩いて渡り、機関銃の掃射(地面すれすれの
+# 弾が帯の全体を払う)の前で大きな損害を出した(ソンムの初日は攻めた兵の約2割=英の損害約5万7千人。docs/research/somme-1916-07.md)。
+# 第二次大戦の歩兵は伏せて射撃と運動で進むので、汎用の直接射撃の物差しのままでは攻める側の損害がずっと軽い
+# (1918年の独の歩兵連隊が 300m 先の英の旅団を1時間撃って1%)。このステップに動いた歩兵・工兵が直接射撃で受ける損害を multiplier 倍に。
+# 浸透(小さな組で地形を伝って進む)は4分の1(小さな組でも無人地帯は渡った。外すとミヒャエル作戦の独の損耗が2〜11%と英の約38,500名に比べて軽すぎた。
+# 独の初日の損害は TODO(要裏取り):出典候補は Middlebrook『The Kaiser's Battle』)。倍率は AI 同士の作戦の攻める側の損耗で合わせた仮置き TODO(要裏取り):出典候補は
+# Middlebrook『The First Day on the Somme』、Griffith『Battle Tactics of the Western Front』
+ADVANCING_MULT = 16.0
+rp["combat"]["advancingDamageTaken"] = {"multiplier": ADVANCING_MULT, "branches": ["infantry", "engineer"], "stances": {"infiltrate": ADVANCING_MULT / 4}}
 
 # ---------------------------------------------------------------- 地形
 # 擱座の危険(編制表の breakdown.ditchPerKm に掛ける)。ditchPerKm はカンブレーの初日(塹壕の帯を越えた)の擱座から決めたので、

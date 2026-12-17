@@ -449,7 +449,10 @@ export function computeFire(
       // 黒色火薬の硝煙(撃つ側・撃たれる側の煙の多いほう)と、散兵の幕(遠くからの射撃を本隊の前の散兵が引き受ける)
       const smokeK = smokeFireMultiplier(a, target, ctx);
       const screenK = screenDamageMultiplier(a, target, d, ctx);
-      const taken = aspectK * flankStance * nightDug * pierceDug * surpriseK * versus * dense * smokeK * screenK * factorProduct(damageTakenFactors(target, ctx));
+      // 立って前進する歩兵(第一次大戦):機関銃の掃射の前を歩いて進む
+      const adv = c.advancingDamageTaken;
+      const advancingK = adv && movedThisStep.has(target.id) && adv.branches.includes(target.branch) ? (adv.stances[target.stance] ?? adv.multiplier) : 1;
+      const taken = aspectK * flankStance * nightDug * pierceDug * surpriseK * versus * dense * smokeK * screenK * advancingK * factorProduct(damageTakenFactors(target, ctx));
 
       const points = firepower * minutes * c.damageScale * taken * rng.spread(c.damageSpread);
       // 砲戦の損害は、失わせた浮力の割合がそのまま戦力の減りになるように、ゲージの戦力の重みで割っておく
@@ -490,6 +493,7 @@ export function computeFire(
       push(situational, "opening", "伏撃の初撃", bonus);
       push(situational, "surprise", "先手(見えない敵から)", surpriseK);
       push(situational, "moving", "戦闘移動中の射撃", moving);
+      push(situational, "advancing", "立って前進している(機関銃の掃射)", advancingK);
       push(situational, "firstVolley", vState.loaded ? "最初の斉射(装填して待った)" : "撃ち合いの斉射(操典の練度・銃身の汚れ・天候)", firstVolley);
       push(situational, "lane", "射線が一部ふさがれている", lane);
       push(situational, "pierce", "陣地に強い武器(陣地の守りが減る)", pierceDug);
@@ -507,6 +511,11 @@ export function computeFire(
       const flankMorale = aspect === "front" || !c.flankMoraleMultiplier ? 1 : c.flankMoraleMultiplier[aspect];
       const moraleK = (night ? na.moraleDamageMultiplier : 1) * c.directFireMoraleMultiplier * (surprised ? c.surprise!.moraleMultiplier : 1) * fire.morale * flankMorale;
       if (moraleK !== 1) result.moraleMultiplier = (result.moraleMultiplier ?? 1) * moraleK;
+      // 立って前進する歩兵は、倒れる兵が増えても歩き続けた:増やすのは戦力の損害だけで、制圧・士気への打撃は元のまま
+      if (advancingK !== 1) {
+        result.moraleMultiplier = (result.moraleMultiplier ?? 1) / advancingK;
+        result.suppressionMultiplier = (result.suppressionMultiplier ?? 1) / advancingK;
+      }
       results.push(result);
       if (aspect === "front") {
         const f = frontal.get(target.id) ?? { width: 0, results: [] };

@@ -278,6 +278,16 @@
         "firepowerMultiplier": 0.7,
         "damageTakenMultiplier": 1.3
       }
+    },
+    "advancingDamageTaken": {
+      "multiplier": 16.0,
+      "branches": [
+        "infantry",
+        "engineer"
+      ],
+      "stances": {
+        "infiltrate": 4.0
+      }
     }
   },
   "landing": {

@@ -116,3 +116,36 @@ describe("第一次大戦のルールパック", () => {
     expect(r.state.turn).toBe(2);
   });
 });
+
+describe("立って前進する歩兵(第一次大戦)", () => {
+  // 1918年の独の歩兵連隊(陣地4)が、英の旅団を撃つ。英は 1500m から歩いて渡るか、600m で止まったまま
+  const sc = unwrap(buildScenario(loadScenarioJson("somme-1916-07-01"), loadPacks()));
+  const plain = new TerrainMap(unwrap(parseTerrainMap({ cellSizeM: 250, legend: { ".": "plain" }, rows: Array.from({ length: 40 }, () => ".".repeat(60)) })));
+  const duel = (c: SimContext, advance: boolean, stance = "attack") => {
+    const de = createUnit({ id: "de", side: "de", branch: "infantry", toe: "de-ir-1918", pos: { x: 10000, y: 5000 }, facing: 270, stance: "standard", formation: "deployed", entrenchment: 4, strength: 0.6 });
+    const br = createUnit({ id: "br", side: "br", branch: "infantry", toe: "uk-inf-bde-1918", pos: { x: advance ? 8500 : 9400, y: 5000 }, facing: 90, stance, formation: "deployed" });
+    de.deployProgressSec = br.deployProgressSec = 9999;
+    const orders = advance ? [{ unitId: "br", waypoints: [{ x: 10000, y: 5000 }], moveMode: "combat" as const }] : [];
+    const r = resolveTurn(startScenario([de, br], 1, c), orders, c);
+    const e = r.engagements.find((x) => x.targetId === "br")!;
+    return { strength: e.strength, morale: e.morale, advancing: e.situational.find((f) => f.id === "advancing")?.value ?? 1 };
+  };
+  const ww1Ctx: SimContext = { ...sc.ctx, terrain: plain };
+  const ww2Ctx: SimContext = { ...ww1Ctx, rules: ww1korea };
+
+  it("歩いて渡る歩兵は、WWI〜朝鮮のルールより戦力の損害がずっと大きい", () => {
+    const a = duel(ww1Ctx, true);
+    expect(a.advancing).toBe(16);
+    expect(a.strength).toBeGreaterThan(duel(ww2Ctx, true).strength * 3);
+  });
+
+  it("士気への打撃は倍率をかけない(倒れる兵が増えても歩き続けた)", () => {
+    const a = duel(ww1Ctx, true);
+    expect(a.morale / a.strength).toBeLessThan(duel(ww2Ctx, true).morale / duel(ww2Ctx, true).strength / 4);
+  });
+
+  it("止まっている部隊と浸透の姿勢には、大きな倍率をかけない", () => {
+    expect(duel(ww1Ctx, false).advancing).toBe(1);
+    expect(duel(ww1Ctx, true, "infiltrate").advancing).toBe(4);
+  });
+});

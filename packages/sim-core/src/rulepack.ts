@@ -349,6 +349,17 @@ export const CombatRulesSchema = z.object({
   damageSpread: z.number().min(0).lt(1),
   /** 戦闘移動しながら撃つときの火力の倍率 */
   combatMoveFirepowerMultiplier: z.number().min(0),
+  /**
+   * 立って前進する歩兵(第一次大戦。ユーザー判断 2026-12):このステップに動いた部隊が直接射撃で受ける戦力の損害の倍率(制圧・士気への打撃は増やさない)。
+   * branches の兵科だけ(歩兵が立って歩いて進む)。stances に書いた姿勢はその倍率を使う(浸透の小さな組は地形を伝って進むので小さい)
+   */
+  advancingDamageTaken: z
+    .object({
+      multiplier: z.number().min(1),
+      branches: z.array(z.string()).min(1),
+      stances: z.record(z.string(), z.number().min(1)).default({}),
+    })
+    .optional(),
   /** 撃たれた側の隊形による損害の倍率(縦隊は不利) */
   formationDamageTaken: z.object({
     column: z.number().positive(),
