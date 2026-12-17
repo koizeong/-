@@ -353,6 +353,23 @@ export const CombatRulesSchema = z.object({
    * 立って前進する歩兵(第一次大戦。ユーザー判断 2026-12):このステップに動いた部隊が直接射撃で受ける戦力の損害の倍率(制圧・士気への打撃は増やさない)。
    * branches の兵科だけ(歩兵が立って歩いて進む)。stances に書いた姿勢はその倍率を使う(浸透の小さな組は地形を伝って進むので小さい)
    */
+  /**
+   * 誘導弾(冷戦。ユーザー判断 2026-12、docs/research/cold-war.md の3.1):武器の guided を持つ武器の当たりの決まり。
+   * 撃てるのは止まっているときだけ(このステップに動いた部隊は撃たない)。guidance ごとに、練度の倍率(手動指令は練度で大きく変わる)と、
+   * 動く目標への1秒あたりの外れ(飛ぶ時間 = 距離 ÷ 武器の speedMps の間、照準を追い続ける)。suppressionMiss:射手の制圧1あたりに当たりが落ちる割合
+   */
+  guided: z
+    .object({
+      guidance: z.record(
+        z.string(),
+        z.object({
+          trainingMultiplier: z.record(z.string(), z.number().min(0)).default({}),
+          movingTargetMissPerSec: z.number().min(0).default(0),
+        }),
+      ),
+      suppressionMiss: z.number().min(0).max(1).default(0),
+    })
+    .optional(),
   advancingDamageTaken: z
     .object({
       multiplier: z.number().min(1),
@@ -1118,6 +1135,16 @@ export const DetectionRulesSchema = z
     eyeHeightM: z.number().min(0),
     /** 動いている(経路を持つ)目標の見つかりやすさの倍率(探知距離に掛ける)。止まって待つ側が先に見つける */
     movingSignatureMultiplier: z.number().positive().default(1),
+    /**
+     * 暗視・熱線映像の照準器(冷戦。docs/research/cold-war.md の3.2):編制表の要素の sight を持つ部隊が見る探知距離。
+     * visibility:夜・霧・雨で落ちた視界の倍率をこの値まで戻す(下限)。obscurants:煙幕を通す見通しの下限。rangeM:この距離で打ち切る(能動式の赤外線は照らせる距離まで)
+     */
+    sights: z
+      .record(
+        z.string(),
+        z.object({ visibility: z.number().positive(), obscurants: z.number().min(0).max(1).default(0), rangeM: z.number().positive().optional() }),
+      )
+      .optional(),
   })
   .refine((d) => d.fullyIdentifiedRatio <= d.typeIdentifiedRatio, {
     message: "fullyIdentifiedRatio は typeIdentifiedRatio 以下にしてください",

@@ -62,6 +62,12 @@ export const WeaponSchema = z
      */
     torpedo: z.boolean().optional(),
     /**
+     * 誘導弾(対戦車誘導弾など。冷戦、docs/research/cold-war.md の3.1)。ルールパックの combat.guided があるときだけ効く。
+     * guidance:誘導の方式(mclos=手動指令、saclos=半自動指令。ルールパックの guided.guidance の名前)、minRangeM:これより近いと撃てない(誘導の効く前)、
+     * speedMps:平均の速さ(飛ぶ時間 = 距離 ÷ これ)。距離による当たりの落ち方は帯の power で書く(遠くでもあまり落ちない)。撃てるのは止まっているときだけ
+     */
+    guided: z.object({ guidance: z.string().min(1), minRangeM: z.number().min(0).default(0), speedMps: z.number().positive() }).optional(),
+    /**
      * 艦砲の砲戦(1隻ずつの艦どうし。ルールパックの naval.gunnery があるときだけ使う)。rofPerMin:1門の1分あたりの発射の数(斉射の間隔からの実際の数)、
      * shellKg:徹甲弾の重さ、beltPenetration・deckPenetration:距離(m)ごとの舷側(垂直)・甲板(水平)の装甲を抜ける厚さ(mm。間は直線で補う)
      */
@@ -175,6 +181,10 @@ export const EquipmentSchema = z.object({
   hitPoints: z.number().min(0).default(0),
   armored: z.boolean().default(false),
   armorMm: ArmorMmSchema.optional(),
+  /** 砲の安定装置(0〜1。省略は0):動きながらの射撃の火力の落ち方を、この割合だけ打ち消す(冷戦の主力戦車。docs/research/cold-war.md の3.2) */
+  stabilized: z.number().min(0).max(1).optional(),
+  /** 暗視・熱線映像の照準器(ルールパックの detection.sights の名前。thermal=熱線映像、activeIr=能動式の赤外線。省略はなし) */
+  sight: z.string().min(1).optional(),
   /** 諸元(表示用。重量 t・速度 km/h・口径 mm など、自由な名前と値) */
   specs: z.record(z.string(), z.union([z.string(), z.number()])).default({}),
   description: z.string().optional(),
@@ -231,6 +241,7 @@ export function weaponBandAt(w: Weapon, d: number): Weapon["bands"][number] | un
 }
 
 export function weaponPowerAt(w: Weapon, d: number): number {
+  if (w.guided && d < w.guided.minRangeM) return 0;
   for (const b of w.bands) if (d <= b.maxRangeM) return b.power;
   return 0;
 }

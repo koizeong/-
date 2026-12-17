@@ -4,7 +4,7 @@ import { isAirborne, isAirGroup } from "./air-groups.js";
 import { isNaval, isShip } from "./naval.js";
 import { subSignature, submerged } from "./sea/submarine.js";
 import { trainingOf } from "./training.js";
-import { armorNow } from "./armor.js";
+import { armorNow, elementWeight } from "./armor.js";
 import { unitClosestPoints } from "./frontage.js";
 import { distance } from "./geometry.js";
 import type { SimContext } from "./context.js";
@@ -39,12 +39,16 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
   // 燃えている艦(火災が3割を超える)も、暗い海で遠くから見える
   const flash = rules.naval?.flashRangeM !== undefined && (target.revealed || target.illuminated || (target.hull?.fire ?? 0) >= 0.3) && isNaval(observer, ctx) && isNaval(target, ctx) ? rules.naval.flashRangeM : 0;
   // 煙幕・スコールを通す見通し(空から見る・空を見るときは効かない)
-  const obscured = ctx.obscurants?.length && !obsAir && !ctx.toes.toes[target.toe]?.air ? throughObscurants(observer.pos, target.pos, ctx.obscurants) : 1;
-  return obscured * Math.max(
+  // 暗視・熱線映像の照準器:夜・霧・雨で落ちた視界と、煙幕を通す見通しを、照準器の下限まで戻す(rangeM で打ち切る)
+  const sight = sightOf(observer, ctx);
+  const obscured0 = ctx.obscurants?.length && !obsAir && !ctx.toes.toes[target.toe]?.air ? throughObscurants(observer.pos, target.pos, ctx.obscurants) : 1;
+  const obscured = sight ? Math.max(obscured0, sight.obscurants) : obscured0;
+  const vis = fogLevel(ctx).detectionRangeMultiplier * ctx.visibilityMultiplier;
+  const seeing = sight && sight.visibility > vis ? sight.visibility : vis;
+  const range = obscured * Math.max(
     flash,
     base *
-    fogLevel(ctx).detectionRangeMultiplier *
-    ctx.visibilityMultiplier *
+    seeing *
     obsTerrain.observerVisionMultiplier *
     obsStance.visionMultiplier *
     obsBranch.visionMultiplier *
@@ -61,6 +65,28 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
     // 黒色火薬の硝煙(見る側・見られる側の煙の多いほう)
     smokeVisionMultiplier(observer, target, ctx),
   );
+  // 照準器で戻した分は rangeM まで(能動式の赤外線は照らせる距離まで)。ふつうの目で見える距離は打ち切らない
+  if (sight?.rangeM !== undefined && seeing > vis) {
+    const plain = (range / seeing) * vis;
+    return Math.max(plain, Math.min(range, sight.rangeM));
+  }
+  return range;
+}
+
+/** 部隊の暗視・熱線映像の照準器(ルールパックの detection.sights。編制表の要素の sight のうち、いちばん視界を戻すもの。生きている要素だけ) */
+export function sightOf(u: Unit, ctx: SimContext): { visibility: number; obscurants: number; rangeM?: number | undefined } | undefined {
+  const sights = ctx.rules.detection.sights;
+  if (!sights) return undefined;
+  const toe = ctx.toes.toes[u.toe];
+  if (!toe) return undefined;
+  const w = elementWeight(u, ctx);
+  let best: { visibility: number; obscurants: number; rangeM?: number | undefined } | undefined;
+  for (const e of toe.elements) {
+    if (!e.sight || (w && w(e) <= 0)) continue;
+    const s = sights[e.sight];
+    if (s && (!best || s.visibility > best.visibility)) best = s;
+  }
+  return best;
 }
 
 /**

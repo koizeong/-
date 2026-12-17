@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""
+冷戦(1960〜1990年)の時代ルールを作る(ユーザー判断 2026-12:架空の米ソ大戦の作戦。docs/research/cold-war.md)。
+
+    python3 tools/rulepacks/build_cold_war_rulepack.py
+
+出力: data/rulepacks/cold-war.json
+
+WWI〜朝鮮戦争のルールパック(data/rulepacks/ww1-korea.json)を元に、冷戦で足すものだけを書き足す。
+1962年と1980年の違いはここでは分けず、装備品のデータ(誘導弾の有無・砲の安定装置・熱線映像)で出す。
+核兵器は使わない(通常戦力だけ)。数値はすべて仮置き TODO(要裏取り)。
+"""
+
+import copy
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = json.loads((ROOT / "data/rulepacks/ww1-korea.json").read_text())
+
+rp = copy.deepcopy(BASE)
+rp["id"] = "cold-war"
+rp["name"] = "冷戦(1960〜1990年)"
+rp["notes"] = (
+    "冷戦の時代ルール(ユーザー判断 2026-12。tools/rulepacks/build_cold_war_rulepack.py)。WWI〜朝鮮戦争のルールパックを元に、"
+    "誘導弾の当たり(combat.guided)と暗視・熱線映像の照準器(detection.sights)を足した。砲の安定装置は装備品の stabilized で効く。"
+    "根拠と残りの裏取りは docs/research/cold-war.md。数値はすべて仮置き"
+)
+rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像。ヘリコプター・地対空誘導弾・作戦はこれから)。数値はすべて仮置きです"
+
+# ---------------------------------------------------------------- 誘導弾(docs/research/cold-war.md の 2.1・3.1)
+# 手動指令(MCLOS。AT-3 サガー):射手が飛ぶ間ずっと操縦桿で誘導する。当たりは練度で大きく変わる
+#   (手動指令の型は約25%・半自動の型は60%余り=weaponsystems.net、米の試験で 2,500m で撃破の見込み 0.67=捕獲した弾、
+#    並の兵が最大射程で撃つと25%未満=DIA の評価の要約)。標準の射手を 0.8、未熟を 0.4、古参を 1.0 とした(帯の power は古参の当たりで書く)。
+#   動く目標:3,000m まで25秒飛ぶ間、射手が目標を追い続ける。1秒に2%ずつ外れる(25秒で半分)=仮置き
+# 半自動指令(SACLOS。TOW・AT-4・AT-5):射手は照準を目標に置き続けるだけ。練度の差は小さく、動く目標にも強い
+#   (TOW は 3,750m まで約13秒。1秒に0.5%=13秒で約6%)=仮置き
+# 射手が制圧されると照準を保てない(制圧1で8割外れる)=仮置き
+rp["combat"]["guided"] = {
+    "guidance": {
+        "mclos": {"trainingMultiplier": {"green": 0.4, "regular": 0.8, "veteran": 1.0, "elite": 1.1}, "movingTargetMissPerSec": 0.02},
+        "saclos": {"trainingMultiplier": {"green": 0.85, "regular": 1.0, "veteran": 1.05, "elite": 1.1}, "movingTargetMissPerSec": 0.005},
+    },
+    "suppressionMiss": 0.8,
+}
+
+# ---------------------------------------------------------------- 暗視・熱線映像(docs/research/cold-war.md の 2.2・3.2)
+# 熱線映像(M60A3 TTS は1979年から欧州へ、M1 も):夜・霧・煙を通して、昼の視界の8割まで見える。煙幕を通す見通しは7割=仮置き
+# 能動式の赤外線(T-55・T-62・T-72 の赤外線の投光器と暗視の照準器):夜の視界を6割まで戻すが、照らせる約800m までで打ち切る。
+#   投光器は相手の赤外線の暗視に見えるが、それは表さない。煙幕は通さない=仮置き
+# 夜の視界の倍率(ww1-korea の night.visibilityMultiplier)は 0.25 のまま
+rp["detection"]["sights"] = {
+    "thermal": {"visibility": 0.8, "obscurants": 0.7},
+    "activeIr": {"visibility": 0.6, "obscurants": 0, "rangeM": 800},
+}
+
+out = ROOT / "data/rulepacks/cold-war.json"
+out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
+print(f"wrote {out.relative_to(ROOT)}")

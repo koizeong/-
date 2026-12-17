@@ -46,6 +46,10 @@ export const ToeElementSchema = z.object({
    * (砲塔の背後は砲塔の側面と同じ)。書かなければ車体だけ(固定戦闘室の駆逐戦車など)
    */
   armorMm: ArmorMmSchema.optional(),
+  /** 砲の安定装置(0〜1。省略は0):動きながらの射撃の火力の落ち方を、この割合だけ打ち消す(冷戦。装備品で書いた要素は装備品から出す) */
+  stabilized: z.number().min(0).max(1).optional(),
+  /** 暗視・熱線映像の照準器(ルールパックの detection.sights の名前。装備品で書いた要素は装備品から出す) */
+  sight: z.string().min(1).optional(),
   /**
    * 人員と装備品(実数の定数。1要素あたり)。書くと、撃つ武器・耐久・装甲は装備品の一覧(武器パックの equipment)から出す
    * (resolveElement)。weapons に書いた武器は装備品の武器に足す。hitPoints・armored・armorMm を書けば、それが勝つ
@@ -298,6 +302,8 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
   const categories: Record<string, number> = {};
   let vehicleHp = 0;
   const armoredItems: { armorMm?: ToeElement["armorMm"] }[] = [];
+  const stab = { sum: 0, n: 0 };
+  let sight: string | undefined;
   for (const ref of e.equipment ?? []) {
     const item = catalog.items[ref.item];
     if (!item) {
@@ -308,6 +314,11 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
     categories[item.category] = (categories[item.category] ?? 0) + ref.count;
     vehicleHp += item.hitPoints * ref.count;
     if (item.armored) armoredItems.push(item);
+    if (item.stabilized !== undefined && item.weapons.length) {
+      stab.sum += item.stabilized * ref.count;
+    }
+    if (item.weapons.length && item.category !== "truck" && item.category !== "prime_mover") stab.n += ref.count;
+    if (item.sight && !sight) sight = item.sight;
   }
   for (const w of e.weapons) weapons.set(w.weapon, (weapons.get(w.weapon) ?? 0) + w.count);
   const hitPoints = e.hitPoints ?? (e.personnel ?? 0) * catalog.personnelHitPoints + vehicleHp;
@@ -335,6 +346,8 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
     ...(armored ? { armored } : {}),
     ...(armorMm ? { armorMm } : {}),
     ...(Object.keys(categories).length ? { categories } : {}),
+    ...(e.stabilized === undefined && stab.sum > 0 ? { stabilized: stab.sum / Math.max(1, stab.n) } : {}),
+    ...(e.sight === undefined && sight ? { sight } : {}),
   };
 }
 
@@ -466,6 +479,8 @@ export function toeFire(
   armor?: { plates: readonly ArmorPlate[]; face: ArmorFace; rules: PenetrationRules },
   /** 使わない武器(艦艇でない目標への魚雷・撃ち尽くした魚雷など) */
   skip?: (w: Weapon) => boolean,
+  /** 武器ごとの火力の倍率(誘導弾の当たり。省略は1) */
+  weaponWeight?: (w: Weapon) => number,
 ): { firepower: number; suppression: number; pierce: number; arcing: number; density: number; depth: number; morale: number; volley: number } {
   let total = 0;
   let morale = 0;
@@ -482,7 +497,7 @@ export function toeFire(
       const w = weapons.weapons[ref.weapon]!;
       if (w.indirect !== indirect) continue;
       if (skip?.(w)) continue;
-      const power = weaponPowerAt(w, d);
+      const power = weaponPowerAt(w, d) * (weaponWeight ? weaponWeight(w) : 1);
       if (power === 0) continue;
       const pen = armor ? weaponPenetrationAt(w, d) : undefined;
       const effect = pen === undefined ? weaponEffectAgainst(w, armorRatio) : weaponEffectAgainst(w, armorRatio, platesPenetrationFactor(pen, armor!.plates, armor!.face, armor!.rules));

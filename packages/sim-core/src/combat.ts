@@ -4,7 +4,7 @@ import { crowdingFirepower, crowdingIndirectDamageTaken } from "./crowding.js";
 import { antiAirGroundFireMultiplier } from "./antiair.js";
 import { isAirGroup } from "./air-groups.js";
 import type { Weapon } from "./weapon.js";
-import type { Toe } from "./toe.js";
+import type { Toe, ToeElement } from "./toe.js";
 import { canEngage } from "./identify.js";
 import { addShipDamage, gunneryShares, gunsLeftMultiplier, powerOut, shipGunnery, usesGunnery, type GunneryResult } from "./gunnery.js";
 import { hasTorpedoes, isNaval, isShip, navalFireMultipliers, shipFireToe } from "./naval.js";
@@ -14,7 +14,7 @@ import { fireLaneOpen, laneBlockers } from "./line-of-fire.js";
 import { moraleCeiling } from "./morale.js";
 import { controlledFire, disorderDamageTakenMultiplier, disorderFirepowerMultiplier, disorderOf, openFireRangeM, supported, volleyMultiplier, type VolleyState } from "./linear.js";
 import type { SimContext } from "./context.js";
-import { trainingOf } from "./training.js";
+import { trainingLevelId, trainingOf } from "./training.js";
 import { fatigueFirepowerMultiplier } from "./fatigue.js";
 import { detectionLevel } from "./detection.js";
 import { armoredAspect, attackAspect, type Aspect } from "./facing.js";
@@ -329,12 +329,14 @@ export function computeFire(
     if (holdBeyond !== undefined && !a.revealed && !targets.some((t) => unitDistance(a, t, ctx) <= holdBeyond)) continue;
 
     const aToeBase = ctx.toes.toes[a.toe]!;
-    const weight = elementWeight(a, ctx);
+    // 動きながらの射撃:要素ごとに、砲の安定装置(stabilized)の割合だけ落ち方を打ち消す
+    const aMoved = movedThisStep.has(a.id);
+    const baseWeight = elementWeight(a, ctx);
+    const weight = aMoved ? (e: ToeElement) => (baseWeight ? baseWeight(e) : 1) * (c.combatMoveFirepowerMultiplier + (1 - c.combatMoveFirepowerMultiplier) * (e.stabilized ?? 0)) : baseWeight;
     const shares = targetShares(a, targets, ctx);
-    const moving = movedThisStep.has(a.id) ? c.combatMoveFirepowerMultiplier : 1;
     const bonus = firepowerBonus(a);
     const aFactors = factorProduct(firepowerFactors(a, ctx));
-    const attackerFactor = a.strength * aFactors * moving * bonus * gunsLeftMultiplier(a);
+    const attackerFactor = a.strength * aFactors * bonus * gunsLeftMultiplier(a);
     // 艦砲は砲ごとに目標を選ぶ(主砲は大きな艦へ)
     const gShares = isShip(a, ctx) ? gunneryShares(a, aToeBase, targets, shares, ctx, (t) => unitDistance(a, t, ctx)) : undefined;
     // 砲戦の射撃の修正:いちばん多くの砲を向ける目標(いちばん重い弾の砲の目標)を撃ち続けた時間
@@ -367,7 +369,7 @@ export function computeFire(
       // 走る魚雷(1隻ずつの艦の発射管で torpedoRun のあるもの)は、ここでは撃たない(torpedo.ts)
       // 斉射の武器(マスケット)は、練度ごとの撃ち始める距離までは撃たずに待つ
       const holdVolley = w0 && d > openFire;
-      const skip = (w: Weapon) => (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley);
+      const skip = (w: Weapon) => (aMoved && !!w.guided && !!c.guided) || (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley);
       // 全周防御はどの方向から撃たれても正面と同じ。艦艇は撃たれた方位(艦首=正面・舷側=側面・艦尾=背面の装甲)
       const seen = naval.takenArc
         ? naval.takenArc === "bow" ? "front" : naval.takenArc === "beam" ? "flank" : "rear"
@@ -377,7 +379,9 @@ export function computeFire(
       const plates = c.penetration ? toeArmorPlates(tToe) : null;
       const usePen = !!plates && toeHasPenetration(aToe, ctx.weapons);
       const face = usePen ? { plates: plates!, face: aspect === "front" ? ("front" as const) : aspect === "flank" ? ("side" as const) : ("rear" as const), rules: c.penetration! } : undefined;
-      const fire = toeFire(aToe, ctx.weapons, d, armor, false, weight, face, skip);
+      // 誘導弾:練度・射手の制圧・動く目標(飛ぶ時間のあいだ追い続ける)で当たりが落ちる
+      const gw = c.guided ? (w: Weapon) => guidedHitMultiplier(w, a, target, d, movedThisStep.has(target.id) || target.route.length > 0, ctx) : undefined;
+      const fire = toeFire(aToe, ctx.weapons, d, armor, false, weight, face, skip, gw);
       const counter = counterattackMultiplier(a, target, ctx, "firepower", movedThisTurn.has(a.id), movedThisTurn.has(target.id));
       // 先手:撃たれた側が、撃った側をまだ見つけていない(撃ち返せない・身構えていない)
       // 1隻ずつの艦には陸の先手をかけない(先に見つけて先に撃てることが、そのまま先手になる)
@@ -416,8 +420,8 @@ export function computeFire(
 
       const dug = c.entrenchmentDamageTaken[target.entrenchment - rules.entrenchment.minLevel]!;
       // 撃たれた面:損害のうち装甲の部分に当たる割合で、装甲と非装甲の倍率を按分する(戦車は正面が硬く側面が脆い)
-      const soft0 = toeFire(aToe, ctx.weapons, d, 0, false, weight, undefined, skip).firepower;
-      const armored1 = toeFire(aToe, ctx.weapons, d, 1, false, weight, face, skip).firepower;
+      const soft0 = toeFire(aToe, ctx.weapons, d, 0, false, weight, undefined, skip, gw).firepower;
+      const armored1 = toeFire(aToe, ctx.weapons, d, 1, false, weight, face, skip, gw).firepower;
       const baseFrac = armoredDamageFraction(target, ctx, soft0, armored1) ?? (armored1 * armor + soft0 * (1 - armor) > 0 ? (armored1 * armor) / (armored1 * armor + soft0 * (1 - armor)) : armor);
       // 艦艇は陸の向きの倍率の代わりに、陣形の撃たれる方位の倍率を使う
       const faced = naval.takenArc
@@ -425,7 +429,7 @@ export function computeFire(
         : armoredAspect(aspect, usePen ? penetrationFacing(rules.facing, c.penetration!.facingBlend ?? 0) : rules.facing, baseFrac);
       // 画面に出す:装甲を抜けるか(装甲の部分への効き目が、貫通を考えないときの何倍か)
       const penK = usePen ? (() => {
-        const plain = toeFire(aToe, ctx.weapons, d, 1, false, weight, undefined, skip).firepower;
+        const plain = toeFire(aToe, ctx.weapons, d, 1, false, weight, undefined, skip, gw).firepower;
         return plain > 0 ? armored1 / plain : 1;
       })() : 1;
       // 護衛:歩兵と同じ部隊にいる装甲の要素は、近い距離(肉薄攻撃の届く距離)で受ける損害が減る(歩兵が肉薄兵を寄せ付けない)
@@ -492,7 +496,11 @@ export function computeFire(
       push(situational, "counter", "後手からの一撃", counter);
       push(situational, "opening", "伏撃の初撃", bonus);
       push(situational, "surprise", "先手(見えない敵から)", surpriseK);
-      push(situational, "moving", "戦闘移動中の射撃", moving);
+      if (aMoved) {
+        // 戦闘移動中の射撃(安定装置の分と、撃てない誘導弾の分を含めた、止まって撃つときとの比)
+        const still = toeFire(aToe, ctx.weapons, d, armor, false, baseWeight, face, (w) => (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley), gw).firepower;
+        push(situational, "moving", "戦闘移動中の射撃", still > 0 ? fire.firepower / still : 1);
+      }
       push(situational, "advancing", "立って前進している(機関銃の掃射)", advancingK);
       push(situational, "firstVolley", vState.loaded ? "最初の斉射(装填して待った)" : "撃ち合いの斉射(操典の練度・銃身の汚れ・天候)", firstVolley);
       push(situational, "lane", "射線が一部ふさがれている", lane);
@@ -626,4 +634,19 @@ export function applyFire(units: Map<string, Unit>, results: readonly FireResult
 
 function clamp01(v: number): number {
   return Math.min(1, Math.max(0, v));
+}
+
+/**
+ * 誘導弾の当たりの倍率(ルールパックの combat.guided。docs/research/cold-war.md の3.1)。誘導弾でない武器は1。
+ * 練度(手動指令は大きく変わる)× 射手の制圧(照準を保てない)× 動く目標(飛ぶ時間 = 距離 ÷ 速さ のあいだ追い続ける)
+ */
+export function guidedHitMultiplier(w: Weapon, shooter: Unit, target: Unit, d: number, targetMoving: boolean, ctx: SimContext): number {
+  const g = ctx.rules.combat.guided;
+  if (!g || !w.guided) return 1;
+  const kind = g.guidance[w.guided.guidance];
+  const train = kind?.trainingMultiplier[trainingLevelId(shooter, ctx.rules)] ?? 1;
+  const supp = Math.max(0, 1 - shooter.suppression * g.suppressionMiss);
+  const flightSec = d / w.guided.speedMps;
+  const moving = targetMoving ? Math.max(0, 1 - (kind?.movingTargetMissPerSec ?? 0) * flightSec) : 1;
+  return train * supp * moving;
 }
