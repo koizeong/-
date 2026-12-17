@@ -656,7 +656,7 @@ export const CombatRulesSchema = z.object({
       assaultStances: z.array(z.string()).default([]),
       /**
        * 伏撃班(ユーザー判断 2026-12、docs/research/ambush.md の7):司令部コマンドで、陸の部隊から戦力の share を分けて、rangeM の内の
-       * 隠れられる地形(伏撃の姿勢で見つかる距離が撃ち始める距離より短い所)に出す。指揮ポイントを1つ使い、1部隊に1つまで。
+       * 隠れられる地形(伏撃の姿勢で見つかる距離が撃ち始める距離より短い所)に出す。支援ポイントを1つ使い、1部隊に1つまで。
        * 着くと伏撃の姿勢で待ち、撃ち合いを始めて returnAfterMinutes 経つか、親が leashM より離れる・潰走すると親に戻る(戦力を足し戻す)
        */
       team: z

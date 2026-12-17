@@ -166,8 +166,11 @@
       }
     },
     "commandPoints": {
-      "us": 6,
-      "jp": 3
+      "us": 1,
+      "jp": 1
+    },
+    "supportPointsStart": {
+      "us": 6
     },
     "weather": {
       "initial": "clear",

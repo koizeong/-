@@ -277,8 +277,8 @@
       }
     },
     "commandPoints": {
-      "fr": 7,
-      "co": 5
+      "fr": 1,
+      "co": 1
     },
     "weather": {
       "initial": "fog",

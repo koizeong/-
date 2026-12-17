@@ -37,6 +37,8 @@ export function applyAirOpsCommands(
   state: Pick<GameState, "units"> & Partial<Pick<GameState, "weather">>,
   now: Now,
   ctx: SimContext,
+  /** 支援ポイントを使う(support.ts。航空の要請は1つ使う) */
+  spend: (side: string, cost?: number) => boolean = () => true,
 ): { rejected: RejectedHqCommand[]; requests: AirRequestEvent[] } {
   const rejected: RejectedHqCommand[] = [];
   const requests: AirRequestEvent[] = [];
@@ -61,6 +63,10 @@ export function applyAirOpsCommands(
     }
     if (st.requestsLeft !== undefined && st.requestsLeft <= 0) {
       rejected.push({ command: c, reason: "今日の要請の枠を使い切りました" });
+      continue;
+    }
+    if (!spend(c.side, 1)) {
+      rejected.push({ command: c, reason: "支援ポイントが足りません" });
       continue;
     }
     // 空輸は落とした地点のまわりの自陣営の部隊みなに届く(受け取る部隊は選ばない。ユーザー判断)

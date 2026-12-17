@@ -224,8 +224,8 @@
       }
     },
     "commandPoints": {
-      "uk": 4,
-      "jp": 3
+      "uk": 1,
+      "jp": 1
     },
     "weather": {
       "initial": "overcast",

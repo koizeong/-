@@ -31,6 +31,8 @@ import {
   type Vec2,
   stanceRequirementError,
   ambushCoverAt,
+  supportAvailableForView,
+  supportCost,
 } from "@brigade/sim-core";
 import { ambushTeamCommands } from "./ambush-team.js";
 import { ASSAULT_STANCE, assaultRole, assumedGarrison, DANGER_CLOSE_MARGIN_M, planAssault, type AssaultPlan, type AssaultRole } from "./assault.js";
@@ -275,16 +277,25 @@ function decideAll(fullView: SideView, baseCtx: SimContext, baseConfig: AiConfig
   const landRaw = decideLand({ ...fullView, own: fullView.own.filter((u) => !isNavalUnit(u, ctx) && !isAirUnit(u, ctx)) }, ctx, config, seed);
   const land = seaEscape?.hq.length ? { ...landRaw, hqCommands: [...seaEscape.hq, ...landRaw.hqCommands] } : landRaw;
   // 入れない地形(海など)を目的地にした陸の命令は出さない(島の守備隊が海へ下がろうとするなど)
-  const cpLeft = ctx.scenario.commandPoints[fullView.side];
   const reachable = land.orders.filter((o) => reachableDestination(o, fullView, ctx));
   // 行き先で味方と重なりすぎる命令は、横へずらす(密集。spacing.ts)
-  const d = { ...land, orders: config.spacing === false ? reachable : spreadDestinations(reachable, fullView, ctx, cpLeft === undefined ? Infinity : cpLeft - reachable.length - land.hqCommands.length) };
+  const orders = config.spacing === false ? reachable : spreadDestinations(reachable, fullView, ctx, Infinity);
+  // 部隊への命令は支援ポイントを使わない。司令部コマンド・航空の要請だけを、並べた順に使える分まで(support.ts)
+  const hqCommands = fitSupport(land.hqCommands, supportAvailableForView(fullView, ctx));
   const withSea = seaOrders.length ? { seaOrders } : {};
-  if (sea.length === 0) return { ...d, ...withSea };
-  // 指揮ポイントは陸の命令を先に(海戦のシナリオは指揮ポイントを決めないのがふつう)
-  const left = ctx.scenario.commandPoints[fullView.side];
-  const room = left === undefined ? sea.length : Math.max(0, left - d.orders.length - d.hqCommands.length);
-  return { orders: [...d.orders, ...sea.slice(0, room)], hqCommands: d.hqCommands, ...withSea };
+  return { orders: [...orders, ...sea], hqCommands, ...withSea };
+}
+
+/** 支援ポイントに収まる司令部コマンド(使わないものはいつも出す。並べた順に、使える分まで) */
+export function fitSupport(hq: readonly HqCommand[], points: number | undefined): HqCommand[] {
+  if (points === undefined) return [...hq];
+  let left = points;
+  return hq.filter((c) => {
+    const cost = supportCost(c);
+    if (cost > left) return false;
+    left -= cost;
+    return true;
+  });
 }
 
 function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: number): AiDecision {
@@ -378,11 +389,10 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
   // 候補のない部隊(pool に残らない)は命令を出さない
 
   // 次のターンが夜なら、砲撃も航空も要請しない(夜は使えない)。
-  // 種類ごとの並び(砲撃・航空・艦砲・斥候)を、1つずつ交互に並べる(指揮ポイントが足りないときに、1種類だけが残らないように)。
+  // 種類ごとの並び(砲撃・航空・艦砲・斥候)を、1つずつ交互に並べる(支援ポイントが足りないときに、1種類だけが残らないように)。
   // 総攻撃の準備砲撃は砲撃の並びの先頭にあるので、最初に残る
   const night = isNightTurn(ctx.scenario, view.turn + 1);
-  // 航空司令部への要請・前線の印(指揮ポイントは使わない別枠なので、指揮ポイントで削る並びには入れない)
-  // 工兵の作業も指揮ポイントを使わないので、同じ別枠に入れる
+  // 航空司令部への要請(支援ポイントを使う)と工兵の作業(使わない)。司令部コマンドと交互に並べる(withAirOps)
   const airOps = [...airOpsCommands(view, a, ctx, plan), ...eng.hq];
   const hq = interleave([
     // 弾着観測のある時代は、砲撃は要請したターンのうちに着弾する(このターンが夜でなければ撃てる)
@@ -414,21 +424,26 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
       if (i >= 0) planned.splice(i, 1);
       planned.push({ order: o, priority: ESCAPE_PRIORITY });
     }
-    return withAirOps(fitEscape(planned, [...escape.hq, ...hq], escape.hq.length, ctx.scenario.commandPoints[view.side]), airOps);
+    return withAirOps({ orders: planned.map((p) => p.order), hqCommands: [...escape.hq, ...hq] }, airOps);
   }
-  return withAirOps(fitToCommandPoints(planned, hq, ctx.scenario.commandPoints[view.side]), airOps);
+  return withAirOps({ orders: sortPlanned(planned), hqCommands: hq }, airOps);
 }
 
-/** 撤退の司令部コマンドを先に指揮ポイントへ収め(撤退は部隊を残す最後の機会)、残りをふだんどおりに配る */
+/** 航空の要請を司令部コマンドと交互に並べる(支援ポイントが砲撃だけで埋まって航空が出せなくならないように) */
 function withAirOps(d: AiDecision, airOps: HqCommand[]): AiDecision {
-  return airOps.length ? { ...d, hqCommands: [...d.hqCommands, ...airOps] } : d;
+  return airOps.length ? { ...d, hqCommands: interleave([d.hqCommands, airOps]) } : d;
 }
 
-function fitEscape(planned: { order: UnitOrder; priority: number }[], hq: HqCommand[], retreats: number, points: number | undefined): AiDecision {
-  if (points === undefined) return { orders: planned.map((p) => p.order), hqCommands: hq };
-  const keep = Math.min(retreats, points);
-  const rest = fitToCommandPoints(planned, hq.slice(retreats), points - keep);
-  return { orders: rest.orders, hqCommands: [...hq.slice(0, keep), ...rest.hqCommands] };
+/** 並びを1つずつ交互に合わせる([[a1,a2],[b1]] → [a1,b1,a2]) */
+function interleave<T>(lists: T[][]): T[] {
+  const out: T[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]!);
+  return out;
+}
+
+/** 命令を優先度の順に(支援ポイントの前の割り振りと同じ並び) */
+function sortPlanned(planned: { order: UnitOrder; priority: number }[]): UnitOrder[] {
+  return [...planned].sort((x, y) => y.priority - x.priority || (x.order.unitId < y.order.unitId ? -1 : 1)).map((p) => p.order);
 }
 
 /**
@@ -658,32 +673,6 @@ function airCommands(view: SideView, a: Assessment, ctx: SimContext): HqCommand[
 function priorityOf(o: UnitOrder, action: Action): number {
   if (action.kind === "withdraw") return 1000 + action.score;
   return o.waypoints !== undefined ? 10 + action.score : action.score * 0.5;
-}
-
-/**
- * 指揮ポイントの上限に収める。砲撃要請にはポイントの1/4(最低1)までを回し、
- * 残りを優先度の高い命令から使う。余れば砲撃要請に回す。
- */
-/** 並びを1つずつ交互に合わせる([[a1,a2],[b1]] → [a1,b1,a2]) */
-function interleave<T>(lists: T[][]): T[] {
-  const out: T[] = [];
-  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]!);
-  return out;
-}
-
-function fitToCommandPoints(
-  planned: { order: UnitOrder; priority: number }[],
-  hq: HqCommand[],
-  points: number | undefined,
-): AiDecision {
-  if (points === undefined) return { orders: planned.map((p) => p.order), hqCommands: hq };
-  // 司令部コマンドには指揮ポイントの3分の1(最低1)を取っておく(砲撃だけで埋まって航空が出せなくならないように、種類は交互に並べてある)
-  const hqReserve = Math.min(hq.length, Math.max(1, Math.floor(points / 3)));
-  const orders = [...planned]
-    .sort((x, y) => y.priority - x.priority || (x.order.unitId < y.order.unitId ? -1 : 1))
-    .slice(0, Math.max(0, points - hqReserve))
-    .map((p) => p.order);
-  return { orders, hqCommands: hq.slice(0, Math.max(0, points - orders.length)) };
 }
 
 function isArtillery(u: OwnUnitView, ctx: SimContext): boolean {

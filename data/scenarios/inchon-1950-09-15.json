@@ -372,8 +372,8 @@
       }
     },
     "commandPoints": {
-      "us": 7,
-      "nk": 5
+      "us": 2,
+      "nk": 1
     },
     "weather": {
       "initial": "clear",
@@ -517,7 +517,10 @@
         ],
         "notes": "飛行隊は検索の要約で確かめた。機数・距離は TODO(要裏取り)。docs/research/inchon-1950-09.md"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 6
+    }
   },
   "units": [
     {

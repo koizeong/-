@@ -120,7 +120,8 @@ scenario = L(
                             ]
                         ),
                     ),
-                    ("commandPoints", L([("uk", 4), ("de", 3)])),
+                    # 支援ポイント(1ターンの分。砲撃・艦砲などの手段の数の半分、最低1。命令は使わない。docs/research/support-points.md)
+                    ("commandPoints", L([("uk", 1), ("de", 1)])),
                     ("weather", L([("initial", "overcast"), ("changeChancePerHour", 0.05), ("minHoursBetweenChanges", 3), ("improveChance", 0.5), ("allowed", ["clear", "overcast"])])),
                     ("reinforcements", reinforcements),
                 ]

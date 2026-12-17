@@ -6,7 +6,7 @@ import type { AttachmentInfo, ScenarioInfo } from "@brigade/protocol";
 import { OrgModal } from "./Catalog.js";
 import { SquadronControls, stopReasonText } from "./Squadron.js";
 import { AirGroupControls, ShipStatus } from "./FleetList.js";
-import { commandName, commandPointsOf, controls, isAmbushTeam, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, hasContent, REPLAY_SPEEDS, type Game } from "./game.js";
+import { commandName, controls, isAmbushTeam, formationUnits, intendedMode, isAir, isShip, squadronFlagshipOf, squadronIdOf, squadronMates, hasContent, REPLAY_SPEEDS, type Game } from "./game.js";
 import { SettingsModal } from "./Settings.js";
 import { getPref } from "./prefs.js";
 import { clockOf } from "./geo.js";
@@ -240,11 +240,11 @@ function confirmEndTurn(game: Game): boolean {
 }
 
 export function TopBar({ game }: { game: Game }) {
-  const { s, commandPointsUsed } = game;
+  const { s, supportUsed, supportLeft } = game;
   const [settingsOpen, setSettingsOpen] = useState(false);
   const info = s.info!;
   const view = s.view!;
-  const cp = info.commandPoints;
+  const income = info.commandPoints;
   const night = view.phase === "night";
   return (
     <header className="topbar">
@@ -270,8 +270,17 @@ export function TopBar({ game }: { game: Game }) {
         </span>
       )}
       <span title="情報の霧の濃さ。濃いほど敵を見つけにくく、見つけた敵の大きさの見積もりも外れやすい">情報の霧:{info.fogDensityName}</span>
-      <span className={cp !== null && commandPointsUsed > cp ? "over" : ""} data-testid="command-points">
-        指揮ポイント {commandPointsUsed} / {cp ?? "∞"}
+      <span
+        className={supportLeft !== null && supportUsed > supportLeft ? "over" : ""}
+        data-testid="command-points"
+        title={
+          income === null
+            ? "支援ポイント:この陣営は無制限です。部隊への命令はいつでも出せます。"
+            : `支援ポイント:砲撃・航空の要請・近接航空支援・艦砲射撃・空挺降下・伏撃班・橋の爆破と修理に1つずつ使います。部隊への命令・斥候・撤退・工兵の作業には使いません。1ターンに ${income} ずつ増え、使わなかった分は上限なく次のターンへ持ち越します。`
+        }
+      >
+        支援ポイント {supportUsed} / {supportLeft ?? "∞"}
+        {income !== null && <span className="muted">(+{income}/ターン)</span>}
       </span>
       {(info.air.fighters || info.air.strike) && (
         <span title="空域ごとの制空権の平均(空域ごとの値は地図に出ます)。制空任務を出した空域だけ動きます。低い空域ほど空襲・空輸・近接航空支援が迎撃されやすく、効果も落ちます。">
@@ -371,7 +380,7 @@ export function UnitList({ game }: { game: Game }) {
                 key={id}
                 className={s.groupFormation === id ? "sel" : ""}
                 style={{ paddingLeft: 4 + depth * 12 }}
-                title={`${f.name}の隷下 ${members.length} 部隊をまとめて選ぶ(まとめた命令は指揮ポイント1つ)`}
+                title={`${f.name}の隷下 ${members.length} 部隊をまとめて選ぶ`}
                 onClick={() => game.setGroup(members, id)}
                 data-testid={`formation-${id}`}
               >
@@ -416,7 +425,6 @@ function GroupPanel({ game }: { game: Game }) {
   const night = s.view!.phase === "night";
   const formation = s.groupFormation ? info.formations[s.groupFormation] : undefined;
   const orders = members.map((u) => s.orders[u.id] ?? { unitId: u.id });
-  const cost = commandPointsOf(orders);
   const modes = new Set(members.map((u) => intendedMode(u, s.orders[u.id])));
   const stances = new Set(members.map((u) => s.orders[u.id]?.stance ?? u.pendingStance ?? u.stance));
   const branches = new Set(members.map((u) => u.branch));
@@ -438,9 +446,7 @@ function GroupPanel({ game }: { game: Game }) {
         ))}
       </ul>
       <p className="muted" data-testid="group-cost">
-        {formation
-          ? `上級部隊への命令なので、まとめて指揮ポイント1つ(いまの下書き:${cost})。`
-          : `上級部隊から選んでいないので、命令を出した部隊の数だけ指揮ポイントを使います(いまの下書き:${cost})。`}
+        {formation ? `${formation.name}への命令として、隷下へまとめて出します。` : "選んだ部隊へまとめて出します。"}部隊への命令は支援ポイントを使いません(下書き:{orders.filter(hasContent).length}部隊)。
       </p>
       {planning && (
         <div className="controls">
@@ -1017,8 +1023,8 @@ export function HqPanel({ game }: { game: Game }) {
           <button
             data-testid="ambush-team"
             onClick={() => u && game.setTargeting({ kind: "ambushTeam", unitId: u.id })}
-            disabled={!u || why !== "" || (info.commandPoints !== null && game.commandPointsUsed >= info.commandPoints)}
-            title={`選んでいる部隊の戦力の ${Math.round(rule.share * 100)}% を伏撃班に分け、部隊から ${(rule.rangeM / 1000).toFixed(1)}km の内の隠れられる地形(森・町など)へ出します(指揮ポイント1)。班は着くと伏撃の姿勢を取り、${rule.killZoneM}m まで引きつけて撃ちます。撃ち合ってから ${rule.returnAfterMinutes} 分たつか、元の部隊が離れる・どちらかが潰走すると元の部隊へ戻ります。班には命令できません。大隊・中隊は伏撃の姿勢をそのまま取れます。`}
+            disabled={!u || why !== "" || (game.supportLeft !== null && game.supportUsed >= game.supportLeft)}
+            title={`選んでいる部隊の戦力の ${Math.round(rule.share * 100)}% を伏撃班に分け、部隊から ${(rule.rangeM / 1000).toFixed(1)}km の内の隠れられる地形(森・町など)へ出します(支援ポイント1)。班は着くと伏撃の姿勢を取り、${rule.killZoneM}m まで引きつけて撃ちます。撃ち合ってから ${rule.returnAfterMinutes} 分たつか、元の部隊が離れる・どちらかが潰走すると元の部隊へ戻ります。班には命令できません。大隊・中隊は伏撃の姿勢をそのまま取れます。`}
           >
             伏撃班{u ? `:${label(u.id)}${why}` : "(部隊を選んでください)"}
           </button>
@@ -1138,7 +1144,7 @@ export function HqPanel({ game }: { game: Game }) {
 const MINE_LABEL: Record<string, string> = { at: "対戦車", ap: "対人", mixed: "混合" };
 
 /**
- * 工兵の司令部コマンド(選んだ部隊に工兵の要素があるときだけ)。指揮ポイントは使わない。作業の間は動けず、動かすと止まる
+ * 工兵の司令部コマンド(選んだ部隊に工兵の要素があるときだけ)。支援ポイントは使わない。作業の間は動けず、動かすと止まる
  */
 function EngineerCommands({ game }: { game: Game }) {
   const { s } = game;
@@ -1193,7 +1199,7 @@ function EngineerCommands({ game }: { game: Game }) {
           data-testid="eng-mines"
           onClick={() => line("mines")}
           disabled={off || storesT <= 0 || !can("minefield")}
-          title={`地図で線の始めと終わりを押します(${rules.minLengthM}〜${rules.maxLengthM}m、部隊から ${rules.workRangeM / 1000}km 以内)。人手と時間で少しずつ出来、出来た分だけ効きます。工兵資材を使います。指揮ポイントは使いません。`}
+          title={`地図で線の始めと終わりを押します(${rules.minLengthM}〜${rules.maxLengthM}m、部隊から ${rules.workRangeM / 1000}km 以内)。人手と時間で少しずつ出来、出来た分だけ効きます。工兵資材を使います。支援ポイントは使いません。`}
         >
           地雷原を敷く
         </button>

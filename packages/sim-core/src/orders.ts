@@ -69,7 +69,7 @@ export interface UnitOrder extends OrderBody {
   conditional?: ConditionalOrder | null;
   /**
    * 上級部隊単位のまとめた命令:上級部隊(ctx.formations)のID。その部隊がこの上級部隊(下の上級部隊を含む)の隷下なら、
-   * 同じ group の命令は合わせて指揮ポイント1つ(上級部隊の司令部に1つ命令を出す扱い)。隷下でなければ、ふつうに1つ使う
+   * 上級部隊の司令部に1つ命令を出す扱いのまとめた命令(命令は支援ポイントを使わない。ユーザー判断 2026-12)
    */
   group?: string;
   /** 航空隊への命令(攻撃・上空直衛・索敵・帰投)。往復は自動。航空隊だけ */
@@ -96,33 +96,28 @@ export interface RejectedOrder {
 }
 
 /** 命令を検証して部隊に反映する(units は書き換える)。 */
-/** 中身のある命令か(unitId 以外の項目を1つでも持つ)。中身のない命令は指揮ポイントを使わず、何もしない */
+/** 中身のある命令か(unitId 以外の項目を1つでも持つ)。中身のない命令は何もしない */
 export function hasContent(o: UnitOrder): boolean {
   return Object.keys(o).some((k) => k !== "unitId" && k !== "group" && (o as unknown as Record<string, unknown>)[k] !== undefined);
 }
 
 /**
  * 命令を検証して部隊に反映する(units は書き換える)。
- * spend は陣営の指揮ポイントを1使う関数で、足りなければ false を返す(その命令は弾く)。
  */
 export function applyOrders(
   units: Map<string, Unit>,
   orders: readonly UnitOrder[],
   ctx: SimContext,
-  spend: (side: string) => boolean = () => true,
   accepted: UnitOrder[] = [],
   /** 追撃の相手(contactId)が、その陣営の知っている敵かを確かめるのに使う */
   intel: IntelState = {},
-  /** 命令を遅れて効かせる部隊か(練度による命令の遅れ)。true なら検証と指揮ポイントの支払いだけして deferred に入れる */
+  /** 命令を遅れて効かせる部隊か(練度による命令の遅れ)。true なら検証だけして deferred に入れる */
   defer: (u: Unit) => boolean = () => false,
   deferred: UnitOrder[] = [],
 ): RejectedOrder[] {
   const { rules } = ctx;
   const rejected: RejectedOrder[] = [];
   const seen = new Set<string>();
-  const paidGroups = new Set<string>();
-  const members = new Map<string, Set<string>>();
-  const membersOf = (g: string) => members.get(g) ?? members.set(g, formationMembers(g, ctx)).get(g)!;
   for (const o of orders) {
     if (!hasContent(o)) continue;
     const reason = validate(o, units, rules, seen) ?? validatePursuit(o, units, intel) ?? validateNaval(o, units.get(o.unitId)!, ctx) ?? validateRequires(o, units.get(o.unitId)!, ctx);
@@ -160,7 +155,7 @@ export function applyOrders(
       rejected.push({ unitId: o.unitId, reason: airReason });
       continue;
     }
-    // 経路を先に作り、届かない地点への命令は弾く(指揮ポイントは使わない)
+    // 経路を先に作り、届かない地点への命令は弾く
     let route: RoutePoint[] | undefined;
     if (o.waypoints && o.waypoints.length > 0) {
       const planned = planRoute(u.pos, o.waypoints, moveModeFor(u.branch, o.moveMode ?? u.moveMode, ctx), ctx, mobilityOf(u, ctx), u.side);
@@ -170,13 +165,6 @@ export function applyOrders(
       }
       route = planned;
     }
-    // 上級部隊単位のまとめた命令は、上級部隊ごとに1度だけ払う
-    const group = o.group !== undefined && ctx.formations?.[o.group]?.side === u.side && membersOf(o.group).has(u.id) ? o.group : null;
-    if (!(group !== null && paidGroups.has(group)) && !spend(u.side)) {
-      rejected.push({ unitId: o.unitId, reason: "指揮ポイントが足りません" });
-      continue;
-    }
-    if (group !== null) paidGroups.add(group);
     seen.add(o.unitId);
     accepted.push(o);
     // 航空隊の命令は遅れなしで効かせる(発進の準備は積み直しの時間に含める)

@@ -1093,8 +1093,8 @@
       }
     },
     "commandPoints": {
-      "us": 24,
-      "de": 24
+      "us": 4,
+      "de": 2
     },
     "weather": {
       "initial": "fog",

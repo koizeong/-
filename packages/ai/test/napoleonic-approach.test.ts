@@ -26,7 +26,8 @@ describe("AI の接近の隊形(ナポレオン戦争)", () => {
     near.contacts = near.own
       .filter((u) => u.branch.includes("infantry"))
       .map((u, i) => ({ contactId: `e${i}`, currentLevel: 3, bestLevel: 3, pos: { x: u.pos.x + 300, y: u.pos.y }, lastSeenTime: near.time, branch: "line_infantry", estimatedStrength: 1 }));
-    const close = decide(near, sc.ctx, DEFAULT_AI, 1).orders;
+    // 敵を置いたのは歩兵の前だけ(遠くの砲兵などは接近の隊形のままでよい。命令は支援ポイントで削られないのでみな出る)
+    const close = decide(near, sc.ctx, DEFAULT_AI, 1).orders.filter((o) => near.own.find((u) => u.id === o.unitId)?.branch.includes("infantry"));
     expect(close.some((o) => o.stance === approach)).toBe(false);
   });
 });

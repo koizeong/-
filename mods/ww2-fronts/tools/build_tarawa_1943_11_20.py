@@ -153,7 +153,10 @@ scenario = L(
                             ]
                         ),
                     ),
-                    ("commandPoints", L([("us", 6), ("jp", 3)])),
+                    # 支援ポイント(1ターンの分。砲撃・艦砲などの手段の数の半分、最低1。命令は使わない。docs/research/support-points.md)
+                    ("commandPoints", L([("us", 1), ("jp", 1)])),
+                    # 始めの持ち点:上陸の前の艦砲射撃の厚さ(艦砲の1日の回数)
+                    ("supportPointsStart", L([("us", 6)])),
                     ("weather", L([("initial", "clear"), ("changeChancePerHour", 0), ("minHoursBetweenChanges", 0), ("improveChance", 0.5), ("allowed", ["clear"])])),
                     ("air", L()),
                     # 艦砲射撃(戦艦・巡洋艦・駆逐艦)。数・回数は硫黄島と同じ仮置き。TODO(要裏取り)

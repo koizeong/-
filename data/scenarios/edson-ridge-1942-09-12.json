@@ -230,8 +230,8 @@
       }
     },
     "commandPoints": {
-      "jp": 4,
-      "us": 6
+      "jp": 2,
+      "us": 3
     },
     "weather": {
       "initial": "clear",

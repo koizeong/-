@@ -42,7 +42,7 @@ export interface SimContext {
   ground?: GroundState;
   /** 盤上の障害物(地雷原・鉄条網・壕)。経路を引くとき、知っている敵の障害物を避ける(ターンの解決時に設定する) */
   obstacles?: readonly Obstacle[];
-  /** 上級部隊(シナリオの formations)。上級部隊単位のまとめた命令の指揮ポイントに使う(省略はなし) */
+  /** 上級部隊(シナリオの formations)。上級部隊単位のまとめた命令に使う(省略はなし) */
   formations?: Readonly<Record<string, { side: string; parent?: string | undefined; units: readonly string[] }>>;
   /** 指揮官(シナリオの commanders。省略はなし) */
   commanders?: readonly Commander[];

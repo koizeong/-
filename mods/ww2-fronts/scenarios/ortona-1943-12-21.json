@@ -196,8 +196,8 @@
       }
     },
     "commandPoints": {
-      "ca": 4,
-      "fj": 3
+      "ca": 1,
+      "fj": 1
     },
     "weather": {
       "initial": "overcast",

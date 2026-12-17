@@ -51,10 +51,10 @@ describe("伏撃班", () => {
     ]);
   });
 
-  it("指揮ポイントを1つ使う", () => {
+  it("支援ポイントを1つ使う", () => {
     const c: SimContext = { ...wideCtx, scenario: { ...wideCtx.scenario, commandPoints: { us: 0 } } };
     const r = resolveTurn(state(inf("d", 5500, 4200, { formation: "deployed" })), [], c, [send()]);
-    expect(r.rejectedHqCommands.map((x) => x.reason)).toEqual(["指揮ポイントが足りません"]);
+    expect(r.rejectedHqCommands.map((x) => x.reason)).toEqual(["支援ポイントが足りません"]);
   });
 
   it("伏撃班には命令できない", () => {

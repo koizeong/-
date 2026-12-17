@@ -347,8 +347,8 @@
       }
     },
     "commandPoints": {
-      "us": 6,
-      "jp": 4
+      "us": 3,
+      "jp": 1
     },
     "weather": {
       "initial": "clear",
@@ -482,7 +482,10 @@
         },
         "notes": "機数・距離は仮置き。docs/research/peleliu-1944-09.md"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 6
+    }
   },
   "units": [
     {

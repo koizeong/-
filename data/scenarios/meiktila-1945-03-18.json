@@ -392,8 +392,8 @@
       }
     },
     "commandPoints": {
-      "br": 10,
-      "jp": 10
+      "jp": 2,
+      "br": 2
     },
     "weather": {
       "initial": "clear",

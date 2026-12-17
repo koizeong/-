@@ -74,6 +74,7 @@ import {
   escapeRouteAt,
   escapeTarget,
 } from "./hq.js";
+import { supportAvailable } from "./support.js";
 import { updateMorale } from "./morale.js";
 import { planRoute, routeCrossesKnownObstacle, terrainSpeed, type RoutePoint } from "./pathfinding.js";
 import { ambushTeamUpkeep, mergeAmbushTeam, noteAmbushTeamFire, spawnAmbushTeam, type AmbushTeamEvent } from "./ambush-team.js";
@@ -108,6 +109,8 @@ export interface GameState {
    * ターンの区切り(turn が進む)は時計の上で変わらず、次の resolveTurn は残りから続ける
    */
   turnElapsedSec?: number;
+  /** 陣営ごとの、持ち越した支援ポイント(このターンの分を足す前。省略は始めの持ち点 rules.supportPointsStart。support.ts) */
+  supportPoints?: Record<string, number>;
   /** 航空司令部ごとの、飛行隊の機数・哨戒の空域・上空援護・要請の残り・今日の計画(docs/air-design.md) */
   airOps?: AirOpsState;
   /** 陣営ごとの、見えている敵の編隊の ID(霧のフィルタで使う) */
@@ -773,13 +776,15 @@ export function resolveTurn(
     }
   }
   const byId = new Map(units.map((u) => [u.id, u]));
-  // 指揮ポイント:陣営ごとに、命令 → 司令部コマンドの順に、送られてきた順で使う
-  const cpLeft = new Map(Object.entries(ctx.scenario.commandPoints));
-  const spend = (side: string) => {
+  // 支援ポイント:部隊への命令は使わず、司令部コマンド → 航空の要請の順に、送られてきた順で使う(support.ts。ユーザー判断 2026-12)
+  const cpLeft = new Map(
+    Object.keys(ctx.scenario.commandPoints).map((side) => [side, supportAvailable(state.supportPoints, side, ctx)!] as const),
+  );
+  const spend = (side: string, cost = 1) => {
     const left = cpLeft.get(side);
-    if (left === undefined) return true;
-    if (left <= 0) return false;
-    cpLeft.set(side, left - 1);
+    if (left === undefined || cost <= 0) return true;
+    if (left < cost) return false;
+    cpLeft.set(side, left - cost);
     return true;
   };
   const acceptedOrders: UnitOrder[] = [];
@@ -795,7 +800,7 @@ export function resolveTurn(
   const shipOrders = seaMotion ? orders.filter((o) => { const u = byId.get(o.unitId); return !!u && isShip(u, ctx); }) : [];
   const rejectedOrders = [
     ...shipOrders.map((o) => ({ unitId: o.unitId, reason: "艦には戦隊の命令(海戦の命令)を出してください" })),
-    ...applyOrders(byId, shipOrders.length ? orders.filter((o) => !shipOrders.includes(o)) : orders, ctx, spend, acceptedOrders, state.intel, (u) => orderDelay(u) > 0, deferredOrders),
+    ...applyOrders(byId, shipOrders.length ? orders.filter((o) => !shipOrders.includes(o)) : orders, ctx, acceptedOrders, state.intel, (u) => orderDelay(u) > 0, deferredOrders),
   ];
   // 航空隊から分けて出した隊(分遣)を盤に加える
   for (const u of byId.values()) {
@@ -1104,7 +1109,7 @@ export function resolveTurn(
   const airRequestEvents: AirRequestEvent[] = [];
   if (airOps && state.turnElapsedSec === undefined) airOps = airTurnStart(airOps, state, ctx, airRequestEvents);
   const airOpsResult = airOps
-    ? applyAirOpsCommands(airOps, hqCommands, { units, weather: state.weather }, { turn: state.turn, turnStartSec: state.time - (state.turnElapsedSec ?? 0), timeSec: state.time }, ctx)
+    ? applyAirOpsCommands(airOps, hqCommands, { units, weather: state.weather }, { turn: state.turn, turnStartSec: state.time - (state.turnElapsedSec ?? 0), timeSec: state.time }, ctx, spend)
     : { rejected: [], requests: [] };
   const rejectedAirOps = airOpsResult.rejected;
   airRequestEvents.push(...airOpsResult.requests);
@@ -2866,6 +2871,10 @@ export function resolveTurn(
       ...(seaContact ? { seaContact } : {}),
       ...(airOps ? { airOps, airSeen: Object.fromEntries(Object.keys(ctx.scenario.victory).map((side) => [side, visibleFlights(airOps, side, survivors, ctx).filter((f) => f.side !== side).map((f) => f.id)])) } : {}),
       ...(stoppedBy !== undefined ? { turnElapsedSec: tTurnEnd - t0, stoppedBy } : {}),
+      // 使わなかった支援ポイントは持ち越す(上限なし)。ターンの途中で止まったときは、次に足すこのターンの分を引いておく
+      ...(cpLeft.size
+        ? { supportPoints: Object.fromEntries([...cpLeft].map(([side, left]) => [side, boundary ? left : left - (ctx.scenario.commandPoints[side] ?? 0)])) }
+        : {}),
       units: survivors,
       intel,
       depots,

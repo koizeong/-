@@ -185,7 +185,7 @@ export type AirOpsRules = z.infer<typeof AirOpsRulesSchema>;
 /**
  * シナリオの航空司令部(盤の外。陣営ごと)。攻撃機は地上の要請(即応・予約)でだけ飛び、戦闘機は護衛と迎撃に自動で出る。
  * bases:基地。distanceM は戦場(地図の真ん中)までの距離(m)。squadrons:飛行隊(機種の編制表・機数・練度・基地)。
- * requestsPerDay:地上の指揮官が出せる要請の1日の枠(指揮ポイントとは別。省略は枠なし)
+ * requestsPerDay:地上の指揮官が出せる要請の1日の枠(支援ポイントとは別。省略は枠なし)
  */
 export const AirForceSchema = z.object({
   id: z.string().min(1),

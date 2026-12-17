@@ -1,4 +1,4 @@
-import { ambushCoverAt, buildScenario, createUnit, requiredObjectives, resolveTurn, startScenario, viewForSide, type GameState, type SimContext, type UnitOrder } from "@brigade/sim-core";
+import { ambushCoverAt, buildScenario, createUnit, requiredObjectives, resolveTurn, startScenario, supportAvailableForView, supportCost, viewForSide, type GameState, type SimContext, type UnitOrder } from "@brigade/sim-core";
 import { ambushTeamCommands } from "../src/ambush-team.js";
 import { describe, expect, it } from "vitest";
 import { ger, inf, loadPacks, loadScenarioJson, state, unwrap, wideCtx } from "../../sim-core/test/helpers.js";
@@ -261,31 +261,27 @@ describe("AIの判断", () => {
   });
 });
 
-describe("指揮ポイント", () => {
+describe("支援ポイント", () => {
   const limited = (points: number) => ({ ...symCtx, scenario: { ...symCtx.scenario, commandPoints: { us: points, de: points } } });
 
-  it("AIは指揮ポイントの上限内に命令と砲撃要請を収める", () => {
-    for (const points of [0, 1, 2, 3]) {
+  it("AIは命令を出し、司令部コマンドを支援ポイントの残りの内に収める(弾かれない)", () => {
+    for (const points of [0, 1, 2]) {
       const ctx = limited(points);
       let s = symStart(2);
+      let moved = 0;
       for (let t = 0; t < 6; t++) {
         const us = decide(viewForSide(s, "us"), ctx);
         const de = decide(viewForSide(s, "de"), ctx);
-        expect(us.orders.length + us.hqCommands.length).toBeLessThanOrEqual(points);
+        const paid = us.hqCommands.reduce((n, c) => n + supportCost(c), 0);
+        expect(paid).toBeLessThanOrEqual(supportAvailableForView(viewForSide(s, "us"), ctx)!);
+        moved += us.orders.length;
         const r = resolveTurn(s, [...us.orders, ...de.orders], ctx, [...us.hqCommands, ...de.hqCommands]);
         expect(r.rejectedOrders).toEqual([]);
         expect(r.rejectedHqCommands).toEqual([]);
         s = r.state;
       }
+      expect(moved).toBeGreaterThan(0);
     }
-  });
-
-  it("ポイントが少なければ、撤退を最優先する", () => {
-    const s = symStart(1);
-    const u = unitById(s, "us-inf1");
-    u.morale = 0.4;
-    const d = decide(viewForSide(s, "us"), limited(1));
-    expect(d.orders.map((o) => o.unitId)).toEqual(["us-inf1"]);
   });
 });
 

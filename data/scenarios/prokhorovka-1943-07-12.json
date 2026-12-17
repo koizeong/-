@@ -265,8 +265,8 @@
       }
     },
     "commandPoints": {
-      "su": 5,
-      "de": 4
+      "su": 2,
+      "de": 2
     },
     "weather": {
       "initial": "overcast",

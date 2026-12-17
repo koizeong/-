@@ -11,7 +11,7 @@ page.on("pageerror", (e) => logs.push(`pageerror: ${e.message}`));
 await page.goto("http://localhost:5173/?scenario=bastogne-1944-12&side=us&seed=1");
 await page.getByTestId("end-turn").waitFor({ timeout: 15000 });
 await page.screenshot({ path: `${out}/01-start.png` });
-const cp = async () => (await page.locator(".topbar").innerText()).match(/指揮ポイント (\d+) \/ (\S+)/)?.slice(1).join("/");
+const cp = async () => (await page.locator(".topbar").innerText()).match(/支援ポイント (\d+) \/ (\d+|∞)/)?.slice(1).join("/");
 console.log("CP before:", await cp());
 await page.getByTestId("unit-us-501-pir").click();
 const box = await page.getByTestId("map").boundingBox();

@@ -183,8 +183,8 @@
       }
     },
     "commandPoints": {
-      "us": 4,
-      "cn": 6
+      "cn": 1,
+      "us": 2
     },
     "weather": {
       "initial": "clear",

@@ -356,8 +356,8 @@
       }
     },
     "commandPoints": {
-      "us": 8,
-      "ax": 8
+      "ax": 2,
+      "us": 3
     },
     "weather": {
       "initial": "clear",
@@ -512,7 +512,10 @@
         },
         "notes": "沖の船を主に攻めた。仮置き"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 8
+    }
   },
   "units": [
     {

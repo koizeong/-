@@ -10,7 +10,7 @@ const ENEMY_NEAR_M = 1500;
  * 密集を避ける(ルールパックの combat.crowding。ユーザー判断 2026-12):
  * 行き先で味方の帯と重なりすぎる命令は、行き先を帯の横へずらす。
  * 動かない部隊と、先に決めた命令の行き先を「置いた」ものとして、部隊の ID の順に1つずつ置いていく。
- * 重なって居座っている動かない部隊は、並行移動の距離だけ横へずれる命令を足す(指揮ポイントの残り room まで)。
+ * 重なって居座っている動かない部隊は、並行移動の距離だけ横へずれる命令を足す(命令の数の余り room まで)。
  * 追撃(pursue)はずらさない。前衛と後衛の入れ替え(通り抜け)は行き先が重ならないので触らない
  */
 export function spreadDestinations(orders: UnitOrder[], view: SideView, ctx: SimContext, room = Infinity): UnitOrder[] {
@@ -64,7 +64,7 @@ export function spreadDestinations(orders: UnitOrder[], view: SideView, ctx: Sim
   const sorted = [...own].sort((a, b) => (a.id < b.id ? -1 : 1));
   // 1) 動かない部隊(命令がない・向きや姿勢だけの命令)。追撃の部隊は行き先が読めないので数えない。
   //    見えている敵の近くの部隊(阻止圏で横へ動けない)と、死守・伏撃の部隊はずらさない。
-  //    重なって居座っている部隊は、並行移動の距離(陣地を失わない)だけ横へずれる(指揮ポイントが残っていれば)
+  //    重なって居座っている部隊は、並行移動の距離(陣地を失わない)だけ横へずれる(余りがあれば)
   const shiftMax = ctx.rules.frontage.shiftMaxM ?? 0;
   for (const u of sorted) {
     const o = byId.get(u.id);

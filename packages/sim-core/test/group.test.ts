@@ -55,10 +55,10 @@ describe("まとめた命令の並べ方(groupOrders)", () => {
   });
 });
 
-describe("上級部隊単位のまとめた命令の指揮ポイント", () => {
+describe("上級部隊単位のまとめた命令と支援ポイント", () => {
   const ctx: SimContext = {
     ...wideCtx,
-    scenario: { ...wideCtx.scenario, commandPoints: { us: 1 } },
+    scenario: { ...wideCtx.scenario, commandPoints: { us: 0 } },
     formations: {
       div: { side: "us", units: ["a"] },
       regt: { side: "us", parent: "div", units: ["b", "c"] },
@@ -68,21 +68,11 @@ describe("上級部隊単位のまとめた命令の指揮ポイント", () => {
   const run = (orders: UnitOrder[]) => resolveTurn(newGameState(units(), 1), orders, ctx);
   const move = (id: string, group?: string): UnitOrder => ({ unitId: id, waypoints: [{ x: 2600, y: 4000 }], ...(group ? { group } : {}) });
 
-  it("同じ上級部隊(下の上級部隊を含む)の隷下への命令は、合わせて指揮ポイント1つ", () => {
+  it("命令は支援ポイントを使わない:ポイントのない陣営でも、まとめた命令・1部隊ずつの命令・隷下でない部隊への命令がみな通る", () => {
     const r = run([move("a", "div"), move("b", "div"), move("c", "div")]);
     expect(r.rejectedOrders).toEqual([]);
     for (const id of ["a", "b", "c"]) expect(distance(unitOf(r.state, id).pos, units().find((u) => u.id === id)!.pos)).toBeGreaterThan(10);
-  });
-
-  it("上級部隊をつけない命令・隷下でない部隊は、1部隊ずつ払う", () => {
-    const plain = run([move("a"), move("b")]);
-    expect(plain.rejectedOrders.map((x) => x.unitId)).toEqual(["b"]);
-    const outsider = run([move("a", "div"), move("g", "div")]);
-    expect(outsider.rejectedOrders.map((x) => x.unitId)).toEqual(["g"]);
-  });
-
-  it("上級部隊だけを書いた中身のない命令は、命令として数えない", () => {
-    const r = run([{ unitId: "a", group: "div" }, move("b")]);
-    expect(r.rejectedOrders).toEqual([]);
+    expect(run([move("a"), move("b")]).rejectedOrders).toEqual([]);
+    expect(run([move("a", "div"), move("g", "div")]).rejectedOrders).toEqual([]);
   });
 });

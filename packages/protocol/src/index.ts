@@ -143,8 +143,10 @@ export interface ScenarioInfo {
   fogDensity: string;
   /** 情報の霧の濃さの名前(表示用) */
   fogDensityName: string;
-  /** 1ターンに使える指揮ポイント(null は無制限) */
+  /** 1ターンに増える支援ポイント(null は無制限。部隊への命令は使わず、砲撃・航空の要請などの支援が使う。使わなかった分は持ち越す) */
   commandPoints: number | null;
+  /** 始めの支援ポイントの持ち点(霧の情報の supportBank がないときの持ち越し) */
+  supportPointsStart?: number;
   maxTurns: number;
   night: { turn: number; hours: number; everyTurns?: number | undefined } | null;
   /** 1日目の日付(YYYY-MM-DD。表示用。なければ日付を出さない) */

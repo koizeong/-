@@ -7,7 +7,7 @@ import { cycleMinutes, fighterUseOf, freeAircraft, isFighterSquadron, pickSquadr
  * 要請(docs/air-design.md)。ユーザー判断で、要請はすべて即応(予約はやめた):
  * 攻撃(onCall。前の予約の攻撃 support も同じ)・偵察(recon)・空輸(airlift)を、今すぐ、出せる機の編隊が基地から飛び立つ。
  * 戦場に着くのは基地からの行きの時間の後。出せる機がない・飛べなければ断る。
- * 攻撃の編隊には、出せる戦闘機が護衛として自動で付く。要請は1日の枠を使う(枠を書いたシナリオだけ。指揮ポイントとは別。断られても使う)。
+ * 攻撃の編隊には、出せる戦闘機が護衛として自動で付く。要請は1日の枠を使う(枠を書いたシナリオだけ。断られても使う。要請は支援ポイントを1つ使う)。
  * 前の予約(scheduled)は古い記録のためにだけ残す(launchScheduled)
  */
 

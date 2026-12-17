@@ -128,7 +128,7 @@ export const ScenarioFileSchema = z.object({
    */
   /**
    * 上級部隊(師団・軍団など)と、その隷下の部隊(装備編成の階層の画面で、木として見せる)。地図の上の部隊ではない。
-   * parent は上の上級部隊。表示・配属の目安と、上級部隊単位のまとめた命令(指揮ポイント1つ。UnitOrder の group)に使う。補給には効かない
+   * parent は上の上級部隊。表示・配属の目安と、上級部隊単位のまとめた命令(UnitOrder の group)に使う。補給には効かない
    */
   formations: z
     .record(z.string(), z.object({ name: z.string().min(1), side: z.string().min(1), parent: z.string().optional(), units: z.array(z.string()).default([]) }))
@@ -136,7 +136,7 @@ export const ScenarioFileSchema = z.object({
   /**
    * 指揮区分(ユーザー判断:オンライン対戦で1つの陣営を何人かで分けて受け持つ。2対2・4人で AI と戦う)。
    * 上級部隊 formations(その隷下すべて)か部隊 units で、陣営の部隊を分ける。どれにも入らない部隊は、その陣営の最初の指揮区分。
-   * 書かなければ陣営まるごと1つ(ID は陣営の ID)。指揮ポイントと司令部コマンドは陣営で共有する
+   * 書かなければ陣営まるごと1つ(ID は陣営の ID)。支援ポイントと司令部コマンドは陣営で共有する
    */
   commands: z
     .array(z.object({ id: z.string().min(1), side: z.string().min(1), name: z.string().min(1), formations: z.array(z.string()).default([]), units: z.array(z.string()).default([]) }))
@@ -309,6 +309,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     }
   }
   for (const side of Object.keys(def.rules.commandPoints)) checkSide(`rules.commandPoints.${side}`, side);
+  for (const side of Object.keys(def.rules.supportPointsStart ?? {})) checkSide(`rules.supportPointsStart.${side}`, side);
   for (const side of Object.keys(def.rules.air)) checkSide(`rules.air.${side}`, side);
   // 海戦のターンの長さ(ルールパックの naval.turnSeconds。艦のいるシナリオだけ)
   const navalTurn = rules?.naval?.turnSeconds;

@@ -150,10 +150,13 @@ const ScenarioRulesObject = z
       SideVictorySchema,
     ),
     /**
-     * 陣営(プレイヤー)ごとの、1ターンに使える指揮ポイント。中身のある命令1つ・司令部コマンド1つで1ずつ使う。
+     * 陣営(プレイヤー)ごとの、1ターンに増える支援ポイント(前の指揮ポイント。キーの名前はそのまま)。
+     * 部隊への命令は使わず、砲撃・航空の要請などの支援が1つずつ使う。使わなかった分は持ち越す(support.ts)。
      * 書かれていない陣営は無制限
      */
     commandPoints: z.record(z.string(), z.number().int().min(0)).default({}),
+    /** 陣営ごとの、始めの支援ポイントの持ち点(特に優勢な陣営に多めに配る。省略は0。ユーザー判断 2026-12) */
+    supportPointsStart: z.record(z.string(), z.number().int().min(0)).optional(),
     /**
      * 天候の推移。ターンごとに変わりうるが、現実離れしてコロコロ変わらないよう、
      * 変化は低い確率で隣の状態へだけ起こり、一度変わったら minHoursBetweenChanges の間は変わらない

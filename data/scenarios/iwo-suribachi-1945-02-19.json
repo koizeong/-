@@ -225,8 +225,8 @@
       }
     },
     "commandPoints": {
-      "us": 6,
-      "jp": 4
+      "us": 2,
+      "jp": 1
     },
     "weather": {
       "initial": "clear",
@@ -341,7 +341,10 @@
         },
         "notes": "20日の545回出撃からの仮置き。内訳・距離は TODO(要裏取り)。docs/research/iwo-suribachi-1945-02.md"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 6
+    }
   },
   "units": [
     {

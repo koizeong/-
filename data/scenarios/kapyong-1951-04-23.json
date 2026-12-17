@@ -346,8 +346,8 @@
       }
     },
     "commandPoints": {
-      "un": 8,
-      "cn": 8
+      "cn": 1,
+      "un": 2
     },
     "weather": {
       "initial": "clear",

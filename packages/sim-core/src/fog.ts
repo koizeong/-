@@ -68,6 +68,8 @@ export interface SideView {
   supplyRoutes: Record<string, SupplyRoute>;
   /** 今日の残りの斥候の回数(省略は満タン = ルールパックの patrol.perDay) */
   patrolsLeft?: number;
+  /** 持ち越した支援ポイント(このターンの分を足す前。省略は始めの持ち点。使えるのは supportAvailable で) */
+  supportBank?: number;
   /** 自軍の部隊ごとの斥候の進出距離(m。viewForSide に ctx を渡したときだけ) */
   patrolRanges?: Record<string, number>;
   /** 自陣営の工兵の作業の人手(工兵の要素のある部隊だけ。人)と工兵資材の携行の上限(トン) */
@@ -187,6 +189,7 @@ export function viewForSide(state: GameState, side: string, ctx?: SimContext): S
         .map(([id, r]) => [id, { ...r, edges: [...r.edges] }]),
     ),
     ...(state.patrolsLeft[side] !== undefined ? { patrolsLeft: state.patrolsLeft[side] } : {}),
+    ...(state.supportPoints?.[side] !== undefined ? { supportBank: state.supportPoints[side] } : {}),
     ...(ctx && ctx.rules.engineering && state.units.some((u) => u.side === side && u.strength > 0 && engineerManpower(u, ctx) > 0)
       ? {
           engineers: Object.fromEntries(

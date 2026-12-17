@@ -1,4 +1,4 @@
-import { Rng, toeCost, type PackSet, type Toe, type WeaponPack } from "@brigade/sim-core";
+import { Rng, toeCost, toeIndirectMaxRange, type PackSet, type Toe, type WeaponPack } from "@brigade/sim-core";
 import { z } from "zod";
 import type { Biome } from "./biome.js";
 import { generateMap, type GeneratedMap, type Role, type TerrainFeature } from "./map.js";
@@ -941,6 +941,21 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     return list.length === 1 && !Array.isArray(p) ? list[0]! : list;
   };
 
+  // 支援ポイント(ユーザー判断 2026-12。sim-core の support.ts):1ターンの分は、陣営の支援の手段
+  // (砲兵の部隊・飛行隊・前の空の任務の種類)の数の半分(切り上げ、最低1)。史実の作戦と同じ決め方(tools/scenarios/support_points.py)
+  const branchPack = packs.branches[branchesId];
+  const supportsFire = (toe: unknown) => {
+    const t = merged.toes[String(toe)];
+    return !!t && (branchPack?.branches[t.branch]?.holdingMultiplier ?? 1) < 1 && toeIndirectMaxRange(t, merged.weapons) > 0;
+  };
+  const commandPoints = Object.fromEntries(
+    era.sides.map((s) => {
+      const art = [...units, ...reinforcements].filter((u) => (u as { side?: unknown }).side === s.id && supportsFire((u as { toe?: unknown }).toe)).length;
+      const sq = airForces?.find((f) => f.side === s.id)?.squadrons.length ?? Object.keys((air as Record<string, object>)[s.id] ?? {}).length;
+      return [s.id, Math.max(1, Math.ceil((art + sq) / 2))];
+    }),
+  );
+
   const file = {
     id: opts.id ?? specId(spec),
     name: opts.name ?? `${mission.name}(${biome.name})`,
@@ -956,6 +971,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       ...(size.days === 2 ? { night: { turn: DAY_TURNS + 1, hours: 24 - DAY_TURNS } } : {}),
       objectives,
       victory,
+      commandPoints,
       weather,
       ...rulesExtra,
       ...(airForces ? { airForces } : Object.keys(air).length ? { air } : {}),

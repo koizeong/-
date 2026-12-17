@@ -1,7 +1,7 @@
 import { programForRoom } from "./version.js";
 import { airShowEndMs, buildAirShow } from "./flavor.js";
 import type { ClientMessage, GameRecord, GameVersion, ModifiersByUnit, MovePreview, OnlineRecord, RoomStatus, ScenarioInfo, ServerMessage, Tutorial, TutorialUntil, TurnOutcome } from "@brigade/protocol";
-import { bearing, estimateEnemyLoss, lineUpOrders, type HqCommand, type SeaOrder, type SideReplay, type SideView, type UnitOrder, type Vec2 } from "@brigade/sim-core";
+import { bearing, estimateEnemyLoss, lineUpOrders, supportCost, type HqCommand, type SeaOrder, type SideReplay, type SideView, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Connection } from "./net.js";
 import { playSfx } from "./audio.js";
@@ -140,7 +140,7 @@ export interface GameState {
   selected: string | null;
   /** まとめて選んだ部隊(2つ以上のとき、地図を押すとまとめた命令になる。selected はその中で欄に出す1つ) */
   group: string[];
-  /** 上級部隊から隷下をまとめて選んだときの上級部隊ID(まとめた命令の指揮ポイントを1つにする) */
+  /** 上級部隊から隷下をまとめて選んだときの上級部隊ID */
   groupFormation: string | null;
   targeting: Targeting;
   /** 直前のターンの結果(再生と出来事の記録に使う) */
@@ -282,10 +282,15 @@ export function hasContent(o: UnitOrder): boolean {
   return Object.keys(o).some((k) => k !== "unitId" && k !== "group" && (o as unknown as Record<string, unknown>)[k] !== undefined);
 }
 
-/** 使う指揮ポイント:中身のある命令1つで1つ。同じ上級部隊(group)のまとめた命令は合わせて1つ(サーバーの数え方と同じ) */
-export function commandPointsOf(orders: readonly UnitOrder[]): number {
-  const content = orders.filter(hasContent);
-  return content.filter((o) => o.group === undefined).length + new Set(content.flatMap((o) => (o.group !== undefined ? [o.group] : []))).size;
+/** 使う支援ポイント:命令は使わず、司令部コマンド・航空の要請だけが使う(サーバーの数え方と同じ。sim-core の supportCost) */
+export function supportPointsOf(hq: readonly HqCommand[]): number {
+  return hq.reduce((n, c) => n + supportCost(c), 0);
+}
+
+/** このターンに使える支援ポイント(持ち越し + このターンの分)。null は無制限 */
+export function supportPointsAvailable(info: Pick<ScenarioInfo, "commandPoints" | "supportPointsStart">, view: Pick<SideView, "supportBank">): number | null {
+  if (info.commandPoints === null) return null;
+  return (view.supportBank ?? info.supportPointsStart ?? 0) + info.commandPoints;
 }
 
 /** 上級部隊の隷下(下の上級部隊の隷下も含む)の部隊ID */
@@ -587,7 +592,8 @@ export function useGame() {
     setS((p) => (p.tutorial === t ? { ...p, tutorial: { ...t, step: t.step + 1 } } : p));
   }, [s]);
 
-  const commandPointsUsed = commandPointsOf(Object.values(s.orders)) + s.hq.length;
+  const supportUsed = supportPointsOf(s.hq);
+  const supportLeft = s.info && s.view ? supportPointsAvailable(s.info, s.view) : null;
   const patchOrder = (p: GameState, unitId: string, patch: { [K in keyof UnitOrder]?: UnitOrder[K] | undefined }): Record<string, UnitOrder> => {
     if (!controls(p, unitId)) return p.orders;
     const next = { ...(p.orders[unitId] ?? { unitId }), ...patch } as UnitOrder;
@@ -599,7 +605,10 @@ export function useGame() {
     s,
     start,
     toMenu,
-    commandPointsUsed,
+    /** 下書きの司令部コマンドが使う支援ポイント */
+    supportUsed,
+    /** このターンに使える支援ポイント(null は無制限) */
+    supportLeft,
     select: (id: string | null) => setS((p) => ({ ...p, selected: id === null ? null : flagshipFor(id, p.info, p.view), group: [], groupFormation: null, targeting: null })),
     /** 戦隊の中の1隻だけを選ぶ(命令すると、その艦は戦隊を離れる) */
     selectExact: (id: string) => setS((p) => ({ ...p, selected: id, group: [], groupFormation: null, targeting: null })),
@@ -611,7 +620,7 @@ export function useGame() {
         const selected = group.includes(id) ? id : (group[0] ?? null);
         return { ...p, group: group.length >= 2 ? group : [], groupFormation: null, selected, targeting: null };
       }),
-    /** まとめて選ぶ(範囲選択・上級部隊の隷下)。formation を渡すと、まとめた命令の指揮ポイントが1つになる */
+    /** まとめて選ぶ(範囲選択・上級部隊の隷下)。formation を渡すと、上級部隊へのまとめた命令になる */
     setGroup: (ids: string[], formation: string | null = null) =>
       setS((p) => {
         const own = new Set(p.view?.own.filter((u) => !u.routed && controls(p, u.id)).map((u) => u.id) ?? []);

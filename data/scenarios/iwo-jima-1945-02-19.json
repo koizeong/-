@@ -562,8 +562,8 @@
       }
     },
     "commandPoints": {
-      "us": 20,
-      "jp": 14
+      "us": 4,
+      "jp": 4
     },
     "weather": {
       "initial": "clear",
@@ -920,6 +920,9 @@
     "noSurrender": [
       "jp"
     ],
+    "supportPointsStart": {
+      "us": 10
+    },
     "airForces": [
       {
         "id": "us-tg522",

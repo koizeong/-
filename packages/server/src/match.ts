@@ -374,6 +374,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     fogDensity: ctx.fogDensity ?? rules.fog.default,
     fogDensityName: rules.fog.levels[ctx.fogDensity ?? rules.fog.default]?.name ?? ctx.fogDensity ?? rules.fog.default,
     commandPoints: ctx.scenario.commandPoints[side] ?? null,
+    ...(ctx.scenario.supportPointsStart?.[side] ? { supportPointsStart: ctx.scenario.supportPointsStart[side] } : {}),
     maxTurns: ctx.scenario.maxTurns,
     night: ctx.scenario.night,
     turnSeconds: ctx.turnSeconds,

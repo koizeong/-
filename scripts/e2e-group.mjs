@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 // まとめた命令を画面で通す確認。先に pnpm dev で起動しておく。使い方: node scripts/e2e-group.mjs [スクリーンショットの出力先]
-// 上級部隊から隷下をまとめて選ぶ → 地図を押して横一列の目的地 → 指揮ポイントが1つ → Shift+クリックで外す → 範囲選択 → 1ターン
+// 上級部隊から隷下をまとめて選ぶ → 地図を押して横一列の目的地 → 支援ポイントは使わない → Shift+クリックで外す → 範囲選択 → 1ターン
 import { mkdirSync } from "node:fs";
 const out = process.argv[2] ?? "test-results";
 mkdirSync(out, { recursive: true });
@@ -15,7 +15,7 @@ const fail = (msg) => {
 };
 await page.goto("http://localhost:5173/?scenario=bastogne-1944-12&side=us&seed=1");
 await page.getByTestId("end-turn").waitFor({ timeout: 15000 });
-const cp = async () => Number((await page.getByTestId("command-points").innerText()).match(/指揮ポイント (\d+)/)?.[1]);
+const cp = async () => Number((await page.getByTestId("command-points").innerText()).match(/支援ポイント (\d+)/)?.[1]);
 
 // 1. 上級部隊(第101空挺師団)から隷下をまとめて選ぶ
 await page.getByTestId("formation-us-101abn").click();
@@ -33,14 +33,14 @@ await page.mouse.move(x + 50, y - 10, { steps: 5 });
 await page.mouse.up();
 const used = await cp();
 console.log("CP after group order:", used);
-if (used !== 1) fail(`上級部隊のまとめた命令は指揮ポイント1つのはず(${used})`);
+if (used !== 0) fail(`部隊への命令は支援ポイントを使わないはず(${used})`);
 const marked = await page.locator("[data-testid=group-panel] li", { hasText: "●" }).count();
 console.log("Units with orders:", marked);
 if (marked < 3) fail("隷下の部隊に命令が入っていない");
 await page.waitForTimeout(1500);
 await page.screenshot({ path: `${out}/group-01-order.png` });
 
-// 3. 範囲選択(選択を解いてから Shift+ドラッグ)は、上級部隊から選んでいないので部隊ごとに数える
+// 3. 範囲選択(選択を解いてから Shift+ドラッグ)
 await page.getByText("選択を解く").click();
 const a = { x: box.x + 10, y: box.y + 10 };
 await page.keyboard.down("Shift");
@@ -61,7 +61,7 @@ await page.getByText("再生を飛ばす").waitFor({ timeout: 20000 });
 await page.getByText("再生を飛ばす").click();
 await page.getByTestId("end-turn").waitFor({ timeout: 20000 });
 const log = await page.locator(".log").innerText();
-if (log.includes("弾かれ") || log.includes("指揮ポイントが足りません")) fail("命令が弾かれた: " + log.slice(0, 300));
+if (log.includes("弾かれ") || log.includes("支援ポイントが足りません")) fail("命令が弾かれた: " + log.slice(0, 300));
 await page.screenshot({ path: `${out}/group-03-turn2.png` });
 console.log("browser logs:", logs.filter((l) => !l.includes("[vite]")).join("\n") || "(none)");
 console.log(process.exitCode ? "FAILED" : "OK");

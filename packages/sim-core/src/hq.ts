@@ -1,6 +1,7 @@
 import { armorNow, armoredDamageFraction } from "./armor.js";
 import { crowdingIndirectDamageTaken } from "./crowding.js";
 import type { SimContext } from "./context.js";
+import { supportCost } from "./support.js";
 import { fatigueFirepowerMultiplier } from "./fatigue.js";
 import { isDarkTurn, isNightTurn } from "./scenario.js";
 import { frontCoverage, frontOf } from "./frontage.js";
@@ -32,7 +33,7 @@ import {
 import type { EngineerTask } from "./engineering-rules.js";
 import type { FighterUse } from "./airops/rules.js";
 
-/** 工兵の司令部コマンド(指揮ポイントを使わない) */
+/** 工兵の司令部コマンド(支援ポイントを使わない) */
 export const ENGINEER_COMMANDS = ["layMines", "buildObstacle", "continueObstacle", "breachObstacle", "bridgeRiver"] as const;
 type EngineerCommand = Extract<HqCommand, { type: (typeof ENGINEER_COMMANDS)[number] }>;
 function isEngineerCommand(c: HqCommand): c is EngineerCommand {
@@ -161,7 +162,7 @@ export type HqCommand =
       side: string;
       /**
        * 地雷原を敷く(工兵。docs/research/engineers.md):工兵の要素のある部隊 unitId が、from から to への線に地雷を敷く。
-       * 人手と時間で少しずつ出来(出来た分だけ効く)、工兵資材を使う。作業の間、部隊が動くと止まる。指揮ポイントは使わない。夜も頼める
+       * 人手と時間で少しずつ出来(出来た分だけ効く)、工兵資材を使う。作業の間、部隊が動くと止まる。支援ポイントは使わない。夜も頼める
        */
       type: "layMines";
       unitId: string;
@@ -209,7 +210,7 @@ export type HqCommand =
       side: string;
       /**
        * 伏撃班を出す(ユーザー判断 2026-12、docs/research/ambush.md の7):陸の部隊 unitId から戦力の一部(combat.ambush.team.share)を分けて、
-       * target(部隊から rangeM の内の、隠れられる森・町など)に出す。着くと伏撃の姿勢で待ち、撃ち合いの後に親へ戻る。指揮ポイントを1つ使う
+       * target(部隊から rangeM の内の、隠れられる森・町など)に出す。着くと伏撃の姿勢で待ち、撃ち合いの後に親へ戻る。支援ポイントを1つ使う
        */
       type: "ambushTeam";
       unitId: string;
@@ -484,7 +485,7 @@ export function scheduleHqCommands(
   units: ReadonlyMap<string, Unit>,
   currentTurn: number,
   ctx: SimContext,
-  spend: (side: string) => boolean = () => true,
+  spend: (side: string, cost?: number) => boolean = () => true,
   air: { left: AirSorties; pending: readonly AirMission[]; airborneReady?: AirborneReady } = { left: {}, pending: [] },
   naval: { left: Record<string, number>; pending: readonly NavalMission[] } = { left: {}, pending: [] },
   patrolsLeft: Record<string, number> = {},
@@ -581,13 +582,14 @@ export function scheduleHqCommands(
       rejected.push({ command: c, reason });
       continue;
     }
-    // 工兵の作業は指揮ポイントを使わない(作業する部隊が止まることが代償。ユーザー判断)
+    // 工兵の作業は支援ポイントを使わない(作業する部隊が止まることが代償。ユーザー判断)
     if (isEngineerCommand(c)) {
       engineerOrders.push(engineerOrder(c));
       continue;
     }
-    if (!spend(c.side)) {
-      rejected.push({ command: c, reason: "指揮ポイントが足りません" });
+    // 斥候・撤退も使わない。ほかの支援は1つずつ使う(support.ts。ユーザー判断 2026-12)
+    if (!spend(c.side, supportCost(c))) {
+      rejected.push({ command: c, reason: "支援ポイントが足りません" });
       continue;
     }
     if (c.type === "ambushTeam") {

@@ -79,3 +79,4 @@ export * from "./engineering.js";
 export * from "./comms.js";
 export * from "./antiair.js";
 export * from "./ambush-team.js";
+export * from "./support.js";

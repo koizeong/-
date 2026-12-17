@@ -327,8 +327,8 @@
       }
     },
     "commandPoints": {
-      "au": 6,
-      "jp": 6
+      "jp": 1,
+      "au": 1
     },
     "weather": {
       "initial": "overcast",

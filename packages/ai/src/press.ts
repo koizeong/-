@@ -11,7 +11,7 @@ const PRESS_MAX_SUPPRESSION = 0.5;
 const PRESS_MAX_ENTRENCHMENT = 2;
 /** 消耗を抑えたい意欲がこれ以上なら詰めない */
 const PRESS_MAX_PRESERVE = 0.75;
-/** 詰める命令の優先度(指揮ポイントが足りないときに、移動の命令より先に残す) */
+/** 詰める命令の優先度(命令の並びで移動の命令より先に置く) */
 export const PRESS_PRIORITY = 25;
 
 const BAND: Record<LossBand, number> = { slight: 0, light: 1, moderate: 2, heavy: 3 };

@@ -289,8 +289,8 @@
       }
     },
     "commandPoints": {
-      "jp": 5,
-      "uk": 4
+      "jp": 2,
+      "uk": 1
     },
     "weather": {
       "initial": "rain",

@@ -348,8 +348,8 @@
       }
     },
     "commandPoints": {
-      "us": 8,
-      "de": 8
+      "us": 1,
+      "de": 1
     },
     "weather": {
       "initial": "overcast",

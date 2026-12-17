@@ -465,8 +465,8 @@
       }
     },
     "commandPoints": {
-      "ax": 12,
-      "br": 12
+      "ax": 3,
+      "br": 4
     },
     "weather": {
       "initial": "clear",
