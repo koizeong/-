@@ -558,6 +558,10 @@
           "y": 9320
         }
       ]
+    },
+    "supportPointsStart": {
+      "br": 12,
+      "de": 4
     }
   },
   "units": [

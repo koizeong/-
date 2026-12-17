@@ -184,7 +184,7 @@
     },
     "commandPoints": {
       "cn": 1,
-      "us": 2
+      "us": 1
     },
     "weather": {
       "initial": "clear",

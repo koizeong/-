@@ -868,7 +868,10 @@
         "toe": "us-ab-aaat-bn-1944",
         "availableFromTurn": 16
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 6
+    }
   },
   "units": [
     {

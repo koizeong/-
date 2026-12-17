@@ -733,6 +733,10 @@
           "y": 23907
         }
       ]
+    },
+    "supportPointsStart": {
+      "br": 12,
+      "de": 4
     }
   },
   "units": [

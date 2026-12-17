@@ -794,6 +794,10 @@
           "y": 9400
         }
       ]
+    },
+    "supportPointsStart": {
+      "uk": 8,
+      "de": 4
     }
   },
   "units": [

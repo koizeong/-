@@ -447,7 +447,11 @@
         },
         "known": true
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 6,
+      "de": 2
+    }
   },
   "units": [
     {

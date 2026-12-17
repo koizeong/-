@@ -345,7 +345,11 @@
         "strength": 0.6,
         "name": "予備の師団の連隊"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "au": 12,
+      "de": 2
+    }
   },
   "units": [
     {

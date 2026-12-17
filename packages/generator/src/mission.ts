@@ -1,4 +1,4 @@
-import { Rng, toeCost, toeIndirectMaxRange, type PackSet, type Toe, type WeaponPack } from "@brigade/sim-core";
+import { Rng, supportActionsPerTurn, supportIncome, toeCost, type AirForce, type PackSet, type SupportSource, type Toe, type ToePack, type WeaponPack } from "@brigade/sim-core";
 import { z } from "zod";
 import type { Biome } from "./biome.js";
 import { generateMap, type GeneratedMap, type Role, type TerrainFeature } from "./map.js";
@@ -941,20 +941,28 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
     return list.length === 1 && !Array.isArray(p) ? list[0]! : list;
   };
 
-  // 支援ポイント(ユーザー判断 2026-12。sim-core の support.ts):1ターンの分は、陣営の支援の手段
-  // (砲兵の部隊・飛行隊・前の空の任務の種類)の数の半分(切り上げ、最低1)。史実の作戦と同じ決め方(tools/scenarios/support_points.py)
-  const branchPack = packs.branches[branchesId];
-  const supportsFire = (toe: unknown) => {
-    const t = merged.toes[String(toe)];
-    return !!t && (branchPack?.branches[t.branch]?.holdingMultiplier ?? 1) < 1 && toeIndirectMaxRange(t, merged.weapons) > 0;
+  // 支援ポイント(ユーザー判断 2026-12。sim-core の support.ts):1ターンの分は、昼の1ターンに支援(砲兵の部隊・飛行隊の要請・前の空)を
+  // 出し切ったときの回数の半分(四捨五入、最低1)。史実の作戦と同じ決め方(tools/scenarios/support_points.py)。
+  // 第一次大戦(ルールパック ww1)は序盤に多め:攻める側(攻撃と防御・突破)は砲兵の部隊の数 × 2、ほかは × 1 を始めの持ち点に
+  const supportPacks = mergePacks(packs, addPacks(era.weapons), addPacks(era.toe));
+  const supportCtx = {
+    rules: packs.rules[rulesId]!,
+    branches: packs.branches[branchesId]!,
+    weapons: supportPacks.weapons,
+    toes: { id: "merged", toes: supportPacks.toes } as unknown as ToePack,
   };
-  const commandPoints = Object.fromEntries(
-    era.sides.map((s) => {
-      const art = [...units, ...reinforcements].filter((u) => (u as { side?: unknown }).side === s.id && supportsFire((u as { toe?: unknown }).toe)).length;
-      const sq = airForces?.find((f) => f.side === s.id)?.squadrons.length ?? Object.keys((air as Record<string, object>)[s.id] ?? {}).length;
-      return [s.id, Math.max(1, Math.ceil((art + sq) / 2))];
-    }),
-  );
+  const supportUnits = [...units, ...reinforcements].map((u) => ({ side: String((u as { side?: unknown }).side), toe: String((u as { toe?: unknown }).toe) }));
+  const commandPoints: Record<string, number> = {};
+  const supportPointsStart: Record<string, number> = {};
+  era.sides.forEach((s, i) => {
+    const actions = supportActionsPerTurn(s.id, { units: supportUnits, airForces: airForces as AirForce[] | undefined, air: air as SupportSource["air"] }, supportCtx);
+    commandPoints[s.id] = supportIncome(actions);
+    if (rulesId === "ww1") {
+      const art = supportActionsPerTurn(s.id, { units: supportUnits }, supportCtx);
+      const start = Math.round(art * ((defense || breakthrough) && i === attacker ? 2 : 1));
+      if (start > 0) supportPointsStart[s.id] = start;
+    }
+  });
 
   const file = {
     id: opts.id ?? specId(spec),
@@ -972,6 +980,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
       objectives,
       victory,
       commandPoints,
+      ...(Object.keys(supportPointsStart).length ? { supportPointsStart } : {}),
       weather,
       ...rulesExtra,
       ...(airForces ? { airForces } : Object.keys(air).length ? { air } : {}),

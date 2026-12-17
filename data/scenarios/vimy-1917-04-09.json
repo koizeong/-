@@ -445,6 +445,10 @@
           "y": 3716
         }
       ]
+    },
+    "supportPointsStart": {
+      "ca": 10,
+      "de": 3
     }
   },
   "units": [

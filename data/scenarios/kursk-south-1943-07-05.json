@@ -783,8 +783,8 @@
       }
     },
     "commandPoints": {
-      "de": 5,
-      "su": 3
+      "de": 3,
+      "su": 2
     },
     "weather": {
       "initial": "clear",

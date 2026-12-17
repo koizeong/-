@@ -445,7 +445,7 @@
       }
     },
     "commandPoints": {
-      "de": 2,
+      "de": 1,
       "al": 1
     },
     "weather": {
@@ -555,7 +555,10 @@
         },
         "notes": "機数は仮置き。TODO(要裏取り)"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "de": 2
+    }
   },
   "units": [
     {

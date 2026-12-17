@@ -256,7 +256,11 @@
         "strength": 0.5,
         "name": "逆襲部隊(夕)"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "us": 4,
+      "de": 2
+    }
   },
   "units": [
     {

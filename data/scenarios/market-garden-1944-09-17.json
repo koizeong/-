@@ -817,7 +817,7 @@
       }
     },
     "commandPoints": {
-      "al": 2,
+      "al": 1,
       "de": 2
     },
     "weather": {
@@ -1342,7 +1342,10 @@
         "name": "第1空挺師団 空挺工兵",
         "training": "elite"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "al": 24
+    }
   },
   "units": [
     {

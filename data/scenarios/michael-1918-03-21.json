@@ -313,7 +313,11 @@
         "strength": 0.8,
         "name": "軍団の予備の旅団"
       }
-    ]
+    ],
+    "supportPointsStart": {
+      "de": 12,
+      "uk": 2
+    }
   },
   "units": [
     {

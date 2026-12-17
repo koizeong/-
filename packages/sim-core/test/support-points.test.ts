@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { resolveTurn, supportAvailable, supportCost, type HqCommand, type SimContext } from "../src/index.js";
-import { ger, inf, state, unitOf, wideCtx } from "./helpers.js";
+import { buildScenario, resolveTurn, supportActionsPerTurn, supportAvailable, supportCost, supportIncome, type HqCommand, type SimContext } from "../src/index.js";
+import { ger, inf, loadPacks, loadScenarioJson, state, unitOf, wideCtx } from "./helpers.js";
 
 // 支援ポイント(ユーザー判断 2026-12):命令は使わず、支援だけが使う。使わなかった分は上限なく持ち越す
 const ctx: SimContext = { ...wideCtx, scenario: { ...wideCtx.scenario, commandPoints: { us: 1 } } };
@@ -60,5 +60,32 @@ describe("支援ポイント", () => {
     expect(supportCost({ side: "us", type: "patrol", unitId: "a", target: at })).toBe(0);
     expect(supportCost({ side: "us", type: "retreat", unitId: "a" } as HqCommand)).toBe(0);
     expect(supportCost({ side: "us", type: "breachObstacle", unitId: "a", obstacleId: "o" } as HqCommand)).toBe(0);
+  });
+});
+
+describe("支給量の物差し(出し切ったときの回数)", () => {
+  const packs = loadPacks();
+  const loaded = (id: string) => {
+    const r = buildScenario(loadScenarioJson(id), packs);
+    if (!r.ok) throw new Error(r.errors.join("\n"));
+    const sc = r.value.ctx.scenario;
+    const units = [...r.value.units, ...sc.reinforcements].map((u) => ({ side: u.side, toe: u.toe }));
+    return { ctx: r.value.ctx, sc, units };
+  };
+
+  it("砲兵だけなら砲兵の部隊の数、飛行隊・艦砲は1日の回数を昼のターンに割って足す", () => {
+    const { ctx, sc, units } = loaded("iwo-jima-1945-02-19");
+    const art = supportActionsPerTurn("us", { units }, ctx);
+    const all = supportActionsPerTurn("us", { units, airForces: sc.airForces, air: sc.air, naval: sc.naval, night: sc.night }, ctx);
+    expect(Number.isInteger(art)).toBe(true);
+    expect(art).toBeGreaterThan(0);
+    // 艦砲 10回/日 ÷ 昼12ターン と、F6F・TBM の要請の分
+    expect(all - art).toBeGreaterThan(10 / 12);
+  });
+
+  it("1ターンの支給は半分(四捨五入、最低1)", () => {
+    expect(supportIncome(0)).toBe(1);
+    expect(supportIncome(3)).toBe(2);
+    expect(supportIncome(9.58)).toBe(5);
   });
 });
