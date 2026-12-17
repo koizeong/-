@@ -1,0 +1,1108 @@
+{
+  "id": "cw-us",
+  "notes": "架空の米ソ大戦(1962年・1980年)の米軍の武器と装備品(ユーザー判断 2026-12、CW4)。ルールパック cold-war と使う。根拠と信頼度は docs/research/cold-war.md の6、装甲・貫通力・火器の数の多くは仮置きで TODO(要裏取り)。作り直しは tools/packs/build_cold_war.py",
+  "personnelHitPoints": 0.5,
+  "weapons": {
+    "us62-m14": {
+      "name": "小銃 M14(7.62mm)",
+      "bands": [
+        {
+          "maxRangeM": 150,
+          "power": 0.045833
+        },
+        {
+          "maxRangeM": 300,
+          "power": 0.0275
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.006875
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 2.865e-05,
+      "suppression": 0.6,
+      "antiAir": 0
+    },
+    "us80-m16": {
+      "name": "突撃銃 M16A1(5.56mm)",
+      "bands": [
+        {
+          "maxRangeM": 150,
+          "power": 0.076389
+        },
+        {
+          "maxRangeM": 300,
+          "power": 0.045833
+        },
+        {
+          "maxRangeM": 460,
+          "power": 0.011458
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 4.774e-05,
+      "suppression": 0.6,
+      "antiAir": 0
+    },
+    "uscw-m60": {
+      "name": "汎用機関銃 M60(7.62mm)",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.275
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.1375
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.04125
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00017188,
+      "suppression": 1.15,
+      "antiAir": 0.004125
+    },
+    "uscw-m2": {
+      "name": "重機関銃 M2 12.7mm",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.33
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.198
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.0825
+        },
+        {
+          "maxRangeM": 1800,
+          "power": 0.033
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00020625,
+      "suppression": 1.15,
+      "antiAir": 0.1
+    },
+    "uscw-mg-veh": {
+      "name": "車載の機関銃(7.62mm)",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.1375
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.06875
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.020625
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 8.594e-05,
+      "suppression": 1.15,
+      "antiAir": 0.002063
+    },
+    "uscw-m79": {
+      "name": "擲弾発射器 M79(40mm)",
+      "bands": [
+        {
+          "maxRangeM": 350,
+          "power": 0.048585
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00012956,
+      "suppression": 1.2,
+      "antiAir": 0,
+      "arcing": true
+    },
+    "uscw-mortar81": {
+      "name": "81mm 迫撃砲 M29",
+      "bands": [
+        {
+          "maxRangeM": 4700,
+          "power": 0.429183
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00114449,
+      "suppression": 1.5,
+      "antiAir": 0,
+      "arcing": true
+    },
+    "uscw-mortar107": {
+      "name": "4.2インチ(107mm)迫撃砲 M30",
+      "bands": [
+        {
+          "maxRangeM": 5650,
+          "power": 0.960803
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00256214,
+      "suppression": 1.5,
+      "antiAir": 0,
+      "arcing": true
+    },
+    "us62-m20": {
+      "name": "3.5インチ ロケット発射器 M20",
+      "bands": [
+        {
+          "maxRangeM": 150,
+          "power": 0.333333,
+          "penetrationMm": 280
+        },
+        {
+          "maxRangeM": 300,
+          "power": 0.133333,
+          "penetrationMm": 280
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00041667,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "us80-m72": {
+      "name": "66mm 対戦車ロケット M72 LAW(使い捨て)",
+      "bands": [
+        {
+          "maxRangeM": 150,
+          "power": 0.2,
+          "penetrationMm": 300
+        },
+        {
+          "maxRangeM": 200,
+          "power": 0.08,
+          "penetrationMm": 300
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00025,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "uscw-m67": {
+      "name": "90mm 無反動砲 M67",
+      "bands": [
+        {
+          "maxRangeM": 400,
+          "power": 0.4,
+          "penetrationMm": 350
+        },
+        {
+          "maxRangeM": 800,
+          "power": 0.16,
+          "penetrationMm": 350
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0005,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "uscw-m40": {
+      "name": "106mm 無反動砲 M40",
+      "bands": [
+        {
+          "maxRangeM": 1100,
+          "power": 0.666666,
+          "penetrationMm": 400
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.266666,
+          "penetrationMm": 400
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00083334,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "us80-tow": {
+      "name": "対戦車誘導弾 TOW(BGM-71A)",
+      "bands": [
+        {
+          "maxRangeM": 3000,
+          "power": 0.666667,
+          "penetrationMm": 430
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00111111,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true,
+      "guided": {
+        "guidance": "saclos",
+        "minRangeM": 65,
+        "speedMps": 290
+      }
+    },
+    "us80-dragon": {
+      "name": "対戦車誘導弾 ドラゴン(M47)",
+      "bands": [
+        {
+          "maxRangeM": 1000,
+          "power": 0.333333,
+          "penetrationMm": 450
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00055556,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true,
+      "guided": {
+        "guidance": "saclos",
+        "minRangeM": 65,
+        "speedMps": 100
+      }
+    },
+    "us62-90mm-m41": {
+      "name": "90mm M41(M48A2)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6,
+          "penetrationMm": 300
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.45,
+          "penetrationMm": 275
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.45,
+          "penetrationMm": 245
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.21,
+          "penetrationMm": 245
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.21,
+          "penetrationMm": 218
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.001125,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "us62-105mm-m68": {
+      "name": "105mm M68(M60・M392 APDS)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.675,
+          "penetrationMm": 275
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.50625,
+          "penetrationMm": 275
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.50625,
+          "penetrationMm": 260
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.23625,
+          "penetrationMm": 260
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00126563,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "us80-105mm-m68": {
+      "name": "105mm M68(M60A1・M60A3・M1・M735 APFSDS)",
+      "bands": [
+        {
+          "maxRangeM": 1000,
+          "power": 0.675,
+          "penetrationMm": 400
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.54,
+          "penetrationMm": 390
+        },
+        {
+          "maxRangeM": 3000,
+          "power": 0.30375,
+          "penetrationMm": 380
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00126563,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "us62-155-m114": {
+      "name": "155mm 榴弾砲 M114(牽引)",
+      "bands": [
+        {
+          "maxRangeM": 14600,
+          "power": 6.64252
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.04151575,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "us80-155-m109a1": {
+      "name": "155mm 自走榴弾砲 M109A1",
+      "bands": [
+        {
+          "maxRangeM": 18100,
+          "power": 6.64252
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.04151575,
+      "suppression": 1.5,
+      "antiAir": 0
+    }
+  },
+  "equipment": {
+    "us62-m14": {
+      "name": "M14 小銃",
+      "short": "M14",
+      "nation": "us",
+      "category": "rifle",
+      "years": {
+        "from": 1959,
+        "to": 1970
+      },
+      "weapons": [
+        {
+          "weapon": "us62-m14",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "us80-m16": {
+      "name": "M16A1 突撃銃",
+      "short": "M16A1",
+      "nation": "us",
+      "category": "rifle",
+      "years": {
+        "from": 1967,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-m16",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "uscw-m60": {
+      "name": "M60 汎用機関銃",
+      "short": "M60",
+      "nation": "us",
+      "category": "lmg",
+      "years": {
+        "from": 1957,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m60",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0
+    },
+    "uscw-m2": {
+      "name": "M2 重機関銃 12.7mm",
+      "short": "M2",
+      "nation": "us",
+      "category": "hmg",
+      "years": {
+        "from": 1933,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0
+    },
+    "uscw-m79": {
+      "name": "M79 擲弾発射器",
+      "short": "M79",
+      "nation": "us",
+      "category": "other",
+      "years": {
+        "from": 1961,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m79",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "uscw-mortar81": {
+      "name": "81mm 迫撃砲 M29",
+      "short": "81mm迫",
+      "nation": "us",
+      "category": "mortar",
+      "years": {
+        "from": 1952,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-mortar81",
+          "count": 1
+        }
+      ],
+      "crew": 5,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": "4.2(TODO)",
+        "最大射程 m": "4,700(TODO)"
+      }
+    },
+    "uscw-mortar107": {
+      "name": "4.2インチ迫撃砲 M30",
+      "short": "4.2インチ迫",
+      "nation": "us",
+      "category": "mortar",
+      "years": {
+        "from": 1951,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-mortar107",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": "12.3(TODO)",
+        "最大射程 m": "5,650(TODO)"
+      }
+    },
+    "us62-m20": {
+      "name": "3.5インチ ロケット発射器 M20(スーパー・バズーカ)",
+      "short": "M20",
+      "nation": "us",
+      "category": "at_launcher",
+      "years": {
+        "from": 1950,
+        "to": 1965
+      },
+      "weapons": [
+        {
+          "weapon": "us62-m20",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0
+    },
+    "us80-m72": {
+      "name": "M72 LAW 66mm 対戦車ロケット",
+      "short": "M72 LAW",
+      "nation": "us",
+      "category": "at_launcher",
+      "years": {
+        "from": 1963,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-m72",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0,
+      "description": "使い捨ての軽い対戦車ロケット。分隊に何本も配る。貫通力は TODO(要裏取り)"
+    },
+    "uscw-m67": {
+      "name": "M67 90mm 無反動砲",
+      "short": "M67 RR",
+      "nation": "us",
+      "category": "at_launcher",
+      "years": {
+        "from": 1959,
+        "to": 1980
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m67",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0
+    },
+    "uscw-m40-jeep": {
+      "name": "M40 106mm 無反動砲(ジープ搭載)",
+      "short": "M40 RR",
+      "nation": "us",
+      "category": "at_gun",
+      "years": {
+        "from": 1955,
+        "to": 1980
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m40",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0,
+      "specs": {
+        "有効射程 m": "1,100(TODO)"
+      },
+      "description": "M151 ジープに載せた無反動砲。1960年代の大隊の対戦車小隊"
+    },
+    "us80-dragon": {
+      "name": "M47 ドラゴン 対戦車誘導弾",
+      "short": "ドラゴン",
+      "nation": "us",
+      "category": "atgm",
+      "years": {
+        "from": 1975,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-dragon",
+          "count": 1
+        }
+      ],
+      "crew": 1,
+      "hitPoints": 0.0,
+      "specs": {
+        "射程 m": "65〜1,000",
+        "貫通 mm": "400〜500(資料で割れる)"
+      },
+      "description": "肩に当てて撃つ中距離の誘導弾。歩兵分隊に1つ。照準を当て続ける間は撃った兵がさらされる"
+    },
+    "us80-tow": {
+      "name": "TOW 対戦車誘導弾(地上の発射機)",
+      "short": "TOW",
+      "nation": "us",
+      "category": "atgm",
+      "years": {
+        "from": 1970,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-tow",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 0.0,
+      "specs": {
+        "射程 m": "65〜3,000",
+        "貫通 mm": "約430(BGM-71A)"
+      },
+      "description": "有線の半自動指令照準線一致の誘導弾。M113 の荷台に載せた TOW やジープ搭載"
+    },
+    "us62-m48a2": {
+      "name": "M48A2 パットン中戦車",
+      "short": "M48A2",
+      "nation": "us",
+      "category": "tank",
+      "years": {
+        "from": 1956,
+        "to": 1975
+      },
+      "weapons": [
+        {
+          "weapon": "us62-90mm-m41",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 200,
+        "side": 76,
+        "rear": 50,
+        "turretFront": 180,
+        "turretSide": 76
+      },
+      "specs": {
+        "重量 t": 47
+      },
+      "description": "90mm 砲。1962年の在欧米軍の戦車の多く(TODO(要裏取り):M60 への置き換えの進み具合)"
+    },
+    "us62-m60": {
+      "name": "M60 主力戦車",
+      "short": "M60",
+      "nation": "us",
+      "category": "tank",
+      "years": {
+        "from": 1960,
+        "to": 1975
+      },
+      "weapons": [
+        {
+          "weapon": "us62-105mm-m68",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 258,
+        "side": 74,
+        "rear": 45,
+        "turretFront": 230,
+        "turretSide": 100
+      },
+      "specs": {
+        "重量 t": 46
+      },
+      "description": "105mm M68。1960年に配備が始まった。砲塔は M48 と同じ形(A1 で長い砲塔に)"
+    },
+    "us80-m60a1": {
+      "name": "M60A1 主力戦車(AOS)",
+      "short": "M60A1",
+      "nation": "us",
+      "category": "tank",
+      "years": {
+        "from": 1972,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-105mm-m68",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.5,
+      "armored": true,
+      "armorMm": {
+        "front": 258,
+        "side": 74,
+        "rear": 45,
+        "turretFront": 250,
+        "turretSide": 110
+      },
+      "specs": {
+        "重量 t": 49
+      },
+      "description": "1980年の在欧米軍の戦車の主力。安定装置(AOS)はあるが熱線映像はない(夜は白色・赤外線の探照灯)",
+      "stabilized": 0.5
+    },
+    "us80-m60a3": {
+      "name": "M60A3(TTS)主力戦車",
+      "short": "M60A3",
+      "nation": "us",
+      "category": "tank",
+      "years": {
+        "from": 1979,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-105mm-m68",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.5,
+      "armored": true,
+      "armorMm": {
+        "front": 258,
+        "side": 74,
+        "rear": 45,
+        "turretFront": 250,
+        "turretSide": 110
+      },
+      "specs": {
+        "重量 t": 52
+      },
+      "description": "熱線映像の照準器(TTS)と、レーザー測遠機・弾道計算機",
+      "stabilized": 0.7,
+      "sight": "thermal"
+    },
+    "us80-m1": {
+      "name": "M1 エイブラムス主力戦車",
+      "short": "M1",
+      "nation": "us",
+      "category": "tank",
+      "years": {
+        "from": 1980,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-105mm-m68",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 2
+        },
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 5.0,
+      "armored": true,
+      "armorMm": {
+        "front": 350,
+        "side": 70,
+        "rear": 45,
+        "turretFront": 400,
+        "turretSide": 120,
+        "heatMultiplier": 2.0
+      },
+      "specs": {
+        "重量 t": 54.5,
+        "最高速度 km/h": 72
+      },
+      "description": "1980年に第3機甲師団などへ配備が始まったばかり(1980年の作戦に出すかは作戦で決める)。複合装甲の値は見積もりで TODO(要裏取り:Hunnicutt『Abrams』)",
+      "stabilized": 0.9,
+      "sight": "thermal"
+    },
+    "uscw-m113": {
+      "name": "M113 装甲兵員輸送車",
+      "short": "M113",
+      "nation": "us",
+      "category": "apc",
+      "years": {
+        "from": 1960,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 12,
+        "rear": 12
+      },
+      "specs": {
+        "乗せる兵 名": 11
+      },
+      "description": "アルミの車体。小銃弾と砲弾の破片を防ぐ程度"
+    },
+    "us80-m901": {
+      "name": "M901 ITV(TOW の改良型発射機の車両)",
+      "short": "M901 ITV",
+      "nation": "us",
+      "category": "tank_destroyer",
+      "years": {
+        "from": 1979,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-tow",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 12,
+        "rear": 12
+      },
+      "description": "M113 の車体に TOW の2連の発射機。撃つ前に止まって発射機を上げる(移動中は撃てない)"
+    },
+    "uscw-m106": {
+      "name": "M106 自走迫撃砲(4.2インチ)",
+      "short": "M106",
+      "nation": "us",
+      "category": "spg",
+      "years": {
+        "from": 1964,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-mortar107",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 12,
+        "rear": 12
+      }
+    },
+    "uscw-m125": {
+      "name": "M125 自走迫撃砲(81mm)",
+      "short": "M125",
+      "nation": "us",
+      "category": "spg",
+      "years": {
+        "from": 1964,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-mortar81",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 12,
+        "rear": 12
+      }
+    },
+    "us80-m109a1": {
+      "name": "M109A1 155mm 自走榴弾砲",
+      "short": "M109A1",
+      "nation": "us",
+      "category": "spg",
+      "years": {
+        "from": 1973,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-155-m109a1",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-m2",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 20,
+        "side": 15,
+        "rear": 15
+      },
+      "specs": {
+        "弾 kg": "約43(TODO)",
+        "最大射程 m": "18,100(TODO)"
+      }
+    },
+    "us62-m114": {
+      "name": "M114 155mm 榴弾砲(牽引)",
+      "short": "M114",
+      "nation": "us",
+      "category": "howitzer",
+      "years": {
+        "from": 1942,
+        "to": 1980
+      },
+      "weapons": [
+        {
+          "weapon": "us62-155-m114",
+          "count": 1
+        }
+      ],
+      "crew": 11,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": "約43",
+        "最大射程 m": "14,600(TODO)"
+      }
+    },
+    "uscw-truck": {
+      "name": "2½トン・トラック(M35)",
+      "short": "トラック",
+      "nation": "us",
+      "category": "truck",
+      "years": {
+        "from": 1950,
+        "to": 1990
+      },
+      "weapons": [],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "uscw-jeep": {
+      "name": "¼トン・トラック(M151)",
+      "short": "ジープ",
+      "nation": "us",
+      "category": "truck",
+      "years": {
+        "from": 1960,
+        "to": 1990
+      },
+      "weapons": [],
+      "crew": 0,
+      "hitPoints": 0.0
+    }
+  }
+}

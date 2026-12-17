@@ -1,0 +1,749 @@
+{
+  "id": "cw-us",
+  "notes": "架空の米ソ大戦の米軍の実数の編制表(1962年=ROAD の E 系、1980年=H 系)。火器の数の多くは仮置き。作り直しは tools/packs/build_cold_war.py",
+  "toes": {
+    "us62-tank-bn-m48a2": {
+      "name": "戦車大隊(M48A2・米1962)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 33.12,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 90
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "us62-m48a2",
+              "count": 3
+            },
+            {
+              "item": "uscw-mortar107",
+              "count": 4
+            },
+            {
+              "item": "uscw-truck",
+              "count": 15
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us62-m48a2",
+              "count": 17
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us62-tank-bn-m60": {
+      "name": "戦車大隊(M60・米1962)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 35.91,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 90
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "us62-m60",
+              "count": 3
+            },
+            {
+              "item": "uscw-mortar107",
+              "count": 4
+            },
+            {
+              "item": "uscw-truck",
+              "count": 15
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us62-m60",
+              "count": 17
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us62-mech-bn": {
+      "name": "機械化歩兵大隊(M113・米1962)",
+      "branch": "infantry",
+      "armorRatio": 0.2,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 72.82,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 220,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 180
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "uscw-mortar107",
+              "count": 4
+            },
+            {
+              "item": "uscw-m40-jeep",
+              "count": 6
+            },
+            {
+              "item": "uscw-m113",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 15
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "機械化歩兵中隊",
+          "count": 3,
+          "personnel": 190,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 150
+            },
+            {
+              "item": "uscw-m60",
+              "count": 8
+            },
+            {
+              "item": "us62-m20",
+              "count": 9
+            },
+            {
+              "item": "uscw-m67",
+              "count": 3
+            },
+            {
+              "item": "uscw-mortar81",
+              "count": 3
+            },
+            {
+              "item": "uscw-m113",
+              "count": 12
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "marchAs": "armor",
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "mechanized"
+        ]
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us62-fa-bn-155": {
+      "name": "野砲兵大隊(155mm・米1962)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 372.22,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 100
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊(155mm)",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 90
+            },
+            {
+              "item": "uscw-m60",
+              "count": 2
+            },
+            {
+              "item": "us62-m114",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "us"
+    },
+    "us80-tank-bn-m60a1": {
+      "name": "戦車大隊(M60A1・米1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 37.08,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 120
+            },
+            {
+              "item": "uscw-m60",
+              "count": 6
+            },
+            {
+              "item": "us80-m60a1",
+              "count": 2
+            },
+            {
+              "item": "uscw-m106",
+              "count": 4
+            },
+            {
+              "item": "uscw-m113",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us80-m60a1",
+              "count": 17
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us80-tank-bn-m60a3": {
+      "name": "戦車大隊(M60A3・米1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 37.08,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 120
+            },
+            {
+              "item": "uscw-m60",
+              "count": 6
+            },
+            {
+              "item": "us80-m60a3",
+              "count": 2
+            },
+            {
+              "item": "uscw-m106",
+              "count": 4
+            },
+            {
+              "item": "uscw-m113",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us80-m60a3",
+              "count": 17
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us80-tank-bn-m1": {
+      "name": "戦車大隊(M1・米1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 38.76,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 120
+            },
+            {
+              "item": "uscw-m60",
+              "count": 6
+            },
+            {
+              "item": "us80-m1",
+              "count": 2
+            },
+            {
+              "item": "uscw-m106",
+              "count": 4
+            },
+            {
+              "item": "uscw-m113",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us80-m1",
+              "count": 17
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us80-mech-bn": {
+      "name": "機械化歩兵大隊(M113・米1980)",
+      "branch": "infantry",
+      "armorRatio": 0.2,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 120.19,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 200,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 170
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "uscw-m106",
+              "count": 4
+            },
+            {
+              "item": "uscw-m113",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "機械化歩兵中隊",
+          "count": 3,
+          "personnel": 180,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 140
+            },
+            {
+              "item": "uscw-m60",
+              "count": 9
+            },
+            {
+              "item": "uscw-m79",
+              "count": 9
+            },
+            {
+              "item": "us80-m72",
+              "count": 18
+            },
+            {
+              "item": "us80-dragon",
+              "count": 9
+            },
+            {
+              "item": "us80-tow",
+              "count": 2
+            },
+            {
+              "item": "uscw-m125",
+              "count": 3
+            },
+            {
+              "item": "uscw-m113",
+              "count": 15
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "対戦車中隊(ITV)",
+          "count": 1,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 50
+            },
+            {
+              "item": "us80-m901",
+              "count": 12
+            },
+            {
+              "item": "uscw-m113",
+              "count": 1
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "marchAs": "armor",
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "mechanized"
+        ]
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
+    "us80-fa-bn-m109": {
+      "name": "野砲兵大隊(M109A1・米1980)",
+      "branch": "sp_artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 686.49,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 130,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 110
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊(M109A1)",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 80
+            },
+            {
+              "item": "uscw-m60",
+              "count": 2
+            },
+            {
+              "item": "us80-m109a1",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 8
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "us"
+    },
+    "us80-acr-sqn": {
+      "name": "機甲騎兵大隊(第11機甲騎兵連隊・米1980)",
+      "branch": "armor",
+      "armorRatio": 0.5,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 112.98,
+        "fuelCapacityT": 12,
+        "fuelPerKmT": 0.12
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 130
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "uscw-m113",
+              "count": 8
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部",
+          "recon": "motor"
+        },
+        {
+          "name": "騎兵中隊",
+          "count": 3,
+          "personnel": 140,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 100
+            },
+            {
+              "item": "uscw-m60",
+              "count": 9
+            },
+            {
+              "item": "us80-dragon",
+              "count": 6
+            },
+            {
+              "item": "us80-m60a1",
+              "count": 9
+            },
+            {
+              "item": "us80-m901",
+              "count": 2
+            },
+            {
+              "item": "uscw-m125",
+              "count": 3
+            },
+            {
+              "item": "uscw-m113",
+              "count": 9
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us80-m60a1",
+              "count": 17
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "自走砲中隊(M109A1)",
+          "count": 1,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 80
+            },
+            {
+              "item": "us80-m109a1",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 6
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "armored"
+        ]
+      },
+      "trains": "motor",
+      "nation": "us"
+    }
+  }
+}

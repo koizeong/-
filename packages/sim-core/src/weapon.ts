@@ -27,6 +27,8 @@ export const WeaponSchema = z
      * 実際の効果は目標の装甲化率で按分する
      */
     effectiveness: z.object({ soft: z.number().min(0), armored: z.number().min(0) }),
+    /** 成形炸薬(HEAT)の弾頭。装甲の厚さに目標の armorMm.heatMultiplier を掛けて比べる(対戦車誘導弾・RPG など) */
+    heat: z.boolean().optional(),
     /** 間接射撃(砲兵など)。直接射撃の戦闘解決では撃たない */
     indirect: z.boolean(),
     /** 撃っている間の弾薬消費(トン/分、1門・1挺あたり) */
@@ -127,6 +129,11 @@ export const ArmorMmSchema = z.object({
   rear: z.number().positive().optional(),
   turretFront: z.number().positive().optional(),
   turretSide: z.number().positive().optional(),
+  /**
+   * 成形炸薬(武器の heat)に対する装甲の厚さの倍率(省略は1)。複合装甲・空間装甲は、運動エネルギー弾より成形炸薬に
+   * ずっと強い(M1 の初期型は 約350mm 対 約700mm の見積もり。docs/research/cold-war.md)
+   */
+  heatMultiplier: z.number().positive().optional(),
 });
 
 /** 装備品の種類(表示・一覧の並べ方に使う。ルールには効かない) */
@@ -152,6 +159,9 @@ export const EQUIPMENT_CATEGORIES = [
   "spg",
   "armored_car",
   "halftrack",
+  "apc",
+  "ifv",
+  "atgm",
   "truck",
   "prime_mover",
   "warship",

@@ -1,0 +1,864 @@
+{
+  "id": "cw-su",
+  "notes": "架空の米ソ大戦のソ連軍の実数の編制表(1962年・1980年)。火器の数の多くは仮置き。作り直しは tools/packs/build_cold_war.py",
+  "toes": {
+    "su62-mr-bn": {
+      "name": "自動車化狙撃兵大隊(BTR-152・ソ連1962)",
+      "branch": "infantry",
+      "armorRatio": 0.2,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 43.36,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 30
+            },
+            {
+              "item": "su62-btr152",
+              "count": 2
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "自動車化狙撃兵中隊",
+          "count": 3,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 80
+            },
+            {
+              "item": "su62-rpd",
+              "count": 9
+            },
+            {
+              "item": "sucw-rpg7",
+              "count": 9
+            },
+            {
+              "item": "su62-sgm",
+              "count": 2
+            },
+            {
+              "item": "su62-btr152",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "迫撃砲中隊(82mm)",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 40
+            },
+            {
+              "item": "sucw-mortar82",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "無反動砲小隊",
+          "count": 1,
+          "personnel": 25,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 15
+            },
+            {
+              "item": "su62-b10",
+              "count": 3
+            },
+            {
+              "item": "sucw-truck",
+              "count": 3
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "marchAs": "armor",
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "mechanized"
+        ]
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su62-tank-bn-t55": {
+      "name": "戦車大隊(T-55・ソ連1962)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 17.58,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 20
+            },
+            {
+              "item": "su62-t55",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 35,
+          "equipment": [
+            {
+              "item": "su62-t55",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su62-art-bn-m30": {
+      "name": "砲兵大隊(M-30・ソ連1962)",
+      "branch": "artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 336.09,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 40
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊(122mm)",
+          "count": 3,
+          "personnel": 80,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 60
+            },
+            {
+              "item": "su62-m30",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su80-mr-bn-bmp": {
+      "name": "自動車化狙撃兵大隊(BMP-1・ソ連1980)",
+      "branch": "infantry",
+      "armorRatio": 0.2,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 88.42,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 30
+            },
+            {
+              "item": "su80-bmp1",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "自動車化狙撃兵中隊",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 70
+            },
+            {
+              "item": "su80-rpk",
+              "count": 9
+            },
+            {
+              "item": "sucw-pk",
+              "count": 3
+            },
+            {
+              "item": "sucw-rpg7",
+              "count": 9
+            },
+            {
+              "item": "su80-bmp1",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "迫撃砲中隊(120mm)",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "sucw-mortar120",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "対戦車小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 20
+            },
+            {
+              "item": "su80-spigot",
+              "count": 2
+            },
+            {
+              "item": "su80-spg9",
+              "count": 2
+            },
+            {
+              "item": "su80-bmp1",
+              "count": 2
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "擲弾発射器小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 24
+            },
+            {
+              "item": "su80-ags17",
+              "count": 6
+            },
+            {
+              "item": "su80-bmp1",
+              "count": 2
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "marchAs": "armor",
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "mechanized"
+        ]
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-mr-bn-btr": {
+      "name": "自動車化狙撃兵大隊(BTR-60PB・ソ連1980)",
+      "branch": "infantry",
+      "armorRatio": 0.2,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 75.89,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.075
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 30
+            },
+            {
+              "item": "sucw-btr60",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "自動車化狙撃兵中隊",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 70
+            },
+            {
+              "item": "su80-rpk",
+              "count": 9
+            },
+            {
+              "item": "sucw-pk",
+              "count": 3
+            },
+            {
+              "item": "sucw-rpg7",
+              "count": 9
+            },
+            {
+              "item": "sucw-btr60",
+              "count": 10
+            },
+            {
+              "item": "su80-spigot",
+              "count": 3
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "迫撃砲中隊(120mm)",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "sucw-mortar120",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "対戦車小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 20
+            },
+            {
+              "item": "su80-spigot",
+              "count": 2
+            },
+            {
+              "item": "su80-spg9",
+              "count": 2
+            },
+            {
+              "item": "sucw-btr60",
+              "count": 2
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "擲弾発射器小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 24
+            },
+            {
+              "item": "su80-ags17",
+              "count": 6
+            },
+            {
+              "item": "sucw-btr60",
+              "count": 2
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "marchAs": "armor",
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "mechanized"
+        ]
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-tank-bn-t64": {
+      "name": "戦車大隊(T-64A・ソ連1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 20.25,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 20
+            },
+            {
+              "item": "su80-t64",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 35,
+          "equipment": [
+            {
+              "item": "su80-t64",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-tank-bn-t72": {
+      "name": "戦車大隊(T-72・ソ連1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 20.25,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 20
+            },
+            {
+              "item": "su80-t72",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 35,
+          "equipment": [
+            {
+              "item": "su80-t72",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-tank-bn-t62": {
+      "name": "戦車大隊(T-62・自動車化狙撃兵連隊・ソ連1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 21.62,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 20
+            },
+            {
+              "item": "su80-t62",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 44,
+          "equipment": [
+            {
+              "item": "su80-t62",
+              "count": 13
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-tank-bn-t55": {
+      "name": "戦車大隊(T-55A・自動車化狙撃兵連隊・ソ連1980)",
+      "branch": "armor",
+      "armorRatio": 0.9,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 22.58,
+        "fuelCapacityT": 20,
+        "fuelPerKmT": 0.2
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 20
+            },
+            {
+              "item": "su80-t55",
+              "count": 1
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 3,
+          "personnel": 44,
+          "equipment": [
+            {
+              "item": "su80-t55",
+              "count": 13
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-atgm-bty": {
+      "name": "対戦車誘導弾中隊(9P148・ソ連1980)",
+      "branch": "antitank",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 5.81,
+        "fuelCapacityT": 6,
+        "fuelPerKmT": 0.06
+      },
+      "elements": [
+        {
+          "name": "中隊本部",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 15
+            },
+            {
+              "item": "sucw-truck",
+              "count": 2
+            }
+          ],
+          "group": "中隊本部"
+        },
+        {
+          "name": "対戦車小隊(スパンドレル)",
+          "count": 3,
+          "personnel": 12,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 6
+            },
+            {
+              "item": "su80-brdm-at5",
+              "count": 3
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "trains": "motor",
+      "nation": "su"
+    },
+    "su80-art-bn-2s1": {
+      "name": "砲兵大隊(2S1・ソ連1980)",
+      "branch": "sp_artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 244.43,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "su80-2s1",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su80-art-bn-2s3": {
+      "name": "砲兵大隊(2S3・ソ連1980)",
+      "branch": "sp_artillery",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 244.43,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.08
+      },
+      "elements": [
+        {
+          "name": "大隊本部・観測",
+          "count": 1,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "砲兵中隊",
+          "count": 3,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "su80-2s3",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "su"
+    }
+  }
+}

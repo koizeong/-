@@ -336,6 +336,7 @@ export function resolveElement(e: ToeElementInput, catalog: EquipmentCatalog | u
         rear: thinnest("rear")!,
         ...(thinnest("turretFront") !== undefined ? { turretFront: thinnest("turretFront")! } : {}),
         ...(thinnest("turretSide") !== undefined ? { turretSide: thinnest("turretSide")! } : {}),
+        ...(withArmor.some((a) => a.heatMultiplier !== undefined) ? { heatMultiplier: Math.min(...withArmor.map((a) => a.heatMultiplier ?? 1)) } : {}),
       }
     : undefined;
   const armorMm = e.armorMm ?? (armored ? derivedArmor : undefined);
@@ -401,6 +402,8 @@ export interface ArmorPlate {
   rear: number;
   /** 砲塔の正面・側面・背後(砲塔がなければ undefined) */
   turret?: { front: number; side: number; rear: number };
+  /** 成形炸薬に対する厚さの倍率(省略は1) */
+  heat?: number;
   weight: number;
 }
 
@@ -416,7 +419,7 @@ export function toeArmorPlates(toe: Toe): ArmorPlate[] | null {
     if (!e.armorMm) continue;
     const a = e.armorMm;
     const turret = a.turretFront !== undefined ? { front: a.turretFront, side: a.turretSide ?? a.turretFront, rear: a.turretSide ?? a.turretFront } : undefined;
-    out.push({ front: a.front, side: a.side, rear: a.rear ?? a.side, ...(turret ? { turret } : {}), weight: e.count * e.hitPoints });
+    out.push({ front: a.front, side: a.side, rear: a.rear ?? a.side, ...(turret ? { turret } : {}), ...(a.heatMultiplier !== undefined ? { heat: a.heatMultiplier } : {}), weight: e.count * e.hitPoints });
   }
   const r = out.length > 0 ? out : null;
   armorCache.set(toe, r);
@@ -436,12 +439,14 @@ export function toeArmorMm(toe: Toe): { front: number; side: number; rear: numbe
  * 貫通力 pen の武器の、装甲の部分への効き目の倍率(要素ごとの倍率を重みで平均)。
  * 砲塔のある要素は、車体と砲塔の倍率を turretShare で按分する
  */
-export function platesPenetrationFactor(pen: number, plates: readonly ArmorPlate[], face: ArmorFace, r: PenetrationRules): number {
+export function platesPenetrationFactor(pen0: number, plates: readonly ArmorPlate[], face: ArmorFace, r: PenetrationRules, heat = false): number {
   const share = r.turretShare ?? 0;
   let w = 0;
   let sum = 0;
   for (const p of plates) {
     w += p.weight;
+    // 成形炸薬は複合装甲の倍率だけ厚く見える(貫通力を割るのと同じ)
+    const pen = heat && p.heat ? pen0 / p.heat : pen0;
     const hull = penetrationFactor(pen, p[face], r);
     sum += (p.turret && share > 0 ? hull * (1 - share) + penetrationFactor(pen, p.turret[face], r) * share : hull) * p.weight;
   }
@@ -500,7 +505,7 @@ export function toeFire(
       const power = weaponPowerAt(w, d) * (weaponWeight ? weaponWeight(w) : 1);
       if (power === 0) continue;
       const pen = armor ? weaponPenetrationAt(w, d) : undefined;
-      const effect = pen === undefined ? weaponEffectAgainst(w, armorRatio) : weaponEffectAgainst(w, armorRatio, platesPenetrationFactor(pen, armor!.plates, armor!.face, armor!.rules));
+      const effect = pen === undefined ? weaponEffectAgainst(w, armorRatio) : weaponEffectAgainst(w, armorRatio, platesPenetrationFactor(pen, armor!.plates, armor!.face, armor!.rules, !!w.heat));
       const f = k * e.count * ref.count * power * effect;
       total += f;
       weighted += f * w.suppression;

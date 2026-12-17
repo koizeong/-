@@ -1,0 +1,1347 @@
+{
+  "id": "cw-su",
+  "notes": "架空の米ソ大戦(1962年・1980年)のソ連軍の武器と装備品(ユーザー判断 2026-12、CW4)。ルールパック cold-war と使う。根拠と信頼度は docs/research/cold-war.md の6、装甲・貫通力・火器の数の多くは仮置きで TODO(要裏取り)。作り直しは tools/packs/build_cold_war.py",
+  "personnelHitPoints": 0.5,
+  "weapons": {
+    "su62-akm": {
+      "name": "突撃銃 AKM(7.62mm)",
+      "bands": [
+        {
+          "maxRangeM": 150,
+          "power": 0.076389
+        },
+        {
+          "maxRangeM": 300,
+          "power": 0.045833
+        },
+        {
+          "maxRangeM": 400,
+          "power": 0.011458
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 4.774e-05,
+      "suppression": 0.6,
+      "antiAir": 0
+    },
+    "su80-ak74": {
+      "name": "突撃銃 AK-74(5.45mm)",
+      "bands": [
+        {
+          "maxRangeM": 150,
+          "power": 0.076389
+        },
+        {
+          "maxRangeM": 300,
+          "power": 0.045833
+        },
+        {
+          "maxRangeM": 450,
+          "power": 0.011458
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 4.774e-05,
+      "suppression": 0.6,
+      "antiAir": 0
+    },
+    "su62-rpd": {
+      "name": "軽機関銃 RPD",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.183333
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.091667
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.0275
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00011458,
+      "suppression": 1.15,
+      "antiAir": 0.00275
+    },
+    "su80-rpk": {
+      "name": "分隊支援火器 RPK-74",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.11
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.055
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.0165
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 6.875e-05,
+      "suppression": 1.15,
+      "antiAir": 0.00165
+    },
+    "sucw-pk": {
+      "name": "汎用機関銃 PK・PKM",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.275
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.1375
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.04125
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00017188,
+      "suppression": 1.15,
+      "antiAir": 0.004125
+    },
+    "su62-sgm": {
+      "name": "重機関銃 SGM(三脚)",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.275
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.165
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.06875
+        },
+        {
+          "maxRangeM": 1800,
+          "power": 0.0275
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00017188,
+      "suppression": 1.15,
+      "antiAir": 0.004125
+    },
+    "sucw-kpvt": {
+      "name": "重機関銃 KPVT 14.5mm(車載)",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.44
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.264
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.11
+        },
+        {
+          "maxRangeM": 1800,
+          "power": 0.044
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.000275,
+      "suppression": 1.15,
+      "antiAir": 0.12
+    },
+    "sucw-dshk": {
+      "name": "重機関銃 DShKM 12.7mm(車載)",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.33
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.198
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.0825
+        },
+        {
+          "maxRangeM": 1800,
+          "power": 0.033
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00020625,
+      "suppression": 1.15,
+      "antiAir": 0.1
+    },
+    "sucw-pkt": {
+      "name": "車載の機関銃 PKT",
+      "bands": [
+        {
+          "maxRangeM": 300,
+          "power": 0.1375
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.06875
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.020625
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 8.594e-05,
+      "suppression": 1.15,
+      "antiAir": 0.002063
+    },
+    "su80-ags17": {
+      "name": "自動擲弾発射器 AGS-17(30mm)",
+      "bands": [
+        {
+          "maxRangeM": 1700,
+          "power": 0.255194
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00068052,
+      "suppression": 1.6,
+      "antiAir": 0,
+      "arcing": true
+    },
+    "sucw-mortar82": {
+      "name": "82mm 迫撃砲",
+      "bands": [
+        {
+          "maxRangeM": 3040,
+          "power": 0.341764
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00091137,
+      "suppression": 1.5,
+      "antiAir": 0,
+      "arcing": true
+    },
+    "sucw-mortar120": {
+      "name": "120mm 迫撃砲",
+      "bands": [
+        {
+          "maxRangeM": 5700,
+          "power": 1.164805
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00310615,
+      "suppression": 1.5,
+      "antiAir": 0,
+      "arcing": true
+    },
+    "sucw-rpg7": {
+      "name": "対戦車擲弾発射器 RPG-7(PG-7V)",
+      "bands": [
+        {
+          "maxRangeM": 200,
+          "power": 0.333333,
+          "penetrationMm": 300
+        },
+        {
+          "maxRangeM": 330,
+          "power": 0.133333,
+          "penetrationMm": 300
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00041667,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "su62-b10": {
+      "name": "82mm 無反動砲 B-10",
+      "bands": [
+        {
+          "maxRangeM": 400,
+          "power": 0.4,
+          "penetrationMm": 240
+        },
+        {
+          "maxRangeM": 600,
+          "power": 0.16,
+          "penetrationMm": 240
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0005,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "su80-spg9": {
+      "name": "73mm 無反動砲 SPG-9",
+      "bands": [
+        {
+          "maxRangeM": 800,
+          "power": 0.499999,
+          "penetrationMm": 300
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.199999,
+          "penetrationMm": 300
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.000625,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "su80-2a28": {
+      "name": "73mm 低圧砲 2A28 グロム(BMP-1)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.233333,
+          "penetrationMm": 330
+        },
+        {
+          "maxRangeM": 800,
+          "power": 0.093333,
+          "penetrationMm": 330
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00029167,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true
+    },
+    "sucw-sagger": {
+      "name": "対戦車誘導弾 9M14 マリュートカ(AT-3 サガー)",
+      "bands": [
+        {
+          "maxRangeM": 3000,
+          "power": 0.333333,
+          "penetrationMm": 400
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00055556,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true,
+      "guided": {
+        "guidance": "mclos",
+        "minRangeM": 500,
+        "speedMps": 120
+      }
+    },
+    "su80-spigot": {
+      "name": "対戦車誘導弾 9M111 ファゴット(AT-4 スピゴット)",
+      "bands": [
+        {
+          "maxRangeM": 2000,
+          "power": 0.5,
+          "penetrationMm": 500
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00083333,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true,
+      "guided": {
+        "guidance": "saclos",
+        "minRangeM": 70,
+        "speedMps": 185
+      }
+    },
+    "su80-spandrel": {
+      "name": "対戦車誘導弾 9M113 コンクルス(AT-5 スパンドレル)",
+      "bands": [
+        {
+          "maxRangeM": 4000,
+          "power": 0.666667,
+          "penetrationMm": 550
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00111111,
+      "suppression": 0.35,
+      "antiAir": 0,
+      "heat": true,
+      "guided": {
+        "guidance": "saclos",
+        "minRangeM": 100,
+        "speedMps": 200
+      }
+    },
+    "su62-d10t": {
+      "name": "100mm D-10T(T-54・T-55・BR-412D)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.65,
+          "penetrationMm": 200
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.4875,
+          "penetrationMm": 185
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.4875,
+          "penetrationMm": 170
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.2275,
+          "penetrationMm": 170
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.2275,
+          "penetrationMm": 155
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00121875,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "su80-d10t": {
+      "name": "100mm D-10T2S(T-55・3BM8 APDS)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.65,
+          "penetrationMm": 290
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.4875,
+          "penetrationMm": 290
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.4875,
+          "penetrationMm": 265
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.2275,
+          "penetrationMm": 265
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00121875,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "su80-u5ts": {
+      "name": "115mm U-5TS(T-62・3BM3 APFSDS)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.725,
+          "penetrationMm": 300
+        },
+        {
+          "maxRangeM": 1000,
+          "power": 0.54375,
+          "penetrationMm": 300
+        },
+        {
+          "maxRangeM": 1200,
+          "power": 0.54375,
+          "penetrationMm": 270
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.25375,
+          "penetrationMm": 270
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00135937,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "su80-2a46": {
+      "name": "125mm 2A46(T-64A・T-72・3BM22 APFSDS)",
+      "bands": [
+        {
+          "maxRangeM": 1000,
+          "power": 0.775,
+          "penetrationMm": 440
+        },
+        {
+          "maxRangeM": 2000,
+          "power": 0.62,
+          "penetrationMm": 420
+        },
+        {
+          "maxRangeM": 3000,
+          "power": 0.34875,
+          "penetrationMm": 400
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.6,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.00145312,
+      "suppression": 0.45,
+      "antiAir": 0
+    },
+    "su62-m30": {
+      "name": "122mm 榴弾砲 M-30",
+      "bands": [
+        {
+          "maxRangeM": 11800,
+          "power": 3.990928
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.0249433,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "su80-d30": {
+      "name": "122mm 榴弾砲 D-30(2S1)",
+      "bands": [
+        {
+          "maxRangeM": 15200,
+          "power": 3.990928
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.0249433,
+      "suppression": 1.5,
+      "antiAir": 0
+    },
+    "su80-2s3": {
+      "name": "152mm 自走榴弾砲 2S3",
+      "bands": [
+        {
+          "maxRangeM": 18500,
+          "power": 6.700366
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": true,
+      "ammoPerMin": 0.04187728,
+      "suppression": 1.5,
+      "antiAir": 0
+    }
+  },
+  "equipment": {
+    "su62-akm": {
+      "name": "AKM 突撃銃",
+      "short": "AKM",
+      "nation": "su",
+      "category": "rifle",
+      "years": {
+        "from": 1959,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su62-akm",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "su80-ak74": {
+      "name": "AK-74 突撃銃",
+      "short": "AK-74",
+      "nation": "su",
+      "category": "rifle",
+      "years": {
+        "from": 1974,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-ak74",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "su62-rpd": {
+      "name": "RPD 軽機関銃",
+      "short": "RPD",
+      "nation": "su",
+      "category": "lmg",
+      "years": {
+        "from": 1950,
+        "to": 1970
+      },
+      "weapons": [
+        {
+          "weapon": "su62-rpd",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0
+    },
+    "su80-rpk": {
+      "name": "RPK-74 分隊支援火器",
+      "short": "RPK-74",
+      "nation": "su",
+      "category": "lmg",
+      "years": {
+        "from": 1974,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-rpk",
+          "count": 1
+        }
+      ],
+      "crew": 0,
+      "hitPoints": 0.0
+    },
+    "sucw-pk": {
+      "name": "PK・PKM 汎用機関銃",
+      "short": "PKM",
+      "nation": "su",
+      "category": "lmg",
+      "years": {
+        "from": 1961,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-pk",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0
+    },
+    "su62-sgm": {
+      "name": "SGM 重機関銃",
+      "short": "SGM",
+      "nation": "su",
+      "category": "hmg",
+      "years": {
+        "from": 1943,
+        "to": 1970
+      },
+      "weapons": [
+        {
+          "weapon": "su62-sgm",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0
+    },
+    "su80-ags17": {
+      "name": "AGS-17 自動擲弾発射器",
+      "short": "AGS-17",
+      "nation": "su",
+      "category": "other",
+      "years": {
+        "from": 1975,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-ags17",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0
+    },
+    "sucw-mortar82": {
+      "name": "82mm 迫撃砲",
+      "short": "82mm迫",
+      "nation": "su",
+      "category": "mortar",
+      "years": {
+        "from": 1937,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-mortar82",
+          "count": 1
+        }
+      ],
+      "crew": 5,
+      "hitPoints": 0.0
+    },
+    "sucw-mortar120": {
+      "name": "120mm 迫撃砲 M-1943(PM-43)",
+      "short": "120mm迫",
+      "nation": "su",
+      "category": "mortar",
+      "years": {
+        "from": 1943,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-mortar120",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 0.0
+    },
+    "sucw-rpg7": {
+      "name": "RPG-7 対戦車擲弾発射器",
+      "short": "RPG-7",
+      "nation": "su",
+      "category": "at_launcher",
+      "years": {
+        "from": 1961,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-rpg7",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0,
+      "specs": {
+        "貫通 mm": "260〜330(資料で割れる)",
+        "有効射程 m": "約300"
+      }
+    },
+    "su62-b10": {
+      "name": "B-10 82mm 無反動砲",
+      "short": "B-10",
+      "nation": "su",
+      "category": "at_launcher",
+      "years": {
+        "from": 1954,
+        "to": 1975
+      },
+      "weapons": [
+        {
+          "weapon": "su62-b10",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 0.0
+    },
+    "su80-spg9": {
+      "name": "SPG-9 73mm 無反動砲",
+      "short": "SPG-9",
+      "nation": "su",
+      "category": "at_launcher",
+      "years": {
+        "from": 1962,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-spg9",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 0.0
+    },
+    "sucw-sagger": {
+      "name": "9M14 マリュートカ(AT-3 サガー)",
+      "short": "サガー",
+      "nation": "su",
+      "category": "atgm",
+      "years": {
+        "from": 1963,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-sagger",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0,
+      "specs": {
+        "射程 m": "500〜3,000",
+        "誘導": "手動指令(MCLOS)",
+        "飛ぶ時間": "3,000m まで約25秒"
+      },
+      "description": "射手が操縦桿で誘導する。練度で当たりが大きく変わる(史実の実戦で約25%、試験で 2,500m 67%)"
+    },
+    "su80-spigot": {
+      "name": "9M111 ファゴット(AT-4 スピゴット)",
+      "short": "スピゴット",
+      "nation": "su",
+      "category": "atgm",
+      "years": {
+        "from": 1970,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-spigot",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0,
+      "specs": {
+        "射程 m": "70〜2,000",
+        "誘導": "半自動(SACLOS)"
+      }
+    },
+    "su80-spandrel": {
+      "name": "9M113 コンクルス(AT-5 スパンドレル)",
+      "short": "スパンドレル",
+      "nation": "su",
+      "category": "atgm",
+      "years": {
+        "from": 1974,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-spandrel",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0,
+      "specs": {
+        "射程 m": "100〜4,000",
+        "誘導": "半自動(SACLOS)"
+      }
+    },
+    "su62-t55": {
+      "name": "T-55 中戦車",
+      "short": "T-55",
+      "nation": "su",
+      "category": "tank",
+      "years": {
+        "from": 1958,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su62-d10t",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-dshk",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 200,
+        "side": 80,
+        "rear": 45,
+        "turretFront": 200,
+        "turretSide": 150
+      },
+      "specs": {
+        "重量 t": 36
+      },
+      "description": "1962年のソ連の戦車の主力(T-54 と混じる)。2軸の安定装置と赤外線の暗視",
+      "stabilized": 0.3,
+      "sight": "activeIr"
+    },
+    "su80-t55": {
+      "name": "T-55A 中戦車(1980年)",
+      "short": "T-55A",
+      "nation": "su",
+      "category": "tank",
+      "years": {
+        "from": 1962,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-d10t",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-dshk",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.0,
+      "armored": true,
+      "armorMm": {
+        "front": 200,
+        "side": 80,
+        "rear": 45,
+        "turretFront": 200,
+        "turretSide": 150
+      },
+      "specs": {
+        "重量 t": 36
+      },
+      "description": "1980年には二線の師団。徹甲弾は APDS の 3BM8",
+      "stabilized": 0.3,
+      "sight": "activeIr"
+    },
+    "su80-t62": {
+      "name": "T-62 主力戦車",
+      "short": "T-62",
+      "nation": "su",
+      "category": "tank",
+      "years": {
+        "from": 1961,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-u5ts",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 4.5,
+      "armored": true,
+      "armorMm": {
+        "front": 200,
+        "side": 80,
+        "rear": 45,
+        "turretFront": 240,
+        "turretSide": 150
+      },
+      "specs": {
+        "重量 t": 37
+      },
+      "description": "115mm の滑腔砲。1980年には自動車化狙撃兵連隊の戦車大隊に多い",
+      "stabilized": 0.4,
+      "sight": "activeIr"
+    },
+    "su80-t64": {
+      "name": "T-64A 主力戦車",
+      "short": "T-64A",
+      "nation": "su",
+      "category": "tank",
+      "years": {
+        "from": 1969,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-2a46",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-dshk",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 4.5,
+      "armored": true,
+      "armorMm": {
+        "front": 335,
+        "side": 80,
+        "rear": 45,
+        "turretFront": 380,
+        "turretSide": 160,
+        "heatMultiplier": 1.4
+      },
+      "specs": {
+        "重量 t": 38
+      },
+      "description": "自動装填の 125mm 砲。在独ソ連軍集団の第一線の戦車師団に",
+      "stabilized": 0.6,
+      "sight": "activeIr"
+    },
+    "su80-t72": {
+      "name": "T-72 主力戦車",
+      "short": "T-72",
+      "nation": "su",
+      "category": "tank",
+      "years": {
+        "from": 1973,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-2a46",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-dshk",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 4.5,
+      "armored": true,
+      "armorMm": {
+        "front": 305,
+        "side": 80,
+        "rear": 45,
+        "turretFront": 380,
+        "turretSide": 160,
+        "heatMultiplier": 1.3
+      },
+      "specs": {
+        "重量 t": 41
+      },
+      "description": "1979年に車体の空間装甲を T-64 と同じ複合装甲に替えた(低)",
+      "stabilized": 0.6,
+      "sight": "activeIr"
+    },
+    "su80-bmp1": {
+      "name": "BMP-1 歩兵戦闘車",
+      "short": "BMP-1",
+      "nation": "su",
+      "category": "ifv",
+      "years": {
+        "from": 1966,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-2a28",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-sagger",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 2.0,
+      "armored": true,
+      "armorMm": {
+        "front": 30,
+        "side": 16,
+        "rear": 16
+      },
+      "specs": {
+        "乗せる兵 名": 8
+      },
+      "description": "73mm 低圧砲とサガーの発射機。降りた歩兵と組んで戦う。サガーは移動中は撃てない",
+      "sight": "activeIr"
+    },
+    "sucw-btr60": {
+      "name": "BTR-60PB 装甲兵員輸送車",
+      "short": "BTR-60PB",
+      "nation": "su",
+      "category": "apc",
+      "years": {
+        "from": 1966,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-kpvt",
+          "count": 1
+        },
+        {
+          "weapon": "sucw-pkt",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 10,
+        "side": 7,
+        "rear": 7
+      },
+      "specs": {
+        "乗せる兵 名": 8
+      }
+    },
+    "su62-btr152": {
+      "name": "BTR-152 装甲兵員輸送車",
+      "short": "BTR-152",
+      "nation": "su",
+      "category": "apc",
+      "years": {
+        "from": 1950,
+        "to": 1970
+      },
+      "weapons": [
+        {
+          "weapon": "su62-sgm",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 12,
+        "side": 9,
+        "rear": 9
+      },
+      "specs": {
+        "乗せる兵 名": 17
+      },
+      "description": "トラックの車台の無蓋の装甲車"
+    },
+    "su80-brdm-at5": {
+      "name": "9P148(BRDM-2 のスパンドレルの発射車)",
+      "short": "9P148",
+      "nation": "su",
+      "category": "tank_destroyer",
+      "years": {
+        "from": 1977,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-spandrel",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 10,
+        "side": 7,
+        "rear": 7
+      }
+    },
+    "su80-2s1": {
+      "name": "2S1 グヴォズジーカ 122mm 自走榴弾砲",
+      "short": "2S1",
+      "nation": "su",
+      "category": "spg",
+      "years": {
+        "from": 1972,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-d30",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 15,
+        "rear": 15
+      },
+      "specs": {
+        "最大射程 m": 15200
+      }
+    },
+    "su80-2s3": {
+      "name": "2S3 アカーツィヤ 152mm 自走榴弾砲",
+      "short": "2S3",
+      "nation": "su",
+      "category": "spg",
+      "years": {
+        "from": 1971,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-2s3",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 2.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 15,
+        "rear": 15
+      },
+      "specs": {
+        "弾 kg": 43.5,
+        "最大射程 m": 18500
+      }
+    },
+    "su62-m30": {
+      "name": "M-30 122mm 榴弾砲",
+      "short": "M-30",
+      "nation": "su",
+      "category": "howitzer",
+      "years": {
+        "from": 1938,
+        "to": 1970
+      },
+      "weapons": [
+        {
+          "weapon": "su62-m30",
+          "count": 1
+        }
+      ],
+      "crew": 8,
+      "hitPoints": 0.0,
+      "specs": {
+        "弾 kg": 21.8,
+        "最大射程 m": 11800
+      }
+    },
+    "sucw-truck": {
+      "name": "トラック(GAZ-66・ZIL-131)",
+      "short": "トラック",
+      "nation": "su",
+      "category": "truck",
+      "years": {
+        "from": 1955,
+        "to": 1990
+      },
+      "weapons": [],
+      "crew": 0,
+      "hitPoints": 0.0
+    }
+  }
+}
