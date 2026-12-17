@@ -26,7 +26,7 @@ rp["notes"] = (
     "誘導弾の当たり(combat.guided)と暗視・熱線映像の照準器(detection.sights)を足した。砲の安定装置は装備品の stabilized で効く。"
     "根拠と残りの裏取りは docs/research/cold-war.md。数値はすべて仮置き"
 )
-rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像。ヘリコプター・地対空誘導弾・作戦はこれから)。数値はすべて仮置きです"
+rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯。ヘリコプター・空中機動・作戦はこれから)。数値はすべて仮置きです"
 
 # ---------------------------------------------------------------- 誘導弾(docs/research/cold-war.md の 2.1・3.1)
 # 手動指令(MCLOS。AT-3 サガー):射手が飛ぶ間ずっと操縦桿で誘導する。当たりは練度で大きく変わる
@@ -52,6 +52,16 @@ rp["combat"]["guided"] = {
 rp["detection"]["sights"] = {
     "thermal": {"visibility": 0.8, "obscurants": 0.7},
     "activeIr": {"visibility": 0.6, "obscurants": 0, "rangeM": 800},
+}
+
+# ---------------------------------------------------------------- 防空の高さの帯(CW3a。docs/research/cold-war.md の3.3・7)
+# 武器の狙える高さの帯(weapon の antiAirAltitude)× 機の飛ぶ高さ(編制表の air.altitude)の対空の力の倍率。仮置き:
+# - low(機関砲・携帯式の誘導弾):高い所(3,000m 以上の爆撃機など)には 0.2(届かない)。低く飛ぶヘリコプター・中高度は満
+# - high(ホーク・SA-6):最低の高さ(50〜100m)より下を地形に隠れて飛ぶヘリコプターは 0.3(電探の陰と地面の反射)
+# - both(SA-8・S-60 など、書かない武器も):どれも満
+rp["antiAir"]["altitude"] = {
+    "low": {"high": 0.2},
+    "high": {"low": 0.3},
 }
 
 out = ROOT / "data/rulepacks/cold-war.json"

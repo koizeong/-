@@ -489,7 +489,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     if (t - f.strikeFromSec >= r.strikeMinutes * 60) continue;
     // 対空砲:攻撃している間、まわりの敵の対空の力に撃たれる
     // 武器ごとの届く半径の内の分だけ(ルールパックの antiAir。なければ flakRadiusM の内の全部)
-    const flakSum = units.filter((u) => u.side !== f.side && u.strength > 0).reduce((s, u) => s + antiAirAt(u, f.station, ctx, r.flakRadiusM), 0);
+    const alt = toe.air?.altitude ?? "medium";
+    const flakSum = units.filter((u) => u.side !== f.side && u.strength > 0).reduce((s, u) => s + antiAirAt(u, f.station, ctx, r.flakRadiusM, alt), 0);
     const flak = saturatedFlak(flakSum, r.flakSaturation);
     if (flak > 0) {
       const l = (flak * r.flakScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe);

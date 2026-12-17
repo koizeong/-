@@ -644,6 +644,174 @@
       "ammoPerMin": 0.04187728,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "sucw-zpu4": {
+      "name": "14.5mm 4連装機関銃 ZPU-4",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.8
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.32
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0016,
+      "suppression": 0.9,
+      "antiAir": 0.4,
+      "antiAirRadiusM": 1400,
+      "antiAirAltitude": "low"
+    },
+    "su62-s60": {
+      "name": "57mm 高射機関砲 S-60",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.002,
+      "suppression": 0.9,
+      "antiAir": 0.6,
+      "antiAirRadiusM": 4000,
+      "antiAirAltitude": "both"
+    },
+    "su62-zsu57": {
+      "name": "57mm 連装自走高射機関砲 ZSU-57-2",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.6
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.64
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0032,
+      "suppression": 0.9,
+      "antiAir": 0.7,
+      "antiAirRadiusM": 4000,
+      "antiAirAltitude": "both"
+    },
+    "sucw-zsu234": {
+      "name": "23mm 4連装 ZSU-23-4 シルカ",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 2.0
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.8
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.004,
+      "suppression": 0.9,
+      "antiAir": 1.2,
+      "antiAirRadiusM": 2500,
+      "antiAirAltitude": "low"
+    },
+    "su80-sa7": {
+      "name": "携帯式地対空誘導弾 9K32 ストレラ2(SA-7)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 0.35,
+      "antiAirRadiusM": 3500,
+      "antiAirAltitude": "low"
+    },
+    "su80-sa9": {
+      "name": "地対空誘導弾 9K31 ストレラ1(SA-9)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 0.8,
+      "antiAirRadiusM": 4200,
+      "antiAirAltitude": "low"
+    },
+    "su80-sa8": {
+      "name": "地対空誘導弾 9K33 オサ(SA-8)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 1.5,
+      "antiAirRadiusM": 9000,
+      "antiAirAltitude": "both"
+    },
+    "su80-sa6": {
+      "name": "地対空誘導弾 2K12 クーブ(SA-6)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 1.5,
+      "antiAirRadiusM": 20000,
+      "antiAirAltitude": "high"
     }
   },
   "equipment": {
@@ -1329,6 +1497,200 @@
         "弾 kg": 21.8,
         "最大射程 m": 11800
       }
+    },
+    "sucw-zpu4": {
+      "name": "ZPU-4 14.5mm 4連装機関銃(牽引)",
+      "short": "ZPU-4",
+      "nation": "su",
+      "category": "aa_gun",
+      "years": {
+        "from": 1949,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-zpu4",
+          "count": 1
+        }
+      ],
+      "crew": 5,
+      "hitPoints": 0.0
+    },
+    "su62-s60": {
+      "name": "S-60 57mm 高射機関砲(牽引)",
+      "short": "S-60",
+      "nation": "su",
+      "category": "aa_gun",
+      "years": {
+        "from": 1950,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su62-s60",
+          "count": 1
+        }
+      ],
+      "crew": 7,
+      "hitPoints": 0.0,
+      "description": "射撃指揮の電探の指示で撃つ。1962年の師団の高射砲連隊"
+    },
+    "su62-zsu57": {
+      "name": "ZSU-57-2 自走高射機関砲",
+      "short": "ZSU-57-2",
+      "nation": "su",
+      "category": "aa_gun",
+      "years": {
+        "from": 1957,
+        "to": 1975
+      },
+      "weapons": [
+        {
+          "weapon": "su62-zsu57",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 13,
+        "rear": 10
+      },
+      "description": "T-54 の車台に 57mm 連装。光学照準で、戦車連隊の防空"
+    },
+    "sucw-zsu234": {
+      "name": "ZSU-23-4 シルカ 自走高射機関砲",
+      "short": "ZSU-23-4",
+      "nation": "su",
+      "category": "aa_gun",
+      "years": {
+        "from": 1965,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "sucw-zsu234",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 15,
+        "rear": 10
+      },
+      "description": "電探で狙う 23mm 4連装。低く飛ぶ機とヘリコプターに怖れられた"
+    },
+    "su80-sa7": {
+      "name": "9K32 ストレラ2(SA-7)携帯式地対空誘導弾",
+      "short": "SA-7",
+      "nation": "su",
+      "category": "sam",
+      "years": {
+        "from": 1968,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-sa7",
+          "count": 1
+        }
+      ],
+      "crew": 1,
+      "hitPoints": 0.0,
+      "specs": {
+        "最大射程 m": "約3,700"
+      }
+    },
+    "su80-sa9": {
+      "name": "9K31 ストレラ1(SA-9)",
+      "short": "SA-9",
+      "nation": "su",
+      "category": "sam",
+      "years": {
+        "from": 1968,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-sa9",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 10,
+        "side": 7,
+        "rear": 7
+      },
+      "specs": {
+        "発射機の弾": 4
+      }
+    },
+    "su80-sa8": {
+      "name": "9K33 オサ(SA-8)",
+      "short": "SA-8",
+      "nation": "su",
+      "category": "sam",
+      "years": {
+        "from": 1972,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-sa8",
+          "count": 1
+        }
+      ],
+      "crew": 5,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 10,
+        "side": 7,
+        "rear": 7
+      },
+      "specs": {
+        "発射機の弾": 4,
+        "最大射程 km": "約10"
+      },
+      "description": "電探と発射機を1両に載せた水陸両用の車。低い所にも撃てる"
+    },
+    "su80-sa6": {
+      "name": "2K12 クーブ(SA-6)",
+      "short": "SA-6",
+      "nation": "su",
+      "category": "sam",
+      "years": {
+        "from": 1970,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "su80-sa6",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 10,
+        "side": 7,
+        "rear": 7
+      },
+      "specs": {
+        "発射機の弾": 3,
+        "最大射程 km": "約24",
+        "最低の高さ m": "50〜100(TODO)"
+      },
+      "description": "師団の高射の誘導弾連隊。低く飛ぶヘリコプターは捉えにくい"
     },
     "sucw-truck": {
       "name": "トラック(GAZ-66・ZIL-131)",

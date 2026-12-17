@@ -1891,9 +1891,12 @@ export const CommsRulesSchema = z.object({
  * groundFire:兵科 branches の部隊(高射砲)は、ふだんは地上へ multiplier 倍の火力(防空を主に配置)。
  *   敵の陸の部隊が fullWithinM の内に来れば満の火力で地上を撃ち、その間の対空は engagedAntiAirMultiplier 倍。
  *   相手の陣営に飛べる航空戦力がなければ、満の火力で地上を撃つ(防空の仕事がない)
+ * altitude:武器の狙える高さの帯(antiAirAltitude)× 機の飛ぶ高さ(編制表の air.altitude)ごとの対空の力の倍率(CW3。書かない組は1)
  */
+const AltitudeRowSchema = z.object({ low: z.number().min(0).optional(), medium: z.number().min(0).optional(), high: z.number().min(0).optional() });
 const AntiAirRulesSchema = z.object({
   radiusClasses: z.array(z.object({ minPerGun: z.number().min(0), radiusM: z.number().positive() })).min(1),
+  altitude: z.object({ low: AltitudeRowSchema.optional(), high: AltitudeRowSchema.optional(), both: AltitudeRowSchema.optional() }).optional(),
   cover: z.object({ maxReduction: z.number().min(0).max(1), saturation: z.number().positive() }).optional(),
   groundFire: z
     .object({

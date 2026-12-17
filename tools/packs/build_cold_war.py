@@ -78,6 +78,26 @@ def item(P, iid, name, cat, years, weapons=(), crew=0, hp=0.0, armor=None, stabi
         P.E[iid]["sight"] = sight
 
 
+def aa_gun(P, wid, name, factor, antiair, radius_m, alt="low"):
+    """対空機関砲・機関銃(1門・1両あたり)。地上へは汎用の対空機関砲 × factor。対空の力 antiair・届く半径・狙える高さの帯(CW3a)"""
+    P.W[wid] = c.piece("aa_gun", factor, name, antiAir=antiair, antiAirRadiusM=radius_m, antiAirAltitude=alt)
+
+
+def sam(P, wid, name, antiair, radius_m, alt):
+    """地対空誘導弾(発射機1基あたり)。地上は撃たない。対空の力 antiair・届く半径・狙える高さの帯(CW3a。docs/research/cold-war.md の7)"""
+    P.W[wid] = {
+        "name": name,
+        "bands": [{"maxRangeM": 500, "power": 0}],
+        "effectiveness": {"soft": 0, "armored": 0},
+        "indirect": False,
+        "ammoPerMin": 0,
+        "suppression": 0,
+        "antiAir": antiair,
+        "antiAirRadiusM": radius_m,
+        "antiAirAltitude": alt,
+    }
+
+
 el = c.Pack.el
 
 # =====================================================================================================================
@@ -114,6 +134,20 @@ tank_gun(U, "us80-105mm-m68", "105mm M68(M60A1・M60A3・M1・M735 APFSDS)", 105
 # 155mm M109(1963年〜)・M109A1(1973年〜):榴弾 M107 約43kg(TODO(要裏取り))・最大射程 14.6km / 18.1km(TODO(要裏取り))
 W["us62-155-m114"] = c.howitzer("155mm 榴弾砲 M114(牽引)", 43.0, 14600)
 W["us80-155-m109a1"] = c.howitzer("155mm 自走榴弾砲 M109A1", 43.0, 18100)
+
+# ---- 防空(CW3a。docs/research/cold-war.md の7)。対空の力は1門・1基あたり(物差し:40mm ボフォース 0.5・90mm 高射砲 1.0)、
+# 届く半径と狙える高さの帯はルールパックの antiAir.altitude と合わせる(low=機関砲・携帯式。低く飛ぶヘリコプターに強い、high=高い所向けの誘導弾)。
+# 値はすべて仮置き TODO(要裏取り):FM 44-1(防空砲兵の運用)、Jane's Land-Based Air Defence、各兵器の Wikipedia
+# M55(12.7mm 4連装):有効 約1,000m(低)。M42 ダスター(40mm 連装、光学照準):有効 約2,000〜3,000m(低)→ 2,500m
+aa_gun(U, "uscw-m55", "12.7mm 4連装機関銃 M55", 0.8, 0.4, 1000)
+aa_gun(U, "us62-m42", "40mm 連装機関砲 M42 ダスター", 1.6, 1.0, 2500)
+# M163 バルカン(20mm 6銃身、測距の電探。1968年〜):有効 約1,200〜1,500m(低)→ 1,500m
+aa_gun(U, "us80-m163", "20mm 機関砲 M168 バルカン(M163)", 1.4, 0.8, 1500)
+# レッドアイ(FIM-43。携帯式の赤外線誘導。1968年〜):最大 約4,500m(低)。チャパラル(MIM-72。M730 に4発。1969年〜):約6,000〜9,000m(低)→ 6,000m・両方
+# ホーク(MIM-23。1960年〜、改良ホーク 1972年〜):最大 25〜40km・最低の高さ 約60m(低)→ 20km・高い所向け
+sam(U, "us80-redeye", "携帯式地対空誘導弾 レッドアイ(FIM-43)", 0.4, 4500, "low")
+sam(U, "us80-chaparral", "地対空誘導弾 チャパラル(MIM-72)", 1.0, 6000, "both")
+sam(U, "uscw-hawk", "地対空誘導弾 ホーク(MIM-23)", 1.5, 20000, "high")
 
 it = lambda *a, **k: item(U, *a, **k)  # noqa: E731
 it("us62-m14", "M14 小銃", "rifle", Y(1959, 1970), [("us62-m14", 1)], short="M14")
@@ -156,6 +190,14 @@ it("uscw-m125", "M125 自走迫撃砲(81mm)", "spg", Y(1964, 1990), [("uscw-mort
 it("us80-m109a1", "M109A1 155mm 自走榴弾砲", "spg", Y(1973, 1990), [("us80-155-m109a1", 1), ("uscw-m2", 1)], crew=6, hp=HP["spg"], armor={"front": 20, "side": 15, "rear": 15},
    specs={"弾 kg": "約43(TODO)", "最大射程 m": "18,100(TODO)"}, short="M109A1")
 it("us62-m114", "M114 155mm 榴弾砲(牽引)", "howitzer", Y(1942, 1980), [("us62-155-m114", 1)], crew=11, specs={"弾 kg": "約43", "最大射程 m": "14,600(TODO)"}, short="M114")
+it("uscw-m55", "M55 12.7mm 4連装機関銃(牽引)", "aa_gun", Y(1943, 1975), [("uscw-m55", 1)], crew=4, short="M55")
+it("us62-m42", "M42 ダスター 40mm 自走高射機関砲", "aa_gun", Y(1953, 1975), [("us62-m42", 1), ("uscw-mg-veh", 1)], crew=6, hp=HP["light"], armor={"front": 25, "side": 15, "rear": 12},
+   desc="M41 軽戦車の車台に 40mm 連装。光学照準で、1962年の師団の防空の主力。地上の目標にもよく撃った", short="M42")
+it("us80-m163", "M163 バルカン 20mm 自走対空砲", "aa_gun", Y(1968, 1990), [("us80-m163", 1)], crew=4, hp=HP["apc"], armor={"front": 15, "side": 12, "rear": 12}, desc="M113 の車体に 20mm の6銃身。測距の電探", short="M163")
+it("us80-redeye", "FIM-43 レッドアイ 携帯式地対空誘導弾", "sam", Y(1968, 1990), [("us80-redeye", 1)], crew=2, specs={"最大射程 m": "約4,500(TODO)", "誘導": "赤外線(後ろから)"}, desc="機の排気の熱を追う。後ろからしか狙えない", short="レッドアイ")
+it("us80-chaparral", "M48 チャパラル 自走地対空誘導弾", "sam", Y(1969, 1990), [("us80-chaparral", 1)], crew=5, hp=HP["apc"], armor={"front": 15, "side": 12, "rear": 12}, specs={"発射機の弾": 4, "最大射程 m": "約6,000(TODO)"}, short="チャパラル")
+it("uscw-hawk", "MIM-23 ホーク 地対空誘導弾(発射機)", "sam", Y(1960, 1990), [("uscw-hawk", 1)], crew=3, specs={"発射機の弾": 3, "最大射程 km": "25〜40(TODO)", "最低の高さ m": "約60(TODO)"},
+   desc="中高度の電探誘導の誘導弾。地形に隠れて低く飛ぶヘリコプターは捉えにくい", short="ホーク")
 it("uscw-truck", "2½トン・トラック(M35)", "truck", Y(1950, 1990), short="トラック")
 it("uscw-jeep", "¼トン・トラック(M151)", "truck", Y(1960, 1990), short="ジープ")
 
@@ -187,13 +229,14 @@ for tid, name, tank in [
     ("us80-tank-bn-m1", "戦車大隊(M1・米1980)", "us80-m1"),
 ]:
     toe(tid, name, "tank_battalion", [
-        el("大隊本部・本部中隊", 1, 150, [("us80-m16", 120), ("uscw-m60", 6), (tank, 2), ("uscw-m106", 4), ("uscw-m113", 6), ("uscw-truck", 20)], "大隊本部"),
+        el("大隊本部・本部中隊", 1, 150, [("us80-m16", 120), ("uscw-m60", 6), (tank, 2), ("uscw-m106", 4), ("us80-redeye", 5), ("uscw-m113", 6), ("uscw-truck", 20)], "大隊本部"),
         el("戦車中隊", 3, 90, [(tank, 17)], "中隊"),
     ])
+# 戦車大隊・機械化歩兵大隊の本部中隊にレッドアイの班5(CW3a。仮置き TODO(要裏取り):TOE 17-35H・7-45H)
 # 機械化歩兵大隊:中隊3(小隊3 × M113 4両、分隊にドラゴン1 → 中隊9、中隊に TOW の M113 2(低:同好の士の掲示板)・81mm 3(仮置き))、
 # 対戦車中隊 ITV 12(小隊3 × 4。低:同上)、本部中隊に 4.2インチの M106 4(仮置き)
 toe("us80-mech-bn", "機械化歩兵大隊(M113・米1980)", "mechanized_infantry_battalion", [
-    el("大隊本部・本部中隊", 1, 200, [("us80-m16", 170), ("uscw-m60", 4), ("uscw-m106", 4), ("uscw-m113", 6), ("uscw-truck", 20)], "大隊本部"),
+    el("大隊本部・本部中隊", 1, 200, [("us80-m16", 170), ("uscw-m60", 4), ("uscw-m106", 4), ("us80-redeye", 5), ("uscw-m113", 6), ("uscw-truck", 20)], "大隊本部"),
     el("機械化歩兵中隊", 3, 180, [("us80-m16", 140), ("uscw-m60", 9), ("uscw-m79", 9), ("us80-m72", 18), ("us80-dragon", 9), ("us80-tow", 2), ("uscw-m125", 3), ("uscw-m113", 15)], "中隊"),
     el("対戦車中隊(ITV)", 1, 70, [("us80-m16", 50), ("us80-m901", 12), ("uscw-m113", 1)], "直轄"),
 ])
@@ -210,6 +253,23 @@ toe("us80-acr-sqn", "機甲騎兵大隊(第11機甲騎兵連隊・米1980)", "ar
     el("戦車中隊", 1, 90, [("us80-m60a1", 17)], "直轄"),
     el("自走砲中隊(M109A1)", 1, 100, [("us80-m16", 80), ("us80-m109a1", 6), ("uscw-truck", 6)], "直轄"),
 ], echelon="battalion", modifiers=["armored"])
+# ---- 防空(CW3a。数は仮置き TODO(要裏取り):ROAD・師団86 の防空砲兵大隊の TOE 44-325、軍団のホーク大隊の TOE 44-235)
+# 1962年:師団の防空砲兵大隊(M42 の中隊4 × 8両・M55 4。仮置き)
+toe("us62-ada-bn", "防空砲兵大隊(M42・M55・米1962)", "aa_battalion", [
+    el("大隊本部・本部中隊", 1, 100, [("us62-m14", 80), ("uscw-truck", 10)], "大隊本部"),
+    el("防空砲兵中隊(M42)", 4, 90, [("us62-m14", 60), ("us62-m42", 8), ("uscw-m55", 4), ("uscw-truck", 6)], "中隊"),
+])
+# 1980年:師団の防空砲兵大隊(チャパラル・バルカン。中隊4 × 12両=チャパラル2・バルカン2。仮置き)
+toe("us80-ada-bn", "防空砲兵大隊(チャパラル・バルカン・米1980)", "aa_battalion", [
+    el("大隊本部・本部中隊", 1, 110, [("us80-m16", 90), ("uscw-truck", 12)], "大隊本部"),
+    el("防空砲兵中隊(チャパラル)", 2, 80, [("us80-m16", 60), ("us80-chaparral", 12), ("uscw-truck", 6)], "中隊"),
+    el("防空砲兵中隊(バルカン)", 2, 80, [("us80-m16", 60), ("us80-m163", 12), ("uscw-truck", 6)], "中隊"),
+])
+# 軍団のホーク大隊(中隊3 × 発射機6。仮置き)。1962年・1980年とも
+toe("uscw-hawk-bn", "ホーク大隊(米)", "aa_battalion", [
+    el("大隊本部・本部中隊", 1, 120, [("us80-m16", 100), ("uscw-truck", 15)], "大隊本部"),
+    el("ホーク中隊", 3, 110, [("us80-m16", 90), ("uscw-hawk", 6), ("uscw-truck", 12)], "中隊"),
+])
 U.support("us80-acr-sqn", recon="motor")
 for t in ["us62-mech-bn", "us80-mech-bn", "us62-tank-bn-m48a2", "us62-tank-bn-m60", "us80-tank-bn-m60a1", "us80-tank-bn-m60a3", "us80-tank-bn-m1", "us80-acr-sqn"]:
     U.support(t, trains="motor")
@@ -271,6 +331,20 @@ W["su62-m30"] = c.howitzer("122mm 榴弾砲 M-30", 21.8, 11800)
 W["su80-d30"] = c.howitzer("122mm 榴弾砲 D-30(2S1)", 21.8, 15200)
 W["su80-2s3"] = c.howitzer("152mm 自走榴弾砲 2S3", 43.5, 18500)
 
+# 防空(CW3a。仮置き TODO(要裏取り):FM 100-2-3、Zaloga『Soviet Air Defence Weapons』、各兵器の Wikipedia)
+# ZPU-4(14.5mm 4連装):有効 約1,400m(低)。S-60(57mm、射撃指揮の電探):有効 約4,000m・高さ 約4,000m(低)→ 両方。
+# ZSU-57-2(57mm 連装、光学照準):約4,000m(低)。ZSU-23-4 シルカ(23mm 4連装、電探。1965年〜):約2,500m(中)
+aa_gun(S, "sucw-zpu4", "14.5mm 4連装機関銃 ZPU-4", 0.8, 0.4, 1400)
+aa_gun(S, "su62-s60", "57mm 高射機関砲 S-60", 1.0, 0.6, 4000, alt="both")
+aa_gun(S, "su62-zsu57", "57mm 連装自走高射機関砲 ZSU-57-2", 1.6, 0.7, 4000, alt="both")
+aa_gun(S, "sucw-zsu234", "23mm 4連装 ZSU-23-4 シルカ", 2.0, 1.2, 2500)
+# SA-7(9K32 ストレラ2。1968年〜):約3,700m(中)。SA-9(9K31 ストレラ1。BRDM-2 に4発。1968年〜):約4,200m(低)。
+# SA-8(9K33 オサ。1972年〜):約10km・低い所にも(中)→ 9km・両方。SA-6(2K12 クーブ。1970年〜):約24km・最低の高さ 50〜100m(中)→ 20km・高い所向け
+sam(S, "su80-sa7", "携帯式地対空誘導弾 9K32 ストレラ2(SA-7)", 0.35, 3500, "low")
+sam(S, "su80-sa9", "地対空誘導弾 9K31 ストレラ1(SA-9)", 0.8, 4200, "low")
+sam(S, "su80-sa8", "地対空誘導弾 9K33 オサ(SA-8)", 1.5, 9000, "both")
+sam(S, "su80-sa6", "地対空誘導弾 2K12 クーブ(SA-6)", 1.5, 20000, "high")
+
 it = lambda *a, **k: item(S, *a, **k)  # noqa: E731
 it("su62-akm", "AKM 突撃銃", "rifle", Y(1959, 1990), [("su62-akm", 1)], short="AKM")
 it("su80-ak74", "AK-74 突撃銃", "rifle", Y(1974, 1990), [("su80-ak74", 1)], short="AK-74")
@@ -318,6 +392,16 @@ it("su80-brdm-at5", "9P148(BRDM-2 のスパンドレルの発射車)", "tank_des
 it("su80-2s1", "2S1 グヴォズジーカ 122mm 自走榴弾砲", "spg", Y(1972, 1990), [("su80-d30", 1)], crew=4, hp=HP["spg"], armor={"front": 15, "side": 15, "rear": 15}, specs={"最大射程 m": 15200}, short="2S1")
 it("su80-2s3", "2S3 アカーツィヤ 152mm 自走榴弾砲", "spg", Y(1971, 1990), [("su80-2s3", 1)], crew=4, hp=HP["spg"], armor={"front": 15, "side": 15, "rear": 15}, specs={"弾 kg": 43.5, "最大射程 m": 18500}, short="2S3")
 it("su62-m30", "M-30 122mm 榴弾砲", "howitzer", Y(1938, 1970), [("su62-m30", 1)], crew=8, specs={"弾 kg": 21.8, "最大射程 m": 11800}, short="M-30")
+it("sucw-zpu4", "ZPU-4 14.5mm 4連装機関銃(牽引)", "aa_gun", Y(1949, 1990), [("sucw-zpu4", 1)], crew=5, short="ZPU-4")
+it("su62-s60", "S-60 57mm 高射機関砲(牽引)", "aa_gun", Y(1950, 1990), [("su62-s60", 1)], crew=7, desc="射撃指揮の電探の指示で撃つ。1962年の師団の高射砲連隊", short="S-60")
+it("su62-zsu57", "ZSU-57-2 自走高射機関砲", "aa_gun", Y(1957, 1975), [("su62-zsu57", 1)], crew=6, hp=HP["light"], armor={"front": 15, "side": 13, "rear": 10}, desc="T-54 の車台に 57mm 連装。光学照準で、戦車連隊の防空", short="ZSU-57-2")
+it("sucw-zsu234", "ZSU-23-4 シルカ 自走高射機関砲", "aa_gun", Y(1965, 1990), [("sucw-zsu234", 1)], crew=4, hp=HP["light"], armor={"front": 15, "side": 15, "rear": 10},
+   desc="電探で狙う 23mm 4連装。低く飛ぶ機とヘリコプターに怖れられた", short="ZSU-23-4")
+it("su80-sa7", "9K32 ストレラ2(SA-7)携帯式地対空誘導弾", "sam", Y(1968, 1990), [("su80-sa7", 1)], crew=1, specs={"最大射程 m": "約3,700"}, short="SA-7")
+it("su80-sa9", "9K31 ストレラ1(SA-9)", "sam", Y(1968, 1990), [("su80-sa9", 1)], crew=3, hp=HP["light"], armor={"front": 10, "side": 7, "rear": 7}, specs={"発射機の弾": 4}, short="SA-9")
+it("su80-sa8", "9K33 オサ(SA-8)", "sam", Y(1972, 1990), [("su80-sa8", 1)], crew=5, hp=HP["light"], armor={"front": 10, "side": 7, "rear": 7}, specs={"発射機の弾": 4, "最大射程 km": "約10"}, desc="電探と発射機を1両に載せた水陸両用の車。低い所にも撃てる", short="SA-8")
+it("su80-sa6", "2K12 クーブ(SA-6)", "sam", Y(1970, 1990), [("su80-sa6", 1)], crew=3, hp=HP["light"], armor={"front": 10, "side": 7, "rear": 7}, specs={"発射機の弾": 3, "最大射程 km": "約24", "最低の高さ m": "50〜100(TODO)"},
+   desc="師団の高射の誘導弾連隊。低く飛ぶヘリコプターは捉えにくい", short="SA-6")
 it("sucw-truck", "トラック(GAZ-66・ZIL-131)", "truck", Y(1955, 1990), short="トラック")
 
 toe = S.toe
@@ -339,11 +423,11 @@ toe("su62-art-bn-m30", "砲兵大隊(M-30・ソ連1962)", "artillery_battalion",
     el("砲兵中隊(122mm)", 3, 80, [("su62-akm", 60), ("su62-m30", 6), ("sucw-truck", 8)], "中隊"),
 ])
 # ---- 1980年:自動車化狙撃兵大隊(BMP-1・BTR-60PB)。本部・中隊3(BMP 10 = 小隊3 × 3 + 中隊長1)・120mm 迫撃砲中隊・対戦車小隊・
-# 擲弾発射器小隊(中:Wikipedia『Motor Rifle Troops』の引く FM 30-40(1975)。車両の数は 31 とよく引かれる=低)。
+# 擲弾発射器小隊。大隊本部に SA-7 3(CW3a。仮置き)(中:Wikipedia『Motor Rifle Troops』の引く FM 30-40(1975)。車両の数は 31 とよく引かれる=低)。
 # 分隊は AK-74・RPK-74・RPG-7、小隊に PKM。迫撃砲 6・対戦車小隊にスピゴット 2・SPG-9 2・AGS-17 6(仮置き)
 for tid, name, carrier, mor in [("su80-mr-bn-bmp", "自動車化狙撃兵大隊(BMP-1・ソ連1980)", "su80-bmp1", "sucw-mortar120"), ("su80-mr-bn-btr", "自動車化狙撃兵大隊(BTR-60PB・ソ連1980)", "sucw-btr60", "sucw-mortar120")]:
     toe(tid, name, "mechanized_infantry_battalion", [
-        el("大隊本部", 1, 40, [("su80-ak74", 30), (carrier, 1), ("sucw-truck", 8)], "大隊本部"),
+        el("大隊本部", 1, 40, [("su80-ak74", 30), (carrier, 1), ("su80-sa7", 3), ("sucw-truck", 8)], "大隊本部"),
         el("自動車化狙撃兵中隊", 3, 100, [("su80-ak74", 70), ("su80-rpk", 9), ("sucw-pk", 3), ("sucw-rpg7", 9), (carrier, 10)] + ([] if carrier == "su80-bmp1" else [("su80-spigot", 3)]), "中隊"),
         el("迫撃砲中隊(120mm)", 1, 60, [("su80-ak74", 40), (mor, 6), ("sucw-truck", 8)], "直轄"),
         el("対戦車小隊", 1, 30, [("su80-ak74", 20), ("su80-spigot", 2), ("su80-spg9", 2), (carrier, 2)], "直轄"),
@@ -371,8 +455,30 @@ for tid, name, gun, br in [("su80-art-bn-2s1", "砲兵大隊(2S1・ソ連1980)",
         el("大隊本部・観測", 1, 60, [("su80-ak74", 40), ("sucw-truck", 8)], "大隊本部"),
         el("砲兵中隊", 3, 60, [("su80-ak74", 40), (gun, 6), ("sucw-truck", 6)], "中隊"),
     ], branch=br)
+# ---- 防空(CW3a。数は仮置き TODO(要裏取り):FM 100-2-3 の連隊の防空中隊・師団の高射連隊)
+# 1962年:師団の高射砲大隊(S-60 の中隊3 × 6門)と、戦車連隊の防空中隊(ZSU-57-2 4・ZPU-4 4)
+toe("su62-aa-bn-s60", "高射砲大隊(S-60・ソ連1962)", "aa_battalion", [
+    el("大隊本部", 1, 40, [("su62-akm", 30), ("sucw-truck", 6)], "大隊本部"),
+    el("高射砲中隊(57mm)", 3, 70, [("su62-akm", 50), ("su62-s60", 6), ("sucw-truck", 8)], "中隊"),
+])
+toe("su62-aa-bty", "連隊の防空中隊(ZSU-57-2・ZPU-4・ソ連1962)", "aa_battalion", [
+    el("中隊本部", 1, 15, [("su62-akm", 12), ("sucw-truck", 2)], "中隊本部"),
+    el("自走高射機関砲小隊", 1, 30, [("su62-akm", 10), ("su62-zsu57", 4)], "中隊"),
+    el("高射機関銃小隊", 1, 30, [("su62-akm", 20), ("sucw-zpu4", 4), ("sucw-truck", 4)], "中隊"),
+], echelon="company")
+# 1980年:連隊の防空中隊(ZSU-23-4 4・SA-9 4。中:よく引かれる形=低)と、師団の高射の誘導弾連隊(SA-6 の中隊5 × 4。オサの師団もある)
+toe("su80-aa-bty", "連隊の防空中隊(ZSU-23-4・SA-9・ソ連1980)", "aa_battalion", [
+    el("中隊本部", 1, 15, [("su80-ak74", 12), ("sucw-truck", 2)], "中隊本部"),
+    el("シルカ小隊", 1, 20, [("su80-ak74", 8), ("sucw-zsu234", 4)], "中隊"),
+    el("ストレラ1小隊", 1, 20, [("su80-ak74", 8), ("su80-sa9", 4)], "中隊"),
+], echelon="company")
+for tid, name, launcher in [("su80-sam-regt-sa6", "高射誘導弾連隊(SA-6・ソ連1980)", "su80-sa6"), ("su80-sam-regt-sa8", "高射誘導弾連隊(SA-8・ソ連1980)", "su80-sa8")]:
+    toe(tid, name, "aa_battalion", [
+        el("連隊本部・電探", 1, 120, [("su80-ak74", 90), ("sucw-truck", 15)], "連隊本部"),
+        el("誘導弾中隊", 5, 60, [("su80-ak74", 40), (launcher, 4), ("sucw-truck", 6)], "中隊"),
+    ], echelon="regiment")
 for t in list(S.T):
-    if "art" not in t:
+    if "art" not in t and "aa-" not in t and "sam-" not in t:
         S.support(t, trains="motor")
 
 for t in S.T.values():

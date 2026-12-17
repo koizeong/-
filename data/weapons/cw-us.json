@@ -462,6 +462,132 @@
       "ammoPerMin": 0.04151575,
       "suppression": 1.5,
       "antiAir": 0
+    },
+    "uscw-m55": {
+      "name": "12.7mm 4連装機関銃 M55",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.8
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.32
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0016,
+      "suppression": 0.9,
+      "antiAir": 0.4,
+      "antiAirRadiusM": 1000,
+      "antiAirAltitude": "low"
+    },
+    "us62-m42": {
+      "name": "40mm 連装機関砲 M42 ダスター",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.6
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.64
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0032,
+      "suppression": 0.9,
+      "antiAir": 1.0,
+      "antiAirRadiusM": 2500,
+      "antiAirAltitude": "low"
+    },
+    "us80-m163": {
+      "name": "20mm 機関砲 M168 バルカン(M163)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.4
+        },
+        {
+          "maxRangeM": 1500,
+          "power": 0.56
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0028,
+      "suppression": 0.9,
+      "antiAir": 0.8,
+      "antiAirRadiusM": 1500,
+      "antiAirAltitude": "low"
+    },
+    "us80-redeye": {
+      "name": "携帯式地対空誘導弾 レッドアイ(FIM-43)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 0.4,
+      "antiAirRadiusM": 4500,
+      "antiAirAltitude": "low"
+    },
+    "us80-chaparral": {
+      "name": "地対空誘導弾 チャパラル(MIM-72)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 1.0,
+      "antiAirRadiusM": 6000,
+      "antiAirAltitude": "both"
+    },
+    "uscw-hawk": {
+      "name": "地対空誘導弾 ホーク(MIM-23)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0,
+        "armored": 0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0,
+      "antiAir": 1.5,
+      "antiAirRadiusM": 20000,
+      "antiAirAltitude": "high"
     }
   },
   "equipment": {
@@ -1077,6 +1203,153 @@
         "弾 kg": "約43",
         "最大射程 m": "14,600(TODO)"
       }
+    },
+    "uscw-m55": {
+      "name": "M55 12.7mm 4連装機関銃(牽引)",
+      "short": "M55",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1943,
+        "to": 1975
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-m55",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 0.0
+    },
+    "us62-m42": {
+      "name": "M42 ダスター 40mm 自走高射機関砲",
+      "short": "M42",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1953,
+        "to": 1975
+      },
+      "weapons": [
+        {
+          "weapon": "us62-m42",
+          "count": 1
+        },
+        {
+          "weapon": "uscw-mg-veh",
+          "count": 1
+        }
+      ],
+      "crew": 6,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 25,
+        "side": 15,
+        "rear": 12
+      },
+      "description": "M41 軽戦車の車台に 40mm 連装。光学照準で、1962年の師団の防空の主力。地上の目標にもよく撃った"
+    },
+    "us80-m163": {
+      "name": "M163 バルカン 20mm 自走対空砲",
+      "short": "M163",
+      "nation": "us",
+      "category": "aa_gun",
+      "years": {
+        "from": 1968,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-m163",
+          "count": 1
+        }
+      ],
+      "crew": 4,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 12,
+        "rear": 12
+      },
+      "description": "M113 の車体に 20mm の6銃身。測距の電探"
+    },
+    "us80-redeye": {
+      "name": "FIM-43 レッドアイ 携帯式地対空誘導弾",
+      "short": "レッドアイ",
+      "nation": "us",
+      "category": "sam",
+      "years": {
+        "from": 1968,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-redeye",
+          "count": 1
+        }
+      ],
+      "crew": 2,
+      "hitPoints": 0.0,
+      "specs": {
+        "最大射程 m": "約4,500(TODO)",
+        "誘導": "赤外線(後ろから)"
+      },
+      "description": "機の排気の熱を追う。後ろからしか狙えない"
+    },
+    "us80-chaparral": {
+      "name": "M48 チャパラル 自走地対空誘導弾",
+      "short": "チャパラル",
+      "nation": "us",
+      "category": "sam",
+      "years": {
+        "from": 1969,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "us80-chaparral",
+          "count": 1
+        }
+      ],
+      "crew": 5,
+      "hitPoints": 1.5,
+      "armored": true,
+      "armorMm": {
+        "front": 15,
+        "side": 12,
+        "rear": 12
+      },
+      "specs": {
+        "発射機の弾": 4,
+        "最大射程 m": "約6,000(TODO)"
+      }
+    },
+    "uscw-hawk": {
+      "name": "MIM-23 ホーク 地対空誘導弾(発射機)",
+      "short": "ホーク",
+      "nation": "us",
+      "category": "sam",
+      "years": {
+        "from": 1960,
+        "to": 1990
+      },
+      "weapons": [
+        {
+          "weapon": "uscw-hawk",
+          "count": 1
+        }
+      ],
+      "crew": 3,
+      "hitPoints": 0.0,
+      "specs": {
+        "発射機の弾": 3,
+        "最大射程 km": "25〜40(TODO)",
+        "最低の高さ m": "約60(TODO)"
+      },
+      "description": "中高度の電探誘導の誘導弾。地形に隠れて低く飛ぶヘリコプターは捉えにくい"
     },
     "uscw-truck": {
       "name": "2½トン・トラック(M35)",

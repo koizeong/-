@@ -42,6 +42,11 @@ export const WeaponSchema = z
     /** 対空の届く半径(m)。省略はルールパックの antiAir.radiusClasses で1門あたりの対空の力から決める */
     antiAirRadiusM: z.number().positive().optional(),
     /**
+     * 狙える高さの帯(CW3、docs/research/cold-war.md の3.3。省略は both)。low=機関砲・携帯式の誘導弾(低く飛ぶヘリコプターに強く、高い所に届かない)、
+     * high=ホーク・SA-6 のような高い所向けの誘導弾(低く飛ぶヘリコプターを捉えにくい)。倍率はルールパックの antiAir.altitude
+     */
+    antiAirAltitude: z.enum(["low", "high", "both"]).optional(),
+    /**
      * 陣地に強い(0〜1。省略は0)。この武器の火力については、目標の陣地の守り(受ける損害の陣地の倍率)をこの割合だけ打ち消す。
      * 火炎放射器、突撃砲・歩兵砲の直接照準の榴弾(トーチカ・機関銃座を潰す)
      */
@@ -162,6 +167,7 @@ export const EQUIPMENT_CATEGORIES = [
   "apc",
   "ifv",
   "atgm",
+  "sam",
   "truck",
   "prime_mover",
   "warship",

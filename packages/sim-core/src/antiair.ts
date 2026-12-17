@@ -28,6 +28,15 @@ export function antiAirReachOf(u: Pick<Unit, "toe">, ctx: SimContext, fallbackM:
   return m;
 }
 
+/** 機の飛ぶ高さ(編制表の air.altitude。省略は medium) */
+export type FlightAltitude = "low" | "medium" | "high";
+
+/** 武器の狙える高さの帯と機の飛ぶ高さの組の倍率(ルールパックの antiAir.altitude。書かなければ1) */
+export function altitudeMultiplier(w: Weapon, alt: FlightAltitude, ctx: SimContext): number {
+  const row = ctx.rules.antiAir?.altitude?.[w.antiAirAltitude ?? "both"];
+  return row?.[alt] ?? 1;
+}
+
 /** 構えによる対空の倍率(近くの敵を地上で撃っている高射砲は落ちる) */
 function roleMultiplier(u: Unit, ctx: SimContext): number {
   return u.aaRole === "ground" ? (ctx.rules.antiAir?.groundFire?.engagedAntiAirMultiplier ?? 1) : 1;
@@ -37,7 +46,7 @@ function roleMultiplier(u: Unit, ctx: SimContext): number {
  * 部隊 u が地点 at に届かせる対空の力(武器ごとに届く半径の内の分だけ × 戦力 × 構え)。
  * ルールパックの antiAir がなければ、fallbackM の内なら部隊の対空の力の全部(前の決まり)
  */
-export function antiAirAt(u: Unit, at: Vec2, ctx: SimContext, fallbackM: number): number {
+export function antiAirAt(u: Unit, at: Vec2, ctx: SimContext, fallbackM: number, alt: FlightAltitude = "medium"): number {
   const toe = ctx.toes.toes[u.toe];
   if (!toe) return 0;
   const d = distance(u.pos, at);
@@ -46,7 +55,7 @@ export function antiAirAt(u: Unit, at: Vec2, ctx: SimContext, fallbackM: number)
     for (const ref of e.weapons) {
       const w = ctx.weapons.weapons[ref.weapon];
       if (!w || w.antiAir <= 0) continue;
-      if (d <= antiAirRadiusOf(w, ctx, fallbackM)) s += e.count * ref.count * w.antiAir;
+      if (d <= antiAirRadiusOf(w, ctx, fallbackM)) s += e.count * ref.count * w.antiAir * altitudeMultiplier(w, alt, ctx);
     }
   return s * u.strength * roleMultiplier(u, ctx);
 }

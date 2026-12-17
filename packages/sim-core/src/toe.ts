@@ -216,6 +216,8 @@ export const ToeSchema = z.object({
       radiusM: z.number().positive(),
       visionM: z.number().positive().optional(),
       payloadT: z.number().min(0).optional(),
+      /** 飛ぶ高さ(CW3。省略は medium)。low=地形に隠れて低く飛ぶヘリコプター。対空の武器の高さの帯との倍率はルールパックの antiAir.altitude */
+      altitude: z.enum(["low", "medium", "high"]).optional(),
       /**
        * 選べる兵装(1機あたりの武器)と、積み替えにかかる時間(分)。最初の兵装がこの編制表の兵装。
        * シナリオを読むと、ほかの兵装の編制表「ID@兵装」ができる(loadouts.ts の expandLoadouts)。

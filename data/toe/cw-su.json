@@ -242,6 +242,10 @@
               "count": 1
             },
             {
+              "item": "su80-sa7",
+              "count": 3
+            },
+            {
               "item": "sucw-truck",
               "count": 8
             }
@@ -375,6 +379,10 @@
             {
               "item": "sucw-btr60",
               "count": 1
+            },
+            {
+              "item": "su80-sa7",
+              "count": 3
             },
             {
               "item": "sucw-truck",
@@ -856,6 +864,309 @@
       ],
       "symbol": {
         "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su62-aa-bn-s60": {
+      "name": "高射砲大隊(S-60・ソ連1962)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 32.14,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 30
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "高射砲中隊(57mm)",
+          "count": 3,
+          "personnel": 70,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 50
+            },
+            {
+              "item": "su62-s60",
+              "count": 6
+            },
+            {
+              "item": "sucw-truck",
+              "count": 8
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su62-aa-bty": {
+      "name": "連隊の防空中隊(ZSU-57-2・ZPU-4・ソ連1962)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 15.28,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "中隊本部",
+          "count": 1,
+          "personnel": 15,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 12
+            },
+            {
+              "item": "sucw-truck",
+              "count": 2
+            }
+          ],
+          "group": "中隊本部"
+        },
+        {
+          "name": "自走高射機関砲小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 10
+            },
+            {
+              "item": "su62-zsu57",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "高射機関銃小隊",
+          "count": 1,
+          "personnel": 30,
+          "equipment": [
+            {
+              "item": "su62-akm",
+              "count": 20
+            },
+            {
+              "item": "sucw-zpu4",
+              "count": 4
+            },
+            {
+              "item": "sucw-truck",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su80-aa-bty": {
+      "name": "連隊の防空中隊(ZSU-23-4・SA-9・ソ連1980)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 12.49,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "中隊本部",
+          "count": 1,
+          "personnel": 15,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 12
+            },
+            {
+              "item": "sucw-truck",
+              "count": 2
+            }
+          ],
+          "group": "中隊本部"
+        },
+        {
+          "name": "シルカ小隊",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 8
+            },
+            {
+              "item": "sucw-zsu234",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "ストレラ1小隊",
+          "count": 1,
+          "personnel": 20,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 8
+            },
+            {
+              "item": "su80-sa9",
+              "count": 4
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su80-sam-regt-sa6": {
+      "name": "高射誘導弾連隊(SA-6・ソ連1980)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 9.98,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "連隊本部・電探",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 90
+            },
+            {
+              "item": "sucw-truck",
+              "count": 15
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "誘導弾中隊",
+          "count": 5,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "su80-sa6",
+              "count": 4
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
+        "modifiers": []
+      },
+      "nation": "su"
+    },
+    "su80-sam-regt-sa8": {
+      "name": "高射誘導弾連隊(SA-8・ソ連1980)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 9.98,
+        "fuelCapacityT": 10,
+        "fuelPerKmT": 0.03
+      },
+      "elements": [
+        {
+          "name": "連隊本部・電探",
+          "count": 1,
+          "personnel": 120,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 90
+            },
+            {
+              "item": "sucw-truck",
+              "count": 15
+            }
+          ],
+          "group": "連隊本部"
+        },
+        {
+          "name": "誘導弾中隊",
+          "count": 5,
+          "personnel": 60,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 40
+            },
+            {
+              "item": "su80-sa8",
+              "count": 4
+            },
+            {
+              "item": "sucw-truck",
+              "count": 6
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "regiment",
         "modifiers": []
       },
       "nation": "su"
