@@ -1478,6 +1478,45 @@ function fireMissions(view: SideView, a: Assessment, ctx: SimContext, plan: Assa
       cmds.push({ side: view.side, type: "fireMission", unitId: u.id, target: { ...target.pos } });
     }
   }
+  cmds.push(...preparatoryBarrage(view, ctx, new Set([...busy, ...cmds.map((c) => (c as { unitId: string }).unitId)]), safety));
+  return cmds;
+}
+
+/** 準備砲撃をするターン(始めから。仮置き) */
+export const PREP_BARRAGE_TURNS = 2;
+
+/**
+ * 準備砲撃(ユーザー判断 2026-12。docs/research/support-points.md):始めの持ち点(rules.supportPointsStart)を配られた陣営は、
+ * 始めの PREP_BARRAGE_TURNS ターン、まだ撃つ敵の見えない砲兵で、知っている敵の陣地を撃つ。
+ * 狙うのは前もって標定した地点(rules.preRegistered)と敵の持つ目標(持ち主は公開)。
+ * 味方の前線に近い所から、砲兵を目標に均して割り振る(第1線を広く叩く)。味方の近くには撃たない
+ */
+function preparatoryBarrage(view: SideView, ctx: SimContext, busy: ReadonlySet<string>, safety: number): HqCommand[] {
+  if (!((ctx.scenario.supportPointsStart?.[view.side] ?? 0) > 0) || view.turn > PREP_BARRAGE_TURNS) return [];
+  const front = view.own.filter((f) => !isArtillery(f, ctx) && f.strength > 0 && !f.routed);
+  const points = [
+    ...(ctx.scenario.preRegistered[view.side] ?? []),
+    ...ctx.scenario.objectives.filter((o) => { const h = view.objectives[o.id]; return h !== undefined && h !== null && h !== view.side; }),
+  ]
+    .map((p) => ({ x: p.x, y: p.y }))
+    .filter((p) => !view.own.some((f) => distance(f.pos, p) < safety));
+  if (points.length === 0) return [];
+  const depth = (p: Vec2) => Math.min(Infinity, ...front.map((f) => distance(f.pos, p)));
+  const assigned = points.map(() => 0);
+  const cmds: HqCommand[] = [];
+  for (const u of [...view.own].sort((x, y) => (x.id < y.id ? -1 : 1))) {
+    if (u.strength <= 0 || u.routed || !isArtillery(u, ctx) || busy.has(u.id)) continue;
+    if (ctx.rules.supply.shells && u.indirectAmmo < SHELL_RESERVE) continue;
+    const range = toeIndirectMaxRange(ctx.toes.toes[u.toe]!, ctx.weapons);
+    let best = -1;
+    for (let i = 0; i < points.length; i++) {
+      if (distance(u.pos, points[i]!) > range) continue;
+      if (best < 0 || assigned[i]! < assigned[best]! || (assigned[i] === assigned[best] && depth(points[i]!) < depth(points[best]!))) best = i;
+    }
+    if (best < 0) continue;
+    assigned[best]! += 1;
+    cmds.push({ side: view.side, type: "fireMission", unitId: u.id, target: { ...points[best]! } });
+  }
   return cmds;
 }
 
