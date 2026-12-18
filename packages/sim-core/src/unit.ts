@@ -218,6 +218,8 @@ export interface AirState {
   convertSec?: number;
   /** この出撃で攻撃に入った(帰り道に見つけた敵へ向かい直さない) */
   struck?: boolean;
+  /** 対艦誘導弾を撃つ目標(誘導弾の届く所まで来た。次のステップの射撃で撃って帰る。CW6) */
+  missileAt?: string;
   /** 帰り道に見つけた敵へ向かい直した(この出撃で一度だけ) */
   diverted?: boolean;
   /** 攻撃する敵の ID(strike) */

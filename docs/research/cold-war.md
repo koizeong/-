@@ -434,3 +434,7 @@ TODO(要裏取り):1980年の第5作戦戦隊と第6艦隊の顔ぶれ、各艦�
 - 着く:チャフを持つ艦(`ship.chaff`)には `chaffDecoy` の見込みでそれ、残りは `terminalHit` × 信頼性で当たる。1発の損害は弾頭の重さ × `warheadKgMultiplier` の砲弾として当たった場所を引き、残った燃料で `fireChance` の見込みでさらに火災
 - 出来事:`missileLaunched`・`missileIntercepted`・`missileDecoyed`・`missileHit`(撃った艦の ID は当たった出来事にだけ載せる)
 - 冷戦のルールパックの値(すべて仮置き):当たり 0.85・チャフ 0.3・弾頭の3倍・火災 0.6・海面すれすれの水平線 20km・見込み 0.6倍。試験 `packages/sim-core/test/missile.test.ts`
+
+### 12.3 航空隊の誘導弾(CW6c)
+
+航空隊の編制表の武器に `missile` があれば(ルールパックの `naval.missiles` のあるときだけ)、攻撃に出た隊は、見えている(陣営の誰かか自分の目)艦が誘導弾の射程 × `launchRangeShare` に入ったところで積んだ誘導弾をみな撃ち(1機あたりの数 = 要素の武器の数)、そのまま帰る(`air-groups.ts` の `airMissiles`・`stepAirGroups`、`sea/missile.ts` の `launchAirMissiles`)。目標の上へは入らないので、対空砲火(`antiAirShares`)は受けない。撃ち落とすのは艦の誘導弾への備え(`missileDefense`)だけで、艦対空誘導弾の射程より遠くから撃つ Kh-22 などは発射の前に撃たれない(迎え撃つのは戦闘機)。1隊の誘導弾は同じ目標へ飛んでいる数の上限 `maxInFlightPerTarget` をかけない(飽和攻撃)。試験 `missile.test.ts`。

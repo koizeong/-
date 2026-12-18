@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   advanceMissiles,
+  launchAirMissiles,
+  airMissiles,
+  stepAirGroups,
   createUnit,
   launchMissiles,
   parseRulePack,
@@ -30,6 +33,8 @@ const skimLauncher = { ...dd, name: "試験の誘導弾艦(海面すれすれ)",
 const styxLauncher = { ...dd, name: "試験の誘導弾艦(高く飛ぶ)", ship: { ...dd.ship!, batteries: [...dd.ship!.batteries, { weapon: "t_styx", guns: 8, bow: 8, beam: 8, stern: 8 }] } };
 const defended = { ...dd, name: "試験の防空艦", ship: { ...dd.ship!, missileDefense: [{ name: "艦対空誘導弾", kind: "area" as const, rangeM: 40000, perMin: 2, pk: 0.6 }, { name: "機関砲", kind: "point" as const, rangeM: 2000, perMin: 2, pk: 0.5 }] } };
 const chaffShip = { ...dd, name: "試験のチャフの艦", ship: { ...dd.ship!, chaff: true } };
+const bomberBase = navalToes.toes["air_dive_bomber_group"]!;
+const missileBomber = { ...bomberBase, name: "試験の誘導弾の爆撃機隊(10機)", elements: [{ ...bomberBase.elements[0]!, count: 10, weapons: [{ weapon: "t_styx", count: 1 }] }] };
 const big = { ...dd, name: "試験の大きな艦", ship: { ...dd.ship!, displacementT: 30000 } };
 
 const terrain = new TerrainMap(unwrap(parseTerrainMap({ cellSizeM: 1000, legend: { "~": "sea" }, rows: Array.from({ length: 120 }, () => "~".repeat(120)) })));
@@ -40,7 +45,7 @@ const ctx: SimContext = withoutFatigue({
   weapons: { ...baseCtx.weapons, weapons: { ...baseCtx.weapons.weapons, ...navalWeapons.weapons, t_styx: styx as never, t_skim: skimmer as never } },
   toes: {
     ...baseCtx.toes,
-    toes: { ...baseCtx.toes.toes, ...navalToes.toes, t_launcher: launcher as never, t_skim_l: skimLauncher as never, t_styx_l: styxLauncher as never, t_def: defended as never, t_chaff: chaffShip as never, t_big: big as never },
+    toes: { ...baseCtx.toes.toes, ...navalToes.toes, t_launcher: launcher as never, t_skim_l: skimLauncher as never, t_styx_l: styxLauncher as never, t_def: defended as never, t_chaff: chaffShip as never, t_big: big as never, t_bomber: missileBomber as never },
   },
 });
 
@@ -144,5 +149,28 @@ describe("対艦誘導弾", () => {
     const f = fly(known.salvos, units, Rng.fromSeed(7));
     expect(f.locked).toContain("cv");
     expect(f.locked).not.toContain("p");
+  });
+
+  it("期待挙動:誘導弾を積んだ航空隊は、誘導弾の届く所で撃って帰り、目標の上(対空砲火の内)へは入らない", () => {
+    const g = createUnit({ id: "g", side: "su", branch: "air_group", toe: "t_bomber", pos: { x: 60000, y: 0 }, facing: 0, stance: "standard", formation: "deployed" });
+    g.air = { status: "outbound", targetId: "t", point: { x: 60000, y: 100000 } } as unknown as NonNullable<Unit["air"]>;
+    const t = ship("t", "us", "gen_dd", 60000, 100000);
+    const picket = ship("p", "su", "gen_dd", 60000, 92000);
+    const units = [g, t, picket];
+    const reach = 80000 * ctx.rules.naval!.missiles!.launchRangeShare;
+    expect(airMissiles(g, ctx)).toEqual([{ weapon: "t_styx", count: 10, rangeM: 80000 }]);
+    let launched = 0;
+    let closest = Infinity;
+    for (let step = 0; step < 60 && launched === 0; step++) {
+      stepAirGroups(units, step * 60, 60, ctx, { su: { entries: { t: { currentLevel: 2 } } } } as never, () => {});
+      closest = Math.min(closest, Math.hypot(g.pos.x - t.pos.x, g.pos.y - t.pos.y));
+      const l = launchAirMissiles(units, step * 60, ctx, (u) => airMissiles(u, ctx));
+      launched += l.launched.reduce((a, x) => a + x.count, 0);
+    }
+    expect(launched).toBe(10);
+    expect(g.air!.status).toBe("returning");
+    expect(closest).toBeGreaterThan(reach - 6000);
+    // 撃った後はもう撃たない
+    expect(launchAirMissiles(units, 9999, ctx, (u) => airMissiles(u, ctx)).launched.length).toBe(0);
   });
 });

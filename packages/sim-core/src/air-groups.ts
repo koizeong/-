@@ -40,6 +40,24 @@ export function aircraftOf(toe: { elements: readonly { count: number }[] }): num
   return toe.elements.reduce((n, e) => n + e.count, 0);
 }
 
+/**
+ * 航空隊の対艦誘導弾(CW6。武器の missile。ルールパックの naval.missiles がなければ持たない):
+ * 誘導弾ごとの機数 × 1機の発数、いちばん遠く届く射程
+ */
+export function airMissiles(u: Unit, ctx: Pick<SimContext, "toes" | "weapons" | "rules">): { weapon: string; count: number; rangeM: number }[] {
+  if (!ctx.rules.naval?.missiles) return [];
+  const out: { weapon: string; count: number; rangeM: number }[] = [];
+  for (const e of ctx.toes.toes[u.toe]?.elements ?? []) {
+    for (const ref of e.weapons) {
+      const m = ctx.weapons.weapons[ref.weapon]?.missile;
+      if (!m) continue;
+      const count = Math.round(e.count * ref.count * u.strength);
+      if (count > 0) out.push({ weapon: ref.weapon, count, rangeM: m.rangeM });
+    }
+  }
+  return out;
+}
+
 /** 今の機数(編制表の機数 × 戦力) */
 export function aircraftNow(u: Unit, ctx: Pick<SimContext, "toes">): number {
   return Math.round(aircraftOf(ctx.toes.toes[u.toe]!) * u.strength);
@@ -453,6 +471,16 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       // 陣営の誰か(または自分の目)に見えていれば今の位置へ、見えていなければ最後に知った位置へ
       if (target && target.strength > 0 && ((known && known.currentLevel > 0) || detectionLevel(u, target, ctx) > 0)) a.point = { ...target.pos };
       const arrived = fly(a.point!);
+      // 対艦誘導弾を積んだ隊は、見えている艦が誘導弾の届く所(射程 × launchRangeShare)に入れば撃って帰る(対空砲火の内へ入らない)
+      const missiles = target && target.strength > 0 && isShip(target, ctx) ? airMissiles(u, ctx) : [];
+      const reach = Math.max(0, ...missiles.map((m) => m.rangeM)) * (ctx.rules.naval?.missiles?.launchRangeShare ?? 1);
+      if (missiles.length > 0 && target && ((known && known.currentLevel > 0) || detectionLevel(u, target, ctx) > 0) && distance(u.pos, target.pos) <= reach) {
+        a.struck = true;
+        a.missileAt = target.id;
+        a.status = "returning";
+        emit({ t: tEnd, unitId: u.id, type: "airStrikeBegan", targetId: target.id });
+        continue;
+      }
       if (target && target.strength > 0 && distance(u.pos, target.pos) <= r.attackRadiusM) {
         a.status = "attacking";
         a.struck = true;
@@ -782,7 +810,7 @@ export function computeAirCombat(units: readonly Unit[], ctx: SimContext, rng: R
     }
     // 攻撃:爆弾・魚雷(魚雷は艦艇にだけ)。陣形の、航空攻撃で受ける損害の倍率(輪形陣は小さい)
     const tNaval = isNaval(target, ctx);
-    const fire = toeFire(gToe, ctx.weapons, 0, armorNow(target, ctx), false, undefined, undefined, (w) => !!w.torpedo && !tNaval);
+    const fire = toeFire(gToe, ctx.weapons, 0, armorNow(target, ctx), false, undefined, undefined, (w) => (!!w.torpedo && !tNaval) || (!!w.missile && !!ctx.rules.naval?.missiles));
     if (fire.firepower <= 0) continue;
     const formation = tNaval ? (navalFormationOf(target, ctx)?.airDamageTakenMultiplier ?? 1) : 1;
     // 陣地(島の守備隊の掩体など)は空からの攻撃の損害も減らす

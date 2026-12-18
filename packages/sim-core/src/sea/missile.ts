@@ -148,6 +148,33 @@ export function launchMissiles(units: readonly Unit[], inFlight: readonly Missil
   return { salvos, launched };
 }
 
+/**
+ * 航空隊の誘導弾:誘導弾の届く所まで来た隊(air.missileAt。air-groups.ts の stepAirGroups が決める)は、積んだ誘導弾をみな撃つ。
+ * 1隊の誘導弾は一度に撃ち、同じ目標へ飛んでいる数の上限 maxInFlightPerTarget はかけない(飽和攻撃)
+ */
+export function launchAirMissiles(units: readonly Unit[], t: number, ctx: SimContext, missilesOf: (u: Unit) => { weapon: string; count: number }[]): { salvos: MissileSalvo[]; launched: MissileLaunch[] } {
+  const salvos: MissileSalvo[] = [];
+  const launched: MissileLaunch[] = [];
+  if (!ctx.rules.naval?.missiles) return { salvos, launched };
+  const byId = new Map(units.map((u) => [u.id, u]));
+  for (const g of [...units].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    const targetId = g.air?.missileAt;
+    if (!targetId) continue;
+    delete g.air!.missileAt;
+    const target = byId.get(targetId);
+    if (g.strength <= 0 || !target || target.strength <= 0) continue;
+    for (const x of missilesOf(g)) {
+      const m = missileOf(ctx.weapons.weapons[x.weapon], ctx);
+      if (!m) continue;
+      const aim = leadPoint(g.pos, target, m.speedMps);
+      salvos.push({ id: `${g.id}@${t}:${x.weapon}`, side: g.side, launchedBy: g.id, weapon: x.weapon, pos: { ...g.pos }, heading: bearing(g.pos, aim), speedMps: m.speedMps, leftM: m.rangeM, count: x.count, aim, intended: target.id });
+      launched.push({ unitId: g.id, targetId: target.id, weapon: x.weapon, count: x.count, aim });
+    }
+    g.air!.delivered = true;
+  }
+  return { salvos, launched };
+}
+
 /** 線分 a→b と点 p のいちばん近い距離 */
 function segmentDistance(p: Vec2, a: Vec2, b: Vec2): number {
   const dx = b.x - a.x;

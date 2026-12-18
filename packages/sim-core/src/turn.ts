@@ -4,11 +4,11 @@ import { updateCrowding } from "./crowding.js";
 import { updateAntiAirRoles } from "./antiair.js";
 import { addDisorder, disorderFromMove, markVolley, recoverDisorder, volleyLoaded, volleyStateAt } from "./linear.js";
 import { seededCommanders, unitCommander } from "./commanders.js";
-import { airBasePos, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
+import { airBasePos, airMissiles, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
 import { powerOut, stepShipDamage } from "./gunnery.js";
 import { breakOffDamaged, seaPoint } from "./breakoff.js";
 import { advanceTorpedoes, spotTorpedoes, launchTorpedoes, type TorpedoSalvo } from "./torpedo.js";
-import { advanceMissiles, launchMissiles, type MissileSalvo } from "./sea/missile.js";
+import { advanceMissiles, launchAirMissiles, launchMissiles, type MissileSalvo } from "./sea/missile.js";
 import { seaStopWatch, type SeaStopReason } from "./sea/turn-stop.js";
 import { airTurnStart, applyAirOpsCommands, type AirRequestEvent } from "./airops/day.js";
 import { stepFlights, visibleEnemyFlightIds, visibleFlights, type FlightEvent } from "./airops/flights.js";
@@ -1556,8 +1556,9 @@ export function resolveTurn(
     // 対艦誘導弾(CW6):撃てる艦は撃ち、飛んでいる誘導弾を進めて、撃ち落とし・チャフ・命中を決める。損害は naval.damage のあるときだけ
     if (ctx.rules.naval?.missiles) {
       const ml = launchMissiles(units, missiles, t, ctx, (a) => seaSquadron(a)?.missiles ?? "free");
-      missiles.push(...ml.salvos);
-      for (const l of ml.launched) events.push({ t, unitId: l.unitId, type: "missileLaunched", count: l.count, at: { ...l.aim } });
+      const al = launchAirMissiles(units, t, ctx, (g) => airMissiles(g, ctx));
+      missiles.push(...ml.salvos, ...al.salvos);
+      for (const l of [...ml.launched, ...al.launched]) events.push({ t, unitId: l.unitId, type: "missileLaunched", count: l.count, at: { ...l.aim } });
       const mo = advanceMissiles(missiles, units, ctx, rng);
       for (const x of mo.intercepted) events.push({ t, unitId: x.defenderId, type: "missileIntercepted", count: x.count, layer: x.layer, at: { ...x.salvo.pos } });
       for (const x of mo.decoyed) events.push({ t, unitId: x.targetId, type: "missileDecoyed", count: x.count });
