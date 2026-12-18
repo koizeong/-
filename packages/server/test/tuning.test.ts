@@ -25,8 +25,9 @@ describe("調整中の札", () => {
     const list = await get<{ id: string; tuning?: string }[]>("/api/scenarios");
     expect(list.find((s) => s.id === "pratzen-1805-12-02")?.tuning).toBeTruthy();
     expect(list.find((s) => s.id === "fulda-1980-08-04")?.tuning).toBeTruthy();
+    expect(list.find((s) => s.id === "fulda-1962-10-27")?.tuning).toBeTruthy();
     expect(list.find((s) => s.id === "bastogne-1944-12")?.tuning).toBeUndefined();
-    expect(list.filter((s) => s.tuning).every((s) => ["pratzen-1805-12-02", "fulda-1980-08-04"].includes(s.id))).toBe(true);
+    expect(list.filter((s) => s.tuning).every((s) => ["pratzen-1805-12-02", "fulda-1980-08-04", "fulda-1962-10-27"].includes(s.id))).toBe(true);
   });
 
   it("戦役:アウステルリッツとロワールに付き、バルジには付かない", async () => {

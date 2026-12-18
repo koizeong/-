@@ -268,6 +268,125 @@
       },
       "nation": "us"
     },
+    "us62-acr-sqn": {
+      "name": "機甲騎兵大隊(第14機甲騎兵連隊・米1962)",
+      "branch": "armor",
+      "armorRatio": 0.5,
+      "frontageM": 800,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 95.55,
+        "fuelCapacityT": 12,
+        "fuelPerKmT": 0.12
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 130
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "uscw-m113",
+              "count": 8
+            },
+            {
+              "item": "uscw-truck",
+              "count": 20
+            }
+          ],
+          "group": "大隊本部",
+          "recon": "motor"
+        },
+        {
+          "name": "騎兵中隊",
+          "count": 3,
+          "personnel": 150,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 110
+            },
+            {
+              "item": "uscw-m60",
+              "count": 9
+            },
+            {
+              "item": "us62-m20",
+              "count": 6
+            },
+            {
+              "item": "us62-m48a2",
+              "count": 6
+            },
+            {
+              "item": "uscw-mortar107",
+              "count": 3
+            },
+            {
+              "item": "uscw-m40-jeep",
+              "count": 2
+            },
+            {
+              "item": "uscw-m113",
+              "count": 9
+            },
+            {
+              "item": "uscw-jeep",
+              "count": 10
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "戦車中隊",
+          "count": 1,
+          "personnel": 90,
+          "equipment": [
+            {
+              "item": "us62-m48a2",
+              "count": 17
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "榴弾砲中隊",
+          "count": 1,
+          "personnel": 110,
+          "equipment": [
+            {
+              "item": "us62-m14",
+              "count": 90
+            },
+            {
+              "item": "us62-m114",
+              "count": 6
+            },
+            {
+              "item": "uscw-truck",
+              "count": 10
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": [
+          "armored"
+        ]
+      },
+      "trains": "motor",
+      "nation": "us"
+    },
     "us80-tank-bn-m60a1": {
       "name": "戦車大隊(M60A1・米1980)",
       "branch": "armor",
@@ -1228,6 +1347,150 @@
       },
       "nation": "us",
       "notes": "写真偵察型のファントム。数値は仮置き"
+    },
+    "us62-f100d": {
+      "name": "戦闘爆撃機 F-100D スーパーセイバー(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 14167,
+        "radiusM": 500000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.3,
+          "weapons": [
+            {
+              "weapon": "us62-f100-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "us62-m39",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "在欧米空軍の戦闘爆撃機の主力。爆弾とロケットで地上を叩く。数値は仮置き"
+    },
+    "us62-f105d": {
+      "name": "戦闘爆撃機 F-105D サンダーチーフ(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 15000,
+        "radiusM": 600000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.8,
+          "weapons": [
+            {
+              "weapon": "us62-f105-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "us62-m61",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "低く速く飛んで多くの爆弾を運ぶ戦闘爆撃機。数値は仮置き"
+    },
+    "us62-f102a": {
+      "name": "要撃機 F-102A デルタダガー(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 14167,
+        "radiusM": 500000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.0,
+          "weapons": [
+            {
+              "weapon": "us62-aim4",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "爆撃機を迎え撃つための要撃機。誘導弾だけで機関砲はない。数値は仮置き"
+    },
+    "us62-rf101c": {
+      "name": "偵察機 RF-101C ブードゥー(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "recon",
+        "speedMpm": 15000,
+        "radiusM": 600000,
+        "visionM": 18000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.3,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "写真偵察型のブードゥー。数値は仮置き"
     }
   }
 }

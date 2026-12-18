@@ -1462,6 +1462,150 @@
       },
       "nation": "su",
       "notes": "偵察型の MiG-21。機種は TODO(要裏取り)"
+    },
+    "su62-mig17f": {
+      "name": "戦闘爆撃機 MiG-17F(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 12500,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 1.8,
+          "weapons": [
+            {
+              "weapon": "su62-mig17-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "su62-n37",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "朝鮮戦争の MiG-15 を改めた戦闘機を、1962年には地上の攻撃に回した。積める爆弾は少ない。数値は仮置き"
+    },
+    "su62-su7b": {
+      "name": "戦闘爆撃機 Su-7B(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 14167,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.3,
+          "weapons": [
+            {
+              "weapon": "su62-su7-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "su80-nr30",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "低く速く飛ぶ戦闘爆撃機。航続が短い。数値は仮置き"
+    },
+    "su62-mig21f13": {
+      "name": "戦闘機 MiG-21F-13(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 14167,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 1.8,
+          "weapons": [
+            {
+              "weapon": "su62-mig21-aam",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "軽く身軽な前線戦闘機。数値は仮置き"
+    },
+    "su62-il28r": {
+      "name": "偵察機 Il-28R(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "recon",
+        "speedMpm": 11667,
+        "radiusM": 600000,
+        "visionM": 18000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "写真偵察型の Il-28 ジェット爆撃機。機種は TODO(要裏取り)"
     }
   }
 }

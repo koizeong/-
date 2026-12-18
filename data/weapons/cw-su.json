@@ -933,6 +933,74 @@
       "ammoPerMin": 0,
       "suppression": 0.8,
       "antiAir": 4.5
+    },
+    "su62-mig17-bombs": {
+      "name": "爆弾・S-5 ロケット(MiG-17F、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 4.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.3
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0
+    },
+    "su62-n37": {
+      "name": "37mm N-37・23mm NR-23(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.5
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 1.5
+    },
+    "su62-su7-bombs": {
+      "name": "爆弾・S-5 ロケット(Su-7B、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 7.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.35
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.1,
+      "antiAir": 0.0
+    },
+    "su62-mig21-aam": {
+      "name": "R-3S 誘導弾と 30mm(MiG-21F-13、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.2
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 3.0
     }
   },
   "equipment": {

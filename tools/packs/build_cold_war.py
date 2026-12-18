@@ -267,6 +267,16 @@ toe("us62-fa-bn-155", "野砲兵大隊(155mm・米1962)", "artillery_battalion",
     el("砲兵中隊(155mm)", 3, 110, [("us62-m14", 90), ("uscw-m60", 2), ("us62-m114", 6), ("uscw-truck", 10)], "中隊"),
 ])
 
+# 機甲騎兵大隊(1962年。第14機甲騎兵連隊の大隊=フルダ・バート・キッシンゲン・バート・ヘルスフェルト。1960年5月に再編:usarmygermany.com の 14th ACR の頁)。
+# 騎兵中隊3(偵察班・軽戦車班・小銃班・迫撃砲班の小隊3)、戦車中隊1、榴弾砲中隊1。数は仮置き、TODO(要裏取り):1960年の TOE 17-105D、14cav.org の回想。
+# 騎兵中隊の軽戦車(M41)はパックにないので M48A2 で代え、数を減らした。榴弾砲中隊は自走(M44 か M52)のはずだが牽引の M114 で代えた(どちらも TODO)
+toe("us62-acr-sqn", "機甲騎兵大隊(第14機甲騎兵連隊・米1962)", "armored_task_force", [
+    el("大隊本部・本部中隊", 1, 160, [("us62-m14", 130), ("uscw-m60", 4), ("uscw-m113", 8), ("uscw-truck", 20)], "大隊本部"),
+    el("騎兵中隊", 3, 150, [("us62-m14", 110), ("uscw-m60", 9), ("us62-m20", 6), ("us62-m48a2", 6), ("uscw-mortar107", 3), ("uscw-m40-jeep", 2), ("uscw-m113", 9), ("uscw-jeep", 10)], "中隊"),
+    el("戦車中隊", 1, 90, [("us62-m48a2", 17)], "直轄"),
+    el("榴弾砲中隊", 1, 110, [("us62-m14", 90), ("us62-m114", 6), ("uscw-truck", 10)], "直轄"),
+], echelon="battalion", modifiers=["armored"])
+
 # ---- 1980年(H 系の編制。TOE 7-45H(G5) が在欧の機械化歩兵大隊の基(中:DTIC の報告)。火器の数は TODO(要裏取り:TOE 7-45H・17-35H))
 for tid, name, tank in [
     ("us80-tank-bn-m60a1", "戦車大隊(M60A1・米1980)", "us80-m60a1"),
@@ -323,7 +333,8 @@ toe("uscw-hawk-bn", "ホーク大隊(米)", "aa_battalion", [
     el("ホーク中隊", 3, 110, [("us80-m16", 90), ("uscw-hawk", 6), ("uscw-truck", 12)], "中隊"),
 ])
 U.support("us80-acr-sqn", recon="motor")
-for t in ["us62-mech-bn", "us80-mech-bn", "us62-tank-bn-m48a2", "us62-tank-bn-m60", "us80-tank-bn-m60a1", "us80-tank-bn-m60a3", "us80-tank-bn-m1", "us80-acr-sqn"]:
+U.support("us62-acr-sqn", recon="motor")
+for t in ["us62-mech-bn", "us80-mech-bn", "us62-tank-bn-m48a2", "us62-tank-bn-m60", "us80-tank-bn-m60a1", "us80-tank-bn-m60a3", "us80-tank-bn-m1", "us80-acr-sqn", "us62-acr-sqn"]:
     U.support(t, trains="motor")
 
 # ---- 攻撃ヘリコプター(CW3b。docs/research/cold-war.md の8)。1962年の在欧米軍には攻撃ヘリコプターはない(AH-1G は 1967年〜)。
@@ -357,6 +368,27 @@ aircraft(U, "us80-f15a", "戦闘機 F-15A イーグル(1機)", "fighter", [("us8
          "制空のための戦闘機。中距離の AIM-7 と AIM-9 で敵機を落とす。数値は仮置き")
 # RF-4C(写真偵察)
 aircraft(U, "us80-rf4c", "偵察機 RF-4C ファントム II(1機)", "recon", [], 950, 600, 2.5, "us", "写真偵察型のファントム。数値は仮置き", vision_m=20000)
+# ---- 1962年の固定翼(CW5。docs/research/cold-war.md の11)。在欧米空軍。誘導の爆弾・空対地誘導弾はまだない。数値はみな仮置き TODO(要裏取り)。
+# 出典の候補:Gunston『Modern Fighting Aircraft』、USAF Fact Sheet、Knaack『Encyclopedia of US Air Force Aircraft』
+# F-100D(戦闘爆撃機):爆弾・ロケットと 20mm M39 4門(中:Wikipedia『North American F-100 Super Sabre』)
+air_weapon(U, "us62-f100-bombs", "爆弾・ロケット(F-100D、1機分)", 7.0, 1.0, 0.35, suppression=1.1)
+air_weapon(U, "us62-m39", "20mm M39(1機分)", 1.5, 1.0, 0.05, suppression=0.8)
+U.W["us62-m39"]["antiAir"] = 1.5
+aircraft(U, "us62-f100d", "戦闘爆撃機 F-100D スーパーセイバー(1機)", "fighterBomber", [("us62-f100-bombs", 1), ("us62-m39", 1)], 850, 500, 2.3, "us",
+         "在欧米空軍の戦闘爆撃機の主力。爆弾とロケットで地上を叩く。数値は仮置き")
+# F-105D(戦闘爆撃機。1961年〜在欧):爆弾倉と翼の爆弾、20mm M61(中:Wikipedia『Republic F-105 Thunderchief』)
+air_weapon(U, "us62-f105-bombs", "爆弾(F-105D、1機分)", 9.0, 1.0, 0.4, suppression=1.2)
+air_weapon(U, "us62-m61", "20mm M61(1機分)", 1.5, 1.0, 0.05, suppression=0.8)
+U.W["us62-m61"]["antiAir"] = 1.5
+aircraft(U, "us62-f105d", "戦闘爆撃機 F-105D サンダーチーフ(1機)", "fighterBomber", [("us62-f105-bombs", 1), ("us62-m61", 1)], 900, 600, 2.8, "us",
+         "低く速く飛んで多くの爆弾を運ぶ戦闘爆撃機。数値は仮置き")
+# F-102A(要撃機):AIM-4 ファルコン(中:Wikipedia『Convair F-102 Delta Dagger』)。格闘の空戦は不得手
+air_weapon(U, "us62-aim4", "空対空誘導弾 AIM-4 ファルコン(F-102A、1機分)", 0.1, 0.1, 0.0, suppression=0.1)
+U.W["us62-aim4"]["antiAir"] = 2.5
+aircraft(U, "us62-f102a", "要撃機 F-102A デルタダガー(1機)", "fighter", [("us62-aim4", 1)], 850, 500, 2.0, "us",
+         "爆撃機を迎え撃つための要撃機。誘導弾だけで機関砲はない。数値は仮置き")
+# RF-101C(写真偵察。1958年〜在欧)
+aircraft(U, "us62-rf101c", "偵察機 RF-101C ブードゥー(1機)", "recon", [], 900, 600, 2.3, "us", "写真偵察型のブードゥー。数値は仮置き", vision_m=18000)
 # 図鑑の国(ID の頭に年が入るので、編制表の nation で書く)
 for t in U.T.values():
     t["nation"] = "us"
@@ -600,6 +632,23 @@ S.W["su80-mig23-aam"]["antiAir"] = 4.5
 aircraft(S, "su80-mig23m", "戦闘機 MiG-23M(1機)", "fighter", [("su80-mig23-aam", 1)], 900, 450, 2.3, "su", "可変翼の前線戦闘機。数値は仮置き")
 # MiG-21R(偵察機。TODO(要裏取り):1980年の在独の偵察機の機種=MiG-21R か MiG-25RB か Su-17M3R か)
 aircraft(S, "su80-mig21r", "偵察機 MiG-21R(1機)", "recon", [], 850, 400, 2.0, "su", "偵察型の MiG-21。機種は TODO(要裏取り)", vision_m=20000)
+# ---- 1962年の固定翼(CW5。docs/research/cold-war.md の11)。在独ソ連軍の第24航空軍(TODO(要裏取り):1962年の名前と機種の割り当て)。数値はみな仮置き
+# MiG-17F(戦闘爆撃に使った旧い戦闘機):爆弾・ロケット・37mm と 23mm(中:Wikipedia『Mikoyan-Gurevich MiG-17』)
+air_weapon(S, "su62-mig17-bombs", "爆弾・S-5 ロケット(MiG-17F、1機分)", 4.0, 1.0, 0.3, suppression=1.0)
+air_weapon(S, "su62-n37", "37mm N-37・23mm NR-23(1機分)", 1.5, 1.0, 0.1, suppression=0.8)
+S.W["su62-n37"]["antiAir"] = 1.5
+aircraft(S, "su62-mig17f", "戦闘爆撃機 MiG-17F(1機)", "fighterBomber", [("su62-mig17-bombs", 1), ("su62-n37", 1)], 750, 300, 1.8, "su",
+         "朝鮮戦争の MiG-15 を改めた戦闘機を、1962年には地上の攻撃に回した。積める爆弾は少ない。数値は仮置き")
+# Su-7B(戦闘爆撃機。1961年〜):爆弾・ロケット・30mm(中:Wikipedia『Sukhoi Su-7』)
+air_weapon(S, "su62-su7-bombs", "爆弾・S-5 ロケット(Su-7B、1機分)", 7.0, 1.0, 0.35, suppression=1.1)
+aircraft(S, "su62-su7b", "戦闘爆撃機 Su-7B(1機)", "fighterBomber", [("su62-su7-bombs", 1), ("su80-nr30", 1)], 850, 300, 2.3, "su",
+         "低く速く飛ぶ戦闘爆撃機。航続が短い。数値は仮置き")
+# MiG-21F-13(戦闘機):R-3S(K-13)2発と 30mm 1門(中:Wikipedia『Mikoyan-Gurevich MiG-21』)
+air_weapon(S, "su62-mig21-aam", "R-3S 誘導弾と 30mm(MiG-21F-13、1機分)", 1.2, 1.0, 0.05, suppression=0.8)
+S.W["su62-mig21-aam"]["antiAir"] = 3.0
+aircraft(S, "su62-mig21f13", "戦闘機 MiG-21F-13(1機)", "fighter", [("su62-mig21-aam", 1)], 850, 350, 1.8, "su", "軽く身軽な前線戦闘機。数値は仮置き")
+# Il-28R(偵察機。TODO(要裏取り):1962年の在独の偵察機の機種=Il-28R か Yak-27R か MiG-15bisR か)
+aircraft(S, "su62-il28r", "偵察機 Il-28R(1機)", "recon", [], 700, 600, 2.5, "su", "写真偵察型の Il-28 ジェット爆撃機。機種は TODO(要裏取り)", vision_m=18000)
 for t in S.T.values():
     t["nation"] = "su"
 S.write(
