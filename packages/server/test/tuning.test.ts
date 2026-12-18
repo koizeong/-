@@ -21,11 +21,12 @@ describe("調整中の札", () => {
   afterAll(() => new Promise<void>((done) => server.wss.close(() => server.http.close(() => done()))));
   const get = async <T>(path: string) => (await (await fetch(`${base}${path}`)).json()) as T;
 
-  it("作戦:プラツェン高地にだけ付き、WWII の作戦には付かない", async () => {
+  it("作戦:プラツェン高地と冷戦のフルダ峡谷にだけ付き、WWII の作戦には付かない", async () => {
     const list = await get<{ id: string; tuning?: string }[]>("/api/scenarios");
     expect(list.find((s) => s.id === "pratzen-1805-12-02")?.tuning).toBeTruthy();
+    expect(list.find((s) => s.id === "fulda-1980-08-04")?.tuning).toBeTruthy();
     expect(list.find((s) => s.id === "bastogne-1944-12")?.tuning).toBeUndefined();
-    expect(list.filter((s) => s.tuning).every((s) => s.id === "pratzen-1805-12-02")).toBe(true);
+    expect(list.filter((s) => s.tuning).every((s) => ["pratzen-1805-12-02", "fulda-1980-08-04"].includes(s.id))).toBe(true);
   });
 
   it("戦役:アウステルリッツとロワールに付き、バルジには付かない", async () => {

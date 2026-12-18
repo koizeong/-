@@ -124,6 +124,25 @@ def helicopter(P, tid, name, role, weapons, speed_kmh, radius_km, hp, nation, de
     }
 
 
+def aircraft(P, tid, name, role, weapons, speed_kmh, radius_km, hp, nation, desc, vision_m=None):
+    """固定翼の飛行隊の編制表(1機分。航空司令部の飛行隊の toe。CW5)。高さは中(省略)=高い所向けと低い所向けの対空の両方に撃たれる"""
+    air = {"role": role, "speedMpm": round(speed_kmh * 1000 / 60), "radiusM": radius_km * 1000}
+    if vision_m:
+        air["visionM"] = vision_m
+    P.T[tid] = {
+        "name": name,
+        "branch": "air_group",
+        "armorRatio": 0,
+        "frontageM": 0,
+        "supply": {"ammoCapacityT": 1, "fuelCapacityT": 0, "fuelPerKmT": 0},
+        "air": air,
+        "elements": [{"name": "機", "count": 1, "hitPoints": hp, "weapons": [{"weapon": w, "count": n} for w, n in weapons]}],
+        "symbol": {"echelon": "company", "modifiers": []},
+        "nation": nation,
+        "notes": desc,
+    }
+
+
 el = c.Pack.el
 
 # =====================================================================================================================
@@ -315,6 +334,29 @@ air_weapon(U, "us80-ah1-rockets", "2.75インチ ロケット(AH-1S、1機分)",
 air_weapon(U, "us80-ah1-m197", "20mm 機関砲 M197(AH-1S、1機分)", 1.2, 1.0, 0.1, max_m=1500, suppression=0.8)
 helicopter(U, "us80-ah1s", "攻撃ヘリコプター AH-1S コブラ(1機)", "attackHelicopter", [("us80-ah1-tow", 1), ("us80-ah1-rockets", 1), ("us80-ah1-m197", 1)], 230, 120, 2.0, "us",
            "TOW を積んだ改良型コブラ。地形に隠れて浮かび、誘導弾を撃つ。巡航・行動半径・耐久は仮置き")
+# ---- 1980年の固定翼(CW5。docs/research/cold-war.md の10)。1機分の威力は汎用の物差し(戦闘爆撃機の爆弾 8・ロケット 6・機銃 1.5、襲撃機 7)に合わせた仮置き。
+# 巡航の速さ・行動半径・耐久はみな仮置き TODO(要裏取り)。出典の候補:Gunston『Modern Fighting Aircraft』、USAF Fact Sheet
+# A-10A(1977年〜在欧):30mm GAU-8・マーヴェリック・Mk82(中:Wikipedia『Fairchild Republic A-10 Thunderbolt II』)。装甲したバスタブの操縦席で耐久を多く
+air_weapon(U, "us80-a10-gau8", "30mm GAU-8(A-10A、1機分)", 5.0, 0.8, 1.0, max_m=1200, pen=60, suppression=1.0)
+air_weapon(U, "us80-a10-maverick", "AGM-65 マーヴェリック 2発(A-10A、1機分)", 3.0, 0.2, 1.3, max_m=3000, pen=700, heat=True, suppression=0.4)
+air_weapon(U, "us80-a10-mk82", "Mk82 爆弾・クラスター(A-10A、1機分)", 5.0, 1.0, 0.4, suppression=1.0)
+aircraft(U, "us80-a10a", "攻撃機 A-10A サンダーボルト II(1機)", "attack", [("us80-a10-gau8", 1), ("us80-a10-maverick", 1), ("us80-a10-mk82", 1)], 560, 400, 4.5, "us",
+         "戦車を狩るために作られた遅く頑丈な攻撃機。30mm 機関砲とマーヴェリックで装甲を撃つ。数値は仮置き")
+# F-4E(戦闘爆撃に):爆弾・クラスター 8 と 20mm(中:Wikipedia『McDonnell Douglas F-4 Phantom II』)
+air_weapon(U, "us80-f4-bombs", "Mk82・クラスター爆弾(F-4E、1機分)", 10.0, 1.0, 0.5, suppression=1.2)
+air_weapon(U, "us80-f4-m61", "20mm M61(F-4E、1機分)", 1.5, 1.0, 0.05, suppression=0.8)
+air_weapon(U, "us80-aim", "空対空誘導弾 AIM-9・AIM-7(1機分)", 0.1, 0.1, 0.0, suppression=0.1)
+U.W["us80-aim"]["antiAir"] = 4.0
+U.W["us80-f4-m61"]["antiAir"] = 2.5
+aircraft(U, "us80-f4e", "戦闘爆撃機 F-4E ファントム II(1機)", "fighterBomber", [("us80-f4-bombs", 1), ("us80-f4-m61", 1), ("us80-aim", 1)], 900, 500, 3.0, "us",
+         "在欧米空軍の主力の戦闘爆撃機。爆弾を積んで地上を叩き、空対空の誘導弾も持つ。数値は仮置き")
+# F-15A(1977年〜在欧。ビットブルク):制空(中:Wikipedia『McDonnell Douglas F-15 Eagle』)
+air_weapon(U, "us80-f15-aim", "AIM-7F・AIM-9L と 20mm(F-15A、1機分)", 1.5, 1.0, 0.05, suppression=0.8)
+U.W["us80-f15-aim"]["antiAir"] = 6.0
+aircraft(U, "us80-f15a", "戦闘機 F-15A イーグル(1機)", "fighter", [("us80-f15-aim", 1)], 950, 600, 2.5, "us",
+         "制空のための戦闘機。中距離の AIM-7 と AIM-9 で敵機を落とす。数値は仮置き")
+# RF-4C(写真偵察)
+aircraft(U, "us80-rf4c", "偵察機 RF-4C ファントム II(1機)", "recon", [], 950, 600, 2.5, "us", "写真偵察型のファントム。数値は仮置き", vision_m=20000)
 # 図鑑の国(ID の頭に年が入るので、編制表の nation で書く)
 for t in U.T.values():
     t["nation"] = "us"
@@ -541,6 +583,23 @@ air_weapon(S, "su80-mi24-yakb", "12.7mm ヤーク B(Mi-24D、1機分)", 1.2, 1.0
 helicopter(S, "su80-mi24d", "攻撃ヘリコプター Mi-24D ハインド(1機)", "attackHelicopter", [("su80-mi24-swatter", 1), ("su80-mi24-s5", 1), ("su80-mi24-yakb", 1)], 270, 160, 3.0, "su",
            "装甲した胴と兵室を持つ大きな攻撃ヘリコプター。ロケットで地上を叩き、スワッターで戦車を撃つ。巡航・行動半径・耐久は仮置き")
 
+# ---- 1980年の固定翼(CW5。docs/research/cold-war.md の10)。在独ソ連軍の第16航空軍。数値はみな仮置き TODO(要裏取り)
+# Su-17M3(戦闘爆撃機):爆弾・S-8 ロケット・30mm(中:Wikipedia『Sukhoi Su-17』)
+air_weapon(S, "su80-su17-bombs", "爆弾・S-8 ロケット(Su-17M3、1機分)", 9.0, 1.0, 0.45, suppression=1.1)
+air_weapon(S, "su80-nr30", "30mm NR-30(1機分)", 1.5, 1.0, 0.1, suppression=0.8)
+S.W["su80-nr30"]["antiAir"] = 1.5
+aircraft(S, "su80-su17m3", "戦闘爆撃機 Su-17M3(1機)", "fighterBomber", [("su80-su17-bombs", 1), ("su80-nr30", 1)], 850, 400, 2.8, "su",
+         "可変翼の戦闘爆撃機。前線の後ろの陣地と縦隊を叩く。数値は仮置き")
+# MiG-27(戦闘爆撃機。1975年〜):爆弾・Kh-23・30mm 6銃身(中:Wikipedia『Mikoyan MiG-27』)
+air_weapon(S, "su80-mig27-bombs", "爆弾・Kh-23・30mm GSh-6-30(MiG-27、1機分)", 9.5, 1.0, 0.5, suppression=1.1)
+aircraft(S, "su80-mig27", "戦闘爆撃機 MiG-27(1機)", "fighterBomber", [("su80-mig27-bombs", 1), ("su80-nr30", 1)], 850, 350, 2.8, "su",
+         "MiG-23 から作った対地の型。数値は仮置き")
+# MiG-23M(戦闘機):R-23・R-60(中:Wikipedia『Mikoyan-Gurevich MiG-23』)
+air_weapon(S, "su80-mig23-aam", "R-23・R-60 と 23mm(MiG-23M、1機分)", 1.5, 1.0, 0.05, suppression=0.8)
+S.W["su80-mig23-aam"]["antiAir"] = 4.5
+aircraft(S, "su80-mig23m", "戦闘機 MiG-23M(1機)", "fighter", [("su80-mig23-aam", 1)], 900, 450, 2.3, "su", "可変翼の前線戦闘機。数値は仮置き")
+# MiG-21R(偵察機。TODO(要裏取り):1980年の在独の偵察機の機種=MiG-21R か MiG-25RB か Su-17M3R か)
+aircraft(S, "su80-mig21r", "偵察機 MiG-21R(1機)", "recon", [], 850, 400, 2.0, "su", "偵察型の MiG-21。機種は TODO(要裏取り)", vision_m=20000)
 for t in S.T.values():
     t["nation"] = "su"
 S.write(

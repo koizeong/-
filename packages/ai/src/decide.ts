@@ -35,6 +35,7 @@ import {
   supportCost,
 } from "@brigade/sim-core";
 import { ambushTeamCommands } from "./ambush-team.js";
+import { airAssaultCommands } from "./air-assault.js";
 import { ASSAULT_STANCE, assaultRole, assumedGarrison, DANGER_CLOSE_MARGIN_M, planAssault, type AssaultPlan, type AssaultRole } from "./assault.js";
 import { assess, awayFrom, clampToMap, directRange, nearestThreat, threatNear, type Assessment } from "./assess.js";
 import { breakoutPoint, exposureFactor } from "./exposure.js";
@@ -59,6 +60,8 @@ export interface AiConfig {
   holdFast?: boolean;
   /** 伏撃の姿勢を取れない大きな部隊が、守っている間に伏撃班を出す(ambush-team.ts。既定は使う) */
   ambushTeams?: boolean;
+  /** 空中機動(CW5)を使うか(既定は使う) */
+  airAssault?: boolean;
   /** 行き先で味方と重なりすぎる命令を横へずらす(密集。spacing.ts)。省略は使う */
   spacing?: boolean;
   /** 海戦の任務部隊の配備を使う(sea.ts の taskForceOrders)。省略は使う */
@@ -398,6 +401,7 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
     // 弾着観測のある時代は、砲撃は要請したターンのうちに着弾する(このターンが夜でなければ撃てる)
     (ctx.rules.combat.observation && ctx.rules.combat.observedFireDelayMinutes !== undefined ? isNightTurn(ctx.scenario, view.turn) : night) ? [] : fireMissions(view, a, ctx, plan),
     night ? [] : airCommands(view, a, ctx),
+    config.airAssault === false ? [] : airAssaultCommands(view, a, ctx),
     night ? [] : navalCommands(view, a, ctx),
     patrolCommands(view, a, ctx),
     bridgeCommands(view, a, ctx),

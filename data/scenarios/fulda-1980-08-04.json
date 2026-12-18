@@ -1,0 +1,1470 @@
+{
+  "id": "fulda-1980-08-04",
+  "name": "架空の米ソ大戦 1980年:フルダ峡谷 8月4〜5日(2人用 v0・架空の戦い)",
+  "description": "1980年の夏、もしワルシャワ条約軍が西ドイツへ攻め込んでいたら。第8親衛軍の先頭の自動車化狙撃兵師団が、国境のガイザからラスドルフ・ヒュンフェルトを抜け、フルダの道の分かれへ向かう。米第11機甲騎兵連隊は、第5軍団の師団が着くまでフルダ峡谷で時間を稼ぐ。TOW と対戦車誘導弾、AH-1S と Mi-24、A-10 と Su-17、ヘリコプターで降りる空中強襲大隊。核は使われない想定。34×30kmに両軍あわせて約50の大隊。各陣営2つの指揮区分で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "架空の戦い(ユーザー判断 2026-12、CW5)。指揮官はすべて架空。部隊の駐屯地・所属は資料で確かめた分だけ、位置・戦力・到着の時刻・機数・勝利条件・支援ポイントは仮置き。地名の位置・地形は概略で史実の地形ではない。根拠は docs/research/cold-war.md の10。作り直しは tools/scenarios/build_fulda_1980_08_04.py。",
+  "packs": {
+    "rules": "cold-war",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "cw-us",
+      "cw-su"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "cw-us",
+      "cw-su"
+    ]
+  },
+  "sides": [
+    {
+      "id": "us",
+      "name": "アメリカ軍",
+      "nation": "us"
+    },
+    {
+      "id": "su",
+      "name": "ソ連軍",
+      "nation": "su"
+    }
+  ],
+  "time": {
+    "turnSeconds": 3600,
+    "stepSeconds": 60,
+    "startHour": 4,
+    "startDate": "1980-08-04"
+  },
+  "map": {
+    "cellSizeM": 400,
+    "legend": {
+      ".": "plain",
+      "H": "hill",
+      "F": "forest",
+      "T": "town",
+      "R": "river"
+    },
+    "rows": [
+      "...........HHHHHR.............R.............HHHHHFFFFFFFFFFFFHHHHH...................",
+      "...........HHHHHR.............R.............HHHHHFFFFFFFFFFFFHHHHHHHHH...............",
+      "...........HHHHHR.............R...........H.HHHHHFFFFFFFFFFFFHHHHHHHHHH.......FF.....",
+      "...........HHHHHRH...........RR.............HHHHHFFFFFFFFFFFFHHHHH..HH...............",
+      ".............HHRRHHHHH.......R..............HHHHHFFFFFFFFFFFFHHHHH...................",
+      "..............HRHHHHHHH......R..............HHHHHFFFFFFFFFFFFHHHHH...................",
+      "...............RHHHHHHHFF....R.......T......HHHHHFFFFFFFFFFFFHHHHH...................",
+      "...............R.HHHHHFFFFF..R..............HHHHHFFFFFFFFFFFFHHHHH...................",
+      "...........HH..R..HHHFFFFFF..R..............HHHHHFFFFFFFFFFFFHHHHH...................",
+      "...............R.....HFFFFF..R..............HHHHHFFFFFFFFFFFFHHHHH...................",
+      "...............R.....HFFFF..R...............HHHHHHHHHHHHHHHHHHHHHH..................F",
+      "...............R............R.......H.......HHHHHHHHHHHHHHHHHHHHHH..................F",
+      "...............R............R...............HHHHHHHHHHHHHHHHHHHHHH.................FF",
+      "FFF...........R....FFFFFFF..R...............HHHHHHHHHHHHHHHHHHHHHH...........HH...FFF",
+      "FFFF..........R....FFFFFFFF.R...............HHHHHHHHHHHHHHHHHHHHHH..........HHHH.FFFF",
+      "FFF...........R....FFFFFFF..R..................HHHHHHHHHHHHHH................HH...FFF",
+      "..............R............R...................HHHHHHHHHHH........F..................",
+      "........FFFF..R............R..................HHHHHHHHF...........FF.................",
+      ".......FFFFFF.R............R..................HHHHHHH...HH.......FFF.................",
+      "....FHHHF..FF.R............R..................HHHHHHH....HHH.....FFF.................",
+      "....HHHHH..FFFR............R..................HHHHHHH..T.HHHHH...FFF.T........F......",
+      "....FHHHH....R.............R.....................................FFF..........FF.....",
+      "............HR.............RR...................................FFFF.........FFFFFFFF",
+      "H..........HHR..............R......HHH.......................................FFFFFFFF",
+      "HH.........HHR..............R......HHH.......................................FFFFFFFF",
+      "HFFFFFFFF....R..........T...R.......H........FFFFF..........F................FFFFFF..",
+      "HFFFFFFFF....R..............R................FFFFFF........FF.........H......FFFFF...",
+      "HFFFFFFFF....R..............R................FFFFFF.........F................FFFFF...",
+      ".FFFFFFFF....R..............R................FFFFFFF..........................FF...FF",
+      ".FFFFFFFF....R.............F.R...............FFFFFFF...............................FF",
+      ".FFFFFFFF....R...............R...............FFFFFFF....................FF..........F",
+      "FFFFFFFFF...R................RTTT.............FFFFFFF............HHH...FFFFFF........",
+      "FFFFFFFFF...R................RTTT.............FFFFFFF............HHHH..FFFFFF........",
+      "FFFFFFFFF...R................RTTT..............FFFFFFF...........HHH...FFFFFF........",
+      ".FFFFFFFF...R.................R................FFFFFFF.................FFFFF.........",
+      ".FFFFFFFF...R.................R................FFFFFFF...........FF....FFFF..........",
+      ".FFFFFFFF...R.................R................FFFFFFF...........FF.....FFFFF........",
+      ".FFFFFFFF...R.................R................FFFFFFFH.................HFFFFFFF.....",
+      ".FFFFFFFF..FR..................R..............FFFFFFFFH.................HHFFFHHHF....",
+      ".FFFFFFFF...R..................R..............FFFFFFFHH...................F...HF.....",
+      ".FFFFFFFF...R..................R.............FFFFFFFFHH.....................T........",
+      ".FFFFFFFF...R....HH............RR...........FFFFFFFF.HHH...........................FF",
+      ".FFFFFFFF..R.....HH.............R....HHH....FFFFFFFF.HH............................FF",
+      ".FFFFFFFF..R.....HHHF...........R..HHHHHH.F.FFFFFFF...H...........FF..............FFF",
+      ".FFFFFFFF..R.....HHHFFFFFFF.....R.FHHHHHHFFFFFFFFF...............FFF.............FFFH",
+      ".FFFFFFFF..R.....FHHFFFFFF......RR.HHHHHHFFFFFFFFF...............FFF..............FFF",
+      ".FFFFFFFF..R.....FFFF..FF........R..HHHHH...FFFFF..HHH...........FFFF...............F",
+      ".FFFFFFFF..R....FFFF.............R..HHH............HHH............FFFF...............",
+      "...........R.....................R...................................................",
+      "...........R..FF.................R............FFFF...HH..............................",
+      "...........R..FF.................R...........FFFFF...HH..............................",
+      "...........RR.FF..................R...........FFFF....H..............................",
+      "............R.....................R............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "............R.......FFFF..........R............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "............R....FFFFFFFFFFFFFF...R............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "............R....FFFFFFFFFFFFFFF..R............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "......FF....R....FFFFFFFFFFFFFFF..R........T...HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............R....FFFFFFFFFFFFFFF..R............HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............R....FFFFFFFFF...FFF..R............HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      ".....HH.....R.....FFFFFFFF.......F.R...........HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      ".....HH.....RR.....................R...........HHHHHHHHHHHHHFFFFFFFFFFFFTFFHHHHHHHHHH",
+      ".............R.....................R...........HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............TTTTTTT...........HH...R...........HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............TTTTTTT....T...........R...........HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............TTTTTTT............................HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............TTTTTTT....................F.......HHHHHHFFFFFHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "............TTTTTTT...................FF.......HHHHHHFFFFFHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "HH..........TTTTTTT................FFFFFF......HHHHHHFFFFFHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "HH..........TTTTTTT................FFFFFFF.....HHHHHHFFFFFHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "HH.............R...................FFFFFFFF....HHHHHHFFFFFHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "...............R.........................FFFF..HHHHHHHHHHHHHFFFFFFFFFFFFFFFHHHHHHHHHH",
+      "...........HH...R.........................FFF..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "................R..............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".................R.....HHH.....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      ".................R.....HHH.....HHH.............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+    ]
+  },
+  "roads": {
+    "nodes": {
+      "fulda": {
+        "x": 6200,
+        "y": 3800
+      },
+      "petersberg": {
+        "x": 9400,
+        "y": 4600
+      },
+      "huenfeld": {
+        "x": 12600,
+        "y": 17000
+      },
+      "burghaun": {
+        "x": 9800,
+        "y": 19800
+      },
+      "rasdorf": {
+        "x": 22200,
+        "y": 21800
+      },
+      "alpha": {
+        "x": 25400,
+        "y": 21800
+      },
+      "eiterfeld": {
+        "x": 15000,
+        "y": 27400
+      },
+      "hilders": {
+        "x": 29000,
+        "y": 5800
+      },
+      "tann": {
+        "x": 30600,
+        "y": 13800
+      },
+      "milseburg": {
+        "x": 22200,
+        "y": 3000
+      },
+      "hofbieber": {
+        "x": 17400,
+        "y": 7400
+      },
+      "geisa": {
+        "x": 27800,
+        "y": 21800
+      },
+      "e_edge": {
+        "x": 33800,
+        "y": 21800
+      },
+      "ne_edge": {
+        "x": 33800,
+        "y": 28200
+      },
+      "se_edge": {
+        "x": 33800,
+        "y": 13800
+      },
+      "s_edge": {
+        "x": 18200,
+        "y": 200
+      },
+      "sw_edge": {
+        "x": 200,
+        "y": 1000
+      },
+      "w_edge": {
+        "x": 200,
+        "y": 19800
+      },
+      "n_edge": {
+        "x": 9000,
+        "y": 29800
+      }
+    },
+    "edges": [
+      {
+        "from": "e_edge",
+        "to": "geisa",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "geisa",
+        "to": "alpha",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "alpha",
+        "to": "rasdorf",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rasdorf",
+        "to": "huenfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "huenfeld",
+        "to": "burghaun",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "burghaun",
+        "to": "n_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "huenfeld",
+        "to": "petersberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "petersberg",
+        "to": "fulda",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "fulda",
+        "to": "sw_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "burghaun",
+        "to": "w_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "fulda",
+        "to": "s_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "rasdorf",
+        "to": "eiterfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "eiterfeld",
+        "to": "ne_edge",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "eiterfeld",
+        "to": "burghaun",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "se_edge",
+        "to": "tann",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tann",
+        "to": "hilders",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hilders",
+        "to": "hofbieber",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hofbieber",
+        "to": "petersberg",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "tann",
+        "to": "rasdorf",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "hofbieber",
+        "to": "huenfeld",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "milseburg",
+        "to": "hofbieber",
+        "capacityTPerHour": 100
+      },
+      {
+        "from": "milseburg",
+        "to": "hilders",
+        "capacityTPerHour": 100
+      }
+    ]
+  },
+  "rules": {
+    "maxTurns": 40,
+    "objectives": [
+      {
+        "id": "fulda",
+        "name": "フルダ(道の分かれ)",
+        "x": 6200,
+        "y": 3800,
+        "radiusM": 900,
+        "weight": 4,
+        "initialHolder": "us"
+      },
+      {
+        "id": "huenfeld",
+        "name": "ヒュンフェルト",
+        "x": 12600,
+        "y": 17000,
+        "radiusM": 700,
+        "weight": 3,
+        "initialHolder": "us"
+      },
+      {
+        "id": "petersberg",
+        "name": "ペータースベルク",
+        "x": 9400,
+        "y": 4600,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "burghaun",
+        "name": "ブルクハウン",
+        "x": 9800,
+        "y": 19800,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "us"
+      },
+      {
+        "id": "rasdorf",
+        "name": "ラスドルフ",
+        "x": 22200,
+        "y": 21800,
+        "radiusM": 600,
+        "weight": 1,
+        "initialHolder": "us"
+      }
+    ],
+    "victory": {
+      "su": {
+        "conditions": [
+          {
+            "id": "hold:fulda",
+            "type": "hold",
+            "objective": "fulda",
+            "points": 4
+          },
+          {
+            "id": "hold:huenfeld",
+            "type": "hold",
+            "objective": "huenfeld",
+            "points": 3
+          },
+          {
+            "id": "hold:petersberg",
+            "type": "hold",
+            "objective": "petersberg",
+            "points": 1
+          },
+          {
+            "id": "hold:burghaun",
+            "type": "hold",
+            "objective": "burghaun",
+            "points": 1
+          },
+          {
+            "id": "hold:rasdorf",
+            "type": "hold",
+            "objective": "rasdorf",
+            "points": 1
+          },
+          {
+            "id": "us-loss",
+            "type": "enemyLoss",
+            "min": 0.2,
+            "points": 3
+          }
+        ],
+        "decisive": {
+          "minPoints": 9,
+          "requires": [
+            "hold:fulda",
+            "hold:huenfeld"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "us-loss"
+          ]
+        },
+        "urgency": 1.0
+      },
+      "us": {
+        "conditions": [
+          {
+            "id": "hold:fulda",
+            "type": "hold",
+            "objective": "fulda",
+            "points": 4
+          },
+          {
+            "id": "hold:huenfeld",
+            "type": "hold",
+            "objective": "huenfeld",
+            "points": 3
+          },
+          {
+            "id": "hold:petersberg",
+            "type": "hold",
+            "objective": "petersberg",
+            "points": 1
+          },
+          {
+            "id": "hold:burghaun",
+            "type": "hold",
+            "objective": "burghaun",
+            "points": 1
+          },
+          {
+            "id": "hold:rasdorf",
+            "type": "hold",
+            "objective": "rasdorf",
+            "points": 1
+          },
+          {
+            "id": "su-loss",
+            "type": "enemyLoss",
+            "min": 0.5,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 10,
+          "requires": [
+            "hold:fulda",
+            "hold:huenfeld",
+            "su-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 7,
+          "requires": [
+            "hold:fulda",
+            "hold:huenfeld"
+          ]
+        }
+      }
+    },
+    "commandPoints": {
+      "us": 8,
+      "su": 12
+    },
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 6,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast",
+        "rain"
+      ]
+    },
+    "air": {},
+    "night": null,
+    "reinforcements": [
+      {
+        "id": "us-1-68",
+        "side": "us",
+        "toe": "us80-tank-bn-m60a1",
+        "x": 18200,
+        "y": 200,
+        "facing": 0,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 4,
+        "name": "第8歩兵師団 第68機甲連隊第1大隊(ヴィルトフレッケンから)"
+      },
+      {
+        "id": "us-3ad-t1",
+        "side": "us",
+        "toe": "us80-tank-bn-m60a3",
+        "x": 200,
+        "y": 1000,
+        "facing": 60,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 11,
+        "name": "第3機甲師団の旅団の戦車大隊(M60A3)"
+      },
+      {
+        "id": "us-3ad-t2",
+        "side": "us",
+        "toe": "us80-tank-bn-m60a3",
+        "x": 200,
+        "y": 1000,
+        "facing": 60,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 12,
+        "name": "第3機甲師団の旅団の戦車大隊(M60A3)"
+      },
+      {
+        "id": "us-3ad-m",
+        "side": "us",
+        "toe": "us80-mech-bn",
+        "x": 200,
+        "y": 1000,
+        "facing": 60,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 12,
+        "name": "第3機甲師団の旅団の機械化歩兵大隊"
+      },
+      {
+        "id": "us-3ad-fa",
+        "side": "us",
+        "toe": "us80-fa-bn-m109",
+        "x": 200,
+        "y": 1000,
+        "facing": 60,
+        "formation": "column",
+        "training": "regular",
+        "turn": 13,
+        "name": "第3機甲師団の砲兵の大隊(M109A1)"
+      },
+      {
+        "id": "us-8id-t",
+        "side": "us",
+        "toe": "us80-tank-bn-m60a1",
+        "x": 200,
+        "y": 19800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 27,
+        "name": "第8歩兵師団の旅団の戦車大隊(M60A1)"
+      },
+      {
+        "id": "us-8id-m1",
+        "side": "us",
+        "toe": "us80-mech-bn",
+        "x": 200,
+        "y": 19800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "strength": 0.9,
+        "turn": 27,
+        "name": "第8歩兵師団の旅団の機械化歩兵大隊"
+      },
+      {
+        "id": "us-8id-fa",
+        "side": "us",
+        "toe": "us80-fa-bn-m109",
+        "x": 200,
+        "y": 19800,
+        "facing": 90,
+        "formation": "column",
+        "training": "regular",
+        "turn": 28,
+        "name": "第8歩兵師団の砲兵の大隊(M109A1)"
+      },
+      {
+        "id": "su-tr-1",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 5,
+        "name": "師団の戦車連隊 第1大隊(T-64A)"
+      },
+      {
+        "id": "su-tr-2",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 5,
+        "name": "師団の戦車連隊 第2大隊(T-64A)"
+      },
+      {
+        "id": "su-tr-3",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 28200,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 6,
+        "name": "師団の戦車連隊 第3大隊(T-64A)"
+      },
+      {
+        "id": "su-c-1",
+        "side": "su",
+        "toe": "su80-mr-bn-btr",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 9,
+        "name": "第3の自動車化狙撃兵連隊 第1大隊"
+      },
+      {
+        "id": "su-c-2",
+        "side": "su",
+        "toe": "su80-mr-bn-btr",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 9,
+        "name": "第3の自動車化狙撃兵連隊 第2大隊"
+      },
+      {
+        "id": "su-c-3",
+        "side": "su",
+        "toe": "su80-mr-bn-btr",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 10,
+        "name": "第3の自動車化狙撃兵連隊 第3大隊"
+      },
+      {
+        "id": "su-c-tk",
+        "side": "su",
+        "toe": "su80-tank-bn-t62",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 10,
+        "name": "第3の自動車化狙撃兵連隊の戦車大隊(T-62)"
+      },
+      {
+        "id": "su-c-art",
+        "side": "su",
+        "toe": "su80-art-bn-2s1",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 10,
+        "name": "第3の自動車化狙撃兵連隊の砲兵大隊(2S1)"
+      },
+      {
+        "id": "su-57-1",
+        "side": "su",
+        "toe": "su80-mr-bn-bmp",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 14,
+        "name": "第57親衛自動車化狙撃兵師団の連隊 第1大隊(BMP)"
+      },
+      {
+        "id": "su-57-2",
+        "side": "su",
+        "toe": "su80-mr-bn-bmp",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 14,
+        "name": "第57親衛自動車化狙撃兵師団の連隊 第2大隊(BMP)"
+      },
+      {
+        "id": "su-57-3",
+        "side": "su",
+        "toe": "su80-mr-bn-bmp",
+        "x": 33800,
+        "y": 28200,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 15,
+        "name": "第57親衛自動車化狙撃兵師団の連隊 第3大隊(BMP)"
+      },
+      {
+        "id": "su-57-tk",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 28200,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 15,
+        "name": "第57親衛自動車化狙撃兵師団の連隊の戦車大隊(T-64A)"
+      },
+      {
+        "id": "su-57b-1",
+        "side": "su",
+        "toe": "su80-mr-bn-btr",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 17,
+        "name": "第57親衛自動車化狙撃兵師団の第2の連隊 第1大隊"
+      },
+      {
+        "id": "su-57b-2",
+        "side": "su",
+        "toe": "su80-mr-bn-btr",
+        "x": 33800,
+        "y": 13800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 17,
+        "name": "第57親衛自動車化狙撃兵師団の第2の連隊 第2大隊"
+      },
+      {
+        "id": "su-57b-3",
+        "side": "su",
+        "toe": "su80-mr-bn-btr",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 18,
+        "name": "第57親衛自動車化狙撃兵師団の第2の連隊 第3大隊"
+      },
+      {
+        "id": "su-57b-tk",
+        "side": "su",
+        "toe": "su80-tank-bn-t62",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 18,
+        "name": "第57親衛自動車化狙撃兵師団の第2の連隊の戦車大隊(T-62)"
+      },
+      {
+        "id": "su-79-1",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 25,
+        "name": "第79親衛戦車師団の戦車連隊 第1大隊(T-64A)"
+      },
+      {
+        "id": "su-79-2",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 21800,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 25,
+        "name": "第79親衛戦車師団の戦車連隊 第2大隊(T-64A)"
+      },
+      {
+        "id": "su-79-3",
+        "side": "su",
+        "toe": "su80-tank-bn-t64",
+        "x": 33800,
+        "y": 28200,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 27,
+        "name": "第79親衛戦車師団の戦車連隊 第3大隊(T-64A)"
+      },
+      {
+        "id": "su-79-4",
+        "side": "su",
+        "toe": "su80-mr-bn-bmp",
+        "x": 33800,
+        "y": 28200,
+        "facing": 270,
+        "formation": "column",
+        "training": "regular",
+        "turn": 27,
+        "name": "第79親衛戦車師団の自動車化狙撃兵大隊(BMP)"
+      }
+    ],
+    "darkTurns": [
+      {
+        "from": 18,
+        "to": 25
+      }
+    ],
+    "supportPointsStart": {
+      "us": 4,
+      "su": 16
+    },
+    "airForces": [
+      {
+        "id": "us-air",
+        "side": "us",
+        "name": "在欧米空軍と第11機甲騎兵連隊の航空騎兵",
+        "bases": [
+          {
+            "id": "air",
+            "name": "西ドイツの飛行場",
+            "distanceM": 180000
+          },
+          {
+            "id": "heli",
+            "name": "前進の着陸場",
+            "distanceM": 35000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "a10",
+            "name": "A-10A(前進作戦地から)",
+            "toe": "us80-a10a",
+            "base": "air",
+            "aircraft": 18
+          },
+          {
+            "id": "f4",
+            "name": "F-4E",
+            "toe": "us80-f4e",
+            "base": "air",
+            "aircraft": 18
+          },
+          {
+            "id": "f15",
+            "name": "F-15A",
+            "toe": "us80-f15a",
+            "base": "air",
+            "aircraft": 12
+          },
+          {
+            "id": "rf4",
+            "name": "RF-4C",
+            "toe": "us80-rf4c",
+            "base": "air",
+            "aircraft": 4
+          },
+          {
+            "id": "ah1",
+            "name": "航空騎兵の AH-1S",
+            "toe": "us80-ah1s",
+            "base": "heli",
+            "aircraft": 12
+          }
+        ],
+        "allotment": {
+          "min": 0.3,
+          "max": 0.5
+        },
+        "notes": "機数・基地・回ってくる割合は仮置き TODO(要裏取り)"
+      },
+      {
+        "id": "su-air",
+        "side": "su",
+        "name": "第16航空軍と第8親衛軍のヘリコプター連隊",
+        "bases": [
+          {
+            "id": "air",
+            "name": "東ドイツの飛行場",
+            "distanceM": 170000
+          },
+          {
+            "id": "heli",
+            "name": "ヘリコプター連隊の基地",
+            "distanceM": 90000
+          }
+        ],
+        "squadrons": [
+          {
+            "id": "su17",
+            "name": "Su-17M3",
+            "toe": "su80-su17m3",
+            "base": "air",
+            "aircraft": 18
+          },
+          {
+            "id": "mig27",
+            "name": "MiG-27",
+            "toe": "su80-mig27",
+            "base": "air",
+            "aircraft": 18
+          },
+          {
+            "id": "mig23",
+            "name": "MiG-23M",
+            "toe": "su80-mig23m",
+            "base": "air",
+            "aircraft": 18
+          },
+          {
+            "id": "mig21r",
+            "name": "MiG-21R",
+            "toe": "su80-mig21r",
+            "base": "air",
+            "aircraft": 4
+          },
+          {
+            "id": "mi24",
+            "name": "Mi-24D",
+            "toe": "su80-mi24d",
+            "base": "heli",
+            "aircraft": 16
+          }
+        ],
+        "allotment": {
+          "min": 0.3,
+          "max": 0.5
+        },
+        "notes": "機数・基地・回ってくる割合は仮置き TODO(要裏取り)"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "us-11-1",
+      "side": "us",
+      "toe": "us80-acr-sqn",
+      "x": 21000,
+      "y": 20600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第11機甲騎兵連隊 第1騎兵大隊(ラスドルフの前)",
+      "training": "veteran",
+      "entrenchment": 1,
+      "strength": 0.85
+    },
+    {
+      "id": "us-11-2",
+      "side": "us",
+      "toe": "us80-acr-sqn",
+      "x": 18600,
+      "y": 26600,
+      "facing": 100,
+      "formation": "deployed",
+      "name": "第11機甲騎兵連隊 第2騎兵大隊(アイターフェルトの丘)",
+      "training": "regular",
+      "entrenchment": 1,
+      "strength": 0.85
+    },
+    {
+      "id": "us-11-3",
+      "side": "us",
+      "toe": "us80-acr-sqn",
+      "x": 27400,
+      "y": 12200,
+      "facing": 80,
+      "formation": "deployed",
+      "name": "第11機甲騎兵連隊 第3騎兵大隊(タンとレーン)",
+      "training": "regular",
+      "entrenchment": 1,
+      "strength": 0.85
+    },
+    {
+      "id": "us-11-fa",
+      "side": "us",
+      "toe": "us80-fa-bn-m109",
+      "x": 15000,
+      "y": 15400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "第5軍団砲兵の野砲兵大隊(援護部隊を支える。TODO(要裏取り))",
+      "training": "regular"
+    },
+    {
+      "id": "us-ada",
+      "side": "us",
+      "toe": "us80-ada-bn",
+      "x": 10600,
+      "y": 13400,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "防空砲兵大隊(チャパラル・バルカン。TODO(要裏取り))",
+      "training": "regular"
+    },
+    {
+      "id": "us-hawk",
+      "side": "us",
+      "toe": "uscw-hawk-bn",
+      "x": 3400,
+      "y": 6600,
+      "facing": 90,
+      "formation": "deployed",
+      "name": "ホーク大隊(TODO(要裏取り))",
+      "training": "regular"
+    },
+    {
+      "id": "su-a-1",
+      "side": "su",
+      "toe": "su80-mr-bn-bmp",
+      "x": 32200,
+      "y": 22600,
+      "facing": 270,
+      "formation": "column",
+      "name": "BMP の自動車化狙撃兵連隊 第1大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-a-2",
+      "side": "su",
+      "toe": "su80-mr-bn-bmp",
+      "x": 32200,
+      "y": 21400,
+      "facing": 270,
+      "formation": "column",
+      "name": "BMP の自動車化狙撃兵連隊 第2大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-a-3",
+      "side": "su",
+      "toe": "su80-mr-bn-bmp",
+      "x": 32200,
+      "y": 24200,
+      "facing": 270,
+      "formation": "column",
+      "name": "BMP の自動車化狙撃兵連隊 第3大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-a-tk",
+      "side": "su",
+      "toe": "su80-tank-bn-t64",
+      "x": 32600,
+      "y": 22200,
+      "facing": 270,
+      "formation": "column",
+      "name": "BMP の自動車化狙撃兵連隊の戦車大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-a-art",
+      "side": "su",
+      "toe": "su80-art-bn-2s1",
+      "x": 33000,
+      "y": 23400,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "BMP の自動車化狙撃兵連隊の砲兵大隊(2S1)",
+      "training": "regular"
+    },
+    {
+      "id": "su-a-aa",
+      "side": "su",
+      "toe": "su80-aa-bty",
+      "x": 33000,
+      "y": 22600,
+      "facing": 270,
+      "formation": "column",
+      "name": "BMP の自動車化狙撃兵連隊の防空中隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-b-1",
+      "side": "su",
+      "toe": "su80-mr-bn-btr",
+      "x": 32600,
+      "y": 15000,
+      "facing": 270,
+      "formation": "column",
+      "name": "BTR の自動車化狙撃兵連隊(タンへ) 第1大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-b-2",
+      "side": "su",
+      "toe": "su80-mr-bn-btr",
+      "x": 32600,
+      "y": 13800,
+      "facing": 270,
+      "formation": "column",
+      "name": "BTR の自動車化狙撃兵連隊(タンへ) 第2大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-b-3",
+      "side": "su",
+      "toe": "su80-mr-bn-btr",
+      "x": 32600,
+      "y": 16200,
+      "facing": 270,
+      "formation": "column",
+      "name": "BTR の自動車化狙撃兵連隊(タンへ) 第3大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-b-tk",
+      "side": "su",
+      "toe": "su80-tank-bn-t62",
+      "x": 33000,
+      "y": 14200,
+      "facing": 270,
+      "formation": "column",
+      "name": "BTR の自動車化狙撃兵連隊(タンへ)の戦車大隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-b-art",
+      "side": "su",
+      "toe": "su80-art-bn-2s1",
+      "x": 33400,
+      "y": 15800,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "BTR の自動車化狙撃兵連隊(タンへ)の砲兵大隊(2S1)",
+      "training": "regular"
+    },
+    {
+      "id": "su-b-aa",
+      "side": "su",
+      "toe": "su80-aa-bty",
+      "x": 33400,
+      "y": 15000,
+      "facing": 270,
+      "formation": "column",
+      "name": "BTR の自動車化狙撃兵連隊(タンへ)の防空中隊",
+      "training": "regular"
+    },
+    {
+      "id": "su-art-1",
+      "side": "su",
+      "toe": "su80-art-bn-2s1",
+      "x": 33400,
+      "y": 19800,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "師団砲兵連隊の大隊(2S1)",
+      "training": "regular"
+    },
+    {
+      "id": "su-art-2",
+      "side": "su",
+      "toe": "su80-art-bn-2s3",
+      "x": 33800,
+      "y": 19000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "師団砲兵連隊の大隊(2S3)",
+      "training": "regular"
+    },
+    {
+      "id": "su-art-3",
+      "side": "su",
+      "toe": "su80-art-bn-2s3",
+      "x": 33800,
+      "y": 17800,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍の砲兵旅団の大隊(2S3。TODO(要裏取り))",
+      "training": "regular"
+    },
+    {
+      "id": "su-art-4",
+      "side": "su",
+      "toe": "su80-art-bn-2s3",
+      "x": 33800,
+      "y": 24200,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "軍の砲兵旅団の大隊(2S3。TODO(要裏取り))",
+      "training": "regular"
+    },
+    {
+      "id": "su-atgm",
+      "side": "su",
+      "toe": "su80-atgm-bty",
+      "x": 33400,
+      "y": 20600,
+      "facing": 270,
+      "formation": "column",
+      "name": "師団の対戦車大隊の誘導弾中隊(9P148)",
+      "training": "regular"
+    },
+    {
+      "id": "su-sam",
+      "side": "su",
+      "toe": "su80-sam-regt-sa6",
+      "x": 33400,
+      "y": 19000,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "師団の高射誘導弾連隊(SA-6)",
+      "training": "regular"
+    },
+    {
+      "id": "su-dshb",
+      "side": "su",
+      "toe": "su80-dshb-bn",
+      "x": 33400,
+      "y": 26600,
+      "facing": 270,
+      "formation": "deployed",
+      "name": "空中強襲大隊",
+      "training": "veteran"
+    }
+  ],
+  "depots": [
+    {
+      "id": "us-fulda",
+      "side": "us",
+      "nodeId": "sw_edge",
+      "ammoT": 800,
+      "fuelT": 600,
+      "ammoPerDayT": 400,
+      "fuelPerDayT": 300
+    },
+    {
+      "id": "su-geisa",
+      "side": "su",
+      "nodeId": "e_edge",
+      "ammoT": 900,
+      "fuelT": 700,
+      "ammoPerDayT": 450,
+      "fuelPerDayT": 350
+    }
+  ],
+  "formations": {
+    "us-vc": {
+      "name": "米第5軍団",
+      "side": "us",
+      "units": []
+    },
+    "us-11acr": {
+      "name": "第11機甲騎兵連隊",
+      "side": "us",
+      "parent": "us-vc",
+      "units": [
+        "us-11-1",
+        "us-11-2",
+        "us-11-3"
+      ]
+    },
+    "us-vc-art": {
+      "name": "第5軍団の砲兵・防空",
+      "side": "us",
+      "parent": "us-vc",
+      "units": [
+        "us-11-fa",
+        "us-ada",
+        "us-hawk"
+      ]
+    },
+    "us-3ad": {
+      "name": "第3機甲師団の旅団",
+      "side": "us",
+      "parent": "us-vc",
+      "units": [
+        "us-3ad-t1",
+        "us-3ad-t2",
+        "us-3ad-m",
+        "us-3ad-fa"
+      ]
+    },
+    "us-8id": {
+      "name": "第8歩兵師団(機械化)",
+      "side": "us",
+      "parent": "us-vc",
+      "units": [
+        "us-1-68",
+        "us-8id-t",
+        "us-8id-m1",
+        "us-8id-fa"
+      ]
+    },
+    "su-8ga": {
+      "name": "第8親衛軍",
+      "side": "su",
+      "units": []
+    },
+    "su-39": {
+      "name": "第39親衛自動車化狙撃兵師団",
+      "side": "su",
+      "parent": "su-8ga",
+      "units": [
+        "su-atgm",
+        "su-sam"
+      ]
+    },
+    "su-reg-a": {
+      "name": "BMP の自動車化狙撃兵連隊",
+      "side": "su",
+      "parent": "su-39",
+      "units": [
+        "su-a-1",
+        "su-a-2",
+        "su-a-3",
+        "su-a-tk",
+        "su-a-art",
+        "su-a-aa"
+      ]
+    },
+    "su-reg-b": {
+      "name": "BTR の自動車化狙撃兵連隊",
+      "side": "su",
+      "parent": "su-39",
+      "units": [
+        "su-b-1",
+        "su-b-2",
+        "su-b-3",
+        "su-b-tk",
+        "su-b-art",
+        "su-b-aa"
+      ]
+    },
+    "su-reg-c": {
+      "name": "第3の自動車化狙撃兵連隊",
+      "side": "su",
+      "parent": "su-39",
+      "units": [
+        "su-c-1",
+        "su-c-2",
+        "su-c-3",
+        "su-c-tk",
+        "su-c-art"
+      ]
+    },
+    "su-tank-regt": {
+      "name": "師団の戦車連隊",
+      "side": "su",
+      "parent": "su-39",
+      "units": [
+        "su-tr-1",
+        "su-tr-2",
+        "su-tr-3"
+      ]
+    },
+    "su-div-art": {
+      "name": "師団砲兵連隊と軍の砲兵旅団",
+      "side": "su",
+      "parent": "su-8ga",
+      "units": [
+        "su-art-1",
+        "su-art-2",
+        "su-art-3",
+        "su-art-4"
+      ]
+    },
+    "su-dshb-f": {
+      "name": "空中強襲大隊",
+      "side": "su",
+      "parent": "su-8ga",
+      "units": [
+        "su-dshb"
+      ]
+    },
+    "su-57": {
+      "name": "第57親衛自動車化狙撃兵師団の先頭の2つの連隊",
+      "side": "su",
+      "parent": "su-8ga",
+      "units": [
+        "su-57-1",
+        "su-57-2",
+        "su-57-3",
+        "su-57-tk",
+        "su-57b-1",
+        "su-57b-2",
+        "su-57b-3",
+        "su-57b-tk"
+      ]
+    },
+    "su-79gtd": {
+      "name": "第79親衛戦車師団の先頭",
+      "side": "su",
+      "parent": "su-8ga",
+      "units": [
+        "su-79-1",
+        "su-79-2",
+        "su-79-3",
+        "su-79-4"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "us-acr",
+      "side": "us",
+      "name": "第11機甲騎兵連隊(援護部隊)と軍団の砲兵・防空",
+      "formations": [
+        "us-11acr",
+        "us-vc-art"
+      ]
+    },
+    {
+      "id": "us-div",
+      "side": "us",
+      "name": "増援の第3機甲師団・第8歩兵師団",
+      "formations": [
+        "us-3ad",
+        "us-8id"
+      ]
+    },
+    {
+      "id": "su-1st",
+      "side": "su",
+      "name": "第39親衛自動車化狙撃兵師団の第1梯団(2つの連隊)と空中強襲大隊",
+      "formations": [
+        "su-reg-a",
+        "su-reg-b",
+        "su-dshb-f"
+      ]
+    },
+    {
+      "id": "su-2nd",
+      "side": "su",
+      "name": "師団の戦車連隊・第3の連隊・砲兵と第57・第79親衛師団の先頭",
+      "formations": [
+        "su-tank-regt",
+        "su-reg-c",
+        "su-div-art",
+        "su-57",
+        "su-79gtd"
+      ]
+    }
+  ]
+}

@@ -1076,6 +1076,158 @@
       },
       "nation": "us",
       "notes": "TOW を積んだ改良型コブラ。地形に隠れて浮かび、誘導弾を撃つ。巡航・行動半径・耐久は仮置き"
+    },
+    "us80-a10a": {
+      "name": "攻撃機 A-10A サンダーボルト II(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 9333,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 4.5,
+          "weapons": [
+            {
+              "weapon": "us80-a10-gau8",
+              "count": 1
+            },
+            {
+              "weapon": "us80-a10-maverick",
+              "count": 1
+            },
+            {
+              "weapon": "us80-a10-mk82",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "戦車を狩るために作られた遅く頑丈な攻撃機。30mm 機関砲とマーヴェリックで装甲を撃つ。数値は仮置き"
+    },
+    "us80-f4e": {
+      "name": "戦闘爆撃機 F-4E ファントム II(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 15000,
+        "radiusM": 500000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "us80-f4-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "us80-f4-m61",
+              "count": 1
+            },
+            {
+              "weapon": "us80-aim",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "在欧米空軍の主力の戦闘爆撃機。爆弾を積んで地上を叩き、空対空の誘導弾も持つ。数値は仮置き"
+    },
+    "us80-f15a": {
+      "name": "戦闘機 F-15A イーグル(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 15833,
+        "radiusM": 600000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "us80-f15-aim",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "制空のための戦闘機。中距離の AIM-7 と AIM-9 で敵機を落とす。数値は仮置き"
+    },
+    "us80-rf4c": {
+      "name": "偵察機 RF-4C ファントム II(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "recon",
+        "speedMpm": 15833,
+        "radiusM": 600000,
+        "visionM": 20000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "写真偵察型のファントム。数値は仮置き"
     }
   }
 }

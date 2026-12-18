@@ -1318,6 +1318,150 @@
       },
       "nation": "su",
       "notes": "装甲した胴と兵室を持つ大きな攻撃ヘリコプター。ロケットで地上を叩き、スワッターで戦車を撃つ。巡航・行動半径・耐久は仮置き"
+    },
+    "su80-su17m3": {
+      "name": "戦闘爆撃機 Su-17M3(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 14167,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.8,
+          "weapons": [
+            {
+              "weapon": "su80-su17-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "su80-nr30",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "可変翼の戦闘爆撃機。前線の後ろの陣地と縦隊を叩く。数値は仮置き"
+    },
+    "su80-mig27": {
+      "name": "戦闘爆撃機 MiG-27(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 14167,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.8,
+          "weapons": [
+            {
+              "weapon": "su80-mig27-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "su80-nr30",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "MiG-23 から作った対地の型。数値は仮置き"
+    },
+    "su80-mig23m": {
+      "name": "戦闘機 MiG-23M(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 15000,
+        "radiusM": 450000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.3,
+          "weapons": [
+            {
+              "weapon": "su80-mig23-aam",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "可変翼の前線戦闘機。数値は仮置き"
+    },
+    "su80-mig21r": {
+      "name": "偵察機 MiG-21R(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "recon",
+        "speedMpm": 14167,
+        "radiusM": 400000,
+        "visionM": 20000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.0,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "偵察型の MiG-21。機種は TODO(要裏取り)"
     }
   }
 }
