@@ -73,6 +73,8 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が脱出路から撤退した(戦力を保って戦場を去る)`;
     case "nightStrain":
       return `${u} が夜間行動で消耗(士気 ${Math.round(e.morale * 100)}%)`;
+    case "siteRepaired":
+      return `${u} を夜のうちに直した(戦力 +${Math.round(e.strength * 100)}%)`;
     case "stanceSpent":
       return `${u} の${info.stances.find((x) => x.id === e.stance)?.name ?? e.stance}が息切れ(効果が切れた。別の姿勢に切り替えると、また使える)`;
     case "commanderLost":

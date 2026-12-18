@@ -186,7 +186,8 @@ describe("戦闘の記録と続きから", () => {
     expect(r.last).toEqual(last);
     // 続きから進めても、元の戦闘と同じに進む
     expect(r.match.submit(4, [], [])).toEqual(m.submit(4, [], []));
-  });
+    // バストーニュ8日間の4ターンを2回解くので、既定の5秒では足りないことがある
+  }, 30000);
 
   it("期待挙動:AI の難易度は記録に残り、続きからも同じ難易度で同じに進む。標準は記録に書かない", () => {
     const easy = new Match(bastogne, "us", 7, undefined, { aiLevel: "easy" });

@@ -322,6 +322,14 @@ const ScenarioRulesObject = z
      * 艦隊の外周の空の戦いの値は、陸の上の航空戦では敵の地対空誘導弾の内まで深追いするので、作戦ごとに短くする
      */
     airCap: z.object({ pursuitM: z.number().positive().optional(), stationM: z.number().positive().optional() }).optional(),
+    /**
+     * 近接の護衛(BOB3。省略なら護衛は付かず、速い戦闘機は先に着いて先に帰る):護衛の戦闘機は、同じ目標へ向かう味方の攻撃隊について行き、
+     * 攻撃隊より前に出たら、いちばん近い攻撃隊のところへ戻る(攻撃隊の速さで一緒に飛ぶ)。
+     * combatMultiplier:攻撃隊に縛られた護衛の空戦の力の倍率(高さと速さの利を失う。1940年の Bf 109 の近接の護衛)
+     */
+    airEscort: z.object({ combatMultiplier: z.number().positive().max(1).default(1) }).optional(),
+    /** 夜のうちに盤上の航空隊が取り戻す戦力の割合(陣営ごと。傷んだ機の修理と補充。BOB3。省略は0) */
+    airNightRepair: z.record(z.string(), z.number().min(0).max(1)).default({}),
     /** 任務部隊の信号(陣営ごと):radio=艦隊無線(米の TBS など。省略は旗・発光の信号)、mixed=寄り合いの艦隊(共通の信号の書がない) */
     navalSignals: z.record(z.string(), z.object({ radio: z.boolean().default(false), mixed: z.boolean().default(false) })).default({}),
     /** 海の局地のスコール(目で見るのをさえぎる雲。ルールパックの naval.smoke.squallVisualMultiplier)。サマール沖の護衛空母が逃げ込んだ雨 */

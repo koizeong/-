@@ -229,6 +229,8 @@ export interface AirState {
   missileAt?: string;
   /** 帰り道に見つけた敵へ向かい直した(この出撃で一度だけ) */
   diverted?: boolean;
+  /** 攻撃隊について行く護衛の戦闘機(シナリオの airEscort。この出撃の間) */
+  escorting?: boolean;
   /** 攻撃する敵の ID(strike) */
   targetId?: string;
   /** 上空直衛で守る味方の ID(cap) */

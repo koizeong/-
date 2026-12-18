@@ -1,0 +1,1664 @@
+{
+  "id": "battle-of-britain-1940-08-16",
+  "name": "バトル・オブ・ブリテン 1940年8月16〜18日(2人用 v0)",
+  "description": "ドイツ空軍は英の戦闘機軍団を地上と空で叩き、上陸の前に空を取ろうとする。第2・第3航空艦隊の爆撃機と Ju 87 が、Bf 109E に守られて第11群の区の飛行場と海岸の電探の局を狙う。英はチェーン・ホームの電探と監視隊の網で編隊を見つけ、ハリケーンとスピットファイアで迎え撃つ。電探は海の側しか見ず、低く来る編隊は近くまで見えない。Bf 109E はロンドンの上に長くはいられない。飛行場は戦力6割を割ると発着できず、電探の局は半分より壊れると見えなくなる。夜のうちに少し直る。3日間(16日・17日・18日=いちばん厳しい日)。各陣営2つの指揮区分(英:第11群の東と西、独:第2航空艦隊と第3航空艦隊)で、1対1でも2人で1つの陣営を受け持っても遊べる。",
+  "notes": "2人用 v0・概略図(ユーザー判断 2026-12。BOB3)。地図は概略(4km のセルで 264km × 240km)。飛行隊の割り当て・機数・独の飛行場の場所は仮置き。根拠と AI 同士の結果は docs/research/battle-of-britain-1940.md。作り直しは tools/scenarios/build_battle_of_britain_1940_08_16.py。",
+  "packs": {
+    "rules": "ww1-korea",
+    "branches": "ww1-korea",
+    "weapons": [
+      "ww1-korea-generic",
+      "naval-generic",
+      "bob-1940"
+    ],
+    "toe": [
+      "ww1-korea-generic",
+      "naval-generic",
+      "bob-1940"
+    ]
+  },
+  "sides": [
+    {
+      "id": "uk",
+      "name": "英空軍 戦闘機軍団",
+      "nation": "uk"
+    },
+    {
+      "id": "de",
+      "name": "ドイツ空軍",
+      "nation": "de"
+    }
+  ],
+  "time": {
+    "turnSeconds": 1200,
+    "stepSeconds": 60,
+    "startHour": 6,
+    "startDate": "1940-08-16"
+  },
+  "visibilityMultiplier": 1,
+  "map": {
+    "cellSizeM": 4000,
+    "legend": {
+      "~": "sea",
+      ".": "plain",
+      "f": "forest",
+      "t": "town"
+    },
+    "rows": [
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      ".......................................................~~~~~~~~~~~",
+      ".......................................................~~~~~~~~~~~",
+      "......................................................~~~~~~~~~~~~",
+      "......................................................~~~~~~~~~~~~",
+      ".....................................................~~~~~~~~~~~~~",
+      ".....................................................~~~~~~~~~~~~~",
+      "....................................................~~~~~~~~~~~~~~",
+      "....................................................~~~~~~~~~~~~~~",
+      "...................................................~~~~~~~~~~~~~~~",
+      "..................................................~~~~~~~~~~~~~~~~",
+      "..................................................~~~~~~~~~~~~~~~~",
+      "...........................tttt..................~~~~~~~~~~~~~~~~~",
+      "..........................tttttt................~~~~~~~~~~~~~~~~~~",
+      "..........................ttttttt..............~~~~~~~~~~~~~~~~~~~",
+      "..........................ttttttt........~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "..........................ttttttt........~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "...........................ttttt.........~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "............................ttt.........................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      "........................................................~~~~~~~~~~",
+      ".......................................................~~~~~~~~~~~",
+      ".......................fff........fff................~~~~~~~~~~~~~",
+      ".......................ffff.......ffff..............~~~~~~~~~~~~~~",
+      ".......................ffff.......ffff.............~~~~~~~~~~~~~~~",
+      "..................................................~~~~~~~~~~~~~~~~",
+      ".................................................~~~~~~~~~~~~~~~..",
+      ".................................................~~~~~~~~~~~~~....",
+      ".............................................~~~~~~~~~~~~~~.......",
+      ".........................................~~~~~~~~~~~~~~~~~~.......",
+      "............................~~..........~~~~~~~~~~~~~~~~~~~.......",
+      ".......................~~~~~~~~~......~~~~~~~~~~~~~~~~~~~~~.......",
+      "...................~~~~~~~~~~~~~~~~.~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~.......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~.......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~......."
+    ],
+    "places": [
+      {
+        "name": "ロンドン",
+        "x": 117600,
+        "y": 166500
+      },
+      {
+        "name": "ドーヴァー",
+        "x": 217700,
+        "y": 130979
+      },
+      {
+        "name": "カレー",
+        "x": 256200,
+        "y": 99899
+      },
+      {
+        "name": "イギリス海峡",
+        "x": 147000,
+        "y": 38850
+      },
+      {
+        "name": "ワイト島",
+        "x": 35000,
+        "y": 61049
+      }
+    ]
+  },
+  "roads": {
+    "nodes": {},
+    "edges": []
+  },
+  "rules": {
+    "maxTurns": 128,
+    "night": {
+      "turn": 43,
+      "hours": 10,
+      "everyTurns": 43
+    },
+    "objectives": [],
+    "victory": {
+      "de": {
+        "urgency": 1,
+        "conditions": [
+          {
+            "id": "biggin",
+            "type": "unitLoss",
+            "unit": "uk-biggin",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "kenley",
+            "type": "unitLoss",
+            "unit": "uk-kenley",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "hornchurch",
+            "type": "unitLoss",
+            "unit": "uk-hornchurch",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "nweald",
+            "type": "unitLoss",
+            "unit": "uk-nweald",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "debden",
+            "type": "unitLoss",
+            "unit": "uk-debden",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "northolt",
+            "type": "unitLoss",
+            "unit": "uk-northolt",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "tangmere",
+            "type": "unitLoss",
+            "unit": "uk-tangmere",
+            "minLoss": 0.4,
+            "points": 1
+          },
+          {
+            "id": "radar",
+            "type": "unitLoss",
+            "unit": "uk-ch-ventnor",
+            "minLoss": 0.5,
+            "points": 1
+          },
+          {
+            "id": "uk-loss",
+            "type": "enemyLoss",
+            "min": 0.25,
+            "points": 2
+          },
+          {
+            "id": "own",
+            "type": "ownLoss",
+            "max": 0.3,
+            "points": 1
+          }
+        ],
+        "decisive": {
+          "minPoints": 7,
+          "requires": [
+            "own"
+          ]
+        },
+        "limited": {
+          "minPoints": 4
+        }
+      },
+      "uk": {
+        "conditions": [
+          {
+            "id": "de-loss",
+            "type": "enemyLoss",
+            "min": 0.2,
+            "points": 3
+          },
+          {
+            "id": "own",
+            "type": "ownLoss",
+            "max": 0.25,
+            "points": 2
+          }
+        ],
+        "decisive": {
+          "minPoints": 5,
+          "requires": [
+            "own",
+            "de-loss"
+          ]
+        },
+        "limited": {
+          "minPoints": 3,
+          "requires": [
+            "de-loss"
+          ]
+        }
+      }
+    },
+    "commandPoints": {},
+    "weather": {
+      "initial": "clear",
+      "changeChancePerHour": 0.03,
+      "minHoursBetweenChanges": 4,
+      "improveChance": 0.6,
+      "allowed": [
+        "clear",
+        "overcast"
+      ]
+    },
+    "air": {},
+    "reinforcements": [],
+    "airCap": {
+      "pursuitM": 40000,
+      "stationM": 15000
+    },
+    "airEscort": {
+      "combatMultiplier": 0.6
+    },
+    "airNightRepair": {
+      "uk": 0.1,
+      "de": 0.06
+    },
+    "knownAtStart": [
+      {
+        "side": "de",
+        "unitId": "uk-biggin"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-kenley"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-hornchurch"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-nweald"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-debden"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-northolt"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-tangmere"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-manston"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-hawkinge"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-lympne"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-croydon"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-rochford"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-westhampnett"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-ventnor"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-poling"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-pevensey"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-rye"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-dover"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-dunkirk"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-canewdon"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-ch-bromley"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-chl-foreness"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-chl-fairlight"
+      },
+      {
+        "side": "de",
+        "unitId": "uk-chl-truleigh"
+      }
+    ]
+  },
+  "historicalOutcome": {
+    "winner": "uk",
+    "level": "limited",
+    "summary": "16日に Ju 87 がタングミアとヴェントナーの電探を叩き、18日(いちばん厳しい日)にはケンリー・ビギン・ヒル・ソーニー島・フォードが叩かれたが、戦闘機軍団は崩れなかった。18日の Ju 87 は大きな損害を出し、以後英の上から引いた。損害は資料で大きく割れる(調査メモの3)。"
+  },
+  "units": [
+    {
+      "id": "uk-biggin",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 128100,
+      "y": 147629,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ビギン・ヒル(区の飛行場)"
+    },
+    {
+      "id": "uk-kenley",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 119700,
+      "y": 144299,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ケンリー(区の飛行場)"
+    },
+    {
+      "id": "uk-hornchurch",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 140000,
+      "y": 170939,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ホーンチャーチ(区の飛行場)"
+    },
+    {
+      "id": "uk-nweald",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 136500,
+      "y": 190919,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ノース・ウィールド(区の飛行場)"
+    },
+    {
+      "id": "uk-debden",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 144900,
+      "y": 220890,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "デブデン(区の飛行場)"
+    },
+    {
+      "id": "uk-northolt",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 96600,
+      "y": 172049,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ノーソルト(区の飛行場)"
+    },
+    {
+      "id": "uk-tangmere",
+      "side": "uk",
+      "toe": "bob-uk-sector",
+      "x": 76300,
+      "y": 94350,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "タングミア(区の飛行場)"
+    },
+    {
+      "id": "uk-manston",
+      "side": "uk",
+      "toe": "bob-uk-forward",
+      "x": 220500,
+      "y": 148740,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "マンストン(前の飛行場)"
+    },
+    {
+      "id": "uk-hawkinge",
+      "side": "uk",
+      "toe": "bob-uk-forward",
+      "x": 206500,
+      "y": 123209,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ホーキンジ(前の飛行場)"
+    },
+    {
+      "id": "uk-lympne",
+      "side": "uk",
+      "toe": "bob-uk-forward",
+      "x": 197400,
+      "y": 119879,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "リム(前の飛行場)"
+    },
+    {
+      "id": "uk-croydon",
+      "side": "uk",
+      "toe": "bob-uk-forward",
+      "x": 117600,
+      "y": 150959,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "クロイドン(衛星の飛行場)"
+    },
+    {
+      "id": "uk-rochford",
+      "side": "uk",
+      "toe": "bob-uk-forward",
+      "x": 174300,
+      "y": 174270,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ロッチフォード(衛星の飛行場)"
+    },
+    {
+      "id": "uk-westhampnett",
+      "side": "uk",
+      "toe": "bob-uk-forward",
+      "x": 72800,
+      "y": 95459,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ウェストハンプネット(衛星の飛行場)"
+    },
+    {
+      "id": "uk-ch-ventnor",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 40600,
+      "y": 69930,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ヴェントナー(CH)"
+    },
+    {
+      "id": "uk-ch-poling",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 89600,
+      "y": 92129,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ポーリング(CH)"
+    },
+    {
+      "id": "uk-ch-pevensey",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 149100,
+      "y": 91020,
+      "facing": 165,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ペヴェンジー(CH)"
+    },
+    {
+      "id": "uk-ch-rye",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 178500,
+      "y": 106560,
+      "facing": 145,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ライ(CH)"
+    },
+    {
+      "id": "uk-ch-dover",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 217000,
+      "y": 125430,
+      "facing": 130,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ドーヴァー(CH)"
+    },
+    {
+      "id": "uk-ch-dunkirk",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 194600,
+      "y": 143189,
+      "facing": 100,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "ダンカーク(ケント。CH)"
+    },
+    {
+      "id": "uk-ch-canewdon",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 177100,
+      "y": 179819,
+      "facing": 95,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "カニュードン(CH)"
+    },
+    {
+      "id": "uk-ch-bromley",
+      "side": "uk",
+      "toe": "bob-uk-ch",
+      "x": 198799,
+      "y": 208680,
+      "facing": 95,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "グレート・ブロムリー(CH)"
+    },
+    {
+      "id": "uk-chl-foreness",
+      "side": "uk",
+      "toe": "bob-uk-chl",
+      "x": 222599,
+      "y": 152069,
+      "facing": 90,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "フォアネス(CHL)"
+    },
+    {
+      "id": "uk-chl-fairlight",
+      "side": "uk",
+      "toe": "bob-uk-chl",
+      "x": 171500,
+      "y": 97680,
+      "facing": 150,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "フェアライト(CHL)"
+    },
+    {
+      "id": "uk-chl-truleigh",
+      "side": "uk",
+      "toe": "bob-uk-chl",
+      "x": 107100,
+      "y": 97680,
+      "facing": 180,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "トゥルーリー・ヒル(CHL)"
+    },
+    {
+      "id": "uk-roc1",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 63000,
+      "y": 111000,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(1)"
+    },
+    {
+      "id": "uk-roc2",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 98000,
+      "y": 111000,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(2)"
+    },
+    {
+      "id": "uk-roc3",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 133000,
+      "y": 111000,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(3)"
+    },
+    {
+      "id": "uk-roc4",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 168000,
+      "y": 116549,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(4)"
+    },
+    {
+      "id": "uk-roc5",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 203000,
+      "y": 133200,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(5)"
+    },
+    {
+      "id": "uk-roc6",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 77000,
+      "y": 144299,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(6)"
+    },
+    {
+      "id": "uk-roc7",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 112000,
+      "y": 138750,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(7)"
+    },
+    {
+      "id": "uk-roc8",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 147000,
+      "y": 138750,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(8)"
+    },
+    {
+      "id": "uk-roc9",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 182000,
+      "y": 144299,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(9)"
+    },
+    {
+      "id": "uk-roc10",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 91000,
+      "y": 177600,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(10)"
+    },
+    {
+      "id": "uk-roc11",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 126000,
+      "y": 166500,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(11)"
+    },
+    {
+      "id": "uk-roc12",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 161000,
+      "y": 194250,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(12)"
+    },
+    {
+      "id": "uk-roc13",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 196000,
+      "y": 216450,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(13)"
+    },
+    {
+      "id": "uk-roc14",
+      "side": "uk",
+      "toe": "bob-uk-roc",
+      "x": 126000,
+      "y": 216450,
+      "facing": 135,
+      "formation": "deployed",
+      "stance": "defense",
+      "entrenchment": 0,
+      "name": "監視隊の見張りの網(14)"
+    },
+    {
+      "id": "uk-sq-biggin-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(ビギン・ヒル 1)",
+      "air": {
+        "baseId": "uk-biggin"
+      },
+      "x": 128100,
+      "y": 147629
+    },
+    {
+      "id": "uk-sq-biggin-2",
+      "side": "uk",
+      "toe": "bob-uk-spitfire-12",
+      "facing": 135,
+      "name": "スピットファイアの飛行隊(ビギン・ヒル 2)",
+      "air": {
+        "baseId": "uk-biggin"
+      },
+      "x": 128100,
+      "y": 147629
+    },
+    {
+      "id": "uk-sq-kenley-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(ケンリー 1)",
+      "air": {
+        "baseId": "uk-kenley"
+      },
+      "x": 119700,
+      "y": 144299
+    },
+    {
+      "id": "uk-sq-kenley-2",
+      "side": "uk",
+      "toe": "bob-uk-spitfire-12",
+      "facing": 135,
+      "name": "スピットファイアの飛行隊(ケンリー 2)",
+      "air": {
+        "baseId": "uk-kenley"
+      },
+      "x": 119700,
+      "y": 144299
+    },
+    {
+      "id": "uk-sq-hornchurch-1",
+      "side": "uk",
+      "toe": "bob-uk-spitfire-12",
+      "facing": 135,
+      "name": "スピットファイアの飛行隊(ホーンチャーチ 1)",
+      "air": {
+        "baseId": "uk-hornchurch"
+      },
+      "x": 140000,
+      "y": 170939
+    },
+    {
+      "id": "uk-sq-hornchurch-2",
+      "side": "uk",
+      "toe": "bob-uk-spitfire-12",
+      "facing": 135,
+      "name": "スピットファイアの飛行隊(ホーンチャーチ 2)",
+      "air": {
+        "baseId": "uk-hornchurch"
+      },
+      "x": 140000,
+      "y": 170939
+    },
+    {
+      "id": "uk-sq-nweald-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(ノース・ウィールド 1)",
+      "air": {
+        "baseId": "uk-nweald"
+      },
+      "x": 136500,
+      "y": 190919
+    },
+    {
+      "id": "uk-sq-nweald-2",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(ノース・ウィールド 2)",
+      "air": {
+        "baseId": "uk-nweald"
+      },
+      "x": 136500,
+      "y": 190919
+    },
+    {
+      "id": "uk-sq-debden-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(デブデン 1)",
+      "air": {
+        "baseId": "uk-debden"
+      },
+      "x": 144900,
+      "y": 220890
+    },
+    {
+      "id": "uk-sq-northolt-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(ノーソルト 1)",
+      "air": {
+        "baseId": "uk-northolt"
+      },
+      "x": 96600,
+      "y": 172049
+    },
+    {
+      "id": "uk-sq-northolt-2",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(ノーソルト 2)",
+      "air": {
+        "baseId": "uk-northolt"
+      },
+      "x": 96600,
+      "y": 172049
+    },
+    {
+      "id": "uk-sq-tangmere-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(タングミア 1)",
+      "air": {
+        "baseId": "uk-tangmere"
+      },
+      "x": 76300,
+      "y": 94350
+    },
+    {
+      "id": "uk-sq-tangmere-2",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(タングミア 2)",
+      "air": {
+        "baseId": "uk-tangmere"
+      },
+      "x": 76300,
+      "y": 94350
+    },
+    {
+      "id": "uk-sq-westhampnett-1",
+      "side": "uk",
+      "toe": "bob-uk-spitfire-12",
+      "facing": 135,
+      "name": "スピットファイアの飛行隊(ウェストハンプネット 1)",
+      "air": {
+        "baseId": "uk-westhampnett"
+      },
+      "x": 72800,
+      "y": 95459
+    },
+    {
+      "id": "uk-sq-croydon-1",
+      "side": "uk",
+      "toe": "bob-uk-hurricane-12",
+      "facing": 135,
+      "name": "ハリケーンの飛行隊(クロイドン 1)",
+      "air": {
+        "baseId": "uk-croydon"
+      },
+      "x": 117600,
+      "y": 150959
+    },
+    {
+      "id": "uk-sq-manston-1",
+      "side": "uk",
+      "toe": "bob-uk-spitfire-12",
+      "facing": 135,
+      "name": "スピットファイアの飛行隊(マンストン 1)",
+      "air": {
+        "baseId": "uk-manston"
+      },
+      "x": 220500,
+      "y": 148740
+    },
+    {
+      "id": "de-lf2-bf109-1",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-2",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-3",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 3)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-4",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 4)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-5",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 5)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-6",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 6)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-7",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 7)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-8",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 8)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-9",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 9)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf109-10",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第2航空艦隊 10)",
+      "air": {
+        "airfield": {
+          "name": "パ=ド=カレーの戦闘機の飛行場",
+          "bearingDeg": 102.5,
+          "distanceM": 144411
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf110-1",
+      "side": "de",
+      "toe": "bob-de-bf110c-12",
+      "facing": 315,
+      "name": "Bf 110C 駆逐機中隊(第2航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "クレシーの駆逐機の飛行場",
+          "bearingDeg": 126.0,
+          "distanceM": 156968
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf110-2",
+      "side": "de",
+      "toe": "bob-de-bf110c-12",
+      "facing": 315,
+      "name": "Bf 110C 駆逐機中隊(第2航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "クレシーの駆逐機の飛行場",
+          "bearingDeg": 126.0,
+          "distanceM": 156968
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf110-3",
+      "side": "de",
+      "toe": "bob-de-bf110c-12",
+      "facing": 315,
+      "name": "Bf 110C 駆逐機中隊(第2航空艦隊 3)",
+      "air": {
+        "airfield": {
+          "name": "クレシーの駆逐機の飛行場",
+          "bearingDeg": 126.0,
+          "distanceM": 156968
+        }
+      }
+    },
+    {
+      "id": "de-lf2-bf110-4",
+      "side": "de",
+      "toe": "bob-de-bf110c-12",
+      "facing": 315,
+      "name": "Bf 110C 駆逐機中隊(第2航空艦隊 4)",
+      "air": {
+        "airfield": {
+          "name": "クレシーの駆逐機の飛行場",
+          "bearingDeg": 126.0,
+          "distanceM": 156968
+        }
+      }
+    },
+    {
+      "id": "de-lf2-do17-1",
+      "side": "de",
+      "toe": "bob-de-do17z-12",
+      "facing": 315,
+      "name": "Do 17Z 爆撃機中隊(第2航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "ピカルディーの爆撃機の飛行場",
+          "bearingDeg": 130.2,
+          "distanceM": 203008
+        }
+      }
+    },
+    {
+      "id": "de-lf2-do17-2",
+      "side": "de",
+      "toe": "bob-de-do17z-12",
+      "facing": 315,
+      "name": "Do 17Z 爆撃機中隊(第2航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "ピカルディーの爆撃機の飛行場",
+          "bearingDeg": 130.2,
+          "distanceM": 203008
+        }
+      }
+    },
+    {
+      "id": "de-lf2-do17-3",
+      "side": "de",
+      "toe": "bob-de-do17z-12",
+      "facing": 315,
+      "name": "Do 17Z 爆撃機中隊(第2航空艦隊 3)",
+      "air": {
+        "airfield": {
+          "name": "ピカルディーの爆撃機の飛行場",
+          "bearingDeg": 130.2,
+          "distanceM": 203008
+        }
+      }
+    },
+    {
+      "id": "de-lf2-do17l",
+      "side": "de",
+      "toe": "bob-de-do17z-12l",
+      "facing": 315,
+      "name": "Do 17Z 爆撃機中隊(低空の奇襲)",
+      "air": {
+        "airfield": {
+          "name": "ピカルディーの爆撃機の飛行場",
+          "bearingDeg": 130.2,
+          "distanceM": 203008
+        }
+      }
+    },
+    {
+      "id": "de-lf2-he111-1",
+      "side": "de",
+      "toe": "bob-de-he111h-12",
+      "facing": 315,
+      "name": "He 111H 爆撃機中隊(第2航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "アラス・リールの爆撃機の飛行場",
+          "bearingDeg": 109.6,
+          "distanceM": 209084
+        }
+      }
+    },
+    {
+      "id": "de-lf2-he111-2",
+      "side": "de",
+      "toe": "bob-de-he111h-12",
+      "facing": 315,
+      "name": "He 111H 爆撃機中隊(第2航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "アラス・リールの爆撃機の飛行場",
+          "bearingDeg": 109.6,
+          "distanceM": 209084
+        }
+      }
+    },
+    {
+      "id": "de-lf2-he111-3",
+      "side": "de",
+      "toe": "bob-de-he111h-12",
+      "facing": 315,
+      "name": "He 111H 爆撃機中隊(第2航空艦隊 3)",
+      "air": {
+        "airfield": {
+          "name": "アラス・リールの爆撃機の飛行場",
+          "bearingDeg": 109.6,
+          "distanceM": 209084
+        }
+      }
+    },
+    {
+      "id": "de-lf2-erpro",
+      "side": "de",
+      "toe": "bob-de-bf110f-12",
+      "facing": 315,
+      "name": "Bf 110C 戦闘爆撃機中隊(第210試験飛行隊)",
+      "air": {
+        "airfield": {
+          "name": "クレシーの駆逐機の飛行場",
+          "bearingDeg": 126.0,
+          "distanceM": 156968
+        }
+      }
+    },
+    {
+      "id": "de-lf3-bf109-1",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第3航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "ル・アーヴルの戦闘機の飛行場",
+          "bearingDeg": 177.4,
+          "distanceM": 175682
+        }
+      }
+    },
+    {
+      "id": "de-lf3-bf109-2",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第3航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "ル・アーヴルの戦闘機の飛行場",
+          "bearingDeg": 177.4,
+          "distanceM": 175682
+        }
+      }
+    },
+    {
+      "id": "de-lf3-bf109-3",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第3航空艦隊 3)",
+      "air": {
+        "airfield": {
+          "name": "ル・アーヴルの戦闘機の飛行場",
+          "bearingDeg": 177.4,
+          "distanceM": 175682
+        }
+      }
+    },
+    {
+      "id": "de-lf3-bf109-4",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第3航空艦隊 4)",
+      "air": {
+        "airfield": {
+          "name": "ル・アーヴルの戦闘機の飛行場",
+          "bearingDeg": 177.4,
+          "distanceM": 175682
+        }
+      }
+    },
+    {
+      "id": "de-lf3-bf109-5",
+      "side": "de",
+      "toe": "bob-de-bf109e-12",
+      "facing": 315,
+      "name": "Bf 109E 戦闘機中隊(第3航空艦隊 5)",
+      "air": {
+        "airfield": {
+          "name": "ル・アーヴルの戦闘機の飛行場",
+          "bearingDeg": 177.4,
+          "distanceM": 175682
+        }
+      }
+    },
+    {
+      "id": "de-lf3-ju87-1",
+      "side": "de",
+      "toe": "bob-de-ju87b-12",
+      "facing": 315,
+      "name": "Ju 87B 急降下爆撃機中隊(第3航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "ノルマンディーの急降下爆撃機の飛行場",
+          "bearingDeg": 191.4,
+          "distanceM": 207344
+        }
+      }
+    },
+    {
+      "id": "de-lf3-ju87-2",
+      "side": "de",
+      "toe": "bob-de-ju87b-12",
+      "facing": 315,
+      "name": "Ju 87B 急降下爆撃機中隊(第3航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "ノルマンディーの急降下爆撃機の飛行場",
+          "bearingDeg": 191.4,
+          "distanceM": 207344
+        }
+      }
+    },
+    {
+      "id": "de-lf3-ju87-3",
+      "side": "de",
+      "toe": "bob-de-ju87b-12",
+      "facing": 315,
+      "name": "Ju 87B 急降下爆撃機中隊(第3航空艦隊 3)",
+      "air": {
+        "airfield": {
+          "name": "ノルマンディーの急降下爆撃機の飛行場",
+          "bearingDeg": 191.4,
+          "distanceM": 207344
+        }
+      }
+    },
+    {
+      "id": "de-lf3-ju87-4",
+      "side": "de",
+      "toe": "bob-de-ju87b-12",
+      "facing": 315,
+      "name": "Ju 87B 急降下爆撃機中隊(第3航空艦隊 4)",
+      "air": {
+        "airfield": {
+          "name": "ノルマンディーの急降下爆撃機の飛行場",
+          "bearingDeg": 191.4,
+          "distanceM": 207344
+        }
+      }
+    },
+    {
+      "id": "de-lf3-ju88-1",
+      "side": "de",
+      "toe": "bob-de-ju88a-12",
+      "facing": 315,
+      "name": "Ju 88A 爆撃機中隊(第3航空艦隊 1)",
+      "air": {
+        "airfield": {
+          "name": "ノルマンディーの急降下爆撃機の飛行場",
+          "bearingDeg": 191.4,
+          "distanceM": 207344
+        }
+      }
+    },
+    {
+      "id": "de-lf3-ju88-2",
+      "side": "de",
+      "toe": "bob-de-ju88a-12",
+      "facing": 315,
+      "name": "Ju 88A 爆撃機中隊(第3航空艦隊 2)",
+      "air": {
+        "airfield": {
+          "name": "ノルマンディーの急降下爆撃機の飛行場",
+          "bearingDeg": 191.4,
+          "distanceM": 207344
+        }
+      }
+    }
+  ],
+  "depots": [],
+  "formations": {
+    "uk-fc": {
+      "name": "戦闘機軍団",
+      "side": "uk",
+      "units": []
+    },
+    "uk-11e": {
+      "name": "第11群(東:ケント・エセックス)",
+      "side": "uk",
+      "parent": "uk-fc",
+      "units": [
+        "uk-sq-biggin-1",
+        "uk-sq-biggin-2",
+        "uk-sq-hornchurch-1",
+        "uk-sq-hornchurch-2",
+        "uk-sq-nweald-1",
+        "uk-sq-nweald-2",
+        "uk-sq-debden-1",
+        "uk-sq-manston-1",
+        "uk-biggin",
+        "uk-hornchurch",
+        "uk-nweald",
+        "uk-debden",
+        "uk-manston",
+        "uk-rochford",
+        "uk-hawkinge",
+        "uk-lympne",
+        "uk-ch-dover",
+        "uk-ch-dunkirk",
+        "uk-ch-canewdon",
+        "uk-ch-bromley",
+        "uk-chl-foreness",
+        "uk-ch-rye",
+        "uk-chl-fairlight",
+        "uk-roc8",
+        "uk-roc9",
+        "uk-roc10",
+        "uk-roc11",
+        "uk-roc12",
+        "uk-roc13",
+        "uk-roc14"
+      ]
+    },
+    "uk-11w": {
+      "name": "第11群(西:サセックス・サリー)と第10群の手当て",
+      "side": "uk",
+      "parent": "uk-fc",
+      "units": [
+        "uk-sq-kenley-1",
+        "uk-sq-kenley-2",
+        "uk-sq-northolt-1",
+        "uk-sq-northolt-2",
+        "uk-sq-tangmere-1",
+        "uk-sq-tangmere-2",
+        "uk-sq-westhampnett-1",
+        "uk-sq-croydon-1",
+        "uk-kenley",
+        "uk-northolt",
+        "uk-tangmere",
+        "uk-westhampnett",
+        "uk-croydon",
+        "uk-ch-ventnor",
+        "uk-ch-poling",
+        "uk-ch-pevensey",
+        "uk-chl-truleigh",
+        "uk-roc1",
+        "uk-roc2",
+        "uk-roc3",
+        "uk-roc4",
+        "uk-roc5",
+        "uk-roc6",
+        "uk-roc7"
+      ]
+    },
+    "de-lw": {
+      "name": "ドイツ空軍(西部)",
+      "side": "de",
+      "units": []
+    },
+    "de-lf2": {
+      "name": "第2航空艦隊",
+      "side": "de",
+      "parent": "de-lw",
+      "units": [
+        "de-lf2-bf109-1",
+        "de-lf2-bf109-2",
+        "de-lf2-bf109-3",
+        "de-lf2-bf109-4",
+        "de-lf2-bf109-5",
+        "de-lf2-bf109-6",
+        "de-lf2-bf109-7",
+        "de-lf2-bf109-8",
+        "de-lf2-bf109-9",
+        "de-lf2-bf109-10",
+        "de-lf2-bf110-1",
+        "de-lf2-bf110-2",
+        "de-lf2-bf110-3",
+        "de-lf2-bf110-4",
+        "de-lf2-do17-1",
+        "de-lf2-do17-2",
+        "de-lf2-do17-3",
+        "de-lf2-do17l",
+        "de-lf2-he111-1",
+        "de-lf2-he111-2",
+        "de-lf2-he111-3",
+        "de-lf2-erpro"
+      ]
+    },
+    "de-lf3": {
+      "name": "第3航空艦隊",
+      "side": "de",
+      "parent": "de-lw",
+      "units": [
+        "de-lf3-bf109-1",
+        "de-lf3-bf109-2",
+        "de-lf3-bf109-3",
+        "de-lf3-bf109-4",
+        "de-lf3-bf109-5",
+        "de-lf3-ju87-1",
+        "de-lf3-ju87-2",
+        "de-lf3-ju87-3",
+        "de-lf3-ju87-4",
+        "de-lf3-ju88-1",
+        "de-lf3-ju88-2"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "uk-11e",
+      "side": "uk",
+      "name": "第11群(東)",
+      "formations": [
+        "uk-11e"
+      ]
+    },
+    {
+      "id": "uk-11w",
+      "side": "uk",
+      "name": "第11群(西)",
+      "formations": [
+        "uk-11w"
+      ]
+    },
+    {
+      "id": "de-lf2",
+      "side": "de",
+      "name": "第2航空艦隊",
+      "formations": [
+        "de-lf2"
+      ]
+    },
+    {
+      "id": "de-lf3",
+      "side": "de",
+      "name": "第3航空艦隊",
+      "formations": [
+        "de-lf3"
+      ]
+    }
+  ]
+}

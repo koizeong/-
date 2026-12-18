@@ -588,7 +588,6 @@ function airOnlyCover(
 ): UnitOrder[] {
   const out: UnitOrder[] = [];
   const ground = view.own.filter((x) => x.strength > 0 && !x.air && !ctx.toes.toes[x.toe]?.air && !ctx.toes.toes[x.toe]?.naval && !ctx.toes.toes[x.toe]?.ship);
-  if (ground.length === 0) return out;
   const enemyGround = view.contacts.filter((c) => c.branch !== "air_group" && !c.destroyed);
   const front: Vec2 = enemyGround.length
     ? { x: enemyGround.reduce((t, c) => t + c.pos.x, 0) / enemyGround.length, y: enemyGround.reduce((t, c) => t + c.pos.y, 0) / enemyGround.length }
@@ -597,10 +596,10 @@ function airOnlyCover(
     const from = basePos(g);
     return !!from && distance(from, p) <= ctx.toes.toes[g.toe]!.air!.radiusM;
   };
-  // 護衛:攻撃隊の目標へ、順に(戦闘機の半分まで)
-  const escorts = Math.min(strikeTargets.length, Math.ceil(fighters.length / 2));
+  // 護衛:攻撃隊の目標へ、順に(戦闘機の半分まで)。守る施設のない陣営(地図の外の飛行場の航空隊だけ。BOB3)は、戦闘機をみな護衛に
+  const escorts = ground.length === 0 ? fighters.length : Math.min(strikeTargets.length, Math.ceil(fighters.length / 2));
   const left = [...fighters];
-  for (let i = 0; i < escorts; i++) {
+  for (let i = 0; i < escorts && strikeTargets.length; i++) {
     const id = strikeTargets[i % strikeTargets.length]!;
     const target = view.contacts.find((c) => c.contactId === id);
     const f = target ? left.find((g) => reaches(g, target.pos)) : undefined;
@@ -608,6 +607,7 @@ function airOnlyCover(
     left.splice(left.indexOf(f), 1);
     out.push({ unitId: f.id, air: { kind: "strike", target: id } });
   }
+  if (ground.length === 0) return out;
   // 上空直衛:敵に近い施設から
   const anchors = [...ground].sort((p, q) => distance(p.pos, front) - distance(q.pos, front) || (p.id < q.id ? -1 : 1)).slice(0, AIR_ONLY_CAP_ANCHORS);
   const cover = new Map<string, number>(anchors.map((x) => [x.id, 0]));

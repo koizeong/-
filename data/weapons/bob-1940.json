@@ -1,0 +1,230 @@
+{
+  "id": "bob-1940",
+  "notes": "バトル・オブ・ブリテン 1940年8月の機銃・爆弾と飛行場の対空砲。1機・1門あたり。数値は仮置き(tools/packs/build_bob_1940.py)。",
+  "weapons": {
+    "bob-bf109e-guns": {
+      "name": "Bf 109E の 7.92mm 機銃2・20mm 機関砲2(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.5
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.5
+    },
+    "bob-bf110c-guns": {
+      "name": "Bf 110C の機銃4・機関砲2(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.8
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.36
+    },
+    "bob-hurricane-guns": {
+      "name": "ハリケーン I の .303 機銃8(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.45
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.42
+    },
+    "bob-spitfire-guns": {
+      "name": "スピットファイア I の .303 機銃8(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.45
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.45
+    },
+    "bob-gunner-mg": {
+      "name": "爆撃機の旋回機銃(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.1
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.12
+    },
+    "bob-ju87-bomb": {
+      "name": "Ju 87B の急降下爆撃(500kg・1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 160
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.8
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.6
+    },
+    "bob-do17-bombs": {
+      "name": "Do 17Z の水平爆撃・低空の爆撃(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 45
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.8
+    },
+    "bob-he111-bombs": {
+      "name": "He 111H の水平爆撃(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 55
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.8
+    },
+    "bob-ju88-bombs": {
+      "name": "Ju 88A の緩降下爆撃(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 80
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.8
+    },
+    "bob-bf110-bombs": {
+      "name": "Bf 110C の戦闘爆撃(第210試験飛行隊。1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 50
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 2.0
+    },
+    "bob-bofors": {
+      "name": "40mm 機関砲 ボフォース(1門)",
+      "bands": [
+        {
+          "maxRangeM": 2000,
+          "power": 0.3
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.6,
+      "antiAirRadiusM": 2000
+    },
+    "bob-37in": {
+      "name": "3.7インチ 高射砲(1門)",
+      "bands": [
+        {
+          "maxRangeM": 4000,
+          "power": 0.5
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 1.0,
+      "antiAirRadiusM": 5000
+    },
+    "bob-lmg-aa": {
+      "name": "対空機関銃(ルイス・ブレン。1挺)",
+      "bands": [
+        {
+          "maxRangeM": 800,
+          "power": 0.1
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.15,
+      "antiAirRadiusM": 800
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { airPreludeSides, applyAirPrelude, buildScenario } from "../src/index.js";
+import { ScenarioFileSchema } from "../src/scenarioFile.js";
 import { loadPacks, loadScenarioJson, unwrap } from "./helpers.js";
 
 describe("前段の航空戦の割合(BVR4)", () => {
@@ -26,7 +27,7 @@ describe("前段の航空戦の割合(BVR4)", () => {
   });
 
   it("戦闘機は戦闘機の割合、攻撃機は攻撃機 × 飛行場、低く飛ぶ機は変えない。0機の飛行隊は外す", () => {
-    const def = loadScenarioJson("fulda-1980-08-04");
+    const def = ScenarioFileSchema.parse(loadScenarioJson("fulda-1980-08-04"));
     const toes = unwrap(buildScenario(def, packs)).ctx.toes.toes;
     const out = applyAirPrelude(def, { nato: { fighters: 0.5, strike: 1, bases: 0.5 }, wp: { fighters: 1, strike: 0, bases: 1 } }, { us: "nato", su: "wp" }, (id) => {
       const a = toes[id]?.air;

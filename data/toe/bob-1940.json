@@ -1,0 +1,591 @@
+{
+  "id": "bob-1940",
+  "notes": "バトル・オブ・ブリテン 1940年8月の盤上の航空隊(1隊12機)と、動かない地上の施設(飛行場・電探の局・監視隊)。数値は仮置き(tools/packs/build_bob_1940.py)。",
+  "toes": {
+    "bob-de-bf109e-12": {
+      "name": "Bf 109E 戦闘機中隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 8000,
+        "radiusM": 200000,
+        "capMinutes": 20,
+        "turnaroundMinutes": 120
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 2.0,
+          "weapons": [
+            {
+              "weapon": "bob-bf109e-guns",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "行動半径は北フランスからロンドンの上に10〜20分いられる概数(調査メモの2)。TODO(要裏取り)"
+    },
+    "bob-de-bf110c-12": {
+      "name": "Bf 110C 駆逐機中隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7500,
+        "radiusM": 400000,
+        "capMinutes": 40,
+        "turnaroundMinutes": 150
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 2.6,
+          "weapons": [
+            {
+              "weapon": "bob-bf110c-guns",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "TODO(要裏取り)"
+    },
+    "bob-de-bf110f-12": {
+      "name": "Bf 110C 戦闘爆撃機中隊(第210試験飛行隊。12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 7500,
+        "radiusM": 350000,
+        "altitude": "low",
+        "turnaroundMinutes": 150
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 2.6,
+          "weapons": [
+            {
+              "weapon": "bob-bf110-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "bob-gunner-mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "低く速く来て飛行場・電探を叩いた戦闘爆撃の隊。TODO(要裏取り)"
+    },
+    "bob-de-ju87b-12": {
+      "name": "Ju 87B 急降下爆撃機中隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 5000,
+        "radiusM": 250000,
+        "turnaroundMinutes": 150
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "bob-ju87-bomb",
+              "count": 1
+            },
+            {
+              "weapon": "bob-gunner-mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "TODO(要裏取り)"
+    },
+    "bob-de-do17z-12": {
+      "name": "Do 17Z 爆撃機中隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 5833,
+        "radiusM": 330000,
+        "turnaroundMinutes": 165
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "bob-do17-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "bob-gunner-mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "TODO(要裏取り)"
+    },
+    "bob-de-do17z-12l": {
+      "name": "Do 17Z 爆撃機中隊(低空の奇襲。12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 5833,
+        "radiusM": 330000,
+        "altitude": "low",
+        "turnaroundMinutes": 165
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "bob-do17-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "bob-gunner-mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "8月18日のケンリーへの低空の奇襲(第76爆撃航空団の第9中隊)のように、低く来て電探の CH には近くまで見えない隊。TODO(要裏取り)"
+    },
+    "bob-de-he111h-12": {
+      "name": "He 111H 爆撃機中隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 5500,
+        "radiusM": 500000,
+        "turnaroundMinutes": 180
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 4.0,
+          "weapons": [
+            {
+              "weapon": "bob-he111-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "bob-gunner-mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "TODO(要裏取り)"
+    },
+    "bob-de-ju88a-12": {
+      "name": "Ju 88A 爆撃機中隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 6167,
+        "radiusM": 500000,
+        "turnaroundMinutes": 180
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "bob-ju88-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "bob-gunner-mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "de",
+      "notes": "TODO(要裏取り)"
+    },
+    "bob-uk-hurricane-12": {
+      "name": "ハリケーン I 戦闘機飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7500,
+        "radiusM": 200000,
+        "capMinutes": 60,
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "bob-hurricane-guns",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "緊急発進して上空直衛に1時間ほど。着陸して給油・弾込めに約1時間。TODO(要裏取り)"
+    },
+    "bob-uk-spitfire-12": {
+      "name": "スピットファイア I 戦闘機飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 8000,
+        "radiusM": 200000,
+        "capMinutes": 60,
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 2.1,
+          "weapons": [
+            {
+              "weapon": "bob-spitfire-guns",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "緊急発進して上空直衛に1時間ほど。着陸して給油・弾込めに約1時間。TODO(要裏取り)"
+    },
+    "bob-uk-sector": {
+      "name": "区の飛行場(区の作戦室)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "滑走路・格納庫",
+          "count": 1,
+          "hitPoints": 200,
+          "weapons": []
+        },
+        {
+          "name": "区の作戦室・燃料・宿舎",
+          "count": 1,
+          "hitPoints": 200,
+          "weapons": []
+        },
+        {
+          "name": "対空の守り(ボフォース・3.7インチ・機関銃)",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": [
+            {
+              "weapon": "bob-bofors",
+              "count": 4
+            },
+            {
+              "weapon": "bob-37in",
+              "count": 4
+            },
+            {
+              "weapon": "bob-lmg-aa",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "耐久は爆弾の威力との釣り合いで置いた仮置き。対空砲の数は TODO(要裏取り)(Dobinson『AA Command』)",
+      "airbase": true
+    },
+    "bob-uk-forward": {
+      "name": "前の飛行場(衛星の飛行場)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "滑走路・格納庫",
+          "count": 1,
+          "hitPoints": 160,
+          "weapons": []
+        },
+        {
+          "name": "燃料・宿舎",
+          "count": 1,
+          "hitPoints": 120,
+          "weapons": []
+        },
+        {
+          "name": "対空の守り(ボフォース・機関銃)",
+          "count": 1,
+          "hitPoints": 15,
+          "weapons": [
+            {
+              "weapon": "bob-bofors",
+              "count": 2
+            },
+            {
+              "weapon": "bob-lmg-aa",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "マンストン・ホーキンジ・リムなど海岸の前の飛行場。TODO(要裏取り)",
+      "airbase": true
+    },
+    "bob-uk-ch": {
+      "name": "チェーン・ホームの電探の局(CH)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "送信塔・受信塔・送受信所",
+          "count": 1,
+          "hitPoints": 120,
+          "weapons": [
+            {
+              "weapon": "bob-lmg-aa",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "高い所の大きな編隊をおよそ 160〜320km 先から見た(調査メモの1。条件で違う)。低い機は約 40km まで見えない。TODO(要裏取り)",
+      "airSearchRadarM": 180000,
+      "airSearchArcDeg": 120
+    },
+    "bob-uk-chl": {
+      "name": "チェーン・ホーム・ローの電探の局(CHL)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "回る空中線・送受信所",
+          "count": 1,
+          "hitPoints": 80,
+          "weapons": [
+            {
+              "weapon": "bob-lmg-aa",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "低く飛ぶ機を約 150m まで見る。届く距離は CH より短い(調査メモの1)。TODO(要裏取り)",
+      "airSearchRadarM": 60000,
+      "airSearchLookDown": true,
+      "airSearchArcDeg": 120
+    },
+    "bob-uk-roc": {
+      "name": "監視隊の見張りの網(Observer Corps)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "見張り所の群れ",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "uk",
+      "notes": "見張り所の群れを1つにまとめた。目と耳で数と高さを見積もる。雲の中・高い所は追いにくい(調査メモの1)。TODO(要裏取り)",
+      "airSearchRadarM": 25000,
+      "airSearchLookDown": true
+    }
+  }
+}

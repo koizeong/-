@@ -1,4 +1,5 @@
 import { advanceWires } from "./comms.js";
+import { repairSitesAtNight } from "./site-repair.js";
 import { updateSmoke } from "./blackpowder.js";
 import { updateCrowding } from "./crowding.js";
 import { updateAntiAirRoles } from "./antiair.js";
@@ -371,6 +372,8 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "destroyed" }
   /** 夜間行動の士気コスト(夜の終わり) */
   | { t: number; unitId: string; type: "nightStrain"; morale: number }
+  /** 飛行場・電探の局を夜のうちに直した(airGroups.siteNightRepair。strength は戻した戦力) */
+  | { t: number; unitId: string; type: "siteRepaired"; strength: number }
   /** 増援として到着した(ターン終了時。次のターンから命令できる) */
   | { t: number; unitId: string; type: "reinforced" };
 
@@ -2512,6 +2515,8 @@ export function resolveTurn(
       u.morale = Math.max(0, u.morale - ctx.rules.night.actionMoraleCost);
       events.push({ t: tTurnEnd, unitId: u.id, type: "nightStrain", morale: u.morale - before });
     }
+    // 飛行場・電探の局の夜の直し(airGroups.siteNightRepair。BOB2)と、盤上の航空隊の夜の修理と補充(シナリオの airNightRepair。BOB3)
+    for (const r of repairSitesAtNight(units, ctx)) events.push({ t: tTurnEnd, unitId: r.unitId, type: "siteRepaired", strength: r.strength });
   }
 
   // 空輸の投下(補給路からの補給より先)
@@ -2665,7 +2670,7 @@ export function resolveTurn(
   }
 
   // 霧の濃度に応じて、古くなったゴーストを忘れる
-  forgetStaleGhosts(intel, tTurnEnd, ctx);
+  forgetStaleGhosts(intel, tTurnEnd, ctx, units);
 
   // 戦力0の部隊を除去する。その瞬間を見ていた陣営には撃破を伝え、見ていなければゴーストのまま
   // 元の隊に戻った分遣は、損耗ではないので撃破として扱わずに除く

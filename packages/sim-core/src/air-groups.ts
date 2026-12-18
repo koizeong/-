@@ -423,6 +423,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.holdSec;
         delete a.struck;
         delete a.diverted;
+        delete a.escorting;
         delete a.untilSec;
         a.readyAt = tEnd + (spec.turnaroundMinutes ?? r.turnaroundMinutes) * 60;
         delete a.targetId;
@@ -482,6 +483,13 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       const known = intel[u.side]?.entries[a.targetId ?? ""];
       // 陣営の誰か(または自分の目)に見えていれば今の位置へ、見えていなければ最後に知った位置へ
       if (target && target.strength > 0 && ((known && known.currentLevel > 0) || detectionLevel(u, target, ctx) > 0)) a.point = { ...target.pos };
+      // 護衛(シナリオの airEscort):同じ目標へ向かう味方の攻撃隊より前に出た戦闘機は、いちばん近い攻撃隊のところへ戻る
+      const charge = spec.role === "fighter" && ctx.scenario.airEscort ? escortCharge(u, units, ctx) : undefined;
+      if (charge) a.escorting = true;
+      if (charge && distance(u.pos, a.point!) < distance(charge.pos, a.point!) - ESCORT_LEAD_M) {
+        fly(charge.pos);
+        continue;
+      }
       const arrived = fly(a.point!);
       // 対艦誘導弾を積んだ隊は、見えている艦が誘導弾の届く所(射程 × launchRangeShare)に入れば撃って帰る(対空砲火の内へ入らない)
       const missiles = target && target.strength > 0 && isShip(target, ctx) ? airMissiles(u, ctx) : [];
@@ -518,6 +526,16 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       }
     }
   }
+}
+
+/** 護衛の戦闘機が攻撃隊より前に出てよい距離(m) */
+const ESCORT_LEAD_M = 2000;
+
+/** 護衛する攻撃隊:同じ目標へ向かっている(まだ攻撃に入っていない)味方の攻撃機の隊のうち、いちばん近いもの */
+function escortCharge(f: Unit, units: readonly Unit[], ctx: SimContext): Unit | undefined {
+  return units
+    .filter((x) => x.side === f.side && x.strength > 0 && x.air?.status === "outbound" && x.air.targetId === f.air!.targetId && ctx.toes.toes[x.toe]?.air?.role === "strike")
+    .sort((p, q) => distance(p.pos, f.pos) - distance(q.pos, f.pos) || (p.id < q.id ? -1 : 1))[0];
 }
 
 /** 前に出した上空直衛の持ち場(airGroups.capStationM):守るものから、敵の来る向きへ stationM */
@@ -816,7 +834,9 @@ export function computeAirCombat(units: readonly Unit[], ctx: SimContext, rng: R
     const targets = role === "fighter" ? near : near.filter((e) => ctx.toes.toes[e.toe]!.air!.role === "fighter");
     if (targets.length === 0) continue;
     // 攻撃機・索敵機の旋回機銃の撃ち返しは gunnerScale 倍(戦闘機の機銃ほどは当たらない)
-    const power = antiAirOf(g, ctx) * commanderEffect(g, "airCombat", ctx) * (role === "fighter" ? 1 : r.gunnerScale);
+    // 攻撃隊に縛られた近接の護衛は、空戦の力が落ちる(シナリオの airEscort.combatMultiplier)
+    const tied = g.air!.escorting && g.air!.status !== "returning" ? (ctx.scenario.airEscort?.combatMultiplier ?? 1) : 1;
+    const power = antiAirOf(g, ctx) * commanderEffect(g, "airCombat", ctx) * (role === "fighter" ? 1 : r.gunnerScale) * tied;
     for (const t of targets) {
       const points = (power / targets.length) * minutes * r.airCombatScale * rng.spread(c.damageSpread);
       out.push({ attackerId: g.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(ctx.toes.toes[t.toe]!), suppressionMultiplier: 0 });

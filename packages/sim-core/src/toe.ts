@@ -142,6 +142,11 @@ export const ToeSchema = z.object({
   /** 対空の捜索電探が見下ろしで低く飛ぶ機も見つける(早期警戒機の E-2C など。lowAltitudeRadarShare をかけない。BVR2) */
   airSearchLookDown: z.boolean().optional(),
   /**
+   * 対空の捜索電探の見る扇の幅(度。BOB2)。部隊の向き(facing)を真ん中にこの幅の内だけを見る(チェーン・ホームの局は海の側だけ)。
+   * 省略は全周。目で見る距離(airGroups.detectRangeM)には効かない
+   */
+  airSearchArcDeg: z.number().positive().max(360).optional(),
+  /**
    * 動かない施設(BVR3):飛行場・電探の基地・地対空誘導弾の陣地。動く命令を受けず、潰走しても下がらない。
    * 航空戦だけの作戦で、盤上の航空隊の基地(air.baseId)や攻撃の目標にする
    */

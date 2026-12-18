@@ -1,6 +1,6 @@
 import { aircraftNow, aircraftOf, isAirborne, isAirGroup } from "./air-groups.js";
 import type { SimContext } from "./context.js";
-import { detectionLevel } from "./detection.js";
+import { detectionLevel, inAirSearchArc } from "./detection.js";
 import { distance, type Vec2 } from "./geometry.js";
 import type { Rng } from "./rng.js";
 import type { Unit } from "./unit.js";
@@ -77,7 +77,7 @@ function isSamSite(u: Unit, ctx: Pick<SimContext, "toes">): boolean {
 export function onboardRadarM(shooter: Unit, target: Unit, ctx: Pick<SimContext, "toes" | "rules">): number {
   const toe = ctx.toes.toes[shooter.toe];
   if (toe && !toe.air) {
-    const m = toe.airSearchRadarM ?? 0;
+    const m = inAirSearchArc(shooter, target, ctx) ? (toe.airSearchRadarM ?? 0) : 0;
     const low = ctx.toes.toes[target.toe]?.air?.altitude === "low" && !toe.airSearchLookDown;
     return low ? m * (ctx.rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : m;
   }

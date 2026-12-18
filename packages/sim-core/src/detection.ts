@@ -6,7 +6,7 @@ import { subSignature, submerged } from "./sea/submarine.js";
 import { trainingOf } from "./training.js";
 import { armorNow, elementWeight } from "./armor.js";
 import { unitClosestPoints } from "./frontage.js";
-import { distance } from "./geometry.js";
+import { angleBetween, bearing, distance } from "./geometry.js";
 import type { SimContext } from "./context.js";
 import { fogLevel } from "./fog-density.js";
 import { hasLineOfSight } from "./los.js";
@@ -67,7 +67,7 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
   );
   // 対空の捜索電探(編制表の airSearchRadarM):飛んでいる航空隊を、視界によらずその距離まで見つける(低く飛ぶ機は水平線に隠れる)
   const tgtAir = isAirborne(target) ? ctx.toes.toes[target.toe]?.air : undefined;
-  const airRadar = tgtAir ? ctx.toes.toes[observer.toe]?.airSearchRadarM : undefined;
+  const airRadar = tgtAir && inAirSearchArc(observer, target, ctx) ? ctx.toes.toes[observer.toe]?.airSearchRadarM : undefined;
   const obsToe = ctx.toes.toes[observer.toe];
   const lowShare = tgtAir?.altitude === "low" && !obsToe?.airSearchLookDown ? (rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : 1;
   // 機上の電探(編制表の air.radar。BVR2):飛んでいる機から飛んでいる敵の隊を、見上げ・見下ろしの距離まで
@@ -79,6 +79,16 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
     return Math.max(radarRange, plain, Math.min(range, sight.rangeM));
   }
   return Math.max(radarRange, range);
+}
+
+/** 目標が対空の捜索電探の見る扇(編制表の airSearchArcDeg。部隊の向きが真ん中)の内か。扇がなければ全周 */
+export function inAirSearchArc(observer: Unit, target: Unit, ctx: Pick<SimContext, "toes" | "rules">): boolean {
+  const toe = ctx.toes.toes[observer.toe];
+  // 壊れた電探の局(動かない施設)は、戦力が airGroups.siteRadarMinStrength を割ると対空の捜索電探が働かない(夜の直しで戻る)
+  if (toe?.fixedSite && observer.strength < (ctx.rules.airGroups?.siteRadarMinStrength ?? 0)) return false;
+  const arc = toe?.airSearchArcDeg;
+  if (arc === undefined || arc >= 360) return true;
+  return angleBetween(observer.facing, bearing(observer.pos, target.pos)) <= arc / 2;
 }
 
 /** 部隊の暗視・熱線映像の照準器(ルールパックの detection.sights。編制表の要素の sight のうち、いちばん視界を戻すもの。生きている要素だけ) */

@@ -1809,6 +1809,13 @@ export const AirGroupRulesSchema = z.object({
       inFlightPerAircraft: z.number().positive().default(2),
     })
     .optional(),
+  /**
+   * 夜の直し(BOB2):夜間フェイズの終わりに、動かない施設(編制表の fixedSite=飛行場・電探の局)が取り戻す戦力の割合。
+   * 戦力0(壊された)の施設は戻らない。省略は0(直さない)
+   */
+  siteNightRepair: z.number().min(0).max(1).default(0),
+  /** 動かない施設の対空の捜索電探が働く戦力の下限(爆撃で壊れた電探の局は見えなくなる。省略は0=壊されるまで働く) */
+  siteRadarMinStrength: z.number().min(0).max(1).default(0),
   /** 低く飛ぶ機(編制表の air.altitude が low)を対空の捜索電探で見つけられる距離の割合(水平線に隠れる。省略は 0.15) */
   lowAltitudeRadarShare: z.number().min(0).max(1).default(0.15),
   /** 攻撃機・索敵機の旋回機銃が、撃ってくる戦闘機に撃ち返す力の倍率(戦闘機どうしの空戦は1のまま。省略は1) */
