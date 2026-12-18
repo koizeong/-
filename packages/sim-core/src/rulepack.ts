@@ -1786,6 +1786,25 @@ export const AirGroupRulesSchema = z.object({
    * 敵の来る向きは、陣営がいちばん最近に見た敵の攻撃機・索敵機の隊の位置、なければ知っているいちばん近い敵の艦
    */
   capStationM: z.number().positive().optional(),
+  /**
+   * 空対空の誘導弾(BVR2。docs/research/bvr.md。省略は誘導弾を撃たない=今までの空戦だけ)。
+   * launchRangeShare:最大射程のこの割合の内で撃つ。salvoPerAircraft:1度に1機が撃つ数。rangeFalloff:撃った距離が最大射程に近いほど逃げられる
+   * (当たる見込み × (1 − rangeFalloff ×(距離 ÷ 最大射程)²))。evade:誘導の方式ごとの、狙われた隊の回避の倍率。training:撃つ隊の練度ごとの倍率。
+   * vidRangeM:目で敵味方を確かめられる距離。identifyChancePerMin:早期警戒機・地上・艦の対空捜索電探で捉えた敵を、1分ごとに敵と識別する見込み
+   * (交戦規則 bvr のときの識別)。relaunchMinutes:同じ隊が次に撃つまでの間
+   */
+  aam: z
+    .object({
+      launchRangeShare: z.number().positive().max(1).default(0.8),
+      salvoPerAircraft: z.number().int().positive().default(1),
+      rangeFalloff: z.number().min(0).max(1).default(0.5),
+      evade: z.record(z.enum(["semiActive", "active", "ir"]), z.number().min(0)).default({}),
+      training: z.record(z.string(), z.number().min(0)).default({}),
+      vidRangeM: z.number().positive().default(10000),
+      identifyChancePerMin: z.number().min(0).max(1).default(0.3),
+      relaunchMinutes: z.number().min(0).default(2),
+    })
+    .optional(),
   /** 低く飛ぶ機(編制表の air.altitude が low)を対空の捜索電探で見つけられる距離の割合(水平線に隠れる。省略は 0.15) */
   lowAltitudeRadarShare: z.number().min(0).max(1).default(0.15),
   /** 攻撃機・索敵機の旋回機銃が、撃ってくる戦闘機に撃ち返す力の倍率(戦闘機どうしの空戦は1のまま。省略は1) */

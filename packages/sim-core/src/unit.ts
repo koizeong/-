@@ -218,6 +218,11 @@ export interface AirState {
   convertSec?: number;
   /** この出撃で攻撃に入った(帰り道に見つけた敵へ向かい直さない) */
   struck?: boolean;
+  /** この出撃で撃った空対空の誘導弾(武器ごと。BVR2。積み直しで消える)と、次に撃てる時刻(秒) */
+  aamFired?: Record<string, number>;
+  aamReadyAt?: number;
+  /** この隊を敵と識別した陣営(BVR2。交戦規則 bvr の識別。捉え続けている間だけ残る) */
+  idBy?: string[];
   /** 対艦誘導弾を撃つ目標(誘導弾の届く所まで来た。次のステップの射撃で撃って帰る。CW6) */
   missileAt?: string;
   /** 帰り道に見つけた敵へ向かい直した(この出撃で一度だけ) */

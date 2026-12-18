@@ -91,6 +91,12 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} に向かった対艦誘導弾 ${e.count} 発がチャフ・妨害でそれた`;
     case "missileHit":
       return `${u} に対艦誘導弾が ${e.hits} 発命中`;
+    case "aamLaunched":
+      return `${u} が空対空誘導弾 ${e.count} 発を発射`;
+    case "aamHit":
+      return `${u} に空対空誘導弾が命中、${e.hits} 機を失った`;
+    case "aamMissed":
+      return `${u} の空対空誘導弾 ${e.count} 発は${e.reason === "guidance" ? "照射が切れて" : e.reason === "gone" ? "目標を見失って" : ""}外れた`;
     case "shipBrokeOff":
       return `${u} が大破して戦列を離れた`;
     case "subDepth":

@@ -416,6 +416,9 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         const carrier = a.baseId !== undefined ? units.find((x) => x.id === a.baseId) : undefined;
         if (r.deck && carrier) carrier.deckBusySec = (carrier.deckBusySec ?? 0) + r.deck.recoverMinutes * 60 * deckSquallMultiplier(carrier, ctx);
         delete a.delivered;
+        delete a.aamFired;
+        delete a.aamReadyAt;
+        delete a.idBy;
         delete a.holdSec;
         delete a.struck;
         delete a.diverted;

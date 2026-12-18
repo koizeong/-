@@ -139,6 +139,8 @@ export const ToeSchema = z.object({
    * ルールパックの airGroups.lowAltitudeRadarShare 倍まで)。艦の対空捜索電探と早期警戒機。省略は目で見る距離(airGroups.detectRangeM)だけ
    */
   airSearchRadarM: z.number().positive().optional(),
+  /** 対空の捜索電探が見下ろしで低く飛ぶ機も見つける(早期警戒機の E-2C など。lowAltitudeRadarShare をかけない。BVR2) */
+  airSearchLookDown: z.boolean().optional(),
   /**
    * 射撃用の電探(艦の主砲の射撃指揮)。rangeM までの目標には、電探の反応だけでも当たりやすく(hitMultiplier。省略はルールパックの値)、
    * 距離を電探で測るので射撃の修正が速い(rangingMultiplier 倍の時間で済む。省略はルールパックの値)。時代ごとの電探の差は艦級ごとに書く
@@ -231,6 +233,13 @@ export const ToeSchema = z.object({
       payloadT: z.number().min(0).optional(),
       /** 飛ぶ高さ(CW3。省略は medium)。low=地形に隠れて低く飛ぶヘリコプター。対空の武器の高さの帯との倍率はルールパックの antiAir.altitude */
       altitude: z.enum(["low", "medium", "high"]).optional(),
+      /**
+       * 機上の電探(BVR2)。飛んでいる敵の航空隊を、見上げなら lookUpM・見下ろし(相手が低く飛ぶ air.altitude low)なら lookDownM まで見つける。
+       * 電波で誘導する空対空の誘導弾は、この電探で捉えた目標にだけ撃てる。省略は電探なし(目で見る距離だけ)
+       */
+      radar: z.object({ lookUpM: z.number().positive(), lookDownM: z.number().min(0) }).optional(),
+      /** 電波妨害と回避の装置で、この隊に向かう電波誘導の誘導弾の当たる見込みにかける倍率(BVR2。省略は1) */
+      ecm: z.number().min(0).max(1).optional(),
       /**
        * 選べる兵装(1機あたりの武器)と、積み替えにかかる時間(分)。最初の兵装がこの編制表の兵装。
        * シナリオを読むと、ほかの兵装の編制表「ID@兵装」ができる(loadouts.ts の expandLoadouts)。

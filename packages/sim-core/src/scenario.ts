@@ -312,6 +312,11 @@ const ScenarioRulesObject = z
      * 攻める側が海域の艦隊を見失わないように)。目で見える段階より低ければ、兵種まで分かる段階にする
      */
     shadowed: z.array(z.object({ side: z.string().min(1), unitId: z.string().min(1) })).default([]),
+    /**
+     * 空対空の交戦規則(陣営ごと。BVR2):vid=目で敵と確かめるまで撃たない(ルールパックの airGroups.aam.vidRangeM)、
+     * bvr=早期警戒機・地上・艦の対空捜索電探が敵と識別すれば視程外でも撃つ、free=自分の電探で捉えれば撃つ。省略は bvr
+     */
+    airRoe: z.record(z.string(), z.enum(["vid", "bvr", "free"])).default({}),
     /** 任務部隊の信号(陣営ごと):radio=艦隊無線(米の TBS など。省略は旗・発光の信号)、mixed=寄り合いの艦隊(共通の信号の書がない) */
     navalSignals: z.record(z.string(), z.object({ radio: z.boolean().default(false), mixed: z.boolean().default(false) })).default({}),
     /** 海の局地のスコール(目で見るのをさえぎる雲。ルールパックの naval.smoke.squallVisualMultiplier)。サマール沖の護衛空母が逃げ込んだ雨 */
@@ -441,6 +446,7 @@ export function emptyScenario(maxTurns = 999): ScenarioRules {
     withdrawBy: [],
     knownAtStart: [],
     shadowed: [],
+    airRoe: {},
     navalSignals: {},
     squalls: [],
     clouds: [],

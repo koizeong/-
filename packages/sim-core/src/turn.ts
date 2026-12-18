@@ -8,6 +8,7 @@ import { airBasePos, airMissiles, computeAirCombat, isAirborne, isAirGroup, laun
 import { powerOut, stepShipDamage } from "./gunnery.js";
 import { breakOffDamaged, seaPoint } from "./breakoff.js";
 import { advanceTorpedoes, spotTorpedoes, launchTorpedoes, type TorpedoSalvo } from "./torpedo.js";
+import { aamDamage, launchAams, resolveAams, updateAirIdentification, type AamSalvo } from "./air-missiles.js";
 import { advanceMissiles, launchAirMissiles, launchMissiles, type MissileSalvo } from "./sea/missile.js";
 import { seaStopWatch, type SeaStopReason } from "./sea/turn-stop.js";
 import { airTurnStart, applyAirOpsCommands, type AirRequestEvent } from "./airops/day.js";
@@ -158,6 +159,8 @@ export interface GameState {
   torpedoes?: TorpedoSalvo[];
   /** 飛んでいる対艦誘導弾(CW6。sea/missile.ts。相手には見えない) */
   missiles?: MissileSalvo[];
+  /** 飛んでいる空対空の誘導弾(BVR2。air-missiles.ts。相手には見えない) */
+  aams?: AamSalvo[];
   /** 漂っている煙幕の雲(位置と消えるまでの秒。naval.smoke) */
   smoke?: { x: number; y: number; leftSec: number }[];
   /** 規定ターンより前に決着した(全滅・撤退)。isGameOver が true になる */
@@ -284,6 +287,10 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "missileDecoyed"; count: number }
   /** 対艦誘導弾が当たった(当たった艦・撃った艦・発数) */
   | { t: number; unitId: string; type: "missileHit"; by: string; hits: number }
+  /** 空対空の誘導弾(BVR2):撃った(unitId=撃った隊、at=狙った隊の位置)・当たった(unitId=落とされた隊、hits=落ちた機数)・外れた(unitId=撃った隊) */
+  | { t: number; unitId: string; type: "aamLaunched"; count: number; at: Vec2 }
+  | { t: number; unitId: string; type: "aamHit"; by: string; hits: number }
+  | { t: number; unitId: string; type: "aamMissed"; count: number; reason: "miss" | "guidance" | "gone" }
   /** 雷跡を見て避け始めた(魚雷と同じ向きへ艦尾を向けて走る) */
   | { t: number; unitId: string; type: "torpedoEvaded" }
   /** 艦の損害の目立つ出来事(弾薬庫の誘爆・砲塔の損失・舵の故障など。docs/naval-design.md の6) */
@@ -920,6 +927,7 @@ export function resolveTurn(
   const airGroups: AirGroups = Object.keys(state.airGroups).length ? structuredClone(state.airGroups) : initialAirGroups(ctx);
   const torpedoes: TorpedoSalvo[] = structuredClone(state.torpedoes ?? []);
   const missiles: MissileSalvo[] = structuredClone(state.missiles ?? []);
+  const aams: AamSalvo[] = structuredClone(state.aams ?? []);
   const navalTally: Record<string, NavalTally> = {};
   // 煙幕とスコール:目で見るのをさえぎる雲。刻みごとに煙幕を足し・消して入れ替える
   const smoke = structuredClone(state.smoke ?? []);
@@ -1718,6 +1726,20 @@ export function resolveTurn(
         sourceOf.set(r, src);
       }
       air.push(...res);
+    }
+    // 空対空の誘導弾(BVR2):識別し、着いた誘導弾を解き、撃てる隊は撃つ。当たった1発で1機が落ちる
+    if (ctx.rules.airGroups?.aam) {
+      updateAirIdentification(units, ctx.stepSeconds, ctx, rng);
+      const ao = resolveAams(aams, units, t, ctx, rng);
+      for (const h of ao.hits) {
+        const tg = byId.get(h.salvo.targetId)!;
+        events.push({ t, unitId: tg.id, type: "aamHit", by: h.salvo.launchedBy, hits: h.hits });
+        air.push({ attackerId: h.salvo.launchedBy, targetId: tg.id, aspect: "indirect", damage: aamDamage(tg, h.hits, ctx), suppressionMultiplier: 0 });
+      }
+      for (const m of ao.missed) events.push({ t, unitId: m.salvo.launchedBy, type: "aamMissed", count: m.salvo.count, reason: m.reason });
+      const al = launchAams(units, aams, t, ctx);
+      aams.push(...al.salvos);
+      for (const sv of al.salvos) events.push({ t, unitId: sv.launchedBy, type: "aamLaunched", count: sv.count, at: { ...byId.get(sv.targetId)!.pos } });
     }
     // 盤上の航空隊の空戦・対空射撃・攻撃
     const airGroupFire = computeAirCombat(units, ctx, rng, t);
@@ -2809,6 +2831,7 @@ export function resolveTurn(
     survivors.every((u) => isShip(u, ctx) || isAirGroup(u, ctx)) &&
     torpedoes.length === 0 &&
     missiles.length === 0 &&
+    aams.length === 0 &&
     !survivors.some((u) => isAirGroup(u, ctx) && isAirborne(u)) &&
     // 敵の艦に届く攻撃隊・索敵機がまだ基地にいれば(陸の飛行場から艦隊を探して叩く戦いなど)、探し直せるので終えない
     !survivors.some((u) => {
@@ -2958,6 +2981,7 @@ export function resolveTurn(
       airGroups: night ? replenishAirGroups(airGroups, ctx) : airGroups,
       ...(torpedoes.length ? { torpedoes } : {}),
       ...(missiles.length ? { missiles } : {}),
+      ...(aams.length ? { aams } : {}),
       ...(smoke.length ? { smoke } : {}),
       airControl,
       interdictions: interdictions.filter((x) => x.until > tTurnEnd),

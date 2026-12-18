@@ -116,6 +116,21 @@ export const WeaponSchema = z
         reliability: z.number().min(0).max(1).default(1),
       })
       .optional(),
+    /**
+     * 空対空の誘導弾(BVR2。docs/research/bvr.md。ルールパックの airGroups.aam があるときだけ使う)。航空隊の編制表の要素の武器の数=1機あたりの数。
+     * rangeM:最大射程、minRangeM:最短射程、speedMps:飛ぶ速さ(着くまでの時間)、guidance:semiActive=撃った機が当たるまで電探で照らし続ける・
+     * active=終末は自ら電波を出す(撃ちっ放し)・ir=赤外線、pk:開発の試験の当たる見込み(1発で1機を落とす)、reliability:働く割合
+     */
+    aam: z
+      .object({
+        rangeM: z.number().positive(),
+        minRangeM: z.number().min(0).default(0),
+        speedMps: z.number().positive(),
+        guidance: z.enum(["semiActive", "active", "ir"]),
+        pk: z.number().min(0).max(1),
+        reliability: z.number().min(0).max(1).default(1),
+      })
+      .optional(),
     torpedoRun: z
       .object({
         speedMpm: z.number().positive(),

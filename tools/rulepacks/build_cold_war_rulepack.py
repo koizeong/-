@@ -122,6 +122,21 @@ rp["airGroups"]["capPursuitM"] = 350000
 rp["airGroups"]["capStationM"] = 200000
 rp["airGroups"]["lowAltitudeRadarShare"] = 0.15
 
+# 空対空の誘導弾(BVR2。docs/research/bvr.md の3.3)。物差しの目安は、ヴェトナムの AIM-7 の撃墜率約1割・1991年の視程外の約3分の1・
+# フォークランドの AIM-9L の約7割(どれも二次資料の要約。TODO(要裏取り):Higby 2005・GWAPS)。武器の pk は開発の試験の値の側に書き、
+# 戦いの中の落ち方はここの回避の倍率・撃った距離・練度で出す。数値はすべて仮置き。
+# 目で敵味方を確かめる距離は 10km(VID の目安、仮置き)。早期警戒機・艦の電探で捉えた敵を1分ごとに 25% で敵と識別(仮置き)
+rp["airGroups"]["aam"] = {
+    "launchRangeShare": 0.8,
+    "salvoPerAircraft": 1,
+    "rangeFalloff": 0.5,
+    "evade": {"semiActive": 0.6, "active": 0.7, "ir": 0.85},
+    "training": {"green": 0.5, "regular": 1.0, "veteran": 1.2, "elite": 1.35},
+    "vidRangeM": 10000,
+    "identifyChancePerMin": 0.25,
+    "relaunchMinutes": 2,
+}
+
 out = ROOT / "data/rulepacks/cold-war.json"
 out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
 print(f"wrote {out.relative_to(ROOT)}")

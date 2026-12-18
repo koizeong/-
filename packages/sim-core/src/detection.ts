@@ -68,7 +68,11 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
   // 対空の捜索電探(編制表の airSearchRadarM):飛んでいる航空隊を、視界によらずその距離まで見つける(低く飛ぶ機は水平線に隠れる)
   const tgtAir = isAirborne(target) ? ctx.toes.toes[target.toe]?.air : undefined;
   const airRadar = tgtAir ? ctx.toes.toes[observer.toe]?.airSearchRadarM : undefined;
-  const radarRange = airRadar ? airRadar * (tgtAir!.altitude === "low" ? (rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : 1) : 0;
+  const obsToe = ctx.toes.toes[observer.toe];
+  const lowShare = tgtAir?.altitude === "low" && !obsToe?.airSearchLookDown ? (rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : 1;
+  // 機上の電探(編制表の air.radar。BVR2):飛んでいる機から飛んでいる敵の隊を、見上げ・見下ろしの距離まで
+  const onboard = tgtAir && isAirborne(observer) && obsToe?.air?.radar ? (tgtAir.altitude === "low" ? obsToe.air.radar.lookDownM : obsToe.air.radar.lookUpM) : 0;
+  const radarRange = Math.max(airRadar ? airRadar * lowShare : 0, onboard);
   // 照準器で戻した分は rangeM まで(能動式の赤外線は照らせる距離まで)。ふつうの目で見える距離は打ち切らない
   if (sight?.rangeM !== undefined && seeing > vis) {
     const plain = (range / seeing) * vis;

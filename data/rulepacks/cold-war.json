@@ -2297,7 +2297,26 @@
     },
     "capPursuitM": 350000,
     "capStationM": 200000,
-    "lowAltitudeRadarShare": 0.15
+    "lowAltitudeRadarShare": 0.15,
+    "aam": {
+      "launchRangeShare": 0.8,
+      "salvoPerAircraft": 1,
+      "rangeFalloff": 0.5,
+      "evade": {
+        "semiActive": 0.6,
+        "active": 0.7,
+        "ir": 0.85
+      },
+      "training": {
+        "green": 0.5,
+        "regular": 1.0,
+        "veteran": 1.2,
+        "elite": 1.35
+      },
+      "vidRangeM": 10000,
+      "identifyChancePerMin": 0.25,
+      "relaunchMinutes": 2
+    }
   },
   "naval": {
     "turnNotes": "海戦の1ターンは20分固定(ユーザー判断。WEGO を崩さないため途中で止めず、ターンの途中の敵への動きは反応の命令で決める)。艦のいるシナリオ・戦役の海戦はこの長さでなければ読み込まない",
