@@ -281,6 +281,13 @@ toe("us80-acr-sqn", "機甲騎兵大隊(第11機甲騎兵連隊・米1980)", "ar
 ], echelon="battalion", modifiers=["armored"])
 # ---- 防空(CW3a。数は仮置き TODO(要裏取り):ROAD・師団86 の防空砲兵大隊の TOE 44-325、軍団のホーク大隊の TOE 44-235)
 # 1962年:師団の防空砲兵大隊(M42 の中隊4 × 8両・M55 4。仮置き)
+# 空中機動歩兵大隊(第101空挺師団(空中強襲)。CW3c。特技 airmobile=司令部コマンド airAssault でヘリコプターで運べる)。
+# 中隊3(M16・M60・M79・M72・ドラゴン)、本部中隊に 81mm 4・TOW 4(ジープ。仮置き)。車両はジープだけで、地上を動くのは徒歩の足。
+# 人員・火器はすべて TODO(要裏取り):TOE 7-35H(空中強襲歩兵大隊)、FM 90-4。運ぶヘリコプター(UH-1H)は駒にしない
+toe("us80-aaslt-bn", "空中機動歩兵大隊(第101空挺師団・米1980)", "infantry_battalion", [
+    el("大隊本部・本部中隊", 1, 220, [("us80-m16", 190), ("uscw-m60", 4), ("uscw-mortar81", 4), ("us80-tow", 4), ("us80-redeye", 5), ("uscw-jeep", 10)], "大隊本部"),
+    el("小銃中隊", 3, 160, [("us80-m16", 130), ("uscw-m60", 6), ("uscw-m79", 9), ("us80-m72", 18), ("us80-dragon", 9)], "中隊"),
+], specialties=["airmobile"])
 toe("us62-ada-bn", "防空砲兵大隊(M42・M55・米1962)", "aa_battalion", [
     el("大隊本部・本部中隊", 1, 100, [("us62-m14", 80), ("uscw-truck", 10)], "大隊本部"),
     el("防空砲兵中隊(M42)", 4, 90, [("us62-m14", 60), ("us62-m42", 8), ("uscw-m55", 4), ("uscw-truck", 6)], "中隊"),
@@ -478,6 +485,15 @@ for tid, name, tank, per in [
         el("大隊本部", 1, 40, [("su80-ak74", 20), (tank, 1), ("sucw-truck", 8)], "大隊本部"),
         el("戦車中隊", 3, 3 * per + 5, [(tank, per)], "中隊"),
     ])
+# 空中強襲大隊(独立空中強襲旅団 ДШБр の徒歩の大隊。CW3c。特技 airmobile)。中隊3(AK-74・RPK-74・PKM・RPG-7)、迫撃砲中隊 82mm 6・
+# 対戦車小隊にスピゴット 4・AGS-17 6(仮置き)。ヘリコプター(Mi-8)は駒にしない。人員・火器はすべて TODO(要裏取り):FM 100-2-3、
+# Isby『Weapons and Tactics of the Soviet Army』
+toe("su80-dshb-bn", "空中強襲大隊(独立空中強襲旅団・ソ連1980)", "infantry_battalion", [
+    el("大隊本部", 1, 40, [("su80-ak74", 30), ("su80-sa7", 3), ("sucw-truck", 4)], "大隊本部"),
+    el("空中強襲中隊", 3, 100, [("su80-ak74", 70), ("su80-rpk", 9), ("sucw-pk", 3), ("sucw-rpg7", 9)], "中隊"),
+    el("迫撃砲中隊(82mm)", 1, 50, [("su80-ak74", 35), ("sucw-mortar82", 6)], "直轄"),
+    el("対戦車小隊", 1, 40, [("su80-ak74", 25), ("su80-spigot", 4), ("su80-ags17", 6)], "直轄"),
+], specialties=["airmobile"])
 # 連隊の対戦車中隊(9P148 9両。仮置き)
 toe("su80-atgm-bty", "対戦車誘導弾中隊(9P148・ソ連1980)", "antitank_battalion", [
     el("中隊本部", 1, 20, [("su80-ak74", 15), ("sucw-truck", 2)], "中隊本部"),

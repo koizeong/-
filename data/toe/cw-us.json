@@ -761,6 +761,88 @@
       "trains": "motor",
       "nation": "us"
     },
+    "us80-aaslt-bn": {
+      "name": "空中機動歩兵大隊(第101空挺師団・米1980)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 77.32,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部・本部中隊",
+          "count": 1,
+          "personnel": 220,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 190
+            },
+            {
+              "item": "uscw-m60",
+              "count": 4
+            },
+            {
+              "item": "uscw-mortar81",
+              "count": 4
+            },
+            {
+              "item": "us80-tow",
+              "count": 4
+            },
+            {
+              "item": "us80-redeye",
+              "count": 5
+            },
+            {
+              "item": "uscw-jeep",
+              "count": 10
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "小銃中隊",
+          "count": 3,
+          "personnel": 160,
+          "equipment": [
+            {
+              "item": "us80-m16",
+              "count": 130
+            },
+            {
+              "item": "uscw-m60",
+              "count": 6
+            },
+            {
+              "item": "uscw-m79",
+              "count": 9
+            },
+            {
+              "item": "us80-m72",
+              "count": 18
+            },
+            {
+              "item": "us80-dragon",
+              "count": 9
+            }
+          ],
+          "group": "中隊"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "specialties": [
+        "airmobile"
+      ],
+      "nation": "us"
+    },
     "us62-ada-bn": {
       "name": "防空砲兵大隊(M42・M55・米1962)",
       "branch": "anti_aircraft",

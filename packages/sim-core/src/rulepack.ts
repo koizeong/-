@@ -1986,6 +1986,32 @@ export const RulePackSchema = z
     airOps: AirOpsRulesSchema.optional(),
     /** 防空の半径・庇護と、高射砲の対地戦闘(ユーザー判断 2026-12、docs/research/anti-aircraft.md)。省略は前の決まり */
     antiAir: AntiAirRulesSchema.optional(),
+    /**
+     * 空中機動(ヘリコプターでの空輸。CW3c、docs/research/cold-war.md の9)。編制表の特技 airmobile の陸の部隊を、司令部コマンド airAssault で
+     * rangeM の内の降着地点へこのターンの始めに運ぶ(運び込むだけ。拾い上げは入れない)。道中と降着地点のまわりの敵の対空砲火(低い所の帯)で
+     * 戦力を失い、降りると制圧と士気の打撃を受けて展開途中から始まる。省略は使えない
+     */
+    airAssault: z
+      .object({
+        /** 部隊から降着地点までの最大の距離(m) */
+        rangeM: z.number().positive(),
+        /** 飛び立つ地点からこの距離(m)の内に敵がいれば(熱い拾い上げ)、降着地点の熱さと同じだけ失う(霧を漏らさないよう、断らずに損害で表す) */
+        pickupClearM: z.number().min(0),
+        /** 対空砲火の物差し:道中の平均と降着地点の対空の力(飽和させた後)の和 × この値 = 失う戦力 */
+        flakLossScale: z.number().min(0),
+        /** 対空の力の飽和(airOps.flight.flakSaturation と同じ形。省略は飽和なし) */
+        flakSaturation: z.number().positive().optional(),
+        /** 失う戦力の上限 */
+        maxLoss: z.number().min(0).max(1),
+        /** 降着地点から enemyNearM の内に敵がいれば(熱い降着地点)、さらに enemyNearLoss を失い、制圧 hotSuppression を受ける */
+        enemyNearM: z.number().min(0),
+        enemyNearLoss: z.number().min(0).max(1),
+        hotSuppression: z.number().min(0).max(1),
+        /** 降りたときの制圧と士気の打撃(冷たい降着地点でも) */
+        suppression: z.number().min(0).max(1),
+        moraleLoss: z.number().min(0).max(1),
+      })
+      .optional(),
     patrol: PatrolRulesSchema,
     /** 工兵の作業と障害物(地雷原・鉄条網・対戦車壕。docs/research/engineers.md)。省略は工兵の司令部コマンドを使えない */
     engineering: EngineeringRulesSchema.optional(),

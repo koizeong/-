@@ -77,6 +77,7 @@ import {
 import { supportAvailable } from "./support.js";
 import { updateMorale } from "./morale.js";
 import { planRoute, routeCrossesKnownObstacle, terrainSpeed, type RoutePoint } from "./pathfinding.js";
+import { executeAirAssault, type AirAssaultEvent } from "./air-assault.js";
 import { ambushTeamUpkeep, mergeAmbushTeam, noteAmbushTeamFire, spawnAmbushTeam, type AmbushTeamEvent } from "./ambush-team.js";
 import { moveSpeedMps } from "./route-preview.js";
 import { cloneObstacle, clonePontoon, engineerManpower, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
@@ -361,7 +362,7 @@ export type HqEvent =
   | { t: number; side: string; type: "airRequest"; force: string; request: AirRequest }
   /** 航空司令部の編隊の出来事(着いた・攻撃・失った機・爆弾を捨てて帰った・偵察。自陣営の編隊の分だけ伝える) */
   | ({ t: number } & FlightEvent)
-  | { t: number; side: string; type: "airAborted"; kind: AirMission["kind"] | "closeAirSupport"; target: Vec2; weather: string }
+  | { t: number; side: string; type: "airAborted"; kind: AirMission["kind"] | "closeAirSupport" | "airAssault"; target: Vec2; weather: string }
   | { t: number; side: string; type: "airStrike"; target: Vec2 }
   /** 制空任務の結果、空域 sector の自陣営の制空権の割合が control になった */
   | { t: number; side: string; type: "airSuperiority"; sector: string; control: number }
@@ -398,6 +399,8 @@ export type HqEvent =
   | { t: number; side: string; type: "closeAirSupport"; unitId: string }
   /** 空挺部隊が降りた(at は降りた地点、strengthLoss は降下で失った戦力) */
   | { t: number; side: string; type: "airborneLanded"; unitId: string; at: Vec2; strengthLoss: number; intercepted: boolean }
+  /** 空中機動の部隊が降着地点へ降りた(CW3c。strengthLoss は道中・乗り降りで失った戦力、hot は降着地点のそばに敵がいた) */
+  | AirAssaultEvent
   /** 死守していた部隊を失い、陣営の全部隊の士気が下がった */
   | { t: number; side: string; type: "lastStandLost"; unitId: string; morale: number }
   | { t: number; side: string; type: "airDrop"; target: Vec2; receiver: string | null; ammoT: number; fuelT: number }
@@ -872,6 +875,19 @@ export function resolveTurn(
     teamEvents.push(made.event);
     if (night) (ctx.nightActors as Set<string> | undefined)?.add(made.team.id);
   }
+  // 空中機動:このターンの始めにヘリコプターで降着地点へ運ぶ(敵の配置は運ぶ前のもので判定する。CW3c)
+  const assaultEvents: (AirAssaultEvent | Extract<HqEvent, { type: "airAborted" }>)[] = [];
+  if (scheduled.airAssaults.length > 0 && !airAllowed(state.weather, ctx)) {
+    // 飛べない天候なら取りやめ(支援ポイントは使ったまま。空挺降下の中止と同じ)
+    for (const o of scheduled.airAssaults) assaultEvents.push({ t: state.time, side: o.side, type: "airAborted", kind: "airAssault", target: { ...o.target }, weather: state.weather.current });
+  } else if (scheduled.airAssaults.length > 0) {
+    const enemiesBefore = units.filter((e) => e.strength > 0).map((e) => ({ ...e, pos: { ...e.pos } }));
+    for (const o of scheduled.airAssaults) {
+      const u = byId.get(o.unitId);
+      if (!u || u.strength <= 0) continue;
+      assaultEvents.push(executeAirAssault(o, u, enemiesBefore, ctx, state.time));
+    }
+  }
   // 艦砲射撃:このターンに着弾するのは前のターンまでに予約した分(夜は撃たない。要請の時点で弾いているが念のため)
   const activeNaval = night ? [] : state.navalMissions.filter((m) => m.turn === state.turn);
   const laterNaval = state.navalMissions.filter((m) => m.turn > state.turn);
@@ -888,7 +904,7 @@ export function resolveTurn(
   const laterMissions = state.fireMissions.filter((m) => m.turn > state.turn);
 
   // 航空:このターンの天候で飛べなければ中止(出撃枠は使わない)。飛べば出撃枠を使う
-  const hqEvents: HqEvent[] = [];
+  const hqEvents: HqEvent[] = [...assaultEvents];
   const airSortiesLeft: AirSorties = structuredClone(state.airSortiesLeft);
   const airGroups: AirGroups = Object.keys(state.airGroups).length ? structuredClone(state.airGroups) : initialAirGroups(ctx);
   const torpedoes: TorpedoSalvo[] = structuredClone(state.torpedoes ?? []);

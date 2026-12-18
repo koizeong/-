@@ -803,7 +803,7 @@ export function UnitPanel({ game }: { game: Game }) {
 
 function airKindName(kind: string): string {
   return (
-    { airStrike: "空襲", airDrop: "空輸", closeAirSupport: "近接航空支援", airborneDrop: "空挺降下", airRecon: "航空偵察", interdiction: "補給線への攻撃", airSuperiority: "制空任務" }[kind] ?? kind
+    { airStrike: "空襲", airDrop: "空輸", closeAirSupport: "近接航空支援", airborneDrop: "空挺降下", airRecon: "航空偵察", interdiction: "補給線への攻撃", airSuperiority: "制空任務", airAssault: "空中機動" }[kind] ?? kind
   );
 }
 
@@ -1030,6 +1030,33 @@ export function HqPanel({ game }: { game: Game }) {
           </button>
         );
       })()}
+      {info.airAssault && info.airAssault.units.length > 0 && (() => {
+        // 空中機動(CW3c):特技 airmobile の部隊をヘリコプターで降着地点へ運ぶ(このターンの始め。昼だけ)
+        const rule = info.airAssault;
+        const u = view.own.find((x) => x.id === s.selected);
+        const queued = !!u && s.hq.some((c) => c.type === "airAssault" && c.unitId === u.id);
+        const why = !u
+          ? ""
+          : !rule.units.includes(u.id)
+            ? "(空中機動の部隊ではない)"
+            : u.routed
+              ? "(潰走中)"
+              : u.strength < 0.2
+                ? "(戦力が少ない)"
+                : queued
+                  ? "(頼んだ)"
+                  : "";
+        return (
+          <button
+            data-testid="air-assault"
+            onClick={() => u && game.setTargeting({ kind: "airAssault", unitId: u.id })}
+            disabled={view.phase === "night" || !u || why !== "" || (game.supportLeft !== null && game.supportUsed >= game.supportLeft)}
+            title={`選んでいる空中機動の部隊を、ヘリコプターで部隊から ${(rule.rangeM / 1000).toFixed(0)}km の内の降着地点へ、このターンの始めに運びます(支援ポイント1。昼だけ)。道中と降着地点のまわりの敵の対空砲火で戦力を失い、降りると制圧を受けて展開途中から始まります。降着地点から ${(rule.enemyNearM / 1000).toFixed(1)}km の内に敵がいると(熱い降着地点)損害と制圧が増えます。運び込むだけで、拾い上げはできません。`}
+          >
+            空中機動{u ? `:${label(u.id)}${why}` : "(部隊を選んでください)"}
+          </button>
+        );
+      })()}
       {!nextNight && info.air.fighters && (
         <button
           onClick={() => game.setTargeting({ kind: "airRecon" })}
@@ -1110,6 +1137,8 @@ export function HqPanel({ game }: { game: Game }) {
                             ? `斥候 ${label(c.unitId)}(このターン)`
                           : c.type === "ambushTeam"
                             ? `伏撃班 ${label(c.unitId)}(このターン)`
+                          : c.type === "airAssault"
+                            ? `空中機動 ${label(c.unitId)}(このターンの始め)`
                             : c.type === "demolishBridge"
                               ? `橋の爆破 ${bridgeName(c.bridgeId, info)}(このターンの終わり)`
                               : c.type === "repairBridge"
@@ -1310,6 +1339,8 @@ export function EventLog({ game }: { game: Game }) {
     else if (e.type === "airRecon") lines.push(`航空偵察:${e.found > 0 ? `${e.found} 部隊を発見(写真)` : "敵は見つからなかった"}`);
     else if (e.type === "airborneLanded")
       lines.push(`${label(e.unitId)} が空挺降下${e.intercepted ? "(輸送機が迎撃され、大きく散らばった)" : ""}:戦力 −${Math.round(e.strengthLoss * 100)}%`);
+    else if (e.type === "airAssaultLanded")
+      lines.push(`${label(e.unitId)} がヘリコプターで降着${e.hot ? "(熱い降着地点。敵のそばに降りた)" : ""}:戦力 −${Math.round(e.strengthLoss * 100)}%`);
     else if (e.type === "lastStandLost") lines.push(`死守していた ${label(e.unitId)} を失い、全軍の士気が下がった(${Math.round(e.morale * 100)}%)`);
     else if (e.type === "airDrop") lines.push(`空輸を実施(${e.receiver === info.mySide ? "受け取り" : e.receiver ? "敵が回収" : "誰も受け取らず"})`);
     else if (e.type === "bridgeDemolition") lines.push(`${bridgeName(e.bridgeId, info)} の爆破:${e.success ? "成功" : e.reason ? `できなかった(${e.reason})` : "失敗"}`);

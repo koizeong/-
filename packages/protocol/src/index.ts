@@ -189,6 +189,11 @@ export interface ScenarioInfo {
    * units は出せる自陣営の部隊。ルールパックにないときはない
    */
   ambushTeam?: { rangeM: number; killZoneM: number; share: number; returnAfterMinutes: number; leashM: number; coverTerrains: string[]; units: string[] };
+  /**
+   * 空中機動(司令部コマンド airAssault。CW3c):部隊から rangeM の内の降着地点へ運ぶ。enemyNearM の内に敵がいる降着地点は熱い(損害と制圧が増える)。
+   * units は運べる自陣営の部隊(特技 airmobile)。ルールパックにないとき・運べる部隊がいないときはない
+   */
+  airAssault?: { rangeM: number; enemyNearM: number; units: string[] };
   /** 自陣営の砲兵部隊の間接射撃の射程(m)。部隊ID → 射程 */
   artilleryRanges: Record<string, number>;
   /** 自陣営の防空の部隊の対空の届く半径(m)。部隊ID → 半径(ルールパックの antiAir があるときだけ) */
@@ -678,6 +683,7 @@ export const HqCommandSchema = z.union([
   z.object({ side: z.string(), type: z.literal("repairBridge"), bridgeId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("retreat"), unitId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("ambushTeam"), unitId: z.string().max(200), target: Vec2Schema }),
+  z.object({ side: z.string(), type: z.literal("airAssault"), unitId: z.string().max(200), target: Vec2Schema }),
   // 工兵(docs/research/engineers.md)
   z.object({ side: z.string(), type: z.literal("layMines"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, mines: z.enum(["at", "ap", "mixed"]), density: z.enum(["light", "standard", "dense"]).optional() }),
   z.object({ side: z.string(), type: z.literal("buildObstacle"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, obstacle: z.enum(["wire", "ditch"]) }),

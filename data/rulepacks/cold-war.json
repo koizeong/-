@@ -340,6 +340,9 @@
         "hill": 0.5,
         "fortified_slope": 0.5
       }
+    },
+    "airmobile": {
+      "name": "空中機動"
     }
   },
   "supply": {
@@ -3129,5 +3132,17 @@
       "suppressionMultiplier": 0.03
     }
   },
-  "tuning": "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター。空中機動・作戦はこれから)。数値はすべて仮置きです"
+  "tuning": "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター・空中機動。作戦はこれから)。数値はすべて仮置きです",
+  "airAssault": {
+    "rangeM": 50000,
+    "pickupClearM": 1000,
+    "flakLossScale": 0.02,
+    "flakSaturation": 5,
+    "maxLoss": 0.4,
+    "enemyNearM": 1500,
+    "enemyNearLoss": 0.05,
+    "hotSuppression": 0.3,
+    "suppression": 0.15,
+    "moraleLoss": 0.03
+  }
 }

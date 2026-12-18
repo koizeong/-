@@ -68,6 +68,7 @@ export type Targeting =
   | { kind: "patrol"; unitId: string }
   /** 伏撃班:連隊・旅団から、地図で押した森・町へ戦力の一部を出す */
   | { kind: "ambushTeam"; unitId: string }
+  | { kind: "airAssault"; unitId: string }
   | { kind: "airStrike"; escort: number }
   | { kind: "interdiction"; escort: number }
   | { kind: "airSuperiority" }
@@ -693,7 +694,8 @@ export function useGame() {
             (x) =>
               !(c.type === "fireMission" && x.type === "fireMission" && x.unitId === c.unitId) &&
               !(c.type === "closeAirSupport" && x.type === "closeAirSupport" && x.unitId === c.unitId) &&
-              !(c.type === "ambushTeam" && x.type === "ambushTeam" && x.unitId === c.unitId),
+              !(c.type === "ambushTeam" && x.type === "ambushTeam" && x.unitId === c.unitId) &&
+              !(c.type === "airAssault" && x.type === "airAssault" && x.unitId === c.unitId),
           ),
           c,
         ],

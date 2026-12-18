@@ -1,3 +1,4 @@
+import { airAssaultError, type AirAssaultOrder } from "./air-assault.js";
 import { armorNow, armoredDamageFraction } from "./armor.js";
 import { crowdingIndirectDamageTaken } from "./crowding.js";
 import type { SimContext } from "./context.js";
@@ -213,6 +214,16 @@ export type HqCommand =
        * target(部隊から rangeM の内の、隠れられる森・町など)に出す。着くと伏撃の姿勢で待ち、撃ち合いの後に親へ戻る。支援ポイントを1つ使う
        */
       type: "ambushTeam";
+      unitId: string;
+      target: Vec2;
+    }
+  | {
+      side: string;
+      /**
+       * 空中機動(CW3c。ルールパックの airAssault):特技 airmobile の部隊 unitId を、このターンの始めにヘリコプターで target(部隊から rangeM の内)へ運ぶ。
+       * 昼だけ。支援ポイントを1つ使う。air-assault.ts
+       */
+      type: "airAssault";
       unitId: string;
       target: Vec2;
     }
@@ -506,9 +517,11 @@ export function scheduleHqCommands(
   retreats: Retreat[];
   engineerOrders: EngineerOrder[];
   ambushTeams: AmbushTeamOrder[];
+  airAssaults: AirAssaultOrder[];
   rejected: RejectedHqCommand[];
 } {
   const ambushTeams: AmbushTeamOrder[] = [];
+  const airAssaults: AirAssaultOrder[] = [];
   const engineerOrders: EngineerOrder[] = [];
   const retreats: Retreat[] = [];
   const patrols: Patrol[] = [];
@@ -555,6 +568,12 @@ export function scheduleHqCommands(
         ? validateRetreat(c, units, retreats, currentTurn, ctx)
         : c.type === "ambushTeam"
         ? validateAmbushTeam(c, units, ambushTeams, ctx)
+        : c.type === "airAssault"
+        ? nowIsNight
+          ? "夜間フェイズには使えません"
+          : isDarkTurn(ctx.scenario, currentTurn)
+          ? "暗い時間には航空は使えません"
+          : airAssaultError(c.side, c.unitId, c.target, units, ctx, airAssaults)
         : c.type === "demolishBridge" || c.type === "repairBridge"
         ? validateBridge(c, units, bridgeStates, bridgeWorks, ctx)
         : c.type === "patrol"
@@ -594,6 +613,8 @@ export function scheduleHqCommands(
     }
     if (c.type === "ambushTeam") {
       ambushTeams.push({ side: c.side, unitId: c.unitId, target: { ...c.target } });
+    } else if (c.type === "airAssault") {
+      airAssaults.push({ side: c.side, unitId: c.unitId, target: { ...c.target } });
     } else if (c.type === "retreat") {
       retreats.push({ side: c.side, unitId: c.unitId });
     } else if (c.type === "demolishBridge" || c.type === "repairBridge") {
@@ -619,7 +640,7 @@ export function scheduleHqCommands(
       airMissions.push({ side: c.side, kind: c.type, target: { ...c.target }, turn: currentTurn + 1, ...escort });
     }
   }
-  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, ambushTeams, rejected };
+  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, ambushTeams, airAssaults, rejected };
 }
 
 /** 撤退できる脱出路(その陣営の、開いている脱出路で、地点から半径以内のもの) */

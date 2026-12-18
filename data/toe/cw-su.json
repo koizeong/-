@@ -706,6 +706,109 @@
       "trains": "motor",
       "nation": "su"
     },
+    "su80-dshb-bn": {
+      "name": "空中強襲大隊(独立空中強襲旅団・ソ連1980)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 700,
+      "amphibious": false,
+      "supply": {
+        "ammoCapacityT": 44.65,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "elements": [
+        {
+          "name": "大隊本部",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 30
+            },
+            {
+              "item": "su80-sa7",
+              "count": 3
+            },
+            {
+              "item": "sucw-truck",
+              "count": 4
+            }
+          ],
+          "group": "大隊本部"
+        },
+        {
+          "name": "空中強襲中隊",
+          "count": 3,
+          "personnel": 100,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 70
+            },
+            {
+              "item": "su80-rpk",
+              "count": 9
+            },
+            {
+              "item": "sucw-pk",
+              "count": 3
+            },
+            {
+              "item": "sucw-rpg7",
+              "count": 9
+            }
+          ],
+          "group": "中隊"
+        },
+        {
+          "name": "迫撃砲中隊(82mm)",
+          "count": 1,
+          "personnel": 50,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 35
+            },
+            {
+              "item": "sucw-mortar82",
+              "count": 6
+            }
+          ],
+          "group": "直轄"
+        },
+        {
+          "name": "対戦車小隊",
+          "count": 1,
+          "personnel": 40,
+          "equipment": [
+            {
+              "item": "su80-ak74",
+              "count": 25
+            },
+            {
+              "item": "su80-spigot",
+              "count": 4
+            },
+            {
+              "item": "su80-ags17",
+              "count": 6
+            }
+          ],
+          "group": "直轄"
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "specialties": [
+        "airmobile"
+      ],
+      "trains": "motor",
+      "nation": "su"
+    },
     "su80-atgm-bty": {
       "name": "対戦車誘導弾中隊(9P148・ソ連1980)",
       "branch": "antitank",

@@ -1134,6 +1134,23 @@ export function MapView({ game }: { game: Game }) {
         ring(c.target, info.ranges.interdictionRadiusM, "#e67e22", "補給線への攻撃(要請中・次ターン)");
         continue;
       }
+      if (c.type === "airAssault") {
+        // 運ぶ空中機動の部隊:部隊から降着地点への点線と、熱い降着地点の輪
+        const u = view.own.find((x) => x.id === c.unitId);
+        if (u) {
+          const a = S(u.pos);
+          const b = S(c.target);
+          g.strokeStyle = "#6a1b9a";
+          g.setLineDash([6, 3]);
+          g.beginPath();
+          g.moveTo(a.x, a.y);
+          g.lineTo(b.x, b.y);
+          g.stroke();
+          g.setLineDash([]);
+        }
+        ring(c.target, info.airAssault?.enemyNearM ?? 0, "#6a1b9a", "空中機動の降着地点(このターンの始め)");
+        continue;
+      }
       if (c.type === "ambushTeam") {
         // 出す伏撃班:部隊から地点への点線と、殺傷地帯の輪
         const u = view.own.find((x) => x.id === c.unitId);
@@ -1465,6 +1482,19 @@ export function MapView({ game }: { game: Game }) {
         g.setLineDash([6, 4]);
         g.beginPath();
         g.arc(p.x, p.y, info.ambushTeam.rangeM * cam.scale, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+      }
+    }
+    // 空中機動の降着地点を選んでいる間は、運べる範囲を示す
+    if (s.targeting?.kind === "airAssault" && info.airAssault) {
+      const src = view.own.find((x) => x.id === (s.targeting as { unitId: string }).unitId);
+      if (src) {
+        const p = S(src.pos);
+        g.strokeStyle = "#6a1b9a";
+        g.setLineDash([6, 4]);
+        g.beginPath();
+        g.arc(p.x, p.y, info.airAssault.rangeM * cam.scale, 0, Math.PI * 2);
         g.stroke();
         g.setLineDash([]);
       }
@@ -2184,6 +2214,13 @@ export function MapView({ game }: { game: Game }) {
         // 隠れられない地形・遠すぎる地点は受け付けず、選び直してもらう
         const src = view.own.find((u) => u.id === t.unitId);
         if (src && !ambushTeamPointError(info, src.pos, world)) game.addHq({ side: info.mySide, type: "ambushTeam", unitId: t.unitId, target: world });
+        else game.setTargeting(t);
+      }
+      else if (t.kind === "airAssault") {
+        // 遠すぎる地点は受け付けず、選び直してもらう(地形はサーバーが確かめる)
+        const src = view.own.find((u) => u.id === t.unitId);
+        const r = info.airAssault?.rangeM ?? 0;
+        if (src && Math.hypot(world.x - src.pos.x, world.y - src.pos.y) <= r) game.addHq({ side: info.mySide, type: "airAssault", unitId: t.unitId, target: world });
         else game.setTargeting(t);
       }
       else if (t.kind === "airRequest")

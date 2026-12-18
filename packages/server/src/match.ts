@@ -57,6 +57,7 @@ import {
   stateChecksum,
   stanceRequirementError,
   ambushTeamCapable,
+  airAssaultCapable,
   ambushCoverTerrains,
   ambushStanceId,
 } from "@brigade/sim-core";
@@ -447,6 +448,12 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
           },
         }
       : {}),
+    ...(() => {
+      const ids = rules.airAssault
+        ? [...def.units, ...def.rules.reinforcements, ...def.rules.airborne].filter((u) => u.side === side && airAssaultCapable(u.toe, ctx)).map((u) => u.id)
+        : [];
+      return rules.airAssault && ids.length ? { airAssault: { rangeM: rules.airAssault.rangeM, enemyNearM: rules.airAssault.enemyNearM, units: ids } } : {};
+    })(),
     artilleryRanges,
     ...(Object.keys(antiAirRanges).length ? { antiAirRanges } : {}),
     ...(rules.supply.shells ? { shellsSeparate: true, shells } : {}),

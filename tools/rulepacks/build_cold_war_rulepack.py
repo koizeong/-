@@ -26,7 +26,7 @@ rp["notes"] = (
     "誘導弾の当たり(combat.guided)と暗視・熱線映像の照準器(detection.sights)を足した。砲の安定装置は装備品の stabilized で効く。"
     "根拠と残りの裏取りは docs/research/cold-war.md。数値はすべて仮置き"
 )
-rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター。空中機動・作戦はこれから)。数値はすべて仮置きです"
+rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター・空中機動。作戦はこれから)。数値はすべて仮置きです"
 
 # ---------------------------------------------------------------- 誘導弾(docs/research/cold-war.md の 2.1・3.1)
 # 手動指令(MCLOS。AT-3 サガー):射手が飛ぶ間ずっと操縦桿で誘導する。当たりは練度で大きく変わる
@@ -77,6 +77,22 @@ rp["airOps"]["roles"]["attackHelicopter"] = {
 }
 # 地形に隠れて低く飛ぶヘリコプターは、戦闘機に見つけにくく撃ちにくい(落ちる機 0.3倍。仮置き)
 rp["airOps"]["flight"]["altitudeAirCombatTaken"] = {"low": 0.3}
+
+# 空中機動(CW3c。docs/research/cold-war.md の9。すべて仮置き。TODO(要裏取り):FM 90-4 Air Assault Operations、FM 1-113)
+# 特技 airmobile の部隊を、司令部コマンド airAssault でこのターンの始めに降着地点へ運ぶ(運び込むだけ)
+rp["specialties"]["airmobile"] = {"name": "空中機動"}
+rp["airAssault"] = {
+    "rangeM": 50000,  # 地図の上の空輸の距離(UH-1H・Mi-8 の行動半径より短い。仮置き)
+    "pickupClearM": 1000,  # 飛び立つ地点の近くに敵がいれば、熱い降着地点と同じだけ失う
+    "flakLossScale": 0.02,  # シルカの中隊のそばの降着地点で約8%
+    "flakSaturation": 5,
+    "maxLoss": 0.4,
+    "enemyNearM": 1500,
+    "enemyNearLoss": 0.05,
+    "hotSuppression": 0.3,
+    "suppression": 0.15,
+    "moraleLoss": 0.03,
+}
 
 out = ROOT / "data/rulepacks/cold-war.json"
 out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
