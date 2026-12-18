@@ -949,6 +949,51 @@
         "modifiers": []
       },
       "nation": "us"
+    },
+    "us80-ah1s": {
+      "name": "攻撃ヘリコプター AH-1S コブラ(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attackHelicopter",
+        "speedMpm": 3833,
+        "radiusM": 120000,
+        "visionM": 4000,
+        "altitude": "low"
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.0,
+          "weapons": [
+            {
+              "weapon": "us80-ah1-tow",
+              "count": 1
+            },
+            {
+              "weapon": "us80-ah1-rockets",
+              "count": 1
+            },
+            {
+              "weapon": "us80-ah1-m197",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TOW を積んだ改良型コブラ。地形に隠れて浮かび、誘導弾を撃つ。巡航・行動半径・耐久は仮置き"
     }
   }
 }

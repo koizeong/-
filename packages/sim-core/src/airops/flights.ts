@@ -378,7 +378,7 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
       f.pos = moveToward(f.pos, prey ? prey.pos : f.station, step);
       if (t >= f.offStationSec || (f.combatSec ?? 0) >= r.combatMinutes * 60) f.phase = "outbound";
     } else if (f.phase === "station") {
-      const strikeDone = f.strikeFromSec !== undefined && t - f.strikeFromSec >= r.strikeMinutes * 60;
+      const strikeDone = f.strikeFromSec !== undefined && t - f.strikeFromSec >= strikeMinutesOf(f, ctx) * 60;
       if (t >= f.offStationSec || f.aborted || strikeDone || f.dropped) f.phase = "outbound";
     } else {
       f.pos = moveToward(f.pos, f.entry, step);
@@ -417,7 +417,9 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     for (const e of enemy) {
       const eToe = ctx.toes.toes[e.toe]!;
       const vs = FIGHTER_WORK.includes(e.mission) ? 1 : (r.vsBomberMultiplier ?? 1);
-      const lost = (((power * weight(e)) / Math.max(1e-9, totalWeight)) * vs * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(eToe);
+      // 低く飛ぶ機(ヘリコプター)は戦闘機に撃ちにくい(flight.altitudeAirCombatTaken。CW3b)
+      const low = r.altitudeAirCombatTaken?.[eToe.air?.altitude ?? "medium"] ?? 1;
+      const lost = (((power * weight(e)) / Math.max(1e-9, totalWeight)) * vs * low * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(eToe);
       losses.set(e.id, (losses.get(e.id) ?? 0) + lost);
       credit(e.id, f.id, lost);
       // 襲われた側も撃ち返す(攻撃機の旋回機銃・戦闘機どうし)
@@ -486,7 +488,7 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
       f.strikeFromSec = t;
       out.events.push({ side: f.side, type: "airAttack", flight: f.id, mission: f.mission, at: { ...f.station }, aircraft: f.aircraft });
     }
-    if (t - f.strikeFromSec >= r.strikeMinutes * 60) continue;
+    if (t - f.strikeFromSec >= strikeMinutesOf(f, ctx) * 60) continue;
     // 対空砲:攻撃している間、まわりの敵の対空の力に撃たれる
     // 武器ごとの届く半径の内の分だけ(ルールパックの antiAir。なければ flakRadiusM の内の全部)
     const alt = toe.air?.altitude ?? "medium";
@@ -563,6 +565,13 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
 }
 
 /** 攻撃の1小ステップの損害(機数 × 1機の武器の威力。範囲 strikeRadiusM に帯がかかった部隊) */
+/** 編隊が攻撃にかける分(機種の役割の strikeMinutes、なければ flight.strikeMinutes) */
+function strikeMinutesOf(f: Flight, ctx: SimContext): number {
+  const a = ctx.rules.airOps!;
+  const role = ctx.toes.toes[f.toe]?.air?.role;
+  return (role ? a.roles[role]?.strikeMinutes : undefined) ?? a.flight.strikeMinutes;
+}
+
 function flightStrike(f: Flight, toe: Toe, units: readonly Unit[], ctx: SimContext, rng: Rng, force: AirForce, minutes: number): FireResult[] {
   const r = ctx.rules.airOps!.flight;
   const c = ctx.rules.combat;

@@ -2130,6 +2130,17 @@
         "missions": [
           "airlift"
         ]
+      },
+      "attackHelicopter": {
+        "maxSortiesPerDay": 3,
+        "turnaroundMinutes": 30,
+        "flightSize": 4,
+        "stationMinutes": 40,
+        "strikeMinutes": 15,
+        "missions": [
+          "support",
+          "armedRecon"
+        ]
       }
     },
     "requests": {
@@ -2197,7 +2208,10 @@
       "sightM": 15000,
       "visionM": 6000,
       "airliftPayloadT": 2,
-      "warningMinutes": 15
+      "warningMinutes": 15,
+      "altitudeAirCombatTaken": {
+        "low": 0.3
+      }
     }
   },
   "airGroups": {
@@ -3115,5 +3129,5 @@
       "suppressionMultiplier": 0.03
     }
   },
-  "tuning": "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯。ヘリコプター・空中機動・作戦はこれから)。数値はすべて仮置きです"
+  "tuning": "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター。空中機動・作戦はこれから)。数値はすべて仮置きです"
 }

@@ -37,6 +37,7 @@ const ROLE: Record<string, string> = {
   bomber: "爆撃機",
   recon: "偵察機",
   transport: "輸送機",
+  attackHelicopter: "攻撃ヘリコプター",
 };
 
 export function AirOpsPanel({ game }: { game: Game }) {

@@ -588,6 +588,59 @@
       "antiAir": 1.5,
       "antiAirRadiusM": 20000,
       "antiAirAltitude": "high"
+    },
+    "us80-ah1-tow": {
+      "name": "TOW 8発(AH-1S、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 3750,
+          "power": 4.0,
+          "penetrationMm": 430
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.35,
+      "antiAir": 0.0,
+      "heat": true
+    },
+    "us80-ah1-rockets": {
+      "name": "2.75インチ ロケット(AH-1S、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 3.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.8,
+        "armored": 0.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.9,
+      "antiAir": 0.0
+    },
+    "us80-ah1-m197": {
+      "name": "20mm 機関砲 M197(AH-1S、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 1500,
+          "power": 1.2
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.1
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.0
     }
   },
   "equipment": {

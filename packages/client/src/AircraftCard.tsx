@@ -11,11 +11,25 @@ export const AIR_ROLE_NAMES: Record<string, string> = {
   scout: "索敵機",
   recon: "偵察機",
   transport: "輸送機",
+  attackHelicopter: "攻撃ヘリコプター",
 };
 export const AIR_ROLE_ORDER = Object.keys(AIR_ROLE_NAMES);
 
 /** 上から見た機の影絵(役割の目安:戦闘機は小さく、爆撃機・攻撃機は翼が長く、多発機はエンジンを描く)。機種ごとの正しい形ではない */
 export function AircraftSilhouette({ role, size = 96 }: { role: string; size?: number }) {
+  if (role === "attackHelicopter")
+    return (
+      <svg className="aircraft-silhouette" viewBox="0 0 100 100" width={size} height={size} aria-label={`${AIR_ROLE_NAMES[role] ?? role}の影絵`}>
+        <ellipse cx={50} cy={42} rx={6} ry={20} fill="#4a3f2e" />
+        <rect x={48.5} y={58} width={3} height={30} fill="#4a3f2e" />
+        <rect x={42} y={84} width={16} height={3} fill="#5b513f" />
+        <rect x={36} y={42} width={28} height={4} rx={1} fill="#5b513f" />
+        <g stroke="#2f281d" strokeWidth={2} opacity={0.7}>
+          <line x1={10} y1={14} x2={90} y2={70} />
+          <line x1={90} y1={14} x2={10} y2={70} />
+        </g>
+      </svg>
+    );
   const heavy = role === "bomber" || role === "transport";
   const span = heavy ? 88 : role === "fighter" ? 64 : 74;
   const len = heavy ? 64 : role === "fighter" ? 50 : 58;

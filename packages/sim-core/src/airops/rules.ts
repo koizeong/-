@@ -5,8 +5,8 @@ import { z } from "zod";
  * 数値はすべてデータに置く(仮置きは TODO(要裏取り))
  */
 
-/** 機種の役割(編制表の air.role)。strike・scout は海の盤上の航空隊のもの */
-export const AIR_ROLES = ["fighter", "fighterBomber", "diveBomber", "attack", "bomber", "recon", "transport", "strike", "scout"] as const;
+/** 機種の役割(編制表の air.role)。strike・scout は海の盤上の航空隊のもの。attackHelicopter は冷戦の攻撃ヘリコプター(CW3b) */
+export const AIR_ROLES = ["fighter", "fighterBomber", "diveBomber", "attack", "bomber", "recon", "transport", "strike", "scout", "attackHelicopter"] as const;
 export type AirRole = (typeof AIR_ROLES)[number];
 
 /**
@@ -44,6 +44,8 @@ export const AirOpsRulesSchema = z.object({
       flightSize: z.number().int().min(1),
       stationMinutes: z.number().positive(),
       missions: z.array(z.enum(AIR_MISSIONS)).min(1),
+      /** 攻撃にかける分(省略は flight.strikeMinutes)。攻撃ヘリコプターは地形に隠れて浮かび、誘導弾を1発ずつ撃つので長い(CW3b) */
+      strikeMinutes: z.number().positive().optional(),
     }),
   ),
   /**
@@ -78,6 +80,11 @@ export const AirOpsRulesSchema = z.object({
       visionM: z.number().positive(),
       airliftPayloadT: z.number().min(0).default(2),
       warningMinutes: z.number().min(0).default(15),
+      /**
+       * 空戦で落ちる機の倍率を、落とされる機の飛ぶ高さ(編制表の air.altitude。省略は medium)ごとに(CW3b。書かない高さは1)。
+       * 地形に隠れて低く飛ぶヘリコプターは、戦闘機に見つけにくく撃ちにくい
+       */
+      altitudeAirCombatTaken: z.object({ low: z.number().min(0).optional(), medium: z.number().min(0).optional(), high: z.number().min(0).optional() }).optional(),
     })
     .default({ interceptRadiusM: 8000, airCombatScale: 0.05, strikeMinutes: 5, strikeRadiusM: 600, flakRadiusM: 2500, flakScale: 0.01, abortChance: 0.15, combatMinutes: 5, sightM: 15000, visionM: 6000, airliftPayloadT: 2, warningMinutes: 15 }),
   /**

@@ -812,6 +812,59 @@
       "antiAir": 1.5,
       "antiAirRadiusM": 20000,
       "antiAirAltitude": "high"
+    },
+    "su80-mi24-swatter": {
+      "name": "9M17P ファランガ 4発(Mi-24D、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 3500,
+          "power": 2.5,
+          "penetrationMm": 500
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.2,
+        "armored": 1.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.35,
+      "antiAir": 0.0,
+      "heat": true
+    },
+    "su80-mi24-s5": {
+      "name": "57mm S-5 ロケット(Mi-24D、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 5.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.8,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0
+    },
+    "su80-mi24-yakb": {
+      "name": "12.7mm ヤーク B(Mi-24D、1機分)",
+      "bands": [
+        {
+          "maxRangeM": 1500,
+          "power": 1.2
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.0
     }
   },
   "equipment": {

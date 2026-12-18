@@ -1170,6 +1170,51 @@
         "modifiers": []
       },
       "nation": "su"
+    },
+    "su80-mi24d": {
+      "name": "攻撃ヘリコプター Mi-24D ハインド(1機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attackHelicopter",
+        "speedMpm": 4500,
+        "radiusM": 160000,
+        "visionM": 4000,
+        "altitude": "low"
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "su80-mi24-swatter",
+              "count": 1
+            },
+            {
+              "weapon": "su80-mi24-s5",
+              "count": 1
+            },
+            {
+              "weapon": "su80-mi24-yakb",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "装甲した胴と兵室を持つ大きな攻撃ヘリコプター。ロケットで地上を叩き、スワッターで戦車を撃つ。巡航・行動半径・耐久は仮置き"
     }
   }
 }

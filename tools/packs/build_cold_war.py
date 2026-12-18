@@ -98,6 +98,32 @@ def sam(P, wid, name, antiair, radius_m, alt):
     }
 
 
+def air_weapon(P, wid, name, power, soft, armored, max_m=500, pen=None, heat=False, suppression=1.0):
+    """航空機の武器(1機分。航空司令部の攻撃は距離0の威力 × 効き目で数える。汎用の air-generic の物差し:戦闘爆撃機の爆弾 8・ロケット 6・機銃 1.5)"""
+    band = {"maxRangeM": max_m, "power": power}
+    if pen:
+        band["penetrationMm"] = pen
+    P.W[wid] = {"name": name, "bands": [band], "effectiveness": {"soft": soft, "armored": armored}, "indirect": False, "ammoPerMin": 0, "suppression": suppression, "antiAir": 0.0}
+    if heat:
+        P.W[wid]["heat"] = True
+
+
+def helicopter(P, tid, name, role, weapons, speed_kmh, radius_km, hp, nation, desc):
+    """ヘリコプターの飛行隊の編制表(1機分。航空司令部の飛行隊の toe。CW3b)。地形に隠れて低く飛ぶ(air.altitude low)"""
+    P.T[tid] = {
+        "name": name,
+        "branch": "air_group",
+        "armorRatio": 0,
+        "frontageM": 0,
+        "supply": {"ammoCapacityT": 1, "fuelCapacityT": 0, "fuelPerKmT": 0},
+        "air": {"role": role, "speedMpm": round(speed_kmh * 1000 / 60), "radiusM": radius_km * 1000, "visionM": 4000, "altitude": "low"},
+        "elements": [{"name": "機", "count": 1, "hitPoints": hp, "weapons": [{"weapon": w, "count": n} for w, n in weapons]}],
+        "symbol": {"echelon": "company", "modifiers": []},
+        "nation": nation,
+        "notes": desc,
+    }
+
+
 el = c.Pack.el
 
 # =====================================================================================================================
@@ -274,6 +300,14 @@ U.support("us80-acr-sqn", recon="motor")
 for t in ["us62-mech-bn", "us80-mech-bn", "us62-tank-bn-m48a2", "us62-tank-bn-m60", "us80-tank-bn-m60a1", "us80-tank-bn-m60a3", "us80-tank-bn-m1", "us80-acr-sqn"]:
     U.support(t, trains="motor")
 
+# ---- 攻撃ヘリコプター(CW3b。docs/research/cold-war.md の8)。1962年の在欧米軍には攻撃ヘリコプターはない(AH-1G は 1967年〜)。
+# AH-1S(改良型コブラ。1977年〜):TOW 8発・2.75インチ ロケット・20mm M197(中:Wikipedia『Bell AH-1 Cobra』)。巡航 約230km/h(TODO(要裏取り))、
+# 行動半径は 120km の仮置き。1機分の威力は汎用の物差し(戦闘爆撃機の爆弾 8・ロケット 6)に合わせた仮置き:TOW 8発で 4(装甲に効く)
+air_weapon(U, "us80-ah1-tow", "TOW 8発(AH-1S、1機分)", 4.0, 0.2, 1.2, max_m=3750, pen=430, heat=True, suppression=0.35)
+air_weapon(U, "us80-ah1-rockets", "2.75インチ ロケット(AH-1S、1機分)", 3.0, 0.8, 0.2, suppression=0.9)
+air_weapon(U, "us80-ah1-m197", "20mm 機関砲 M197(AH-1S、1機分)", 1.2, 1.0, 0.1, max_m=1500, suppression=0.8)
+helicopter(U, "us80-ah1s", "攻撃ヘリコプター AH-1S コブラ(1機)", "attackHelicopter", [("us80-ah1-tow", 1), ("us80-ah1-rockets", 1), ("us80-ah1-m197", 1)], 230, 120, 2.0, "us",
+           "TOW を積んだ改良型コブラ。地形に隠れて浮かび、誘導弾を撃つ。巡航・行動半径・耐久は仮置き")
 # 図鑑の国(ID の頭に年が入るので、編制表の nation で書く)
 for t in U.T.values():
     t["nation"] = "us"
@@ -478,8 +512,18 @@ for tid, name, launcher in [("su80-sam-regt-sa6", "高射誘導弾連隊(SA-6・
         el("誘導弾中隊", 5, 60, [("su80-ak74", 40), (launcher, 4), ("sucw-truck", 6)], "中隊"),
     ], echelon="regiment")
 for t in list(S.T):
-    if "art" not in t and "aa-" not in t and "sam-" not in t:
+    if "art" not in t and "aa-" not in t and "sam-" not in t and "mi24" not in t:
         S.support(t, trains="motor")
+
+# ---- 攻撃ヘリコプター(CW3b)。1962年のソ連軍には攻撃ヘリコプターはない(Mi-24 は 1972年〜)。
+# Mi-24D(1973年〜):9M17P ファランガ(AT-2 スワッター)4発・57mm S-5 ロケット(UB-32 4基)・12.7mm ヤーク B(中:Wikipedia『Mil Mi-24』)。
+# 兵8人を乗せられる。巡航 約270km/h(中:調査メモの2.5)、行動半径 160km は仮置き。スワッターの貫通 約500mm は TODO(要裏取り)。
+# 機体に装甲があるので耐久はコブラより多い 3.0(仮置き)
+air_weapon(S, "su80-mi24-swatter", "9M17P ファランガ 4発(Mi-24D、1機分)", 2.5, 0.2, 1.2, max_m=3500, pen=500, heat=True, suppression=0.35)
+air_weapon(S, "su80-mi24-s5", "57mm S-5 ロケット(Mi-24D、1機分)", 5.0, 0.8, 0.15, suppression=1.0)
+air_weapon(S, "su80-mi24-yakb", "12.7mm ヤーク B(Mi-24D、1機分)", 1.2, 1.0, 0.05, max_m=1500, suppression=0.8)
+helicopter(S, "su80-mi24d", "攻撃ヘリコプター Mi-24D ハインド(1機)", "attackHelicopter", [("su80-mi24-swatter", 1), ("su80-mi24-s5", 1), ("su80-mi24-yakb", 1)], 270, 160, 3.0, "su",
+           "装甲した胴と兵室を持つ大きな攻撃ヘリコプター。ロケットで地上を叩き、スワッターで戦車を撃つ。巡航・行動半径・耐久は仮置き")
 
 for t in S.T.values():
     t["nation"] = "su"

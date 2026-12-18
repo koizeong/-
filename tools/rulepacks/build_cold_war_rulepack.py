@@ -26,7 +26,7 @@ rp["notes"] = (
     "誘導弾の当たり(combat.guided)と暗視・熱線映像の照準器(detection.sights)を足した。砲の安定装置は装備品の stabilized で効く。"
     "根拠と残りの裏取りは docs/research/cold-war.md。数値はすべて仮置き"
 )
-rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯。ヘリコプター・空中機動・作戦はこれから)。数値はすべて仮置きです"
+rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター。空中機動・作戦はこれから)。数値はすべて仮置きです"
 
 # ---------------------------------------------------------------- 誘導弾(docs/research/cold-war.md の 2.1・3.1)
 # 手動指令(MCLOS。AT-3 サガー):射手が飛ぶ間ずっと操縦桿で誘導する。当たりは練度で大きく変わる
@@ -63,6 +63,20 @@ rp["antiAir"]["altitude"] = {
     "low": {"high": 0.2},
     "high": {"low": 0.3},
 }
+
+# ---------------------------------------------------------------- 攻撃ヘリコプター(CW3b。docs/research/cold-war.md の3.5・8)
+# 基地(前進の給油・弾薬の点)は前線から 20〜50km。片道が短いので1日に何度も出られ、積み直しも短い。
+# 地形に隠れて浮かび、誘導弾を1発ずつ撃つので攻撃にかける分が長い(戦闘爆撃機の5分に対して15分)。どれも仮置き TODO(要裏取り):FM 1-112(攻撃ヘリコプターの運用)
+rp["airOps"]["roles"]["attackHelicopter"] = {
+    "maxSortiesPerDay": 3,
+    "turnaroundMinutes": 30,
+    "flightSize": 4,
+    "stationMinutes": 40,
+    "strikeMinutes": 15,
+    "missions": ["support", "armedRecon"],
+}
+# 地形に隠れて低く飛ぶヘリコプターは、戦闘機に見つけにくく撃ちにくい(落ちる機 0.3倍。仮置き)
+rp["airOps"]["flight"]["altitudeAirCombatTaken"] = {"low": 0.3}
 
 out = ROOT / "data/rulepacks/cold-war.json"
 out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
