@@ -1,7 +1,8 @@
 import { gameVersion } from "./version.js";
 import { aiConfigFor, decide, type AiConfig } from "@brigade/ai";
 import { DebriefTracker } from "./debrief.js";
-import type { AttachmentInfo, CustomStart, DevelopmentInfo, GameRecord, TaskOrg, ModifiersByUnit, MovePreview, ScenarioDetail, ScenarioInfo, ScenarioSummary, TurnOutcome, UnitSymbols } from "@brigade/protocol";
+import { withAirPrelude } from "./air-prelude.js";
+import type { AirPreludeOutcome, AirPreludeStart, AttachmentInfo, CustomStart, DevelopmentInfo, GameRecord, TaskOrg, ModifiersByUnit, MovePreview, ScenarioDetail, ScenarioInfo, ScenarioSummary, TurnOutcome, UnitSymbols } from "@brigade/protocol";
 import {
   aircraftOf,
   fireObservationRules,
@@ -127,6 +128,7 @@ export class Match {
       ...(this.how.taskOrg ? { taskOrg: structuredClone(this.how.taskOrg) } : {}),
       ...(this.how.aiLevel && this.how.aiLevel !== "normal" ? { aiLevel: this.how.aiLevel } : {}),
       ...(this.how.comms ? { comms: true } : {}),
+      ...(this.how.airPrelude ? { airPrelude: structuredClone(this.how.airPrelude) } : {}),
     };
   }
 
@@ -461,6 +463,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
     ...(rules.combat.observation && rules.combat.observedFireDelayMinutes !== undefined ? { fireSameTurn: true } : {}),
     ...(rules.combat.observation ? { fireObservation: fireObservationRules(side, ctx)! } : {}),
     ...(activeComms(ctx) ? { comms: { trial: activeComms(ctx)!.optIn } } : {}),
+    ...(def.airPreludeOutcome ? { airPrelude: preludeForLand(def) } : {}),
     directRanges,
     shakenBelow: rules.morale.shakenBelow,
     bridges: findBridges(ctx).map((b) => ({
@@ -514,18 +517,28 @@ export interface StartOptions {
   aiLevel?: string;
   /** 連絡の決まり(試し)を入れる:ルールパックの試しの comms(optIn)を効かせる(docs/research/command-comms.md) */
   comms?: boolean;
+  /** 前段の航空戦(BVR4):AI 同士で解く種か、遊んだ前段の記録(air-prelude.ts) */
+  airPrelude?: AirPreludeStart;
 }
 
 /** 記録から始め方を取り出す */
-export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAuto?: string; taskOrg?: TaskOrg; aiLevel?: string; comms?: boolean }): StartOptions {
-  return { ...(r.preset ? { preset: r.preset } : {}), ...(r.custom ? { custom: r.custom } : {}), ...(r.aiAuto ? { aiAuto: r.aiAuto } : {}), ...(r.taskOrg ? { taskOrg: r.taskOrg } : {}), ...(r.aiLevel && r.aiLevel !== "normal" ? { aiLevel: r.aiLevel } : {}), ...(r.comms ? { comms: true } : {}) };
+export function startOptionsOf(r: { preset?: string; custom?: CustomStart; aiAuto?: string; taskOrg?: TaskOrg; aiLevel?: string; comms?: boolean; airPrelude?: AirPreludeStart }): StartOptions {
+  return { ...(r.preset ? { preset: r.preset } : {}), ...(r.custom ? { custom: r.custom } : {}), ...(r.aiAuto ? { aiAuto: r.aiAuto } : {}), ...(r.taskOrg ? { taskOrg: r.taskOrg } : {}), ...(r.aiLevel && r.aiLevel !== "normal" ? { aiLevel: r.aiLevel } : {}), ...(r.comms ? { comms: true } : {}), ...(r.airPrelude ? { airPrelude: r.airPrelude } : {}) };
 }
 
 /**
  * 戦闘を始めるシナリオ。装備編成があれば、持ち込みと差し替えを入れて読み込み直す(サーバーが検証する。上限・兵科・参照)
  */
-export function startScenario(original: LoadedScenario, packs: PackSet, side: string, how: StartOptions = {}): ParseResult<LoadedScenario> {
-  const r = composeScenario(original, packs, side, how);
+export function startScenario(
+  original: LoadedScenario,
+  packs: PackSet,
+  side: string,
+  how: StartOptions = {},
+  find?: (id: string) => LoadedScenario | undefined,
+): ParseResult<LoadedScenario> {
+  let r = composeScenario(original, packs, side, how);
+  // 前段の航空戦:解いた結果で航空司令部の機数を変えて読み込み直す
+  if (r.ok && how.airPrelude) r = find ? withAirPrelude(r.value, packs, how.airPrelude, find) : { ok: false, errors: ["前段の航空戦を解けません"] };
   if (!r.ok || !how.comms) return r;
   // 連絡の決まり(試し):シナリオの rules.comms を立てて読み込み直す(ルールパックの試しの comms が効く)
   const { def } = r.value;
@@ -564,8 +577,20 @@ function composeScenario(original: LoadedScenario, packs: PackSet, side: string,
   return r.ok ? { ok: true, value: r.value.scenario } : r;
 }
 
+/** 前段の航空戦の結果を、この作戦の陣営に読み替える(航空戦の陣営 → この作戦の陣営) */
+function preludeForLand(def: LoadedScenario["def"]): AirPreludeOutcome {
+  const o = def.airPreludeOutcome!;
+  const back = new Map(Object.entries(def.airPrelude?.sides ?? {}).map(([land, air]) => [air, land]));
+  return {
+    mode: o.mode,
+    winner: o.winner === null ? null : (back.get(o.winner) ?? o.winner),
+    level: o.level,
+    sides: Object.fromEntries(Object.entries(o.sides).map(([air, v]) => [back.get(air) ?? air, v])),
+  };
+}
+
 /** 開始画面に出すシナリオの概要 */
-export function scenarioSummary(scenario: LoadedScenario): ScenarioSummary {
+export function scenarioSummary(scenario: LoadedScenario, preludeName?: string): ScenarioSummary {
   const { def, ctx } = scenario;
   let nights = 0;
   for (let t = 1; t <= ctx.scenario.maxTurns; t++) if (isNightTurn(ctx.scenario, t)) nights++;
@@ -593,6 +618,7 @@ export function scenarioSummary(scenario: LoadedScenario): ScenarioSummary {
     presets: Object.entries(def.presets).map(([id, p]) => ({ id, name: p.name, ...(p.description ? { description: p.description } : {}) })),
     ...(ctx.rules.tuning ? { tuning: ctx.rules.tuning } : {}),
     ...(ctx.rules.comms?.optIn && ctx.scenario.comms !== false ? { commsTrial: true } : {}),
+    ...(def.airPrelude && preludeName ? { airPrelude: { scenario: def.airPrelude.scenario, name: preludeName, sides: def.airPrelude.sides } } : {}),
   };
 }
 

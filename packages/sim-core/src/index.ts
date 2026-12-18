@@ -1,4 +1,5 @@
 export * from "./rng.js";
+export * from "./air-prelude.js";
 export * from "./geometry.js";
 export * from "./rulepack.js";
 export * from "./attrition.js";

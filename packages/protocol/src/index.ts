@@ -211,6 +211,8 @@ export interface ScenarioInfo {
   fireSameTurn?: boolean;
   /** 連絡の決まりが効いている(ルールパックの comms。試しなら trial) */
   comms?: { trial: boolean };
+  /** 前段の航空戦の結果(BVR4):解き方・勝者・陣営(この作戦の陣営)ごとの戦闘機・攻撃機の生き残りと飛行場の残りの割合 */
+  airPrelude?: AirPreludeOutcome;
   /** 砲撃の観測の見込みに使う決まり(弾着観測のある時代だけ。sim-core の previewFireObservation に渡す) */
   fireObservation?: FireObservationRules;
   /** 自陣営の部隊の直接射撃の射程(m)。部隊ID → 射程(表示用) */
@@ -233,6 +235,19 @@ export interface ScenarioInfo {
   /** 死守の重みの効き方(表示用) */
   lastStand: { gaugePerOrder: number; moraleRecoveryPenaltyPerPoint: number; moraleRecoveryFloor: number; decayPerTurn: number };
 }
+
+/** 前段の航空戦の結果(BVR4) */
+export interface AirPreludeOutcome {
+  mode: "auto" | "played";
+  /** 航空戦の勝者(この作戦の陣営に読み替えたもの。引き分けは null) */
+  winner: string | null;
+  level: "decisive" | "limited" | "draw";
+  /** この作戦の陣営ごとの割合 */
+  sides: Record<string, { fighters: number; strike: number; bases: number }>;
+}
+
+/** 前段の航空戦の始め方(BVR4。docs/research/bvr.md の4.3):AI 同士で解く(種)か、遊んだ前段の記録 */
+export type AirPreludeStart = { mode: "auto"; seed: number } | { mode: "played"; record: GameRecord };
 
 /**
  * 戦闘の記録(セーブデータ)。sim-core は決定論なので、シナリオ・陣営・シードと毎ターンの人間の命令があれば、
@@ -259,6 +274,8 @@ export interface GameRecord {
   aiLevel?: string;
   /** 連絡の決まり(試し)を入れた */
   comms?: boolean;
+  /** 前段の航空戦(BVR4):AI 同士で解いた種か、遊んだ前段の記録。陸の作戦の航空司令部の機数がこれで決まる */
+  airPrelude?: AirPreludeStart;
   /**
    * 解決したターンごとの状態のチェックサム(turns と同じ並び。sim-core の stateChecksum)。
    * 続きからで作り直した状態と照らし合わせ、食い違いを知らせる。古い記録にはない
@@ -360,6 +377,8 @@ export interface ScenarioSummary {
   tuning?: string;
   /** 連絡の決まりを試しに入れられる(ルールパックの comms が optIn。開始の選択 comms) */
   commsTrial?: boolean;
+  /** 前段の航空戦(BVR4):この作戦の前に戦える航空戦だけの作戦の ID と名前 */
+  airPrelude?: { scenario: string; name: string; sides: Record<string, string> };
 }
 
 /**
@@ -552,7 +571,7 @@ export interface DevelopmentInfo {
 }
 
 export type ClientMessage =
-  | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg; aiLevel?: "easy" | "normal" | "hard"; comms?: boolean }
+  | { type: "join"; scenarioId?: string; side?: string; seed?: number; resume?: GameRecord; custom?: CustomStart; aiAuto?: string; preset?: string; taskOrg?: TaskOrg; aiLevel?: "easy" | "normal" | "hard"; comms?: boolean; airPrelude?: AirPreludeStart }
   /** オンライン対戦:部屋を作る(陣営を選ぶ)・合言葉で入る(空いている陣営に座る)・鍵で戻る */
   /** players:部屋の人数(2〜4。揃ったら始まる)。commands:受け持つ指揮区分(省略は陣営の空いている指揮区分すべて) */
   /** program:画面のプログラムの版のチェックサム(ビルドで埋めた値。開発用の起動では送らない)。ゲームサーバーと違えば部屋に入れない */
@@ -713,7 +732,7 @@ export const AiLevelSchema = z.enum(["easy", "normal", "hard"]);
 
 export const GameVersionSchema = z.object({ version: z.string().max(32), program: z.string().max(32), data: z.string().max(32), mods: z.string().max(32).optional() });
 
-export const GameRecordSchema = z.object({
+const GameRecordBaseSchema = z.object({
   version: z.literal(1),
   scenarioId: z.string().max(200),
   side: z.string().max(64),
@@ -730,6 +749,14 @@ export const GameRecordSchema = z.object({
   build: GameVersionSchema.optional(),
 });
 
+/** 前段の航空戦の始め方(遊んだ前段の記録は、それ自身に前段を持たない) */
+export const AirPreludeStartSchema = z.union([
+  z.object({ mode: z.literal("auto"), seed: z.number().int() }),
+  z.object({ mode: z.literal("played"), record: GameRecordBaseSchema }),
+]);
+
+export const GameRecordSchema = GameRecordBaseSchema.extend({ airPrelude: AirPreludeStartSchema.optional() });
+
 export const ClientMessageSchema = z.union([
   z.object({
     type: z.literal("join"),
@@ -743,6 +770,7 @@ export const ClientMessageSchema = z.union([
     taskOrg: TaskOrgSchema.optional(),
     aiLevel: AiLevelSchema.optional(),
     comms: z.boolean().optional(),
+    airPrelude: AirPreludeStartSchema.optional(),
   }),
   z.object({
     type: z.literal("createRoom"),

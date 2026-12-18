@@ -264,6 +264,20 @@ export function TopBar({ game }: { game: Game }) {
           連絡(試し)
         </span>
       )}
+      {info.airPrelude && (
+        <span
+          data-testid="air-prelude-badge"
+          title={`前段の航空戦(${info.airPrelude.mode === "auto" ? "AI 同士で解いた" : "遊んだ"})の結果。飛行隊の機数に掛けた割合:\n${info.sides
+            .map((x) => {
+              const a = info.airPrelude!.sides[x.id];
+              return a ? `${x.name}:戦闘機 ${Math.round(a.fighters * 100)}%・攻撃機 ${Math.round(a.strike * 100)}%・飛行場 ${Math.round(a.bases * 100)}%` : "";
+            })
+            .filter(Boolean)
+            .join("\n")}`}
+        >
+          前段の航空戦:{info.airPrelude.winner ? `${info.sides.find((x) => x.id === info.airPrelude!.winner)?.name ?? info.airPrelude.winner}の${info.airPrelude.level === "decisive" ? "決定的勝利" : "限定的勝利"}` : "引き分け"}
+        </span>
+      )}
       {(view.ground.mud >= 0.05 || view.ground.snow >= 0.05) && (
         <span title="地面の状態(雨でぬかるみ、雪で積雪がたまり、晴れると少しずつ戻る)。道路以外の移動、とくに車両が遅くなる。道路の行軍はあまり落ちない">
           地面:{[view.ground.mud >= 0.05 ? `ぬかるみ ${Math.round(view.ground.mud * 100)}%` : "", view.ground.snow >= 0.05 ? `積雪 ${Math.round(view.ground.snow * 100)}%` : ""].filter(Boolean).join("・")}

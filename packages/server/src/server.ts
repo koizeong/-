@@ -101,7 +101,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
     // 開始画面のシナリオ一覧(両陣営に公開の情報だけ)
     if (req.method === "GET" && new URL(req.url ?? "/", "http://localhost").pathname === "/api/scenarios") {
       res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify([...opts.scenarios.values()].map((sc) => ({ ...scenarioSummary(sc), ...(opts.scenarioPack?.get(sc.def.id) ? { pack: opts.scenarioPack.get(sc.def.id) } : {}) }))));
+      res.end(JSON.stringify([...opts.scenarios.values()].map((sc) => ({ ...scenarioSummary(sc, sc.def.airPrelude ? opts.scenarios.get(sc.def.airPrelude.scenario)?.def.name : undefined), ...(opts.scenarioPack?.get(sc.def.id) ? { pack: opts.scenarioPack.get(sc.def.id) } : {}) }))));
       return;
     }
     // ゲームの版のチェックサム(表紙・設定に出す。デスクトップ版は相手につなぐ前に照らす)
@@ -264,7 +264,7 @@ export function startServer(opts: ServerOptions): { wss: WebSocketServer; http: 
   if (opts.host) http.listen(opts.port, opts.host);
   else http.listen(opts.port);
   const custom = (scenario: LoadedScenario, side: string, how: StartOptions) =>
-    (how.custom || how.aiAuto || how.preset || how.comms) && !opts.packs ? { ok: false as const, errors: ["このサーバーは編成の選択・装備編成を受け付けていません"] } : startScenario(scenario, opts.packs!, side, how);
+    (how.custom || how.aiAuto || how.preset || how.comms || how.airPrelude) && !opts.packs ? { ok: false as const, errors: ["このサーバーは編成の選択・装備編成を受け付けていません"] } : startScenario(scenario, opts.packs!, side, how, findScenario);
 
   // ---- オンライン対戦の部屋 ----
   const rooms = new Map<string, Room>();

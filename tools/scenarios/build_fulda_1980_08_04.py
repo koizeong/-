@@ -241,6 +241,10 @@ scenario["rules"]["airForces"] = [
         ]
     ),
 ]
+# 前段の航空戦(BVR4。ユーザー判断 2026-12、docs/research/bvr.md の4.3):中部ヨーロッパの航空戦 1980年8月4日を先に戦い
+# (遊ぶか AI 同士で解く)、生き残った機と飛行場の損害で上の飛行隊の機数を変える。選ばなければ上の機数のまま
+scenario["airPrelude"] = {"scenario": "central-europe-air-1980-08-04", "sides": {"us": "nato", "su": "wp"}}
+
 OUT.write_text(json.dumps(scenario, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 if __name__ == "__main__":
     print(f"wrote {OUT.relative_to(ROOT)}(規定 {D.max_turns} ターン、部隊 米 {count(scenario['units'], scenario['rules']['reinforcements'], 'us')}・ソ {count(scenario['units'], scenario['rules']['reinforcements'], 'su')})")

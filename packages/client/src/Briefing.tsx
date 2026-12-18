@@ -14,7 +14,8 @@ import { SIDE_COLORS } from "./MapView.js";
 import { SymbolIcon } from "./SymbolIcon.js";
 import { pointsList, tierText } from "./victory.js";
 import { TaskOrgEditor } from "./TaskOrg.js";
-import type { TaskOrg } from "@brigade/protocol";
+import type { AirPreludeStart, TaskOrg } from "@brigade/protocol";
+import { preludeRecordFor, setPreludePending } from "./airPrelude.js";
 
 /** 部隊の呼び名(陣営の接頭辞を外す) */
 const short = (id: string) => id.replace(/^[a-z]+-/, "");
@@ -56,7 +57,12 @@ export function Briefing({
   const v = sc.victory[side];
   /** 出撃前の任務部隊の編成(変えたときだけ) */
   const [taskOrg, setTaskOrg] = useState<TaskOrg | undefined>(undefined);
-  const how = { scenarioId: sc.id, side, ...(seed ? { seed: Number(seed) } : {}), ...(preset ? { preset } : {}), ...(taskOrg ? { taskOrg } : {}) };
+  /** 前段の航空戦(BVR4):使わない・AI 同士で解く・遊んだ結果を使う。遊んだ記録があれば、それを先に選ぶ */
+  const [preludeRec] = useState(() => (sc.airPrelude ? preludeRecordFor(sc.id) : null));
+  const [prelude, setPrelude] = useState<"none" | "auto" | "played">(preludeRec ? "played" : "none");
+  const airPrelude: AirPreludeStart | undefined =
+    prelude === "auto" ? { mode: "auto", seed: seed ? Number(seed) : Math.floor(Math.random() * 2 ** 31) } : prelude === "played" && preludeRec ? { mode: "played", record: preludeRec } : undefined;
+  const how = { scenarioId: sc.id, side, ...(seed ? { seed: Number(seed) } : {}), ...(preset ? { preset } : {}), ...(taskOrg ? { taskOrg } : {}), ...(airPrelude ? { airPrelude } : {}) };
 
   useEffect(() => {
     let live = true;
@@ -197,6 +203,37 @@ export function Briefing({
         )}
         <AiLevelPicker />
         {sc.commsTrial && <CommsTrialPicker />}
+        {sc.airPrelude && (
+          <div className="air-prelude" data-testid="air-prelude">
+            <b>前段の航空戦:{sc.airPrelude.name}</b>
+            <p className="muted">先に航空戦を戦うと、生き残った戦闘機・攻撃機と飛行場の損害で、この作戦の両軍の飛行隊の機数が減る(ヘリコプターは変わらない)。</p>
+            <label className="settings-row">
+              <input type="radio" name="air-prelude" checked={prelude === "none"} onChange={() => setPrelude("none")} data-testid="air-prelude-none" />
+              <span>使わない(作戦の機数のまま)</span>
+            </label>
+            <label className="settings-row">
+              <input type="radio" name="air-prelude" checked={prelude === "auto"} onChange={() => setPrelude("auto")} data-testid="air-prelude-auto" />
+              <span>AI 同士で解いてから出撃する(数秒かかる)</span>
+            </label>
+            {preludeRec && (
+              <label className="settings-row">
+                <input type="radio" name="air-prelude" checked={prelude === "played"} onChange={() => setPrelude("played")} data-testid="air-prelude-played" />
+                <span>遊んだ前段の結果を使う(ターン {preludeRec.turns.length} まで指揮。残りは AI 同士で解く)</span>
+              </label>
+            )}
+            <button
+              data-testid="air-prelude-play"
+              onClick={() => {
+                const airSide = sc.airPrelude!.sides[side];
+                if (!airSide) return;
+                setPreludePending({ land: sc.id, landName: sc.name, landSide: side, air: sc.airPrelude!.scenario, ...(preset ? { preset } : {}) });
+                game.start({ scenarioId: sc.airPrelude!.scenario, side: airSide });
+              }}
+            >
+              前段を先に遊ぶ
+            </button>
+          </div>
+        )}
         <div className="row briefing-actions">
           {!sc.customizableSides.includes(side) && (
             <button

@@ -1466,5 +1466,12 @@
         "su-79gtd"
       ]
     }
-  ]
+  ],
+  "airPrelude": {
+    "scenario": "central-europe-air-1980-08-04",
+    "sides": {
+      "us": "nato",
+      "su": "wp"
+    }
+  }
 }

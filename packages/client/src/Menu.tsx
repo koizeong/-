@@ -5,6 +5,7 @@ import { setCampaignTutorial } from "./campaignTutorial";
 import { DEVELOPMENT_TUNING, TuningNote, TuningTag } from "./Tuning";
 import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing.js";
+import { takeOpenBriefing } from "./airPrelude.js";
 import { setMenuBgm, type BgmScene } from "./bgm.js";
 import { SettingsPanel } from "./Settings.js";
 import { Generate } from "./Generate.js";
@@ -270,18 +271,20 @@ function Continue({ game, saves, onChange, onError }: { game: Game; saves: SaveE
  * 陣営を選ぶと、その陣営の初期配置を地図に出す。「この陣営で」で部隊編成(作戦命令)の画面へ進む
  */
 function ScenarioSelect({ game, scenarios }: { game: Game; scenarios: ScenarioSummary[] }) {
-  const [selectedId, setSelectedId] = useState((scenarios.find((x) => x.startDate) ?? scenarios[0])?.id ?? "");
+  // 前段の航空戦から戻るときは、その作戦の作戦命令をすぐ開く
+  const [open] = useState(() => takeOpenBriefing());
+  const [selectedId, setSelectedId] = useState(open?.scenario ?? (scenarios.find((x) => x.startDate) ?? scenarios[0])?.id ?? "");
   const sc = scenarios.find((x) => x.id === selectedId) ?? scenarios[0];
-  const [sideId, setSideId] = useState<string>("");
+  const [sideId, setSideId] = useState<string>(open?.side ?? "");
   const art = useArt();
   const side = sc?.sides.find((x) => x.id === sideId) ?? sc?.sides[0];
   /** 作戦ごとの編成の選択(空は汎用の編成) */
-  const [presets, setPresets] = useState<Record<string, string>>({});
+  const [presets, setPresets] = useState<Record<string, string>>(() => (open?.preset ? { [open.scenario]: open.preset } : {}));
   const preset = sc ? (presets[sc.id] ?? "") : "";
   const [seed, setSeed] = useState("");
   const [detail, setDetail] = useState<ScenarioDetail | null>(null);
   /** 部隊編成(作戦命令)の画面に進んだ陣営 */
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(open?.side ?? null);
 
   useEffect(() => {
     if (!sc || !side) return;

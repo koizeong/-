@@ -8,6 +8,7 @@ import { conditionText } from "./victory.js";
 import { unitLabel } from "./names.js";
 import { DebriefSection } from "./Debrief.js";
 import { HistoryLosses } from "./historyLosses.js";
+import { preludePending, savePreludeRecord, setOpenBriefing, setPreludePending } from "./airPrelude.js";
 
 const LEVEL: Record<string, string> = { decisive: "決定的勝利", limited: "限定的勝利", draw: "引き分け" };
 const pct = (v: number) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
@@ -27,6 +28,8 @@ export function ResultScreen({ game }: { game: Game }) {
   const { s } = game;
   const [hidden, setHidden] = useState(false);
   const art = useArt();
+  // 前段の航空戦を遊んでいたなら、その結果で陸の作戦の作戦命令へ戻れる
+  const [pending] = useState(() => preludePending());
   const r = s.last?.result;
   if (s.phase !== "over" || !r || !s.info || !s.view) return null;
   const info = s.info;
@@ -265,7 +268,21 @@ export function ResultScreen({ game }: { game: Game }) {
             )
           ) : (
             <>
-              <button className="primary" onClick={() => game.start({ scenarioId: info.id, side: me })} data-testid="result-again">
+              {pending && pending.air === info.id && s.record && (
+                <button
+                  className="primary"
+                  data-testid="result-to-prelude-land"
+                  onClick={() => {
+                    savePreludeRecord(pending.land, s.record!);
+                    setPreludePending(null);
+                    setOpenBriefing({ scenario: pending.land, side: pending.landSide, ...(pending.preset ? { preset: pending.preset } : {}) });
+                    game.toMenu("scenarios");
+                  }}
+                >
+                  この結果で「{pending.landName}」の作戦命令へ
+                </button>
+              )}
+              <button className={pending?.air === info.id ? "" : "primary"} onClick={() => game.start({ scenarioId: info.id, side: me })} data-testid="result-again">
                 もう一度
               </button>
               {enemy && (

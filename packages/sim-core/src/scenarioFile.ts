@@ -95,6 +95,21 @@ export const ScenarioFileSchema = z.object({
       lossNote: z.string().optional(),
     })
     .optional(),
+  /**
+   * 前段の航空戦(BVR4。ユーザー判断 2026-12、docs/research/bvr.md の4.3)。この作戦の前に航空戦だけの作戦 scenario を戦い
+   * (遊ぶか AI 同士で解く)、生き残った機と飛行場の損害で、この作戦の航空司令部の飛行隊の機数を変える(air-prelude.ts)。
+   * sides:この作戦の陣営 → 航空戦の陣営
+   */
+  airPrelude: z.object({ scenario: z.string().min(1), sides: z.record(z.string(), z.string().min(1)) }).optional(),
+  /** 前段の航空戦の結果(サーバーが前段を解いて付ける。書いて読み込まない) */
+  airPreludeOutcome: z
+    .object({
+      mode: z.enum(["auto", "played"]),
+      winner: z.string().nullable(),
+      level: z.enum(["decisive", "limited", "draw"]),
+      sides: z.record(z.string(), z.object({ fighters: z.number().min(0), strike: z.number().min(0), bases: z.number().min(0) })),
+    })
+    .optional(),
   packs: z.object({
     rules: z.string(),
     branches: z.string(),
