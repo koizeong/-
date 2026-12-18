@@ -40,6 +40,8 @@ export interface SquadronState {
   fire: "free" | "hold" | "band";
   /** 雷撃:自由・待て・撃ったら反転・肉薄(naval.torpedoes.closeLaunchM まで詰めてから撃ち、撃ったら反転。旗艦が closeAttackLeaders の艦種の戦隊だけ) */
   torpedoes: "free" | "hold" | "turnAway" | "close";
+  /** 対艦誘導弾:自由・待て(省略は自由。CW6) */
+  missiles?: "free" | "hold";
   smoke: boolean;
   evade: boolean;
   /** 先頭の艦の航跡(古い順)。後ろの艦はこの上で間隔ぶん後ろの点を追う */
@@ -252,6 +254,7 @@ export function applySeaOrders(
     else if (o.reaction) sq.reaction = structuredClone(o.reaction);
     if (o.fire) sq.fire = o.fire;
     if (o.torpedoes) sq.torpedoes = o.torpedoes;
+    if (o.missiles) sq.missiles = o.missiles;
     if (o.smoke !== undefined) sq.smoke = o.smoke;
     if (o.evade !== undefined) sq.evade = o.evade;
     if (o.depth) for (const u of squadronMembers(sq, byId)) orderDepth(u, o.depth, ctx);

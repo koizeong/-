@@ -8,6 +8,7 @@ import { airBasePos, computeAirCombat, isAirborne, isAirGroup, launchEvents, ste
 import { powerOut, stepShipDamage } from "./gunnery.js";
 import { breakOffDamaged, seaPoint } from "./breakoff.js";
 import { advanceTorpedoes, spotTorpedoes, launchTorpedoes, type TorpedoSalvo } from "./torpedo.js";
+import { advanceMissiles, launchMissiles, type MissileSalvo } from "./sea/missile.js";
 import { seaStopWatch, type SeaStopReason } from "./sea/turn-stop.js";
 import { airTurnStart, applyAirOpsCommands, type AirRequestEvent } from "./airops/day.js";
 import { stepFlights, visibleEnemyFlightIds, visibleFlights, type FlightEvent } from "./airops/flights.js";
@@ -19,7 +20,7 @@ import { maxSpeedMps, stepSquadrons } from "./sea/motion.js";
 import { applyTaskForceOrders, ensureTaskForces, stepTaskForces, type TaskForceEvent, type TaskForces } from "./sea/taskforce.js";
 import { seaGunnery } from "./sea/gunnery.js";
 import { initialSubState, refreshSubContacts, revealSubmarine, stepAsw, stepSubmarine, type AswEvent, type SubDepth } from "./sea/submarine.js";
-import { applyTorpedo, gunsLeft, stepHull, type DamageEvent } from "./sea/damage.js";
+import { applyShell, applyTorpedo, gunsLeft, hullOf, stepHull, type DamageEvent } from "./sea/damage.js";
 import { sideOf as seaSideOf, squadronMembers, squadronOfShip } from "./sea/squadron.js";
 import type { SeaOrder } from "./sea/orders.js";
 export type { SeaStopReason } from "./sea/turn-stop.js";
@@ -155,6 +156,8 @@ export interface GameState {
   lastHitBy?: Record<string, Record<string, number>>;
   /** 走っている魚雷の斉射(1隻ずつの艦の発射管。相手には見えない) */
   torpedoes?: TorpedoSalvo[];
+  /** 飛んでいる対艦誘導弾(CW6。sea/missile.ts。相手には見えない) */
+  missiles?: MissileSalvo[];
   /** 漂っている煙幕の雲(位置と消えるまでの秒。naval.smoke) */
   smoke?: { x: number; y: number; leftSec: number }[];
   /** 規定ターンより前に決着した(全滅・撤退)。isGameOver が true になる */
@@ -273,6 +276,14 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "torpedoLaunched"; count: number; at: Vec2 }
   /** 魚雷が当たった(当たった艦・撃った艦・本数) */
   | { t: number; unitId: string; type: "torpedoHit"; by: string; hits: number }
+  /** 対艦誘導弾を撃った(撃った艦・発数・狙った点。CW6) */
+  | { t: number; unitId: string; type: "missileLaunched"; count: number; at: Vec2 }
+  /** 対艦誘導弾を撃ち落とした(撃ち落とした艦・層・発数) */
+  | { t: number; unitId: string; type: "missileIntercepted"; count: number; layer: string; at: Vec2 }
+  /** 対艦誘導弾がチャフ・妨害でそれた(狙われた艦・発数) */
+  | { t: number; unitId: string; type: "missileDecoyed"; count: number }
+  /** 対艦誘導弾が当たった(当たった艦・撃った艦・発数) */
+  | { t: number; unitId: string; type: "missileHit"; by: string; hits: number }
   /** 雷跡を見て避け始めた(魚雷と同じ向きへ艦尾を向けて走る) */
   | { t: number; unitId: string; type: "torpedoEvaded" }
   /** 艦の損害の目立つ出来事(弾薬庫の誘爆・砲塔の損失・舵の故障など。docs/naval-design.md の6) */
@@ -908,6 +919,7 @@ export function resolveTurn(
   const airSortiesLeft: AirSorties = structuredClone(state.airSortiesLeft);
   const airGroups: AirGroups = Object.keys(state.airGroups).length ? structuredClone(state.airGroups) : initialAirGroups(ctx);
   const torpedoes: TorpedoSalvo[] = structuredClone(state.torpedoes ?? []);
+  const missiles: MissileSalvo[] = structuredClone(state.missiles ?? []);
   const navalTally: Record<string, NavalTally> = {};
   // 煙幕とスコール:目で見るのをさえぎる雲。刻みごとに煙幕を足し・消して入れ替える
   const smoke = structuredClone(state.smoke ?? []);
@@ -1540,6 +1552,35 @@ export function resolveTurn(
         suppressionMultiplier: g?.suppressionMultiplier ?? 1,
         shipHits: h.result,
       });
+    }
+    // 対艦誘導弾(CW6):撃てる艦は撃ち、飛んでいる誘導弾を進めて、撃ち落とし・チャフ・命中を決める。損害は naval.damage のあるときだけ
+    if (ctx.rules.naval?.missiles) {
+      const ml = launchMissiles(units, missiles, t, ctx, (a) => seaSquadron(a)?.missiles ?? "free");
+      missiles.push(...ml.salvos);
+      for (const l of ml.launched) events.push({ t, unitId: l.unitId, type: "missileLaunched", count: l.count, at: { ...l.aim } });
+      const mo = advanceMissiles(missiles, units, ctx, rng);
+      for (const x of mo.intercepted) events.push({ t, unitId: x.defenderId, type: "missileIntercepted", count: x.count, layer: x.layer, at: { ...x.salvo.pos } });
+      for (const x of mo.decoyed) events.push({ t, unitId: x.targetId, type: "missileDecoyed", count: x.count });
+      const mr = ctx.rules.naval.missiles;
+      const fireStep = ctx.rules.naval.damage?.fire.step ?? 0;
+      for (const h of mo.hits) {
+        const tg = byId.get(h.targetId)!;
+        events.push({ t, unitId: h.targetId, type: "missileHit", by: h.salvo.launchedBy, hits: h.hits });
+        if (!ctx.rules.naval.damage) continue;
+        const m = ctx.weapons.weapons[h.salvo.weapon]!.missile!;
+        for (let i = 0; i < h.hits; i++) {
+          const out = applyShell(tg, { weapon: h.salvo.weapon, shellKg: m.warheadKg * mr.warheadKgMultiplier, beltPenMm: m.penMm, deckPenMm: m.penMm, he: false, deckShare: m.seaSkimming ? mr.deckShare : Math.min(1, mr.deckShare * 2), starboard: seaSideOf(tg.pos, tg.facing, h.salvo.pos) > 0, t }, ctx, rng);
+          for (const e of out.events) events.push({ t, unitId: tg.id, type: "shipDamage", kind: e.kind, ...(e.kind === "mountLost" ? { weapon: e.weapon } : {}), by: h.salvo.launchedBy });
+          // 残った燃料が燃える
+          if (rng.next() < mr.fireChance) {
+            const hull = hullOf(tg);
+            hull.fire = Math.min(1, hull.fire + fireStep);
+            events.push({ t, unitId: tg.id, type: "shipDamage", kind: "fire", by: h.salvo.launchedBy });
+          }
+        }
+        hitThisTurn.add(tg.id);
+        if (tg.firstHitSec === undefined) tg.firstHitSec = t;
+      }
     }
     for (const r of results) if (!firstShotAt.has(`${r.attackerId}>${r.targetId}`)) firstShotAt.set(`${r.attackerId}>${r.targetId}`, t - ctx.stepSeconds);
     // 弾薬は、撃った部隊ごとに射程内の目標から消費量を出す(撃つ前の状態で判定)
@@ -2766,6 +2807,7 @@ export function resolveTurn(
     tTurnEnd - seaContact.lastSec >= endAfter * 60 &&
     survivors.every((u) => isShip(u, ctx) || isAirGroup(u, ctx)) &&
     torpedoes.length === 0 &&
+    missiles.length === 0 &&
     !survivors.some((u) => isAirGroup(u, ctx) && isAirborne(u)) &&
     // 敵の艦に届く攻撃隊・索敵機がまだ基地にいれば(陸の飛行場から艦隊を探して叩く戦いなど)、探し直せるので終えない
     !survivors.some((u) => {
@@ -2914,6 +2956,7 @@ export function resolveTurn(
       airSortiesLeft: night ? dailyAirSorties(replenishAirGroups(airGroups, ctx), ctx) : airSortiesLeft,
       airGroups: night ? replenishAirGroups(airGroups, ctx) : airGroups,
       ...(torpedoes.length ? { torpedoes } : {}),
+      ...(missiles.length ? { missiles } : {}),
       ...(smoke.length ? { smoke } : {}),
       airControl,
       interdictions: interdictions.filter((x) => x.until > tTurnEnd),

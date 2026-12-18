@@ -83,6 +83,14 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が魚雷 ${e.count} 本を発射`;
     case "torpedoHit":
       return `${u} に魚雷が ${e.hits} 本命中`;
+    case "missileLaunched":
+      return `${u} が対艦誘導弾 ${e.count} 発を発射`;
+    case "missileIntercepted":
+      return `${u} の${e.layer}が対艦誘導弾 ${e.count} 発を撃ち落とした`;
+    case "missileDecoyed":
+      return `${u} に向かった対艦誘導弾 ${e.count} 発がチャフ・妨害でそれた`;
+    case "missileHit":
+      return `${u} に対艦誘導弾が ${e.hits} 発命中`;
     case "shipBrokeOff":
       return `${u} が大破して戦列を離れた`;
     case "subDepth":

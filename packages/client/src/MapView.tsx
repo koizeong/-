@@ -165,6 +165,7 @@ const EVENT_POPUPS: Partial<Record<string, string>> = {
   outOfFuel: "燃料切れ",
   fireHalted: "砲撃中止",
   torpedoHit: "被雷",
+  missileHit: "誘導弾命中",
   shipDetached: "落伍",
   shipBrokeOff: "戦列離脱",
   tfSortie: "突撃",
@@ -193,6 +194,10 @@ function airborneAt(id: string, endStatus: string, events: readonly { t: number;
 const TICKER = new Set([
   "torpedoHit",
   "torpedoLaunched",
+  "missileLaunched",
+  "missileIntercepted",
+  "missileDecoyed",
+  "missileHit",
   "shipDamage",
   "destroyed",
   "shipDetached",
@@ -213,7 +218,7 @@ const TICKER = new Set([
   "encircled",
   "overrun",
 ]);
-const TICKER_BAD = new Set(["torpedoHit", "shipDamage", "destroyed", "shipDetached", "shipBrokeOff", "shipScuttled", "breached", "routed", "surrendered", "encircled", "overrun"]);
+const TICKER_BAD = new Set(["torpedoHit", "missileHit", "shipDamage", "destroyed", "shipDetached", "shipBrokeOff", "shipScuttled", "breached", "routed", "surrendered", "encircled", "overrun"]);
 
 /** 再生中の位置(軌跡を時刻で補間) */
 /** 帯(正面幅)の両端(世界座標)。正面(facing)に対して横に伸びる */

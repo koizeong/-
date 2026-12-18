@@ -179,6 +179,14 @@ export const ToeSchema = z.object({
       submarine: z.object({ submergedKnots: z.number().positive(), batteryHours: z.number().positive(), lowKnots: z.number().positive().default(3) }).optional(),
       /** 対潜の装備(探信儀・聴音機と爆雷)。depthCharges:爆雷の攻撃(1回の散布)の回数 */
       asw: z.object({ depthCharges: z.number().int().min(0) }).optional(),
+      /** 対艦誘導弾の予備(発射機に込めた分のほかに積む斉射の数。省略は0=発射機の分だけ) */
+      missileReloads: z.number().int().min(0).default(0),
+      /**
+       * 誘導弾への備え(CW6)。層ごとに、届く距離・1分に撃てる数・1発で落とす見込み。area=艦隊の防空(ほかの艦へ向かう誘導弾も撃つ)、
+       * point=自艦の防空(自艦へ向かう誘導弾だけ。短距離の誘導弾・機関砲)。chaff:チャフ・電波妨害で誘導弾の探知をそらす
+       */
+      missileDefense: z.array(z.object({ name: z.string().min(1), kind: z.enum(["area", "point"]), rangeM: z.number().positive(), perMin: z.number().positive(), pk: z.number().min(0).max(1) })).optional(),
+      chaff: z.boolean().optional(),
       /** 地図の印に描く艦種の略号(省略は艦種から。艦種の決まりに合わない小艦艇=魚雷艇の PT など) */
       abbr: z.string().min(1).max(4).optional(),
       batteries: z

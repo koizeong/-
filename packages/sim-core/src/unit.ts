@@ -160,6 +160,8 @@ export interface Unit {
   detached?: boolean;
   /** 走る魚雷の残りの斉射の数と、次に撃てる時刻(秒)。省略は撃っていない(1 + 次発装填の数が残っている) */
   torpedoLoad?: { salvosLeft: number; readyAt: number };
+  /** 対艦誘導弾の残り(武器ごとの発数)と、次に撃てる時刻(秒)。省略は撃っていない(発射機の数 ×(1 + 予備)が残っている。CW6) */
+  missileLoad?: { left: Record<string, number>; readyAt: number };
   /** 艦の射撃の修正:撃ち続けている目標と、撃ち続けた時間(分) */
   ranging?: { targetId: string; minutes: number };
   /** 艦の、前の刻みに出していた速さ(m/秒)。航跡の見つかりやすさに使う(naval.sighting.wake) */
@@ -332,6 +334,7 @@ export function cloneUnit(u: Unit): Unit {
     ...(u.fc ? { fc: structuredClone(u.fc) } : {}),
     ...(u.ranging ? { ranging: { ...u.ranging } } : {}),
     ...(u.torpedoLoad ? { torpedoLoad: { ...u.torpedoLoad } } : {}),
+    ...(u.missileLoad ? { missileLoad: { left: { ...u.missileLoad.left }, readyAt: u.missileLoad.readyAt } } : {}),
     ...(u.identifying ? { identifying: { ...u.identifying } } : {}),
     ...(u.unready ? { unready: { ...u.unready } } : {}),
     ...(u.patrol ? { patrol: { points: u.patrol.points.map((p) => ({ ...p })), next: u.patrol.next } } : {}),

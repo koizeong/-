@@ -100,6 +100,22 @@ export const WeaponSchema = z
         releaseKn: z.number().positive().optional(),
       })
       .optional(),
+    /**
+     * 対艦誘導弾(1隻ずつの艦の発射機・航空機。ルールパックの naval.missiles があるときだけ使う。CW6、docs/research/cold-war.md の12)。
+     * rangeM:射程、speedMps:飛ぶ速さ(m/秒)、warheadKg:弾頭の重さ、penMm:抜ける装甲の厚さ、seekerRangeM:終末の探知の距離(狙った点の近くで目標を探す)、
+     * seaSkimming:海面すれすれに飛ぶ(艦の電探に映るのが遅く、遠くの対空誘導弾に撃たれにくい)、reliability:飛んで探知まで働く割合
+     */
+    missile: z
+      .object({
+        rangeM: z.number().positive(),
+        speedMps: z.number().positive(),
+        warheadKg: z.number().positive(),
+        penMm: z.number().min(0).default(0),
+        seekerRangeM: z.number().positive(),
+        seaSkimming: z.boolean().default(false),
+        reliability: z.number().min(0).max(1).default(1),
+      })
+      .optional(),
     torpedoRun: z
       .object({
         speedMpm: z.number().positive(),

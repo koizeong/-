@@ -3130,6 +3130,21 @@
       "runawayFireGrowthPerMin": 0.004,
       "moraleMultiplier": 0.05,
       "suppressionMultiplier": 0.03
+    },
+    "missiles": {
+      "launchRangeShare": 0.9,
+      "salvoPerShip": 2,
+      "reloadMinutes": 2,
+      "maxInFlightPerTarget": 6,
+      "seekerConeDeg": 30,
+      "targetSizeExponent": 1,
+      "seaSkimmerHorizonM": 20000,
+      "seaSkimmerAreaMultiplier": 0.6,
+      "chaffDecoy": 0.3,
+      "terminalHit": 0.85,
+      "warheadKgMultiplier": 3,
+      "deckShare": 0.2,
+      "fireChance": 0.6
     }
   },
   "tuning": "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター・空中機動。作戦はフルダ峡谷 1980・1962 の v0 だけ)。数値はすべて仮置きです",

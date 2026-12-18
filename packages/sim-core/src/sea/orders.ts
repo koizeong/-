@@ -41,6 +41,8 @@ export const SeaOrderSchema = z.object({
   fire: z.enum(["free", "hold", "band"]).optional(),
   /** 雷撃:自由・待て・撃ったら反転 */
   torpedoes: z.enum(["free", "hold", "turnAway", "close"]).optional(),
+  /** 対艦誘導弾:自由(知っている敵の艦が届けば撃つ)・待て。CW6 */
+  missiles: z.enum(["free", "hold"]).optional(),
   smoke: z.boolean().optional(),
   /** 潜水艦の深さ(浮上・潜望鏡深度・深深度。潜水艦の戦隊だけに効く。sea/submarine.ts) */
   depth: z.enum(["surface", "periscope", "deep"]).optional(),

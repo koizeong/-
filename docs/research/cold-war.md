@@ -404,3 +404,33 @@ TODO(要裏取り):1980年の在独ソ連軍(第16航空軍)の偵察機の機�
 
 8戦でソの限定的4・米の限定的3・引き分け1。損耗はソ 28〜57%・米 10〜56%。1980年(米の決定的2・限定的2、ソの限定的2、引き分け2)より、TOW・A-10 のない米軍は戦車を止めにくく、ソ連軍が米の援護部隊を削って限定的勝利を取ることが増えた。フルダは落ちない。
 残り:AI は支援ポイントを使い切らず、終わりに米 約240・ソ 約370 が残る(1980年も同じ。1ターンの分 米8・ソ12 は仮置きで多すぎる。実際に使う回数から決め直す)。
+
+## 12. CW6:対艦誘導弾(ユーザー判断 2026-12)
+
+ユーザー判断:作戦の舞台は東地中海(1980年。米第6艦隊 対 ソ連の第5作戦戦隊)、航空機から撃つ対艦誘導弾も入れる。段取りは CW6a 下調べ → CW6b 艦の誘導弾と防空(sim-core)→ CW6c 航空隊の誘導弾 → CW6d 艦級・機種のパック → CW6e AI・画面 → CW6f 作戦。
+
+### 12.1 下調べ(CW6a)
+
+| 項目 | 値 | 信頼度 | 出典 |
+|---|---|---|---|
+| P-15 テルミート(SS-N-2 スティクス) | 亜音速(マッハ0.9前後)、射程 約40km(P-15M は約80km)、弾頭は大きい(資料で 300〜500kg と割れる)。水平線で実際の射程は短くなる | 中 | [Wikipedia P-15 Termit](https://en.wikipedia.com/wiki/SS-N-2)、[globalmilitary.net](https://www.globalmilitary.net/missiles/ss-n-2-styx/) |
+| 1973年のラタキア沖海戦 | 世界で初めての誘導弾艇どうしの戦い。シリアの P-15 はイスラエルのガブリエルの倍の射程だったが、イスラエルは電波妨害とチャフでかわした。命中の数は見つけていない | 中 | [Wikipedia Battle of Latakia](https://www.wikipedia.org/wiki/Battle_of_Latakia) |
+| RGM-84 ハープーン(1977年〜) | 亜音速(マッハ0.85〜0.9)、射程 約110〜124km(資料で割れる)、弾頭 約221kg。初めの型は終末に跳び上がる(海面すれすれのまま突っ込む型は 1982年の Block 1B〜) | 中 | [designation-systems.net](https://designation-systems.net/dusrm/m-84.html)、[Naval News](https://www.navalnews.com/naval-news/2021/08/will-the-u-s-navy-replace-the-destroyers-harpoon-anti-ship-missiles-with-naval-strike-missiles/) |
+| P-35(SS-N-3B。キンダ・クレスタ I) | レーダー誘導、射程 約150海里・マッハ1.2(よく引かれる値)、遠い目標には航空機などの目標の指示が要る | 低〜中 | [FAS](https://nuke.fas.org/guide/russia/theater/ss-n-3.htm)、[Wikipedia SS-N-3](https://Www.wikipedia.org/wiki/SS-N-3) |
+| Kh-22(AS-4。Tu-22M) | 射程 約400〜600km、速さ マッハ4前後、弾頭 約900〜1000kg(資料で割れる)。AS-6(KSR-5。Tu-16)は小さくした型 | 低〜中 | [Wikipedia Kh-22](https://Www.Wikipedia.org/wiki/Kh-22)、[FAS](https://nuke.fas.org/guide/russia/bomber/as-4.htm) |
+| ファランクス | 生産は1978年、最初の搭載は1980年(空母コーラル・シー)。数km より外と 0.5km より内では効き目が低い。シースパローが NATO の標準の個艦防空の誘導弾 | 中 | [navy.mil の資料](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2167831/mk-15-phalanx-close-in-weapon-system-ciws/)、[National Academies 2001](https://www.nationalacademies.org/read/10105/chapter/11) |
+| SA-N-4(オサ M) | 1972年〜の艦の個艦防空の誘導弾。航空機と誘導弾に向けたが、米の見積もりでは誘導弾には「わずかに効く」程度 | 低〜中 | [CIA の文書(年は不明)](https://www.cia.gov/readingroom/document/cia-rdp83t00574r000102590001-9) |
+| 歴史の当たり | Schulte(1994、NPS の修士論文)は守りのない・守れる・守っている艦に分けて数えた。要約の引用ではタンカー戦争のエグゾセは 53発中52発が命中、守っている目標には 124発中34発(約27%)。小さな艦が多く、大きな艦へ広げるのは危うい | 低(要約からの孫引き) | [NPS Calhoun](https://calhoun.nps.edu/entities/publication/fa49adf3-5a8e-4e5e-8aca-5aad228317ab)、[dras.in の要約](https://dras.in/analysis-of-missile-effectiveness-a-historical-perspective/) |
+| 1973年の睨み合い | 第5作戦戦隊は開戦時に約52隻(潜水艦11)、のち約97隻、第6艦隊は約60隻(空母3)(出典の示されない二次資料)。CIA は 1974年4月に「1973年の中東危機の米ソの仮定の海戦の結果」をまとめた(25頁。この環境から cia.gov に届かず、中身は読めていない) | 低 | [Wikipedia 5th Operational Squadron](https://en.wikipedia.org/wiki/5th_Operational_Squadron)、[CIA reading room](https://www.cia.gov/readingroom/node/2072833)、Goldstein・Zhukov(2004、DTIC ADA422490) |
+
+TODO(要裏取り):1980年の第5作戦戦隊と第6艦隊の顔ぶれ、各艦の誘導弾と防空の数、ソ連の海軍航空隊が地中海に届く基地。出典の候補:Friedman『World Naval Weapons Systems』、Jane's Fighting Ships 1980-81、上の CIA の1974年の文書、Goldstein・Zhukov(2004)。
+
+### 12.2 艦の対艦誘導弾と防空(CW6b。`packages/sim-core/src/sea/missile.ts`)
+
+- 武器の `missile`(射程・速さ・弾頭・抜ける装甲・終末の探知の距離・海面すれすれ・信頼性)。艦の発射機は編制表の `ship.batteries`(数は発射機の数)、予備は `ship.missileReloads`。魚雷と違い、向きにかかわらず撃てる
+- 撃つ:陣営の誰か(艦・航空隊)が見ている敵の艦か、触接の続く艦(シナリオの `shadowed`)が射程の `launchRangeShare` の内なら、艦は `reloadMinutes` ごとに `salvoPerShip` 発ずつ撃つ。同じ目標へ飛んでいる誘導弾が `maxInFlightPerTarget` に達したら控える。戦隊の命令の `missiles`(自由・待て)
+- 飛ぶ:撃ったときの目標の未来位置へまっすぐ飛び、その点から `seekerRangeM` の内に来ると、探知の円錐(`seekerConeDeg`)の内のいちばん大きな艦を捉える(敵味方を見分けない。撃った陣営の艦は除く)。最初に捉えた艦を追う
+- 撃ち落とす:編制表の `ship.missileDefense` の層ごとに、1分に撃てる数と見込み。艦隊の防空(area)は近くを飛ぶ誘導弾をみな撃ち、自艦の防空(point)は自艦を狙う誘導弾だけ。海面すれすれの誘導弾は `seaSkimmerHorizonM` より近くでしか艦隊の防空に撃たれず、見込みも `seaSkimmerAreaMultiplier` 倍
+- 着く:チャフを持つ艦(`ship.chaff`)には `chaffDecoy` の見込みでそれ、残りは `terminalHit` × 信頼性で当たる。1発の損害は弾頭の重さ × `warheadKgMultiplier` の砲弾として当たった場所を引き、残った燃料で `fireChance` の見込みでさらに火災
+- 出来事:`missileLaunched`・`missileIntercepted`・`missileDecoyed`・`missileHit`(撃った艦の ID は当たった出来事にだけ載せる)
+- 冷戦のルールパックの値(すべて仮置き):当たり 0.85・チャフ 0.3・弾頭の3倍・火災 0.6・海面すれすれの水平線 20km・見込み 0.6倍。試験 `packages/sim-core/test/missile.test.ts`

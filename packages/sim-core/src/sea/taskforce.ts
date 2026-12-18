@@ -353,6 +353,7 @@ export function applyTaskForceOrders(
     for (const id of new Set([guide, ...kids])) {
       const all: SeaOrder = { squadron: id };
       if (o.fire !== undefined) all.fire = o.fire;
+      if (o.missiles !== undefined) all.missiles = o.missiles;
       if (o.smoke !== undefined) all.smoke = o.smoke;
       if (o.evade !== undefined) all.evade = o.evade;
       if (Object.keys(all).length > 1) forwarded.push(all);

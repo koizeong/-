@@ -94,6 +94,27 @@ rp["airAssault"] = {
     "moraleLoss": 0.03,
 }
 
+# ---------------------------------------------------------------- 対艦誘導弾(CW6。docs/research/cold-war.md の12。sea/missile.ts)。数値はすべて仮置き
+# 当たり:Schulte(1994、NPS の修士論文)の歴史の数え=守りのない艦にはほとんど当たり(タンカー戦争のエグゾセ 53発中52発が命中という要約もある)、
+# 守っている艦には大きく落ちる(同じ要約で 124発中34発≒27%)。ここでは着いた誘導弾の当たり 0.85、チャフ・妨害でそれる 0.3(1973年のラタキア沖で
+# イスラエルの艇はスティクスを電波妨害とチャフでかわした)、撃ち落としは艦の編制表の層ごとに。弾頭の重さの3倍の砲弾として損害を数える
+# (砲弾の重さは殻が大半で、誘導弾の弾頭は炸薬が多い)、残った燃料で火災 0.6
+rp["naval"]["missiles"] = {
+    "launchRangeShare": 0.9,
+    "salvoPerShip": 2,
+    "reloadMinutes": 2,
+    "maxInFlightPerTarget": 6,
+    "seekerConeDeg": 30,
+    "targetSizeExponent": 1,
+    "seaSkimmerHorizonM": 20000,
+    "seaSkimmerAreaMultiplier": 0.6,
+    "chaffDecoy": 0.3,
+    "terminalHit": 0.85,
+    "warheadKgMultiplier": 3,
+    "deckShare": 0.2,
+    "fireChance": 0.6,
+}
+
 out = ROOT / "data/rulepacks/cold-war.json"
 out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")
 print(f"wrote {out.relative_to(ROOT)}")

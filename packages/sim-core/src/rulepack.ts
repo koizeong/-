@@ -1546,6 +1546,32 @@ export const NavalRulesSchema = z
         evasion: z.object({ spotRangeM: z.number().positive(), runM: z.number().positive(), minutes: z.number().positive(), hitMultiplier: z.number().min(0).max(1) }).optional(),
       })
       .optional(),
+    /**
+     * 対艦誘導弾(武器に missile があるもの。CW6、sea/missile.ts、docs/research/cold-war.md の12)。省略すると誘導弾は撃たない。
+     * 陣営の誰か(艦・航空隊・触接)が知っている敵の艦が射程の launchRangeShare 以内にいれば、艦は reloadMinutes ごとに salvoPerShip 発ずつ撃つ
+     * (同じ目標へ飛んでいる誘導弾が maxInFlightPerTarget 発に達したら控える)。誘導弾は撃ったときの未来位置へ飛び、そこで探知の円錐 seekerConeDeg の内の
+     * いちばん大きな艦(敵味方を見分けない。撃った陣営の艦は除く)を捉える。艦の誘導弾への備え(編制表の ship.missileDefense)が飛ぶ間に撃ち落とし、
+     * 海面すれすれの誘導弾は seaSkimmerHorizonM より近くでしか艦隊の防空(area)に撃たれず、その見込みは seaSkimmerAreaMultiplier 倍。
+     * 着いた誘導弾は、チャフを持つ艦には chaffDecoy の見込みでそれ、残りは terminalHit × 信頼性で当たる。1発の損害は弾頭の重さ × warheadKgMultiplier の砲弾として数え、
+     * 残った燃料で fireChance の見込みでさらに火災
+     */
+    missiles: z
+      .object({
+        launchRangeShare: z.number().gt(0).max(1).default(0.9),
+        salvoPerShip: z.number().int().positive().default(2),
+        reloadMinutes: z.number().min(0).default(2),
+        maxInFlightPerTarget: z.number().int().positive().default(6),
+        seekerConeDeg: z.number().positive().default(30),
+        targetSizeExponent: z.number().min(0).default(1),
+        seaSkimmerHorizonM: z.number().positive().default(20000),
+        seaSkimmerAreaMultiplier: z.number().min(0).default(0.6),
+        chaffDecoy: z.number().min(0).max(1).default(0.3),
+        terminalHit: z.number().min(0).max(1).default(0.8),
+        warheadKgMultiplier: z.number().positive().default(3),
+        deckShare: z.number().min(0).max(1).default(0.2),
+        fireChance: z.number().min(0).max(1).default(0.5),
+      })
+      .optional(),
     /** 夜の海戦:撃った艦は、発砲の光でこの距離(m)まで見える(照明弾・探照灯もここにまとめる) */
     flashRangeM: z.number().positive().optional(),
     /**

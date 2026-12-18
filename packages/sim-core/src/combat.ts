@@ -369,7 +369,8 @@ export function computeFire(
       // 走る魚雷(1隻ずつの艦の発射管で torpedoRun のあるもの)は、ここでは撃たない(torpedo.ts)
       // 斉射の武器(マスケット)は、練度ごとの撃ち始める距離までは撃たずに待つ
       const holdVolley = w0 && d > openFire;
-      const skip = (w: Weapon) => (aMoved && !!w.guided && !!c.guided) || (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley);
+      // 対艦誘導弾(武器の missile)も、ここでは撃たない(sea/missile.ts)
+      const skip = (w: Weapon) => (aMoved && !!w.guided && !!c.guided) || (!!w.missile && !!ctx.rules.naval?.missiles) || (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley);
       // 全周防御はどの方向から撃たれても正面と同じ。艦艇は撃たれた方位(艦首=正面・舷側=側面・艦尾=背面の装甲)
       const seen = naval.takenArc
         ? naval.takenArc === "bow" ? "front" : naval.takenArc === "beam" ? "flank" : "rear"
@@ -498,7 +499,7 @@ export function computeFire(
       push(situational, "surprise", "先手(見えない敵から)", surpriseK);
       if (aMoved) {
         // 戦闘移動中の射撃(安定装置の分と、撃てない誘導弾の分を含めた、止まって撃つときとの比)
-        const still = toeFire(aToe, ctx.weapons, d, armor, false, baseWeight, face, (w) => (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley), gw).firepower;
+        const still = toeFire(aToe, ctx.weapons, d, armor, false, baseWeight, face, (w) => (!!w.missile && !!ctx.rules.naval?.missiles) || (!!w.torpedo && (!torpedoOk || (isShip(a, ctx) && usesTorpedoRun(w, ctx)))) || (gunnery && usesGunnery(w, ctx)) || (holdVolley && !!w.volley), gw).firepower;
         push(situational, "moving", "戦闘移動中の射撃", still > 0 ? fire.firepower / still : 1);
       }
       push(situational, "advancing", "立って前進している(機関銃の掃射)", advancingK);
