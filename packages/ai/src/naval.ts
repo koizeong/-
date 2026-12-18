@@ -1,4 +1,4 @@
-import { aircraftOf, deckClosed, flagshipOf, loadoutToeId, type Unit } from "@brigade/sim-core";
+import { aircraftOf, airMissiles, deckClosed, flagshipOf, loadoutToeId, type Unit } from "@brigade/sim-core";
 import { bearing, distance, terrainSpeed, type SideView, type SimContext, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 
 /**
@@ -387,7 +387,8 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     // 陸の飛行場の攻撃隊は温存しない
     const torpedo = groupOrdnance(g, ctx) === "torpedo";
     // 陸の飛行場の攻撃隊(陸攻など)は艦を叩くのが役目なので温存しない(見えた艦をすぐ叩く)
-    const late = view.turn >= ctx.scenario.maxTurns * LATE_SHARE || g.air?.baseId === undefined;
+    // 対艦誘導弾を積んだ隊(ハープーンの A-6E・ミサイル爆撃機)も、艦を叩くのが役目なので温存しない
+    const late = view.turn >= ctx.scenario.maxTurns * LATE_SHARE || g.air?.baseId === undefined || airMissiles(g as unknown as Unit, ctx).length > 0;
     // 通せんぼの出口(敵を出口へ通さない勝利条件)へ迫る艦(攻略の船団など)は、空母を見つけていなくても温存せずに叩く
     const blocks = blockObjectives(view, ctx);
     const threat = ships.filter((c) => blocks.some((o) => distance(c.pos, o) <= BLOCK_THREAT_M));

@@ -7,6 +7,7 @@ import {
   stepAirGroups,
   createUnit,
   launchMissiles,
+  detectionLevel,
   parseRulePack,
   parseTerrainMap,
   parseToePack,
@@ -35,17 +36,19 @@ const defended = { ...dd, name: "試験の防空艦", ship: { ...dd.ship!, missi
 const chaffShip = { ...dd, name: "試験のチャフの艦", ship: { ...dd.ship!, chaff: true } };
 const bomberBase = navalToes.toes["air_dive_bomber_group"]!;
 const missileBomber = { ...bomberBase, name: "試験の誘導弾の爆撃機隊(10機)", elements: [{ ...bomberBase.elements[0]!, count: 10, weapons: [{ weapon: "t_styx", count: 1 }] }] };
+const radarShip = { ...dd, name: "試験の対空捜索電探の艦", airSearchRadarM: 300000 };
+const fighterBase = navalToes.toes["air_fighter_group"]!;
 const big = { ...dd, name: "試験の大きな艦", ship: { ...dd.ship!, displacementT: 30000 } };
 
 const terrain = new TerrainMap(unwrap(parseTerrainMap({ cellSizeM: 1000, legend: { "~": "sea" }, rows: Array.from({ length: 120 }, () => "~".repeat(120)) })));
 const ctx: SimContext = withoutFatigue({
   ...baseCtx,
-  rules: { ...baseCtx.rules, naval: { ...baseCtx.rules.naval!, missiles: coldWar.naval!.missiles! } },
+  rules: { ...baseCtx.rules, naval: { ...baseCtx.rules.naval!, missiles: coldWar.naval!.missiles! }, airGroups: coldWar.airGroups! },
   terrain,
   weapons: { ...baseCtx.weapons, weapons: { ...baseCtx.weapons.weapons, ...navalWeapons.weapons, t_styx: styx as never, t_skim: skimmer as never } },
   toes: {
     ...baseCtx.toes,
-    toes: { ...baseCtx.toes.toes, ...navalToes.toes, t_launcher: launcher as never, t_skim_l: skimLauncher as never, t_styx_l: styxLauncher as never, t_def: defended as never, t_chaff: chaffShip as never, t_big: big as never, t_bomber: missileBomber as never },
+    toes: { ...baseCtx.toes.toes, ...navalToes.toes, t_launcher: launcher as never, t_skim_l: skimLauncher as never, t_styx_l: styxLauncher as never, t_def: defended as never, t_chaff: chaffShip as never, t_big: big as never, t_bomber: missileBomber as never, t_radar: radarShip as never, t_fighter: fighterBase as never },
   },
 });
 
@@ -172,5 +175,30 @@ describe("対艦誘導弾", () => {
     expect(closest).toBeGreaterThan(reach - 6000);
     // 撃った後はもう撃たない
     expect(launchAirMissiles(units, 9999, ctx, (u) => airMissiles(u, ctx)).launched.length).toBe(0);
+  });
+
+  it("期待挙動:対空の捜索電探のある艦は、目で見えない遠くの飛んでいる航空隊を見つける。電探のない艦は見つけない", () => {
+    const g = createUnit({ id: "g", side: "su", branch: "air_group", toe: "t_bomber", pos: { x: 60000, y: 300000 }, facing: 180, stance: "standard", formation: "deployed" });
+    g.air = { status: "outbound", targetId: "t", point: { x: 60000, y: 0 } } as unknown as NonNullable<Unit["air"]>;
+    expect(detectionLevel(ship("r", "us", "t_radar", 60000, 50000), g, ctx)).toBeGreaterThan(0);
+    expect(detectionLevel(ship("d", "us", "gen_dd", 60000, 50000), g, ctx)).toBe(0);
+  });
+
+  it("期待挙動:上空直衛の戦闘機は、見えている敵の爆撃機の隊が守るものの近くに来れば迎え撃ちに向かい、来なければ持ち場にいる", () => {
+    const cv = ship("cv", "us", "t_radar", 60000, 50000);
+    const f = createUnit({ id: "f", side: "us", branch: "air_group", toe: "t_fighter", pos: { x: 60000, y: 50000 }, facing: 0, stance: "standard", formation: "deployed" });
+    f.air = { status: "cap", overId: "cv" } as unknown as NonNullable<Unit["air"]>;
+    const g = createUnit({ id: "g", side: "su", branch: "air_group", toe: "t_bomber", pos: { x: 60000, y: 250000 }, facing: 180, stance: "standard", formation: "deployed" });
+    g.air = { status: "outbound", targetId: "cv", point: { x: 60000, y: 50000 } } as unknown as NonNullable<Unit["air"]>;
+    const units = [cv, f, g];
+    stepAirGroups(units, 60, 60, ctx, { us: { entries: {} } } as never, () => {});
+    expect(f.pos.y).toBeGreaterThan(50000 + 1000);
+    // 遠すぎる(迎え撃ちの距離の外)隊には向かわない
+    const f2 = createUnit({ id: "f2", side: "us", branch: "air_group", toe: "t_fighter", pos: { x: 60000, y: 50000 }, facing: 0, stance: "standard", formation: "deployed" });
+    f2.air = { status: "cap", overId: "cv" } as unknown as NonNullable<Unit["air"]>;
+    const far = createUnit({ id: "far", side: "su", branch: "air_group", toe: "t_bomber", pos: { x: 60000, y: 50000 + ctx.rules.airGroups!.capPursuitM! + 200000 }, facing: 180, stance: "standard", formation: "deployed" });
+    far.air = { status: "outbound", targetId: "cv", point: { x: 60000, y: 50000 } } as unknown as NonNullable<Unit["air"]>;
+    stepAirGroups([cv, f2, far], 60, 60, ctx, { us: { entries: {} } } as never, () => {});
+    expect(Math.abs(f2.pos.y - 50000)).toBeLessThan(1000);
   });
 });

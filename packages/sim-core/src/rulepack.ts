@@ -1776,6 +1776,18 @@ export const AirGroupRulesSchema = z.object({
   turnaroundMinutes: z.number().min(0),
   /** 上空直衛・索敵で上にいられる時間(分。燃料の限り。来るまで・帰るまでの時間は含まない)。過ぎたら帰投する */
   capMinutes: z.number().positive().default(120),
+  /**
+   * 上空直衛の戦闘機が迎え撃ちに出る距離(m。CW6。省略は迎え撃ちに出ない=守るものの上の空戦の距離だけ)。陣営の誰かが見ている敵の攻撃機・索敵機の隊が、
+   * 守るものからこの距離の内にいれば、その隊へ向かう(艦隊の外周の上空直衛の輪をまとめて表す)
+   */
+  capPursuitM: z.number().positive().optional(),
+  /**
+   * 上空直衛の戦闘機の持ち場を、守るものから敵の来る向きへこの距離(m)だけ前に出す(CW6。艦隊の外周の空の戦い。省略は守るものの真上)。
+   * 敵の来る向きは、陣営がいちばん最近に見た敵の攻撃機・索敵機の隊の位置、なければ知っているいちばん近い敵の艦
+   */
+  capStationM: z.number().positive().optional(),
+  /** 低く飛ぶ機(編制表の air.altitude が low)を対空の捜索電探で見つけられる距離の割合(水平線に隠れる。省略は 0.15) */
+  lowAltitudeRadarShare: z.number().min(0).max(1).default(0.15),
   /** 攻撃機・索敵機の旋回機銃が、撃ってくる戦闘機に撃ち返す力の倍率(戦闘機どうしの空戦は1のまま。省略は1) */
   gunnerScale: z.number().min(0).default(1),
   /** 敵の航空隊とこの距離(m)以内なら空戦になる */

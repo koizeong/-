@@ -5,7 +5,8 @@ import { h01, type DrawCtx } from "./flavor.js";
  * 海戦の再生の演出(ルールには関わらない。地図の「演出」で切り替え)。
  * - 砲弾:撃った艦から目標へ飛ぶ弾。着くと、当たった弾があれば橙の炸裂、なければ白い水柱
  * - 雷跡:自軍の雷撃は、撃った艦から狙った点へ白い航跡が延びる
- * - 被雷・誘爆・撃沈:大きな水柱・爆発と、浮かぶ大きな文字
+ * - 誘導弾:自軍の撃った対艦誘導弾は、撃った艦・航空隊から狙った点へ、炎の点と白い煙の筋が飛ぶ
+ * - 被雷・誘爆・撃沈:大きな水柱・爆発と、浮かぶ大きな文字(自軍の艦への誘導弾の命中も)
  */
 
 /** 弾の飛ぶ時間(ゲーム内の秒)。本当の飛ぶ時間より長くして、目で追えるようにする */
@@ -136,7 +137,40 @@ export function drawTorpedoWakes(d: DrawCtx, rp: SideReplay) {
   }
 }
 
-type Big = { t: number; at: Vec2; kind: "torpedoHit" | "magazine" | "sunk"; own: boolean };
+/** 誘導弾の速さ(m/秒。表示用。亜音速の対艦誘導弾の概数) */
+const MISSILE_MPS = 280;
+
+/** 自軍の誘導弾:撃った艦・航空隊の位置から狙った点へ、炎の点と煙の筋 */
+export function drawMissileTrails(d: DrawCtx, rp: SideReplay) {
+  const { g, S, t } = d;
+  for (const e of rp.events) {
+    if (e.type !== "missileLaunched") continue;
+    const age = t - e.t;
+    const track = rp.own[e.unitId];
+    if (age < 0 || !track?.length) continue;
+    const from = track.find((p) => p.t >= e.t) ?? track[track.length - 1]!;
+    const dist = Math.hypot(e.at.x - from.x, e.at.y - from.y);
+    const run = MISSILE_MPS * age;
+    if (run > dist) continue;
+    const k = run / Math.max(1, dist);
+    const head = lerp(from, e.at, k);
+    const tail = lerp(from, e.at, Math.max(0, k - 8000 / Math.max(1, dist)));
+    const p = S(tail);
+    const q = S(head);
+    g.strokeStyle = "rgba(235, 235, 235, 0.6)";
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(p.x, p.y);
+    g.lineTo(q.x, q.y);
+    g.stroke();
+    g.fillStyle = "rgba(255, 170, 60, 0.95)";
+    g.beginPath();
+    g.arc(q.x, q.y, 2.2, 0, Math.PI * 2);
+    g.fill();
+  }
+}
+
+type Big = { t: number; at: Vec2; kind: "torpedoHit" | "missileHit" | "magazine" | "sunk"; own: boolean };
 
 /** 自軍の艦と、見えていた敵の艦の被雷・誘爆・撃沈 */
 export function bigSeaEvents(rp: SideReplay): Big[] {
@@ -149,7 +183,7 @@ export function bigSeaEvents(rp: SideReplay): Big[] {
   const sunk = new Set(rp.ownSunk ?? []);
   for (const e of rp.events) {
     // 沈没は自軍の艦だけ(陸の部隊の壊滅は命中の印の「撃破」で出す)
-    const kind = e.type === "torpedoHit" ? "torpedoHit" : e.type === "shipDamage" && e.kind === "magazine" ? "magazine" : e.type === "destroyed" && sunk.has(e.unitId) ? "sunk" : undefined;
+    const kind = e.type === "torpedoHit" ? "torpedoHit" : e.type === "missileHit" ? "missileHit" : e.type === "shipDamage" && e.kind === "magazine" ? "magazine" : e.type === "destroyed" && sunk.has(e.unitId) ? "sunk" : undefined;
     if (!kind) continue;
     // 陸の部隊の壊滅は、ここでは扱わない(艦の軌跡だけを持つ海戦の再生で使う)
     const at = ownAt(e);
@@ -162,6 +196,7 @@ export function bigSeaEvents(rp: SideReplay): Big[] {
 const BIG_SEC = 240;
 const BIG_LABEL: Record<Big["kind"], [string, string]> = {
   torpedoHit: ["被雷!", "魚雷命中!"],
+  missileHit: ["誘導弾被弾!", "誘導弾命中!"],
   magazine: ["誘爆!", "誘爆!"],
   sunk: ["沈没", "撃沈!"],
 };

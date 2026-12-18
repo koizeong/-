@@ -774,7 +774,7 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
     formations: n ? Object.entries(n.formations).map(([id, f]) => ({ id, name: f.name })) : [],
     defaultFormation: n?.defaultFormation ?? "",
     changeSeconds: n?.changeSeconds ?? 0,
-    shipToes: Object.fromEntries(ships.map(([id, t]) => [id, { carrier: !!t.carrier, ...(t.ship ? { single: true, type: t.ship.type, ...(t.ship.abbr ? { abbr: t.ship.abbr } : {}) } : {}), ...((t.ship?.batteries ?? []).some((b) => !!ctx.weapons.weapons[b.weapon]?.torpedoRun) ? { torpedoes: true } : {}) }])),
+    shipToes: Object.fromEntries(ships.map(([id, t]) => [id, { carrier: !!t.carrier, ...(t.ship ? { single: true, type: t.ship.type, ...(t.ship.abbr ? { abbr: t.ship.abbr } : {}) } : {}), ...((t.ship?.batteries ?? []).some((b) => !!ctx.weapons.weapons[b.weapon]?.torpedoRun) ? { torpedoes: true } : {}), ...(ctx.rules.naval?.missiles && (t.ship?.batteries ?? []).some((b) => b.guns > 0 && !!ctx.weapons.weapons[b.weapon]?.missile) ? { missiles: true } : {}) }])),
     airToes: Object.fromEntries(
       air.map(([id, t]) => [
         id,

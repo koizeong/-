@@ -94,7 +94,7 @@ export interface ScenarioInfo {
     changeSeconds: number;
     /** 艦艇の戦隊の編制表(ID → 空母か) */
     /** single:1隻ずつの艦(編制表の ship。艦を選ぶと戦隊の旗艦を選ぶ)。type:艦種 */
-    shipToes: Record<string, { carrier: boolean; single?: boolean; type?: string; torpedoes?: boolean; abbr?: string }>;
+    shipToes: Record<string, { carrier: boolean; single?: boolean; type?: string; torpedoes?: boolean; missiles?: boolean; abbr?: string }>;
     /** 自沈できる艦の戦力の上限(これを下回るか動けない艦。ルールパックの naval.crew.scuttleBelow) */
     scuttleBelow?: number;
     /** 肉薄雷撃:撃つ距離(m)と、命じられる戦隊の旗艦の艦種(ルールパックの naval.torpedoes.closeLaunchM・closeAttackLeaders) */
@@ -815,7 +815,7 @@ export const TutorialUntilSchema = z.union([
   z.object({
     type: z.literal("sea"),
     squadron: z.string().optional(),
-    field: z.enum(["toward", "route", "course", "speed", "formation", "turn", "engage", "fire", "torpedoes", "reaction", "smoke", "evade"]),
+    field: z.enum(["toward", "route", "course", "speed", "formation", "turn", "engage", "fire", "torpedoes", "missiles", "reaction", "smoke", "evade"]),
     value: z.union([z.string(), z.boolean()]).optional(),
   }),
   /** そのターンの作戦フェイズになった(ターン終了を押して、再生が終わった) */

@@ -73,6 +73,7 @@ export function SquadronControls({ game, u }: { game: Game; u: OwnUnitView }) {
   const band = engage && typeof engage.band === "string" ? engage.band : undefined;
   const fire = draft.fire ?? sq.fire;
   const torpedoes = draft.torpedoes ?? sq.torpedoes;
+  const missiles = draft.missiles ?? sq.missiles ?? "free";
   const smoke = draft.smoke ?? sq.smoke;
   const evade = draft.evade ?? sq.evade;
   const course = draft.course ?? (draft.toward || sq.toward ? undefined : sq.course);
@@ -80,6 +81,7 @@ export function SquadronControls({ game, u }: { game: Game; u: OwnUnitView }) {
   const targetName = (cid: string) => view.contacts.find((c) => c.contactId === cid)?.shipType ?? "敵の艦";
   const parent = sq.parent;
   const hasTubes = ships.some((x) => fleet.shipToes[x.toe]?.torpedoes);
+  const hasMissiles = ships.some((x) => fleet.shipToes[x.toe]?.missiles);
   const guideLead = (g: string) => view.squadrons?.[g]?.ships.find((x) => view.own.some((o) => o.id === x && o.strength > 0));
   // 肉薄雷撃:旗艦が巡洋艦・駆逐艦の戦隊だけ
   const close = fleet.torpedoClose && ships[0] && fleet.torpedoClose.leaders.includes(fleet.shipToes[ships[0].toe]?.type ?? "") ? fleet.torpedoClose : undefined;
@@ -225,6 +227,17 @@ export function SquadronControls({ game, u }: { game: Game; u: OwnUnitView }) {
               肉薄
             </button>
           )}
+        </div>
+      )}
+      {hasMissiles && (
+        <div className="row">
+          誘導弾:
+          <button className={missiles === "free" ? "on" : ""} data-testid="sea-missile-free" title="味方のだれかが見ている敵の艦が射程に入れば撃つ(水平線の向こうへも)" onClick={() => set({ missiles: "free" })}>
+            撃て
+          </button>
+          <button className={missiles === "hold" ? "on" : ""} data-testid="sea-missile-hold" title="対艦誘導弾を撃たずに取っておく" onClick={() => set({ missiles: "hold" })}>
+            待て
+          </button>
         </div>
       )}
       {(() => {

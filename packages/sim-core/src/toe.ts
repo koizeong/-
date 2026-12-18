@@ -135,6 +135,11 @@ export const ToeSchema = z.object({
   /** 対水上の電探の探知距離(m)。この距離までの艦艇は、夜・天候の視界によらず位置だけは分かる(省略は電探なし) */
   radarRangeM: z.number().positive().optional(),
   /**
+   * 対空の捜索電探の探知距離(m。CW6)。飛んでいる航空隊をこの距離まで、夜・天候の視界によらず見つける(低く飛ぶ機=編制表の air.altitude が low は
+   * ルールパックの airGroups.lowAltitudeRadarShare 倍まで)。艦の対空捜索電探と早期警戒機。省略は目で見る距離(airGroups.detectRangeM)だけ
+   */
+  airSearchRadarM: z.number().positive().optional(),
+  /**
    * 射撃用の電探(艦の主砲の射撃指揮)。rangeM までの目標には、電探の反応だけでも当たりやすく(hitMultiplier。省略はルールパックの値)、
    * 距離を電探で測るので射撃の修正が速い(rangingMultiplier 倍の時間で済む。省略はルールパックの値)。時代ごとの電探の差は艦級ごとに書く
    */

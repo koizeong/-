@@ -9,7 +9,7 @@ import { BAND, minus, pairingBalance, pairings } from "./Report.js";
 import { drawSymbol, largestShipAbbr, specOf, symbolTop } from "./symbols.js";
 import { buildSorties, drawDarkness, drawFlak, drawGround, drawImpactSmoke, drawMuzzleFlashes, drawVolleys, drawHaze, drawPrecipitation, buildAirShow, drawAirShow, retimeAirImpacts, retimeAirHitMarks, drawSorties, drawWreck, h01 } from "./flavor.js";
 import { unitLabel } from "./names.js";
-import { bigSeaEvents, drawBigSeaEvents, drawShellFire, drawTorpedoWakes } from "./seafx.js";
+import { bigSeaEvents, drawBigSeaEvents, drawMissileTrails, drawShellFire, drawTorpedoWakes } from "./seafx.js";
 import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
 import { aircraftOf, airSendDraft, sortiePlan } from "./FleetList.js";
@@ -2002,6 +2002,7 @@ export function MapView({ game }: { game: Game }) {
     // 再生中の海戦:砲弾の飛翔と着弾(命中・水柱)、雷跡、被雷・誘爆・撃沈(何が起きたか分かるように、演出を切っても出す)
     if (rp && replaying) {
       drawTorpedoWakes(fx, rp);
+      drawMissileTrails(fx, rp);
       drawShellFire(fx, rp);
       drawBigSeaEvents(fx, bigSeaEvents(rp));
       // 陸・空の命中・撃破(海戦の「命中」と同じ見せ方)

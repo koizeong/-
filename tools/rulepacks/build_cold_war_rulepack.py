@@ -26,7 +26,7 @@ rp["notes"] = (
     "誘導弾の当たり(combat.guided)と暗視・熱線映像の照準器(detection.sights)を足した。砲の安定装置は装備品の stabilized で効く。"
     "根拠と残りの裏取りは docs/research/cold-war.md。数値はすべて仮置き"
 )
-rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター・空中機動。作戦はフルダ峡谷 1980・1962 の v0 だけ)。数値はすべて仮置きです"
+rp["tuning"] = "冷戦の時代ルールは作りはじめです(誘導弾・安定装置・熱線映像・地対空誘導弾の高さの帯・攻撃ヘリコプター・空中機動。作戦はフルダ峡谷 1980・1962 と東地中海 1980 の v0 だけ)。数値はすべて仮置きです"
 
 # ---------------------------------------------------------------- 誘導弾(docs/research/cold-war.md の 2.1・3.1)
 # 手動指令(MCLOS。AT-3 サガー):射手が飛ぶ間ずっと操縦桿で誘導する。当たりは練度で大きく変わる
@@ -114,6 +114,13 @@ rp["naval"]["missiles"] = {
     "deckShare": 0.2,
     "fireChance": 0.6,
 }
+
+# 艦隊の防空(CW6):上空直衛の戦闘機は、守る艦隊から capPursuitM の内に来た敵の攻撃機・偵察機を迎え撃ちに出る
+# (第6艦隊の F-14 の上空直衛の輪は艦隊から 150〜250 海里とされる=外周の空の戦い。ここでは持ち場を敵の来る向きへ 200km 前に出し、そこから 350km の内の敵を迎え撃つ、仮置き。TODO(要裏取り):出典候補は
+# Friedman『The US Maritime Strategy』、Lehman の「外周の空の戦い」の資料)。低く飛ぶ機は対空の捜索電探で 15% の距離まで(水平線)
+rp["airGroups"]["capPursuitM"] = 350000
+rp["airGroups"]["capStationM"] = 200000
+rp["airGroups"]["lowAltitudeRadarShare"] = 0.15
 
 out = ROOT / "data/rulepacks/cold-war.json"
 out.write_text(json.dumps(rp, ensure_ascii=False, indent=2) + "\n")

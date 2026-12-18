@@ -1,0 +1,1262 @@
+{
+  "id": "cw-naval",
+  "notes": "架空の米ソ大戦(1980年)の米第6艦隊・ソ連の第5作戦戦隊の艦級と、艦上機・陸上の攻撃機。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_naval.py)。",
+  "toes": {
+    "us80-cvn-nimitz": {
+      "name": "ニミッツ級原子力空母",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 972,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "ニミッツ級原子力空母",
+          "count": 1,
+          "hitPoints": 2786,
+          "weapons": [
+            {
+              "weapon": "us80-seasparrow",
+              "count": 3
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "carrier",
+        "displacementT": 91400,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [],
+        "missileDefense": [
+          {
+            "name": "シースパロー",
+            "kind": "point",
+            "rangeM": 14000,
+            "perMin": 2,
+            "pk": 0.4
+          },
+          {
+            "name": "ファランクス",
+            "kind": "point",
+            "rangeM": 1500,
+            "perMin": 2,
+            "pk": 0.3
+          }
+        ],
+        "chaff": true
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 40000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "us",
+      "notes": "ファランクスは1980年から順に積まれた。TODO(要裏取り)",
+      "carrier": true,
+      "airSearchRadarM": 350000
+    },
+    "us80-cg-belknap": {
+      "name": "ベルナップ級ミサイル巡洋艦",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1003,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "ベルナップ級ミサイル巡洋艦",
+          "count": 1,
+          "hitPoints": 348,
+          "weapons": [
+            {
+              "weapon": "us80-5in54",
+              "count": 1
+            },
+            {
+              "weapon": "us80-sm1",
+              "count": 2
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "light_cruiser",
+        "displacementT": 7900,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "us80-5in54",
+            "guns": 1,
+            "bow": 1,
+            "beam": 1,
+            "stern": 1
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "テリア・SM-1ER",
+            "kind": "area",
+            "rangeM": 60000,
+            "perMin": 2,
+            "pk": 0.5
+          },
+          {
+            "name": "ファランクス",
+            "kind": "point",
+            "rangeM": 1500,
+            "perMin": 2,
+            "pk": 0.3
+          }
+        ],
+        "chaff": true,
+        "abbr": "CG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 40000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "us",
+      "notes": "ハープーンは1980年代の初めに後付け(ここでは載せない)。TODO(要裏取り)",
+      "airSearchRadarM": 350000
+    },
+    "us80-ddg-adams": {
+      "name": "チャールズ・F・アダムズ級ミサイル駆逐艦",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1019,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "チャールズ・F・アダムズ級ミサイル駆逐艦",
+          "count": 1,
+          "hitPoints": 215,
+          "weapons": [
+            {
+              "weapon": "us80-5in54",
+              "count": 2
+            },
+            {
+              "weapon": "us80-harpoon",
+              "count": 4
+            },
+            {
+              "weapon": "us80-sm1",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "destroyer",
+        "displacementT": 4500,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "us80-5in54",
+            "guns": 2,
+            "bow": 1,
+            "beam": 2,
+            "stern": 1
+          },
+          {
+            "weapon": "us80-harpoon",
+            "guns": 4,
+            "bow": 4,
+            "beam": 4,
+            "stern": 4
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "ターター・SM-1MR",
+            "kind": "area",
+            "rangeM": 35000,
+            "perMin": 1,
+            "pk": 0.5
+          }
+        ],
+        "chaff": true,
+        "abbr": "DDG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 35000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "us",
+      "notes": "Mk13・Mk11 の発射機から SM-1 とハープーンを撃つ(ハープーンを積んだ艦の数・時期は TODO(要裏取り))",
+      "airSearchRadarM": 250000
+    },
+    "us80-dd-spruance": {
+      "name": "スプルーアンス級駆逐艦",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1003,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "スプルーアンス級駆逐艦",
+          "count": 1,
+          "hitPoints": 344,
+          "weapons": [
+            {
+              "weapon": "us80-5in54",
+              "count": 2
+            },
+            {
+              "weapon": "us80-seasparrow",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "destroyer",
+        "displacementT": 7800,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "us80-5in54",
+            "guns": 2,
+            "bow": 1,
+            "beam": 2,
+            "stern": 1
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "シースパロー",
+            "kind": "point",
+            "rangeM": 14000,
+            "perMin": 2,
+            "pk": 0.4
+          }
+        ],
+        "chaff": true
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 35000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "us",
+      "notes": "ハープーン・ファランクスは1980年ごろから順に後付け(ここでは載せない)。TODO(要裏取り)",
+      "airSearchRadarM": 200000
+    },
+    "us80-ffg-perry": {
+      "name": "オリバー・ハザード・ペリー級ミサイルフリゲート",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 895,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "オリバー・ハザード・ペリー級ミサイルフリゲート",
+          "count": 1,
+          "hitPoints": 199,
+          "weapons": [
+            {
+              "weapon": "us80-76mm",
+              "count": 1
+            },
+            {
+              "weapon": "us80-harpoon",
+              "count": 4
+            },
+            {
+              "weapon": "us80-sm1",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "escort",
+        "displacementT": 4100,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "us80-76mm",
+            "guns": 1,
+            "bow": 1,
+            "beam": 1,
+            "stern": 1
+          },
+          {
+            "weapon": "us80-harpoon",
+            "guns": 4,
+            "bow": 4,
+            "beam": 4,
+            "stern": 4
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "SM-1MR",
+            "kind": "area",
+            "rangeM": 35000,
+            "perMin": 1,
+            "pk": 0.5
+          },
+          {
+            "name": "ファランクス",
+            "kind": "point",
+            "rangeM": 1500,
+            "perMin": 2,
+            "pk": 0.3
+          }
+        ],
+        "chaff": true,
+        "abbr": "FFG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 35000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "us",
+      "notes": "1980年はまだ数隻。Mk13 の発射機の弾庫は SM-1 36・ハープーン 4。TODO(要裏取り)",
+      "airSearchRadarM": 250000
+    },
+    "us80-ff-knox": {
+      "name": "ノックス級フリゲート",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 833,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "ノックス級フリゲート",
+          "count": 1,
+          "hitPoints": 203,
+          "weapons": [
+            {
+              "weapon": "us80-5in54",
+              "count": 1
+            },
+            {
+              "weapon": "us80-harpoon",
+              "count": 2
+            },
+            {
+              "weapon": "us80-seasparrow",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "escort",
+        "displacementT": 4200,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "us80-5in54",
+            "guns": 1,
+            "bow": 1,
+            "beam": 0,
+            "stern": 1
+          },
+          {
+            "weapon": "us80-harpoon",
+            "guns": 2,
+            "bow": 2,
+            "beam": 2,
+            "stern": 2
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "シースパロー(BPDMS)",
+            "kind": "point",
+            "rangeM": 10000,
+            "perMin": 1,
+            "pk": 0.35
+          }
+        ],
+        "chaff": true,
+        "abbr": "FF"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 35000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "us",
+      "notes": "アスロックの発射機からハープーンを撃つ(弾の数は TODO(要裏取り))",
+      "airSearchRadarM": 150000
+    },
+    "su80-cg-kynda": {
+      "name": "キンダ級ミサイル巡洋艦(58型)",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1050,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "キンダ級ミサイル巡洋艦(58型)",
+          "count": 1,
+          "hitPoints": 256,
+          "weapons": [
+            {
+              "weapon": "su80-76mm",
+              "count": 4
+            },
+            {
+              "weapon": "su80-p35",
+              "count": 8
+            },
+            {
+              "weapon": "su80-san1",
+              "count": 1
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "light_cruiser",
+        "displacementT": 5500,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "su80-76mm",
+            "guns": 4,
+            "bow": 2,
+            "beam": 4,
+            "stern": 2
+          },
+          {
+            "weapon": "su80-p35",
+            "guns": 8,
+            "bow": 8,
+            "beam": 8,
+            "stern": 8
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "SA-N-1",
+            "kind": "area",
+            "rangeM": 22000,
+            "perMin": 1,
+            "pk": 0.4
+          },
+          {
+            "name": "AK-630",
+            "kind": "point",
+            "rangeM": 1500,
+            "perMin": 1,
+            "pk": 0.25
+          }
+        ],
+        "chaff": true,
+        "missileReloads": 1,
+        "abbr": "CG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 35000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "su",
+      "notes": "P-35 の4連装発射機2基と予備8発(水平線の向こうの目標は Tu-95RTs・ヘリコプターの誘導)。AK-630 は後の改装(TODO(要裏取り))",
+      "airSearchRadarM": 200000
+    },
+    "su80-cg-kresta1": {
+      "name": "クレスタ I 級ミサイル巡洋艦(1134型)",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1050,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "クレスタ I 級ミサイル巡洋艦(1134型)",
+          "count": 1,
+          "hitPoints": 333,
+          "weapons": [
+            {
+              "weapon": "su80-57mm",
+              "count": 4
+            },
+            {
+              "weapon": "su80-p35",
+              "count": 4
+            },
+            {
+              "weapon": "su80-san1",
+              "count": 2
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "light_cruiser",
+        "displacementT": 7500,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "su80-57mm",
+            "guns": 4,
+            "bow": 2,
+            "beam": 4,
+            "stern": 2
+          },
+          {
+            "weapon": "su80-p35",
+            "guns": 4,
+            "bow": 4,
+            "beam": 4,
+            "stern": 4
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "SA-N-1",
+            "kind": "area",
+            "rangeM": 22000,
+            "perMin": 2,
+            "pk": 0.4
+          }
+        ],
+        "chaff": true,
+        "abbr": "CG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 35000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)",
+      "airSearchRadarM": 250000
+    },
+    "su80-ddg-kashin": {
+      "name": "カシン級大型対潜艦(61型)",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1080,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "カシン級大型対潜艦(61型)",
+          "count": 1,
+          "hitPoints": 215,
+          "weapons": [
+            {
+              "weapon": "su80-76mm",
+              "count": 4
+            },
+            {
+              "weapon": "su80-san1",
+              "count": 2
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "destroyer",
+        "displacementT": 4500,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "su80-76mm",
+            "guns": 4,
+            "bow": 2,
+            "beam": 4,
+            "stern": 2
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "SA-N-1",
+            "kind": "area",
+            "rangeM": 22000,
+            "perMin": 2,
+            "pk": 0.4
+          }
+        ],
+        "chaff": true,
+        "abbr": "DDG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 30000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "su",
+      "notes": "改装した61M型は P-15M を4発積む(ここでは載せない)。TODO(要裏取り)",
+      "airSearchRadarM": 200000
+    },
+    "su80-ff-krivak": {
+      "name": "クリヴァク I 級警備艦(1135型)",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 988,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "クリヴァク I 級警備艦(1135型)",
+          "count": 1,
+          "hitPoints": 178,
+          "weapons": [
+            {
+              "weapon": "su80-76mm",
+              "count": 4
+            },
+            {
+              "weapon": "su80-san4",
+              "count": 2
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "escort",
+        "displacementT": 3600,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "su80-76mm",
+            "guns": 4,
+            "bow": 2,
+            "beam": 4,
+            "stern": 2
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "SA-N-4",
+            "kind": "point",
+            "rangeM": 12000,
+            "perMin": 1,
+            "pk": 0.4
+          }
+        ],
+        "chaff": true,
+        "abbr": "FFG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 25000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "su",
+      "notes": "前の4連装の発射機は対潜の URPK-4(対艦には使わない)。TODO(要裏取り)",
+      "airSearchRadarM": 120000
+    },
+    "su80-pg-nanuchka": {
+      "name": "ナヌチカ級小型ロケット艦(1234型)",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1080,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "ナヌチカ級小型ロケット艦(1234型)",
+          "count": 1,
+          "hitPoints": 43,
+          "weapons": [
+            {
+              "weapon": "su80-57mm",
+              "count": 2
+            },
+            {
+              "weapon": "su80-p120",
+              "count": 6
+            },
+            {
+              "weapon": "su80-san4",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "escort",
+        "displacementT": 670,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "su80-57mm",
+            "guns": 2,
+            "bow": 2,
+            "beam": 2,
+            "stern": 2
+          },
+          {
+            "weapon": "su80-p120",
+            "guns": 6,
+            "bow": 6,
+            "beam": 6,
+            "stern": 6
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "SA-N-4",
+            "kind": "point",
+            "rangeM": 12000,
+            "perMin": 1,
+            "pk": 0.35
+          }
+        ],
+        "chaff": false,
+        "abbr": "PG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 20000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)",
+      "airSearchRadarM": 60000
+    },
+    "su80-pgg-osa2": {
+      "name": "オーサ II 級ミサイル艇(205型)",
+      "branch": "naval",
+      "armorRatio": 0.1,
+      "frontageM": 0,
+      "naval": true,
+      "speedMpm": 1235,
+      "supply": {
+        "ammoCapacityT": 60,
+        "fuelCapacityT": 600,
+        "fuelPerKmT": 0.3
+      },
+      "elements": [
+        {
+          "name": "オーサ II 級ミサイル艇(205型)",
+          "count": 1,
+          "hitPoints": 18,
+          "weapons": [
+            {
+              "weapon": "su80-p15m",
+              "count": 4
+            },
+            {
+              "weapon": "naval_aa",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "ship": {
+        "type": "escort",
+        "displacementT": 245,
+        "beltMm": 0,
+        "deckMm": 0,
+        "turretMm": 0,
+        "batteries": [
+          {
+            "weapon": "su80-p15m",
+            "guns": 4,
+            "bow": 4,
+            "beam": 4,
+            "stern": 4
+          }
+        ],
+        "missileDefense": [
+          {
+            "name": "AK-230",
+            "kind": "point",
+            "rangeM": 1000,
+            "perMin": 1,
+            "pk": 0.15
+          }
+        ],
+        "chaff": false,
+        "abbr": "PTG"
+      },
+      "symbol": {
+        "modifiers": []
+      },
+      "radarRangeM": 15000,
+      "fireControlRadar": {
+        "rangeM": 20000
+      },
+      "nation": "su",
+      "notes": "P-15M 4発。ソ連の地中海の戦隊には付いていない(シリア・リビアの海軍の艦。TODO(要裏取り))",
+      "airSearchRadarM": 40000
+    },
+    "us80-f14a-12": {
+      "name": "F-14A 戦闘機隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 15000,
+        "radiusM": 800000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "us80-f14-aim",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "us80-a7e-12": {
+      "name": "A-7E 攻撃機隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 14167,
+        "radiusM": 800000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "us80-a7e-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "us80-a6e-10": {
+      "name": "A-6E 攻撃機隊(10機。ハープーン)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 13000,
+        "radiusM": 900000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 10,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "us80-harpoon-air",
+              "count": 2
+            },
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "ハープーンを A-6E が撃てるようになった時期は1980年代の初め(TODO(要裏取り))。1機2発は仮置き"
+    },
+    "us80-e2c-4": {
+      "name": "E-2C 早期警戒機(4機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 8333,
+        "radiusM": 300000,
+        "visionM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 4,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)",
+      "airSearchRadarM": 400000
+    },
+    "us80-p3c-2": {
+      "name": "P-3C 哨戒機(2機。シゴネラ)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 10000,
+        "radiusM": 2500000,
+        "visionM": 150000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 2,
+          "hitPoints": 3.0,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "su80-tu16k-10": {
+      "name": "Tu-16K-26 ミサイル爆撃機隊(10機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 13333,
+        "radiusM": 2000000,
+        "visionM": 200000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 10,
+          "hitPoints": 5.0,
+          "weapons": [
+            {
+              "weapon": "su80-ksr5",
+              "count": 1
+            },
+            {
+              "weapon": "su80-tail-gun",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "su80-tu22m2-10": {
+      "name": "Tu-22M2 ミサイル爆撃機隊(10機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 15000,
+        "radiusM": 2200000,
+        "visionM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 10,
+          "hitPoints": 5.5,
+          "weapons": [
+            {
+              "weapon": "su80-kh22",
+              "count": 1
+            },
+            {
+              "weapon": "su80-tail-gun",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "su80-tu95rts-2": {
+      "name": "Tu-95RTs 洋上偵察機(2機。目標の指示)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 11667,
+        "radiusM": 4000000,
+        "visionM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 2,
+          "hitPoints": 6.0,
+          "weapons": [
+            {
+              "weapon": "su80-tail-gun",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    }
+  }
+}

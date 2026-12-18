@@ -303,6 +303,8 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
   if (!r) return;
   // 飛行甲板の順番待ちを進める
   for (const u of units) if (u.deckBusySec !== undefined) u.deckBusySec = Math.max(0, u.deckBusySec - dt);
+  // 陣営ごとの、見えている敵の飛んでいる航空隊(迎え撃ちに使う。要るときだけ数える)
+  const seenAir = new Map<string, Set<string>>();
   for (const u of units) {
     const a = u.air;
     const spec = ctx.toes.toes[u.toe]!.air;
@@ -437,7 +439,11 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       if (!over || (a.untilSec !== undefined && tEnd >= a.untilSec)) {
         a.status = "returning";
         delete a.untilSec;
-      } else fly(over.pos);
+      } else {
+        // 迎え撃ち(airGroups.capPursuitM):陣営の誰かが見ている敵の攻撃機・索敵機の隊が守るものの近くにいれば、いちばん近い隊へ向かう
+        const prey = r.capPursuitM !== undefined && spec.role === "fighter" ? pursuitTarget(u, over.pos, r.capPursuitM, units, ctx, seenAir) : undefined;
+        fly(prey ? prey.pos : r.capStationM !== undefined && spec.role === "fighter" ? capStation(u, over.pos, r.capStationM, units, ctx, intel) : over.pos);
+      }
       continue;
     }
     if (a.status === "searching") {
@@ -506,6 +512,44 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       }
     }
   }
+}
+
+/** 前に出した上空直衛の持ち場(airGroups.capStationM):守るものから、敵の来る向きへ stationM */
+function capStation(f: Unit, anchor: Vec2, stationM: number, units: readonly Unit[], ctx: SimContext, intel: IntelState): Vec2 {
+  const entries = Object.entries(intel[f.side]?.entries ?? {});
+  const byId = new Map(units.map((x) => [x.id, x]));
+  const air = entries
+    .filter(([id]) => {
+      const e = byId.get(id);
+      return !!e && e.side !== f.side && !!ctx.toes.toes[e.toe]?.air && ctx.toes.toes[e.toe]!.air!.role !== "fighter";
+    })
+    .sort((p, q) => q[1].lastSeenTime - p[1].lastSeenTime || (p[0] < q[0] ? -1 : 1))[0];
+  const ship = air
+    ? undefined
+    : entries
+        .filter(([id]) => {
+          const e = byId.get(id);
+          return !!e && e.side !== f.side && isShip(e, ctx) && e.strength > 0;
+        })
+        .sort((p, q) => distance(p[1].lastSeenPos, anchor) - distance(q[1].lastSeenPos, anchor) || (p[0] < q[0] ? -1 : 1))[0];
+  const toward = (air ?? ship)?.[1].lastSeenPos;
+  if (!toward || distance(toward, anchor) < 1) return anchor;
+  const d = Math.min(stationM, distance(toward, anchor) * 0.5);
+  const k = d / distance(toward, anchor);
+  return { x: anchor.x + (toward.x - anchor.x) * k, y: anchor.y + (toward.y - anchor.y) * k };
+}
+
+/** 上空直衛の戦闘機が迎え撃つ敵の隊:守るものから withinM の内の、陣営の誰かが見ている敵の飛んでいる攻撃機・索敵機の隊のうち、戦闘機にいちばん近いもの */
+function pursuitTarget(f: Unit, anchor: Vec2, withinM: number, units: readonly Unit[], ctx: SimContext, cache: Map<string, Set<string>>): Unit | undefined {
+  let seen = cache.get(f.side);
+  if (!seen) {
+    const own = units.filter((x) => x.side === f.side && x.strength > 0);
+    seen = new Set(units.filter((e) => e.side !== f.side && e.strength > 0 && isAirborne(e) && own.some((o) => detectionLevel(o, e, ctx) > 0)).map((e) => e.id));
+    cache.set(f.side, seen);
+  }
+  return units
+    .filter((e) => seen!.has(e.id) && e.strength > 0 && isAirborne(e) && ctx.toes.toes[e.toe]!.air!.role !== "fighter" && distance(e.pos, anchor) <= withinM)
+    .sort((p, q) => distance(p.pos, f.pos) - distance(q.pos, f.pos) || (p.id < q.id ? -1 : 1))[0];
 }
 
 /**

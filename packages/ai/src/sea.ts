@@ -1,4 +1,4 @@
-import { distance, squadronMainRange, type SeaBand, type SeaOrder, type SideView, type SimContext, type SquadronState, type Vec2 } from "@brigade/sim-core";
+import { distance, missileBatteries, missileLoadOf, squadronMainRange, type Unit, type SeaBand, type SeaOrder, type SideView, type SimContext, type SquadronState, type Vec2 } from "@brigade/sim-core";
 import { blockObjectives, CARRIER_STANDOFF_M, mainApLeft, navigable, RETIRE_BELOW, retreatPoint, searchPoint, SHIP_WEIGHT, torpedoesSpent, UNKNOWN_SHIP_WEIGHT } from "./naval.js";
 
 /**
@@ -30,6 +30,12 @@ const RETIRE_STEP_M = 20000;
 const ESCORT_ENGAGE_M = 50000;
 /** 空母が寄る、最後に見た敵の艦からの距離(攻撃隊の届く距離の目安)と、地図の端を見る先の距離 */
 const CARRIER_HOLD_M = 250000;
+/** 対艦誘導弾のある海戦(ルールパックの naval.missiles):空母は知っている敵の艦からこの距離(m)より寄らず、この距離より近ければ離れる */
+const CARRIER_HOLD_MISSILE_M = 400000;
+const CARRIER_STANDOFF_MISSILE_M = 180000;
+/** 誘導弾の残る戦隊が保つ距離(誘導弾の射程に対する割合):これより近ければ離れ、遠ければ寄る */
+const MISSILE_KEEP_MIN = 0.5;
+const MISSILE_KEEP_MAX = 0.85;
 const EDGE_LOOKAHEAD_M = 60000;
 const ESCORT_STATION_M = 10000;
 /** 主砲の徹甲弾がこれより少なく、魚雷も撃ち尽くした戦隊は引き揚げる */
@@ -89,6 +95,7 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
   const enemySubs = view.contacts.filter((c) => c.shipType === "submarine" && !c.destroyed && view.time - c.lastSeenTime <= SUB_HUNT_S);
   const carriers = Object.entries(squadrons).filter(([, sq]) => members(sq, view).some((u) => ctx.toes.toes[u.toe]?.carrier));
   const withdraw = ctx.scenario.withdrawBy.find((w) => w.side === view.side && view.turn >= w.fromTurn);
+  const missileEra = !!ctx.rules.naval?.missiles;
   const urgency = ctx.scenario.victory[view.side]?.urgency ?? 0;
   const urgent = urgency > 0 && ctx.scenario.maxTurns - view.turn + 1 <= urgency * ctx.scenario.maxTurns;
 
@@ -110,6 +117,11 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
     };
     const at = centroid(ms);
     const isCarrier = ms.some((u) => ctx.toes.toes[u.toe]?.carrier);
+    // 対艦誘導弾(CW6):戦隊の残る誘導弾のいちばん遠い射程と、狙う敵の艦(見えているか、少し前に知った近いもの)
+    const missileReach = missileEra
+      ? Math.max(0, ...ms.flatMap((u) => missileBatteries(u as unknown as Unit, ctx).filter((b) => (missileLoadOf(u as unknown as Unit, ctx).left[b.weapon] ?? 0) > 0).map((b) => ctx.weapons.weapons[b.weapon]!.missile!.rangeM)))
+      : 0;
+    const missileTarget = [...recent].sort((p, q) => distance(p.pos, at) - distance(q.pos, at) || (p.contactId < q.contactId ? -1 : 1))[0];
     const ddOnly = ms.every((u) => shipType(u, ctx) === "destroyer");
     // 夜の奇襲:まだ撃たれていなければ、交戦の帯(夜は近距離)に入るまで撃たない(発砲の光で居場所を明かさず、遠くから当たらない弾を撒かない。サボ島沖)
     const nightFire = night && !ms.some((u) => u.firstHitSec !== undefined) ? "band" : "free";
@@ -163,8 +175,10 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
       flag("evade", false);
     } else if (isCarrier) {
       want("ring");
-      if (nearest && distance(nearest.pos, at) < CARRIER_STANDOFF_M) {
-        const p = retreatPoint(at, nearest.pos, RETIRE_STEP_M, ctx);
+      // 誘導弾の時代は、見えていなくても知っている敵の艦から遠く離れる(水平線の向こうから撃たれる)
+      const threat = missileEra ? [...recent].sort((p, q) => distance(p.pos, at) - distance(q.pos, at) || (p.contactId < q.contactId ? -1 : 1))[0] : nearest;
+      if (threat && distance(threat.pos, at) < (missileEra ? CARRIER_STANDOFF_MISSILE_M : CARRIER_STANDOFF_M)) {
+        const p = retreatPoint(at, threat.pos, RETIRE_STEP_M, ctx);
         if (p) toward(p);
         speed("flank");
       } else {
@@ -174,7 +188,7 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
         const seen = [...recent].sort((p, q) => q.lastSeenTime - p.lastSeenTime || (p.contactId < q.contactId ? -1 : 1))[0];
         const rad = ((lead.facing ?? 0) * Math.PI) / 180;
         const ahead = { x: at.x + Math.sin(rad) * EDGE_LOOKAHEAD_M, y: at.y + Math.cos(rad) * EDGE_LOOKAHEAD_M };
-        if (seen && distance(seen.pos, at) > CARRIER_HOLD_M) toward(seen.pos);
+        if (seen && distance(seen.pos, at) > (missileEra ? CARRIER_HOLD_MISSILE_M : CARRIER_HOLD_M)) toward(seen.pos);
         else if (!seen && !sq.toward && !navigable(ahead, ctx)) toward({ x: ctx.terrain.widthM / 2, y: ctx.terrain.heightM / 2 });
       }
     } else if (goalPress) {
@@ -190,6 +204,24 @@ export function squadronOrders(view: SideView, ctx: SimContext, useTaskForces = 
       speed("flank");
       flag("smoke", true);
       flag("evade", false);
+    } else if (!carriers.length && missileReach > 0 && missileTarget) {
+      // 誘導弾の残る戦隊(空母の護衛でないもの):誘導弾の届く距離を保ち、砲の距離へは寄らない(撃つのはエンジンが自動で)。撃ち尽くせばふつうに戦う
+      want("line_ahead");
+      const d = distance(missileTarget.pos, at);
+      if (d < missileReach * MISSILE_KEEP_MIN) {
+        const p = retreatPoint(at, missileTarget.pos, RETIRE_STEP_M, ctx);
+        if (p) toward(p);
+        speed("flank");
+      } else if (d > missileReach * MISSILE_KEEP_MAX) {
+        toward(missileTarget.pos);
+        speed("battle");
+      } else {
+        // 持ち場で待つ(弧を描いて同じあたりにとどまる)
+        if (sq.engage) set("engage", null);
+        toward(retreatPoint(at, missileTarget.pos, 3000, ctx) ?? at);
+        speed("cruise");
+      }
+      flag("smoke", false);
     } else if (subHunt(ms, enemySubs, nearest, at, ctx)) {
       // 対潜:近くで知られた潜水艦の位置へ、探信儀の使える速さで向かう(着けば爆雷の攻撃はエンジンが自動でする)
       const sub = subHunt(ms, enemySubs, nearest, at, ctx)!;

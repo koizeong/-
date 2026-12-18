@@ -1,0 +1,546 @@
+{
+  "id": "cw-naval",
+  "notes": "架空の米ソ大戦(1980年)の艦砲・対艦誘導弾・艦対空誘導弾・海の航空隊の武器。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_naval.py)。",
+  "weapons": {
+    "us80-5in54": {
+      "name": "5in/54 砲 Mk42・Mk45(1門)",
+      "bands": [
+        {
+          "maxRangeM": 5000,
+          "power": 10
+        },
+        {
+          "maxRangeM": 15000,
+          "power": 7
+        },
+        {
+          "maxRangeM": 23000,
+          "power": 3
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 1.5,
+      "naval": {
+        "rofPerMin": 20,
+        "shellKg": 31.8,
+        "beltPenetration": [
+          {
+            "rangeM": 5000,
+            "mm": 60
+          },
+          {
+            "rangeM": 10000,
+            "mm": 40
+          },
+          {
+            "rangeM": 15000,
+            "mm": 25
+          }
+        ],
+        "deckPenetration": [
+          {
+            "rangeM": 5000,
+            "mm": 10
+          },
+          {
+            "rangeM": 10000,
+            "mm": 20
+          },
+          {
+            "rangeM": 15000,
+            "mm": 30
+          }
+        ]
+      }
+    },
+    "us80-76mm": {
+      "name": "76mm/62 砲 Mk75(1門)",
+      "bands": [
+        {
+          "maxRangeM": 5000,
+          "power": 5
+        },
+        {
+          "maxRangeM": 12000,
+          "power": 3
+        },
+        {
+          "maxRangeM": 16000,
+          "power": 1
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 1.2,
+      "naval": {
+        "rofPerMin": 40,
+        "shellKg": 6.3,
+        "beltPenetration": [
+          {
+            "rangeM": 5000,
+            "mm": 25
+          },
+          {
+            "rangeM": 10000,
+            "mm": 15
+          }
+        ],
+        "deckPenetration": [
+          {
+            "rangeM": 5000,
+            "mm": 5
+          },
+          {
+            "rangeM": 10000,
+            "mm": 10
+          }
+        ]
+      }
+    },
+    "su80-76mm": {
+      "name": "76mm/59 砲 AK-726(1門)",
+      "bands": [
+        {
+          "maxRangeM": 5000,
+          "power": 5
+        },
+        {
+          "maxRangeM": 12000,
+          "power": 3
+        },
+        {
+          "maxRangeM": 15000,
+          "power": 1
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 1.2,
+      "naval": {
+        "rofPerMin": 45,
+        "shellKg": 5.9,
+        "beltPenetration": [
+          {
+            "rangeM": 5000,
+            "mm": 25
+          },
+          {
+            "rangeM": 10000,
+            "mm": 15
+          }
+        ],
+        "deckPenetration": [
+          {
+            "rangeM": 5000,
+            "mm": 5
+          },
+          {
+            "rangeM": 10000,
+            "mm": 10
+          }
+        ]
+      }
+    },
+    "su80-57mm": {
+      "name": "57mm/75 砲 AK-725(1門)",
+      "bands": [
+        {
+          "maxRangeM": 4000,
+          "power": 3
+        },
+        {
+          "maxRangeM": 8000,
+          "power": 1.5
+        },
+        {
+          "maxRangeM": 12000,
+          "power": 0.5
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 1.5,
+      "naval": {
+        "rofPerMin": 100,
+        "shellKg": 2.8,
+        "beltPenetration": [
+          {
+            "rangeM": 3000,
+            "mm": 15
+          },
+          {
+            "rangeM": 6000,
+            "mm": 8
+          }
+        ],
+        "deckPenetration": [
+          {
+            "rangeM": 3000,
+            "mm": 3
+          },
+          {
+            "rangeM": 6000,
+            "mm": 5
+          }
+        ]
+      }
+    },
+    "us80-harpoon": {
+      "name": "対艦誘導弾 RGM-84A ハープーン",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 110000,
+        "speedMps": 248,
+        "warheadKg": 221,
+        "penMm": 0,
+        "seekerRangeM": 20000,
+        "seaSkimming": true,
+        "reliability": 0.9
+      }
+    },
+    "us80-harpoon-air": {
+      "name": "空対艦誘導弾 AGM-84A ハープーン",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 120000,
+        "speedMps": 248,
+        "warheadKg": 221,
+        "penMm": 0,
+        "seekerRangeM": 20000,
+        "seaSkimming": true,
+        "reliability": 0.9
+      }
+    },
+    "su80-p15m": {
+      "name": "対艦誘導弾 P-15M テルミート(SS-N-2C スティクス)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 80000,
+        "speedMps": 297,
+        "warheadKg": 513,
+        "penMm": 0,
+        "seekerRangeM": 15000,
+        "seaSkimming": false,
+        "reliability": 0.85
+      }
+    },
+    "su80-p120": {
+      "name": "対艦誘導弾 P-120 マラヒート(SS-N-9 サイレン)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 120000,
+        "speedMps": 297,
+        "warheadKg": 500,
+        "penMm": 0,
+        "seekerRangeM": 20000,
+        "seaSkimming": true,
+        "reliability": 0.85
+      }
+    },
+    "su80-p35": {
+      "name": "対艦誘導弾 P-35(SS-N-3B シャドック)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 300000,
+        "speedMps": 462,
+        "warheadKg": 800,
+        "penMm": 0,
+        "seekerRangeM": 25000,
+        "seaSkimming": false,
+        "reliability": 0.8
+      }
+    },
+    "su80-ksr5": {
+      "name": "空対艦誘導弾 KSR-5(AS-6 キングフィッシュ)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 300000,
+        "speedMps": 990,
+        "warheadKg": 850,
+        "penMm": 200,
+        "seekerRangeM": 30000,
+        "seaSkimming": false,
+        "reliability": 0.8
+      }
+    },
+    "su80-kh22": {
+      "name": "空対艦誘導弾 Kh-22(AS-4 キッチン)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "missile": {
+        "rangeM": 400000,
+        "speedMps": 1155,
+        "warheadKg": 960,
+        "penMm": 300,
+        "seekerRangeM": 30000,
+        "seaSkimming": false,
+        "reliability": 0.8
+      }
+    },
+    "us80-sm1": {
+      "name": "艦対空誘導弾 SM-1・テリア(1基)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 6.0,
+      "antiAirAltitude": "both",
+      "antiAirRadiusM": 40000
+    },
+    "us80-seasparrow": {
+      "name": "個艦防空誘導弾 シースパロー(1基)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 3.0,
+      "antiAirAltitude": "both",
+      "antiAirRadiusM": 14000
+    },
+    "su80-san1": {
+      "name": "艦対空誘導弾 M-1 ヴォルナ(SA-N-1)(1基)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 4.5,
+      "antiAirAltitude": "both",
+      "antiAirRadiusM": 22000
+    },
+    "su80-san4": {
+      "name": "個艦防空誘導弾 オサ-M(SA-N-4)(1基)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0001,
+      "suppression": 0.5,
+      "antiAir": 3.0,
+      "antiAirAltitude": "both",
+      "antiAirRadiusM": 12000
+    },
+    "us80-f14-aim": {
+      "name": "F-14A のミサイル(AIM-54・AIM-7・AIM-9)と機関砲(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.5
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 6.0
+    },
+    "us80-a7e-bombs": {
+      "name": "A-7E の爆弾(Mk 83 4発・1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 120
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.5,
+      "airOrdnance": {
+        "kind": "bomb",
+        "kg": 454,
+        "deckPenetrationMm": 40
+      }
+    },
+    "us80-a6e-bombs": {
+      "name": "A-6E の爆弾(Mk 83 8発・1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 200
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.0,
+      "airOrdnance": {
+        "kind": "bomb",
+        "kg": 454,
+        "deckPenetrationMm": 40
+      }
+    },
+    "su80-tail-gun": {
+      "name": "爆撃機の尾部機関砲(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.1
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0.0,
+      "suppression": 0.5,
+      "antiAir": 0.8
+    }
+  }
+}
