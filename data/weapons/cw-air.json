@@ -1,0 +1,539 @@
+{
+  "id": "cw-air",
+  "notes": "架空の米ソ大戦(1980年)の航空戦だけの作戦の空対空・地対空の誘導弾と機関砲・対地の兵装。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_air.py)。",
+  "weapons": {
+    "cwa-aim7f": {
+      "name": "空対空誘導弾 AIM-7F スパロー",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 45000,
+        "minRangeM": 1500,
+        "speedMps": 1320,
+        "guidance": "semiActive",
+        "pk": 0.55,
+        "reliability": 0.85
+      }
+    },
+    "cwa-aim7e": {
+      "name": "空対空誘導弾 AIM-7E スパロー",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 30000,
+        "minRangeM": 1500,
+        "speedMps": 1155,
+        "guidance": "semiActive",
+        "pk": 0.45,
+        "reliability": 0.7
+      }
+    },
+    "cwa-aim9l": {
+      "name": "空対空誘導弾 AIM-9L サイドワインダー",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 12000,
+        "minRangeM": 500,
+        "speedMps": 825,
+        "guidance": "ir",
+        "pk": 0.75,
+        "reliability": 0.9
+      }
+    },
+    "cwa-aim9j": {
+      "name": "空対空誘導弾 AIM-9J サイドワインダー",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 8000,
+        "minRangeM": 500,
+        "speedMps": 825,
+        "guidance": "ir",
+        "pk": 0.55,
+        "reliability": 0.85
+      }
+    },
+    "cwa-r23r": {
+      "name": "空対空誘導弾 R-23R(AA-7 エイペックス)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 35000,
+        "minRangeM": 1000,
+        "speedMps": 990,
+        "guidance": "semiActive",
+        "pk": 0.45,
+        "reliability": 0.75
+      }
+    },
+    "cwa-r60": {
+      "name": "空対空誘導弾 R-60(AA-8 エイフィッド)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 7000,
+        "minRangeM": 300,
+        "speedMps": 825,
+        "guidance": "ir",
+        "pk": 0.6,
+        "reliability": 0.85
+      }
+    },
+    "cwa-r13m": {
+      "name": "空対空誘導弾 R-13M(AA-2 アトール)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 8000,
+        "minRangeM": 500,
+        "speedMps": 825,
+        "guidance": "ir",
+        "pk": 0.5,
+        "reliability": 0.8
+      }
+    },
+    "cwa-m61": {
+      "name": "20mm 機関砲 M61(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 1.0
+    },
+    "cwa-gsh23": {
+      "name": "23mm 機関砲 GSh-23L(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.05
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.8
+    },
+    "cwa-gsh6": {
+      "name": "23mm・30mm 機関砲(MiG-27・Su-24。1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 2.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.2
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.5,
+      "antiAir": 0.5
+    },
+    "cwa-f4-bombs": {
+      "name": "F-4E の爆弾(Mk 82 など。1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 100
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0
+    },
+    "cwa-su17-bombs": {
+      "name": "Su-17M3 の爆弾(FAB-250 など。1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 90
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0
+    },
+    "cwa-mig27-bombs": {
+      "name": "MiG-27 の爆弾(FAB-500 など。1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 110
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0
+    },
+    "cwa-su24-bombs": {
+      "name": "Su-24 の爆弾(FAB-500 など。1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 160
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.5
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0
+    },
+    "cwa-hawk": {
+      "name": "地対空誘導弾 改良ホーク(MIM-23B)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 40000,
+        "minRangeM": 1500,
+        "speedMps": 825,
+        "guidance": "semiActive",
+        "pk": 0.6,
+        "reliability": 0.8
+      },
+      "antiAirAltitude": "both"
+    },
+    "cwa-nike": {
+      "name": "地対空誘導弾 ナイキ・ハーキュリーズ(MIM-14)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 140000,
+        "minRangeM": 5000,
+        "speedMps": 1155,
+        "guidance": "semiActive",
+        "pk": 0.5,
+        "reliability": 0.75
+      },
+      "antiAirAltitude": "high"
+    },
+    "cwa-chaparral": {
+      "name": "地対空誘導弾 チャパラル(MIM-72)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 6000,
+        "minRangeM": 500,
+        "speedMps": 495,
+        "guidance": "ir",
+        "pk": 0.4,
+        "reliability": 0.8
+      },
+      "antiAirAltitude": "low"
+    },
+    "cwa-sa2": {
+      "name": "地対空誘導弾 S-75(SA-2)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 40000,
+        "minRangeM": 7000,
+        "speedMps": 1155,
+        "guidance": "semiActive",
+        "pk": 0.45,
+        "reliability": 0.75
+      },
+      "antiAirAltitude": "high"
+    },
+    "cwa-sa3": {
+      "name": "地対空誘導弾 S-125(SA-3)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 25000,
+        "minRangeM": 3500,
+        "speedMps": 990,
+        "guidance": "semiActive",
+        "pk": 0.5,
+        "reliability": 0.75
+      },
+      "antiAirAltitude": "both"
+    },
+    "cwa-sa6": {
+      "name": "地対空誘導弾 2K12 クーブ(SA-6)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 24000,
+        "minRangeM": 4000,
+        "speedMps": 924,
+        "guidance": "semiActive",
+        "pk": 0.55,
+        "reliability": 0.8
+      },
+      "antiAirAltitude": "both"
+    },
+    "cwa-sa9": {
+      "name": "地対空誘導弾 9K31 ストレラ-1(SA-9)",
+      "bands": [
+        {
+          "maxRangeM": 1,
+          "power": 0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.0,
+      "aam": {
+        "rangeM": 4200,
+        "minRangeM": 800,
+        "speedMps": 594,
+        "guidance": "ir",
+        "pk": 0.35,
+        "reliability": 0.8
+      },
+      "antiAirAltitude": "low"
+    },
+    "cwa-vulcan": {
+      "name": "20mm 対空機関砲 M163 バルカン(1両)",
+      "bands": [
+        {
+          "maxRangeM": 1500,
+          "power": 0.5
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 1.0,
+      "antiAirRadiusM": 2000,
+      "antiAirAltitude": "low"
+    },
+    "cwa-zsu234": {
+      "name": "23mm 自走高射機関砲 ZSU-23-4 シルカ(1両)",
+      "bands": [
+        {
+          "maxRangeM": 2000,
+          "power": 0.6
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 1.2,
+      "antiAirRadiusM": 2500,
+      "antiAirAltitude": "low"
+    },
+    "cwa-s60": {
+      "name": "57mm 高射機関砲 S-60(1門)",
+      "bands": [
+        {
+          "maxRangeM": 4000,
+          "power": 0.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.0,
+      "antiAir": 0.8,
+      "antiAirRadiusM": 5000,
+      "antiAirAltitude": "both"
+    }
+  }
+}

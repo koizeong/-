@@ -14,6 +14,10 @@ import type { Weapon } from "./weapon.js";
  * 3. 着く:飛ぶ時間の後に着く。セミアクティブは撃った隊が電探で照らし続けていなければ外れる。当たった1発は1機を落とす
  *
  * 飛んでいる誘導弾は状態の aams に持つ(相手には見えない。撃った・当たった・外れたの出来事だけ)
+ *
+ * 地上の地対空誘導弾の陣地(BVR3):武器に aam を持つ地上の部隊も同じ仕組みで撃つ(通り過ぎる機も撃つ防空帯)。
+ * 目標を捉えるのは自分の対空の捜索電探(編制表の airSearchRadarM。低く飛ぶ機は lowAltitudeRadarShare 倍、airSearchLookDown なら見下ろせる)、
+ * 1度に撃つのは airGroups.aam.samSalvo 発。低い所だけの武器(antiAirAltitude low)は高く飛ぶ機を、高い所だけの武器(high)は低く飛ぶ機を撃たない
  */
 export interface AamSalvo {
   id: string;
@@ -48,7 +52,7 @@ export function aamsLeft(u: Unit, ctx: Pick<SimContext, "toes" | "weapons" | "ru
     for (const ref of e.weapons) {
       const aam = aamOf(ctx.weapons.weapons[ref.weapon], ctx);
       if (!aam) continue;
-      const left = Math.round(e.count * ref.count * u.strength) - (u.air?.aamFired?.[ref.weapon] ?? 0);
+      const left = Math.round(e.count * ref.count * u.strength) - (firing(u)?.aamFired?.[ref.weapon] ?? 0);
       if (left > 0) out.push({ weapon: ref.weapon, aam, left });
     }
   }
@@ -59,9 +63,25 @@ export function roeOf(side: string, ctx: Pick<SimContext, "scenario">): AirRoe {
   return ctx.scenario.airRoe?.[side] ?? "bvr";
 }
 
-/** 機上の電探で目標を捉えられる距離(見上げ・見下ろし。電探がなければ0) */
-export function onboardRadarM(shooter: Unit, target: Unit, ctx: Pick<SimContext, "toes">): number {
-  const radar = ctx.toes.toes[shooter.toe]?.air?.radar;
+/** 撃った数を持つ所(航空隊は air、地上の陣地は sam) */
+function firing(u: Unit): { aamFired?: Record<string, number>; aamReadyAt?: number } | undefined {
+  return u.air ?? u.sam;
+}
+
+/** 地上の地対空誘導弾の陣地(航空隊でない、誘導弾を持つ部隊) */
+function isSamSite(u: Unit, ctx: Pick<SimContext, "toes">): boolean {
+  return !ctx.toes.toes[u.toe]?.air;
+}
+
+/** 機上の電探(地上の陣地は対空の捜索電探)で目標を捉えられる距離(見上げ・見下ろし。電探がなければ0) */
+export function onboardRadarM(shooter: Unit, target: Unit, ctx: Pick<SimContext, "toes" | "rules">): number {
+  const toe = ctx.toes.toes[shooter.toe];
+  if (toe && !toe.air) {
+    const m = toe.airSearchRadarM ?? 0;
+    const low = ctx.toes.toes[target.toe]?.air?.altitude === "low" && !toe.airSearchLookDown;
+    return low ? m * (ctx.rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : m;
+  }
+  const radar = toe?.air?.radar;
   if (!radar) return 0;
   return ctx.toes.toes[target.toe]?.air?.altitude === "low" ? radar.lookDownM : radar.lookUpM;
 }
@@ -123,13 +143,14 @@ export function aamPk(shooter: Unit, target: Unit, aam: NonNullable<Weapon["aam"
   return Math.max(0, Math.min(1, aam.pk * aam.reliability * range * training * evade * ecm));
 }
 
-/** 撃てる隊は撃つ。inFlight は飛んでいる誘導弾(同じ目標へ飛んでいる数を数え、目標の機数の2倍までにする) */
+/** 撃てる隊は撃つ。inFlight は飛んでいる誘導弾(同じ目標へ飛んでいる数を数え、目標の機数の inFlightPerAircraft 倍までにする) */
 export function launchAams(units: readonly Unit[], inFlight: readonly AamSalvo[], t: number, ctx: SimContext): { salvos: AamSalvo[] } {
   const r = ctx.rules.airGroups?.aam;
   const salvos: AamSalvo[] = [];
   if (!r) return { salvos };
   const flying = airborneGroups(units, ctx).sort((a, b) => (a.id < b.id ? -1 : 1));
-  const shooters = flying.filter((u) => aamsLeft(u, ctx).length > 0 && t >= (u.air!.aamReadyAt ?? 0));
+  const sites = units.filter((u) => u.strength > 0 && !u.routed && isSamSite(u, ctx)).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const shooters = [...flying, ...sites].filter((u) => aamsLeft(u, ctx).length > 0 && t >= (firing(u)?.aamReadyAt ?? 0));
   if (shooters.length === 0) return { salvos };
   const onTarget = new Map<string, number>();
   for (const s of inFlight) onTarget.set(s.targetId, (onTarget.get(s.targetId) ?? 0) + s.count);
@@ -138,10 +159,14 @@ export function launchAams(units: readonly Unit[], inFlight: readonly AamSalvo[]
     for (const e of flying) {
       if (e.side === a.side) continue;
       const d = distance(a.pos, e.pos);
-      if ((onTarget.get(e.id) ?? 0) >= aircraftNow(e, ctx) * 2) continue;
+      if ((onTarget.get(e.id) ?? 0) >= aircraftNow(e, ctx) * r.inFlightPerAircraft) continue;
       if (!roeAllows(a, e, d, ctx)) continue;
       const radar = onboardRadarM(a, e, ctx);
+      const alt = ctx.toes.toes[e.toe]?.air?.altitude;
       for (const w of aamsLeft(a, ctx)) {
+        // 高さの帯(武器の antiAirAltitude):低い所だけの武器は高く飛ぶ機を、高い所だけの武器は低く飛ぶ機を撃たない
+        const band = ctx.weapons.weapons[w.weapon]?.antiAirAltitude;
+        if ((alt === "high" && band === "low") || (alt === "low" && band === "high")) continue;
         // 電波誘導は自分の電探で捉えていること、赤外線は電探か目で見えること
         const seen = w.aam.guidance === "ir" ? Math.max(radar, r.vidRangeM) : radar;
         if (d > seen || d > w.aam.rangeM * r.launchRangeShare || d < w.aam.minRangeM) continue;
@@ -150,9 +175,11 @@ export function launchAams(units: readonly Unit[], inFlight: readonly AamSalvo[]
       }
     }
     if (!best) continue;
-    const count = Math.min(best.left, Math.max(1, aircraftNow(a, ctx)) * r.salvoPerAircraft, aircraftNow(best.target, ctx) * 2 - (onTarget.get(best.target.id) ?? 0));
+    const site = isSamSite(a, ctx);
+    const salvo = site ? r.samSalvo : Math.max(1, aircraftNow(a, ctx)) * r.salvoPerAircraft;
+    const count = Math.min(best.left, salvo, Math.floor(aircraftNow(best.target, ctx) * r.inFlightPerAircraft) - (onTarget.get(best.target.id) ?? 0));
     if (count <= 0) continue;
-    const air = a.air!;
+    const air = site ? (a.sam ??= {}) : a.air!;
     air.aamFired = { ...(air.aamFired ?? {}), [best.weapon]: (air.aamFired?.[best.weapon] ?? 0) + count };
     air.aamReadyAt = t + r.relaunchMinutes * 60;
     onTarget.set(best.target.id, (onTarget.get(best.target.id) ?? 0) + count);
@@ -190,7 +217,7 @@ export function resolveAams(salvos: AamSalvo[], units: readonly Unit[], t: numbe
     }
     if (s.guidance === "semiActive") {
       const sh = byId.get(s.launchedBy);
-      if (!sh || sh.strength <= 0 || !isAirborne(sh) || distance(sh.pos, tg.pos) > onboardRadarM(sh, tg, ctx)) {
+      if (!sh || sh.strength <= 0 || (!isAirborne(sh) && !isSamSite(sh, ctx)) || distance(sh.pos, tg.pos) > onboardRadarM(sh, tg, ctx)) {
         out.missed.push({ salvo: s, reason: "guidance" });
         continue;
       }

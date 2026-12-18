@@ -1803,6 +1803,10 @@ export const AirGroupRulesSchema = z.object({
       vidRangeM: z.number().positive().default(10000),
       identifyChancePerMin: z.number().min(0).max(1).default(0.3),
       relaunchMinutes: z.number().min(0).default(2),
+      /** 地上の地対空誘導弾の陣地が1度に撃つ数(BVR3) */
+      samSalvo: z.number().int().positive().default(2),
+      /** 1つの隊に同時に向かう誘導弾の上限(狙われた隊の機数の何倍まで。BVR3。省略は2) */
+      inFlightPerAircraft: z.number().positive().default(2),
     })
     .optional(),
   /** 低く飛ぶ機(編制表の air.altitude が low)を対空の捜索電探で見つけられる距離の割合(水平線に隠れる。省略は 0.15) */

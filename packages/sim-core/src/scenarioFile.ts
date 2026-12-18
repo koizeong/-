@@ -444,9 +444,9 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     if (p.air && p.air.baseId === undefined && !p.air.basePos && !field) errors.push(`${path}.air: 基地(baseId・basePos・airfield)を書いてください`);
     if (p.air?.baseId !== undefined) {
       const base = def.units.find((x) => x.id === p.air!.baseId);
-      // 母艦は空母か、この水偵を載せる戦艦・巡洋艦(編制表の ship.floatplanes)
-      const ok = !!base && base.side === p.side && (!!toes.toes[base.toe]?.carrier || toes.toes[base.toe]?.ship?.floatplanes?.toe === p.toe);
-      if (!ok) errors.push(`${path}.air.baseId: 母艦 "${p.air.baseId}" が見つかりません(同じ陣営の、空母の戦隊か、この水偵を載せる艦)`);
+      // 母艦は空母か、この水偵を載せる戦艦・巡洋艦(編制表の ship.floatplanes)。陸の飛行場(編制表の airbase。BVR3)も基地にできる
+      const ok = !!base && base.side === p.side && (!!toes.toes[base.toe]?.carrier || !!toes.toes[base.toe]?.airbase || toes.toes[base.toe]?.ship?.floatplanes?.toe === p.toe);
+      if (!ok) errors.push(`${path}.air.baseId: 母艦 "${p.air.baseId}" が見つかりません(同じ陣営の、空母の戦隊か、この水偵を載せる艦、陸の飛行場)`);
     }
     if (toe.air && !rules.airGroups) errors.push(`${path}: このルールパックには航空隊の決まり(airGroups)がありません`);
     const terrainId = fieldPos ? "" : terrain.terrainAt(u.pos);

@@ -21,6 +21,8 @@ export interface IntelEntry {
   branch: string | null;
   /** 空母の戦隊か(艦艇の兵種まで判明したときに分かる。艦種を取り違えていれば、取り違えた艦種で決まる) */
   carrier?: boolean;
+  /** 飛行場か(編制表の airbase。兵種まで判明したとき・始めから知られていたときに分かる。BVR3) */
+  airbase?: boolean;
   /** 報告された艦種(1隻ずつの艦。兵種まで見えたときに決まり、取り違えることがある。規模まで見えると本当の艦種になる) */
   shipType?: string;
   /** 取り違えた艦種(兵種まで見えたときに1回だけ引く。取り違えなければ null) */
@@ -145,6 +147,7 @@ export function updateIntel(
           if (mis.carrierTypes.includes(e.shipType)) e.carrier = true;
           else delete e.carrier;
         } else if (ctx.toes.toes[target.toe]?.carrier) e.carrier = true;
+        if (ctx.toes.toes[target.toe]?.airbase) e.airbase = true;
         e.lastSeenRouted = target.routed;
         e.lastSeenMoved = target.movedLastTurn;
       }
@@ -205,6 +208,8 @@ export interface ContactView {
   branch?: string;
   /** 空母の戦隊(艦種まで分かったときだけ) */
   carrier?: boolean;
+  /** 飛行場(BVR3) */
+  airbase?: boolean;
   /** 報告された艦種(取り違えていることがある) */
   shipType?: string;
   facing?: number;
@@ -230,6 +235,7 @@ export function contactView(e: IntelEntry): ContactView {
   };
   if (e.branch !== null) v.branch = e.branch;
   if (e.carrier) v.carrier = true;
+  if (e.airbase) v.airbase = true;
   if (e.shipType !== undefined) v.shipType = e.shipType;
   if (e.currentLevel >= 3 && e.lastSeenFacing !== null && e.lastSeenFormation !== null) {
     v.facing = e.lastSeenFacing;

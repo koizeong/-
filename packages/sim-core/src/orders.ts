@@ -120,7 +120,7 @@ export function applyOrders(
   const seen = new Set<string>();
   for (const o of orders) {
     if (!hasContent(o)) continue;
-    const reason = validate(o, units, rules, seen) ?? validatePursuit(o, units, intel) ?? validateNaval(o, units.get(o.unitId)!, ctx) ?? validateRequires(o, units.get(o.unitId)!, ctx);
+    const reason = validate(o, units, rules, seen) ?? validatePursuit(o, units, intel) ?? validateNaval(o, units.get(o.unitId)!, ctx) ?? validateFixedSite(o, units.get(o.unitId)!, ctx) ?? validateRequires(o, units.get(o.unitId)!, ctx);
     if (reason) {
       rejected.push({ unitId: o.unitId, reason });
       continue;
@@ -278,6 +278,14 @@ function validateNaval(o: UnitOrder, u: Unit, ctx: SimContext): string | null {
     if (!ctx.rules.naval || !(f in ctx.rules.naval.formations)) return `${label}未定義の陣形です: ${f}`;
     if (!isNaval(u, ctx)) return `${label}陣形は艦艇の戦隊だけが取れます`;
   }
+  return null;
+}
+
+/** 動かない施設(編制表の fixedSite。BVR3)は動く命令を受けない */
+function validateFixedSite(o: UnitOrder, u: Unit, ctx: SimContext): string | null {
+  if (!ctx.toes.toes[u.toe]?.fixedSite) return null;
+  const moves = (b: OrderBody | undefined) => !!b && ((b.waypoints !== undefined && b.waypoints.length > 0) || b.pursue != null);
+  if (moves(o) || moves(o.conditional?.then)) return "動かない施設です(飛行場・電探・地対空誘導弾の陣地は動けません)";
   return null;
 }
 

@@ -603,6 +603,8 @@ export function startScenario(units: readonly Unit[], seed: number, ctx: SimCont
   for (const k of ctx.scenario.knownAtStart) {
     const target = s.units.find((u) => u.id === k.unitId);
     if (target) recordSighting(s.intel, k.side, target, s.time);
+    // 飛行場は始めから飛行場と分かる(平時からの偵察)
+    if (target && ctx.toes.toes[target.toe]?.airbase) s.intel[k.side]!.entries[target.id]!.airbase = true;
   }
   s.supplyRoutes = currentSupplyRoutes(s.units, s.depots, withBridges(ctx, s.bridges));
   // 航空司令部(盤の外の別の指揮系統)。はじめの画面で予報を見せる

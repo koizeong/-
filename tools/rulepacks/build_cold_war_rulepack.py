@@ -135,6 +135,10 @@ rp["airGroups"]["aam"] = {
     "vidRangeM": 10000,
     "identifyChancePerMin": 0.25,
     "relaunchMinutes": 2,
+    # BVR3:地上の地対空誘導弾の陣地は1度に2発(1つの目標に2発ずつ撃つ習い)。1つの隊に同時に向かう誘導弾は機数の1倍まで
+    # (2倍では 12機の飛行隊どうしが2分ごとに 24発を撃ち合い、開戦の最初の20分で両軍の戦闘機の3〜4割が落ちた。中部ヨーロッパの航空戦 v0 の試し)
+    "samSalvo": 2,
+    "inFlightPerAircraft": 1,
 }
 
 out = ROOT / "data/rulepacks/cold-war.json"

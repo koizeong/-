@@ -345,6 +345,9 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     return !!b && b.strength >= ctx.rules.airGroups!.carrierOpsMinStrength;
   };
   const ready = groups.filter((g) => g.air?.status === "ready" && baseUsable(g));
+  // 艦のいない戦い(航空戦だけの作戦。BVR3):守るものは自陣営の陸の施設。攻撃機を索敵に割かず、早期警戒機は後ろで周回する
+  const airOnly = !own.some((x) => isNavalUnit(x, ctx)) && !view.contacts.some((c) => c.branch === "naval");
+  const isAew = (g: Own) => ctx.toes.toes[g.toe]!.air!.role === "scout" && !!ctx.toes.toes[g.toe]!.airSearchRadarM;
   const carriers = own.filter((x) => isNavalUnit(x, ctx) && ctx.toes.toes[x.toe]!.carrier);
   // 上空直衛:空母ごとに1隊(飛んでいるものも数える)
   const covered = new Set(groups.filter((g) => g.air?.status === "cap" && g.air.overId).map((g) => g.air!.overId!));
@@ -393,7 +396,8 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     const blocks = blockObjectives(view, ctx);
     const threat = ships.filter((c) => blocks.some((o) => distance(c.pos, o) <= BLOCK_THREAT_M));
     const list = carriers.length ? carriers : late ? (ships.length ? ships : torpedo ? [] : land) : threat.length ? threat : torpedo ? [] : land;
-    return [...list].sort((p, q) => distance(p.pos, from) - distance(q.pos, from) || (p.contactId < q.contactId ? -1 : 1));
+    // 陸の目標では敵の飛行場を先に(航空戦だけの作戦の航空撃滅戦。BVR3)
+    return [...list].sort((p, q) => Number(!!q.airbase) - Number(!!p.airbase) || distance(p.pos, from) - distance(q.pos, from) || (p.contactId < q.contactId ? -1 : 1));
   };
   // 兵装の積み替え:目標に合わない兵装の隊は積み替える(rearmLoadouts)。積み替える隊はこのターンは出さない
   const rearming = rearmLoadouts(groups, view, ctx, candidates, baseUsable);
@@ -409,6 +413,11 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     assigned.set(t.contactId, (assigned.get(t.contactId) ?? 0) + 1);
     strikeTargets.push(t.contactId);
   }
+  // 航空戦だけの作戦:戦闘機の半分までを攻撃隊の護衛に、残りは前寄りの陸の施設の上空直衛に。早期警戒機は後ろで周回
+  if (airOnly) {
+    out.push(...airOnlyCover(view, ctx, groups, ready, fighters, strikeTargets, basePos, isAew));
+    fighters.splice(0, fighters.length);
+  }
   // 残りの戦闘機は攻撃隊の護衛(攻撃隊の目標へ、順に)
   if (strikeTargets.length) {
     fighters.forEach((f, i) => {
@@ -422,7 +431,7 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
   // 敵の空母を少し前までに見ていなければ、索敵を続ける(艦艇だけ見えていても空母を探す)
   const recentCarrier = view.contacts.some((c) => c.carrier && !c.destroyed && (c.currentLevel > 0 || view.time - c.lastSeenTime <= RECENT_S));
   if (recentShips.length === 0 || !recentCarrier) {
-    const scoutGroups = ready.filter((g) => ctx.toes.toes[g.toe]!.air!.role === "scout");
+    const scoutGroups = ready.filter((g) => ctx.toes.toes[g.toe]!.air!.role === "scout" && !(airOnly && isAew(g)));
     // 索敵機が足りなければ、攻撃機の一部を分けて索敵に出す(日本海軍の艦攻による索敵、米の索敵爆撃)。雷撃機を先に、攻撃に出す隊は使わない
     // 足りるかは、もう索敵に出ている機(索敵機と、前のターンに攻撃機から分けた隊)も数える。数えないと、毎ターン攻撃機から分け続けて攻撃隊が痩せる
     const searching = groups.filter((g) => g.air?.status === "searching");
@@ -430,7 +439,7 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     const busy = new Set(out.map((o) => o.unitId));
     const borrowed: { g: Own; aircraft: number }[] = [];
     // 借りるのは、敵の艦をしばらく何も見ていないときだけ(艦が見えていて空母だけを探すときは、攻撃隊を割かない)
-    let short = recentShips.length === 0 ? SEARCH_MIN_AIRCRAFT - scoutPlanes : 0;
+    let short = recentShips.length === 0 && !airOnly ? SEARCH_MIN_AIRCRAFT - scoutPlanes : 0;
     for (const g of [...ready]
       .filter((x) => ctx.toes.toes[x.toe]!.air!.role === "strike" && !busy.has(x.id))
       .sort((p, q) => Number(groupOrdnance(q, ctx) === "torpedo") - Number(groupOrdnance(p, ctx) === "torpedo") || (p.id < q.id ? -1 : 1))) {
@@ -554,6 +563,72 @@ function groupOrdnance(g: Own, ctx: SimContext): "bomb" | "torpedo" | undefined 
     if (o) return o.kind;
   }
   return undefined;
+}
+
+/** 航空戦だけの作戦の上空直衛で守る前寄りの施設の数 */
+const AIR_ONLY_CAP_ANCHORS = 4;
+/** 早期警戒機の周回の場所:敵の陸の施設(なければ敵のいそうな所)から、電探の届く距離のこの割合だけ下がった所に近い自陣営の施設 */
+const AEW_STANDOFF_SHARE = 0.4;
+
+/**
+ * 航空戦だけの作戦(BVR3。艦のいない戦い)の戦闘機と早期警戒機:
+ * - 戦闘機は、このターンに出す攻撃隊の数か戦闘機の半分の少ないほうを護衛に、残りは敵に近い自陣営の陸の施設(前から AIR_ONLY_CAP_ANCHORS)の上空直衛に
+ *   (直衛のいちばん少ない施設へ、同じなら敵に近いほう)
+ * - 早期警戒機は、飛んでいるものがいなければ1隊を、敵から電探の届く距離の AEW_STANDOFF_SHARE だけ下がった辺りの施設の上で周回させる
+ */
+function airOnlyCover(
+  view: SideView,
+  ctx: SimContext,
+  groups: readonly Own[],
+  ready: readonly Own[],
+  fighters: Own[],
+  strikeTargets: readonly string[],
+  basePos: (g: Own) => Vec2 | undefined,
+  isAew: (g: Own) => boolean,
+): UnitOrder[] {
+  const out: UnitOrder[] = [];
+  const ground = view.own.filter((x) => x.strength > 0 && !x.air && !ctx.toes.toes[x.toe]?.air && !ctx.toes.toes[x.toe]?.naval && !ctx.toes.toes[x.toe]?.ship);
+  if (ground.length === 0) return out;
+  const enemyGround = view.contacts.filter((c) => c.branch !== "air_group" && !c.destroyed);
+  const front: Vec2 = enemyGround.length
+    ? { x: enemyGround.reduce((t, c) => t + c.pos.x, 0) / enemyGround.length, y: enemyGround.reduce((t, c) => t + c.pos.y, 0) / enemyGround.length }
+    : enemyGuess(view, ctx);
+  const reaches = (g: Own, p: Vec2) => {
+    const from = basePos(g);
+    return !!from && distance(from, p) <= ctx.toes.toes[g.toe]!.air!.radiusM;
+  };
+  // 護衛:攻撃隊の目標へ、順に(戦闘機の半分まで)
+  const escorts = Math.min(strikeTargets.length, Math.ceil(fighters.length / 2));
+  const left = [...fighters];
+  for (let i = 0; i < escorts; i++) {
+    const id = strikeTargets[i % strikeTargets.length]!;
+    const target = view.contacts.find((c) => c.contactId === id);
+    const f = target ? left.find((g) => reaches(g, target.pos)) : undefined;
+    if (!f || !target) continue;
+    left.splice(left.indexOf(f), 1);
+    out.push({ unitId: f.id, air: { kind: "strike", target: id } });
+  }
+  // 上空直衛:敵に近い施設から
+  const anchors = [...ground].sort((p, q) => distance(p.pos, front) - distance(q.pos, front) || (p.id < q.id ? -1 : 1)).slice(0, AIR_ONLY_CAP_ANCHORS);
+  const cover = new Map<string, number>(anchors.map((x) => [x.id, 0]));
+  for (const g of groups) if (g.air?.status === "cap" && g.air.overId && cover.has(g.air.overId) && !isAew(g)) cover.set(g.air.overId, cover.get(g.air.overId)! + 1);
+  for (const f of left) {
+    const a = anchors.filter((x) => reaches(f, x.pos)).sort((p, q) => cover.get(p.id)! - cover.get(q.id)! || distance(p.pos, front) - distance(q.pos, front) || (p.id < q.id ? -1 : 1))[0];
+    if (!a) continue;
+    cover.set(a.id, cover.get(a.id)! + 1);
+    out.push({ unitId: f.id, air: { kind: "cap", over: a.id } });
+  }
+  // 早期警戒機:飛んでいる(向かっている)ものがいなければ1隊
+  const aloft = groups.some((g) => isAew(g) && (g.air?.status === "cap" || g.air?.status === "outbound" || g.air?.status === "spotting"));
+  const aew = ready.find((g) => isAew(g));
+  if (!aloft && aew) {
+    const want = (ctx.toes.toes[aew.toe]!.airSearchRadarM ?? 0) * AEW_STANDOFF_SHARE;
+    const spot = ground
+      .filter((x) => reaches(aew, x.pos))
+      .sort((p, q) => Math.abs(distance(p.pos, front) - want) - Math.abs(distance(q.pos, front) - want) || (p.id < q.id ? -1 : 1))[0];
+    if (spot) out.push({ unitId: aew.id, air: { kind: "cap", over: spot.id } });
+  }
+  return out;
 }
 
 /** 敵のいそうな所:知っている敵(ゴーストを含む)の重心。なければ、自軍から見て地図の中心の向こう側 */

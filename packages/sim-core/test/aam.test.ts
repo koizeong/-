@@ -44,7 +44,7 @@ const bomber = { ...bomberBase, name: "試験の爆撃機隊(10機)", elements: 
 const lowBomber = { ...bomber, name: "試験の低く飛ぶ爆撃機隊", air: { ...bomber.air!, altitude: "low" } };
 const aewShip = { ...dd, name: "試験の対空捜索電探の艦", airSearchRadarM: 300000 };
 
-const aamRules = { launchRangeShare: 0.8, salvoPerAircraft: 1, rangeFalloff: 0.5, evade: {}, training: {}, vidRangeM: 10000, identifyChancePerMin: 1, relaunchMinutes: 2 };
+const aamRules = { launchRangeShare: 0.8, salvoPerAircraft: 1, rangeFalloff: 0.5, evade: {}, training: {}, vidRangeM: 10000, identifyChancePerMin: 1, relaunchMinutes: 2, samSalvo: 2, inFlightPerAircraft: 2 };
 const terrain = new TerrainMap(unwrap(parseTerrainMap({ cellSizeM: 2000, legend: { "~": "sea" }, rows: Array.from({ length: 150 }, () => "~".repeat(150)) })));
 const makeCtx = (roe: Record<string, "vid" | "bvr" | "free">, aam: object = aamRules): SimContext =>
   withoutFatigue({

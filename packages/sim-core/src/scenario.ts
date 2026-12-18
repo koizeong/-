@@ -317,6 +317,11 @@ const ScenarioRulesObject = z
      * bvr=早期警戒機・地上・艦の対空捜索電探が敵と識別すれば視程外でも撃つ、free=自分の電探で捉えれば撃つ。省略は bvr
      */
     airRoe: z.record(z.string(), z.enum(["vid", "bvr", "free"])).default({}),
+    /**
+     * 上空直衛の迎え撃ちの距離・持ち場の前出し(m)の書き換え(BVR3。省略はルールパックの airGroups.capPursuitM・capStationM)。
+     * 艦隊の外周の空の戦いの値は、陸の上の航空戦では敵の地対空誘導弾の内まで深追いするので、作戦ごとに短くする
+     */
+    airCap: z.object({ pursuitM: z.number().positive().optional(), stationM: z.number().positive().optional() }).optional(),
     /** 任務部隊の信号(陣営ごと):radio=艦隊無線(米の TBS など。省略は旗・発光の信号)、mixed=寄り合いの艦隊(共通の信号の書がない) */
     navalSignals: z.record(z.string(), z.object({ radio: z.boolean().default(false), mixed: z.boolean().default(false) })).default({}),
     /** 海の局地のスコール(目で見るのをさえぎる雲。ルールパックの naval.smoke.squallVisualMultiplier)。サマール沖の護衛空母が逃げ込んだ雨 */

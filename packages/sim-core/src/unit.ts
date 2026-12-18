@@ -148,6 +148,8 @@ export interface Unit {
   torpedoSecUsed?: number;
   /** 航空隊の様子(編制表の air を持つ部隊) */
   air?: AirState;
+  /** 地上の地対空誘導弾の陣地の撃った数と、次に撃てる時刻(BVR3。空対空の誘導弾と同じ仕組みで撃つ air-missiles.ts) */
+  sam?: { aamFired?: Record<string, number>; aamReadyAt?: number };
   /** 1隻ずつの艦の損傷(火災・浸水・失った砲の割合。0〜1)。砲戦(naval.gunnery)で起きる */
   shipDamage?: { fire: number; flooding: number; gunsLost: number; powerOut?: number };
   /** 艦の状態(当たった場所ごとの損害。docs/naval-design.md の6) */

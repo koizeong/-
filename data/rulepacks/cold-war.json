@@ -2315,7 +2315,9 @@
       },
       "vidRangeM": 10000,
       "identifyChancePerMin": 0.25,
-      "relaunchMinutes": 2
+      "relaunchMinutes": 2,
+      "samSalvo": 2,
+      "inFlightPerAircraft": 1
     }
   },
   "naval": {

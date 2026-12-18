@@ -1,0 +1,855 @@
+{
+  "id": "cw-air",
+  "notes": "架空の米ソ大戦(1980年)の航空戦だけの作戦の、盤上の航空隊と動かない地上の施設(飛行場・電探の基地・地対空誘導弾の陣地)。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_air.py)。",
+  "toes": {
+    "cwa-us-f15a-12": {
+      "name": "F-15A 戦闘飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 15000,
+        "radiusM": 600000,
+        "radar": {
+          "lookUpM": 100000,
+          "lookDownM": 80000
+        },
+        "ecm": 0.85,
+        "capMinutes": 60,
+        "turnaroundMinutes": 45
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-aim7f",
+              "count": 4
+            },
+            {
+              "weapon": "cwa-aim9l",
+              "count": 4
+            },
+            {
+              "weapon": "cwa-m61",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-us-f4e-12": {
+      "name": "F-4E 戦闘飛行隊(12機。防空)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 14167,
+        "radiusM": 500000,
+        "radar": {
+          "lookUpM": 60000,
+          "lookDownM": 15000
+        },
+        "ecm": 0.9,
+        "capMinutes": 50,
+        "turnaroundMinutes": 50
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-aim7e",
+              "count": 4
+            },
+            {
+              "weapon": "cwa-aim9j",
+              "count": 4
+            },
+            {
+              "weapon": "cwa-m61",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-us-f4e-12s": {
+      "name": "F-4E 戦闘飛行隊(12機。対地)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 14167,
+        "radiusM": 450000,
+        "altitude": "low",
+        "radar": {
+          "lookUpM": 60000,
+          "lookDownM": 15000
+        },
+        "ecm": 0.8,
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-f4-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "cwa-aim9j",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-m61",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-us-e3a-2": {
+      "name": "E-3A 早期警戒管制機(2機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 12500,
+        "radiusM": 1000000,
+        "visionM": 30000,
+        "capMinutes": 420,
+        "turnaroundMinutes": 120
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 2,
+          "hitPoints": 12.0,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "見下ろしの対空捜索電探(AN/APY-1)。1980年に米空軍の E-3A が西ドイツの上を回っていたかは TODO(要裏取り)(NATO の E-3A の部隊は1982年から)。滞空7時間は空中給油なしの概数",
+      "airSearchRadarM": 400000,
+      "airSearchLookDown": true
+    },
+    "cwa-us-rf4c-4": {
+      "name": "RF-4C 偵察飛行隊(4機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 15000,
+        "radiusM": 600000,
+        "visionM": 20000,
+        "altitude": "low",
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 4,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-su-mig23ml-12": {
+      "name": "MiG-23ML 戦闘機連隊の飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 14167,
+        "radiusM": 450000,
+        "radar": {
+          "lookUpM": 65000,
+          "lookDownM": 25000
+        },
+        "ecm": 0.95,
+        "capMinutes": 45,
+        "turnaroundMinutes": 40
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-r23r",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-r60",
+              "count": 4
+            },
+            {
+              "weapon": "cwa-gsh23",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-su-mig21bis-12": {
+      "name": "MiG-21bis 戦闘機連隊の飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 14167,
+        "radiusM": 350000,
+        "radar": {
+          "lookUpM": 30000,
+          "lookDownM": 0
+        },
+        "capMinutes": 40,
+        "turnaroundMinutes": 35
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-r13m",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-r60",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-gsh23",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-su-su17m3-12": {
+      "name": "Su-17M3 戦闘爆撃機連隊の飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 14167,
+        "radiusM": 400000,
+        "altitude": "low",
+        "ecm": 0.9,
+        "turnaroundMinutes": 50
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-su17-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "cwa-r60",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-gsh6",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-su-mig27-12": {
+      "name": "MiG-27 戦闘爆撃機連隊の飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 14167,
+        "radiusM": 350000,
+        "altitude": "low",
+        "ecm": 0.9,
+        "turnaroundMinutes": 50
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-mig27-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "cwa-r60",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-gsh6",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-su-su24-12": {
+      "name": "Su-24 爆撃機連隊の飛行隊(12機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 14167,
+        "radiusM": 600000,
+        "altitude": "low",
+        "ecm": 0.8,
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 12,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-su24-bombs",
+              "count": 1
+            },
+            {
+              "weapon": "cwa-gsh6",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-su-mig21r-4": {
+      "name": "MiG-21R 偵察飛行隊(4機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 14167,
+        "radiusM": 400000,
+        "visionM": 20000,
+        "altitude": "low",
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 4,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
+    },
+    "cwa-us-airbase": {
+      "name": "飛行場(NATO)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "滑走路・誘導路",
+          "count": 1,
+          "hitPoints": 100,
+          "weapons": []
+        },
+        {
+          "name": "掩体・整備・燃料",
+          "count": 1,
+          "hitPoints": 100,
+          "weapons": []
+        },
+        {
+          "name": "対空の守り(バルカン・チャパラル)",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": [
+            {
+              "weapon": "cwa-vulcan",
+              "count": 4
+            },
+            {
+              "weapon": "cwa-chaparral",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "耐久は爆弾の威力との釣り合いで置いた仮置き。施設の守りの数は TODO(要裏取り)",
+      "airbase": true,
+      "airSearchRadarM": 60000
+    },
+    "cwa-su-airbase": {
+      "name": "飛行場(ワルシャワ条約機構)",
+      "branch": "infantry",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "滑走路・誘導路",
+          "count": 1,
+          "hitPoints": 100,
+          "weapons": []
+        },
+        {
+          "name": "掩体・整備・燃料",
+          "count": 1,
+          "hitPoints": 100,
+          "weapons": []
+        },
+        {
+          "name": "対空の守り(S-60・SA-9)",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": [
+            {
+              "weapon": "cwa-s60",
+              "count": 6
+            },
+            {
+              "weapon": "cwa-sa9",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "battalion",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "耐久は爆弾の威力との釣り合いで置いた仮置き。施設の守りの数は TODO(要裏取り)",
+      "airbase": true,
+      "airSearchRadarM": 60000
+    },
+    "cwa-us-crc": {
+      "name": "管制報告所(対空の捜索電探)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "電探・管制",
+          "count": 1,
+          "hitPoints": 60,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)",
+      "airSearchRadarM": 350000
+    },
+    "cwa-su-gci": {
+      "name": "地上の要撃管制の電探の基地(P-14・P-35)",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "電探・管制",
+          "count": 1,
+          "hitPoints": 60,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)",
+      "airSearchRadarM": 300000
+    },
+    "cwa-us-hawk-bty": {
+      "name": "改良ホークの中隊",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "発射機",
+          "count": 6,
+          "hitPoints": 8,
+          "weapons": [
+            {
+              "weapon": "cwa-hawk",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "電探・射撃統制",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "低空の捕捉電探(CWAR)で低く飛ぶ機も捉える。射撃の電探(HPIR)で照らす。発射機1基3発、予備の弾なし(TODO(要裏取り))",
+      "airSearchRadarM": 60000,
+      "airSearchLookDown": true
+    },
+    "cwa-us-nike-bty": {
+      "name": "ナイキ・ハーキュリーズの中隊",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "発射機",
+          "count": 9,
+          "hitPoints": 8,
+          "weapons": [
+            {
+              "weapon": "cwa-nike",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "電探・射撃統制",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "高い所だけ(低く飛ぶ機は撃たない)。1980年の西ドイツの配置は TODO(要裏取り)",
+      "airSearchRadarM": 200000
+    },
+    "cwa-su-sa2-bn": {
+      "name": "S-75(SA-2)の大隊",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "発射機",
+          "count": 6,
+          "hitPoints": 8,
+          "weapons": [
+            {
+              "weapon": "cwa-sa2",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "電探・射撃統制",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)",
+      "airSearchRadarM": 150000
+    },
+    "cwa-su-sa3-bn": {
+      "name": "S-125(SA-3)の大隊",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "発射機",
+          "count": 4,
+          "hitPoints": 8,
+          "weapons": [
+            {
+              "weapon": "cwa-sa3",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "電探・射撃統制",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": []
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "低空用(低く飛ぶ機も捉える)。発射機1基4発、予備の弾なし(TODO(要裏取り))",
+      "airSearchRadarM": 50000,
+      "airSearchLookDown": true
+    },
+    "cwa-su-sa6-bty": {
+      "name": "2K12 クーブ(SA-6)の中隊",
+      "branch": "anti_aircraft",
+      "armorRatio": 0,
+      "frontageM": 500,
+      "supply": {
+        "ammoCapacityT": 50,
+        "fuelCapacityT": 50,
+        "fuelPerKmT": 0.01
+      },
+      "fixedSite": true,
+      "elements": [
+        {
+          "name": "発射機",
+          "count": 4,
+          "hitPoints": 8,
+          "weapons": [
+            {
+              "weapon": "cwa-sa6",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "name": "電探・射撃統制",
+          "count": 1,
+          "hitPoints": 20,
+          "weapons": [
+            {
+              "weapon": "cwa-zsu234",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "師団の防空。動ける装備だが、1日の航空戦の間は陣地にいるものとして動かない施設にした。シルカを添えた(TODO(要裏取り))",
+      "airSearchRadarM": 50000,
+      "airSearchLookDown": true
+    }
+  }
+}

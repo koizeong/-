@@ -142,6 +142,16 @@ export const ToeSchema = z.object({
   /** 対空の捜索電探が見下ろしで低く飛ぶ機も見つける(早期警戒機の E-2C など。lowAltitudeRadarShare をかけない。BVR2) */
   airSearchLookDown: z.boolean().optional(),
   /**
+   * 動かない施設(BVR3):飛行場・電探の基地・地対空誘導弾の陣地。動く命令を受けず、潰走しても下がらない。
+   * 航空戦だけの作戦で、盤上の航空隊の基地(air.baseId)や攻撃の目標にする
+   */
+  fixedSite: z.boolean().optional(),
+  /**
+   * 飛行場(BVR3):盤上の航空隊の基地(シナリオの航空隊の air.baseId)にできる陸の施設。戦力が airGroups.carrierOpsMinStrength を下回ると
+   * 発着できず(滑走路の穴)、飛んでいる隊はほかの飛行場・母艦へ降りる
+   */
+  airbase: z.boolean().optional(),
+  /**
    * 射撃用の電探(艦の主砲の射撃指揮)。rangeM までの目標には、電探の反応だけでも当たりやすく(hitMultiplier。省略はルールパックの値)、
    * 距離を電探で測るので射撃の修正が速い(rangingMultiplier 倍の時間で済む。省略はルールパックの値)。時代ごとの電探の差は艦級ごとに書く
    */
@@ -240,6 +250,10 @@ export const ToeSchema = z.object({
       radar: z.object({ lookUpM: z.number().positive(), lookDownM: z.number().min(0) }).optional(),
       /** 電波妨害と回避の装置で、この隊に向かう電波誘導の誘導弾の当たる見込みにかける倍率(BVR2。省略は1) */
       ecm: z.number().min(0).max(1).optional(),
+      /** 上空直衛で上にいられる時間(分。BVR3。省略はルールパックの airGroups.capMinutes)。ジェット機は燃料の限りで短い */
+      capMinutes: z.number().positive().optional(),
+      /** 帰ってから再び出られるまで(分。BVR3。省略はルールパックの airGroups.turnaroundMinutes) */
+      turnaroundMinutes: z.number().positive().optional(),
       /**
        * 選べる兵装(1機あたりの武器)と、積み替えにかかる時間(分)。最初の兵装がこの編制表の兵装。
        * シナリオを読むと、ほかの兵装の編制表「ID@兵装」ができる(loadouts.ts の expandLoadouts)。

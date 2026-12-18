@@ -126,6 +126,8 @@ function enemySeenWithin(u: Unit, units: readonly Unit[], intel: IntelState, d: 
  * 見えている敵がいなければ、味方のもとへ寄るか null
  */
 function retreatPoint(u: Unit, units: readonly Unit[], intel: IntelState, ctx: SimContext): Vec2 | null {
+  // 動かない施設(編制表の fixedSite)は潰走しても下がらない
+  if (ctx.toes.toes[u.toe]?.fixedSite) return null;
   const seen = intel[u.side]?.entries ?? {};
   const enemies = units.filter((e) => e.side !== u.side && e.strength > 0 && (seen[e.id]?.currentLevel ?? 0) > 0);
   // 敵との距離・方向は、敵の帯の上でいちばん近い点から測る(正面幅)

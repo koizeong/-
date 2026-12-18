@@ -177,7 +177,8 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (ctx.toes.toes[units.get(found[0])?.toe ?? ""]?.air) return "航空隊は攻撃の目標にできません(戦闘機の空戦で落とします)";
     at = found[1].lastSeenPos;
   } else if (o.kind === "cap") {
-    if (toe.air.role !== "fighter") return "上空直衛は戦闘機だけです";
+    // 早期警戒機(対空の捜索電探を持つ索敵機)も、守るものの上を周回できる(BVR3)
+    if (toe.air.role !== "fighter" && !(toe.air.role === "scout" && toe.airSearchRadarM)) return "上空直衛は戦闘機だけです(早期警戒機は周回できます)";
     const over = capAnchor(o.over, u.side, units.values(), ctx);
     if (!over) return "守る味方が見つかりません";
     at = over.pos;
@@ -337,10 +338,10 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       continue;
     }
     if (ctx.phase === "night" && isAirborne(u) && a.status !== "returning") a.status = "returning";
-    // 帰る母艦が沈んだ・発着艦できなくなった:ほかの母艦へ
+    // 帰る母艦が沈んだ・発着艦できなくなった:ほかの母艦(飛行場の隊はほかの飛行場も)へ
     if (isAirborne(u) && a.baseId !== undefined && !baseOperational(u, units, ctx)) {
       const alt = units
-        .filter((x) => x.side === u.side && x.strength >= r.carrierOpsMinStrength && ctx.toes.toes[x.toe]?.carrier && !deckClosed(x, ctx) && distance(x.pos, u.pos) <= spec.radiusM)
+        .filter((x) => x.side === u.side && x.strength >= r.carrierOpsMinStrength && (ctx.toes.toes[x.toe]?.carrier || ctx.toes.toes[x.toe]?.airbase) && !deckClosed(x, ctx) && distance(x.pos, u.pos) <= spec.radiusM)
         .sort((p, q) => distance(p.pos, u.pos) - distance(q.pos, u.pos) || (p.id < q.id ? -1 : 1))[0];
       if (alt) a.baseId = alt.id;
     }
@@ -423,7 +424,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.struck;
         delete a.diverted;
         delete a.untilSec;
-        a.readyAt = tEnd + r.turnaroundMinutes * 60;
+        a.readyAt = tEnd + (spec.turnaroundMinutes ?? r.turnaroundMinutes) * 60;
         delete a.targetId;
         delete a.point;
         emit({ t: tEnd, unitId: u.id, type: "airReturned" });
@@ -438,14 +439,16 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
     if (a.status === "cap") {
       const over = a.overId !== undefined ? capAnchor(a.overId, u.side, units, ctx) : undefined;
       // 上にいられる刻限:来るまでの時間 + capMinutes(燃料の限り)
-      if (over && a.untilSec === undefined) a.untilSec = tEnd + distance(u.pos, over.pos) / (spec.speedMpm / 60) + r.capMinutes * 60;
+      if (over && a.untilSec === undefined) a.untilSec = tEnd + distance(u.pos, over.pos) / (spec.speedMpm / 60) + (spec.capMinutes ?? r.capMinutes) * 60;
       if (!over || (a.untilSec !== undefined && tEnd >= a.untilSec)) {
         a.status = "returning";
         delete a.untilSec;
       } else {
         // 迎え撃ち(airGroups.capPursuitM):陣営の誰かが見ている敵の攻撃機・索敵機の隊が守るものの近くにいれば、いちばん近い隊へ向かう
-        const prey = r.capPursuitM !== undefined && spec.role === "fighter" ? pursuitTarget(u, over.pos, r.capPursuitM, units, ctx, seenAir) : undefined;
-        fly(prey ? prey.pos : r.capStationM !== undefined && spec.role === "fighter" ? capStation(u, over.pos, r.capStationM, units, ctx, intel) : over.pos);
+        const pursuitM = ctx.scenario.airCap?.pursuitM ?? r.capPursuitM;
+        const stationM = ctx.scenario.airCap?.stationM ?? r.capStationM;
+        const prey = pursuitM !== undefined && spec.role === "fighter" ? pursuitTarget(u, over.pos, pursuitM, units, ctx, seenAir) : undefined;
+        fly(prey ? prey.pos : stationM !== undefined && spec.role === "fighter" ? capStation(u, over.pos, stationM, units, ctx, intel) : over.pos);
       }
       continue;
     }
