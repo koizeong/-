@@ -73,10 +73,12 @@ TOPICS = {
     "war": "Yalta Conference 1945",
     "naval": "USS Washington BB-56 1942",
     "air": "P-47 Thunderbolt 1944",
+    "britain": "Spitfire Mk I 19 Squadron 1940 Battle of Britain",
 }
 
 # 作戦(シナリオ)・戦役・戦争の ID → 画像のキー(ないものは時代と種類で画面が選ぶ)
 SCENARIOS = {
+    "battle-of-britain-1940-08-16": "britain",
     "bastogne-1944-12": "bastogne",
     "bastogne-1944-12-19": "bastogne",
     "st-vith-1944-12-20": "st-vith",
@@ -142,6 +144,7 @@ ALTERNATES = {
     "carentan": "normandy",
     "marianas": "iwo",
     "china": "air",
+    "britain": "air",
     "chipyong": "korea",
     "st-vith": "ardennes",
     "krinkelt": "ardennes",

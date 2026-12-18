@@ -101,7 +101,7 @@ def put(uid, toe, lonlat, name, facing=180, entrench=0):
     x, y = ll(*lonlat)
     units.append({
         "id": uid, "side": "uk", "toe": toe, "x": int(x * KM), "y": int(y * KM), "facing": facing,
-        "formation": "deployed", "stance": "defense", "entrenchment": entrench, "name": name,
+        "formation": "deployed", "stance": "standard", "entrenchment": entrench, "name": name,
     })
     return uid
 
@@ -221,6 +221,8 @@ west_radar = ["uk-ch-ventnor", "uk-ch-poling", "uk-ch-pevensey", "uk-chl-truleig
 uk_east_sq = [x for k in east_keys for x in uk_sq.get(k, [])]
 uk_west_sq = [x for k in west_keys for x in uk_sq.get(k, [])]
 
+# 勝利条件の呼び名(攻める側にも知られている施設の名前)
+NAME_OF = {u["id"]: u.get("name", u["id"]) for u in units}
 scenario = {
     "id": "battle-of-britain-1940-08-16",
     "name": "バトル・オブ・ブリテン 1940年8月16〜18日(2人用 v0)",
@@ -260,9 +262,9 @@ scenario = {
             "de": {
                 "urgency": 1,
                 "conditions": (
-                    [{"id": k, "type": "unitLoss", "unit": u, "minLoss": 0.4, "points": 1} for k, u in sectors.items()]
-                    + [{"id": "radar", "type": "unitLoss", "unit": "uk-ch-ventnor", "minLoss": 0.5, "points": 1}]
-                    + [{"id": "uk-loss", "type": "enemyLoss", "min": 0.25, "points": 2}, {"id": "own", "type": "ownLoss", "max": 0.3, "points": 1}]
+                    [{"id": k, "type": "unitLoss", "unit": u, "label": NAME_OF[u], "minLoss": 0.4, "points": 1} for k, u in sectors.items()]
+                    + [{"id": "radar", "type": "unitLoss", "unit": "uk-ch-ventnor", "label": NAME_OF["uk-ch-ventnor"], "minLoss": 0.5, "points": 1}]
+                    + [{"id": "uk-loss", "type": "enemyLoss", "min": 0.35, "points": 2}, {"id": "own", "type": "ownLoss", "max": 0.3, "points": 1}]
                 ),
                 # 区の飛行場を4つ閉じたまま(4)、英に25%の損害(2)、自軍の損害を3割までに抑えれば決定的。区の飛行場を2つ閉じて損害を与えれば限定的
                 "decisive": {"minPoints": 7, "requires": ["own"]},
@@ -278,7 +280,9 @@ scenario = {
             },
         },
         "commandPoints": {},
-        "weather": {"initial": "clear", "changeChancePerHour": 0.03, "minHoursBetweenChanges": 4, "improveChance": 0.6, "allowed": ["clear", "overcast"]},
+        # 天候は3日とも晴れのまま(このルールパックの「曇り」は航空機が飛べない低い雲。3日とも両軍が大きく飛んだので入れない。
+        # 曇り・もやの時間帯は表さない。TODO(要裏取り):日ごとの雲量。出典候補 Mason『Battle over Britain』・空軍省の作戦日誌)
+        "weather": {"initial": "clear", "changeChancePerHour": 0, "minHoursBetweenChanges": 4, "improveChance": 0.6, "allowed": ["clear"]},
         "air": {},
         "reinforcements": [],
         # 上空直衛は守る飛行場から 40km まで迎え撃ちに出て、持ち場は敵の来る向きへ 15km 前に出す(戦闘機の行動半径が短いので浅く)

@@ -154,6 +154,7 @@
             "id": "biggin",
             "type": "unitLoss",
             "unit": "uk-biggin",
+            "label": "ビギン・ヒル(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -161,6 +162,7 @@
             "id": "kenley",
             "type": "unitLoss",
             "unit": "uk-kenley",
+            "label": "ケンリー(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -168,6 +170,7 @@
             "id": "hornchurch",
             "type": "unitLoss",
             "unit": "uk-hornchurch",
+            "label": "ホーンチャーチ(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -175,6 +178,7 @@
             "id": "nweald",
             "type": "unitLoss",
             "unit": "uk-nweald",
+            "label": "ノース・ウィールド(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -182,6 +186,7 @@
             "id": "debden",
             "type": "unitLoss",
             "unit": "uk-debden",
+            "label": "デブデン(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -189,6 +194,7 @@
             "id": "northolt",
             "type": "unitLoss",
             "unit": "uk-northolt",
+            "label": "ノーソルト(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -196,6 +202,7 @@
             "id": "tangmere",
             "type": "unitLoss",
             "unit": "uk-tangmere",
+            "label": "タングミア(区の飛行場)",
             "minLoss": 0.4,
             "points": 1
           },
@@ -203,13 +210,14 @@
             "id": "radar",
             "type": "unitLoss",
             "unit": "uk-ch-ventnor",
+            "label": "ヴェントナー(CH)",
             "minLoss": 0.5,
             "points": 1
           },
           {
             "id": "uk-loss",
             "type": "enemyLoss",
-            "min": 0.25,
+            "min": 0.35,
             "points": 2
           },
           {
@@ -262,12 +270,11 @@
     "commandPoints": {},
     "weather": {
       "initial": "clear",
-      "changeChancePerHour": 0.03,
+      "changeChancePerHour": 0,
       "minHoursBetweenChanges": 4,
       "improveChance": 0.6,
       "allowed": [
-        "clear",
-        "overcast"
+        "clear"
       ]
     },
     "air": {},
@@ -396,7 +403,7 @@
       "y": 147629,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ビギン・ヒル(区の飛行場)"
     },
@@ -408,7 +415,7 @@
       "y": 144299,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ケンリー(区の飛行場)"
     },
@@ -420,7 +427,7 @@
       "y": 170939,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ホーンチャーチ(区の飛行場)"
     },
@@ -432,7 +439,7 @@
       "y": 190919,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ノース・ウィールド(区の飛行場)"
     },
@@ -444,7 +451,7 @@
       "y": 220890,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "デブデン(区の飛行場)"
     },
@@ -456,7 +463,7 @@
       "y": 172049,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ノーソルト(区の飛行場)"
     },
@@ -468,7 +475,7 @@
       "y": 94350,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "タングミア(区の飛行場)"
     },
@@ -480,7 +487,7 @@
       "y": 148740,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "マンストン(前の飛行場)"
     },
@@ -492,7 +499,7 @@
       "y": 123209,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ホーキンジ(前の飛行場)"
     },
@@ -504,7 +511,7 @@
       "y": 119879,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "リム(前の飛行場)"
     },
@@ -516,7 +523,7 @@
       "y": 150959,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "クロイドン(衛星の飛行場)"
     },
@@ -528,7 +535,7 @@
       "y": 174270,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ロッチフォード(衛星の飛行場)"
     },
@@ -540,7 +547,7 @@
       "y": 95459,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ウェストハンプネット(衛星の飛行場)"
     },
@@ -552,7 +559,7 @@
       "y": 69930,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ヴェントナー(CH)"
     },
@@ -564,7 +571,7 @@
       "y": 92129,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ポーリング(CH)"
     },
@@ -576,7 +583,7 @@
       "y": 91020,
       "facing": 165,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ペヴェンジー(CH)"
     },
@@ -588,7 +595,7 @@
       "y": 106560,
       "facing": 145,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ライ(CH)"
     },
@@ -600,7 +607,7 @@
       "y": 125430,
       "facing": 130,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ドーヴァー(CH)"
     },
@@ -612,7 +619,7 @@
       "y": 143189,
       "facing": 100,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "ダンカーク(ケント。CH)"
     },
@@ -624,7 +631,7 @@
       "y": 179819,
       "facing": 95,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "カニュードン(CH)"
     },
@@ -636,7 +643,7 @@
       "y": 208680,
       "facing": 95,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "グレート・ブロムリー(CH)"
     },
@@ -648,7 +655,7 @@
       "y": 152069,
       "facing": 90,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "フォアネス(CHL)"
     },
@@ -660,7 +667,7 @@
       "y": 97680,
       "facing": 150,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "フェアライト(CHL)"
     },
@@ -672,7 +679,7 @@
       "y": 97680,
       "facing": 180,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "トゥルーリー・ヒル(CHL)"
     },
@@ -684,7 +691,7 @@
       "y": 111000,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(1)"
     },
@@ -696,7 +703,7 @@
       "y": 111000,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(2)"
     },
@@ -708,7 +715,7 @@
       "y": 111000,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(3)"
     },
@@ -720,7 +727,7 @@
       "y": 116549,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(4)"
     },
@@ -732,7 +739,7 @@
       "y": 133200,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(5)"
     },
@@ -744,7 +751,7 @@
       "y": 144299,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(6)"
     },
@@ -756,7 +763,7 @@
       "y": 138750,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(7)"
     },
@@ -768,7 +775,7 @@
       "y": 138750,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(8)"
     },
@@ -780,7 +787,7 @@
       "y": 144299,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(9)"
     },
@@ -792,7 +799,7 @@
       "y": 177600,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(10)"
     },
@@ -804,7 +811,7 @@
       "y": 166500,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(11)"
     },
@@ -816,7 +823,7 @@
       "y": 194250,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(12)"
     },
@@ -828,7 +835,7 @@
       "y": 216450,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(13)"
     },
@@ -840,7 +847,7 @@
       "y": 216450,
       "facing": 135,
       "formation": "deployed",
-      "stance": "defense",
+      "stance": "standard",
       "entrenchment": 0,
       "name": "監視隊の見張りの網(14)"
     },

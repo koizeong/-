@@ -130,9 +130,9 @@ site("bob-uk-forward", "前の飛行場(衛星の飛行場)", "infantry", "uk",
      [("滑走路・格納庫", 1, 160, []), ("燃料・宿舎", 1, 120, []), ("対空の守り(ボフォース・機関銃)", 1, 15, [("bob-bofors", 2), ("bob-lmg-aa", 8)])],
      airbase=True, notes=f"マンストン・ホーキンジ・リムなど海岸の前の飛行場。{TOD}")
 # 電探の局:海の側だけを見る(扇 120度。局の向きを海へ)。CH は低い機を見下ろせない(ルールパックの lowAltitudeRadarShare)
-site("bob-uk-ch", "チェーン・ホームの電探の局(CH)", "anti_aircraft", "uk", [("送信塔・受信塔・送受信所", 1, 120, [("bob-lmg-aa", 4)])], radar_km=180, arc=120,
+site("bob-uk-ch", "チェーン・ホームの電探の局(CH)", "anti_aircraft", "uk", [("送信塔・受信塔・送受信所", 1, 250, [("bob-lmg-aa", 4)])], radar_km=180, arc=120,
      notes=f"高い所の大きな編隊をおよそ 160〜320km 先から見た(調査メモの1。条件で違う)。低い機は約 40km まで見えない。{TOD}")
-site("bob-uk-chl", "チェーン・ホーム・ローの電探の局(CHL)", "anti_aircraft", "uk", [("回る空中線・送受信所", 1, 80, [("bob-lmg-aa", 2)])], radar_km=60, look_down=True, arc=120,
+site("bob-uk-chl", "チェーン・ホーム・ローの電探の局(CHL)", "anti_aircraft", "uk", [("回る空中線・送受信所", 1, 160, [("bob-lmg-aa", 2)])], radar_km=60, look_down=True, arc=120,
      notes=f"低く飛ぶ機を約 150m まで見る。届く距離は CH より短い(調査メモの1)。{TOD}")
 # 監視隊:陸の上の目と耳。届く距離は短いが低い機も見る(電探の仕組みを借りた見張りの網。電波は出さない)
 site("bob-uk-roc", "監視隊の見張りの網(Observer Corps)", "anti_aircraft", "uk", [("見張り所の群れ", 1, 20, [])], radar_km=25, look_down=True,

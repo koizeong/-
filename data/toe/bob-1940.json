@@ -507,7 +507,7 @@
         {
           "name": "送信塔・受信塔・送受信所",
           "count": 1,
-          "hitPoints": 120,
+          "hitPoints": 250,
           "weapons": [
             {
               "weapon": "bob-lmg-aa",
@@ -540,7 +540,7 @@
         {
           "name": "回る空中線・送受信所",
           "count": 1,
-          "hitPoints": 80,
+          "hitPoints": 160,
           "weapons": [
             {
               "weapon": "bob-lmg-aa",

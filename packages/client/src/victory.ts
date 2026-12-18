@@ -24,9 +24,9 @@ export function conditionText(c: VictoryCondition, objectives: Named): string {
     case "lossRatio":
       return c.max === 1 ? "敵より損耗を抑える" : `自軍の損耗を敵の損耗の${c.max}倍以下に抑える`;
     case "unitReach":
-      return `${unitLabel(c.unit)}を${name(c.objective)}まで送り届ける(戦力 ${pct(c.minStrength)}以上で)`;
+      return `${c.label ?? unitLabel(c.unit)}を${name(c.objective)}まで送り届ける(戦力 ${pct(c.minStrength)}以上で)`;
     case "unitLoss":
-      return `${unitLabel(c.unit)}を撃破する(戦力を${pct(1 - c.minLoss)}以下に)`;
+      return `${c.label ?? unitLabel(c.unit)}を撃破する(戦力を${pct(1 - c.minLoss)}以下に)`;
     case "exitShare": {
       const exits = c.objectives.map(name).join("・");
       const who = c.side ? "敵の" : "";

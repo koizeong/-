@@ -28,7 +28,7 @@ export const VictoryConditionSchema = z.discriminatedUnion("type", [
   z.object({ ...conditionBase, type: z.literal("ownLoss"), max: z.number().min(0).max(1) }),
   z.object({ ...conditionBase, type: z.literal("lossRatio"), max: z.number().positive() }),
   /** 護送:その部隊が、終わったときに目標の範囲の中にいて、戦力が minStrength 以上 */
-  z.object({ ...conditionBase, type: z.literal("unitReach"), unit: z.string().min(1), objective: z.string().min(1), minStrength: z.number().min(0).max(1).default(0.3) }),
+  z.object({ ...conditionBase, type: z.literal("unitReach"), unit: z.string().min(1), objective: z.string().min(1), minStrength: z.number().min(0).max(1).default(0.3), label: z.string().optional() }),
   /** 撃破:その部隊が、終わったときにいない(壊滅・投降)か、戦力が 1 − minLoss 以下 */
   z.object({
     ...conditionBase,
@@ -37,6 +37,8 @@ export const VictoryConditionSchema = z.discriminatedUnion("type", [
     minLoss: z.number().min(0).max(1).default(0.5),
     /** 狙う部隊の兵科(作戦命令で知らされている。AI はこの兵科の敵を探して叩く。相手の位置は教えない) */
     branch: z.string().optional(),
+    /** 画面に出す呼び名(相手にも見せてよい名前。省略は「敵の護送部隊」など) */
+    label: z.string().optional(),
   }),
   /**
    * 突破:終わったときに、陣営(side。省略は自陣営)の総戦力のうち、出口(objectives の目標の範囲)の中にいる部隊の割合が
@@ -443,6 +445,7 @@ export function emptyScenario(maxTurns = 999): ScenarioRules {
     objectives: [],
     victory: {},
     commandPoints: {},
+    airNightRepair: {},
     weather: { initial: "clear", changeChancePerHour: 0, minHoursBetweenChanges: 0, improveChance: 0.5 },
     air: {},
     airForces: [],

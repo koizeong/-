@@ -207,7 +207,8 @@ export function autoCommanders(input: AutoCommanderInput, ctx: Pick<SimContext, 
   for (const u of input.units) {
     if (taken.has(`u:${u.id}`)) continue;
     const toe = ctx.toes.toes[u.toe];
-    if (!toe) continue;
+    // 動かない施設(飛行場・電探の局)には指揮官を付けない
+    if (!toe || toe.fixedSite) continue;
     const domain: Domain = toe.air ? "air" : toe.naval ? "naval" : "land";
     const echelon = (toe.symbol?.echelon ?? "regiment") as Echelon;
     out.push({ ...make(u.id, u.side, domain, echelon), unitId: u.id });

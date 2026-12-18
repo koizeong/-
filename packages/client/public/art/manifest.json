@@ -55,6 +55,15 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File%3A101st_Airborne_in_Bastogne%2C_Christmas_1944.JPG"
     },
+    "britain": {
+      "file": "britain.jpg",
+      "title": "Flying_Officer_Leonard_'Ace'_Haines_of_No._19_Squadron_on_his_Supermarine_Spitfire_Mk_I_at_Fowlmere_near_Duxford,_September_1940._CH1373.jpg",
+      "description": "",
+      "author": "",
+      "date": "",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File%3AFlying_Officer_Leonard_%27Ace%27_Haines_of_No._19_Squadron_on_his_Supermarine_Spitfire_Mk_I_at_Fowlmere_near_Duxford%2C_September_1940._CH1373.jpg"
+    },
     "burma": {
       "file": "burma.jpg",
       "title": "Chindit_leaders_Burma_1944_IWM_MH_7873.jpg",
@@ -336,6 +345,7 @@
     }
   },
   "scenarios": {
+    "battle-of-britain-1940-08-16": "britain",
     "bastogne-1944-12": "bastogne",
     "bastogne-1944-12-19": "bastogne",
     "st-vith-1944-12-20": "st-vith",

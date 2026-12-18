@@ -65,9 +65,9 @@ export function updateMorale(
     }
 
     // 航空隊は潰走しない(士気が落ちても、攻撃を切り上げて帰るのは往復の決まりで扱う)
-    // 艦も潰走しない(naval.crew.routs。退くのは指揮の判断)
+    // 艦も潰走しない(naval.crew.routs。退くのは指揮の判断)。動かない施設(fixedSite=飛行場・電探の局)も潰走しない
     const shipHolds = !!ctx.toes.toes[u.toe]?.naval && !!ctx.rules.naval && !ctx.rules.naval.crew.routs;
-    if (!u.routed && u.morale < m.routBelow && !stanceOf(u, ctx.rules).neverRouts && !ctx.toes.toes[u.toe]?.air && !shipHolds) {
+    if (!u.routed && u.morale < m.routBelow && !stanceOf(u, ctx.rules).neverRouts && !ctx.toes.toes[u.toe]?.air && !ctx.toes.toes[u.toe]?.fixedSite && !shipHolds) {
       u.routed = true;
       u.routs = (u.routs ?? 0) + 1;
       // 潰走の代償:重火器を捨て、落伍・捕虜が出る
