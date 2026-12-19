@@ -1,0 +1,27 @@
+import { buildScenario, resolveTurn, viewForSide } from "@brigade/sim-core";
+import { describe, expect, it } from "vitest";
+import { decide, DEFAULT_AI } from "../src/index.js";
+import { loadPacks, loadScenarioJson, unwrap } from "../../sim-core/test/helpers.js";
+
+describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => {
+  it("空母の上空直衛は交代のプリセットで出し、敵の空母を見つければ雷撃の隊は雷撃・爆撃の隊は急降下爆撃の任務で出す", () => {
+    const sc = unwrap(buildScenario(loadScenarioJson("test-naval"), loadPacks()));
+    let s = sc.start(1);
+    // 敵の空母の戦隊を近くへ寄せて、見つけさせる
+    for (const u of s.units) if (u.side === "e" && !u.air) u.pos = { x: u.pos.x - 122000, y: u.pos.y };
+    for (const u of s.units) if (u.side === "e" && u.air) u.pos = { x: u.pos.x - 122000, y: u.pos.y };
+    const stop = ["w-cvg", "w-crudiv", "e-cvg", "e-crudiv"].map((q) => ({ squadron: q, speed: "stop" as const }));
+    s = resolveTurn(s, [], sc.ctx, [], stop).state;
+    const d = decide(viewForSide(s, "w"), sc.ctx);
+    const air = Object.fromEntries(d.orders.filter((o) => o.air).map((o) => [o.unitId, o.air!]));
+    expect(air["w-vf"]).toMatchObject({ kind: "cap", mission: "cap" });
+    expect(air["w-vt"]).toMatchObject({ kind: "strike", mission: "torpedo" });
+    expect(air["w-vb"]).toMatchObject({ kind: "strike", mission: "dive" });
+    // 使わない設定なら前のまま
+    const off = decide(viewForSide(s, "w"), sc.ctx, { ...DEFAULT_AI, airMissions: false });
+    expect(off.orders.filter((o) => o.air && "mission" in o.air && o.air.mission !== undefined)).toEqual([]);
+    // AI の命令は弾かれない
+    const r = resolveTurn(s, d.orders, sc.ctx, [], stop);
+    expect(r.rejectedOrders.filter((x) => ["w-vf", "w-vt", "w-vb"].includes(x.unitId))).toEqual([]);
+  });
+});

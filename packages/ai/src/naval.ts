@@ -149,7 +149,49 @@ function formationOrder(u: Own, want: string, ctx: SimContext): string | undefin
   return now === want ? undefined : want;
 }
 
-export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
+export function navalAirOrders(view: SideView, ctx: SimContext, missions = true): UnitOrder[] {
+  const out = navalAirOrdersRaw(view, ctx);
+  return missions ? withMissions(out, view, ctx) : out;
+}
+
+/**
+ * 航空隊の命令に任務プリセットを付ける(docs/air-missions.md。ルールパックに airGroups.missions があるときだけ):
+ * 攻撃機の攻撃は、艦には魚雷の隊は雷撃・爆弾の隊は急降下爆撃、敵の飛行場には飛行場への攻撃、陸の部隊には急降下爆撃。
+ * 空母の上空直衛は上空直衛(交代で上がる)。兵装の合わない任務・対艦誘導弾の隊・戦闘機の護衛には付けない
+ */
+function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOrder[] {
+  const ms = ctx.rules.airGroups?.missions;
+  if (!ms) return out;
+  const fits = (id: string, kind: string, role: string, ord: "bomb" | "torpedo" | undefined) => {
+    const m = ms[id];
+    return !!m && m.kind === kind && (!m.roles || m.roles.includes(role)) && (!m.loadout || m.loadout === ord);
+  };
+  return out.map((o) => {
+    const g = view.own.find((x) => x.id === o.unitId);
+    const a = o.air;
+    if (!g || !a || (a.kind !== "strike" && a.kind !== "cap")) return o;
+    const role = ctx.toes.toes[g.toe]!.air!.role;
+    const ord = groupOrdnance(g, ctx);
+    let id: string | undefined;
+    if (a.kind === "strike") {
+      if (role !== "strike" || airMissiles(g as unknown as Unit, ctx).length > 0) return o;
+      const c = view.contacts.find((x) => x.contactId === a.target);
+      if (!c) return o;
+      id = c.branch === "naval" ? (ord === "torpedo" ? "torpedo" : "dive") : c.airbase ? "airfield" : "dive";
+      if (!fits(id, "strike", role, ord) && id === "airfield") id = "dive";
+      if (!fits(id, "strike", role, ord)) return o;
+    } else {
+      // 早期警戒機・航空戦だけの作戦の直衛(施設の上)は今のまま
+      const over = view.own.find((x) => x.id === a.over);
+      if (role !== "fighter" || a.aircraft !== undefined || !over || !ctx.toes.toes[over.toe]?.carrier) return o;
+      id = Object.keys(ms).find((k) => fits(k, "cap", role, ord));
+      if (!id) return o;
+    }
+    return { ...o, air: { ...a, mission: id } };
+  });
+}
+
+function navalAirOrdersRaw(view: SideView, ctx: SimContext): UnitOrder[] {
   const out: UnitOrder[] = [];
   // 戦闘配置についていない艦(敵に気づいていない)は命令を受けないので、命令しない
   const own = view.own.filter((u) => u.strength > 0 && !u.routed && !(u.unready && !u.unready.alarmed)).sort((p, q) => (p.id < q.id ? -1 : 1));
@@ -344,13 +386,15 @@ export function navalAirOrders(view: SideView, ctx: SimContext): UnitOrder[] {
     if (b && deckClosed(b as Unit, ctx)) return false;
     return !!b && b.strength >= ctx.rules.airGroups!.carrierOpsMinStrength;
   };
-  const ready = groups.filter((g) => g.air?.status === "ready" && baseUsable(g));
+  // 持ち場の任務(交代で上空直衛に上がる)を持つ隊は、その任務に縛っておく
+  const ready = groups.filter((g) => g.air?.status === "ready" && baseUsable(g) && !g.air.standing);
   // 艦のいない戦い(航空戦だけの作戦。BVR3):守るものは自陣営の陸の施設。攻撃機を索敵に割かず、早期警戒機は後ろで周回する
   const airOnly = !own.some((x) => isNavalUnit(x, ctx)) && !view.contacts.some((c) => c.branch === "naval");
   const isAew = (g: Own) => ctx.toes.toes[g.toe]!.air!.role === "scout" && !!ctx.toes.toes[g.toe]!.airSearchRadarM;
   const carriers = own.filter((x) => isNavalUnit(x, ctx) && ctx.toes.toes[x.toe]!.carrier);
   // 上空直衛:空母ごとに1隊(飛んでいるものも数える)
   const covered = new Set(groups.filter((g) => g.air?.status === "cap" && g.air.overId).map((g) => g.air!.overId!));
+  for (const g of groups) if (g.air?.standing?.order.kind === "cap") covered.add(g.air.standing.order.over);
   const fighters = ready.filter((g) => ctx.toes.toes[g.toe]!.air!.role === "fighter");
   // 空母がなければ、陸の飛行場の戦闘機でいちばん大きな艦の上を守る(陸上機が艦隊の上空直衛に出る)
   const capitals = carriers.length
