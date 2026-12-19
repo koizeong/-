@@ -125,6 +125,31 @@ rp["airGroups"]["lowAltitudeRadarShare"] = 0.15
 # 全天候機(AIR3):機上の電探を持つ機は夜・暗い間も飛ぶ(1980年の米ソの戦闘機・攻撃機の多くは全天候。仮置き)
 rp["airGroups"]["night"] = {**rp["airGroups"]["night"], "radarAllWeather": True}
 
+# SEAD・電子妨害・空中給油(AIR3。docs/air-missions.md の12)。冷戦だけの任務。数値はすべて仮置き。TODO(要裏取り):出典候補は
+# ヴェトナムのワイルド・ウィーゼルの記録(Davies『F-105 Wild Weasel vs SA-2』)、1973年の第四次中東戦争のイスラエル空軍の SEAD、
+# Price『War in the Fourth Dimension』(電子戦)
+rp["airGroups"]["sead"] = {"rangeM": 40000, "hitChance": 0.3, "damage": 0.25, "suppressMinutes": 20}
+rp["airGroups"]["tanker"] = {"extendShare": 1, "rangeShare": 0.5, "beforeMinutes": 10}
+rp["airGroups"]["missions"]["sead"] = {
+    "name": "SEAD",
+    "kind": "patrol",
+    "roles": ["strike", "fighter"],
+    "sead": True,
+    "notes": "対電波放射源の誘導弾を積んだ隊だけ。区域の上を回り、誘導弾を撃った敵の地対空の陣地へ撃ち返す(陣地はしばらく電探を止める)",
+}
+rp["airGroups"]["missions"]["jam"] = {
+    "name": "電子妨害",
+    "kind": "patrol",
+    "jam": True,
+    "notes": "電子妨害の機だけ。区域の上を回り、近くの味方の機を敵の電探と電波誘導の誘導弾から隠す",
+}
+rp["airGroups"]["missions"]["tanker"] = {
+    "name": "空中給油",
+    "kind": "patrol",
+    "tanker": True,
+    "notes": "給油機だけ。区域の上を回る。周回している間は味方の機の行動半径が延び、近くの機は上にいられる時間が延びる",
+}
+
 # 空対空の誘導弾(BVR2。docs/research/bvr.md の3.3)。物差しの目安は、ヴェトナムの AIM-7 の撃墜率約1割・1991年の視程外の約3分の1・
 # フォークランドの AIM-9L の約7割(どれも二次資料の要約。TODO(要裏取り):Higby 2005・GWAPS)。武器の pk は開発の試験の値の側に書き、
 # 戦いの中の落ち方はここの回避の倍率・撃った距離・練度で出す。数値はすべて仮置き。

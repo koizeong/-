@@ -258,6 +258,13 @@ export const ToeSchema = z.object({
        * (ルールパックの airGroups.night.radarAllWeather が真なら、機上の電探 radar を持つ機も夜に飛べる)
        */
       nightCapable: z.boolean().optional(),
+      /**
+       * 電子妨害の機(AIR3):飛んでいる間、radiusM の内の味方の航空隊を、敵の電探(機上・対空の捜索)が捉える距離と
+       * 電波誘導の誘導弾の当たる見込みに multiplier を掛ける(いちばん強い妨害の1つ)
+       */
+      jammer: z.object({ radiusM: z.number().positive(), multiplier: z.number().min(0).max(1) }).optional(),
+      /** 空中給油機(AIR3):区域の哨戒(空中給油の任務)で周回し、radiusM の内の味方の機に給油する(airGroups.tanker) */
+      tanker: z.object({ radiusM: z.number().positive() }).optional(),
       /** 電波妨害と回避の装置で、この隊に向かう電波誘導の誘導弾の当たる見込みにかける倍率(BVR2。省略は1) */
       ecm: z.number().min(0).max(1).optional(),
       /** 上空直衛で上にいられる時間(分。BVR3。省略はルールパックの airGroups.capMinutes)。ジェット機は燃料の限りで短い */

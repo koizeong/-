@@ -501,6 +501,137 @@
       "nation": "su",
       "notes": "TODO(要裏取り)"
     },
+    "cwa-us-f4g-8": {
+      "name": "F-4G ワイルド・ウィーゼル飛行隊(8機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "strike",
+        "speedMpm": 14167,
+        "radiusM": 450000,
+        "radar": {
+          "lookUpM": 60000,
+          "lookDownM": 15000
+        },
+        "ecm": 0.8,
+        "capMinutes": 50,
+        "turnaroundMinutes": 60
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 8,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "cwa-agm78",
+              "count": 1
+            },
+            {
+              "weapon": "cwa-aim7e",
+              "count": 2
+            },
+            {
+              "weapon": "cwa-m61",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "F-4G は1978年から。1980年に西ドイツ(第52戦術戦闘航空団)にいたかは TODO(要裏取り)。兵装は AGM-78・AGM-45(AGM-88 HARM は1985年から)"
+    },
+    "cwa-us-kc135-2": {
+      "name": "KC-135A 空中給油機(2機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 13333,
+        "radiusM": 1500000,
+        "capMinutes": 360,
+        "turnaroundMinutes": 120,
+        "tanker": {
+          "radiusM": 60000
+        }
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 2,
+          "hitPoints": 12.0,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "給油の届く距離・周回の時間は仮置き TODO(要裏取り)"
+    },
+    "cwa-su-yak28pp-4": {
+      "name": "Yak-28PP 電子妨害機(4機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 13333,
+        "radiusM": 500000,
+        "capMinutes": 60,
+        "turnaroundMinutes": 60,
+        "jammer": {
+          "radiusM": 60000,
+          "multiplier": 0.6
+        }
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 4,
+          "hitPoints": 10.0,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "前線航空軍の遠くからの妨害機。妨害の強さ・届く距離は仮置き TODO(要裏取り)"
+    },
     "cwa-us-airbase": {
       "name": "飛行場(NATO)",
       "branch": "infantry",

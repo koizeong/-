@@ -190,6 +190,44 @@ export function missionAvailable(p: { fromYear?: number | undefined }, ctx: Pick
   return p.fromYear === undefined || ctx.year === undefined || ctx.year >= p.fromYear;
 }
 
+/** 対電波放射源の誘導弾を積んでいるか(SEAD の任務。AIR3) */
+export function hasAntiRadiation(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes" | "weapons">): boolean {
+  return (ctx.toes.toes[u.toe]?.elements ?? []).some((e) => e.weapons.some((w) => ctx.weapons.weapons[w.weapon]?.antiRadiation));
+}
+
+/** 周回している味方の給油機(AIR3。区域の哨戒の上にいる、編制表の air.tanker の隊) */
+export function tankersOnStation(side: string, units: readonly Unit[], ctx: Pick<SimContext, "toes">): Unit[] {
+  return units.filter((x) => x.side === side && x.strength > 0 && x.air?.status === "cap" && !!x.air.area && !!ctx.toes.toes[x.toe]?.air?.tanker);
+}
+
+/** 行動半径(給油機が周回していれば airGroups.tanker.rangeShare だけ延びる。AIR3) */
+export function effectiveRadiusM(u: Unit, units: readonly Unit[], ctx: SimContext): number {
+  const radius = ctx.toes.toes[u.toe]!.air!.radiusM;
+  const t = ctx.rules.airGroups?.tanker;
+  if (!t || ctx.toes.toes[u.toe]?.air?.tanker) return radius;
+  return tankersOnStation(u.side, units, ctx).length > 0 ? radius * (1 + t.rangeShare) : radius;
+}
+
+/**
+ * 電子妨害(AIR3):飛んでいる妨害の機(編制表の air.jammer)の radiusM の内の味方の飛んでいる航空隊に、いちばん強い妨害の倍率を付ける
+ * (敵の電探の距離・電波誘導の誘導弾の当たる見込み。ステップごとに付け直す)
+ */
+export function updateJamming(units: readonly Unit[], ctx: Pick<SimContext, "toes">): void {
+  const jammers = units.filter((x) => x.strength > 0 && x.air && isAirborne(x) && ctx.toes.toes[x.toe]?.air?.jammer);
+  for (const u of units) {
+    if (!u.air) continue;
+    let m = 1;
+    if (isAirborne(u)) {
+      for (const j of jammers) {
+        const jm = ctx.toes.toes[j.toe]!.air!.jammer!;
+        if (j.side === u.side && distance(j.pos, u.pos) <= jm.radiusM) m = Math.min(m, jm.multiplier);
+      }
+    }
+    if (m < 1) u.air.jam = m;
+    else delete u.air.jam;
+  }
+}
+
 export function isAirborne(u: Unit): boolean {
   const s = u.air?.status;
   return s === "outbound" || s === "attacking" || s === "returning" || s === "cap" || s === "searching";
@@ -251,6 +289,9 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (!missionAvailable(preset, ctx)) return `「${preset.name}」は ${preset.fromYear}年からです`;
     if (preset.night && !nightCapable(u, ctx)) return "この隊は夜に飛べません";
     if (preset.missile && airMissiles(u, ctx).length === 0) return "この隊は誘導弾を積んでいません";
+    if (preset.sead && !hasAntiRadiation(u, ctx)) return "この隊は対電波放射源の誘導弾を積んでいません";
+    if (preset.jam && !toe.air.jammer) return "この隊は電子妨害の機ではありません";
+    if (preset.tanker && !toe.air.tanker) return "この隊は給油機ではありません";
   }
   if (o.kind === "patrol" && (!Number.isFinite(o.area.x) || !Number.isFinite(o.area.y) || !(o.radiusM > 0))) return "哨戒の区域が不正です";
   if (o.kind === "search" && o.sector && (!(o.sector.arcDeg > 0) || o.sector.arcDeg > 360 || (o.sector.lines !== undefined && !(o.sector.lines >= 1)))) return "索敵の扇が不正です";
@@ -295,7 +336,7 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (preset?.targets && tUnit && !preset.targets.some((k) => missionTargetFits(k, tUnit, ctx))) return `「${preset.name}」の目標になりません`;
   } else if (o.kind === "patrol") {
     if (preset?.armedRecon && toe.air.role === "scout") return "索敵機は武装偵察に出せません";
-    if (!preset?.asw && !preset?.armedRecon && toe.air.role !== "fighter" && !(toe.air.role === "scout" && toe.airSearchRadarM)) return "区域の哨戒は戦闘機だけです(早期警戒機は周回できます)";
+    if (!preset?.asw && !preset?.armedRecon && !preset?.sead && !preset?.jam && !preset?.tanker && toe.air.role !== "fighter" && !(toe.air.role === "scout" && toe.airSearchRadarM)) return "区域の哨戒は戦闘機だけです(早期警戒機は周回できます)";
     at = o.area;
   } else if (o.kind === "cap") {
     // 早期警戒機(対空の捜索電探を持つ索敵機)も、守るものの上を周回できる(BVR3)
@@ -307,7 +348,7 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (!Number.isFinite(o.point.x) || !Number.isFinite(o.point.y)) return "索敵の地点が不正です";
     at = o.point;
   }
-  if (distance(from, at) > toe.air.radiusM) return "行動半径の外です";
+  if (distance(from, at) > effectiveRadiusM(u, all, ctx)) return "行動半径の外です";
   if (o.aircraft !== undefined) {
     if (u.air.status !== "ready") return "機数を分けて出せるのは、待機中の隊だけです";
     if (o.aircraft > aircraftNow(u, ctx)) return "そんなに多くの機はいません";
@@ -500,6 +541,8 @@ function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, 
   setOrDelete(a, "skip", o.kind === "strike" && preset?.skip ? true : undefined);
   setOrDelete(a, "armedRecon", o.kind === "patrol" && preset?.armedRecon ? true : undefined);
   setOrDelete(a, "flares", o.kind === "strike" && preset?.flares ? true : undefined);
+  setOrDelete(a, "sead", o.kind === "patrol" && preset?.sead ? true : undefined);
+  delete a.refueled;
   const deck = ctx?.rules.airGroups?.deck;
   const carrier = a.baseId !== undefined ? units?.get(a.baseId) : undefined;
   if (deck && carrier && a.status === "ready") {
@@ -553,7 +596,9 @@ export type AirEvent =
   /** 分けて出した隊が、帰って元の隊に戻った */
   | { t: number; unitId: string; type: "airMerged"; into: string }
   /** 兵装の積み替えが済んだ(新しい兵装の id) */
-  | { t: number; unitId: string; type: "airLoadout"; loadout: string };
+  | { t: number; unitId: string; type: "airLoadout"; loadout: string }
+  /** 給油機から給油を受けた(AIR3) */
+  | { t: number; unitId: string; type: "airRefueled"; by: string };
 
 /**
  * 航空隊を1ステップ進める:発進待ち・積み直しは基地に乗ったまま、飛んでいれば行き先へまっすぐ飛ぶ。
@@ -741,7 +786,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.altitude;
         delete a.mission;
         delete a.area;
-        for (const k of ["approach", "approached", "sync", "syncWaitSec", "escort", "sweep", "pursuitM", "asw", "aswAttacked", "scramble", "skip", "armedRecon", "flares"] as const) delete a[k];
+        for (const k of ["approach", "approached", "sync", "syncWaitSec", "escort", "sweep", "pursuitM", "asw", "aswAttacked", "scramble", "skip", "armedRecon", "flares", "sead", "refueled"] as const) delete a[k];
         a.readyAt = tEnd + (spec.turnaroundMinutes ?? r.turnaroundMinutes) * 60;
         delete a.targetId;
         delete a.point;
@@ -750,7 +795,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       continue;
     }
     // 行動半径を越えて追うことはしない(基地から半径の外へ出そうなら引き返す)
-    if (base && distance(base, u.pos) > spec.radiusM) {
+    if (base && distance(base, u.pos) > effectiveRadiusM(u, units, ctx)) {
       a.status = "returning";
       continue;
     }
@@ -760,6 +805,16 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       const anchor = a.area ? a.area.center : over?.pos;
       // 上にいられる刻限:来るまでの時間 + capMinutes(燃料の限り)
       if (anchor && a.untilSec === undefined) a.untilSec = tEnd + distance(u.pos, anchor) / (spec.speedMpm / 60) + (spec.capMinutes ?? r.capMinutes) * 60;
+      // 空中給油:刻限の少し前に、周回する味方の給油機の近くにいれば1度だけ給油を受け、上にいられる時間が延びる
+      const tk = r.tanker;
+      if (tk && !a.refueled && !spec.tanker && a.untilSec !== undefined && tEnd >= a.untilSec - tk.beforeMinutes * 60) {
+        const near = tankersOnStation(u.side, units, ctx).find((x) => distance(x.pos, u.pos) <= ctx.toes.toes[x.toe]!.air!.tanker!.radiusM);
+        if (near) {
+          a.untilSec += (spec.capMinutes ?? r.capMinutes) * 60 * tk.extendShare;
+          a.refueled = true;
+          emit({ t: tEnd, unitId: u.id, type: "airRefueled", by: near.id });
+        }
+      }
       if (!anchor || (a.untilSec !== undefined && tEnd >= a.untilSec)) {
         a.status = "returning";
         delete a.untilSec;

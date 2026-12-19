@@ -79,11 +79,12 @@ export function onboardRadarM(shooter: Unit, target: Unit, ctx: Pick<SimContext,
   if (toe && !toe.air) {
     const m = inAirSearchArc(shooter, target, ctx) ? (toe.airSearchRadarM ?? 0) : 0;
     const low = ctx.toes.toes[target.toe]?.air?.altitude === "low" && !toe.airSearchLookDown;
-    return (low ? m * (ctx.rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : m) * altitudeBand(target, "radarMultiplier", ctx);
+    return (low ? m * (ctx.rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : m) * altitudeBand(target, "radarMultiplier", ctx) * (target.air?.jam ?? 1);
   }
   const radar = toe?.air?.radar;
   if (!radar) return 0;
-  return (altitudeOf(target, ctx) === "low" ? radar.lookDownM : radar.lookUpM) * altitudeBand(target, "radarMultiplier", ctx);
+  // 味方の電子妨害の機に守られている目標は、捉えられる距離が縮む(AIR3)
+  return (altitudeOf(target, ctx) === "low" ? radar.lookDownM : radar.lookUpM) * altitudeBand(target, "radarMultiplier", ctx) * (target.air?.jam ?? 1);
 }
 
 const airborneGroups = (units: readonly Unit[], ctx: SimContext) => units.filter((u) => u.strength > 0 && isAirGroup(u, ctx) && isAirborne(u));
@@ -139,7 +140,7 @@ export function aamPk(shooter: Unit, target: Unit, aam: NonNullable<Weapon["aam"
   const range = Math.max(0, 1 - r.rangeFalloff * Math.pow(Math.min(1, d / aam.rangeM), 2));
   const training = r.training[shooter.training ?? "standard"] ?? 1;
   const evade = r.evade[aam.guidance] ?? 1;
-  const ecm = aam.guidance === "ir" ? 1 : (ctx.toes.toes[target.toe]?.air?.ecm ?? 1);
+  const ecm = aam.guidance === "ir" ? 1 : (ctx.toes.toes[target.toe]?.air?.ecm ?? 1) * (target.air?.jam ?? 1);
   return Math.max(0, Math.min(1, aam.pk * aam.reliability * range * training * evade * ecm));
 }
 
@@ -150,7 +151,8 @@ export function launchAams(units: readonly Unit[], inFlight: readonly AamSalvo[]
   if (!r) return { salvos };
   const flying = airborneGroups(units, ctx).sort((a, b) => (a.id < b.id ? -1 : 1));
   const sites = units.filter((u) => u.strength > 0 && !u.routed && isSamSite(u, ctx)).sort((a, b) => (a.id < b.id ? -1 : 1));
-  const shooters = [...flying, ...sites].filter((u) => aamsLeft(u, ctx).length > 0 && t >= (firing(u)?.aamReadyAt ?? 0));
+  // SEAD に撃たれて電探を止めている陣地は撃てない(AIR3)
+  const shooters = [...flying, ...sites].filter((u) => aamsLeft(u, ctx).length > 0 && t >= (firing(u)?.aamReadyAt ?? 0) && t >= (u.sam?.suppressedUntil ?? 0));
   if (shooters.length === 0) return { salvos };
   const onTarget = new Map<string, number>();
   for (const s of inFlight) onTarget.set(s.targetId, (onTarget.get(s.targetId) ?? 0) + s.count);
@@ -197,6 +199,32 @@ export function launchAams(units: readonly Unit[], inFlight: readonly AamSalvo[]
     });
   }
   return { salvos };
+}
+
+/**
+ * SEAD(AIR3):このステップに誘導弾を撃った敵の地対空の陣地に、SEAD の任務の隊(区域の哨戒)が rangeM の内にいれば、
+ * 対電波放射源の誘導弾で撃ち返す。陣地は suppressMinutes の間電探を止め、hitChance で戦力を damage 失う(隊ごとに1度ずつ)
+ */
+export function seadResponse(salvos: readonly AamSalvo[], units: readonly Unit[], t: number, ctx: SimContext, rng: Rng): { siteId: string; by: string; hit: boolean; damage: number }[] {
+  const r = ctx.rules.airGroups?.sead;
+  const out: { siteId: string; by: string; hit: boolean; damage: number }[] = [];
+  if (!r) return out;
+  const byId = new Map(units.map((u) => [u.id, u]));
+  const done = new Set<string>();
+  for (const sv of salvos) {
+    const site = byId.get(sv.launchedBy);
+    if (!site || done.has(site.id) || !isSamSite(site, ctx) || site.strength <= 0) continue;
+    done.add(site.id);
+    const hunters = units
+      .filter((h) => h.side !== site.side && h.strength > 0 && h.air?.sead && isAirborne(h) && distance(h.pos, site.pos) <= r.rangeM)
+      .sort((a, b) => distance(a.pos, site.pos) - distance(b.pos, site.pos) || (a.id < b.id ? -1 : 1));
+    for (const h of hunters) {
+      (site.sam ??= {}).suppressedUntil = Math.max(site.sam.suppressedUntil ?? 0, t + r.suppressMinutes * 60);
+      const hit = rng.next() < r.hitChance;
+      out.push({ siteId: site.id, by: h.id, hit, damage: hit ? r.damage : 0 });
+    }
+  }
+  return out;
 }
 
 /** 着く時刻の来た誘導弾を解く(salvos から取り除く) */

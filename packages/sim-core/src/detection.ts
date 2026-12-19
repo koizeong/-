@@ -73,7 +73,8 @@ export function detectionRange(observer: Unit, target: Unit, ctx: SimContext): n
   // 機上の電探(編制表の air.radar。BVR2):飛んでいる機から飛んでいる敵の隊を、見上げ・見下ろしの距離まで
   const onboard = tgtAir && isAirborne(observer) && obsToe?.air?.radar ? (altitudeOf(target, ctx) === "low" ? obsToe.air.radar.lookDownM : obsToe.air.radar.lookUpM) : 0;
   // 命令で決めた高さの帯(airGroups.altitude。低空は水平線の下に隠れ、高空は遠くから見える)
-  const band = tgtAir ? altitudeBand(target, "radarMultiplier", ctx) : 1;
+  // 味方の電子妨害の機に守られている隊は、電探で捉えられる距離が縮む(AIR3)
+  const band = tgtAir ? altitudeBand(target, "radarMultiplier", ctx) * (target.air?.jam ?? 1) : 1;
   const radarRange = Math.max(airRadar ? airRadar * lowShare * band : 0, onboard * band);
   // 照準器で戻した分は rangeM まで(能動式の赤外線は照らせる距離まで)。ふつうの目で見える距離は打ち切らない
   if (sight?.rangeM !== undefined && seeing > vis) {

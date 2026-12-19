@@ -5,11 +5,11 @@ import { updateCrowding } from "./crowding.js";
 import { updateAntiAirRoles } from "./antiair.js";
 import { addDisorder, disorderFromMove, markVolley, recoverDisorder, volleyLoaded, volleyStateAt } from "./linear.js";
 import { seededCommanders, unitCommander } from "./commanders.js";
-import { airBasePos, airMissiles, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirAsw, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
+import { airBasePos, airMissiles, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirAsw, stepAirGroups, tryAirReaction, updateJamming, type AirEvent } from "./air-groups.js";
 import { powerOut, stepShipDamage } from "./gunnery.js";
 import { breakOffDamaged, seaPoint } from "./breakoff.js";
 import { advanceTorpedoes, spotTorpedoes, launchTorpedoes, type TorpedoSalvo } from "./torpedo.js";
-import { aamDamage, launchAams, resolveAams, updateAirIdentification, type AamSalvo } from "./air-missiles.js";
+import { aamDamage, launchAams, resolveAams, seadResponse, updateAirIdentification, type AamSalvo } from "./air-missiles.js";
 import { advanceMissiles, launchAirMissiles, launchMissiles, type MissileSalvo } from "./sea/missile.js";
 import { seaStopWatch, type SeaStopReason } from "./sea/turn-stop.js";
 import { airTurnStart, applyAirOpsCommands, type AirRequestEvent } from "./airops/day.js";
@@ -291,6 +291,8 @@ export type TurnEvent =
   | { t: number; unitId: string; type: "missileHit"; by: string; hits: number }
   /** 空対空の誘導弾(BVR2):撃った(unitId=撃った隊、at=狙った隊の位置)・当たった(unitId=落とされた隊、hits=落ちた機数)・外れた(unitId=撃った隊) */
   | { t: number; unitId: string; type: "aamLaunched"; count: number; at: Vec2 }
+  /** SEAD の隊が、撃った地対空の陣地へ対電波放射源の誘導弾を撃ち返した(陣地は電探を止める。hit=当たった。AIR3) */
+  | { t: number; unitId: string; type: "seadStrike"; siteId: string; hit: boolean }
   | { t: number; unitId: string; type: "aamHit"; by: string; hits: number }
   | { t: number; unitId: string; type: "aamMissed"; count: number; reason: "miss" | "guidance" | "gone" }
   /** 雷跡を見て避け始めた(魚雷と同じ向きへ艦尾を向けて走る) */
@@ -1744,6 +1746,8 @@ export function resolveTurn(
     }
     // 空対空の誘導弾(BVR2):識別し、着いた誘導弾を解き、撃てる隊は撃つ。当たった1発で1機が落ちる
     if (ctx.rules.airGroups?.aam) {
+      // 電子妨害の機に守られている隊(敵の電探の距離・電波誘導の誘導弾。AIR3)
+      updateJamming(units, ctx);
       updateAirIdentification(units, ctx.stepSeconds, ctx, rng);
       const ao = resolveAams(aams, units, t, ctx, rng);
       for (const h of ao.hits) {
@@ -1755,6 +1759,11 @@ export function resolveTurn(
       const al = launchAams(units, aams, t, ctx);
       aams.push(...al.salvos);
       for (const sv of al.salvos) events.push({ t, unitId: sv.launchedBy, type: "aamLaunched", count: sv.count, at: { ...byId.get(sv.targetId)!.pos } });
+      // SEAD:撃った地対空の陣地に、近くの SEAD の隊が対電波放射源の誘導弾で撃ち返す(AIR3)
+      for (const sd of seadResponse(al.salvos, units, t, ctx, rng)) {
+        events.push({ t, unitId: sd.by, type: "seadStrike", siteId: sd.siteId, hit: sd.hit });
+        if (sd.hit) air.push({ attackerId: sd.by, targetId: sd.siteId, aspect: "indirect", damage: sd.damage / ctx.rules.combat.gaugeWeights.strength, suppressionMultiplier: 0 });
+      }
     }
     // 盤上の航空隊の空戦・対空射撃・攻撃
     const airGroupFire = computeAirCombat(units, ctx, rng, t);

@@ -167,3 +167,20 @@ AI 同士の測り直し(各4戦、種 1〜4。AIR1c の「使う」と比べる
   プリセット「夜間雷撃」(魚雷・低空・舷側へ回り込む・吊光弾)・「夜間戦闘」(上空直衛・交代)は夜に飛べる隊だけ。
   今の同梱のパックで `nightCapable` を書いた機はまだない(データは AIR3b・AIR4 で)
 - 試験 `packages/sim-core/test/air-missions-3.test.ts`
+
+## 12. AIR3b で作ったもの(2026-12)
+
+冷戦の任務。ルールパック `cold-war` だけに入れた(`tools/rulepacks/build_cold_war_rulepack.py`)。数値はすべて仮置き(同じスクリプトの TODO(要裏取り))。
+
+- SEAD:プリセット「SEAD」(区域の哨戒で `sead`。武器に `antiRadiation` を積んだ隊だけ)。SEAD の隊から `airGroups.sead.rangeM`(40km)の内で
+  敵の地対空の陣地が誘導弾を撃つと、対電波放射源の誘導弾で撃ち返す。陣地は `suppressMinutes`(20分)電探を止めて撃てず(陣地の `sam.suppressedUntil`)、
+  `hitChance`(3割)で戦力を `damage`(25%)失う(`seadResponse`、出来事 `seadStrike`)。撃たれる前に黙っている陣地は叩かない(撃つと位置が知られる)
+- 電子妨害:編制表の `air.jammer`(届く半径・倍率)。飛んでいる妨害の機の半径の内の味方の飛んでいる航空隊は、敵の機上の電探・対空の捜索電探で
+  捉えられる距離と、電波誘導の誘導弾の当たる見込みに倍率がかかる(赤外線は効かない。ステップごとに付け直す航空隊の状態の `jam`、`updateJamming`)。
+  プリセット「電子妨害」は妨害の機を区域の上で周回させる
+- 空中給油:編制表の `air.tanker`(給油の届く半径)。プリセット「空中給油」で区域の上を周回している間、味方の機の行動半径は
+  `airGroups.tanker.rangeShare`(1.5倍)だけ延び(`effectiveRadiusM`)、給油機の近くにいる上空直衛・区域の哨戒は刻限の10分前に1度だけ給油を受け、
+  上にいられる時間が `extendShare` × 機種の時間だけ延びる(出来事 `airRefueled`)
+- 機種(どれも作戦にはまだ入れていない。AIR3c で):`cw-air` に F-4G ワイルド・ウィーゼル(AGM-78・AGM-45)`cwa-us-f4g-8`・KC-135A `cwa-us-kc135-2`・
+  Yak-28PP `cwa-su-yak28pp-4`、`cw-naval` に EA-6B `us80-ea6b-4`・KA-6D `us80-ka6d-4`・Tu-16P `su80-tu16p-2`
+- 試験 `packages/sim-core/test/air-missions-4.test.ts`

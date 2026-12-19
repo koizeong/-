@@ -534,6 +534,24 @@
       "antiAir": 0.8,
       "antiAirRadiusM": 5000,
       "antiAirAltitude": "both"
+    },
+    "cwa-agm78": {
+      "name": "対電波放射源誘導弾 AGM-78 スタンダード ARM・AGM-45 シュライク(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 20
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.3
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "antiRadiation": true
     }
   }
 }

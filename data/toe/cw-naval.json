@@ -1257,6 +1257,122 @@
       },
       "nation": "su",
       "notes": "TODO(要裏取り)"
+    },
+    "us80-ea6b-4": {
+      "name": "EA-6B 電子妨害機(4機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 13000,
+        "radiusM": 800000,
+        "jammer": {
+          "radiusM": 80000,
+          "multiplier": 0.5
+        }
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 4,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "us80-ka6d-4": {
+      "name": "KA-6D 空中給油機(4機)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 13000,
+        "radiusM": 900000,
+        "tanker": {
+          "radiusM": 40000
+        }
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 4,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "gunner_mg",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "us",
+      "notes": "TODO(要裏取り)"
+    },
+    "su80-tu16p-2": {
+      "name": "Tu-16P 電子妨害機(2機。ミサイル爆撃機隊の付き添い)",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "scout",
+        "speedMpm": 13333,
+        "radiusM": 2000000,
+        "jammer": {
+          "radiusM": 60000,
+          "multiplier": 0.6
+        }
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 2,
+          "hitPoints": 5.0,
+          "weapons": [
+            {
+              "weapon": "su80-tail-gun",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "nation": "su",
+      "notes": "TODO(要裏取り)"
     }
   }
 }

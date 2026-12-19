@@ -1964,6 +1964,12 @@ export const AirGroupRulesSchema = z.object({
         flares: z.boolean().optional(),
         /** この年から使える(AIR3。シナリオの日付の年。日付のないシナリオはいつでも) */
         fromYear: z.number().int().optional(),
+        /** SEAD(AIR3):対電波放射源の誘導弾を積んだ隊だけ。区域の哨戒で、撃った敵の地対空の陣地を叩く(airGroups.sead) */
+        sead: z.boolean().optional(),
+        /** 電子妨害(AIR3):編制表の air.jammer を持つ機だけ。区域の上を周回する */
+        jam: z.boolean().optional(),
+        /** 空中給油(AIR3):編制表の air.tanker を持つ機だけ。区域の上を周回する(airGroups.tanker) */
+        tanker: z.boolean().optional(),
         notes: z.string().optional(),
       }),
     )
@@ -2043,6 +2049,30 @@ export const AirGroupRulesSchema = z.object({
       flareHitMultiplier: z.number().min(0).default(0.8),
       airCombatMultiplier: z.number().min(0).default(0.3),
       radarAllWeather: z.boolean().default(false),
+    })
+    .optional(),
+  /**
+   * SEAD(AIR3):SEAD の任務の隊(区域の哨戒)から rangeM の内で敵の地対空の陣地が誘導弾を撃つと、対電波放射源の誘導弾で撃ち返す。
+   * 陣地は suppressMinutes の間電探を止めて撃てず、hitChance で戦力を damage 失う
+   */
+  sead: z
+    .object({
+      rangeM: z.number().positive().default(40000),
+      hitChance: z.number().min(0).max(1).default(0.3),
+      damage: z.number().min(0).max(1).default(0.25),
+      suppressMinutes: z.number().min(0).default(20),
+    })
+    .optional(),
+  /**
+   * 空中給油(AIR3):周回する給油機の radiusM の内の味方の機は、上にいられる刻限の前に1度だけ給油を受け、上にいられる時間が extendShare 倍だけ延びる。
+   * 給油機が周回している間、味方の機の行動半径は (1 + rangeShare) 倍(行き帰りのどこかで給油するとみなす)
+   */
+  tanker: z
+    .object({
+      extendShare: z.number().min(0).default(1),
+      rangeShare: z.number().min(0).default(0.5),
+      /** 刻限のこれだけ前(分)に給油を受ける */
+      beforeMinutes: z.number().min(0).default(10),
     })
     .optional(),
 });

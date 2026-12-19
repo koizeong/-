@@ -191,6 +191,14 @@ air_group("su80-tu16k-10", "Tu-16K-26 ミサイル爆撃機隊(10機)", "strike"
 air_group("su80-tu22m2-10", "Tu-22M2 ミサイル爆撃機隊(10機)", "strike", 10, [("su80-kh22", 1), ("su80-tail-gun", 1)], 900, 2200, 5.5, "su", vision_m=250000)
 air_group("su80-tu95rts-2", "Tu-95RTs 洋上偵察機(2機。目標の指示)", "scout", 2, [("su80-tail-gun", 1)], 700, 4000, 6.0, "su", vision_m=250000)
 
+# 電子妨害・空中給油(AIR3。docs/air-missions.md の12)。1980年の空母航空団は EA-6B 4機・KA-6D 4機ほど(TODO(要裏取り))。妨害の強さ・届く距離は仮置き
+air_group("us80-ea6b-4", "EA-6B 電子妨害機(4機)", "scout", 4, [("gunner_mg", 1)], 780, 800, 3.5, "us")
+TOES["us80-ea6b-4"]["air"]["jammer"] = {"radiusM": 80000, "multiplier": 0.5}
+air_group("us80-ka6d-4", "KA-6D 空中給油機(4機)", "scout", 4, [("gunner_mg", 1)], 780, 900, 3.5, "us")
+TOES["us80-ka6d-4"]["air"]["tanker"] = {"radiusM": 40000}
+air_group("su80-tu16p-2", "Tu-16P 電子妨害機(2機。ミサイル爆撃機隊の付き添い)", "scout", 2, [("su80-tail-gun", 1)], 800, 2000, 5.0, "su")
+TOES["su80-tu16p-2"]["air"]["jammer"] = {"radiusM": 60000, "multiplier": 0.6}
+
 TOES["us80-a6e-10"]["notes"] = f"ハープーンを A-6E が撃てるようになった時期は1980年代の初め({TOD})。1機2発は仮置き"
 
 weapons = {"id": "cw-naval", "notes": "架空の米ソ大戦(1980年)の艦砲・対艦誘導弾・艦対空誘導弾・海の航空隊の武器。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_naval.py)。", "weapons": WEAPONS}

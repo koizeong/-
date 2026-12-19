@@ -99,6 +99,10 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が空対空誘導弾 ${e.count} 発を発射`;
     case "aamHit":
       return `${u} に空対空誘導弾が命中、${e.hits} 機を失った`;
+    case "seadStrike":
+      return `${u} が地対空の陣地(${label(e.siteId)})へ対電波放射源の誘導弾を撃った${e.hit ? "。命中" : ""}`;
+    case "airRefueled":
+      return `${u} が給油機(${label(e.by)})から給油を受けた`;
     case "aamMissed":
       return `${u} の空対空誘導弾 ${e.count} 発は${e.reason === "guidance" ? "照射が切れて" : e.reason === "gone" ? "目標を見失って" : ""}外れた`;
     case "shipBrokeOff":

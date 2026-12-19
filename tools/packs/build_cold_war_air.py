@@ -77,6 +77,8 @@ WEAPONS = {
     "cwa-vulcan": w("20mm 対空機関砲 M163 バルカン(1両)", ((1500, 0.5),), aa=1.0, antiAirRadiusM=2000, antiAirAltitude="low"),
     "cwa-zsu234": w("23mm 自走高射機関砲 ZSU-23-4 シルカ(1両)", ((2000, 0.6),), aa=1.2, antiAirRadiusM=2500, antiAirAltitude="low"),
     "cwa-s60": w("57mm 高射機関砲 S-60(1門)", ((4000, 0.4),), aa=0.8, antiAirRadiusM=5000, antiAirAltitude="both"),
+    # ---- 対電波放射源の誘導弾(AIR3。SEAD の任務に出られる印 antiRadiation。地上の撃ち合いの威力は小さな仮置き)----
+    "cwa-agm78": w("対電波放射源誘導弾 AGM-78 スタンダード ARM・AGM-45 シュライク(1機分)", ((500, 20),), armored=0.3, suppression=1.0, antiRadiation=True),
 }
 
 TOES = {}
@@ -157,6 +159,17 @@ air_group("cwa-su-mig27-12", "MiG-27 戦闘爆撃機連隊の飛行隊(12機)", 
 air_group("cwa-su-su24-12", "Su-24 爆撃機連隊の飛行隊(12機)", "strike", 12, [("cwa-su24-bombs", 1), ("cwa-gsh6", 1)], 850, 600, 10.0, "su",
           ecm=0.8, turn=60, altitude="low")
 air_group("cwa-su-mig21r-4", "MiG-21R 偵察飛行隊(4機)", "scout", 4, [("gunner_mg", 1)], 850, 400, 10.0, "su", vision_m=20000, altitude="low", turn=60)
+
+# ---- SEAD・電子妨害・空中給油(AIR3。docs/air-missions.md の12)----
+air_group("cwa-us-f4g-8", "F-4G ワイルド・ウィーゼル飛行隊(8機)", "strike", 8, [("cwa-agm78", 1), ("cwa-aim7e", 2), ("cwa-m61", 1)], 850, 450, 10.0, "us",
+          radar=(60, 15), ecm=0.8, cap=50, turn=60,
+          notes=f"F-4G は1978年から。1980年に西ドイツ(第52戦術戦闘航空団)にいたかは {TOD}。兵装は AGM-78・AGM-45(AGM-88 HARM は1985年から)")
+air_group("cwa-us-kc135-2", "KC-135A 空中給油機(2機)", "scout", 2, [("gunner_mg", 1)], 800, 1500, 12.0, "us", cap=360, turn=120,
+          notes=f"給油の届く距離・周回の時間は仮置き {TOD}")
+TOES["cwa-us-kc135-2"]["air"]["tanker"] = {"radiusM": 60000}
+air_group("cwa-su-yak28pp-4", "Yak-28PP 電子妨害機(4機)", "scout", 4, [("gunner_mg", 1)], 800, 500, 10.0, "su", cap=60, turn=60,
+          notes=f"前線航空軍の遠くからの妨害機。妨害の強さ・届く距離は仮置き {TOD}")
+TOES["cwa-su-yak28pp-4"]["air"]["jammer"] = {"radiusM": 60000, "multiplier": 0.6}
 
 # ---- 動かない地上の施設 ----
 # 飛行場:滑走路・誘導路・掩体と整備の施設。戦力6割(airGroups.carrierOpsMinStrength)を下回ると発着できない(滑走路の穴)

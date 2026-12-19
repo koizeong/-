@@ -2462,6 +2462,28 @@
         "name": "扇の索敵",
         "kind": "search",
         "notes": "向き・開き・距離の扇を線に割り、1本ずつ機を出す"
+      },
+      "sead": {
+        "name": "SEAD",
+        "kind": "patrol",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "sead": true,
+        "notes": "対電波放射源の誘導弾を積んだ隊だけ。区域の上を回り、誘導弾を撃った敵の地対空の陣地へ撃ち返す(陣地はしばらく電探を止める)"
+      },
+      "jam": {
+        "name": "電子妨害",
+        "kind": "patrol",
+        "jam": true,
+        "notes": "電子妨害の機だけ。区域の上を回り、近くの味方の機を敵の電探と電波誘導の誘導弾から隠す"
+      },
+      "tanker": {
+        "name": "空中給油",
+        "kind": "patrol",
+        "tanker": true,
+        "notes": "給油機だけ。区域の上を回る。周回している間は味方の機の行動半径が延び、近くの機は上にいられる時間が延びる"
       }
     },
     "missionsNotes": "2026-12(ユーザー判断)。任務プリセット(docs/air-missions.md の2)。交代の割合 0.34 は「3分の1が上、3分の1が行き帰り、3分の1が積み直し」の目安(TODO(要裏取り):出典候補は Lundstrom『The First Team』の直衛の回し方、CMO の「3分の1の決まり」)。数値は仮置き",
@@ -2570,6 +2592,17 @@
     "capPursuitM": 350000,
     "capStationM": 200000,
     "lowAltitudeRadarShare": 0.15,
+    "sead": {
+      "rangeM": 40000,
+      "hitChance": 0.3,
+      "damage": 0.25,
+      "suppressMinutes": 20
+    },
+    "tanker": {
+      "extendShare": 1,
+      "rangeShare": 0.5,
+      "beforeMinutes": 10
+    },
     "aam": {
       "launchRangeShare": 0.8,
       "salvoPerAircraft": 1,
