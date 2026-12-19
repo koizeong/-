@@ -1047,7 +1047,7 @@ function ordnanceKind(g: Unit, ctx: SimContext): "bomb" | "torpedo" | undefined 
 }
 
 /** 編制表の爆弾・魚雷の種類 */
-function toeOrdnanceKind(toeId: string, ctx: Pick<SimContext, "toes" | "weapons">): "bomb" | "torpedo" | undefined {
+export function toeOrdnanceKind(toeId: string, ctx: Pick<SimContext, "toes" | "weapons">): "bomb" | "torpedo" | undefined {
   for (const e of ctx.toes.toes[toeId]?.elements ?? []) for (const w of e.weapons) {
     const o = ctx.weapons.weapons[w.weapon]?.airOrdnance;
     if (o) return o.kind;

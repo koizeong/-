@@ -108,8 +108,14 @@ export interface ScenarioInfo {
     };
     /** 航空隊の編制表(ID → 役割・行動半径 m・機数・巡航の速さ m/分) */
     /** loadout・loadouts:兵装を選べる航空隊の今の兵装と、選べる兵装(積み替えの時間(分)・その兵装の編制表の ID) */
-    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string }[] }>;
+    /** ordnance:積んでいる爆弾・魚雷の種類(loadouts の kind も) */
+    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[] }>;
     turnaroundMinutes: number;
+    /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
+    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search"; roles?: string[]; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
+    searchMaxLines?: number;
+    altitudes?: boolean;
+    torpedoNeedsLow?: boolean;
     /** 攻撃にかける分・直衛でいられる分・1隊の発艦にかかる分(出撃の見込みに使う) */
     strikeMinutes?: number;
     capMinutes?: number;

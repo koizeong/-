@@ -12,7 +12,7 @@ import { unitLabel } from "./names.js";
 import { bigSeaEvents, drawBigSeaEvents, drawMissileTrails, drawShellFire, drawTorpedoWakes } from "./seafx.js";
 import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
-import { aircraftOf, airSendDraft, sortiePlan } from "./FleetList.js";
+import { aircraftOf, airOrderAt, airSendDraft, ALTITUDE_NAME, sortiePlan } from "./FleetList.js";
 import { mapLook, terrainArtImage } from "./terrainArt.js";
 import { ambushTeamPointError } from "./ambushTeam.js";
 
@@ -1738,9 +1738,33 @@ export function MapView({ game }: { game: Game }) {
         g.beginPath();
         g.arc(b0.x, b0.y, plan.kind === "cap" ? 10 : 6, 0, Math.PI * 2);
         g.stroke();
+        // 区域の哨戒の円と、扇の索敵の線
+        if (plan.areaM !== undefined) {
+          g.setLineDash([10, 5]);
+          g.fillStyle = (order?.air ? "#e67e22" : myColor) + "1a";
+          g.beginPath();
+          g.arc(b0.x, b0.y, plan.areaM * cam.scale, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+          g.setLineDash([]);
+        }
+        if (plan.fan) {
+          g.setLineDash([4, 4]);
+          for (const q of plan.fan) {
+            const f0 = S(q);
+            g.beginPath();
+            g.moveTo(a0.x, a0.y);
+            g.lineTo(f0.x, f0.y);
+            g.stroke();
+            g.beginPath();
+            g.arc(f0.x, f0.y, 4, 0, Math.PI * 2);
+            g.stroke();
+          }
+          g.setLineDash([]);
+        }
         g.fillStyle = plan.outOfRange ? "#c0392b" : "#111";
-        const what = plan.kind === "strike" ? "攻撃" : plan.kind === "cap" ? "直衛" : "索敵";
-        g.fillText(`${what} ${clock(plan.arriveAt)}〜${clock(plan.leaveAt)}${plan.outOfRange ? "(半径の外)" : ""}`, b0.x + 8, b0.y - 6);
+        const what = plan.mission ?? (plan.kind === "strike" ? "攻撃" : plan.kind === "cap" ? (plan.areaM !== undefined ? "哨戒" : "直衛") : "索敵");
+        g.fillText(`${what}${plan.altitude ? `・${ALTITUDE_NAME[plan.altitude]}` : ""} ${clock(plan.arriveAt)}〜${clock(plan.leaveAt)}${plan.outOfRange ? "(半径の外)" : ""}`, b0.x + 8, b0.y - 6);
         g.fillText(`帰着 ${clock(plan.homeAt)}`, h0.x + 8, h0.y + 22);
         // 選んだ航空隊は、基地からの行動半径も
         if (s.selected === u.id) {
@@ -2295,8 +2319,8 @@ export function MapView({ game }: { game: Game }) {
       // 出す機数:下書きの命令にあればそれ、なければ欄で決めた機数
       const prev = s.orders[airSel.id]?.air;
       const n = prev && prev.kind !== "return" && prev.kind !== "rearm" ? prev.aircraft : airSendDraft.get(airSel.id);
-      const extra = n !== undefined ? { aircraft: n } : {};
-      game.setOrder(airSel.id, { air: target ? { kind: "strike", target: target.contactId, ...extra } : { kind: "search", point: world, ...extra } });
+      // 選んだ任務プリセットと「詳しく」の値で命令を作る(区域の哨戒・扇の索敵は海を押した所が真ん中)
+      game.setOrder(airSel.id, { air: airOrderAt(airSel, target?.contactId, world, info, n) as never });
       return;
     }
     // 海戦の戦隊:敵の印を押すと交戦(距離の帯は今のまま。なければ保つ)、海を押すとそこへ向かう

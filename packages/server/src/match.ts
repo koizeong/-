@@ -12,6 +12,7 @@ import {
   inRange,
   sortiesPerAircraftPerDay,
   loadoutToeId,
+  toeOrdnanceKind,
   airSectorGrid,
   autoCompose,
   activeComms,
@@ -810,16 +811,38 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
           radiusM: t.air!.radiusM,
           aircraft: aircraftOf(t),
           speedMpm: t.air!.speedMpm,
+          ...(toeOrdnanceKind(id, ctx) ? { ordnance: toeOrdnanceKind(id, ctx)! } : {}),
           ...(t.air!.loadouts
             ? {
                 loadout: t.air!.loadout ?? t.air!.loadouts[0]!.id,
-                loadouts: t.air!.loadouts.map((l) => ({ id: l.id, name: l.name, minutes: l.minutes, toe: loadoutToeId(t.air!.baseToe ?? id, ctx.toes.toes[t.air!.baseToe ?? id] ?? t, l.id) })),
+                loadouts: t.air!.loadouts.map((l) => {
+                  const toe = loadoutToeId(t.air!.baseToe ?? id, ctx.toes.toes[t.air!.baseToe ?? id] ?? t, l.id);
+                  const kind = toeOrdnanceKind(toe, ctx);
+                  return { id: l.id, name: l.name, minutes: l.minutes, toe, ...(kind ? { kind } : {}) };
+                }),
               }
             : {}),
         },
       ]),
     ),
     turnaroundMinutes: ctx.rules.airGroups?.turnaroundMinutes ?? 0,
+    // 任務プリセット(docs/air-missions.md)
+    ...(ctx.rules.airGroups?.missions
+      ? {
+          airMissions: Object.entries(ctx.rules.airGroups.missions).map(([id, m]) => ({
+            id,
+            name: m.name,
+            kind: m.kind,
+            ...(m.roles ? { roles: m.roles } : {}),
+            ...(m.loadout ? { loadout: m.loadout } : {}),
+            ...(m.altitude ? { altitude: m.altitude } : {}),
+            ...(m.rotate !== undefined ? { rotate: m.rotate } : {}),
+            ...(m.notes ? { notes: m.notes } : {}),
+          })),
+          searchMaxLines: ctx.rules.airGroups.searchMaxLines,
+          ...(ctx.rules.airGroups.altitude ? { altitudes: true, torpedoNeedsLow: ctx.rules.airGroups.altitude.torpedoNeedsLow } : {}),
+        }
+      : {}),
     scuttleBelow: n?.crew?.scuttleBelow ?? 0.25,
     ...(n?.torpedoes ? { torpedoClose: { launchM: n.torpedoes.closeLaunchM, leaders: n.torpedoes.closeAttackLeaders } } : {}),
     ...(n?.taskForces

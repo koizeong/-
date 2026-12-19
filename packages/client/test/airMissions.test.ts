@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import type { OwnUnitView } from "@brigade/sim-core";
+import type { ScenarioInfo } from "@brigade/protocol";
+import { airMissionDraft, airOrderAt, missionsFor, sectorPoints } from "../src/FleetList.js";
+
+const info = {
+  fleet: {
+    airToes: { vf: { role: "fighter", radiusM: 300000, aircraft: 18 }, vt: { role: "strike", radiusM: 300000, aircraft: 18, ordnance: "torpedo" }, vs: { role: "scout", radiusM: 300000, aircraft: 6 } },
+    airMissions: [
+      { id: "torpedo", name: "雷撃", kind: "strike", roles: ["strike"], loadout: "torpedo", altitude: "low" },
+      { id: "patrol", name: "区域の哨戒", kind: "patrol", roles: ["fighter", "scout"], rotate: 0.34 },
+      { id: "cap", name: "上空直衛", kind: "cap", roles: ["fighter", "scout"], rotate: 0.34 },
+      { id: "sector", name: "扇の索敵", kind: "search" },
+    ],
+    searchMaxLines: 6,
+  },
+} as unknown as ScenarioInfo;
+const unit = (id: string, toe: string) => ({ id, toe, strength: 1 }) as unknown as OwnUnitView;
+
+describe("航空隊の任務プリセットの画面(docs/air-missions.md)", () => {
+  it("役割の合う任務だけを出す(索敵機に攻撃・哨戒は出さない)", () => {
+    expect(missionsFor(unit("t", "vt"), info).map((m) => m.id)).toEqual(["torpedo", "sector"]);
+    expect(missionsFor(unit("f", "vf"), info).map((m) => m.id)).toEqual(["patrol", "cap", "sector"]);
+    expect(missionsFor(unit("s", "vs"), info).map((m) => m.id)).toEqual(["sector"]);
+  });
+
+  it("選んだ任務で、地図を押した所から命令を作る", () => {
+    const f = unit("f", "vf");
+    airMissionDraft.set("f", { mission: "patrol", radiusM: 30000 });
+    expect(airOrderAt(f, undefined, { x: 1, y: 2 }, info, undefined)).toEqual({ kind: "patrol", area: { x: 1, y: 2 }, radiusM: 30000, mission: "patrol" });
+    // 哨戒の任務で敵を押せば、任務なしの攻撃
+    expect(airOrderAt(f, "c1", { x: 1, y: 2 }, info, 6)).toEqual({ kind: "strike", target: "c1", aircraft: 6 });
+    const t = unit("t", "vt");
+    airMissionDraft.set("t", { mission: "torpedo", altitude: "low" });
+    expect(airOrderAt(t, "c1", { x: 0, y: 0 }, info, undefined)).toEqual({ kind: "strike", target: "c1", mission: "torpedo", altitude: "low" });
+    airMissionDraft.set("t", { mission: "sector", arcDeg: 90, lines: 3 });
+    expect(airOrderAt(t, undefined, { x: 5, y: 5 }, info, undefined)).toEqual({ kind: "search", point: { x: 5, y: 5 }, sector: { arcDeg: 90, lines: 3 }, mission: "sector" });
+    airMissionDraft.clear();
+  });
+
+  it("扇の索敵の線は向きの両側へ等しく開く", () => {
+    const pts = sectorPoints({ x: 0, y: 0 }, { x: 100, y: 0 }, 90, 3);
+    expect(pts[1]!.x).toBeCloseTo(100, 6);
+    expect(pts[1]!.y).toBeCloseTo(0, 6);
+    expect(pts[0]!.y).toBeCloseTo(-pts[2]!.y, 6);
+  });
+});
