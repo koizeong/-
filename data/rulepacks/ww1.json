@@ -2237,7 +2237,8 @@
         "targets": [
           "ship"
         ],
-        "notes": "魚雷を積んで低空で入る。兵装を選べる隊は積み替えてから出る"
+        "notes": "魚雷を積んで低空で入る。目標の舷側へ回り込んでから落とす(命中が上がるが、回り込む分だけ時間がかかる)。兵装を選べる隊は積み替えてから出る",
+        "approach": "beam"
       },
       "dive": {
         "name": "急降下爆撃",
@@ -2289,6 +2290,25 @@
         ],
         "notes": "動かない施設(飛行場・電探の局)を高高度から"
       },
+      "coordinated": {
+        "name": "協同攻撃",
+        "kind": "strike",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "sync": true,
+        "notes": "同じ目標へ「協同攻撃」で出した隊がそろうまで待ってから入る(雷撃と爆撃が重なると対空砲火が割れる)。待つのは20分まで"
+      },
+      "escort": {
+        "name": "護衛",
+        "kind": "strike",
+        "roles": [
+          "fighter"
+        ],
+        "escort": true,
+        "notes": "同じ目標へ向かう味方の攻撃隊について行き、守る"
+      },
       "patrol": {
         "name": "区域の哨戒",
         "kind": "patrol",
@@ -2299,6 +2319,15 @@
         "rotate": 0.34,
         "notes": "地図に描いた円の上で待ち、入った敵の機を迎え撃つ。3分の1ずつ交代で上がる"
       },
+      "sweep": {
+        "name": "掃討",
+        "kind": "patrol",
+        "roles": [
+          "fighter"
+        ],
+        "pursue": "all",
+        "notes": "区域の上で敵の戦闘機も追う(攻撃隊の前に敵の直衛を払う)"
+      },
       "cap": {
         "name": "上空直衛",
         "kind": "cap",
@@ -2308,6 +2337,25 @@
         ],
         "rotate": 0.34,
         "notes": "味方の艦隊・部隊の上を守る。3分の1ずつ交代で上がる"
+      },
+      "alert": {
+        "name": "即時待機",
+        "kind": "alert",
+        "roles": [
+          "fighter"
+        ],
+        "notes": "母艦・飛行場で待ち、守るものの近くに敵の攻撃機・索敵機が来たら上げて迎え撃つ。燃料を使わないが、上がるまで時間がかかる"
+      },
+      "asw": {
+        "name": "対潜哨戒",
+        "kind": "patrol",
+        "roles": [
+          "strike",
+          "scout"
+        ],
+        "asw": true,
+        "altitude": "low",
+        "notes": "区域の上を低く回り、浮上・潜望鏡深度の潜水艦を探す。爆弾・爆雷を積んだ隊は見つけた潜水艦を1度攻める"
       },
       "sector": {
         "name": "扇の索敵",
@@ -2345,6 +2393,26 @@
     },
     "altitudeNotes": "2026-12(ユーザー判断)。高さの帯は命令で高さを決めた隊だけに効く(docs/air-missions.md の3)。高空の水平爆撃は動く艦に当たりにくい(ミッドウェーの B-17 の水平爆撃は命中なし。TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の付録、USSBS の『The Campaigns of the Pacific War』の命中率)、低空は電探の水平線の下に隠れるが機関砲・機銃に撃たれやすい。数値はすべて仮置き",
     "searchMaxLines": 6,
+    "approach": {
+      "offsetM": 8000,
+      "reachedM": 2000,
+      "beamTorpedoMultiplier": 1.25
+    },
+    "approachNotes": "2026-12(ユーザー判断。AIR2)。雷撃の隊は目標の 8km 横へ回り込んでから入り、魚雷の命中が1.25倍(舷側は的が長く、艦首から入ると艦が艦首を向けてかわしやすい)。数値は仮置き TODO(要裏取り):出典候補は米海軍の雷撃の戦訓(ComAirPac の Torpedo Attack Doctrine)、日本の雷撃の挟撃(Lundstrom『The First Team』の南太平洋海戦)",
+    "syncMaxWaitMinutes": 20,
+    "asw": {
+      "detectM": 8000,
+      "chancePerMin": {
+        "surface": 0.3,
+        "periscope": 0.05
+      },
+      "contactMinutes": 20,
+      "kill": 0.1,
+      "damage": 0.3,
+      "damageStrength": 0.15,
+      "periscopeMultiplier": 0.5
+    },
+    "aswNotes": "2026-12(ユーザー判断。AIR2)。航空機の対潜哨戒。浮上中は目で 8km、潜望鏡は見つけにくい。1回の攻撃で撃沈1割・損傷3割は仮置き TODO(要裏取り):出典候補は OEG Report 51『Antisubmarine Warfare in World War II』の航空機の攻撃の成果、Morison 1巻・10巻",
     "ordnance": {
       "notes": "艦への爆弾・魚雷(1機1発)。数値は仮置き(TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各攻撃の機数と命中、Lundstrom『The First Team』)。急降下爆撃・雷撃の命中は、対空砲火のない1万トンの艦に15%(ミッドウェーの米の急降下爆撃は、加賀に約30機で4〜5発、蒼龍に17機で3発ほどという要約から)。対空の力1につき照準の乱れ exp(−0.01)。爆弾の損害は 0.9 × 重さ(kg)^0.8 の浮力(250kg で約75、1000ポンドで約120)と火災 0.25。兵装中・発艦待ちの隊を載せた空母は、隊1つにつき火災が 0.15 増える(誘爆)。火災が 0.5 を超えた母艦は発着艦できない。飛行甲板は1隊ずつ、発艦・着艦に10分",
       "hitChance": {

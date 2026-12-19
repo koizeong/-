@@ -5,7 +5,7 @@ import { updateCrowding } from "./crowding.js";
 import { updateAntiAirRoles } from "./antiair.js";
 import { addDisorder, disorderFromMove, markVolley, recoverDisorder, volleyLoaded, volleyStateAt } from "./linear.js";
 import { seededCommanders, unitCommander } from "./commanders.js";
-import { airBasePos, airMissiles, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
+import { airBasePos, airMissiles, computeAirCombat, isAirborne, isAirGroup, launchEvents, stepAirAsw, stepAirGroups, tryAirReaction, type AirEvent } from "./air-groups.js";
 import { powerOut, stepShipDamage } from "./gunnery.js";
 import { breakOffDamaged, seaPoint } from "./breakoff.js";
 import { advanceTorpedoes, spotTorpedoes, launchTorpedoes, type TorpedoSalvo } from "./torpedo.js";
@@ -1976,7 +1976,7 @@ export function resolveTurn(
       }
       // 攻撃の出来事(depthChargeAttack)のすぐ後に、受けた潜水艦の出来事(depthCharged)が続く。戦果はその対潜の艦へ
       let hunter: string | undefined;
-      for (const e of stepAsw(units, tEnd, ctx.stepSeconds, ctx, rng)) {
+      for (const e of [...stepAsw(units, tEnd, ctx.stepSeconds, ctx, rng), ...stepAirAsw(units, tEnd, ctx.stepSeconds, ctx, rng)]) {
         events.push(e);
         if (e.type === "depthChargeAttack") hunter = e.unitId;
         else if (e.type === "depthCharged" && e.result !== "miss") {

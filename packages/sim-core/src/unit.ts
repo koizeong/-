@@ -210,6 +210,25 @@ export interface AirState {
   status: "ready" | "spotting" | "outbound" | "attacking" | "returning" | "rearming" | "cap" | "searching";
   /** 発艦を待っている命令と、発艦までの残り(秒) */
   pending?: { kind: "strike"; targetId: string; point: Vec2 } | { kind: "cap"; over: string } | { kind: "search"; point: Vec2 } | { kind: "patrol"; area: Vec2; radiusM: number };
+  /** 進入の向き:beam=舷側へ回り込んでから攻める(AIR2)。approached=回り込んだ */
+  approach?: "beam";
+  approached?: boolean;
+  /** 協同攻撃の隊(AIR2)と、そろうのを待った秒 */
+  sync?: boolean;
+  syncWaitSec?: number;
+  /** 護衛の任務(AIR2):同じ目標へ向かう攻撃隊について行く */
+  escort?: boolean;
+  /** 区域の哨戒・上空直衛で戦闘機も追う(掃討。AIR2) */
+  sweep?: boolean;
+  /** 迎え撃つ敵を追う距離(AIR2。守るものから) */
+  pursuitM?: number;
+  /** 対潜哨戒(AIR2)と、この出撃で潜水艦を攻めた */
+  asw?: boolean;
+  aswAttacked?: boolean;
+  /** 即時待機(AIR2):守るもの・迎え撃つ半径・1度に上げる機数 */
+  alert?: { over: string; radiusM: number; aircraft: number };
+  /** 即時待機から上げた隊 */
+  scramble?: boolean;
   /** 命令で決めた飛ぶ高さ(任務プリセットか「詳しく」。省略は編制表の高さ。docs/air-missions.md の3) */
   altitude?: "low" | "medium" | "high";
   /** この出撃の任務プリセットの id */

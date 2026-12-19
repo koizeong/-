@@ -511,7 +511,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
     airMissionDraft.set(u.id, next);
     setMd(next);
     const m = mission;
-    if (!m || m.kind === "return" || m.kind === "rearm") return;
+    if (!m || m.kind === "return" || m.kind === "rearm" || m.kind === "alert") return;
     if (m.kind === "cap") {
       const cm = next.mission !== undefined ? missions.find((x) => x.id === next.mission && x.kind === "cap") : undefined;
       game.setOrder(u.id, { air: { kind: "cap", over: m.over, ...(m.aircraft !== undefined ? { aircraft: m.aircraft } : {}), ...(cm ? { mission: cm.id } : {}), ...(cm && next.altitude ? { altitude: next.altitude } : {}) } });

@@ -112,7 +112,7 @@ export interface ScenarioInfo {
     airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[] }>;
     turnaroundMinutes: number;
     /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
-    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search"; roles?: string[]; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
+    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
     searchMaxLines?: number;
     altitudes?: boolean;
     torpedoNeedsLow?: boolean;
@@ -679,8 +679,18 @@ const ConditionSchema = z.union([
 /** 任務プリセット(ルールパックの airGroups.missions の id)と「詳しく」で決めた高さ(docs/air-missions.md) */
 const AirMission = { mission: z.string().min(1).max(64).optional(), altitude: z.enum(["low", "medium", "high"]).optional() };
 const AirOrderSchema = z.union([
-  z.object({ kind: z.literal("strike"), target: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
-  z.object({ kind: z.literal("cap"), over: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
+  z.object({
+    kind: z.literal("strike"),
+    target: z.string().max(64),
+    aircraft: z.number().int().min(1).max(200).optional(),
+    approach: z.enum(["beam", "direct"]).optional(),
+    sync: z.boolean().optional(),
+    capShare: z.number().gt(0).lt(1).optional(),
+    ...AirMission,
+  }),
+  z.object({ kind: z.literal("cap"), over: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional(), pursuitM: z.number().positive().max(500_000).optional(), ...AirMission }),
+  /** 即時待機:母艦・飛行場で待ち、敵の機が来たら上げる */
+  z.object({ kind: z.literal("alert"), over: z.string().max(64), radiusM: z.number().positive().max(500_000), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
   z.object({
     kind: z.literal("search"),
     point: Vec2Schema,
@@ -689,7 +699,7 @@ const AirOrderSchema = z.union([
     ...AirMission,
   }),
   /** 区域の哨戒:円の上で待ち、入った敵の機を迎え撃つ */
-  z.object({ kind: z.literal("patrol"), area: Vec2Schema, radiusM: z.number().positive().max(500_000), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
+  z.object({ kind: z.literal("patrol"), area: Vec2Schema, radiusM: z.number().positive().max(500_000), aircraft: z.number().int().min(1).max(200).optional(), pursuitM: z.number().positive().max(500_000).optional(), ...AirMission }),
   z.object({ kind: z.literal("return") }),
   z.object({ kind: z.literal("rearm"), loadout: z.string().min(1).max(64) }),
 ]);

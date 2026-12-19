@@ -1936,12 +1936,22 @@ export const AirGroupRulesSchema = z.object({
       z.string(),
       z.object({
         name: z.string().min(1),
-        kind: z.enum(["strike", "patrol", "cap", "search"]),
+        kind: z.enum(["strike", "patrol", "cap", "search", "alert"]),
         roles: z.array(z.string()).optional(),
         loadout: z.enum(["torpedo", "bomb"]).optional(),
         altitude: z.enum(["low", "medium", "high"]).optional(),
         rotate: z.number().positive().max(1).optional(),
         targets: z.array(z.enum(["ship", "stationaryShip", "site", "ground"])).optional(),
+        /** 進入の向き(AIR2):beam=目標の舷側へ回り込んでから攻める(airGroups.approach) */
+        approach: z.enum(["beam", "direct"]).optional(),
+        /** 協同攻撃(AIR2):同じ目標へ向かう協同の隊がそろうまで待つ(airGroups.syncMaxWaitMinutes) */
+        sync: z.boolean().optional(),
+        /** 護衛(AIR2):同じ目標へ向かう味方の攻撃隊について行く(シナリオの airEscort がなくても) */
+        escort: z.boolean().optional(),
+        /** 区域の哨戒で追う敵:bombers=攻撃機・索敵機(既定)・all=戦闘機も(掃討) */
+        pursue: z.enum(["bombers", "all"]).optional(),
+        /** 対潜哨戒(AIR2):区域の上で浮上・潜望鏡深度の潜水艦を探して叩く(airGroups.asw) */
+        asw: z.boolean().optional(),
         notes: z.string().optional(),
       }),
     )
@@ -1970,6 +1980,36 @@ export const AirGroupRulesSchema = z.object({
     .optional(),
   /** 扇の索敵で出す索敵線の数の上限(AIR) */
   searchMaxLines: z.number().int().positive().default(6),
+  /**
+   * 進入の向き(AIR2。docs/air-missions.md の9)。approach の beam の隊は、目標から offsetM 横(舷側の側)の点へ回り込んでから攻め、
+   * 魚雷の命中が beamTorpedoMultiplier 倍。回り込む間は時間がかかる
+   */
+  approach: z
+    .object({
+      offsetM: z.number().positive().default(8000),
+      /** 回り込みの点にこれより近づけば回り込んだとみなす */
+      reachedM: z.number().positive().default(2000),
+      beamTorpedoMultiplier: z.number().min(0).default(1.25),
+    })
+    .optional(),
+  /** 協同攻撃の待ちの上限(分。AIR2):先に着いた協同の隊は、遅い隊を待って旋回する */
+  syncMaxWaitMinutes: z.number().min(0).default(20),
+  /**
+   * 航空機の対潜哨戒(AIR2):区域の上を回り、detectM の内の浮上・潜望鏡深度の潜水艦を見つけ(毎分の見込み)、
+   * 爆弾・爆雷を積んだ隊は出撃に1度だけ攻める(kill=撃沈・damage=損傷。攻められた潜水艦は潜る)
+   */
+  asw: z
+    .object({
+      detectM: z.number().positive().default(8000),
+      chancePerMin: z.object({ surface: z.number().min(0).max(1).default(0.3), periscope: z.number().min(0).max(1).default(0.05) }).default({}),
+      contactMinutes: z.number().positive().default(20),
+      kill: z.number().min(0).max(1).default(0.1),
+      damage: z.number().min(0).max(1).default(0.3),
+      damageStrength: z.number().min(0).max(1).default(0.15),
+      /** 潜望鏡深度の潜水艦への攻撃の効き(浮上中を1) */
+      periscopeMultiplier: z.number().min(0).default(0.5),
+    })
+    .optional(),
 });
 
 /**
