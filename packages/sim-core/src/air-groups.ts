@@ -28,12 +28,54 @@ import { formationMembers } from "./orders.js";
  * search=地点を索敵 / return=帰投。aircraft:出す機数(省略は全部。待機中の隊から分けて出し、残りは待機を続ける。分けた隊は帰って積み直すと元の隊に戻る)
  */
 export type AirOrder =
-  | { kind: "strike"; target: string; aircraft?: number }
-  | { kind: "cap"; over: string; aircraft?: number }
-  | { kind: "search"; point: Vec2; aircraft?: number }
+  | ({ kind: "strike"; target: string; aircraft?: number } & AirMissionFields)
+  | ({ kind: "cap"; over: string; aircraft?: number } & AirMissionFields)
+  /** sector:扇の索敵(point の向きと距離を真ん中に、開き arcDeg を線の数で割って1本ずつ分遣を出す。docs/air-missions.md の5) */
+  | ({ kind: "search"; point: Vec2; aircraft?: number; sector?: { arcDeg: number; lines?: number } } & AirMissionFields)
+  /** 区域の哨戒:地図に描いた円の上で待ち、入った敵の機を迎え撃つ(戦闘機・早期警戒機) */
+  | ({ kind: "patrol"; area: Vec2; radiusM: number; aircraft?: number } & AirMissionFields)
   | { kind: "return" }
   /** 兵装の積み替え(母艦・飛行場にいる隊だけ。隊まるごと。編制表の air.loadouts の id。積み替えの間は出られない) */
   | { kind: "rearm"; loadout: string };
+
+/** 飛ぶ高さの帯 */
+export type AirAltitude = "low" | "medium" | "high";
+
+/**
+ * 任務プリセット(ルールパックの airGroups.missions の id)と、「詳しく」で変えた高さ。どちらも省略できる(前の命令のまま動く)。
+ * docs/air-missions.md
+ */
+export interface AirMissionFields {
+  mission?: string;
+  altitude?: AirAltitude;
+}
+
+/** 隊の飛ぶ高さ:命令で決めた高さ、なければ編制表の air.altitude、なければ中 */
+export function altitudeOf(u: Unit, ctx: Pick<SimContext, "toes">): AirAltitude {
+  return u.air?.altitude ?? ctx.toes.toes[u.toe]?.air?.altitude ?? "medium";
+}
+
+/**
+ * 高さの帯の効き目(ルールパックの airGroups.altitude.bands)。命令で高さを決めた隊(u.air.altitude)だけに効く
+ * (編制表の高さ=ヘリコプターの低空などは前からの決まりで効いている)。書かない帯・ルールパックは1
+ */
+export function altitudeBand(u: Unit, key: "radarMultiplier" | "antiAirTakenMultiplier" | "bombHitMoving" | "bombHitStationary" | "airCombatTakenMultiplier", ctx: Pick<SimContext, "rules">): number {
+  const alt = u.air?.altitude;
+  if (!alt) return 1;
+  return ctx.rules.airGroups?.altitude?.bands[alt]?.[key] ?? 1;
+}
+
+/** 命令の任務プリセット(なければ undefined) */
+export function missionOf(o: AirOrder, ctx: Pick<SimContext, "rules">) {
+  if (o.kind === "return" || o.kind === "rearm" || o.mission === undefined) return undefined;
+  return ctx.rules.airGroups?.missions?.[o.mission];
+}
+
+/** 命令の高さ:「詳しく」で決めた高さ、なければプリセットの高さ */
+export function orderAltitude(o: AirOrder, ctx: Pick<SimContext, "rules">): AirAltitude | undefined {
+  if (o.kind === "return" || o.kind === "rearm") return undefined;
+  return o.altitude ?? missionOf(o, ctx)?.altitude;
+}
 
 /** 航空隊の機数(編制表の機数の合計) */
 export function aircraftOf(toe: { elements: readonly { count: number }[] }): number {
@@ -152,7 +194,7 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
   const toe = ctx.toes.toes[u.toe]!;
   if (!toe.air || !u.air) return "航空隊ではありません";
   if (!ctx.rules.airGroups) return "このルールパックでは航空隊を使えません";
-  if (o.kind === "return") return isAirborne(u) || u.air.status === "spotting" ? null : "飛んでいません";
+  if (o.kind === "return") return isAirborne(u) || u.air.status === "spotting" || u.air.standing ? null : "飛んでいません";
   if (o.kind === "rearm") {
     const lo = toe.air.loadouts?.find((l) => l.id === o.loadout);
     if (!lo) return "その兵装は選べません";
@@ -161,6 +203,21 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if ((u.air.convertTo ?? u.toe) === target) return "もうその兵装です";
     return null;
   }
+  // 任務プリセット(docs/air-missions.md)
+  const preset = missionOf(o, ctx);
+  if (o.mission !== undefined) {
+    if (!preset) return "その任務はありません";
+    if (preset.kind !== o.kind) return "その任務には使えない命令です";
+    if (preset.roles && !preset.roles.includes(toe.air.role)) return `この隊は「${preset.name}」に出せません`;
+  }
+  if (o.kind === "patrol" && (!Number.isFinite(o.area.x) || !Number.isFinite(o.area.y) || !(o.radiusM > 0))) return "哨戒の区域が不正です";
+  if (o.kind === "search" && o.sector && (!(o.sector.arcDeg > 0) || o.sector.arcDeg > 360 || (o.sector.lines !== undefined && !(o.sector.lines >= 1)))) return "索敵の扇が不正です";
+  // 兵装:プリセットの兵装を今積んでいなければ、積み替えられる隊だけ(積み替えてから出る)
+  const swap = preset?.loadout ? loadoutSwap(u, preset.loadout, ctx) : null;
+  if (swap === undefined) return preset!.loadout === "torpedo" ? "この隊は魚雷を積めません" : "この隊は爆弾を積めません";
+  const alt = orderAltitude(o, ctx);
+  const kindAfter = swap ? preset!.loadout : ordnanceKind(u, ctx);
+  if (alt !== undefined && alt !== "low" && kindAfter === "torpedo" && o.kind === "strike" && ctx.rules.airGroups.altitude?.torpedoNeedsLow) return "魚雷は低空でしか落とせません";
   if (u.air.status === "spotting") return "発艦の準備中です(取りやめは帰投の命令で)";
   if (ctx.phase === "night" || ctx.dark) return "夜・暗い間は発進できません";
   if (u.air.status === "rearming") return "積み直しの途中です";
@@ -176,6 +233,11 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (!found || found[1].confirmedDestroyed) return "攻撃する敵が見つかりません";
     if (ctx.toes.toes[units.get(found[0])?.toe ?? ""]?.air) return "航空隊は攻撃の目標にできません(戦闘機の空戦で落とします)";
     at = found[1].lastSeenPos;
+    const tUnit = units.get(found[0]);
+    if (preset?.targets && tUnit && !preset.targets.some((k) => missionTargetFits(k, tUnit, ctx))) return `「${preset.name}」の目標になりません`;
+  } else if (o.kind === "patrol") {
+    if (toe.air.role !== "fighter" && !(toe.air.role === "scout" && toe.airSearchRadarM)) return "区域の哨戒は戦闘機だけです(早期警戒機は周回できます)";
+    at = o.area;
   } else if (o.kind === "cap") {
     // 早期警戒機(対空の捜索電探を持つ索敵機)も、守るものの上を周回できる(BVR3)
     if (toe.air.role !== "fighter" && !(toe.air.role === "scout" && toe.airSearchRadarM)) return "上空直衛は戦闘機だけです(早期警戒機は周回できます)";
@@ -191,7 +253,31 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (u.air.status !== "ready") return "機数を分けて出せるのは、待機中の隊だけです";
     if (o.aircraft > aircraftNow(u, ctx)) return "そんなに多くの機はいません";
   }
+  if (o.kind === "search" && o.sector && u.air.status !== "ready") return "扇の索敵に出せるのは、待機中の隊だけです";
+  if (swap && u.air.status !== "ready") return "兵装を積み替えて出せるのは、待機中の隊だけです";
   return null;
+}
+
+/**
+ * 任務の兵装(torpedo・bomb)にするための積み替え:今その兵装なら null、積み替えられれば兵装の id、積めなければ undefined
+ */
+export function loadoutSwap(u: Unit, kind: "torpedo" | "bomb", ctx: SimContext): string | null | undefined {
+  const toe = ctx.toes.toes[u.toe]!;
+  if (toeOrdnanceKind(u.air?.convertTo ?? u.toe, ctx) === kind) return null;
+  for (const lo of toe.air?.loadouts ?? []) {
+    const id = loadoutToeId(toe.air!.baseToe ?? u.toe, toe, lo.id);
+    if (toeOrdnanceKind(id, ctx) === kind) return lo.id;
+  }
+  return undefined;
+}
+
+/** 任務プリセットの目標の種類に合うか(ship=艦 / stationaryShip=止まった艦 / site=動かない施設・飛行場 / ground=陸の部隊) */
+function missionTargetFits(k: "ship" | "stationaryShip" | "site" | "ground", t: Unit, ctx: SimContext): boolean {
+  const tt = ctx.toes.toes[t.toe];
+  if (k === "ship") return isShip(t, ctx);
+  if (k === "stationaryShip") return isShip(t, ctx) && (t.speedMps ?? 0) <= ((ctx.rules.airGroups?.altitude?.stationaryKn ?? 2) * 1852) / 3600;
+  if (k === "site") return !!tt?.fixedSite || !!tt?.airbase;
+  return !isNaval(t, ctx) && !tt?.fixedSite && !tt?.airbase;
 }
 
 /**
@@ -207,6 +293,9 @@ export function detachAirGroup(u: Unit, n: number, units: Map<string, Unit>, ctx
   d.strength = share;
   u.strength = Math.max(0, u.strength - share);
   d.air = { ...structuredClone(u.air!), status: "ready", detachOf: u.id };
+  delete d.air.standing;
+  delete d.air.queued;
+  delete d.air.relief;
   units.set(d.id, d);
   return d;
 }
@@ -216,14 +305,64 @@ export function detachAirGroup(u: Unit, n: number, units: Map<string, Unit>, ctx
  * 1隊ずつ launchMinutes かけて飛び立つ(同じ母艦の隊は順番に並ぶ)
  */
 export function applyAirOrder(u0: Unit, o: AirOrder, intel: IntelState, units?: Map<string, Unit>, ctx?: SimContext): void {
+  // 新しい命令は持ち場の任務(自動の交代)をやめさせる(積み替えは続ける)
+  if (o.kind !== "rearm" && u0.air) delete u0.air.standing;
+  const preset = ctx ? missionOf(o, ctx) : undefined;
+  if (o.kind !== "return" && o.kind !== "rearm" && ctx && u0.air) {
+    // 任務の兵装に積み替えてから出る(済んだら queued の命令で出る)
+    const swap = preset?.loadout ? loadoutSwap(u0, preset.loadout, ctx) : null;
+    if (swap) {
+      applyAirOrder(u0, { kind: "rearm", loadout: swap }, intel, units, ctx);
+      u0.air.queued = o;
+      return;
+    }
+    // 自動の交代:待機中の元の隊は持ち場の任務を持ち、割合 rotate の機ずつ分遣を出し続ける
+    if (preset?.rotate !== undefined && (o.kind === "patrol" || o.kind === "cap") && o.aircraft === undefined && units && u0.air.status === "ready" && !u0.air.relief) {
+      const all = aircraftNow(u0, ctx);
+      const n = Math.max(1, Math.ceil(all * preset.rotate));
+      if (n < all) {
+        const d = detachAirGroup(u0, n, units, ctx);
+        d.air!.relief = true;
+        launchAir(d, o, intel, units, ctx);
+        u0.air.standing = { order: o, aircraft: n };
+        return;
+      }
+    }
+    // 扇の索敵:開きを線の数で割り、1本ずつ分遣を出す
+    if (o.kind === "search" && o.sector && units && u0.air.status === "ready") {
+      const base = airBasePos(u0, [...units.values()]);
+      const n = Math.min(o.aircraft ?? aircraftNow(u0, ctx), aircraftNow(u0, ctx));
+      const lines = Math.max(1, Math.min(Math.floor(o.sector.lines ?? n), ctx.rules.airGroups?.searchMaxLines ?? 6, n));
+      if (base && lines > 1) {
+        const per = Math.floor(n / lines);
+        const dir = bearing(base, o.point);
+        const range = distance(base, o.point);
+        for (let i = 0; i < lines; i++) {
+          const deg = dir - o.sector.arcDeg / 2 + (o.sector.arcDeg * (i + 0.5)) / lines;
+          const rad = (deg * Math.PI) / 180;
+          const point = { x: base.x + Math.sin(rad) * range, y: base.y + Math.cos(rad) * range };
+          const last = i === lines - 1 && aircraftNow(u0, ctx) <= per;
+          const g = last ? u0 : detachAirGroup(u0, per, units, ctx);
+          launchAir(g, { kind: "search", point, ...(o.mission !== undefined ? { mission: o.mission } : {}), ...(o.altitude !== undefined ? { altitude: o.altitude } : {}) }, intel, units, ctx);
+        }
+        return;
+      }
+    }
+  }
   // 一部の機だけを出す:分遣を作り、そちらに命令する(元の隊は待機のまま)
   const u = o.kind !== "return" && o.kind !== "rearm" && o.aircraft !== undefined && units && ctx && u0.air?.status === "ready" && o.aircraft < aircraftNow(u0, ctx) ? detachAirGroup(u0, o.aircraft, units, ctx) : u0;
+  launchAir(u, o, intel, units, ctx);
+}
+
+/** 命令を受けた隊(分遣を分けた後)を発艦の準備・飛ぶ状態にする */
+function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, Unit>, ctx?: SimContext): void {
   const a = u.air!;
   if (o.kind === "rearm") {
     const toe = ctx?.toes.toes[u.toe];
     const lo = toe?.air?.loadouts?.find((l) => l.id === o.loadout);
     if (!toe || !lo) return;
     const target = loadoutToeId(toe.air!.baseToe ?? u.toe, toe, lo.id);
+    delete a.queued;
     // 今の兵装に戻すなら積み替えをやめる(積み直しの残りはそのまま)
     if (target === u.toe) {
       delete a.convertTo;
@@ -236,6 +375,7 @@ export function applyAirOrder(u0: Unit, o: AirOrder, intel: IntelState, units?: 
     return;
   }
   if (o.kind === "return") {
+    delete a.queued;
     // 発艦の準備の取りやめ
     if (a.status === "spotting") {
       a.status = "ready";
@@ -243,11 +383,20 @@ export function applyAirOrder(u0: Unit, o: AirOrder, intel: IntelState, units?: 
       delete a.launchInSec;
       return;
     }
+    // 持ち場の任務をやめただけの、待機中の隊
+    if (!isAirborne(u)) return;
     a.status = "returning";
     delete a.targetId;
     delete a.overId;
+    delete a.area;
     return;
   }
+  // 高さと任務(帰って積み直すと消える)
+  const alt = ctx ? orderAltitude(o, ctx) : o.altitude;
+  if (alt !== undefined) a.altitude = alt;
+  else delete a.altitude;
+  if (o.mission !== undefined) a.mission = o.mission;
+  else delete a.mission;
   const deck = ctx?.rules.airGroups?.deck;
   const carrier = a.baseId !== undefined ? units?.get(a.baseId) : undefined;
   if (deck && carrier && a.status === "ready") {
@@ -259,6 +408,7 @@ export function applyAirOrder(u0: Unit, o: AirOrder, intel: IntelState, units?: 
       const [id, e] = Object.entries(intel[u.side]?.entries ?? {}).find(([, x]) => x.contactId === o.target)!;
       a.pending = { kind: "strike", targetId: id, point: { ...e.lastSeenPos } };
     } else if (o.kind === "cap") a.pending = { kind: "cap", over: o.over };
+    else if (o.kind === "patrol") a.pending = { kind: "patrol", area: { ...o.area }, radiusM: o.radiusM };
     else a.pending = { kind: "search", point: { ...o.point } };
     return;
   }
@@ -268,15 +418,23 @@ export function applyAirOrder(u0: Unit, o: AirOrder, intel: IntelState, units?: 
     a.targetId = id;
     a.point = { ...e.lastSeenPos };
     delete a.overId;
+    delete a.area;
   } else if (o.kind === "cap") {
     a.status = "cap";
     a.overId = o.over;
+    delete a.targetId;
+    delete a.area;
+  } else if (o.kind === "patrol") {
+    a.status = "cap";
+    a.area = { center: { ...o.area }, radiusM: o.radiusM };
+    delete a.overId;
     delete a.targetId;
   } else {
     a.status = "searching";
     a.point = { ...o.point };
     delete a.targetId;
     delete a.overId;
+    delete a.area;
   }
 }
 
@@ -306,6 +464,16 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
   for (const u of units) if (u.deckBusySec !== undefined) u.deckBusySec = Math.max(0, u.deckBusySec - dt);
   // 陣営ごとの、見えている敵の飛んでいる航空隊(迎え撃ちに使う。要るときだけ数える)
   const seenAir = new Map<string, Set<string>>();
+  // このステップに出した分遣(ループの後で盤に足す)
+  const created: Unit[] = [];
+  const order = (u: Unit, o: AirOrder): boolean => {
+    const m = new Map([...units, ...created].map((x) => [x.id, x]));
+    const before = new Set(m.keys());
+    if (validateAirOrder(u, o, m, ctx, intel) !== null) return false;
+    applyAirOrder(u, o, intel, m, ctx);
+    for (const [id, x] of m) if (!before.has(id)) created.push(x);
+    return true;
+  };
   for (const u of units) {
     const a = u.air;
     const spec = ctx.toes.toes[u.toe]!.air;
@@ -330,6 +498,9 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       } else if (p.kind === "cap") {
         a.status = "cap";
         a.overId = p.over;
+      } else if (p.kind === "patrol") {
+        a.status = "cap";
+        a.area = { center: { ...p.area }, radiusM: p.radiusM };
       } else {
         a.status = "searching";
         a.point = { ...p.point };
@@ -364,6 +535,27 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         u.ammo = 1;
         u.fuel = 1;
         emit({ t: tEnd, unitId: u.id, type: "airReady" });
+        // 任務の兵装に積み替え終えたら、その任務で出る(出られなければやめる)
+        const q = a.queued;
+        delete a.queued;
+        if (q && ctx.phase !== "night" && !ctx.dark) order(u, q);
+        if (a.status !== "ready") continue;
+      }
+      // 持ち場の任務(自動の交代):持ち場の分遣が交代の時刻を過ぎていれば、次の分遣を出す
+      if (a.status === "ready" && a.standing && ctx.phase !== "night" && !ctx.dark && baseOperational(u, units, ctx)) {
+        if (needsRelief(u, units, [...units, ...created], tEnd, ctx)) {
+          const k = Math.min(a.standing.aircraft, aircraftNow(u, ctx) - 1);
+          const st = a.standing;
+          if (k >= 1) {
+            const before = created.length;
+            const ok = order(u, { ...st.order, aircraft: k } as AirOrder);
+            // 命令で standing が消えるので戻す。出せなくなった(守るものがない・半径の外)ならやめる
+            if (ok) {
+              a.standing = st;
+              for (const x of created.slice(before)) if (x.air) x.air.relief = true;
+            }
+          }
+        }
       }
       // 分けて出した隊は、積み直しが済み、元の隊が同じ基地で待機・積み直し中なら元の隊に戻る
       if (a.status === "ready" && a.detachOf !== undefined) {
@@ -425,6 +617,9 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.diverted;
         delete a.escorting;
         delete a.untilSec;
+        delete a.altitude;
+        delete a.mission;
+        delete a.area;
         a.readyAt = tEnd + (spec.turnaroundMinutes ?? r.turnaroundMinutes) * 60;
         delete a.targetId;
         delete a.point;
@@ -438,18 +633,24 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       continue;
     }
     if (a.status === "cap") {
-      const over = a.overId !== undefined ? capAnchor(a.overId, u.side, units, ctx) : undefined;
+      // 守るもの:区域の哨戒は円の真ん中、上空直衛は味方の部隊・戦隊
+      const over = a.area ? undefined : a.overId !== undefined ? capAnchor(a.overId, u.side, units, ctx) : undefined;
+      const anchor = a.area ? a.area.center : over?.pos;
       // 上にいられる刻限:来るまでの時間 + capMinutes(燃料の限り)
-      if (over && a.untilSec === undefined) a.untilSec = tEnd + distance(u.pos, over.pos) / (spec.speedMpm / 60) + (spec.capMinutes ?? r.capMinutes) * 60;
-      if (!over || (a.untilSec !== undefined && tEnd >= a.untilSec)) {
+      if (anchor && a.untilSec === undefined) a.untilSec = tEnd + distance(u.pos, anchor) / (spec.speedMpm / 60) + (spec.capMinutes ?? r.capMinutes) * 60;
+      if (!anchor || (a.untilSec !== undefined && tEnd >= a.untilSec)) {
         a.status = "returning";
         delete a.untilSec;
+      } else if (a.area) {
+        // 区域の哨戒:円の内に入った、陣営の誰かが見ている敵の攻撃機・索敵機の隊を迎え撃つ(円の外までは追わない)
+        const prey = spec.role === "fighter" ? pursuitTarget(u, a.area.center, a.area.radiusM, units, ctx, seenAir) : undefined;
+        fly(prey ? prey.pos : a.area.center);
       } else {
         // 迎え撃ち(airGroups.capPursuitM):陣営の誰かが見ている敵の攻撃機・索敵機の隊が守るものの近くにいれば、いちばん近い隊へ向かう
         const pursuitM = ctx.scenario.airCap?.pursuitM ?? r.capPursuitM;
         const stationM = ctx.scenario.airCap?.stationM ?? r.capStationM;
-        const prey = pursuitM !== undefined && spec.role === "fighter" ? pursuitTarget(u, over.pos, pursuitM, units, ctx, seenAir) : undefined;
-        fly(prey ? prey.pos : stationM !== undefined && spec.role === "fighter" ? capStation(u, over.pos, stationM, units, ctx, intel) : over.pos);
+        const prey = pursuitM !== undefined && spec.role === "fighter" ? pursuitTarget(u, anchor, pursuitM, units, ctx, seenAir) : undefined;
+        fly(prey ? prey.pos : stationM !== undefined && spec.role === "fighter" ? capStation(u, anchor, stationM, units, ctx, intel) : anchor);
       }
       continue;
     }
@@ -526,6 +727,31 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
       }
     }
   }
+  units.push(...created);
+}
+
+/**
+ * 持ち場の任務の次の分遣が要るか:持ち場の分遣(飛んでいる・発艦を待つ)がいないか、
+ * いちばん長くいられる分遣の刻限までに、今出しても間に合わない(行くまでの時間 + 発艦の待ち)
+ */
+function needsRelief(u: Unit, units: readonly Unit[], all: readonly Unit[], tEnd: number, ctx: SimContext): boolean {
+  const a = u.air!;
+  const st = a.standing!;
+  const spec = ctx.toes.toes[u.toe]!.air!;
+  const base = airBasePos(u, units);
+  if (!base) return false;
+  const o = st.order;
+  const anchor = o.kind === "patrol" ? o.area : o.kind === "cap" ? capAnchor(o.over, u.side, units, ctx)?.pos : undefined;
+  if (!anchor) return true;
+  const carrier = a.baseId !== undefined ? units.find((x) => x.id === a.baseId) : undefined;
+  const deck = ctx.rules.airGroups?.deck;
+  const wait = carrier && deck ? (carrier.deckBusySec ?? 0) + deck.launchMinutes * 60 : 0;
+  const lead = distance(base, anchor) / (spec.speedMpm / 60) + wait;
+  const cover = all
+    .filter((x) => x.air?.detachOf === u.id && x.air.relief && x.strength > 0 && !x.air.merged && (x.air.status === "spotting" || x.air.status === "outbound" || x.air.status === "cap"))
+    .map((x) => x.air!.untilSec ?? Infinity);
+  if (cover.length === 0) return true;
+  return Math.max(...cover) - tEnd <= lead;
 }
 
 /** 護衛の戦闘機が攻撃隊より前に出てよい距離(m) */
@@ -634,6 +860,12 @@ export function deckSquallMultiplier(carrier: Unit, ctx: SimContext | undefined)
   return ctx.scenario.squalls.some((q) => distance(carrier.pos, { x: q.x, y: q.y }) <= q.radiusM) ? m : 1;
 }
 
+/** 高さの帯の爆弾の命中の倍率(airGroups.altitude。動く艦と止まった艦=stationaryKn 以下で分ける) */
+export function bombAltitudeMultiplier(g: Unit, target: Unit, ctx: SimContext): number {
+  const stopped = (target.speedMps ?? 0) <= ((ctx.rules.airGroups?.altitude?.stationaryKn ?? 2) * 1852) / 3600;
+  return altitudeBand(g, stopped ? "bombHitStationary" : "bombHitMoving", ctx);
+}
+
 /** 雲・スコールの下の艦への命中の倍率(airGroups.ordnance.cover。目標が円の内にいれば。重なれば小さいほう) */
 export function coverMultiplier(target: Unit, kind: "bomb" | "torpedo", ctx: SimContext): number {
   const cover = ctx.rules.airGroups?.ordnance?.cover;
@@ -668,7 +900,7 @@ export function dropOrdnance(g: Unit, target: Unit, aa: number, units: readonly 
       const ord = w.airOrdnance;
       if (!ord) continue;
       const planes = Math.round(e.count * ref.count * g.strength);
-      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx) * torpedoSpeedMultiplier(ord, ctx));
+      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx) * torpedoSpeedMultiplier(ord, ctx) * (ord.kind === "bomb" ? bombAltitudeMultiplier(g, target, ctx) : 1));
       for (let i = 0; i < planes; i++) {
         if (rng.next() >= p) continue;
         if (ord.kind === "torpedo") {
@@ -714,7 +946,7 @@ function dropOrdnanceSea(g: Unit, target: Unit, aa: number, units: readonly Unit
       const ord = w.airOrdnance;
       if (!ord) continue;
       const planes = Math.round(e.count * ref.count * g.strength);
-      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx) * torpedoSpeedMultiplier(ord, ctx));
+      const p = Math.min(1, o.hitChance[ord.kind] * ord.accuracy * size * skill * formation * disrupt * coverMultiplier(target, ord.kind, ctx) * torpedoSpeedMultiplier(ord, ctx) * (ord.kind === "bomb" ? bombAltitudeMultiplier(g, target, ctx) : 1));
       for (let i = 0; i < planes && target.strength > 0; i++) {
         if (rng.next() >= p) continue;
         if (ord.kind === "torpedo") {
@@ -811,7 +1043,12 @@ function antiAirShares(attacking: readonly Unit[], units: readonly Unit[], ctx: 
 
 /** 隊の爆弾・魚雷の種類(雷撃か爆撃か。持たなければ undefined) */
 function ordnanceKind(g: Unit, ctx: SimContext): "bomb" | "torpedo" | undefined {
-  for (const e of ctx.toes.toes[g.toe]?.elements ?? []) for (const w of e.weapons) {
+  return toeOrdnanceKind(g.toe, ctx);
+}
+
+/** 編制表の爆弾・魚雷の種類 */
+function toeOrdnanceKind(toeId: string, ctx: Pick<SimContext, "toes" | "weapons">): "bomb" | "torpedo" | undefined {
+  for (const e of ctx.toes.toes[toeId]?.elements ?? []) for (const w of e.weapons) {
     const o = ctx.weapons.weapons[w.weapon]?.airOrdnance;
     if (o) return o.kind;
   }
@@ -839,7 +1076,9 @@ export function computeAirCombat(units: readonly Unit[], ctx: SimContext, rng: R
     const power = antiAirOf(g, ctx) * commanderEffect(g, "airCombat", ctx) * (role === "fighter" ? 1 : r.gunnerScale) * tied;
     for (const t of targets) {
       const points = (power / targets.length) * minutes * r.airCombatScale * rng.spread(c.damageSpread);
-      out.push({ attackerId: g.id, targetId: t.id, aspect: "indirect", damage: points / toeHitPoints(ctx.toes.toes[t.toe]!), suppressionMultiplier: 0 });
+      // 高さの帯(airGroups.altitude):低空は上から狙われる
+      const band = altitudeBand(t, "airCombatTakenMultiplier", ctx);
+      out.push({ attackerId: g.id, targetId: t.id, aspect: "indirect", damage: (points * band) / toeHitPoints(ctx.toes.toes[t.toe]!), suppressionMultiplier: 0 });
     }
   }
   const attacking = flying.filter((x) => x.air!.status === "attacking");
@@ -850,7 +1089,8 @@ export function computeAirCombat(units: readonly Unit[], ctx: SimContext, rng: R
     // 対空射撃:攻撃中の航空隊は、まわりの敵の艦艇・部隊の対空の力で撃たれる(輪形陣は大きい。撃たれる時間・護衛の戦闘機・飽和は antiAirShares)
     const { aa, exposed, gunner } = aaOf.get(g.id)!;
     if (exposed && aa > 0 && gunner) {
-      const points = aa * minutes * r.antiAirScale * rng.spread(c.damageSpread);
+      // 高さの帯:高空は届く砲が少なく、低空は機関砲・機銃に撃たれる
+      const points = aa * minutes * r.antiAirScale * altitudeBand(g, "antiAirTakenMultiplier", ctx) * rng.spread(c.damageSpread);
       out.push({ attackerId: gunner, targetId: g.id, aspect: "indirect", damage: points / toeHitPoints(ctx.toes.toes[g.toe]!), suppressionMultiplier: 0 });
     }
     // 1隻ずつの艦への爆弾・魚雷:着いた最初のステップに1機1発を落とす(この出撃では一度だけ)

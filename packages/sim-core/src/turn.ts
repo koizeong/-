@@ -1924,6 +1924,8 @@ export function resolveTurn(
     zones = holdingZones(units, ctx);
     // 航空隊:基地に乗ったまま・飛んで行き先へ・攻撃・帰投(飛べない天候・夜なら帰投)
     stepAirGroups(units, tEnd, ctx.stepSeconds, flyable ? ctx : { ...ctx, phase: "night" }, intel, airGroupEvents);
+    // 持ち場の任務・積み替えの後の発進で出た分遣
+    for (const x of units) if (!byId.has(x.id)) byId.set(x.id, x);
     // 艦の戦隊:落伍・合流と、旗艦が沈んだ・離れたときの命令の引き継ぎ
     if (seaMotion) {
       stepFacing = new Map(units.map((u) => [u.id, u.facing]));

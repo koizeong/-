@@ -1,4 +1,4 @@
-import { aircraftNow, aircraftOf, isAirborne, isAirGroup } from "./air-groups.js";
+import { aircraftNow, aircraftOf, altitudeBand, altitudeOf, isAirborne, isAirGroup } from "./air-groups.js";
 import type { SimContext } from "./context.js";
 import { detectionLevel, inAirSearchArc } from "./detection.js";
 import { distance, type Vec2 } from "./geometry.js";
@@ -79,11 +79,11 @@ export function onboardRadarM(shooter: Unit, target: Unit, ctx: Pick<SimContext,
   if (toe && !toe.air) {
     const m = inAirSearchArc(shooter, target, ctx) ? (toe.airSearchRadarM ?? 0) : 0;
     const low = ctx.toes.toes[target.toe]?.air?.altitude === "low" && !toe.airSearchLookDown;
-    return low ? m * (ctx.rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : m;
+    return (low ? m * (ctx.rules.airGroups?.lowAltitudeRadarShare ?? 0.15) : m) * altitudeBand(target, "radarMultiplier", ctx);
   }
   const radar = toe?.air?.radar;
   if (!radar) return 0;
-  return ctx.toes.toes[target.toe]?.air?.altitude === "low" ? radar.lookDownM : radar.lookUpM;
+  return (altitudeOf(target, ctx) === "low" ? radar.lookDownM : radar.lookUpM) * altitudeBand(target, "radarMultiplier", ctx);
 }
 
 const airborneGroups = (units: readonly Unit[], ctx: SimContext) => units.filter((u) => u.strength > 0 && isAirGroup(u, ctx) && isAirborne(u));
@@ -162,7 +162,7 @@ export function launchAams(units: readonly Unit[], inFlight: readonly AamSalvo[]
       if ((onTarget.get(e.id) ?? 0) >= aircraftNow(e, ctx) * r.inFlightPerAircraft) continue;
       if (!roeAllows(a, e, d, ctx)) continue;
       const radar = onboardRadarM(a, e, ctx);
-      const alt = ctx.toes.toes[e.toe]?.air?.altitude;
+      const alt = altitudeOf(e, ctx);
       for (const w of aamsLeft(a, ctx)) {
         // 高さの帯(武器の antiAirAltitude):低い所だけの武器は高く飛ぶ機を、高い所だけの武器は低く飛ぶ機を撃たない
         const band = ctx.weapons.weapons[w.weapon]?.antiAirAltitude;

@@ -1370,6 +1370,126 @@
     "deckClosedNotes": "2026-12-10(ユーザー判断):爆弾で空母が戦えなくならず、米が2波・3波を重ねて翔鶴を沈めていた(珊瑚海で日本の攻撃隊は1戦に7発ほど当てても米の空母は飛ばし続けた)。飛行甲板の穴 naval.damage.flightDeck(250kg 1発 0.35、0.25 を超えると発着艦できない、標準の応急で毎分 0.004 ふさぐ:1発で約25分・2発で約2時間・3発で約3時間止まる)と、空母に当たった弾の火災の見込み2倍 fire.carrierHitMultiplier、航空ガソリンの気化 naval.damage.avgas(魚雷1本で20%・甲板を抜けた爆弾で3%、30分〜5時間後に爆発して火災0.7・構造0.15。レキシントン・大鳳・翔鶴・飛鷹)を入れた。帰ってきた隊は甲板が空くまで30分上で待ち、過ぎれば不時着水。数値は仮置き TODO(要裏取り):翔鶴は爆弾3発で着艦できず、ヨークタウン(ミッドウェー)・エンタープライズ(第二次ソロモン)は爆弾3発から約1時間で発着艦を戻した。出典候補は米海軍の War Damage Report(No.16 レキシントン・No.25 ヨークタウン)、Lundstrom『The First Team』",
     "deck": { "launchMinutes": 10, "recoverMinutes": 10, "squallMultiplier": 1.5 },
     "deckSquallNotes": "2026-12-10(ユーザー判断)。スコールの中の母艦は発艦・着艦に1.5倍かかる(雨で視界が悪く、突風で風向きが乱れる。着艦のやり直しが増える)。発着艦はできる(サマール沖の護衛空母はスコールの近くで発艦を続けた)。1.5 は仮置き TODO(要裏取り):出典候補は米海軍の空母の戦闘報告(Taffy 3)、Lundstrom『The First Team』の5月8日の瑞鶴",
+    "missions": {
+      "torpedo": {
+        "name": "雷撃",
+        "kind": "strike",
+        "roles": [
+          "strike"
+        ],
+        "loadout": "torpedo",
+        "altitude": "low",
+        "targets": [
+          "ship"
+        ],
+        "notes": "魚雷を積んで低空で入る。兵装を選べる隊は積み替えてから出る"
+      },
+      "dive": {
+        "name": "急降下爆撃",
+        "kind": "strike",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "loadout": "bomb",
+        "altitude": "medium",
+        "notes": "爆弾を積んで中高度で寄り、降下して落とす。動く艦にも当たる"
+      },
+      "level": {
+        "name": "水平爆撃",
+        "kind": "strike",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "loadout": "bomb",
+        "altitude": "high",
+        "notes": "爆弾を高高度から落とす。対空砲火は届きにくいが、動く艦にはほぼ当たらない"
+      },
+      "harbor": {
+        "name": "港・泊地への攻撃",
+        "kind": "strike",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "loadout": "bomb",
+        "altitude": "medium",
+        "targets": [
+          "stationaryShip"
+        ],
+        "notes": "止まった艦を爆弾で狙う"
+      },
+      "airfield": {
+        "name": "飛行場への攻撃",
+        "kind": "strike",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "loadout": "bomb",
+        "altitude": "high",
+        "targets": [
+          "site"
+        ],
+        "notes": "動かない施設(飛行場・電探の局)を高高度から"
+      },
+      "patrol": {
+        "name": "区域の哨戒",
+        "kind": "patrol",
+        "roles": [
+          "fighter",
+          "scout"
+        ],
+        "rotate": 0.34,
+        "notes": "地図に描いた円の上で待ち、入った敵の機を迎え撃つ。3分の1ずつ交代で上がる"
+      },
+      "cap": {
+        "name": "上空直衛",
+        "kind": "cap",
+        "roles": [
+          "fighter",
+          "scout"
+        ],
+        "rotate": 0.34,
+        "notes": "味方の艦隊・部隊の上を守る。3分の1ずつ交代で上がる"
+      },
+      "sector": {
+        "name": "扇の索敵",
+        "kind": "search",
+        "notes": "向き・開き・距離の扇を線に割り、1本ずつ機を出す"
+      }
+    },
+    "missionsNotes": "2026-12(ユーザー判断)。任務プリセット(docs/air-missions.md の2)。交代の割合 0.34 は「3分の1が上、3分の1が行き帰り、3分の1が積み直し」の目安(TODO(要裏取り):出典候補は Lundstrom『The First Team』の直衛の回し方、CMO の「3分の1の決まり」)。数値は仮置き",
+    "altitude": {
+      "bands": {
+        "low": {
+          "radarMultiplier": 0.5,
+          "antiAirTakenMultiplier": 1.3,
+          "bombHitMoving": 1,
+          "bombHitStationary": 1,
+          "airCombatTakenMultiplier": 1.3
+        },
+        "medium": {
+          "radarMultiplier": 1,
+          "antiAirTakenMultiplier": 1,
+          "bombHitMoving": 1,
+          "bombHitStationary": 1,
+          "airCombatTakenMultiplier": 1
+        },
+        "high": {
+          "radarMultiplier": 1.3,
+          "antiAirTakenMultiplier": 0.5,
+          "bombHitMoving": 0.25,
+          "bombHitStationary": 0.8,
+          "airCombatTakenMultiplier": 0.85
+        }
+      },
+      "torpedoNeedsLow": true,
+      "stationaryKn": 2
+    },
+    "altitudeNotes": "2026-12(ユーザー判断)。高さの帯は命令で高さを決めた隊だけに効く(docs/air-missions.md の3)。高空の水平爆撃は動く艦に当たりにくい(ミッドウェーの B-17 の水平爆撃は命中なし。TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の付録、USSBS の『The Campaigns of the Pacific War』の命中率)、低空は電探の水平線の下に隠れるが機関砲・機銃に撃たれやすい。数値はすべて仮置き",
+    "searchMaxLines": 6,
     "ordnance": {
       "notes": "艦への爆弾・魚雷(1機1発)。数値は仮置き(TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各攻撃の機数と命中、Lundstrom『The First Team』)。急降下爆撃・雷撃の命中は、対空砲火のない1万トンの艦に15%(ミッドウェーの米の急降下爆撃は、加賀に約30機で4〜5発、蒼龍に17機で3発ほどという要約から)。対空の力1につき照準の乱れ exp(−0.01)。爆弾の損害は 0.9 × 重さ(kg)^0.8 の浮力(250kg で約75、1000ポンドで約120)と火災 0.25。兵装中・発艦待ちの隊を載せた空母は、隊1つにつき火災が 0.15 増える(誘爆)。火災が 0.5 を超えた母艦は発着艦できない。飛行甲板は1隊ずつ、発艦・着艦に10分",
       "hitChance": { "bomb": 0.2, "torpedo": 0.2 },

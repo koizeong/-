@@ -1924,6 +1924,52 @@ export const AirGroupRulesSchema = z.object({
       torpedoRelease: z.object({ referenceKn: z.number().positive(), exponent: z.number().min(0) }).optional(),
     })
     .optional(),
+  /**
+   * 任務プリセット(AIR。docs/air-missions.md の2)。航空隊の命令の mission がこの id を指すと、プリセットの高度・兵装・交代で飛ぶ。
+   * kind:strike=目標を攻める・patrol=区域の上で待つ・cap=味方の上を守る・search=索敵。roles:出せる役割(省略はどれでも)。
+   * loadout:要る兵装の種類(兵装を選べる隊は積み替えてから出る)。altitude:飛ぶ高さ。rotate:持ち場に出す割合(自動の交代。patrol・cap)。
+   * targets:攻めてよい目標(ship=艦・stationaryShip=止まった艦・site=動かない施設・ground=陸の部隊。省略はどれでも)。
+   * 書かないルールパックは任務プリセットを使わない(前の命令だけ)
+   */
+  missions: z
+    .record(
+      z.string(),
+      z.object({
+        name: z.string().min(1),
+        kind: z.enum(["strike", "patrol", "cap", "search"]),
+        roles: z.array(z.string()).optional(),
+        loadout: z.enum(["torpedo", "bomb"]).optional(),
+        altitude: z.enum(["low", "medium", "high"]).optional(),
+        rotate: z.number().positive().max(1).optional(),
+        targets: z.array(z.enum(["ship", "stationaryShip", "site", "ground"])).optional(),
+        notes: z.string().optional(),
+      }),
+    )
+    .optional(),
+  /**
+   * 高度の帯の効き目(AIR。docs/air-missions.md の3。書かない帯は1)。radarMultiplier:電探で見つかる距離・antiAirTakenMultiplier:対空砲火で受ける損害・
+   * bombHitMoving / bombHitStationary:爆弾の命中(動く艦・止まった艦)・airCombatTakenMultiplier:空戦で受ける損害。
+   * torpedoNeedsLow:魚雷は低空でしか落とせない
+   */
+  altitude: z
+    .object({
+      bands: z.record(
+        z.enum(["low", "medium", "high"]),
+        z.object({
+          radarMultiplier: z.number().min(0).default(1),
+          antiAirTakenMultiplier: z.number().min(0).default(1),
+          bombHitMoving: z.number().min(0).default(1),
+          bombHitStationary: z.number().min(0).default(1),
+          airCombatTakenMultiplier: z.number().min(0).default(1),
+        }),
+      ),
+      torpedoNeedsLow: z.boolean().default(true),
+      /** 止まった艦と見なす速さ(ノット以下) */
+      stationaryKn: z.number().min(0).default(2),
+    })
+    .optional(),
+  /** 扇の索敵で出す索敵線の数の上限(AIR) */
+  searchMaxLines: z.number().int().positive().default(6),
 });
 
 /**

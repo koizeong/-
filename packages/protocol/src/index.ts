@@ -670,10 +670,20 @@ const ConditionSchema = z.union([
 ]);
 
 /** 航空隊への命令(攻撃・上空直衛・索敵・帰投・兵装の積み替え)。条件付き命令の攻撃の target "auto" は、見つけた空母 */
+/** 任務プリセット(ルールパックの airGroups.missions の id)と「詳しく」で決めた高さ(docs/air-missions.md) */
+const AirMission = { mission: z.string().min(1).max(64).optional(), altitude: z.enum(["low", "medium", "high"]).optional() };
 const AirOrderSchema = z.union([
-  z.object({ kind: z.literal("strike"), target: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional() }),
-  z.object({ kind: z.literal("cap"), over: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional() }),
-  z.object({ kind: z.literal("search"), point: Vec2Schema, aircraft: z.number().int().min(1).max(200).optional() }),
+  z.object({ kind: z.literal("strike"), target: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
+  z.object({ kind: z.literal("cap"), over: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
+  z.object({
+    kind: z.literal("search"),
+    point: Vec2Schema,
+    aircraft: z.number().int().min(1).max(200).optional(),
+    sector: z.object({ arcDeg: z.number().positive().max(360), lines: z.number().int().min(1).max(12).optional() }).optional(),
+    ...AirMission,
+  }),
+  /** 区域の哨戒:円の上で待ち、入った敵の機を迎え撃つ */
+  z.object({ kind: z.literal("patrol"), area: Vec2Schema, radiusM: z.number().positive().max(500_000), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }),
   z.object({ kind: z.literal("return") }),
   z.object({ kind: z.literal("rearm"), loadout: z.string().min(1).max(64) }),
 ]);

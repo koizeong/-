@@ -1,4 +1,5 @@
 import type { Hull } from "./sea/damage.js";
+import type { AirOrder } from "./air-groups.js";
 import type { AswState, SubState } from "./sea/submarine.js";
 import type { Vec2 } from "./geometry.js";
 import type { ConditionalOrder } from "./orders.js";
@@ -208,7 +209,19 @@ export interface AirState {
   /** ready=発進できる / spotting=甲板に並べて発艦を待つ / outbound=目標へ / attacking=攻撃中 / returning=帰投中 / rearming=積み直し中 / cap=上空直衛 / searching=索敵 */
   status: "ready" | "spotting" | "outbound" | "attacking" | "returning" | "rearming" | "cap" | "searching";
   /** 発艦を待っている命令と、発艦までの残り(秒) */
-  pending?: { kind: "strike"; targetId: string; point: Vec2 } | { kind: "cap"; over: string } | { kind: "search"; point: Vec2 };
+  pending?: { kind: "strike"; targetId: string; point: Vec2 } | { kind: "cap"; over: string } | { kind: "search"; point: Vec2 } | { kind: "patrol"; area: Vec2; radiusM: number };
+  /** 命令で決めた飛ぶ高さ(任務プリセットか「詳しく」。省略は編制表の高さ。docs/air-missions.md の3) */
+  altitude?: "low" | "medium" | "high";
+  /** この出撃の任務プリセットの id */
+  mission?: string;
+  /** 区域の哨戒の円(この出撃の間) */
+  area?: { center: Vec2; radiusM: number };
+  /** 持ち場の任務(自動の交代):待機している元の隊が、持ち場の分遣が出ていなければ aircraft 機ずつ出し続ける。帰投の命令でやめる */
+  standing?: { order: AirOrder; aircraft: number };
+  /** 持ち場の任務で出した分遣 */
+  relief?: boolean;
+  /** 兵装の積み替えが済んだら出す命令(任務プリセットの兵装) */
+  queued?: AirOrder;
   launchInSec?: number;
   /** 爆弾・魚雷を落とした(この出撃では、もう落とさない) */
   delivered?: boolean;
