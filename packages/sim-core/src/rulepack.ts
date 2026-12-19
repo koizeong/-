@@ -1952,6 +1952,18 @@ export const AirGroupRulesSchema = z.object({
         pursue: z.enum(["bombers", "all"]).optional(),
         /** 対潜哨戒(AIR2):区域の上で浮上・潜望鏡深度の潜水艦を探して叩く(airGroups.asw) */
         asw: z.boolean().optional(),
+        /** 反跳・低空爆撃(AIR3):爆弾を海面に跳ねさせて舷側に当てる(airGroups.skip) */
+        skip: z.boolean().optional(),
+        /** 誘導弾攻撃(AIR3):対艦誘導弾を積んだ隊だけ。射程で撃って帰る */
+        missile: z.boolean().optional(),
+        /** 武装偵察・阻止の区域(AIR3):区域の哨戒で、区域の内に見えた敵(動く敵を先に)を出撃に1度叩く */
+        armedRecon: z.boolean().optional(),
+        /** 夜の任務(AIR3):夜・暗い間も飛べる隊(編制表の air.nightCapable)だけ */
+        night: z.boolean().optional(),
+        /** 吊光弾(AIR3):夜の攻撃で目標を照らし、命中の落ち方を airGroups.night.flareHitMultiplier にとどめる */
+        flares: z.boolean().optional(),
+        /** この年から使える(AIR3。シナリオの日付の年。日付のないシナリオはいつでも) */
+        fromYear: z.number().int().optional(),
         notes: z.string().optional(),
       }),
     )
@@ -2008,6 +2020,29 @@ export const AirGroupRulesSchema = z.object({
       damageStrength: z.number().min(0).max(1).default(0.15),
       /** 潜望鏡深度の潜水艦への攻撃の効き(浮上中を1) */
       periscopeMultiplier: z.number().min(0).default(0.5),
+    })
+    .optional(),
+  /**
+   * 反跳・低空爆撃(AIR3):爆弾の命中が hitMultiplier 倍(高さの帯の倍率の代わり)、当たれば舷側に当たり、
+   * 舷側の装甲が beltPenetrationMm 以下なら抜ける(装甲のない商船・駆逐艦に効き、戦艦の舷側には効かない)
+   */
+  skip: z
+    .object({
+      hitMultiplier: z.number().min(0).default(2),
+      beltPenetrationMm: z.number().min(0).default(25),
+    })
+    .optional(),
+  /**
+   * 夜・暗い間の航空隊(AIR3):夜に飛べる隊(編制表の air.nightCapable)の爆弾・魚雷の命中は hitMultiplier 倍(吊光弾を落とす任務は flareHitMultiplier 倍)。
+   * 空戦は機上の電探のない隊の撃つ力が airCombatMultiplier 倍。radarAllWeather:機上の電探を持つ機はみな夜に飛べる(冷戦の全天候機)。
+   * 書かないルールパックは、どの隊も夜に飛べない(前のまま)
+   */
+  night: z
+    .object({
+      hitMultiplier: z.number().min(0).default(0.4),
+      flareHitMultiplier: z.number().min(0).default(0.8),
+      airCombatMultiplier: z.number().min(0).default(0.3),
+      radarAllWeather: z.boolean().default(false),
     })
     .optional(),
 });

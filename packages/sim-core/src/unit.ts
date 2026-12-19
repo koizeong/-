@@ -229,6 +229,12 @@ export interface AirState {
   alert?: { over: string; radiusM: number; aircraft: number };
   /** 即時待機から上げた隊 */
   scramble?: boolean;
+  /** 反跳・低空爆撃(AIR3) */
+  skip?: boolean;
+  /** 武装偵察・阻止の区域(AIR3):区域の内に見えた敵を叩く */
+  armedRecon?: boolean;
+  /** 吊光弾を落とす夜の攻撃(AIR3) */
+  flares?: boolean;
   /** 命令で決めた飛ぶ高さ(任務プリセットか「詳しく」。省略は編制表の高さ。docs/air-missions.md の3) */
   altitude?: "low" | "medium" | "high";
   /** この出撃の任務プリセットの id */

@@ -30,6 +30,10 @@ export interface SimContext {
   obscurants?: { pos: { x: number; y: number }; radiusM: number; multiplier: number }[];
   /** 解決中のターンが昼か夜か(ターンの解決時に設定する。省略は昼) */
   phase?: "day" | "night";
+  /** 飛べない天候(盤上の航空隊は夜に飛べる隊も出られない。AIR3) */
+  noFly?: boolean;
+  /** シナリオの1日目の年(time.startDate。任務プリセットの fromYear に使う) */
+  year?: number;
   /** 解決中のターンが暗い時間(darkTurns)か(ターンの解決時に設定する) */
   dark?: boolean;
   /** 解決中のターンの天候(ルールパックの weather.types のキー。ターンの解決時に設定する。省略は不明) */

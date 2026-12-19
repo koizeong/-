@@ -122,6 +122,9 @@ rp["airGroups"]["capPursuitM"] = 350000
 rp["airGroups"]["capStationM"] = 200000
 rp["airGroups"]["lowAltitudeRadarShare"] = 0.15
 
+# 全天候機(AIR3):機上の電探を持つ機は夜・暗い間も飛ぶ(1980年の米ソの戦闘機・攻撃機の多くは全天候。仮置き)
+rp["airGroups"]["night"] = {**rp["airGroups"]["night"], "radarAllWeather": True}
+
 # 空対空の誘導弾(BVR2。docs/research/bvr.md の3.3)。物差しの目安は、ヴェトナムの AIM-7 の撃墜率約1割・1991年の視程外の約3分の1・
 # フォークランドの AIM-9L の約7割(どれも二次資料の要約。TODO(要裏取り):Higby 2005・GWAPS)。武器の pk は開発の試験の値の側に書き、
 # 戦いの中の落ち方はここの回避の倍率・撃った距離・練度で出す。数値はすべて仮置き。

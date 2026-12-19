@@ -253,6 +253,11 @@ export const ToeSchema = z.object({
        * 電波で誘導する空対空の誘導弾は、この電探で捉えた目標にだけ撃てる。省略は電探なし(目で見る距離だけ)
        */
       radar: z.object({ lookUpM: z.number().positive(), lookDownM: z.number().min(0) }).optional(),
+      /**
+       * 夜・暗い間も飛べる(AIR3。電探や吊光弾を持つ夜間戦闘機・夜間雷撃の隊)。省略は昼だけ
+       * (ルールパックの airGroups.night.radarAllWeather が真なら、機上の電探 radar を持つ機も夜に飛べる)
+       */
+      nightCapable: z.boolean().optional(),
       /** 電波妨害と回避の装置で、この隊に向かう電波誘導の誘導弾の当たる見込みにかける倍率(BVR2。省略は1) */
       ecm: z.number().min(0).max(1).optional(),
       /** 上空直衛で上にいられる時間(分。BVR3。省略はルールパックの airGroups.capMinutes)。ジェット機は燃料の限りで短い */

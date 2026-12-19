@@ -291,6 +291,7 @@ export function buildScenario(input: unknown, packs: PackSet): ParseResult<Loade
     turnSeconds: def.time.turnSeconds,
     stepSeconds: def.time.stepSeconds,
     visibilityMultiplier: def.visibilityMultiplier,
+    ...(def.time.startDate ? { year: Number(def.time.startDate.slice(0, 4)) } : {}),
     ...(def.fogDensity !== undefined ? { fogDensity: def.fogDensity } : {}),
     formations: def.formations,
   };

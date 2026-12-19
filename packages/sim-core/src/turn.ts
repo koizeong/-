@@ -964,7 +964,8 @@ export function resolveTurn(
   const prevFlags = new Map<string, Unit>();
   const laterAir = state.airMissions.filter((m) => m.turn > state.turn);
   // 暗い時間(darkTurns)も、盤上の航空隊は発進せず、飛んでいれば帰る
-  const flyable = !night && !isDarkTurn(ctx.scenario, state.turn) && airAllowed(state.weather, ctx);
+  const weatherFlyable = airAllowed(state.weather, ctx);
+  const flyable = !night && !isDarkTurn(ctx.scenario, state.turn) && weatherFlyable;
   const rng = Rng.fromState(state.rngState);
   // 弾着観測:このターンに撃つ砲撃を、標定した地点・観測射撃・地図射撃に分ける(docs/research/observed-fire.md)
   const activeMissions = prepareFireMissions(rawMissions, units, state.registrations ?? {}, flyable, ctx, rng);
@@ -1923,7 +1924,7 @@ export function resolveTurn(
     }
     zones = holdingZones(units, ctx);
     // 航空隊:基地に乗ったまま・飛んで行き先へ・攻撃・帰投(飛べない天候・夜なら帰投)
-    stepAirGroups(units, tEnd, ctx.stepSeconds, flyable ? ctx : { ...ctx, phase: "night" }, intel, airGroupEvents);
+    stepAirGroups(units, tEnd, ctx.stepSeconds, flyable ? ctx : { ...ctx, phase: "night", ...(weatherFlyable ? {} : { noFly: true }) }, intel, airGroupEvents);
     // 持ち場の任務・積み替えの後の発進で出た分遣
     for (const x of units) if (!byId.has(x.id)) byId.set(x.id, x);
     // 艦の戦隊:落伍・合流と、旗艦が沈んだ・離れたときの命令の引き継ぎ

@@ -2390,6 +2390,74 @@
         "altitude": "low",
         "notes": "区域の上を低く回り、浮上・潜望鏡深度の潜水艦を探す。爆弾・爆雷を積んだ隊は見つけた潜水艦を1度攻める"
       },
+      "skip": {
+        "name": "反跳爆撃",
+        "kind": "strike",
+        "roles": [
+          "strike"
+        ],
+        "loadout": "bomb",
+        "altitude": "low",
+        "targets": [
+          "ship"
+        ],
+        "skip": true,
+        "fromYear": 1943,
+        "notes": "海面すれすれに寄り、爆弾を跳ねさせて舷側に当てる。動く艦にもよく当たるが、低く寄る間は対空の機銃に撃たれやすい。装甲のない輸送船・駆逐艦に効く"
+      },
+      "missile": {
+        "name": "誘導弾攻撃",
+        "kind": "strike",
+        "roles": [
+          "strike"
+        ],
+        "altitude": "low",
+        "targets": [
+          "ship"
+        ],
+        "missile": true,
+        "notes": "低く寄って敵の電探を避け、誘導弾の届く所で撃って引き返す(対空砲火の内へ入らない)"
+      },
+      "armedRecon": {
+        "name": "武装偵察",
+        "kind": "patrol",
+        "roles": [
+          "strike",
+          "fighter"
+        ],
+        "armedRecon": true,
+        "targets": [
+          "ship",
+          "ground"
+        ],
+        "notes": "区域の上を回り、区域の内に見えた敵(動いているものを先に)を1度叩いて帰る"
+      },
+      "nightTorpedo": {
+        "name": "夜間雷撃",
+        "kind": "strike",
+        "roles": [
+          "strike"
+        ],
+        "loadout": "torpedo",
+        "altitude": "low",
+        "targets": [
+          "ship"
+        ],
+        "approach": "beam",
+        "night": true,
+        "flares": true,
+        "notes": "夜に飛べる隊だけ。吊光弾で目標を照らして雷撃する(暗い間の命中の落ち方が小さい)"
+      },
+      "nightFighter": {
+        "name": "夜間戦闘",
+        "kind": "cap",
+        "roles": [
+          "fighter"
+        ],
+        "night": true,
+        "rotate": 0.3333,
+        "notes": "夜に飛べる戦闘機だけ。暗い間も味方の上を守る(機上の電探のない相手は撃ち返しが弱い)"
+      },
       "sector": {
         "name": "扇の索敵",
         "kind": "search",
@@ -2446,6 +2514,18 @@
       "periscopeMultiplier": 0.5
     },
     "aswNotes": "2026-12(ユーザー判断。AIR2)。航空機の対潜哨戒。浮上中は目で 8km、潜望鏡は見つけにくい。1回の攻撃で撃沈1割・損傷3割は仮置き TODO(要裏取り):出典候補は OEG Report 51『Antisubmarine Warfare in World War II』の航空機の攻撃の成果、Morison 1巻・10巻",
+    "skip": {
+      "hitMultiplier": 2,
+      "beltPenetrationMm": 25
+    },
+    "skipNotes": "2026-12(ユーザー判断。AIR3)。反跳・低空爆撃。命中2倍(高さの帯の倍率の代わり)・舷側に当たり 25mm までの舷側を抜くは仮置き TODO(要裏取り):出典候補は Kenney『General Kenney Reports』と USAF Historical Study のビスマルク海海戦(1943年3月)の命中、Craven & Cate『The Army Air Forces in World War II』4巻",
+    "night": {
+      "hitMultiplier": 0.4,
+      "flareHitMultiplier": 0.8,
+      "airCombatMultiplier": 0.3,
+      "radarAllWeather": true
+    },
+    "nightNotes": "2026-12(ユーザー判断。AIR3)。夜に飛べる隊(編制表の air.nightCapable)だけが夜・暗い間も飛ぶ。暗い間の命中は4割・吊光弾で照らせば8割、機上の電探のない隊の空戦は3割は仮置き TODO(要裏取り):出典候補はタラント空襲(1940年11月)の吊光弾と命中、米海軍の『Black Cat』PBY の夜間攻撃の記録(Morison 6巻・Knott『Black Cat Raiders of WWII』)",
     "ordnance": {
       "notes": "艦への爆弾・魚雷(1機1発)。数値は仮置き(TODO(要裏取り):出典候補は Parshall & Tully『Shattered Sword』の各攻撃の機数と命中、Lundstrom『The First Team』)。急降下爆撃・雷撃の命中は、対空砲火のない1万トンの艦に15%(ミッドウェーの米の急降下爆撃は、加賀に約30機で4〜5発、蒼龍に17機で3発ほどという要約から)。対空の力1につき照準の乱れ exp(−0.01)。爆弾の損害は 0.9 × 重さ(kg)^0.8 の浮力(250kg で約75、1000ポンドで約120)と火災 0.25。兵装中・発艦待ちの隊を載せた空母は、隊1つにつき火災が 0.15 増える(誘爆)。火災が 0.5 を超えた母艦は発着艦できない。飛行甲板は1隊ずつ、発艦・着艦に10分",
       "hitChance": {
