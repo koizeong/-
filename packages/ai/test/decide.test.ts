@@ -1,5 +1,5 @@
 import { ambushCoverAt, buildScenario, createUnit, requiredObjectives, resolveTurn, startScenario, supportAvailableForView, supportCost, viewForSide, type GameState, type SimContext, type UnitOrder } from "@brigade/sim-core";
-import { ambushTeamCommands } from "../src/ambush-team.js";
+import { ambushRecallCommands, ambushTeamCommands } from "../src/ambush-team.js";
 import { describe, expect, it } from "vitest";
 import { ger, inf, loadPacks, loadScenarioJson, state, unwrap, wideCtx } from "../../sim-core/test/helpers.js";
 import { assess } from "../src/assess.js";
@@ -125,6 +125,22 @@ describe("AIの判断", () => {
     const s = state(inf("d", 5500, 4200, { formation: "deployed", facing: 0, toe: "infantry_battalion" }), ger("g", 7075, 6300, { formation: "deployed", facing: 210 }));
     const view = viewForSide(resolveTurn(s, [], defend).state, "us");
     expect(ambushTeamCommands(view, assess(view, defend), defend, [])).toEqual([]);
+
+    // 回収(ユーザー判断 2026-12):出した班は、元の部隊が動く・弱る・敵の来る向きが外れると戻す。そのまま待つなら戻さない
+    const out = resolveTurn(state(inf("d", 5500, 4200, { formation: "deployed", facing: 0 }), ger("g", 7075, 6300, { formation: "deployed", facing: 210 })), [], defend, [team!]).state;
+    const recallCase = (planned: { order: UnitOrder }[] = [], edit?: (s: GameState) => void) => {
+      const s2 = structuredClone(out);
+      edit?.(s2);
+      const v = viewForSide(s2, "us");
+      return ambushRecallCommands(v, assess(v, defend), defend, planned);
+    };
+    expect(out.units.some((u) => u.id === "d~ambush")).toBe(true);
+    expect(recallCase()).toEqual([]);
+    expect(recallCase([{ order: { unitId: "d", waypoints: [{ x: 5500, y: 3000 }] } }])).toEqual([{ side: "us", type: "recallAmbushTeam", unitId: "d" }]);
+    expect(recallCase([], (s2) => void (unitById(s2, "d").facing = 180))).toHaveLength(1);
+    expect(recallCase([], (s2) => void (unitById(s2, "d").strength = 0.3))).toHaveLength(1);
+    // 撃ち始めた班は自動で戻るので回収しない
+    expect(recallCase([{ order: { unitId: "d", waypoints: [{ x: 5500, y: 3000 }] } }], (s2) => void (unitById(s2, "d~ambush").ambushTeam!.firedSec = 60))).toEqual([]);
   });
 
   it("敵が側面にいれば伏撃しない(側面・背後に弱いため)。撃ち合う距離まで来ていても今から伏撃には入らない", () => {

@@ -34,7 +34,7 @@ import {
   supportAvailableForView,
   supportCost,
 } from "@brigade/sim-core";
-import { ambushTeamCommands } from "./ambush-team.js";
+import { ambushRecallCommands, ambushTeamCommands } from "./ambush-team.js";
 import { airAssaultCommands } from "./air-assault.js";
 import { ASSAULT_STANCE, assaultRole, assumedGarrison, DANGER_CLOSE_MARGIN_M, planAssault, type AssaultPlan, type AssaultRole } from "./assault.js";
 import { assess, awayFrom, clampToMap, directRange, nearestThreat, threatNear, type Assessment } from "./assess.js";
@@ -417,6 +417,8 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
     if (i >= 0) planned.splice(i, 1);
     planned.push({ order, priority: PRESS_PRIORITY });
   }
+  // 伏撃班の回収(支援ポイントは使わない):決まった命令で元の部隊が動くなら戻す(ambush-team.ts)
+  const recalls = () => (config.ambushTeams === false ? [] : ambushRecallCommands(view, a, ctx, planned));
   // 撤退:負けが込んでいて脱出路が開いていれば、部隊を脱出路へ向かわせて撤退させる(ほかの判断より先)
   const escape = escapePlan(view, ctx);
   if (escape) {
@@ -429,9 +431,9 @@ function decideLand(view: SideView, ctx: SimContext, config: AiConfig, seed: num
       if (i >= 0) planned.splice(i, 1);
       planned.push({ order: o, priority: ESCAPE_PRIORITY });
     }
-    return withAirOps({ orders: planned.map((p) => p.order), hqCommands: [...escape.hq, ...hq] }, airOps);
+    return withAirOps({ orders: planned.map((p) => p.order), hqCommands: [...escape.hq, ...recalls(), ...hq] }, airOps);
   }
-  return withAirOps({ orders: sortPlanned(planned), hqCommands: hq }, airOps);
+  return withAirOps({ orders: sortPlanned(planned), hqCommands: [...recalls(), ...hq] }, airOps);
 }
 
 /** 航空の要請を司令部コマンドと交互に並べる(支援ポイントが砲撃だけで埋まって航空が出せなくならないように) */

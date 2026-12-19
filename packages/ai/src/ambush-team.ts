@@ -77,3 +77,32 @@ function pickPoint(from: Vec2, a: Assessment, ctx: SimContext, ok: (p: Vec2) => 
   }
   return best?.p ?? null;
 }
+
+/** 元の部隊の戦力がこれより落ちたら、伏撃班を戻して厚みを取り戻す */
+const RECALL_PARENT_STRENGTH = 0.35;
+
+/**
+ * 伏撃班の回収(司令部コマンドの recallAmbushTeam。支援ポイントは使わない。ユーザー判断 2026-12)。
+ * 撃ち始めた班は 15 分で自動で戻るので回収しない。まだ撃っていない班を、次のときに戻す:
+ * - 元の部隊がこのターンに動く(置いていかれると 3km の綱で勝手に戻るが、それまで遊ぶ)
+ * - 元の部隊が弱った・潰走した(厚みを取り戻す)
+ * - 敵の重心が元の部隊の正面から外れた(班の待つ道に敵が来ない)
+ */
+export function ambushRecallCommands(view: SideView, a: Assessment, ctx: SimContext, planned: readonly { order: UnitOrder }[]): HqCommand[] {
+  if (!ctx.rules.combat.ambush?.team) return [];
+  const moving = new Set(planned.filter((p) => (p.order.waypoints?.length ?? 0) > 0 || p.order.pursue != null).map((p) => p.order.unitId));
+  const out: HqCommand[] = [];
+  for (const team of [...view.own].sort((x, y) => (x.id < y.id ? -1 : 1))) {
+    const at = team.ambushTeam;
+    if (!at || at.merged || at.recalled || at.firedSec !== undefined || team.strength <= 0) continue;
+    const parent = view.own.find((u) => u.id === at.of);
+    if (!parent || parent.strength <= 0) continue;
+    const away =
+      moving.has(parent.id) ||
+      parent.routed ||
+      parent.strength < RECALL_PARENT_STRENGTH ||
+      (a.threats.some((c) => !c.destroyed) && attackAspect(parent.pos, parent.facing, a.enemyCentroid, ctx.rules.facing) !== "front");
+    if (away) out.push({ side: view.side, type: "recallAmbushTeam", unitId: parent.id });
+  }
+  return out;
+}
