@@ -425,7 +425,7 @@ export function UnitList({ game }: { game: Game }) {
           </li>
         ))}
       </ul>
-      {planning && <p className="muted">Shift+クリック(一覧・地図)でまとめて選ぶ。何も選んでいないときは、地図を Shift+ドラッグで範囲選択。</p>}
+      {planning && <p className="muted">Shift+クリック(一覧・地図)でまとめて選ぶ。何も選んでいないときは、地図を Shift+ドラッグで範囲選択。地図の右クリックで、押した部隊(なければ選んでいる部隊)の移動命令を取り消す。</p>}
     </section>
   );
 }
@@ -575,7 +575,8 @@ export function UnitPanel({ game }: { game: Game }) {
       {orgOpen && <OrgModal toeId={u.toe} strength={u.strength} title={`${label(u.id)}の編制`} onClose={() => setOrgOpen(false)} />}
       {isAmbushTeam(u.id) && info.ambushTeam && (
         <p className="note" data-testid="unit-ambush-team">
-          {label(u.id.replace(/~ambush$/, ""))}から分けて出した伏撃班です。着くと伏撃の姿勢を取り、撃ち合ってから {info.ambushTeam.returnAfterMinutes} 分たつか、元の部隊が{(info.ambushTeam.leashM / 1000).toFixed(0)}km より離れる・どちらかが潰走すると元の部隊へ戻ります。命令は出せません。
+          {label(u.id.replace(/~ambush$/, ""))}から分けて出した伏撃班です。着くと伏撃の姿勢を取り、撃ち合ってから {info.ambushTeam.returnAfterMinutes} 分たつか、元の部隊が{(info.ambushTeam.leashM / 1000).toFixed(0)}km より離れる・どちらかが潰走すると元の部隊へ戻ります。命令は出せませんが、司令部の「伏撃班を回収」で呼び戻せます。
+          {u.ambushTeam?.recalled ? "(いま回収中で、元の部隊へ戻る途中です)" : ""}
         </p>
       )}
       {!mine && !isAmbushTeam(u.id) &&
@@ -1044,6 +1045,25 @@ export function HqPanel({ game }: { game: Game }) {
           </button>
         );
       })()}
+      {info.ambushTeam && (() => {
+        // 伏撃班の回収(ユーザー判断 2026-12):選んだ部隊(または伏撃班そのもの)の出している班を、伏撃をやめて元の部隊へ戻す
+        const parentId = s.selected?.replace(/~ambush$/, "");
+        const team = parentId ? view.own.find((x) => x.id === `${parentId}~ambush` && x.strength > 0) : undefined;
+        if (!parentId || !team) return null;
+        const queued = s.hq.some((c) => c.type === "recallAmbushTeam" && c.unitId === parentId);
+        const recalled = !!team.ambushTeam?.recalled;
+        return (
+          <button
+            data-testid="recall-ambush-team"
+            onClick={() => game.addHq({ side: info.mySide, type: "recallAmbushTeam", unitId: parentId })}
+            disabled={queued || recalled}
+            title={`${label(parentId)}の伏撃班に伏撃をやめさせ、元の部隊へ歩いて戻らせます。元の部隊の ${info.ambushTeam!.recallMergeM ?? 300}m の内に入ると合流します(支援ポイントは使いません)。`}
+          >
+            伏撃班を回収:{label(parentId)}
+            {recalled ? "(戻る途中)" : queued ? "(頼んだ)" : ""}
+          </button>
+        );
+      })()}
       {info.airAssault && info.airAssault.units.length > 0 && (() => {
         // 空中機動(CW3c):特技 airmobile の部隊をヘリコプターで降着地点へ運ぶ(このターンの始め。昼だけ)
         const rule = info.airAssault;
@@ -1151,6 +1171,8 @@ export function HqPanel({ game }: { game: Game }) {
                             ? `斥候 ${label(c.unitId)}(このターン)`
                           : c.type === "ambushTeam"
                             ? `伏撃班 ${label(c.unitId)}(このターン)`
+                          : c.type === "recallAmbushTeam"
+                            ? `伏撃班の回収 ${label(c.unitId)}(このターンの始め)`
                           : c.type === "airAssault"
                             ? `空中機動 ${label(c.unitId)}(このターンの始め)`
                             : c.type === "demolishBridge"

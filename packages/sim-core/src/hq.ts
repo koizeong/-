@@ -220,6 +220,15 @@ export type HqCommand =
   | {
       side: string;
       /**
+       * 伏撃班の回収(ユーザー判断 2026-12):部隊 unitId の出している伏撃班に、伏撃をやめて unitId へ歩いて戻らせる。
+       * combat.ambush.team.recallMergeM の内に入ると合流する。支援ポイントは使わない。夜も頼める
+       */
+      type: "recallAmbushTeam";
+      unitId: string;
+    }
+  | {
+      side: string;
+      /**
        * 空中機動(CW3c。ルールパックの airAssault):特技 airmobile の部隊 unitId を、このターンの始めにヘリコプターで target(部隊から rangeM の内)へ運ぶ。
        * 昼だけ。支援ポイントを1つ使う。air-assault.ts
        */
@@ -517,10 +526,13 @@ export function scheduleHqCommands(
   retreats: Retreat[];
   engineerOrders: EngineerOrder[];
   ambushTeams: AmbushTeamOrder[];
+  /** 伏撃班を回収する親の部隊の ID */
+  ambushRecalls: string[];
   airAssaults: AirAssaultOrder[];
   rejected: RejectedHqCommand[];
 } {
   const ambushTeams: AmbushTeamOrder[] = [];
+  const ambushRecalls: string[] = [];
   const airAssaults: AirAssaultOrder[] = [];
   const engineerOrders: EngineerOrder[] = [];
   const retreats: Retreat[] = [];
@@ -568,6 +580,8 @@ export function scheduleHqCommands(
         ? validateRetreat(c, units, retreats, currentTurn, ctx)
         : c.type === "ambushTeam"
         ? validateAmbushTeam(c, units, ambushTeams, ctx)
+        : c.type === "recallAmbushTeam"
+        ? recallAmbushTeamError(c.side, c.unitId, units, ctx, ambushRecalls)
         : c.type === "airAssault"
         ? nowIsNight
           ? "夜間フェイズには使えません"
@@ -611,7 +625,9 @@ export function scheduleHqCommands(
       rejected.push({ command: c, reason: "支援ポイントが足りません" });
       continue;
     }
-    if (c.type === "ambushTeam") {
+    if (c.type === "recallAmbushTeam") {
+      ambushRecalls.push(c.unitId);
+    } else if (c.type === "ambushTeam") {
       ambushTeams.push({ side: c.side, unitId: c.unitId, target: { ...c.target } });
     } else if (c.type === "airAssault") {
       airAssaults.push({ side: c.side, unitId: c.unitId, target: { ...c.target } });
@@ -640,7 +656,7 @@ export function scheduleHqCommands(
       airMissions.push({ side: c.side, kind: c.type, target: { ...c.target }, turn: currentTurn + 1, ...escort });
     }
   }
-  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, ambushTeams, airAssaults, rejected };
+  return { bridgeWorks, missions, airMissions, navalMissions, closeSupport, patrols, retreats, engineerOrders, ambushTeams, ambushRecalls, airAssaults, rejected };
 }
 
 /** 撤退できる脱出路(その陣営の、開いている脱出路で、地点から半径以内のもの) */
@@ -863,6 +879,18 @@ export function ambushTeamError(
   if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > ctx.terrain.widthM || y > ctx.terrain.heightM) return "地点が地図の外です";
   if (distance(u.pos, target) > rule.rangeM) return `部隊から ${Math.round(rule.rangeM / 100) / 10}km の内で選んでください`;
   if (!ambushCoverAt(target, ctx)) return "隠れられる地形(森・町など)を選んでください";
+  return null;
+}
+
+/** 伏撃班の回収を弾く理由(なければ null) */
+export function recallAmbushTeamError(side: string, unitId: string, units: ReadonlyMap<string, Unit>, ctx: SimContext, queued: readonly string[] = []): string | null {
+  if (!ctx.rules.combat.ambush?.team) return "この時代のルールでは伏撃班を出せません";
+  const u = units.get(unitId);
+  if (!u || u.strength <= 0) return "存在しない部隊です";
+  if (u.side !== side) return "自陣営の部隊ではありません";
+  const team = units.get(ambushTeamId(unitId));
+  if (!team || team.strength <= 0 || !team.ambushTeam || team.ambushTeam.merged) return "この部隊は伏撃班を出していません";
+  if (team.ambushTeam.recalled || queued.includes(unitId)) return "もう回収を命じています";
   return null;
 }
 

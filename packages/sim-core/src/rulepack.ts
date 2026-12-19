@@ -693,6 +693,8 @@ export const CombatRulesSchema = z.object({
           rangeM: z.number().positive(),
           returnAfterMinutes: z.number().positive(),
           leashM: z.number().positive(),
+          /** 回収(司令部コマンド recallAmbushTeam)した班が親に合流する距離(ユーザー判断 2026-12) */
+          recallMergeM: z.number().positive().default(300),
         })
         .optional(),
       broken: z

@@ -34,7 +34,7 @@ export interface Unit {
    * 命令は受けず、着くと伏撃の姿勢で待ち、撃ち始めて(撃たれて)combat.ambush.team.returnAfterMinutes 経つか、親が離れる・潰走すると親に戻る。
    * firedSec は撃ち合いを始めた時刻(秒)、merged は親に戻った(このターンの終わりに盤から除く。損耗ではない)
    */
-  ambushTeam?: { of: string; at: Vec2; firedSec?: number; merged?: boolean };
+  ambushTeam?: { of: string; at: Vec2; firedSec?: number; merged?: boolean; /** 回収を命じられた(伏撃をやめて親へ歩いて戻る) */ recalled?: boolean };
   /** 砲を前車につなぐ(撤収)残りの秒。この間は動かず撃てない(兵科の packUpMinutes) */
   limberSec?: number;
   /** 密集(combat.crowding):味方と重なり合っている時間の蓄え(秒)と、いまのかぶる割合(crowding.ts) */

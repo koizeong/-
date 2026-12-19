@@ -695,6 +695,7 @@ export function useGame() {
               !(c.type === "fireMission" && x.type === "fireMission" && x.unitId === c.unitId) &&
               !(c.type === "closeAirSupport" && x.type === "closeAirSupport" && x.unitId === c.unitId) &&
               !(c.type === "ambushTeam" && x.type === "ambushTeam" && x.unitId === c.unitId) &&
+              !(c.type === "recallAmbushTeam" && x.type === "recallAmbushTeam" && x.unitId === c.unitId) &&
               !(c.type === "airAssault" && x.type === "airAssault" && x.unitId === c.unitId),
           ),
           c,

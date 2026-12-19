@@ -57,6 +57,28 @@ describe("伏撃班", () => {
     expect(r.rejectedHqCommands.map((x) => x.reason)).toEqual(["支援ポイントが足りません"]);
   });
 
+  it("回収:伏撃をやめて元の部隊へ歩いて戻り、近づくと合流する(支援ポイントは使わない)", () => {
+    const s = state(inf("d", 5500, 4600, { formation: "deployed" }));
+    const out = resolveTurn(resolveTurn(s, [], wideCtx, [send()]).state, [], wideCtx);
+    expect(unitOf(out.state, ambushTeamId("d")).stance).toBe("ambush");
+    const c: SimContext = { ...wideCtx, scenario: { ...wideCtx.scenario, commandPoints: { us: 0 } } };
+    const recall: HqCommand = { side: "us", type: "recallAmbushTeam", unitId: "d" };
+    let r = resolveTurn({ ...out.state, supportPoints: { us: 0 } }, [], c, [recall]);
+    expect(r.rejectedHqCommands).toEqual([]);
+    expect(r.events.some((e) => e.type === "ambushTeamRecalled" && e.unitId === ambushTeamId("d"))).toBe(true);
+    for (let i = 0; i < 3 && r.state.units.some((u) => u.id === ambushTeamId("d")); i++) r = resolveTurn(r.state, [], c);
+    expect(r.state.units.some((u) => u.id === ambushTeamId("d"))).toBe(false);
+    expect(unitOf(r.state, "d").strength).toBeCloseTo(1, 6);
+  });
+
+  it("回収は出している班にだけ、1回だけ", () => {
+    const s = state(inf("d", 5500, 4600, { formation: "deployed" }), inf("e", 5000, 3000, { formation: "deployed" }));
+    const out = resolveTurn(s, [], wideCtx, [send()]);
+    const recall = (unitId: string): HqCommand => ({ side: "us", type: "recallAmbushTeam", unitId });
+    const reasons = resolveTurn(out.state, [], wideCtx, [recall("e"), recall("d"), recall("d")]).rejectedHqCommands.map((x) => x.reason);
+    expect(reasons).toEqual(["この部隊は伏撃班を出していません", "もう回収を命じています"]);
+  });
+
   it("伏撃班には命令できない", () => {
     const r = resolveTurn(state(inf("d", 5500, 4200, { formation: "deployed" })), [], wideCtx, [send()]);
     const byId = new Map(r.state.units.map((u) => [u.id, structuredClone(u) as Unit]));

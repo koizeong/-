@@ -1202,7 +1202,7 @@ export function MapView({ game }: { game: Game }) {
         ring(c.target, info.ranges.airborneScatterM, "#2e7d32", `空挺降下 ${c.unitId}(要請中・次ターン)`);
         continue;
       }
-      if (c.type === "airFighterUse") continue;
+      if (c.type === "airFighterUse" || c.type === "recallAmbushTeam") continue;
       if (c.type === "airRequest") {
         const kinds: Record<string, string> = { support: "攻撃", onCall: "攻撃", recon: "偵察", airlift: "空輸" };
         if (c.kind === "recon") continue; // 偵察は地点を決めない(戦場全体を撮る)
@@ -2367,6 +2367,24 @@ export function MapView({ game }: { game: Game }) {
         return;
       }
     }
+    // 右クリック(動かさずに離す)で移動命令を取り消す(ユーザー判断 2026-12):押した自分の陸の部隊、なければ選んでいる部隊。
+    // このターンに出した移動の下書きがあればそれを消し(前のターンの経路は残る)、下書きがなく前のターンの経路で動いていれば止める
+    if (rc && e.button === 2 && !s.targeting && s.phase === "planning") {
+      const p = local(e);
+      if (Math.hypot(p.x - rc.x, p.y - rc.y) < 6) {
+        const hit = unitAt(p.x, p.y);
+        const ids = hit ? [hit.id] : s.group.length >= 2 ? s.group : s.selected ? [s.selected] : [];
+        for (const id of ids) {
+          const u = view.own.find((x) => x.id === id);
+          if (!u || isShip(u) || isAir(u) || !controls(s, id) || u.ambushTeam) continue;
+          const o = s.orders[id];
+          const drafted = !!o && (o.waypoints !== undefined || (o.pursue !== undefined && o.pursue !== null));
+          if (drafted) game.setOrder(id, { waypoints: undefined, pursue: undefined, facingOnArrival: undefined });
+          else if (u.route.length > 0 || u.pursuing) game.setOrder(id, { waypoints: [], pursue: null, facingOnArrival: null });
+        }
+        return;
+      }
+    }
     if (d?.kind === "box") {
       const p = local(e);
       const [x0, x1] = [Math.min(d.sx, p.x), Math.max(d.sx, p.x)];
@@ -2480,6 +2498,7 @@ export function MapView({ game }: { game: Game }) {
           <li><span className="line solid" style={{ borderColor: "#2ecc71" }} />補給路(太いほど多くの部隊が使う。選んだ部隊の補給路は濃い緑)◆ 自軍の集積所</li>
           <li><span className="dot" style={{ background: "transparent", border: "2px dashed #c0392b" }} />補給路を断たれた部隊</li>
           <li>スクロール:ホイール/2本指・右ドラッグ・矢印キー/WASD 拡大縮小:Ctrl+ホイール/ピンチ・+/-</li>
+          <li>移動命令の取り消し:部隊(または選んでいる部隊)を右クリック。このターンの下書きを消し、下書きがなければ前のターンからの移動を止める</li>
         </ul>
       </details>
     </div>

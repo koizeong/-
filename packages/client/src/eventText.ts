@@ -39,6 +39,8 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が森・町へ伏撃に出た`;
     case "ambushTeamReturned":
       return `${u} が元の部隊へ戻った`;
+    case "ambushTeamRecalled":
+      return `${u} が回収されて元の部隊へ戻り始めた`;
     case "ambushBroken":
       return `${u} の伏撃が強襲で崩された(しばらく火力が落ち、損害が増える)`;
     case "encircled":

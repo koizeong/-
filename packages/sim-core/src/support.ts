@@ -22,6 +22,7 @@ export function supportCost(c: HqCommand): number {
     case "breachObstacle":
     case "bridgeRiver":
     case "airFighterUse":
+    case "recallAmbushTeam":
       return 0;
     default:
       return 1;

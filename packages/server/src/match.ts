@@ -443,6 +443,7 @@ export function sideInfo(scenario: LoadedScenario, state: GameState, side: strin
             share: rules.combat.ambush.team.share,
             returnAfterMinutes: rules.combat.ambush.team.returnAfterMinutes,
             leashM: rules.combat.ambush.team.leashM,
+            recallMergeM: rules.combat.ambush.team.recallMergeM,
             coverTerrains: ambushCoverTerrains(rules),
             units: [...def.units, ...def.rules.reinforcements, ...def.rules.airborne]
               .filter((u) => u.side === side && ambushTeamCapable(u.toe, u.branch ?? ctx.toes.toes[u.toe]?.branch ?? "", ctx))

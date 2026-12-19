@@ -188,7 +188,7 @@ export interface ScenarioInfo {
    * 伏撃班(司令部コマンド ambushTeam):killZoneM は撃ち始める距離。部隊から rangeM の内の隠れられる地形(coverTerrains)へ戦力の share を出す。
    * units は出せる自陣営の部隊。ルールパックにないときはない
    */
-  ambushTeam?: { rangeM: number; killZoneM: number; share: number; returnAfterMinutes: number; leashM: number; coverTerrains: string[]; units: string[] };
+  ambushTeam?: { rangeM: number; killZoneM: number; share: number; returnAfterMinutes: number; leashM: number; recallMergeM?: number; coverTerrains: string[]; units: string[] };
   /**
    * 空中機動(司令部コマンド airAssault。CW3c):部隊から rangeM の内の降着地点へ運ぶ。enemyNearM の内に敵がいる降着地点は熱い(損害と制圧が増える)。
    * units は運べる自陣営の部隊(特技 airmobile)。ルールパックにないとき・運べる部隊がいないときはない
@@ -702,6 +702,7 @@ export const HqCommandSchema = z.union([
   z.object({ side: z.string(), type: z.literal("repairBridge"), bridgeId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("retreat"), unitId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("ambushTeam"), unitId: z.string().max(200), target: Vec2Schema }),
+  z.object({ side: z.string(), type: z.literal("recallAmbushTeam"), unitId: z.string().max(200) }),
   z.object({ side: z.string(), type: z.literal("airAssault"), unitId: z.string().max(200), target: Vec2Schema }),
   // 工兵(docs/research/engineers.md)
   z.object({ side: z.string(), type: z.literal("layMines"), unitId: z.string().max(200), from: Vec2Schema, to: Vec2Schema, mines: z.enum(["at", "ap", "mixed"]), density: z.enum(["light", "standard", "dense"]).optional() }),

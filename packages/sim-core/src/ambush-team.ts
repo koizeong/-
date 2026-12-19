@@ -17,7 +17,8 @@ import { cloneUnit, type Unit } from "./unit.js";
 
 export type AmbushTeamEvent =
   | { t: number; unitId: string; type: "ambushTeamOut"; of: string }
-  | { t: number; unitId: string; type: "ambushTeamReturned"; into: string };
+  | { t: number; unitId: string; type: "ambushTeamReturned"; into: string }
+  | { t: number; unitId: string; type: "ambushTeamRecalled"; into: string };
 
 /**
  * 伏撃班を親から分けて出す。親の戦力を share だけ減らし、同じ編制表で戦力 share の駒を親の位置に作る。
@@ -81,9 +82,15 @@ export function ambushTeamUpkeep(units: readonly Unit[], byId: ReadonlyMap<strin
       continue;
     }
     const due = at.firedSec !== undefined && t - at.firedSec >= rule.returnAfterMinutes * 60;
-    if (due || team.routed || parent.routed || distance(parent.pos, team.pos) > rule.leashM) {
+    const home = at.recalled === true && distance(parent.pos, team.pos) <= rule.recallMergeM;
+    if (due || home || team.routed || parent.routed || distance(parent.pos, team.pos) > rule.leashM) {
       mergeAmbushTeam(team, parent);
       out.push({ t, unitId: team.id, type: "ambushTeamReturned", into: parent.id });
+      continue;
+    }
+    if (at.recalled) {
+      // 回収中:着いたのに親が動いていれば、今の親の位置へ引き直す
+      if (team.route.length === 0) recallAmbushTeam(team, parent, ctx);
       continue;
     }
     if (team.route.length === 0 && team.stance !== ambushId) {
@@ -94,6 +101,22 @@ export function ambushTeamUpkeep(units: readonly Unit[], byId: ReadonlyMap<strin
     }
   }
   return out;
+}
+
+/**
+ * 伏撃班の回収(司令部コマンド recallAmbushTeam):伏撃の姿勢をやめ、親の今の位置へ展開したまま歩かせる。
+ * 道がなければ回収の印だけ付ける(親が近づけば合流する)。出していない班なら false
+ */
+export function recallAmbushTeam(team: Unit, parent: Unit, ctx: SimContext): boolean {
+  const at = team.ambushTeam;
+  if (!at || at.merged || team.strength <= 0) return false;
+  at.recalled = true;
+  team.stance = ctx.rules.defaultStance;
+  team.pendingStance = null;
+  team.stanceTurns = 0;
+  team.moveMode = "combat";
+  team.route = planRoute(team.pos, [parent.pos], "combat", ctx, mobilityOf(team, ctx), team.side) ?? [];
+  return true;
 }
 
 /** 伏撃班を親に戻す(戦力を足し戻し、士気・弾薬などは戦力の重みで混ぜる)。班は戦力0の merged になり、ターンの終わりに盤から除く */

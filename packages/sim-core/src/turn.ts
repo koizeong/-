@@ -76,12 +76,13 @@ import {
   type RejectedHqCommand,
   escapeRouteAt,
   escapeTarget,
+  ambushTeamId,
 } from "./hq.js";
 import { supportAvailable } from "./support.js";
 import { updateMorale } from "./morale.js";
 import { planRoute, routeCrossesKnownObstacle, terrainSpeed, type RoutePoint } from "./pathfinding.js";
 import { executeAirAssault, type AirAssaultEvent } from "./air-assault.js";
-import { ambushTeamUpkeep, mergeAmbushTeam, noteAmbushTeamFire, spawnAmbushTeam, type AmbushTeamEvent } from "./ambush-team.js";
+import { ambushTeamUpkeep, mergeAmbushTeam, noteAmbushTeamFire, recallAmbushTeam, spawnAmbushTeam, type AmbushTeamEvent } from "./ambush-team.js";
 import { moveSpeedMps } from "./route-preview.js";
 import { cloneObstacle, clonePontoon, engineerManpower, initialObstacles, obstacleCrossed, progressEngineering, strikeObstacle, type EngineerEvent, type EngineerWork, type Obstacle, type Pontoon } from "./engineering.js";
 import { findBridges, initialBridges, nearBridge, routeCrossesClosed, withBridges, withPontoons, type BridgeStates } from "./bridges.js";
@@ -897,6 +898,14 @@ export function resolveTurn(
     byId.set(made.team.id, made.team);
     teamEvents.push(made.event);
     if (night) (ctx.nightActors as Set<string> | undefined)?.add(made.team.id);
+  }
+  // 伏撃班の回収:伏撃をやめて親へ歩いて戻らせる(合流は小ステップの世話で)
+  for (const parentId of scheduled.ambushRecalls) {
+    const parent = byId.get(parentId);
+    const team = byId.get(ambushTeamId(parentId));
+    if (!parent || !team || !recallAmbushTeam(team, parent, ctx)) continue;
+    teamEvents.push({ t: state.time, unitId: team.id, type: "ambushTeamRecalled", into: parent.id });
+    if (night) (ctx.nightActors as Set<string> | undefined)?.add(team.id);
   }
   // 空中機動:このターンの始めにヘリコプターで降着地点へ運ぶ(敵の配置は運ぶ前のもので判定する。CW3c)
   const assaultEvents: (AirAssaultEvent | Extract<HqEvent, { type: "airAborted" }>)[] = [];
