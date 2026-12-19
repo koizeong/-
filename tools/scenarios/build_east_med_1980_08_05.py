@@ -108,6 +108,9 @@ air("us-cvw-va1", "us", "us80-a7e-12", "A-7E 攻撃飛行隊(1)", base="us-cv-cv
 air("us-cvw-va2", "us", "us80-a7e-12", "A-7E 攻撃飛行隊(2)", base="us-cv-cvn")
 air("us-cvw-va3", "us", "us80-a6e-10", "A-6E 攻撃飛行隊(ハープーン)", base="us-cv-cvn")
 air("us-cvw-aew", "us", "us80-e2c-4", "E-2C 早期警戒飛行隊", base="us-cv-cvn")
+# 支援の機(AIR3b)。TODO(要裏取り):1980年の空母航空団の EA-6B・KA-6D の数。出典候補:空母航空団の年次の配備表(Navy History and Heritage Command)
+air("us-cvw-ecm", "us", "us80-ea6b-4", "EA-6B 電子戦飛行隊", base="us-cv-cvn")
+air("us-cvw-tkr", "us", "us80-ka6d-4", "KA-6D 給油機", base="us-cv-cvn")
 air("us-vp", "us", "us80-p3c-2", "P-3C 哨戒飛行隊(シゴネラ)", field=offmap(285, 900 * KM, "シゴネラ(シチリア島)"))
 
 # ---- ソ連の第5作戦戦隊の水上の戦闘群。キプロス島の南西(06:00)。TODO(要裏取り):1980年夏の地中海戦隊の顔ぶれ ----
@@ -132,6 +135,8 @@ CRIMEA = offmap(5, 1100 * KM, "クリミアの飛行場")
 air("su-mrap-1", "su", "su80-tu22m2-10", "ミサイル爆撃機連隊(Tu-22M2)", field=CRIMEA)
 air("su-mrap-2", "su", "su80-tu16k-10", "ミサイル爆撃機連隊(Tu-16K-26)第1飛行隊", field=CRIMEA)
 air("su-mrap-3", "su", "su80-tu16k-10", "ミサイル爆撃機連隊(Tu-16K-26)第2飛行隊", field=CRIMEA)
+# 電子妨害の機(AIR3b)。TODO(要裏取り):黒海艦隊の Tu-16P の部隊と数。出典候補:Gordon「Tupolev Tu-16」
+air("su-mrap-ecm", "su", "su80-tu16p-2", "電子妨害機(Tu-16P)", field=CRIMEA)
 air("su-odrap", "su", "su80-tu95rts-2", "洋上偵察機(Tu-95RTs。目標の指示)", field=offmap(5, 1300 * KM, "キロヴォスコエの飛行場"))
 
 ids = lambda prefix: [u["id"] for u in units if u["id"].startswith(prefix + "-")]

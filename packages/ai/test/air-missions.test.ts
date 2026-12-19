@@ -41,4 +41,26 @@ describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => 
     expect(r.rejectedOrders.filter((x) => x.unitId === "w-vf")).toEqual([]);
     expect(r.state.units.find((u) => u.id === "w-vf")!.air!.alert).toBeDefined();
   });
+
+  it("支援の機(AIR3):給油機は周回、SEAD の隊は知っている地対空の陣地の手前を回り、命令は弾かれない", () => {
+    const sc = unwrap(buildScenario(loadScenarioJson("central-europe-air-1980-08-04"), loadPacks()));
+    let s = sc.start(1);
+    for (let i = 0; i < 2; i++) {
+      const orders = [...decide(viewForSide(s, "nato"), sc.ctx).orders, ...decide(viewForSide(s, "wp"), sc.ctx).orders];
+      const own = (id: string) => orders.find((o) => o.unitId === id)?.air;
+      if (i === 0) {
+        expect(own("nato-kc135")).toMatchObject({ kind: "patrol", mission: "tanker" });
+        // 平時から知られている S-75・S-125 の陣地の手前
+        expect(own("nato-f4g")).toMatchObject({ kind: "patrol", mission: "sead" });
+        const yak = own("wp-yak28pp");
+        if (yak) expect(yak).toMatchObject({ kind: "patrol", mission: "jam" });
+      }
+      const r = resolveTurn(s, orders, sc.ctx);
+      expect(r.rejectedOrders.filter((x) => ["nato-kc135", "nato-f4g", "wp-yak28pp"].includes(x.unitId))).toEqual([]);
+      s = r.state;
+    }
+    // 使わない設定なら支援の機は動かさない
+    const off = decide(viewForSide(s, "nato"), sc.ctx, { ...DEFAULT_AI, airMissions: false });
+    expect(off.orders.filter((o) => ["nato-kc135", "nato-f4g"].includes(o.unitId))).toEqual([]);
+  });
 });

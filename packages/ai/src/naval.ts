@@ -1,4 +1,4 @@
-import { aircraftOf, airMissiles, deckClosed, flagshipOf, loadoutToeId, type Unit } from "@brigade/sim-core";
+import { aircraftOf, airMissiles, deckClosed, flagshipOf, hasAntiRadiation, loadoutToeId, missionAvailable, type Unit } from "@brigade/sim-core";
 import { bearing, distance, terrainSpeed, type SideView, type SimContext, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 
 /**
@@ -151,8 +151,78 @@ function formationOrder(u: Own, want: string, ctx: SimContext): string | undefin
 
 export function navalAirOrders(view: SideView, ctx: SimContext, missions = true): UnitOrder[] {
   const out = navalAirOrdersRaw(view, ctx);
-  return missions ? alertSpares(withMissions(out, view, ctx), view, ctx) : out;
+  return missions ? supportAirOrders(alertSpares(withMissions(out, view, ctx), view, ctx), view, ctx) : out;
 }
+
+/** 支援の機(電子妨害・給油機・SEAD の隊。AIR3):ふつうの攻撃・索敵・直衛には使わない */
+export function isSupportAir(u: Own, ctx: SimContext): boolean {
+  const air = ctx.toes.toes[u.toe]?.air;
+  return !!air && (!!air.jammer || !!air.tanker || (!!ctx.rules.airGroups?.sead && hasAntiRadiation(u, ctx)));
+}
+
+/** 支援の機の区域の半径(m) */
+const SUPPORT_AREA_M = 20000;
+
+/**
+ * 支援の機の命令(AIR3。任務プリセットがあるときだけ):
+ * 電子妨害の機は、このターンに出す攻撃隊の行き先の手前(基地から7割)の上で周回する。
+ * 給油機は、上がっている味方の戦闘機の真ん中(いなければ基地から敵の方へ少し)で周回する(周回している間、味方の行動半径が延びる)。
+ * SEAD の隊は、知っているいちばん近い敵の地対空の陣地の手前 25km の上を回る(撃てば撃ち返す)
+ */
+function supportAirOrders(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOrder[] {
+  const ms = ctx.rules.airGroups?.missions;
+  if (!ms) return out;
+  const find = (flag: "jam" | "tanker" | "sead") => Object.keys(ms).find((k) => ms[k]![flag] && missionAvailable(ms[k]!, ctx));
+  const busy = new Set(out.map((o) => o.unitId));
+  const extra: UnitOrder[] = [];
+  const basePos = (g: Own): Vec2 | undefined => (g.air?.baseId !== undefined ? view.own.find((x) => x.id === g.air!.baseId)?.pos : g.air?.basePos);
+  const toward = (from: Vec2, to: Vec2, share: number): Vec2 => ({ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share });
+  // このターンに出す攻撃隊の行き先
+  const strikeAt = out
+    .map((o) => (o.air?.kind === "strike" ? view.contacts.find((c) => c.contactId === (o.air as { target: string }).target)?.pos : undefined))
+    .find((p): p is Vec2 => !!p);
+  const sams = view.contacts.filter((c) => !c.destroyed && c.branch === "anti_aircraft" && !c.airbase);
+  for (const g of view.own) {
+    const a = g.air;
+    if (!a || a.status !== "ready" || a.standing || busy.has(g.id) || g.strength <= 0 || !isSupportAir(g, ctx)) continue;
+    const spec = ctx.toes.toes[g.toe]!.air!;
+    const home = basePos(g);
+    if (!home) continue;
+    let mission: string | undefined;
+    let area: Vec2 | undefined;
+    if (spec.jammer) {
+      mission = find("jam");
+      if (strikeAt) area = toward(home, strikeAt, 0.7);
+    } else if (spec.tanker) {
+      mission = find("tanker");
+      // 上空直衛・区域の哨戒に上がっている味方の戦闘機の真ん中(給油を受けられるように)。いなければ基地から敵の方へ少し
+      // (このターンに出す上空直衛・区域の哨戒の行き先も数える)
+      const fighter = (id: string) => ctx.toes.toes[view.own.find((x) => x.id === id)?.toe ?? ""]?.air?.role === "fighter";
+      const caps: Vec2[] = [
+        ...view.own.filter((x) => x.air?.status === "cap" && fighter(x.id)).map((x) => x.pos),
+        ...out.flatMap((o) =>
+          !fighter(o.unitId) ? [] : o.air?.kind === "patrol" ? [o.air.area] : o.air?.kind === "cap" ? [view.own.find((x) => x.id === (o.air as { over: string }).over)?.pos].filter((p): p is Vec2 => !!p) : [],
+        ),
+      ];
+      area = caps.length > 0
+        ? { x: caps.reduce((t, p) => t + p.x, 0) / caps.length, y: caps.reduce((t, p) => t + p.y, 0) / caps.length }
+        : toward(home, enemyGuess(view, ctx), 0.15);
+    } else {
+      mission = find("sead");
+      const site = [...sams].sort((p, q) => distance(p.pos, home) - distance(q.pos, home) || (p.contactId < q.contactId ? -1 : 1))[0];
+      if (site) {
+        const d = distance(site.pos, home);
+        area = d > 25000 ? toward(site.pos, home, 25000 / d) : home;
+      }
+    }
+    if (!mission || !area) continue;
+    extra.push({ unitId: g.id, air: { kind: "patrol", area, radiusM: SUPPORT_AREA_M, mission } });
+  }
+  return [...out, ...extra];
+}
+
+/** 反跳爆撃で狙う艦種(装甲の薄い艦。AIR3) */
+const SKIP_TYPES = new Set(["destroyer", "escort", "auxiliary"]);
 
 /** 即時待機で守る半径(m。AIR2) */
 const ALERT_RADIUS_M = 60000;
@@ -207,8 +277,13 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     if (a.kind === "strike") {
       // 戦闘機の攻撃は攻撃隊の護衛(AIR2)
       if (role === "fighter" && escortId) return { ...o, air: { ...a, mission: escortId } };
-      if (role !== "strike" || airMissiles(g as unknown as Unit, ctx).length > 0) return o;
-      return withPreset(o, a, fits, role, ord, view, (strikesOn.get(a.target) ?? 0) >= 2);
+      if (role !== "strike") return o;
+      // 対艦誘導弾の隊は誘導弾攻撃(AIR3)
+      if (airMissiles(g as unknown as Unit, ctx).length > 0) {
+        const mid = Object.keys(ms).find((k) => ms[k]!.missile && fits(k, "strike", role, undefined));
+        return mid ? { ...o, air: { ...a, mission: mid } } : o;
+      }
+      return withPreset(o, a, fits, role, ord, view, (strikesOn.get(a.target) ?? 0) >= 2, ctx);
     } else {
       // 早期警戒機・航空戦だけの作戦の直衛(施設の上)は今のまま
       const over = view.own.find((x) => x.id === a.over);
@@ -229,10 +304,14 @@ function withPreset(
   ord: "bomb" | "torpedo" | undefined,
   view: SideView,
   sync: boolean,
+  ctx?: SimContext,
 ): UnitOrder {
   const c = view.contacts.find((x) => x.contactId === a.target);
   if (!c) return o;
-  let id = c.branch === "naval" ? (ord === "torpedo" ? "torpedo" : "dive") : c.airbase ? "airfield" : "dive";
+  // 爆弾の隊は、装甲の薄い艦(駆逐艦・護衛艦・補助艦)には反跳爆撃(その年に使えれば。AIR3)
+  const thin = c.branch === "naval" && ord === "bomb" && !!c.shipType && SKIP_TYPES.has(c.shipType) && !!ctx && missionAvailable(ctx.rules.airGroups?.missions?.skip ?? {}, ctx);
+  let id = c.branch === "naval" ? (ord === "torpedo" ? "torpedo" : thin ? "skip" : "dive") : c.airbase ? "airfield" : "dive";
+  if (!fits(id, "strike", role, ord) && id === "skip") id = "dive";
   if (!fits(id, "strike", role, ord) && id === "airfield") id = "dive";
   if (!fits(id, "strike", role, ord)) return o;
   return { ...o, air: { ...a, mission: id, ...(sync ? { sync: true } : {}) } };
@@ -417,7 +496,8 @@ function navalAirOrdersRaw(view: SideView, ctx: SimContext): UnitOrder[] {
   }
   // 2) 航空隊(夜は出さない)
   if (view.phase === "night" || view.dark || !ctx.rules.airGroups) return out;
-  const groups = own.filter((x) => isAirUnit(x, ctx));
+  // 支援の機(電子妨害・給油機・SEAD)は supportAirOrders で動かす
+  const groups = own.filter((x) => isAirUnit(x, ctx) && !isSupportAir(x, ctx));
   const basePos = (g: Own): Vec2 | undefined => {
     const a = g.air;
     if (!a) return undefined;

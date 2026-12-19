@@ -56,4 +56,35 @@ describe("航空隊の任務プリセットの画面(docs/air-missions.md)", () 
     expect(pts[1]!.y).toBeCloseTo(0, 6);
     expect(pts[0]!.y).toBeCloseTo(-pts[2]!.y, 6);
   });
+
+  it("機の装備のいる任務は、その装備の隊にだけ出す(AIR3)", () => {
+    const info3 = {
+      fleet: {
+        airToes: {
+          vb: { role: "strike", radiusM: 300000, ordnance: "bomb" },
+          vm: { role: "strike", radiusM: 300000, missiles: true },
+          ww: { role: "strike", radiusM: 300000, antiRadiation: true },
+          ej: { role: "scout", radiusM: 300000, jammer: true },
+          kt: { role: "scout", radiusM: 300000, tanker: true },
+          nf: { role: "fighter", radiusM: 300000, night: true },
+        },
+        airMissions: [
+          { id: "skip", name: "反跳爆撃", kind: "strike", roles: ["strike"], loadout: "bomb", skip: true },
+          { id: "missile", name: "誘導弾攻撃", kind: "strike", roles: ["strike"], missile: true },
+          { id: "armedRecon", name: "武装偵察", kind: "patrol", roles: ["strike", "fighter"], armedRecon: true },
+          { id: "sead", name: "SEAD", kind: "patrol", roles: ["strike", "fighter"], sead: true },
+          { id: "jam", name: "電子妨害", kind: "patrol", jam: true },
+          { id: "tanker", name: "空中給油", kind: "patrol", tanker: true },
+          { id: "nightFighter", name: "夜間戦闘", kind: "cap", roles: ["fighter"], night: true },
+        ],
+      },
+    } as unknown as ScenarioInfo;
+    const ids = (toe: string) => missionsFor(unit(toe, toe), info3).map((m) => m.id);
+    expect(ids("vb")).toEqual(["skip", "armedRecon"]);
+    expect(ids("vm")).toEqual(["missile", "armedRecon"]);
+    expect(ids("ww")).toEqual(["armedRecon", "sead"]);
+    expect(ids("ej")).toEqual(["jam"]);
+    expect(ids("kt")).toEqual(["tanker"]);
+    expect(ids("nf")).toEqual(["armedRecon", "nightFighter"]);
+  });
 });

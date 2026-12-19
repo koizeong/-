@@ -88,6 +88,8 @@ f15 = [air(f"nato-f15-{i}", "nato", "cwa-us-f15a-12", f"F-15A 戦闘飛行隊({i
 f4d = [air(f"nato-f4d-{i}", "nato", "cwa-us-f4e-12", f"F-4E 戦闘飛行隊({i})", b) for i, b in ((1, ab2), (2, ab2), (3, ab3))]
 e3 = [air("nato-e3a", "nato", "cwa-us-e3a-2", "E-3A 早期警戒管制機", ab1)]
 rf4 = [air("nato-rf4c", "nato", "cwa-us-rf4c-4", "RF-4C 偵察飛行隊", ab3)]
+# 支援の機(AIR3b)。TODO(要裏取り):1980年8月に欧州にいた F-4G の数(第52戦術戦闘航空団への配備の時期)と給油機の数。出典候補:USAFE の年史、Thornborough「F-4 Phantom II」
+sup_nato = [air("nato-f4g", "nato", "cwa-us-f4g-8", "F-4G ワイルド・ウィーゼル飛行隊", ab2), air("nato-kc135", "nato", "cwa-us-kc135-2", "KC-135A 給油機", ab1)]
 
 # ---- ワルシャワ条約機構(東)。TODO(要裏取り):1980年の第16航空軍の連隊と飛行場 ----
 ba1 = put("wp-ab1", "wp", "cwa-su-airbase", (420, 90), "飛行場(北)")
@@ -104,6 +106,8 @@ su17 = [air(f"wp-su17-{i}", "wp", "cwa-su-su17m3-12", f"Su-17M3 戦闘爆撃機�
 mig27 = [air("wp-mig27-1", "wp", "cwa-su-mig27-12", "MiG-27 戦闘爆撃機連隊の飛行隊", ba4)]
 su24 = [air("wp-su24-1", "wp", "cwa-su-su24-12", "Su-24 爆撃機連隊の飛行隊", ba4)]
 mig21r = [air("wp-mig21r", "wp", "cwa-su-mig21r-4", "MiG-21R 偵察飛行隊", ba2)]
+# 電子妨害の機(AIR3b)。TODO(要裏取り):1980年の在独ソ連軍の Yak-28PP の部隊と数。出典候補:Gordon「Yakovlev Yak-28」
+sup_wp = [air("wp-yak28pp", "wp", "cwa-su-yak28pp-4", "Yak-28PP 電子妨害飛行隊", ba4)]
 
 nato_sites = [ab1, ab2, ab3, crc] + hawks + nikes
 wp_known = [ba1, ba2, ba3, ba4] + gcis + sa3 + sa2  # 平時から知られていた固定の施設(移動式のクーブは知られていない)
@@ -179,10 +183,10 @@ scenario = {
     "formations": {
         "nato-4ataf": {"name": "第4連合戦術空軍", "side": "nato", "units": []},
         "nato-f15": {"name": "F-15A・早期警戒機と管制報告所・ナイキ", "side": "nato", "parent": "nato-4ataf", "units": f15 + e3 + [crc] + nikes + [ab1]},
-        "nato-f4": {"name": "F-4E・偵察機と飛行場・ホークの帯", "side": "nato", "parent": "nato-4ataf", "units": f4d + rf4 + [ab2, ab3] + hawks},
+        "nato-f4": {"name": "F-4E・偵察機と飛行場・ホークの帯", "side": "nato", "parent": "nato-4ataf", "units": f4d + rf4 + sup_nato + [ab2, ab3] + hawks},
         "wp-16va": {"name": "第16航空軍", "side": "wp", "units": []},
         "wp-def": {"name": "戦闘機連隊と防空", "side": "wp", "parent": "wp-16va", "units": mig23 + mig21 + gcis + sa6 + sa3 + sa2},
-        "wp-off": {"name": "戦闘爆撃機・爆撃機と飛行場", "side": "wp", "parent": "wp-16va", "units": su17 + mig27 + su24 + mig21r + [ba1, ba2, ba3, ba4]},
+        "wp-off": {"name": "戦闘爆撃機・爆撃機と飛行場", "side": "wp", "parent": "wp-16va", "units": su17 + mig27 + su24 + mig21r + sup_wp + [ba1, ba2, ba3, ba4]},
     },
     "commands": [
         {"id": "nato-f15", "side": "nato", "name": "F-15A・早期警戒機と管制報告所・ナイキ", "formations": ["nato-f15"]},

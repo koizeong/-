@@ -257,8 +257,16 @@ export function missionsFor(u: OwnUnitView, info: ScenarioInfo): AirMission[] {
     if (m.roles && !m.roles.includes(spec.role)) return false;
     // 兵装のいる任務は、その兵装を積んでいるか積み替えられる隊だけ
     if (m.loadout && spec.ordnance !== m.loadout && !spec.loadouts?.some((l) => l.kind === m.loadout)) return false;
-    // 索敵機は攻撃に出せない
-    if (spec.role === "scout" && m.kind === "strike") return false;
+    // 機の装備のいる任務(AIR3):誘導弾・対電波放射源の誘導弾・電子妨害・給油・夜
+    if (m.missile && !spec.missiles) return false;
+    if (m.sead && !spec.antiRadiation) return false;
+    if (m.jam) return !!spec.jammer;
+    if (m.tanker) return !!spec.tanker;
+    if (m.night && !spec.night) return false;
+    // 妨害の機・給油機はほかの任務に出さない
+    if (spec.jammer || spec.tanker) return false;
+    // 索敵機は攻撃・武装偵察に出せない
+    if (spec.role === "scout" && (m.kind === "strike" || m.armedRecon)) return false;
     // 区域の哨戒・直衛の索敵機は早期警戒機だけ(画面では出さない。サーバーが弾く)
     if (radar && (m.kind === "patrol" || m.kind === "cap")) return false;
     return true;

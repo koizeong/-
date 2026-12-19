@@ -13,6 +13,10 @@ import {
   sortiesPerAircraftPerDay,
   loadoutToeId,
   toeOrdnanceKind,
+  nightCapable,
+  airMissiles,
+  hasAntiRadiation,
+  missionAvailable,
   airSectorGrid,
   autoCompose,
   activeComms,
@@ -38,6 +42,7 @@ import {
   viewForSide,
   zoneWarnings,
   type GameState,
+  type Unit,
   type HqCommand,
   type LoadedScenario,
   type SimContext,
@@ -812,6 +817,11 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
           aircraft: aircraftOf(t),
           speedMpm: t.air!.speedMpm,
           ...(toeOrdnanceKind(id, ctx) ? { ordnance: toeOrdnanceKind(id, ctx)! } : {}),
+          ...(nightCapable({ toe: id }, ctx) ? { night: true } : {}),
+          ...(airMissiles({ toe: id, strength: 1 } as Unit, ctx).length > 0 ? { missiles: true } : {}),
+          ...(hasAntiRadiation({ toe: id }, ctx) ? { antiRadiation: true } : {}),
+          ...(t.air!.jammer ? { jammer: true } : {}),
+          ...(t.air!.tanker ? { tanker: true } : {}),
           ...(t.air!.loadouts
             ? {
                 loadout: t.air!.loadout ?? t.air!.loadouts[0]!.id,
@@ -829,7 +839,8 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
     // 任務プリセット(docs/air-missions.md)
     ...(ctx.rules.airGroups?.missions
       ? {
-          airMissions: Object.entries(ctx.rules.airGroups.missions).map(([id, m]) => ({
+          // シナリオの年に使えない任務(fromYear)は出さない
+          airMissions: Object.entries(ctx.rules.airGroups.missions).filter(([, m]) => missionAvailable(m, ctx)).map(([id, m]) => ({
             id,
             name: m.name,
             kind: m.kind,
@@ -842,6 +853,7 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
             ...(m.escort ? { escort: true } : {}),
             ...(m.pursue ? { pursue: m.pursue } : {}),
             ...(m.asw ? { asw: true } : {}),
+            ...Object.fromEntries((["skip", "missile", "armedRecon", "night", "flares", "sead", "jam", "tanker"] as const).filter((k) => m[k]).map((k) => [k, true])),
             ...(m.notes ? { notes: m.notes } : {}),
           })),
           searchMaxLines: ctx.rules.airGroups.searchMaxLines,

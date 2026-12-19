@@ -476,6 +476,30 @@
       "y": 150000
     },
     {
+      "id": "us-cvw-ecm",
+      "side": "us",
+      "toe": "us80-ea6b-4",
+      "facing": 0,
+      "name": "EA-6B 電子戦飛行隊",
+      "air": {
+        "baseId": "us-cv-cvn"
+      },
+      "x": 140000,
+      "y": 150000
+    },
+    {
+      "id": "us-cvw-tkr",
+      "side": "us",
+      "toe": "us80-ka6d-4",
+      "facing": 0,
+      "name": "KA-6D 給油機",
+      "air": {
+        "baseId": "us-cv-cvn"
+      },
+      "x": 140000,
+      "y": 150000
+    },
+    {
       "id": "us-vp",
       "side": "us",
       "toe": "us80-p3c-2",
@@ -613,6 +637,20 @@
       }
     },
     {
+      "id": "su-mrap-ecm",
+      "side": "su",
+      "toe": "su80-tu16p-2",
+      "facing": 0,
+      "name": "電子妨害機(Tu-16P)",
+      "air": {
+        "airfield": {
+          "name": "クリミアの飛行場",
+          "bearingDeg": 5,
+          "distanceM": 1100000
+        }
+      }
+    },
+    {
       "id": "su-odrap",
       "side": "su",
       "toe": "su80-tu95rts-2",
@@ -651,7 +689,9 @@
         "us-cvw-va1",
         "us-cvw-va2",
         "us-cvw-va3",
-        "us-cvw-aew"
+        "us-cvw-aew",
+        "us-cvw-ecm",
+        "us-cvw-tkr"
       ]
     },
     "us-scr": {
@@ -724,6 +764,7 @@
         "su-mrap-1",
         "su-mrap-2",
         "su-mrap-3",
+        "su-mrap-ecm",
         "su-odrap"
       ]
     }

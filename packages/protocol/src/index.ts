@@ -109,10 +109,11 @@ export interface ScenarioInfo {
     /** 航空隊の編制表(ID → 役割・行動半径 m・機数・巡航の速さ m/分) */
     /** loadout・loadouts:兵装を選べる航空隊の今の兵装と、選べる兵装(積み替えの時間(分)・その兵装の編制表の ID) */
     /** ordnance:積んでいる爆弾・魚雷の種類(loadouts の kind も) */
-    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[] }>;
+    /** night:夜に飛べる・missiles:対艦誘導弾を積む・antiRadiation:対電波放射源の誘導弾を積む・jammer:電子妨害の機・tanker:給油機(AIR3) */
+    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[]; night?: boolean; missiles?: boolean; antiRadiation?: boolean; jammer?: boolean; tanker?: boolean }>;
     turnaroundMinutes: number;
     /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
-    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
+    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
     searchMaxLines?: number;
     altitudes?: boolean;
     torpedoNeedsLow?: boolean;

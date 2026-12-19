@@ -554,6 +554,30 @@
       "y": 245000
     },
     {
+      "id": "nato-f4g",
+      "side": "nato",
+      "toe": "cwa-us-f4g-8",
+      "facing": 90,
+      "name": "F-4G ワイルド・ウィーゼル飛行隊",
+      "air": {
+        "baseId": "nato-ab2"
+      },
+      "x": 60000,
+      "y": 100000
+    },
+    {
+      "id": "nato-kc135",
+      "side": "nato",
+      "toe": "cwa-us-kc135-2",
+      "facing": 90,
+      "name": "KC-135A 給油機",
+      "air": {
+        "baseId": "nato-ab1"
+      },
+      "x": 40000,
+      "y": 180000
+    },
+    {
       "id": "wp-ab1",
       "side": "wp",
       "toe": "cwa-su-airbase",
@@ -840,6 +864,18 @@
       },
       "x": 440000,
       "y": 170000
+    },
+    {
+      "id": "wp-yak28pp",
+      "side": "wp",
+      "toe": "cwa-su-yak28pp-4",
+      "facing": 270,
+      "name": "Yak-28PP 電子妨害飛行隊",
+      "air": {
+        "baseId": "wp-ab4"
+      },
+      "x": 460000,
+      "y": 120000
     }
   ],
   "depots": [],
@@ -872,6 +908,8 @@
         "nato-f4d-2",
         "nato-f4d-3",
         "nato-rf4c",
+        "nato-f4g",
+        "nato-kc135",
         "nato-ab2",
         "nato-ab3",
         "nato-hawk1",
@@ -918,6 +956,7 @@
         "wp-mig27-1",
         "wp-su24-1",
         "wp-mig21r",
+        "wp-yak28pp",
         "wp-ab1",
         "wp-ab2",
         "wp-ab3",
