@@ -403,7 +403,7 @@
     },
     "commandPoints": {
       "cn": 1,
-      "un": 2
+      "un": 1
     },
     "weather": {
       "initial": "clear",

@@ -83,9 +83,10 @@ describe("支給量の物差し(出し切ったときの回数)", () => {
     expect(all - art).toBeGreaterThan(10 / 12);
   });
 
-  it("1ターンの支給は半分(四捨五入、最低1)", () => {
+  it("1ターンの支給は3分の1(四捨五入、最低1)", () => {
     expect(supportIncome(0)).toBe(1);
-    expect(supportIncome(3)).toBe(2);
-    expect(supportIncome(9.58)).toBe(5);
+    expect(supportIncome(3)).toBe(1);
+    expect(supportIncome(6)).toBe(2);
+    expect(supportIncome(9.58)).toBe(3);
   });
 });

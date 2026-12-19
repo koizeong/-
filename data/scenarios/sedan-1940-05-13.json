@@ -720,8 +720,8 @@
       }
     },
     "commandPoints": {
-      "de": 5,
-      "fr": 3
+      "de": 3,
+      "fr": 2
     },
     "weather": {
       "initial": "clear",

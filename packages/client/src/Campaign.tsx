@@ -43,6 +43,28 @@ const AIR_NAMES: Record<AirMission, string> = {
   superiority: "制空",
 };
 const SEA_COLOR = "#3f6f9f";
+/** 地形の傾向の短い名前(戦役地図の地域の下の1行) */
+const BIOME_SHORT: Record<string, string> = { "western-farmland": "平野", "ardennes-winter": "雪の森", steppe: "草原", jungle: "密林", desert: "砂漠", mountains: "山岳" };
+const FEATURE_NAMES: Record<string, string> = { river: "川", ridge: "尾根", heights: "高地", city: "市街", pass: "峠", forest: "森" };
+const WORKS_NAMES: Record<string, string> = { trench: "塹壕線", cave: "坑道陣地" };
+/** 地域の戦闘正面幅と地形(戦役地図の1行と、詳しい説明) */
+function regionTerrainText(
+  r: Pick<Detail["regions"][string], "terrain" | "fortified">,
+  info: CampaignView["regions"][string] | undefined,
+  sideName: (s: string) => string,
+): { short: string; long: string } | null {
+  if (!info) return null;
+  const feats = [...new Set((r.terrain ?? []).map((f) => (f.kind === "river" && f.big ? "大河" : FEATURE_NAMES[f.kind] ?? f.kind)))];
+  const works = r.fortified ? WORKS_NAMES[r.fortified.works] ?? r.fortified.works : undefined;
+  const short = [`正面${info.frontage}`, [BIOME_SHORT[info.biome] ?? info.biomeName, ...feats, ...(works ? [works] : [])].join("・")].join(" ");
+  const named = (r.terrain ?? []).map((f) => `${f.kind === "river" && f.big ? "大河" : FEATURE_NAMES[f.kind] ?? f.kind}${f.name ? `(${f.name})` : ""}`);
+  const long = [
+    `戦闘正面幅 ${info.frontage}(1陣営が始めから展開できる部隊の数。残りは第2梯団)`,
+    `地形:${info.biomeName}${named.length ? `・${named.join("・")}` : ""}`,
+    ...(works ? [`築城:${works}${r.fortified!.side ? `(${sideName(r.fortified!.side)}が守るとき)` : ""}`] : []),
+  ].join("\n");
+  return { short, long };
+}
 const LEVEL_NAMES: Record<string, string> = { decisive: "決定的勝利", limited: "限定的勝利", draw: "引き分け" };
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -1050,7 +1072,8 @@ function OpMap({
         id,
         x: PAD + ((r.mapX ?? r.x) - x0) * k,
         y: h0 - PAD - ((r.mapY ?? r.y) - y0) * k,
-        label: shortRegionName(r.name).length + 3,
+        // 名前と、その下の正面幅と地形の1行(字が小さいので 11/15 の幅)の広いほう
+        label: Math.max(shortRegionName(r.name).length + 3, r.sea ? 0 : Math.ceil(((7 + 3 * ((r.terrain?.length ?? 0) + (r.fortified ? 1 : 0))) * 11) / 15)),
       })),
       W,
       PAD,
@@ -1073,6 +1096,8 @@ function OpMap({
   }
   const battles = new Set(view.plan?.battles.map((b) => b.region) ?? []);
   const supplyOf = (r: string) => detail.regions[r]?.supply;
+  const sideName = (s: string) => detail.sides.find((x) => x.id === s)?.name ?? s;
+  const terrainOf = (r: string) => regionTerrainText(detail.regions[r]!, view.regions?.[r], sideName);
   const at = selected ? view.formations.find((f) => f.id === selected)?.region : undefined;
   const sea = (r: string) => !!detail.regions[r]?.sea;
   const reachable = at ? new Set([at, ...detail.links.flatMap((l) => (l.a === at ? [l.b] : l.b === at ? [l.a] : [])).filter((r) => sea(r) === sea(at))]) : null;
@@ -1210,8 +1235,14 @@ function OpMap({
             <text x={p.x} y={p.y + 44} textAnchor="middle" fontSize={15} fill="#2b2418">
               {shortRegionName(r.name)}
               {points[id] ? ` ★${points[id]}` : ""}
-              <title>{r.name}</title>
+              <title>{terrainOf(id) ? `${r.name}\n${terrainOf(id)!.long}` : r.name}</title>
             </text>
+            {terrainOf(id) && (
+              <text x={p.x} y={p.y + 58} textAnchor="middle" fontSize={11} fill="#5a4e38" data-testid={`campaign-terrain-${id}`}>
+                {terrainOf(id)!.short}
+                <title>{terrainOf(id)!.long}</title>
+              </text>
+            )}
           </g>
         );
       })}
@@ -1254,7 +1285,7 @@ function OpMap({
         return here.map((w, k) => {
           const i = sideIndex(w.side);
           const x = p.x - 60 + (k % 2) * 62;
-          const y = p.y + 50 + Math.floor(k / 2) * 18;
+          const y = p.y + 64 + Math.floor(k / 2) * 18;
           return (
             <g key={w.id} data-testid={`campaign-wing-${w.id}`}>
               <rect x={x} y={y} width={58} height={16} rx={8} fill="#eef3f8" stroke={SIDE_COLORS[i]} strokeWidth={w.side === mine ? 2 : 1} />

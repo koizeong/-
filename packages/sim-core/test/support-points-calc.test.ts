@@ -1,6 +1,6 @@
 /**
  * 支援ポイントの支給量の計算(重いので普段は飛ばす)。史実の作戦の陣営ごとに、昼の1ターンに支援を出し切ったときの回数
- * (supportActionsPerTurn)と、その半分の支給を出す。tools/scenarios/support_points.py の表はこれで作る。
+ * (supportActionsPerTurn)と、その3分の1の支給を出す。tools/scenarios/support_points.py の表はこれで作る。
  *
  *   SUPPORT_CALC=1 npx vitest run packages/sim-core/test/support-points-calc.test.ts
  */

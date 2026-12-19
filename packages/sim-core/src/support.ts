@@ -104,7 +104,7 @@ export function supportActionsPerTurn(side: string, src: SupportSource, ctx: Pic
   return art + perDay / dayTurns;
 }
 
-/** 1ターンの支給(出し切ったときの回数の半分、四捨五入、最低1。ユーザー判断 2026-12) */
+/** 1ターンの支給(出し切ったときの回数の3分の1、四捨五入、最低1。ユーザー判断 2026-12 で半分から絞った) */
 export function supportIncome(actionsPerTurn: number): number {
-  return Math.max(1, Math.round(actionsPerTurn * 0.5));
+  return Math.max(1, Math.round(actionsPerTurn / 3));
 }

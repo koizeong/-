@@ -349,8 +349,8 @@
       }
     },
     "commandPoints": {
-      "ax": 2,
-      "br": 2
+      "ax": 1,
+      "br": 1
     },
     "weather": {
       "initial": "fog",

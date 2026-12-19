@@ -348,8 +348,8 @@
       }
     },
     "commandPoints": {
-      "ca": 3,
-      "de": 2
+      "ca": 2,
+      "de": 1
     },
     "weather": {
       "initial": "snow",

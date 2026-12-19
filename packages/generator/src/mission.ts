@@ -942,7 +942,7 @@ export function generateScenario(spec: ScenarioSpec, data: GeneratorData, biomes
   };
 
   // 支援ポイント(ユーザー判断 2026-12。sim-core の support.ts):1ターンの分は、昼の1ターンに支援(砲兵の部隊・飛行隊の要請・前の空)を
-  // 出し切ったときの回数の半分(四捨五入、最低1)。史実の作戦と同じ決め方(tools/scenarios/support_points.py)。
+  // 出し切ったときの回数の3分の1(四捨五入、最低1)。史実の作戦と同じ決め方(tools/scenarios/support_points.py)。
   // 第一次大戦(ルールパック ww1)は序盤に多め:攻める側(攻撃と防御・突破)は砲兵の部隊の数 × 2、ほかは × 1 を始めの持ち点に
   const supportPacks = mergePacks(packs, addPacks(era.weapons), addPacks(era.toe));
   const supportCtx = {

@@ -21,7 +21,7 @@ import {
   type CampaignOrder,
   type CampaignState,
   type StagePlan,
-  type StageReport, campaignRulesId, stageFlyable, stageSeason, stageWeather,
+  type StageReport, campaignRulesId, regionBiome, regionFrontage, stageFlyable, stageSeason, stageWeather,
   battleLineup,
   type Echelon } from "./campaign.js";
 import type { CampaignDef } from "./schema.js";
@@ -286,6 +286,8 @@ export interface CampaignView {
   weather?: { name: string; flyable: boolean };
   /** 今の季節の名前(季節の予定のある戦役だけ) */
   season?: string;
+  /** 陸の地域ごとの、今の段階の戦闘正面幅と地形の傾向(季節の置き換えの後。戦役地図に出す。ユーザー判断 2026-12) */
+  regions: Record<string, { frontage: number; biome: string; biomeName: string }>;
   formations: FormationView[];
   /** 陣営ごとの補給の届く地域 */
   supplied: Record<string, string[]>;
@@ -300,6 +302,17 @@ export interface CampaignView {
   airPending: boolean;
   /** 確定した命令での段階の割り出し(相手の動きと、起きる戦闘・無血の奪取) */
   plan: { positions: Record<string, string>; air: Record<string, CampaignAirOrder[]>; battles: BattleView[]; captures: StagePlan["captures"] } | null;
+}
+
+/** 陸の地域ごとの戦闘正面幅と地形の傾向(海域は除く) */
+function regionInfo(def: CampaignDef, env: CampaignEnv, stage: number): CampaignView["regions"] {
+  const out: CampaignView["regions"] = {};
+  for (const [id, r] of Object.entries(def.regions)) {
+    if (r.sea) continue;
+    const biome = regionBiome(def, id, stage);
+    out[id] = { frontage: regionFrontage(def, id, stage), biome, biomeName: env.biomes[biome]?.name ?? biome };
+  }
+  return out;
 }
 
 /** 画面に出す様子(今は作戦の層の霧はなく、相手の師団・旅団も見える) */
@@ -356,6 +369,7 @@ export function campaignView(def: CampaignDef, env: CampaignEnv, snap: CampaignS
     stages: def.calendar.stages,
     date: stageDate(def, Math.min(state.stage, def.calendar.stages)),
     ...(stageSeason(def, state.stage) ? { season: stageSeason(def, state.stage)!.name } : {}),
+    regions: regionInfo(def, env, Math.min(state.stage, def.calendar.stages)),
     ...(stageWeather(def, state.stage)
       ? { weather: { name: env.packs.rules[campaignRulesId(def, env)]?.weather.types[stageWeather(def, state.stage)!]?.name ?? stageWeather(def, state.stage)!, flyable: stageFlyable(def, state.stage, env) } }
       : {}),
