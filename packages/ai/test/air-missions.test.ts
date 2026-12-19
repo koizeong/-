@@ -17,11 +17,28 @@ describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => 
     expect(air["w-vf"]).toMatchObject({ kind: "cap", mission: "cap" });
     expect(air["w-vt"]).toMatchObject({ kind: "strike", mission: "torpedo" });
     expect(air["w-vb"]).toMatchObject({ kind: "strike", mission: "dive" });
+    // 同じ空母へ2隊を出すので、そろえて入る(協同攻撃。AIR2)
+    expect(air["w-vt"]).toMatchObject({ sync: true });
+    expect(air["w-vb"]).toMatchObject({ sync: true });
     // 使わない設定なら前のまま
     const off = decide(viewForSide(s, "w"), sc.ctx, { ...DEFAULT_AI, airMissions: false });
     expect(off.orders.filter((o) => o.air && "mission" in o.air && o.air.mission !== undefined)).toEqual([]);
     // AI の命令は弾かれない
     const r = resolveTurn(s, d.orders, sc.ctx, [], stop);
     expect(r.rejectedOrders.filter((x) => ["w-vf", "w-vt", "w-vb"].includes(x.unitId))).toEqual([]);
+  });
+
+  it("母艦で命令のない戦闘機は即時待機に置く(AIR2)", () => {
+    const sc = unwrap(buildScenario(loadScenarioJson("test-naval"), loadPacks()));
+    let s = sc.start(1);
+    // 空母の上空直衛はもう上がっているものとする(w-vf の残りが余る)
+    const stop = ["w-cvg", "w-crudiv", "e-cvg", "e-crudiv"].map((q) => ({ squadron: q, speed: "stop" as const }));
+    s = resolveTurn(s, [{ unitId: "w-vf", air: { kind: "cap", over: "w-cv", aircraft: 4 } }], sc.ctx, [], stop).state;
+    const d = decide(viewForSide(s, "w"), sc.ctx);
+    const vf = d.orders.find((o) => o.unitId === "w-vf")?.air;
+    expect(vf).toMatchObject({ kind: "alert", over: "w-cv" });
+    const r = resolveTurn(s, d.orders, sc.ctx, [], stop);
+    expect(r.rejectedOrders.filter((x) => x.unitId === "w-vf")).toEqual([]);
+    expect(r.state.units.find((u) => u.id === "w-vf")!.air!.alert).toBeDefined();
   });
 });

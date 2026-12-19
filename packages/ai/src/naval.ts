@@ -151,7 +151,31 @@ function formationOrder(u: Own, want: string, ctx: SimContext): string | undefin
 
 export function navalAirOrders(view: SideView, ctx: SimContext, missions = true): UnitOrder[] {
   const out = navalAirOrdersRaw(view, ctx);
-  return missions ? withMissions(out, view, ctx) : out;
+  return missions ? alertSpares(withMissions(out, view, ctx), view, ctx) : out;
+}
+
+/** 即時待機で守る半径(m。AIR2) */
+const ALERT_RADIUS_M = 60000;
+
+/**
+ * 母艦で待機していて、このターンに命令のない戦闘機の隊は、母艦の上の即時待機に置く(AIR2。敵の攻撃機が来たら半分ずつ上げる)。
+ * もう即時待機の隊・持ち場の任務の隊はそのまま
+ */
+function alertSpares(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOrder[] {
+  const ms = ctx.rules.airGroups?.missions;
+  const preset = ms ? Object.keys(ms).find((k) => ms[k]!.kind === "alert") : undefined;
+  if (!preset) return out;
+  const busy = new Set(out.map((o) => o.unitId));
+  const extra: UnitOrder[] = [];
+  for (const g of view.own) {
+    const a = g.air;
+    if (!a || a.status !== "ready" || a.alert || a.standing || busy.has(g.id) || g.strength <= 0) continue;
+    if (ctx.toes.toes[g.toe]?.air?.role !== "fighter" || a.baseId === undefined) continue;
+    const base = view.own.find((x) => x.id === a.baseId && x.strength > 0);
+    if (!base || !ctx.toes.toes[base.toe]?.carrier) continue;
+    extra.push({ unitId: g.id, air: { kind: "alert", over: base.id, radiusM: ALERT_RADIUS_M, mission: preset } });
+  }
+  return [...out, ...extra];
 }
 
 /**
@@ -166,6 +190,13 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     const m = ms[id];
     return !!m && m.kind === kind && (!m.roles || m.roles.includes(role)) && (!m.loadout || m.loadout === ord);
   };
+  // 協同攻撃:同じ目標へこのターンに2隊以上の攻撃機を出すなら、そろえて入る(雷爆同時。AIR2)
+  const strikesOn = new Map<string, number>();
+  for (const o of out) {
+    const g = view.own.find((x) => x.id === o.unitId);
+    if (o.air?.kind === "strike" && g && ctx.toes.toes[g.toe]?.air?.role === "strike") strikesOn.set(o.air.target, (strikesOn.get(o.air.target) ?? 0) + 1);
+  }
+  const escortId = Object.keys(ms).find((k) => ms[k]!.escort && fits(k, "strike", "fighter", undefined));
   return out.map((o) => {
     const g = view.own.find((x) => x.id === o.unitId);
     const a = o.air;
@@ -174,12 +205,10 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     const ord = groupOrdnance(g, ctx);
     let id: string | undefined;
     if (a.kind === "strike") {
+      // 戦闘機の攻撃は攻撃隊の護衛(AIR2)
+      if (role === "fighter" && escortId) return { ...o, air: { ...a, mission: escortId } };
       if (role !== "strike" || airMissiles(g as unknown as Unit, ctx).length > 0) return o;
-      const c = view.contacts.find((x) => x.contactId === a.target);
-      if (!c) return o;
-      id = c.branch === "naval" ? (ord === "torpedo" ? "torpedo" : "dive") : c.airbase ? "airfield" : "dive";
-      if (!fits(id, "strike", role, ord) && id === "airfield") id = "dive";
-      if (!fits(id, "strike", role, ord)) return o;
+      return withPreset(o, a, fits, role, ord, view, (strikesOn.get(a.target) ?? 0) >= 2);
     } else {
       // 早期警戒機・航空戦だけの作戦の直衛(施設の上)は今のまま
       const over = view.own.find((x) => x.id === a.over);
@@ -189,6 +218,24 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     }
     return { ...o, air: { ...a, mission: id } };
   });
+}
+
+/** 攻撃機の攻撃の任務:艦へは雷撃・急降下爆撃、敵の飛行場へは飛行場への攻撃、陸へは急降下爆撃。sync なら協同攻撃でそろえる */
+function withPreset(
+  o: UnitOrder,
+  a: Extract<NonNullable<UnitOrder["air"]>, { kind: "strike" }>,
+  fits: (id: string, kind: string, role: string, ord: "bomb" | "torpedo" | undefined) => boolean,
+  role: string,
+  ord: "bomb" | "torpedo" | undefined,
+  view: SideView,
+  sync: boolean,
+): UnitOrder {
+  const c = view.contacts.find((x) => x.contactId === a.target);
+  if (!c) return o;
+  let id = c.branch === "naval" ? (ord === "torpedo" ? "torpedo" : "dive") : c.airbase ? "airfield" : "dive";
+  if (!fits(id, "strike", role, ord) && id === "airfield") id = "dive";
+  if (!fits(id, "strike", role, ord)) return o;
+  return { ...o, air: { ...a, mission: id, ...(sync ? { sync: true } : {}) } };
 }
 
 function navalAirOrdersRaw(view: SideView, ctx: SimContext): UnitOrder[] {

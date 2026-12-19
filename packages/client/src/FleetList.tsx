@@ -234,7 +234,14 @@ export interface AirMissionDraft {
   /** 扇の索敵の開き(度)と線の数 */
   arcDeg?: number;
   lines?: number;
+  /** 進入の向き・協同攻撃・直衛に残す割合・追う距離(m)・即時待機の半径(m)(AIR2) */
+  approach?: "beam" | "direct" | undefined;
+  sync?: boolean | undefined;
+  capShare?: number | undefined;
+  pursuitM?: number | undefined;
+  alertRadiusM?: number | undefined;
 }
+export const ALERT_RADIUS_M = 60000;
 export const airMissionDraft = new Map<string, AirMissionDraft>();
 export const PATROL_RADIUS_M = 20000;
 export const SECTOR_ARC_DEG = 60;
@@ -267,8 +274,17 @@ export function airOrderAt(u: OwnUnitView, target: string | undefined, point: { 
   const m = info.fleet?.airMissions?.find((x) => x.id === d.mission);
   const extra = aircraft !== undefined ? { aircraft } : {};
   const with_ = (kind: string) => (m && m.kind === kind ? { mission: m.id, ...(d.altitude ? { altitude: d.altitude } : {}) } : {});
-  if (target !== undefined) return { kind: "strike" as const, target, ...extra, ...with_("strike") };
-  if (m?.kind === "patrol") return { kind: "patrol" as const, area: point, radiusM: d.radiusM ?? PATROL_RADIUS_M, ...extra, ...with_("patrol") };
+  if (target !== undefined)
+    return {
+      kind: "strike" as const,
+      target,
+      ...extra,
+      ...with_("strike"),
+      ...(d.approach ? { approach: d.approach } : {}),
+      ...(d.sync ? { sync: true } : {}),
+      ...(d.capShare ? { capShare: d.capShare } : {}),
+    };
+  if (m?.kind === "patrol") return { kind: "patrol" as const, area: point, radiusM: d.radiusM ?? PATROL_RADIUS_M, ...extra, ...with_("patrol"), ...(d.pursuitM ? { pursuitM: d.pursuitM } : {}) };
   if (m?.kind === "search") return { kind: "search" as const, point, sector: { arcDeg: d.arcDeg ?? SECTOR_ARC_DEG, ...(d.lines !== undefined ? { lines: d.lines } : {}) }, ...extra, ...with_("search") };
   return { kind: "search" as const, point, ...extra };
 }
@@ -504,6 +520,8 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
   const missions = missionsFor(u, info);
   const [md, setMd] = useState<AirMissionDraft>(airMissionDraft.get(u.id) ?? {});
   const capPreset = missions.find((m) => m.kind === "cap");
+  const alertPreset = missions.find((m) => m.kind === "alert");
+  const alertNow = mission?.kind === "alert" ? mission.over : !mission ? a.alert?.over : undefined;
   const chosen = missions.find((m) => m.id === md.mission);
   const nameOf = (id: string | undefined) => info.fleet?.airMissions?.find((m) => m.id === id)?.name;
   /** 任務・「詳しく」を変える。地図で行き先を決めた下書きの命令があれば、それも作り直す */
@@ -514,7 +532,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
     if (!m || m.kind === "return" || m.kind === "rearm" || m.kind === "alert") return;
     if (m.kind === "cap") {
       const cm = next.mission !== undefined ? missions.find((x) => x.id === next.mission && x.kind === "cap") : undefined;
-      game.setOrder(u.id, { air: { kind: "cap", over: m.over, ...(m.aircraft !== undefined ? { aircraft: m.aircraft } : {}), ...(cm ? { mission: cm.id } : {}), ...(cm && next.altitude ? { altitude: next.altitude } : {}) } });
+      game.setOrder(u.id, { air: { kind: "cap", over: m.over, ...(m.aircraft !== undefined ? { aircraft: m.aircraft } : {}), ...(cm ? { mission: cm.id } : {}), ...(cm && next.altitude ? { altitude: next.altitude } : {}), ...(next.pursuitM ? { pursuitM: next.pursuitM } : {}) } });
       return;
     }
     const at = m.kind === "patrol" ? m.area : m.kind === "search" ? m.point : view.contacts.find((c) => c.contactId === m.target)?.pos;
@@ -540,6 +558,24 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
               やめる
             </button>
           )}
+        </p>
+      )}
+      {a.alert && (
+        <p className="note" data-testid="air-alert-now">
+          {nameOf("alert") ?? "即時待機"}:{info.formations[a.alert.over]?.name ?? label(a.alert.over)}から {Math.round(a.alert.radiusM / 1000)}km の内に敵の攻撃機が来たら {a.alert.aircraft}機ずつ上げる
+          {planning && (
+            <button className="link" data-testid="air-alert-stop" onClick={() => game.setOrder(u.id, { air: { kind: "return" } })}>
+              やめる
+            </button>
+          )}
+        </p>
+      )}
+      {mission?.kind === "alert" && (
+        <p className="note" data-testid="air-alert-order">
+          命令:{nameOf(mission.mission) ?? "即時待機"}({info.formations[mission.over]?.name ?? label(mission.over)}から {Math.round(mission.radiusM / 1000)}km・{mission.aircraft ?? Math.max(1, Math.ceil(now / 2))}機ずつ上げる)
+          <button className="link" onClick={() => game.setOrder(u.id, { air: undefined })}>
+            取り消す
+          </button>
         </p>
       )}
       {a.queued && a.queued.kind !== "return" && a.queued.kind !== "rearm" && <p className="muted">積み替えが済んだら「{nameOf(a.queued.mission) ?? "出撃"}」に出ます</p>}
@@ -574,7 +610,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
             <div className="row air-missions" data-testid="air-missions" title="任務を選ぶと、兵装・高さ・交代はおまかせで決まります。選ばなければ前の命令(敵を押すと攻撃・海を押すと索敵)">
               任務:
               {missions
-                .filter((m) => m.kind !== "cap")
+                .filter((m) => m.kind !== "cap" && m.kind !== "alert")
                 .map((m) => (
                   <button key={m.id} className={md.mission === m.id ? "on" : ""} data-testid={`mission-${m.id}`} title={m.notes} onClick={() => updateDraft(md.mission === m.id ? { ...md, mission: undefined } : { ...md, mission: m.id })}>
                     {m.name}
@@ -627,6 +663,43 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
                   </label>
                 </>
               )}
+              {(!chosen || chosen.kind === "strike") && spec.role !== "scout" && (
+                <>
+                  <label className="row" title="雷撃は舷側から入ると当たりやすいが、回り込む分だけ着くのが遅れる">
+                    進入の向き
+                    <select value={md.approach ?? ""} data-testid="air-approach" style={{ maxWidth: "100%" }} onChange={(e) => updateDraft({ ...md, approach: (e.target.value || undefined) as AirMissionDraft["approach"] })}>
+                      <option value="">おまかせ{chosen?.approach === "beam" ? "(舷側へ回り込む)" : ""}</option>
+                      <option value="beam">舷側へ回り込む</option>
+                      <option value="direct">まっすぐ入る</option>
+                    </select>
+                  </label>
+                  <label className="row" title="同じ目標へ「協同攻撃」で出した隊がそろうまで、先に着いた隊が待つ">
+                    <input type="checkbox" checked={!!md.sync || !!chosen?.sync} disabled={!!chosen?.sync} data-testid="air-sync" onChange={(e) => updateDraft({ ...md, sync: e.target.checked || undefined })} />
+                    協同攻撃(そろえて入る)
+                  </label>
+                </>
+              )}
+              {spec.role === "fighter" && (!chosen || chosen.kind === "strike") && (
+                <label className="row" title="攻撃・護衛に出るとき、この割合の機を母艦・飛行場の上空直衛に残す">
+                  直衛に残す
+                  <input type="range" min={0} max={50} step={5} value={Math.round((md.capShare ?? 0) * 100)} data-testid="air-cap-share" onChange={(e) => updateDraft({ ...md, capShare: Number(e.target.value) / 100 || undefined })} />
+                  <b>{Math.round((md.capShare ?? 0) * 100)}%</b>
+                </label>
+              )}
+              {spec.role === "fighter" && (
+                <label className="row" title="上空直衛・区域の哨戒で、守るもの(区域の真ん中)からどこまで敵を追うか">
+                  追う距離
+                  <input type="range" min={0} max={100} step={5} value={Math.round((md.pursuitM ?? 0) / 1000)} data-testid="air-pursuit" onChange={(e) => updateDraft({ ...md, pursuitM: Number(e.target.value) * 1000 || undefined })} />
+                  <b>{md.pursuitM ? `${Math.round(md.pursuitM / 1000)}km` : "おまかせ"}</b>
+                </label>
+              )}
+              {spec.role === "fighter" && alertPreset && (
+                <label className="row" title="即時待機で、守るものからどこまで来た敵に上がるか">
+                  即時待機の半径
+                  <input type="range" min={20} max={150} step={10} value={Math.round((md.alertRadiusM ?? ALERT_RADIUS_M) / 1000)} data-testid="air-alert-radius" onChange={(e) => updateDraft({ ...md, alertRadiusM: Number(e.target.value) * 1000 })} />
+                  <b>{Math.round((md.alertRadiusM ?? ALERT_RADIUS_M) / 1000)}km</b>
+                </label>
+              )}
             </details>
           )}
           <p className="muted">{spec.role === "scout" ? "海を押すと、そこを索敵します。" : "敵の印を押すと攻撃、海を押すと索敵。"}行き先は地図に線で出ます。</p>
@@ -634,7 +707,22 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
             <div className="row" title={capPreset?.rotate !== undefined ? "全機を出すと、決まった割合ずつ交代で上がり続けます(機数を決めると、その機数だけ1回)" : undefined}>
               上空直衛{capPreset?.rotate !== undefined ? "(交代で)" : ""}:
               {capChoices.map((id) => (
-                <button key={id} className={capNow === id ? "on" : ""} data-testid={`cap-${id}`} onClick={() => game.setOrder(u.id, { air: withSend({ kind: "cap", over: id, ...(capPreset ? { mission: capPreset.id } : {}), ...(capPreset && md.altitude ? { altitude: md.altitude } : {}) }) as never })}>
+                <button key={id} className={capNow === id ? "on" : ""} data-testid={`cap-${id}`} onClick={() => game.setOrder(u.id, { air: withSend({ kind: "cap", over: id, ...(capPreset ? { mission: capPreset.id } : {}), ...(capPreset && md.altitude ? { altitude: md.altitude } : {}), ...(md.pursuitM ? { pursuitM: md.pursuitM } : {}) }) as never })}>
+                  {info.formations[id]?.name ?? label(id)}
+                </button>
+              ))}
+            </div>
+          )}
+          {spec.role === "fighter" && alertPreset && capChoices.length > 0 && (
+            <div className="row" data-testid="air-alert" title={alertPreset.notes}>
+              {alertPreset.name}:
+              {capChoices.map((id) => (
+                <button
+                  key={id}
+                  className={alertNow === id ? "on" : ""}
+                  data-testid={`alert-${id}`}
+                  onClick={() => game.setOrder(u.id, { air: withSend({ kind: "alert", over: id, radiusM: md.alertRadiusM ?? ALERT_RADIUS_M, mission: alertPreset.id }) as never })}
+                >
                   {info.formations[id]?.name ?? label(id)}
                 </button>
               ))}
