@@ -151,7 +151,47 @@ function formationOrder(u: Own, want: string, ctx: SimContext): string | undefin
 
 export function navalAirOrders(view: SideView, ctx: SimContext, missions = true): UnitOrder[] {
   const out = navalAirOrdersRaw(view, ctx);
-  return missions ? supportAirOrders(alertSpares(withMissions(out, view, ctx), view, ctx), view, ctx) : out;
+  return missions ? threatCap(supportAirOrders(alertSpares(withMissions(out, view, ctx), view, ctx), view, ctx), view, ctx) : out;
+}
+
+/** 敵機の脅威とみなす距離(m。母艦から。AIR4) */
+const THREAT_M = 400000;
+/** 見失った敵機を脅威と数え続ける時間(秒) */
+const THREAT_RECENT_S = 1800;
+
+/**
+ * 敵機の脅威(AIR4):母艦・陸の飛行場から THREAT_M の内に、少し前までに敵の航空隊が見えたか。
+ * 脅威のある間は上空直衛を交代(3分の1ずつ)で出さず、戦闘機をまとめて上げる
+ * (誘導弾の爆撃機は即時待機の半径の外から撃つので、交代の薄い直衛では止めきれなかった。docs/air-missions.md の14)。
+ * 対艦誘導弾のある時代だけ
+ */
+export function airThreat(view: SideView, ctx: SimContext): boolean {
+  const homes = view.own.filter((x) => x.strength > 0 && (ctx.toes.toes[x.toe]?.carrier || ctx.toes.toes[x.toe]?.airbase));
+  // 対艦誘導弾のある時代(ルールパックの naval.missiles)だけ。それより前は敵の攻撃隊が近くまで来るので、
+  // 即時待機の戦闘機が間に合い、交代の薄い直衛のままのほうが史実に近い(ミッドウェーで確かめた)
+  if (homes.length === 0 || !ctx.rules.naval?.missiles) return false;
+  return view.contacts.some(
+    (c) =>
+      c.branch === "air_group" &&
+      !c.destroyed &&
+      (c.currentLevel > 0 || view.time - c.lastSeenTime <= THREAT_RECENT_S) &&
+      homes.some((h) => distance(h.pos, c.pos) <= THREAT_M),
+  );
+}
+
+/** 脅威のある間は、交代で直衛を出している戦闘機の隊の残りも上げる(AIR4) */
+function threatCap(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOrder[] {
+  if (!airThreat(view, ctx)) return out;
+  const extra: UnitOrder[] = [];
+  for (const g of view.own) {
+    const st = g.air?.standing;
+    if (!st || st.order.kind !== "cap" || g.air!.status !== "ready" || g.strength <= 0) continue;
+    if (ctx.toes.toes[g.toe]?.air?.role !== "fighter") continue;
+    extra.push({ unitId: g.id, air: { kind: "cap", over: st.order.over } });
+  }
+  if (extra.length === 0) return out;
+  const ids = new Set(extra.map((o) => o.unitId));
+  return [...out.filter((o) => !ids.has(o.unitId)), ...extra];
 }
 
 /** 支援の機(電子妨害・給油機・SEAD の隊。AIR3):ふつうの攻撃・索敵・直衛には使わない */
@@ -267,6 +307,8 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     if (o.air?.kind === "strike" && g && ctx.toes.toes[g.toe]?.air?.role === "strike") strikesOn.set(o.air.target, (strikesOn.get(o.air.target) ?? 0) + 1);
   }
   const escortId = Object.keys(ms).find((k) => ms[k]!.escort && fits(k, "strike", "fighter", undefined));
+  // 敵機の脅威のある間は、上空直衛を交代で出さない(AIR4)
+  const threat = airThreat(view, ctx);
   return out.map((o) => {
     const g = view.own.find((x) => x.id === o.unitId);
     const a = o.air;
@@ -287,7 +329,7 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     } else {
       // 早期警戒機・航空戦だけの作戦の直衛(施設の上)は今のまま
       const over = view.own.find((x) => x.id === a.over);
-      if (role !== "fighter" || a.aircraft !== undefined || !over || !ctx.toes.toes[over.toe]?.carrier) return o;
+      if (role !== "fighter" || a.aircraft !== undefined || !over || !ctx.toes.toes[over.toe]?.carrier || threat) return o;
       id = Object.keys(ms).find((k) => fits(k, "cap", role, ord));
       if (!id) return o;
     }

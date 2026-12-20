@@ -1,6 +1,6 @@
 import { buildScenario, resolveTurn, viewForSide } from "@brigade/sim-core";
 import { describe, expect, it } from "vitest";
-import { decide, DEFAULT_AI } from "../src/index.js";
+import { airThreat, decide, DEFAULT_AI } from "../src/index.js";
 import { loadPacks, loadScenarioJson, unwrap } from "../../sim-core/test/helpers.js";
 
 describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => {
@@ -62,5 +62,28 @@ describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => 
     // 使わない設定なら支援の機は動かさない
     const off = decide(viewForSide(s, "nato"), sc.ctx, { ...DEFAULT_AI, airMissions: false });
     expect(off.orders.filter((o) => ["nato-kc135", "nato-f4g"].includes(o.unitId))).toEqual([]);
+  });
+
+  it("誘導弾の時代は、敵機が見えている間は空母の直衛を交代で出さずまとめて上げる。それより前の時代は交代のまま(AIR4)", () => {
+    const sc = unwrap(buildScenario(loadScenarioJson("east-med-1980-08-05"), loadPacks()));
+    const s = sc.start(1);
+    const v = viewForSide(s, "us");
+    // 敵機をまだ見ていなければ交代
+    expect(airThreat(v, sc.ctx)).toBe(false);
+    const cv = v.own.find((u) => u.id === "us-cv-cvn")!;
+    const seen = {
+      ...v,
+      contacts: [...v.contacts, { ...v.contacts[0]!, contactId: "us:x", branch: "air_group", destroyed: false, currentLevel: 2, lastSeenTime: v.time, pos: { x: cv.pos.x + 150000, y: cv.pos.y } }],
+    } as typeof v;
+    expect(airThreat(seen, sc.ctx)).toBe(true);
+    const capOf = (view: typeof v) => decide(view, sc.ctx).orders.find((o) => o.air?.kind === "cap" && (o.air as { over: string }).over === "us-cv-cvn")?.air;
+    expect(capOf(v)).toMatchObject({ mission: "cap" });
+    expect(capOf(seen)).not.toHaveProperty("mission");
+    // 第二次大戦(対艦誘導弾のないルールパック)は敵機が見えても交代のまま
+    const ww2 = unwrap(buildScenario(loadScenarioJson("test-naval"), loadPacks()));
+    const w = viewForSide(ww2.start(1), "w");
+    const wcv = w.own.find((u) => u.id === "w-cv")!;
+    const wseen = { ...w, contacts: [...w.contacts, { ...w.contacts[0]!, contactId: "w:x", branch: "air_group", destroyed: false, currentLevel: 2, lastSeenTime: w.time, pos: { x: wcv.pos.x + 50000, y: wcv.pos.y } }] } as typeof w;
+    expect(airThreat(wseen, ww2.ctx)).toBe(false);
   });
 });
