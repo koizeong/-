@@ -35,7 +35,8 @@ describe("海戦の AI の判断", () => {
     const air = (id: string) => orders.find((o) => o.unitId === id)?.air;
     expect(air("jp-akagi-vt")).toBeUndefined();
     expect(air("jp-kaga-vt")).toBeUndefined();
-    expect(air("jp-hiryu-vt")?.kind).toBe("strike");
+    // 飛龍の艦攻(陸用爆弾)は同じ母艦の艦爆と攻撃隊を組んで島へ(PKG3)
+    expect(["strike", "package"]).toContain(air("jp-hiryu-vt")?.kind);
     const scouts = orders.filter((o) => o.unitId.startsWith("jp-scout") && o.air?.kind === "search");
     expect(scouts.length).toBe(7);
     // 索敵線は互いに離れた向きへ(扇の広さ 160 度)

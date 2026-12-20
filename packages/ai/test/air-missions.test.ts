@@ -12,7 +12,8 @@ describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => 
     for (const u of s.units) if (u.side === "e" && u.air) u.pos = { x: u.pos.x - 122000, y: u.pos.y };
     const stop = ["w-cvg", "w-crudiv", "e-cvg", "e-crudiv"].map((q) => ({ squadron: q, speed: "stop" as const }));
     s = resolveTurn(s, [], sc.ctx, [], stop).state;
-    const d = decide(viewForSide(s, "w"), sc.ctx);
+    // 攻撃隊にまとめない形(PKG3 の前)で、隊ごとの任務を確かめる
+    const d = decide(viewForSide(s, "w"), sc.ctx, { ...DEFAULT_AI, airPackages: false });
     const air = Object.fromEntries(d.orders.filter((o) => o.air).map((o) => [o.unitId, o.air!]));
     expect(air["w-vf"]).toMatchObject({ kind: "cap", mission: "cap" });
     expect(air["w-vt"]).toMatchObject({ kind: "strike", mission: "torpedo" });
@@ -21,7 +22,7 @@ describe("AI の航空隊の任務プリセット(docs/air-missions.md)", () => 
     expect(air["w-vt"]).toMatchObject({ sync: true });
     expect(air["w-vb"]).toMatchObject({ sync: true });
     // 使わない設定なら前のまま
-    const off = decide(viewForSide(s, "w"), sc.ctx, { ...DEFAULT_AI, airMissions: false });
+    const off = decide(viewForSide(s, "w"), sc.ctx, { ...DEFAULT_AI, airMissions: false, airPackages: false });
     expect(off.orders.filter((o) => o.air && "mission" in o.air && o.air.mission !== undefined)).toEqual([]);
     // AI の命令は弾かれない
     const r = resolveTurn(s, d.orders, sc.ctx, [], stop);

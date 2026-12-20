@@ -1,4 +1,5 @@
 import { aircraftOf, airMissiles, deckClosed, flagshipOf, hasAntiRadiation, loadoutToeId, missionAvailable, type Unit } from "@brigade/sim-core";
+import { asPackages } from "./package.js";
 import { bearing, distance, terrainSpeed, type SideView, type SimContext, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 
 /**
@@ -149,9 +150,11 @@ function formationOrder(u: Own, want: string, ctx: SimContext): string | undefin
   return now === want ? undefined : want;
 }
 
-export function navalAirOrders(view: SideView, ctx: SimContext, missions = true): UnitOrder[] {
+export function navalAirOrders(view: SideView, ctx: SimContext, missions = true, packages = true): UnitOrder[] {
   const out = navalAirOrdersRaw(view, ctx);
-  return missions ? threatCap(supportAirOrders(alertSpares(withMissions(out, view, ctx), view, ctx), view, ctx), view, ctx) : out;
+  const done = missions ? threatCap(supportAirOrders(alertSpares(withMissions(out, view, ctx), view, ctx), view, ctx), view, ctx) : out;
+  // 同じ目標へ出す攻撃機・戦闘機は攻撃隊にまとめる(PKG3)
+  return packages ? asPackages(done, view, ctx) : done;
 }
 
 /** 敵機の脅威とみなす距離(m。母艦から。AIR4) */

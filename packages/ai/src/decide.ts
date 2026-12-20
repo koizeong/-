@@ -66,6 +66,8 @@ export interface AiConfig {
   spacing?: boolean;
   /** 盤上の航空隊に任務プリセット(雷撃・急降下爆撃・上空直衛の交代など。docs/air-missions.md)を使う。省略は使う */
   airMissions?: boolean;
+  /** 同じ目標へ出す盤上の航空隊を攻撃隊にまとめる(package.ts。docs/air-missions.md の15)。省略は使う */
+  airPackages?: boolean;
   /** 海戦の任務部隊の配備を使う(sea.ts の taskForceOrders)。省略は使う */
   taskForces?: boolean;
   /** 司令部コマンド(砲撃・空襲・斥候など)のうち実際に出す割合(0〜1)。省略は全部。易しい AI は支援を使いきれない */
@@ -274,7 +276,7 @@ function decideAll(fullView: SideView, baseCtx: SimContext, baseConfig: AiConfig
   const lean = commanderAiCaution(fullView.side, ctx);
   const config: AiConfig = lean === 0 ? baseConfig : { ...baseConfig, caution: Math.max(0, Math.min(1, baseConfig.caution + lean)) };
   // 艦艇の戦隊と航空隊は海戦の AI で決め、陸の判断には渡さない
-  const sea = navalAirOrders(fullView, ctx, config.airMissions !== false);
+  const sea = navalAirOrders(fullView, ctx, config.airMissions !== false, config.airPackages !== false);
   // 艦は戦隊の命令(戦隊の命令の決まりがあるとき。sea.ts)
   // 海戦の撤退:負けが込めば、戦隊を自陣営の後ろの端(脱出路)へ下げて撤退させる
   const seaEscape = ctx.rules.naval?.motion ? navalEscapePlan(fullView, ctx) : null;
