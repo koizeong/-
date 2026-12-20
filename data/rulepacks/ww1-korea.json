@@ -1589,6 +1589,17 @@
     "approach": {"offsetM": 8000, "reachedM": 2000, "beamTorpedoMultiplier": 1.25},
     "approachNotes": "2026-12(ユーザー判断。AIR2)。雷撃の隊は目標の 8km 横へ回り込んでから入り、魚雷の命中が1.25倍(舷側は的が長く、艦首から入ると艦が艦首を向けてかわしやすい)。数値は仮置き TODO(要裏取り):出典候補は米海軍の雷撃の戦訓(ComAirPac の Torpedo Attack Doctrine)、日本の雷撃の挟撃(Lundstrom『The First Team』の南太平洋海戦)",
     "syncMaxWaitMinutes": 20,
+    "package": {
+      "joinRadiusM": 30000,
+      "formUpMaxMinutes": 20,
+      "rallyRadiusM": 3000,
+      "splitM": 15000,
+      "sweepLeadM": 20000,
+      "maxWaypoints": 10,
+      "retargetRadiusM": 30000,
+      "abortBelow": 0.5,
+      "notes": "攻撃隊(PKG1。ユーザー判断 2026-12)。集合の待ち20分・分かれる点15km・前方掃討は20km前まで・基地の間30kmまでの隊を1つの攻撃隊に。すべて仮置き。日本の機動部隊は空母数隻の隊を艦隊の上で集めて1つの攻撃隊にした(docs/air-missions.md の15)"
+    },
     "asw": {"detectM": 8000, "chancePerMin": {"surface": 0.3, "periscope": 0.05}, "contactMinutes": 20, "kill": 0.1, "damage": 0.3, "damageStrength": 0.15, "periscopeMultiplier": 0.5},
     "aswNotes": "2026-12(ユーザー判断。AIR2)。航空機の対潜哨戒。浮上中は目で 8km、潜望鏡は見つけにくい。1回の攻撃で撃沈1割・損傷3割は仮置き TODO(要裏取り):出典候補は OEG Report 51『Antisubmarine Warfare in World War II』の航空機の攻撃の成果、Morison 1巻・10巻",
     "skip": {"hitMultiplier": 2, "beltPenetrationMm": 25},

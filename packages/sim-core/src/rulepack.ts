@@ -2013,6 +2013,27 @@ export const AirGroupRulesSchema = z.object({
   /** 協同攻撃の待ちの上限(分。AIR2):先に着いた協同の隊は、遅い隊を待って旋回する */
   syncMaxWaitMinutes: z.number().min(0).default(20),
   /**
+   * 攻撃隊(PKG1。docs/air-missions.md の15):攻撃機・戦闘機の隊を1つの攻撃隊に編入し、母艦の上で集まってから
+   * いちばん遅い隊の速さで1つの編隊として経路をたどり、目標の手前 splitM で分かれて攻める。
+   * joinRadiusM=1つの攻撃隊にできる隊の基地の間の距離 / formUpMaxMinutes=甲板で発艦を待つ隊のほか(積み替え中など)を待つ上限(過ぎたら集まった隊だけで出る) /
+   * rallyRadiusM=集合の点に着いたとみる距離 / sweepLeadM=前方掃討の戦闘機が編隊より前に出てよい距離 / maxWaypoints=経由点の数の上限
+   */
+  package: z
+    .object({
+      joinRadiusM: z.number().positive(),
+      formUpMaxMinutes: z.number().min(0),
+      rallyRadiusM: z.number().positive(),
+      splitM: z.number().positive(),
+      sweepLeadM: z.number().positive(),
+      maxWaypoints: z.number().int().min(0),
+      /** 目標の選び方「近くの艦」「いちばん大きな艦」で探す、分かれる点からの距離 */
+      retargetRadiusM: z.number().positive(),
+      /** 引き返す条件「半数を失ったら」の割合(始めの機数に対する残り) */
+      abortBelow: z.number().min(0).max(1),
+      notes: z.string().optional(),
+    })
+    .optional(),
+  /**
    * 航空機の対潜哨戒(AIR2):区域の上を回り、detectM の内の浮上・潜望鏡深度の潜水艦を見つけ(毎分の見込み)、
    * 爆弾・爆雷を積んだ隊は出撃に1度だけ攻める(kill=撃沈・damage=損傷。攻められた潜水艦は潜る)
    */

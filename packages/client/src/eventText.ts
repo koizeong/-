@@ -103,6 +103,10 @@ export function describe(e: TurnEvent, info: ScenarioInfo): string | null {
       return `${u} が地対空の陣地(${label(e.siteId)})へ対電波放射源の誘導弾を撃った${e.hit ? "。命中" : ""}`;
     case "airRefueled":
       return `${u} が給油機(${label(e.by)})から給油を受けた`;
+    case "airPackageDeparted":
+      return `${u} の攻撃隊が集合を終えて出撃した(${e.groups}隊・${e.aircraft}機)`;
+    case "airPackageAborted":
+      return `${u} の攻撃隊が損害で引き返した`;
     case "aamMissed":
       return `${u} の空対空誘導弾 ${e.count} 発は${e.reason === "guidance" ? "照射が切れて" : e.reason === "gone" ? "目標を見失って" : ""}外れた`;
     case "shipBrokeOff":

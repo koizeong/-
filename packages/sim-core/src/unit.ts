@@ -211,6 +211,8 @@ export interface AirState {
   status: "ready" | "spotting" | "outbound" | "attacking" | "returning" | "rearming" | "cap" | "searching";
   /** 発艦を待っている命令と、発艦までの残り(秒) */
   pending?: { kind: "strike"; targetId: string; point: Vec2 } | { kind: "cap"; over: string } | { kind: "search"; point: Vec2 } | { kind: "patrol"; area: Vec2; radiusM: number };
+  /** 攻撃隊の札(PKG1。この出撃の間。同じ id の隊が1つの攻撃隊) */
+  pkg?: import("./air-groups.js").PackageTag;
   /** 進入の向き:beam=舷側へ回り込んでから攻める(AIR2)。approached=回り込んだ */
   approach?: "beam";
   approached?: boolean;

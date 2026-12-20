@@ -2318,7 +2318,7 @@ export function MapView({ game }: { game: Game }) {
       const target = contactAt(p.x, p.y);
       // 出す機数:下書きの命令にあればそれ、なければ欄で決めた機数
       const prev = s.orders[airSel.id]?.air;
-      const n = prev && prev.kind !== "return" && prev.kind !== "rearm" ? prev.aircraft : airSendDraft.get(airSel.id);
+      const n = prev && prev.kind !== "return" && prev.kind !== "rearm" && prev.kind !== "package" ? prev.aircraft : airSendDraft.get(airSel.id);
       // 選んだ任務プリセットと「詳しく」の値で命令を作る(区域の哨戒・扇の索敵は海を押した所が真ん中)
       game.setOrder(airSel.id, { air: airOrderAt(airSel, target?.contactId, world, info, n) as never });
       return;

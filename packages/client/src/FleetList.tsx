@@ -392,7 +392,7 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
   let fan: { x: number; y: number }[] | undefined;
   let missionId: string | undefined;
   let altitude: SortiePlan["altitude"];
-  if (o && o.kind !== "return" && o.kind !== "rearm") {
+  if (o && o.kind !== "return" && o.kind !== "rearm" && o.kind !== "package") {
     kind = o.kind === "patrol" ? "cap" : (o.kind as SortiePlan["kind"]);
     to = o.kind === "strike" ? view.contacts.find((c) => c.contactId === o.target)?.pos : o.kind === "cap" ? capAnchorPos(o.over!, view, info) : o.kind === "patrol" ? o.area : o.point;
     if (o.kind === "patrol") areaM = o.radiusM;
@@ -505,11 +505,11 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
   const mission = order?.air;
   const planning = s.phase === "planning";
   const now = aircraftOf(u, info);
-  const send = mission && mission.kind !== "return" && mission.kind !== "rearm" ? (mission.aircraft ?? now) : now;
+  const send = mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package" ? (mission.aircraft ?? now) : now;
   const plan = sortiePlan(u, order, view, info);
   const setSend = (n: number) => {
     const v = Math.max(1, Math.min(now, Math.round(n)));
-    if (mission && mission.kind !== "return" && mission.kind !== "rearm") game.setOrder(u.id, { air: { ...mission, ...(v < now ? { aircraft: v } : { aircraft: undefined }) } as never });
+    if (mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package") game.setOrder(u.id, { air: { ...mission, ...(v < now ? { aircraft: v } : { aircraft: undefined }) } as never });
     else {
       if (v < now) airSendDraft.set(u.id, v);
       else airSendDraft.delete(u.id);
@@ -518,7 +518,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
   };
   const [draftSend, setDraftSend] = useState<number | undefined>(airSendDraft.get(u.id));
   const want = draftSend !== undefined && draftSend < now ? draftSend : undefined;
-  const withSend = <T extends object>(o: T) => (mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.aircraft !== undefined ? { ...o, aircraft: mission.aircraft } : want !== undefined ? { ...o, aircraft: want } : o);
+  const withSend = <T extends object>(o: T) => (mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package" && mission.aircraft !== undefined ? { ...o, aircraft: mission.aircraft } : want !== undefined ? { ...o, aircraft: want } : o);
   // 直衛に出せる戦隊・任務部隊(自陣営の艦の上級部隊)
   const squadronIds = Object.entries(view.squadrons ?? {}).filter(([, sq]) => sq.side === info.mySide).map(([id]) => id);
   const tops = [...new Set(squadronIds.map((id) => info.formations[id]?.parent).filter((x): x is string => !!x))];
@@ -537,7 +537,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
     airMissionDraft.set(u.id, next);
     setMd(next);
     const m = mission;
-    if (!m || m.kind === "return" || m.kind === "rearm" || m.kind === "alert") return;
+    if (!m || m.kind === "return" || m.kind === "rearm" || m.kind === "alert" || m.kind === "package") return;
     if (m.kind === "cap") {
       const cm = next.mission !== undefined ? missions.find((x) => x.id === next.mission && x.kind === "cap") : undefined;
       game.setOrder(u.id, { air: { kind: "cap", over: m.over, ...(m.aircraft !== undefined ? { aircraft: m.aircraft } : {}), ...(cm ? { mission: cm.id } : {}), ...(cm && next.altitude ? { altitude: next.altitude } : {}), ...(next.pursuitM ? { pursuitM: next.pursuitM } : {}) } });
@@ -560,7 +560,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
       </p>
       {a.standing && (
         <p className="note" data-testid="air-standing">
-          持ち場の任務:{nameOf(a.standing.order.kind !== "return" && a.standing.order.kind !== "rearm" ? a.standing.order.mission : undefined) ?? "哨戒"}({a.standing.aircraft}機ずつ交代で上がる)
+          持ち場の任務:{nameOf(a.standing.order.kind !== "return" && a.standing.order.kind !== "rearm" && a.standing.order.kind !== "package" ? a.standing.order.mission : undefined) ?? "哨戒"}({a.standing.aircraft}機ずつ交代で上がる)
           {planning && (
             <button className="link" data-testid="air-standing-stop" onClick={() => game.setOrder(u.id, { air: { kind: "return" } })}>
               やめる
@@ -586,11 +586,11 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
           </button>
         </p>
       )}
-      {a.queued && a.queued.kind !== "return" && a.queued.kind !== "rearm" && <p className="muted">積み替えが済んだら「{nameOf(a.queued.mission) ?? "出撃"}」に出ます</p>}
+      {a.queued && a.queued.kind !== "return" && a.queued.kind !== "rearm" && a.queued.kind !== "package" && <p className="muted">積み替えが済んだら「{nameOf(a.queued.mission) ?? "出撃"}」に出ます</p>}
       {spec.loadouts && <LoadoutRow game={game} u={u} clock={clock} />}
       {plan && (
         <div className={plan.outOfRange ? "note warn" : "note"} data-testid="air-plan">
-          {mission && mission.kind !== "return" && mission.kind !== "rearm"
+          {mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package"
             ? `命令:${nameOf(mission.mission) ?? (mission.kind === "strike" ? "攻撃" : mission.kind === "cap" ? "上空直衛" : mission.kind === "patrol" ? "区域の哨戒" : "索敵")}${plan.altitude ? `・${ALTITUDE_NAME[plan.altitude]}` : ""}${mission.aircraft !== undefined ? `(${mission.aircraft}機を分けて出す。残りは待機)` : ""}`
             : `いまの任務${plan.mission ? `:${plan.mission}` : ""}`}
           {plan.outOfRange && "・行動半径の外です(弾かれます)"}
