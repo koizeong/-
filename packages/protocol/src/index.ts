@@ -115,6 +115,8 @@ export interface ScenarioInfo {
     /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
     airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
     searchMaxLines?: number;
+    /** 攻撃隊(PKG。ルールパックの airGroups.package):1つの攻撃隊にできる基地の間の距離・経由点の上限・集合を待つ上限・分かれる距離 */
+    airPackage?: { joinRadiusM: number; maxWaypoints: number; formUpMaxMinutes: number; splitM: number };
     altitudes?: boolean;
     torpedoNeedsLow?: boolean;
     /** 攻撃にかける分・直衛でいられる分・1隊の発艦にかかる分(出撃の見込みに使う) */
@@ -703,6 +705,23 @@ const AirOrderSchema = z.union([
   z.object({ kind: z.literal("patrol"), area: Vec2Schema, radiusM: z.number().positive().max(500_000), aircraft: z.number().int().min(1).max(200).optional(), pursuitM: z.number().positive().max(500_000).optional(), ...AirMission }),
   z.object({ kind: z.literal("return") }),
   z.object({ kind: z.literal("rearm"), loadout: z.string().min(1).max(64) }),
+  /** 攻撃隊(PKG):攻撃機・戦闘機の隊を1つの攻撃隊に編入し、主目標・経由点・交戦規定を決める */
+  z.object({
+    kind: z.literal("package"),
+    target: z.string().max(64),
+    members: z
+      .array(z.object({ id: z.string().max(64), aircraft: z.number().int().min(1).max(200).optional(), ...AirMission }))
+      .min(1)
+      .max(24),
+    route: z.array(Vec2Schema).max(20).optional(),
+    roe: z
+      .object({
+        targets: z.enum(["primary", "nearby", "largest"]).optional(),
+        fighters: z.enum(["escort", "sweep"]).optional(),
+        abort: z.enum(["none", "half"]).optional(),
+      })
+      .optional(),
+  }),
 ]);
 
 export const UnitOrderSchema = OrderBodySchema.extend({

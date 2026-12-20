@@ -137,6 +137,11 @@ export interface GameState {
   orders: Record<string, UnitOrder>;
   /** 下書き中の海戦の戦隊の命令(戦隊の ID → 命令) */
   seaOrders: Record<string, SeaOrder>;
+  /**
+   * 編成中の攻撃隊(PKG。命令を受ける先頭の隊・編入する隊・経由点・交戦規定)。主目標を決めると、先頭の隊の命令(kind "package")になる。
+   * ターンが進むと消える
+   */
+  pkgDraft: PackageDraft | null;
   hq: HqCommand[];
   selected: string | null;
   /** まとめて選んだ部隊(2つ以上のとき、地図を押すとまとめた命令になる。selected はその中で欄に出す1つ) */
@@ -333,6 +338,7 @@ const fresh = (phase: Phase, menuScreen: MenuScreen = "title"): GameState => ({
   view: null,
   orders: {},
   seaOrders: {},
+  pkgDraft: null,
   hq: [],
   selected: null,
   group: [],
@@ -458,6 +464,7 @@ export function useGame() {
         replayElapsedMs: 0,
         orders: {},
         seaOrders: {},
+        pkgDraft: null,
         hq: [],
         targeting: null,
         previews: {},
@@ -673,6 +680,20 @@ export function useGame() {
         }
         return { ...p, seaOrders: { ...p.seaOrders, [squadron]: next as SeaOrder } };
       }),
+    /** 攻撃隊の編成の下書きを変える(null でやめる)。主目標が決まっていれば、先頭の隊の命令も作り直す */
+    setPkgDraft: (d: PackageDraft | null) =>
+      setS((p) => {
+        let orders = p.orders;
+        const prev = p.pkgDraft;
+        if (!d) {
+          if (prev && p.orders[prev.lead]?.air?.kind === "package") orders = patchOrder(p, prev.lead, { air: undefined });
+          return { ...p, pkgDraft: null, orders };
+        }
+        // 編入した隊の単独の命令は消す(攻撃隊の命令で出るので)
+        for (const m of d.members) if (m.id !== d.lead && p.orders[m.id]?.air) orders = patchOrder({ ...p, orders }, m.id, { air: undefined });
+        if (d.target !== undefined) orders = patchOrder({ ...p, orders }, d.lead, { air: packageOrderOf(d) as never });
+        return { ...p, pkgDraft: d, orders };
+      }),
     clearSeaOrder: (squadron: string) =>
       setS((p) => {
         const { [squadron]: _removed, ...rest } = p.seaOrders;
@@ -726,3 +747,25 @@ export function useGame() {
 }
 
 export type Game = ReturnType<typeof useGame>;
+
+/** 攻撃隊の編成の下書き */
+export interface PackageDraft {
+  lead: string;
+  members: { id: string; aircraft?: number; mission?: string; altitude?: "low" | "medium" | "high" }[];
+  route: { x: number; y: number }[];
+  roe: { targets?: "primary" | "nearby" | "largest"; fighters?: "escort" | "sweep"; abort?: "none" | "half" };
+  /** 主目標(その陣営から見た contactId) */
+  target?: string;
+}
+
+/** 下書きから攻撃隊の命令を作る */
+export function packageOrderOf(d: PackageDraft) {
+  const roe = Object.fromEntries(Object.entries(d.roe).filter(([, v]) => v !== undefined));
+  return {
+    kind: "package" as const,
+    target: d.target!,
+    members: d.members,
+    ...(d.route.length ? { route: d.route } : {}),
+    ...(Object.keys(roe).length ? { roe } : {}),
+  };
+}

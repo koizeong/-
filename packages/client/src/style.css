@@ -867,3 +867,10 @@ button .tuning-tag, a.button .tuning-tag { margin-left: 8px; }
 .history-losses td.worse { color: var(--stamp); font-weight: 700; }
 .history-losses .small { font-size: 11px; }
 .history-losses .versus-losses { font-size: 13px; line-height: 1.7; }
+
+/* 攻撃隊の編成(PKG) */
+.pkg-card { border: 1px solid #8e44ad66; border-left: 4px solid #8e44ad; border-radius: 4px; padding: 4px 6px; margin: 6px 0; background: #f4ecf8; }
+.pkg-card h4 { margin: 2px 0 4px; font-size: 13px; color: #5b2c6f; }
+.pkg-card .pkg-member { margin: 2px 0; }
+.pkg-card .pkg-member .muted { margin-left: 4px; }
+.pkg-card ul.note { margin: 4px 0; padding-left: 18px; }

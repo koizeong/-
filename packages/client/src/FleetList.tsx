@@ -4,6 +4,7 @@ import { useState } from "react";
 import { isAir, isShip, type Game } from "./game.js";
 import { unitLabel as label } from "./names.js";
 import { TaskForceControls, taskForceName } from "./TaskForce.js";
+import { PackageControls, packageLeadOf } from "./AirPackage.js";
 
 /**
  * 海戦のある戦闘の自軍の一覧。艦は1隻ずつの部隊だが、ふだんは戦隊ごとに動かすので、一覧も戦隊(任務部隊の下の群)ごとにまとめる。
@@ -507,6 +508,8 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
   const now = aircraftOf(u, info);
   const send = mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package" ? (mission.aircraft ?? now) : now;
   const plan = sortiePlan(u, order, view, info);
+  // 攻撃隊に入っている(編成中・命令済み)隊は、1隊ずつの出撃の欄を出さない
+  const inPkg = !!packageLeadOf(u.id, s);
   const setSend = (n: number) => {
     const v = Math.max(1, Math.min(now, Math.round(n)));
     if (mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package") game.setOrder(u.id, { air: { ...mission, ...(v < now ? { aircraft: v } : { aircraft: undefined }) } as never });
@@ -588,6 +591,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
       )}
       {a.queued && a.queued.kind !== "return" && a.queued.kind !== "rearm" && a.queued.kind !== "package" && <p className="muted">積み替えが済んだら「{nameOf(a.queued.mission) ?? "出撃"}」に出ます</p>}
       {spec.loadouts && <LoadoutRow game={game} u={u} clock={clock} />}
+      <PackageControls game={game} u={u} clock={clock} />
       {plan && (
         <div className={plan.outOfRange ? "note warn" : "note"} data-testid="air-plan">
           {mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package"
@@ -606,7 +610,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
           )}
         </div>
       )}
-      {planning && a.status === "ready" && (
+      {planning && a.status === "ready" && !inPkg && (
         <>
           <label className="row" title="待機中の隊から何機を出すか。残りは待機を続け、分けた隊は帰って積み直すと元の隊に戻ります">
             出す機数

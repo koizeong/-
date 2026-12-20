@@ -13,6 +13,7 @@ import { bigSeaEvents, drawBigSeaEvents, drawMissileTrails, drawShellFire, drawT
 import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
 import { aircraftOf, airOrderAt, airSendDraft, ALTITUDE_NAME, sortiePlan } from "./FleetList.js";
+import { packageLeadOf, packagePlan } from "./AirPackage.js";
 import { mapLook, terrainArtImage } from "./terrainArt.js";
 import { ambushTeamPointError } from "./ambushTeam.js";
 
@@ -1668,7 +1669,7 @@ export function MapView({ game }: { game: Game }) {
       // 離陸前(母艦・飛行場で待っている・発艦待ち・積み直し)の航空隊は地図に出さない(部隊の欄から選ぶ)。
       // 下書きの出撃の命令があれば、行き先の線だけを描く。再生中は、このターンに飛び立ってから降りるまでだけ出す
       const grounded = !!u.air && (replaying ? !airborneAt(u.id, u.air.status, s.last!.replay.events, replayT) : GROUNDED.has(u.air.status));
-      if (grounded && (replaying || !s.orders[u.id]?.air)) continue;
+      if (grounded && (replaying || (!s.orders[u.id]?.air && s.pkgDraft?.lead !== u.id))) continue;
       let pos: Vec2 = u.pos;
       let facing = u.facing;
       if (replaying) {
@@ -1776,6 +1777,28 @@ export function MapView({ game }: { game: Game }) {
           g.stroke();
           g.setLineDash([]);
         }
+      }
+      // 攻撃隊の編成中:基地 → 経由点 → 主目標の線(紫)と、着く時刻
+      const pp = !replaying && s.pkgDraft?.lead === u.id ? packagePlan(s.pkgDraft, view, info) : null;
+      if (pp) {
+        const pts = pp.path.map(S);
+        g.strokeStyle = "#8e44ad";
+        g.lineWidth = 2.5;
+        g.setLineDash(s.pkgDraft!.target !== undefined ? [] : [8, 5]);
+        g.beginPath();
+        pts.forEach((q, i) => (i === 0 ? g.moveTo(q.x, q.y) : g.lineTo(q.x, q.y)));
+        g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = "#8e44ad";
+        for (let i = 1; i < pts.length; i++) {
+          const q = pts[i]!;
+          g.beginPath();
+          g.arc(q.x, q.y, i === pts.length - 1 && s.pkgDraft!.target !== undefined ? 7 : 4, 0, Math.PI * 2);
+          g.fill();
+        }
+        const clock = (sec: number) => clockOf(info.startHour, sec, info.startDate).replace(/^.*?(\d+:\d+)$/, "$1");
+        const end = pts[pts.length - 1]!;
+        g.fillText(s.pkgDraft!.target !== undefined ? `攻撃隊 着 ${clock(pp.arriveAt)}${pp.outOfRange.length ? "(帰れない隊あり)" : ""}` : "攻撃隊(敵の印を押して主目標)", end.x + 9, end.y - 8);
       }
       if (grounded) continue;
       // 追撃の相手への線(下書きの追撃、なければ今の追撃)
@@ -2312,8 +2335,18 @@ export function MapView({ game }: { game: Game }) {
       setDragFacing({ at: world, facing: null });
       return;
     }
+    // 攻撃隊の編成中:先頭の隊を選んでいれば、敵の印を押すと主目標、Shift+クリックで経由点
+    const pd = planning && e.button === 0 && s.pkgDraft && s.selected === s.pkgDraft.lead ? s.pkgDraft : undefined;
+    if (pd) {
+      const target = contactAt(p.x, p.y);
+      if (target) game.setPkgDraft({ ...pd, target: target.contactId });
+      else if (e.shiftKey && pd.route.length < (info.fleet?.airPackage?.maxWaypoints ?? 10)) game.setPkgDraft({ ...pd, route: [...pd.route, world] });
+      return;
+    }
     // 航空隊:敵の印を押すと攻撃、海・地図を押すとそこを索敵(往復は自動)
     const airSel = planning && s.selected && e.button === 0 ? view.own.find((x) => x.id === s.selected && isAir(x)) : undefined;
+    // 攻撃隊に編入した隊は、1隊ずつの命令を出さない(攻撃隊の欄の先頭の隊で決める)
+    if (airSel && packageLeadOf(airSel.id, s)) return;
     if (airSel) {
       const target = contactAt(p.x, p.y);
       // 出す機数:下書きの命令にあればそれ、なければ欄で決めた機数
