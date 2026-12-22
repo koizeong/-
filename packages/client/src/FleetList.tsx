@@ -774,8 +774,15 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
             おまかせ
           </button>
           {strikeMethods.map((m) => (
-            <button key={m.id} className={md.mission === m.id ? "on" : ""} data-testid={`method-${m.id}`} title={m.notes} onClick={() => updateDraft({ ...md, mission: md.mission === m.id ? undefined : m.id })}>
+            <button
+              key={m.id}
+              className={md.mission === m.id ? "on" : ""}
+              data-testid={`method-${m.id}`}
+              title={m.dive && spec.diveHitMultiplier !== undefined ? `${m.notes ?? ""} この機種はダイブブレーキがなく、命中は急降下爆撃機の${Math.round(spec.diveHitMultiplier * 10)}割です` : m.notes}
+              onClick={() => updateDraft({ ...md, mission: md.mission === m.id ? undefined : m.id })}
+            >
               {m.name}
+              {m.dive && spec.diveHitMultiplier !== undefined ? `(命中${Math.round(spec.diveHitMultiplier * 10)}割)` : ""}
               {m.loadout && spec.ordnance !== m.loadout ? "(積み替え)" : ""}
             </button>
           ))}

@@ -1891,6 +1891,8 @@ export const AirGroupRulesSchema = z.object({
   ordnance: z
     .object({
       hitChance: z.object({ bomb: z.number().min(0).max(1), torpedo: z.number().min(0).max(1) }),
+      /** 急降下爆撃の装備(ダイブブレーキ)のない機(戦闘機の爆装)が急降下爆撃するときの爆弾の命中の倍率。省略は1 */
+      diveWithoutBrakesMultiplier: z.number().min(0).max(1).optional(),
       sizeExponent: z.number().min(0),
       aaDisruption: z.number().min(0),
       /**

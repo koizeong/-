@@ -15,6 +15,7 @@ import {
   toeOrdnanceKind,
   nightCapable,
   diveCapable,
+  hasDiveBrakes,
   airMissiles,
   hasAntiRadiation,
   missionAvailable,
@@ -821,6 +822,10 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
           ...(toeOrdnanceKind(id, ctx) ? { ordnance: toeOrdnanceKind(id, ctx)! } : {}),
           ...(nightCapable({ toe: id }, ctx) ? { night: true } : {}),
           ...(!diveCapable(id, ctx) ? { noDive: true } : {}),
+          // ダイブブレーキのない戦闘機の急降下爆撃は当たりにくい(画面に倍率を出す)
+          ...(diveCapable(id, ctx) && !hasDiveBrakes(id, ctx) && (ctx.rules.airGroups?.ordnance?.diveWithoutBrakesMultiplier ?? 1) < 1
+            ? { diveHitMultiplier: ctx.rules.airGroups!.ordnance!.diveWithoutBrakesMultiplier! }
+            : {}),
           ...(airMissiles({ toe: id, strength: 1 } as Unit, ctx).length > 0 ? { missiles: true } : {}),
           ...(hasAntiRadiation({ toe: id }, ctx) ? { antiRadiation: true } : {}),
           ...(t.air!.jammer ? { jammer: true } : {}),

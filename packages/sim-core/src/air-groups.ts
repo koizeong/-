@@ -219,7 +219,12 @@ export function isAirGroup(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes">):
 }
 
 /** 飛んでいる(地上・艦上で待っていない) */
-/** 急降下爆撃のできる機種か(編制表の air.diveCapable。攻撃機は装備のある true だけ、戦闘機は省略で出せる) */
+/** 急降下爆撃の装備(ダイブブレーキ)のある機種か(編制表の air.diveCapable が true) */
+export function hasDiveBrakes(toe: string, ctx: Pick<SimContext, "toes">): boolean {
+  return ctx.toes.toes[toe]?.air?.diveCapable === true;
+}
+
+/** 急降下爆撃のできる機種か(編制表の air.diveCapable。攻撃機は装備のある true だけ、戦闘機は省略で出せる=装備がなく当たりにくい) */
 export function diveCapable(toe: string, ctx: Pick<SimContext, "toes">): boolean {
   const air = ctx.toes.toes[toe]?.air;
   if (!air) return false;
@@ -772,6 +777,7 @@ function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, 
   setOrDelete(a, "asw", o.kind === "patrol" && preset?.asw ? true : undefined);
   // AIR3 の任務の決まり
   setOrDelete(a, "skip", o.kind === "strike" && preset?.skip ? true : undefined);
+  setOrDelete(a, "dive", o.kind === "strike" && preset?.dive ? true : undefined);
   setOrDelete(a, "armedRecon", o.kind === "patrol" && preset?.armedRecon ? true : undefined);
   setOrDelete(a, "flares", o.kind === "strike" && preset?.flares ? true : undefined);
   setOrDelete(a, "sead", o.kind === "patrol" && preset?.sead ? true : undefined);
@@ -1025,7 +1031,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.altitude;
         delete a.mission;
         delete a.area;
-        for (const k of ["approach", "approached", "sync", "syncWaitSec", "escort", "sweep", "pursuitM", "asw", "aswAttacked", "scramble", "skip", "armedRecon", "flares", "sead", "refueled", "pkg", "chaseId", "spotMin"] as const) delete a[k];
+        for (const k of ["approach", "approached", "sync", "syncWaitSec", "escort", "sweep", "pursuitM", "asw", "aswAttacked", "scramble", "skip", "dive", "armedRecon", "flares", "sead", "refueled", "pkg", "chaseId", "spotMin"] as const) delete a[k];
         a.readyAt = tEnd + (spec.turnaroundMinutes ?? r.turnaroundMinutes) * 60;
         delete a.targetId;
         delete a.point;
@@ -1587,7 +1593,9 @@ export function bombAltitudeMultiplier(g: Unit, target: Unit, ctx: SimContext): 
 /** 爆弾の命中の倍率:反跳爆撃は airGroups.skip.hitMultiplier、ほかは高さの帯の倍率 */
 export function bombHitMultiplier(g: Unit, target: Unit, ctx: SimContext): number {
   const skip = g.air?.skip ? ctx.rules.airGroups?.skip : undefined;
-  return skip ? skip.hitMultiplier : bombAltitudeMultiplier(g, target, ctx);
+  // 装備(ダイブブレーキ)のない戦闘機の急降下爆撃は当たりにくい
+  const noBrakes = g.air?.dive && !hasDiveBrakes(g.toe, ctx) ? (ctx.rules.airGroups?.ordnance?.diveWithoutBrakesMultiplier ?? 1) : 1;
+  return (skip ? skip.hitMultiplier : bombAltitudeMultiplier(g, target, ctx)) * noBrakes;
 }
 
 /** 舷側へ回り込んだ雷撃の隊の魚雷の命中の倍率(airGroups.approach) */

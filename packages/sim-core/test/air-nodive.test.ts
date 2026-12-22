@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildScenario, diveCapable, packageMemberMission, validateAirOrder } from "../src/index.js";
+import { bombHitMultiplier, buildScenario, diveCapable, hasDiveBrakes, packageMemberMission, validateAirOrder } from "../src/index.js";
 import { loadPacks, loadScenarioJson } from "./helpers.js";
 
 const packs = loadPacks();
@@ -31,5 +31,19 @@ describe("急降下爆撃の装備のない攻撃機は急降下爆撃に出せ�
     expect(why("level") ?? "").not.toMatch(/急降下/);
     expect(why() ?? "").not.toMatch(/急降下/);
     expect(packageMemberMission(g, ship, { targets: "primary", fighters: "escort", abort: "none" }, ctx)).toBeUndefined();
+  });
+
+  it("期待挙動:ダイブブレーキのない戦闘機も急降下爆撃に出せるが、急降下爆撃機より当たりにくい", () => {
+    const fighter = Object.entries(ctx.toes.toes).find(([, t]) => t.air?.role === "fighter" && t.air.diveCapable === undefined)![0];
+    expect(diveCapable(fighter, ctx)).toBe(true);
+    expect(hasDiveBrakes(fighter, ctx)).toBe(false);
+    const ship = s.units.find((u) => u.id === "uk-repulse")!;
+    const g = (toe: string, dive: boolean) => ({ ...m.get("jp-genzan-b")!, toe, air: { ...m.get("jp-genzan-b")!.air!, ...(dive ? { dive: true } : {}) } });
+    const sbd = bombHitMultiplier(g("lb-sbd-12", true), ship, ctx);
+    const fb = bombHitMultiplier(g(fighter, true), ship, ctx);
+    expect(fb).toBeCloseTo(sbd * ctx.rules.airGroups!.ordnance!.diveWithoutBrakesMultiplier!, 6);
+    expect(fb).toBeLessThan(sbd);
+    // 急降下爆撃の任務でなければ倍率はかからない
+    expect(bombHitMultiplier(g(fighter, false), ship, ctx)).toBeCloseTo(sbd, 6);
   });
 });
