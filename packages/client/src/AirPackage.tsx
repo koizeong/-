@@ -1,7 +1,7 @@
 import type { OwnUnitView, SideView } from "@brigade/sim-core";
 import type { ScenarioInfo } from "@brigade/protocol";
 import type { Game, GameState, PackageDraft } from "./game.js";
-import { aircraftOf, ALTITUDE_NAME, missionsFor } from "./FleetList.js";
+import { aircraftOf, ALTITUDE_NAME, deckBlockedReason, missionsFor } from "./FleetList.js";
 import { unitLabel as label } from "./names.js";
 import { contactName } from "./Report.js";
 
@@ -181,6 +181,11 @@ function PackageDraftCard({ game, lead, d, clock }: { game: Game; lead: OwnUnitV
                   {m ? `・${roleName(x, m.mission, info, d)}` : ""}
                 </span>
               </label>
+              {deckBlockedReason(x, view, info) && (
+                <p className="note warn" data-testid={`pkg-deck-blocked-${x.id}`}>
+                  {deckBlockedReason(x, view, info)}。{m ? "甲板が使えるまで、この隊は集合に間に合いません" : ""}
+                </p>
+              )}
               {m && (
                 <details className="air-detail">
                   <summary>詳しく</summary>

@@ -119,6 +119,8 @@ export interface ScenarioInfo {
     airPackage?: { joinRadiusM: number; maxWaypoints: number; formUpMaxMinutes: number; splitM: number };
     /** 制空の厚さ(CAP1。ルールパックの airGroups.coverage):厚さ = 機数 ÷ refAircraft × (refRadiusM ÷ 半径)² */
     coverage?: { refAircraft: number; refRadiusM: number; reactMinutes: number };
+    /** 母艦の甲板が使えない境(火災がこれを超える・飛行甲板の穴がこれを超える・戦力がこれを下回る)。発艦できない空母を画面に出す */
+    deckLimits?: { maxFire?: number; flightDeckOpsMax?: number; minStrength?: number };
     altitudes?: boolean;
     torpedoNeedsLow?: boolean;
     /** 攻撃にかける分・直衛でいられる分・1隊の発艦にかかる分(出撃の見込みに使う) */

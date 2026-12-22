@@ -542,7 +542,10 @@ aside section.victory-panel { position: sticky; top: -8px; z-index: 2; backgroun
 .units.ships { margin-left: 18px; }
 
 /* 再生の速さ・一時停止 */
-.replay-ctl { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-right: 8px; }
+.replay-ctl { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--muted); margin-right: 4px; }
+/* ターン終了・解決中・再生を飛ばすの場所(幅を固定して、押す場所が動かないように) */
+.topbar .turn-act { display: inline-flex; justify-content: flex-end; min-width: 120px; }
+.topbar .turn-act > * { min-width: 110px; text-align: center; }
 .replay-ctl button { padding: 2px 8px; font-size: 12px; }
 
 /* 戦争モード(War.tsx) */

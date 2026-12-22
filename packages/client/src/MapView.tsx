@@ -2,7 +2,7 @@ import { builtEnd, nearestOnSegment, obstacleLength, previewCommsDelay, previewF
 import { AIR_MISSION_NAME } from "./AirOps.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePref } from "./prefs.js";
-import { controls, groundReplayMs, intendedMode, isAir, isShip, mapPickOf, squadronIdOf, type Game } from "./game.js";
+import { controls, groundReplayMs, intendedMode, isAir, isShip, mapPickOf, REPLAY_SPEEDS, squadronIdOf, type Game } from "./game.js";
 import { bearingDeg, clockOf, fitCamera, toScreen, toWorld, type Camera } from "./geo.js";
 import { drawPreview } from "./preview.js";
 import { BAND, minus, pairingBalance, pairings } from "./Report.js";
@@ -2611,6 +2611,19 @@ export function MapView({ game }: { game: Game }) {
             <input type="checkbox" checked={showSupply} onChange={(e) => setShowSupply(e.target.checked)} />
             補給路
           </label>
+        )}
+        {s.phase === "replay" && (
+          <span className="replay-ctl" data-testid="replay-ctl">
+            再生
+            {REPLAY_SPEEDS.map((v) => (
+              <button key={v} className={s.replaySpeed === v ? "on" : ""} onClick={() => game.setReplaySpeed(v)} data-testid={`replay-speed-${v}`} title={`再生の速さ ${v}倍`}>
+                {v === 0.25 ? "とても遅い" : v === 0.5 ? "遅い" : v === 1 ? "普通" : "速い"}
+              </button>
+            ))}
+            <button onClick={game.toggleReplayPause} data-testid="replay-pause">
+              {s.replayPaused ? "▶" : "❚❚"}
+            </button>
+          </span>
         )}
         <label title="演出(再生中の航空機・着弾の煙・発砲の閃光・天候・夜の暗さ・燃える残骸)。ルールには関わらない">
           <input

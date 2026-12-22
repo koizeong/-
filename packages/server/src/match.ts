@@ -864,6 +864,11 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
             ? { coverage: { refAircraft: ctx.rules.airGroups.coverage.refAircraft, refRadiusM: ctx.rules.airGroups.coverage.refRadiusM, reactMinutes: ctx.rules.airGroups.coverage.reactMinutes } }
             : {}),
           ...(ctx.rules.airGroups.altitude ? { altitudes: true, torpedoNeedsLow: ctx.rules.airGroups.altitude.torpedoNeedsLow } : {}),
+          deckLimits: {
+            ...(ctx.rules.airGroups.carrierOpsMaxFire !== undefined ? { maxFire: ctx.rules.airGroups.carrierOpsMaxFire } : {}),
+            ...(ctx.rules.naval?.damage?.flightDeck ? { flightDeckOpsMax: ctx.rules.naval.damage.flightDeck.opsMax } : {}),
+            ...(ctx.rules.airGroups.carrierOpsMinStrength !== undefined ? { minStrength: ctx.rules.airGroups.carrierOpsMinStrength } : {}),
+          },
         }
       : {}),
     scuttleBelow: n?.crew?.scuttleBelow ?? 0.25,

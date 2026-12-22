@@ -386,7 +386,7 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     const tUnit = units.get(found[0]);
     if (preset?.targets && tUnit && !preset.targets.some((k) => missionTargetFits(k, tUnit, ctx))) return `「${preset.name}」の目標になりません`;
   } else if (o.kind === "patrol") {
-    if (preset?.armedRecon && toe.air.role === "scout") return "索敵機は武装偵察に出せません";
+    if (preset?.armedRecon && toe.air.role === "scout") return "索敵機は戦闘哨戒に出せません";
     if (!preset?.asw && !preset?.armedRecon && !preset?.sead && !preset?.jam && !preset?.tanker && toe.air.role !== "fighter" && !(toe.air.role === "scout" && toe.airSearchRadarM)) return "区域の哨戒は戦闘機だけです(早期警戒機は周回できます)";
     at = o.area;
   } else if (o.kind === "cap") {

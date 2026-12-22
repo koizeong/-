@@ -45,6 +45,25 @@ function tfNote(id: string, top: string, view: SideView, info: ScenarioInfo): st
 }
 
 /** 航空隊の機数(編制表の機数 × 戦力) */
+/**
+ * 母艦が発着艦できない理由(火災が大きい・飛行甲板の穴・大破)。使えれば undefined。
+ * sim-core の deckClosed と carrierOpsMinStrength と同じ境(試合の情報の fleet.deckLimits)
+ */
+export function deckBlockedReason(airGroup: OwnUnitView, view: SideView, info: ScenarioInfo): string | undefined {
+  const baseId = airGroup.air?.baseId;
+  if (baseId === undefined) return undefined;
+  const base = view.own.find((x) => x.id === baseId);
+  if (!base || !isShip(base)) return undefined;
+  const lim = info.fleet?.deckLimits;
+  if (!lim) return undefined;
+  const name = label(base.id);
+  const fire = base.hull?.fire ?? base.shipDamage?.fire ?? 0;
+  if (lim.maxFire !== undefined && fire > lim.maxFire) return `${name}は炎上中(火災 ${Math.round(fire * 100)}%)で発艦できません`;
+  if (lim.flightDeckOpsMax !== undefined && (base.hull?.flightDeck ?? 0) > lim.flightDeckOpsMax) return `${name}は飛行甲板に穴が開いていて発艦できません(応急でふさぐまで)`;
+  if (lim.minStrength !== undefined && base.strength < lim.minStrength) return `${name}は大破していて発艦できません`;
+  return undefined;
+}
+
 export function aircraftOf(u: OwnUnitView, info: ScenarioInfo): number {
   const full = info.fleet?.airToes[u.toe]?.aircraft ?? 0;
   return Math.round(full * u.strength);
@@ -266,7 +285,7 @@ export function missionsFor(u: OwnUnitView, info: ScenarioInfo): AirMission[] {
     if (m.night && !spec.night) return false;
     // 妨害の機・給油機はほかの任務に出さない
     if (spec.jammer || spec.tanker) return false;
-    // 索敵機は攻撃・武装偵察に出せない
+    // 索敵機は攻撃・戦闘哨戒に出せない
     if (spec.role === "scout" && (m.kind === "strike" || m.armedRecon)) return false;
     // 区域の哨戒・直衛の索敵機は早期警戒機だけ(画面では出さない。サーバーが弾く)
     if (radar && (m.kind === "patrol" || m.kind === "cap")) return false;
@@ -563,6 +582,8 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
   const now = aircraftOf(u, info);
   const send = mission && mission.kind !== "return" && mission.kind !== "rearm" && mission.kind !== "package" ? (mission.aircraft ?? now) : now;
   const plan = sortiePlan(u, order, view, info);
+  // 母艦が炎上・甲板の穴で発艦できない
+  const deckBlocked = deckBlockedReason(u, view, info);
   // 攻撃隊に入っている(編成中・命令済み)隊は、1隊ずつの出撃の欄を出さない
   const inPkg = !!packageLeadOf(u.id, s);
   const setSend = (n: number) => {
@@ -645,6 +666,11 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
         </p>
       )}
       {a.queued && a.queued.kind !== "return" && a.queued.kind !== "rearm" && a.queued.kind !== "package" && <p className="muted">積み替えが済んだら「{nameOf(a.queued.mission) ?? "出撃"}」に出ます</p>}
+      {deckBlocked && (u.air?.status === "ready" || u.air?.status === "rearming" || u.air?.status === "spotting") && (
+        <p className="note warn" data-testid="air-deck-blocked">
+          {deckBlocked}。命令は出せますが、甲板が使えるようになるまで飛び立ちません
+        </p>
+      )}
       {spec.loadouts && <LoadoutRow game={game} u={u} clock={clock} />}
       <PackageControls game={game} u={u} clock={clock} />
       {plan && (

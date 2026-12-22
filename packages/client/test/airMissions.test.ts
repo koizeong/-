@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { OwnUnitView } from "@brigade/sim-core";
 import type { ScenarioInfo } from "@brigade/protocol";
-import { airMissionDraft, airOrderAt, missionsFor, sectorPoints } from "../src/FleetList.js";
+import { airMissionDraft, airOrderAt, deckBlockedReason, missionsFor, sectorPoints } from "../src/FleetList.js";
+import type { SideView } from "@brigade/sim-core";
+import { setFleet } from "../src/game.js";
 
 const info = {
   fleet: {
@@ -86,5 +88,16 @@ describe("航空隊の任務プリセットの画面(docs/air-missions.md)", () 
     expect(ids("ej")).toEqual(["jam"]);
     expect(ids("kt")).toEqual(["tanker"]);
     expect(ids("nf")).toEqual(["armedRecon", "nightFighter"]);
+  });
+
+  it("炎上・飛行甲板の穴・大破の母艦の隊は、発艦できない理由を出す", () => {
+    const inf = { ...info, fleet: { ...info.fleet!, deckLimits: { maxFire: 0.35, flightDeckOpsMax: 0.1, minStrength: 0.3 } } } as unknown as ScenarioInfo;
+    setFleet({ ...inf.fleet!, shipToes: { "cv-x": {} } } as never);
+    const g = { id: "g", toe: "vt", strength: 1, air: { baseId: "cv", status: "ready" } } as unknown as OwnUnitView;
+    const view = (hull: object, strength = 0.9) => ({ own: [{ id: "cv", toe: "cv-x", strength, ship: {}, hull }] }) as unknown as SideView;
+    expect(deckBlockedReason(g, view({ fire: 0.1, flightDeck: 0 }), inf)).toBeUndefined();
+    expect(deckBlockedReason(g, view({ fire: 0.5, flightDeck: 0 }), inf)).toContain("炎上中");
+    expect(deckBlockedReason(g, view({ fire: 0, flightDeck: 0.3 }), inf)).toContain("飛行甲板");
+    expect(deckBlockedReason(g, view({ fire: 0 }, 0.2), inf)).toContain("大破");
   });
 });

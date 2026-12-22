@@ -323,26 +323,20 @@ export function TopBar({ game }: { game: Game }) {
         設定
       </button>
       {settingsOpen && <SettingsModal game={game} onClose={() => setSettingsOpen(false)} />}
-      {s.phase === "planning" && (
-        <button className="primary" onClick={() => confirmEndTurn(game) && game.endTurn()} data-testid="end-turn">
-          ターン終了
-        </button>
-      )}
-      {s.phase === "waiting" && <span className="loading" data-testid="waiting">{s.online ? "相手の命令を待っています…" : "解決中…"}</span>}
-      {s.phase === "replay" && (
-        <span className="replay-ctl" data-testid="replay-ctl">
-          再生の速さ
-          {REPLAY_SPEEDS.map((v) => (
-            <button key={v} className={s.replaySpeed === v ? "on" : ""} onClick={() => game.setReplaySpeed(v)} data-testid={`replay-speed-${v}`} title={`${v}倍`}>
-              {v === 0.25 ? "とても遅い" : v === 0.5 ? "遅い" : v === 1 ? "普通" : "速い"}
-            </button>
-          ))}
-          <button onClick={game.toggleReplayPause} data-testid="replay-pause">
-            {s.replayPaused ? "▶ 続ける" : "❚❚ 止める"}
+      {/* ターン終了・解決中・再生を飛ばすは同じ場所・同じ幅に出す(再生の速さは地図の上の帯。上の帯が段変わりしないように) */}
+      <span className="turn-act">
+        {s.phase === "planning" && (
+          <button className="primary" onClick={() => confirmEndTurn(game) && game.endTurn()} data-testid="end-turn">
+            ターン終了
           </button>
-        </span>
-      )}
-      {s.phase === "replay" && <button onClick={game.skipReplay}>再生を飛ばす</button>}
+        )}
+        {s.phase === "waiting" && <span className="loading" data-testid="waiting">{s.online ? "相手の命令を待っています…" : "解決中…"}</span>}
+        {s.phase === "replay" && (
+          <button onClick={game.skipReplay} data-testid="skip-replay">
+            再生を飛ばす
+          </button>
+        )}
+      </span>
     </header>
   );
 }
