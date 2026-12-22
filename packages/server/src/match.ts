@@ -860,6 +860,9 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
           ...(ctx.rules.airGroups.package
             ? { airPackage: { joinRadiusM: ctx.rules.airGroups.package.joinRadiusM, maxWaypoints: ctx.rules.airGroups.package.maxWaypoints, formUpMaxMinutes: ctx.rules.airGroups.package.formUpMaxMinutes, splitM: ctx.rules.airGroups.package.splitM } }
             : {}),
+          ...(ctx.rules.airGroups.coverage
+            ? { coverage: { refAircraft: ctx.rules.airGroups.coverage.refAircraft, refRadiusM: ctx.rules.airGroups.coverage.refRadiusM, reactMinutes: ctx.rules.airGroups.coverage.reactMinutes } }
+            : {}),
           ...(ctx.rules.airGroups.altitude ? { altitudes: true, torpedoNeedsLow: ctx.rules.airGroups.altitude.torpedoNeedsLow } : {}),
         }
       : {}),

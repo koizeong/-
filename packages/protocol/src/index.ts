@@ -117,6 +117,8 @@ export interface ScenarioInfo {
     searchMaxLines?: number;
     /** 攻撃隊(PKG。ルールパックの airGroups.package):1つの攻撃隊にできる基地の間の距離・経由点の上限・集合を待つ上限・分かれる距離 */
     airPackage?: { joinRadiusM: number; maxWaypoints: number; formUpMaxMinutes: number; splitM: number };
+    /** 制空の厚さ(CAP1。ルールパックの airGroups.coverage):厚さ = 機数 ÷ refAircraft × (refRadiusM ÷ 半径)² */
+    coverage?: { refAircraft: number; refRadiusM: number; reactMinutes: number };
     altitudes?: boolean;
     torpedoNeedsLow?: boolean;
     /** 攻撃にかける分・直衛でいられる分・1隊の発艦にかかる分(出撃の見込みに使う) */

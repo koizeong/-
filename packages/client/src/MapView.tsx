@@ -12,7 +12,7 @@ import { unitLabel } from "./names.js";
 import { bigSeaEvents, drawBigSeaEvents, drawMissileTrails, drawShellFire, drawTorpedoWakes } from "./seafx.js";
 import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
-import { aircraftOf, airOrderAt, airSendDraft, ALTITUDE_NAME, sortiePlan } from "./FleetList.js";
+import { aircraftOf, airMissionDraft, capAnchorPos, airOrderAt, airSendDraft, ALTITUDE_NAME, capOrderWithRadius, coverageText, coverageThicknessOf, onStationAircraft, patrolMissionChosen, patrolOrderWithRadius, sortiePlan } from "./FleetList.js";
 import { packageLeadOf, packagePlan } from "./AirPackage.js";
 import { mapLook, terrainArtImage } from "./terrainArt.js";
 import { ambushTeamPointError } from "./ambushTeam.js";
@@ -265,6 +265,11 @@ const OBS_PREVIEW: Record<FireObservation, string> = {
   unobserved: "地図射撃(観測なし。着弾が散り、効き目が落ちる)",
 };
 
+/** ドラッグで引いた制空の円の半径(1km 単位、3km〜600km) */
+function coverRadius(m: number): number {
+  return Math.min(600000, Math.max(3000, Math.round(m / 1000) * 1000));
+}
+
 export function MapView({ game }: { game: Game }) {
   const { s } = game;
   const info = s.info!;
@@ -286,7 +291,9 @@ export function MapView({ game }: { game: Game }) {
   const myColor = SIDE_COLORS[sideIndex(info.mySide)]!;
   const unitColorOf = (unitId: string) => commandColor(info, unitId, sideIndex(info.mySide), s.online?.commands);
   // 操作中の状態(押した位置、ドラッグ中の向き、パン、ピンチ)
-  const drag = useRef<{ kind: "pan" | "order" | "box" | "face"; start: Vec2; sx: number; sy: number; cam: Camera; shift: boolean } | null>(null);
+  const drag = useRef<{ kind: "pan" | "order" | "box" | "face" | "cover"; start: Vec2; sx: number; sy: number; cam: Camera; shift: boolean; air?: string; over?: string; tap?: string } | null>(null);
+  /** 制空の円をドラッグで引いている間(CAP2):真ん中・半径・厚さを地図に出す */
+  const [coverDrag, setCoverDrag] = useState<{ center: Vec2; radiusM: number; text: string } | null>(null);
   /** 範囲選択の枠(画面の座標) */
   const [box, setBox] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [dragFacing, setDragFacing] = useState<{ at: Vec2; facing: number | null } | null>(null);
@@ -1739,15 +1746,20 @@ export function MapView({ game }: { game: Game }) {
         g.beginPath();
         g.arc(b0.x, b0.y, plan.kind === "cap" ? 10 : 6, 0, Math.PI * 2);
         g.stroke();
-        // 区域の哨戒の円と、扇の索敵の線
-        if (plan.areaM !== undefined) {
+        // 区域の哨戒の円(守る範囲を決めた直衛の円も)と、扇の索敵の線。制空の厚さを円の上に
+        const coverR = plan.areaM ?? plan.coverM;
+        if (coverR !== undefined) {
           g.setLineDash([10, 5]);
           g.fillStyle = (order?.air ? "#e67e22" : myColor) + "1a";
           g.beginPath();
-          g.arc(b0.x, b0.y, plan.areaM * cam.scale, 0, Math.PI * 2);
+          g.arc(b0.x, b0.y, coverR * cam.scale, 0, Math.PI * 2);
           g.fill();
           g.stroke();
           g.setLineDash([]);
+          if (plan.thickness !== undefined) {
+            g.fillStyle = "#111";
+            g.fillText(`${Math.round(coverR / 1000)}km・${coverageText(plan.thickness)}`, b0.x + 8, b0.y - coverR * cam.scale - 4);
+          }
         }
         if (plan.fan) {
           g.setLineDash([4, 4]);
@@ -2108,6 +2120,25 @@ export function MapView({ game }: { game: Game }) {
       g.restore();
     }
 
+    // 制空の円を引いている間(CAP2)
+    if (coverDrag) {
+      const c0 = S(coverDrag.center);
+      g.save();
+      g.strokeStyle = "#e67e22";
+      g.fillStyle = "#e67e2222";
+      g.lineWidth = 2;
+      g.setLineDash([10, 5]);
+      g.beginPath();
+      g.arc(c0.x, c0.y, coverDrag.radiusM * cam.scale, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      g.setLineDash([]);
+      g.font = "bold 12px sans-serif";
+      g.fillStyle = "#111";
+      g.fillText(coverDrag.text, c0.x + 8, c0.y - coverDrag.radiusM * cam.scale - 6);
+      g.restore();
+    }
+
     // ドラッグ中の向き
     if (dragFacing) {
       const p = S(dragFacing.at);
@@ -2319,6 +2350,23 @@ export function MapView({ game }: { game: Game }) {
       setDragFacing({ at: selUnit.pos, facing: null });
       return;
     }
+    // 航空隊(戦闘機)を選んで味方の艦の印から押したまま引く:その戦隊の上空直衛を、引いた距離まで追う範囲で(CAP2)
+    const coverAir = planning && s.selected && e.button === 0 ? view.own.find((x) => x.id === s.selected && isAir(x)) : undefined;
+    if (hit && coverAir && coverAir.air?.status === "ready" && !packageLeadOf(coverAir.id, s) && info.fleet?.airToes[coverAir.toe]?.role === "fighter") {
+      // 任務部隊の基準の戦隊に読み替えず、押した所にいちばん近い艦の戦隊を守る
+      const ship = view.own
+        .filter((x) => isShip(x) && x.strength > 0)
+        .map((x) => ({ x, d: Math.hypot(toScreen(cam, x.pos, size.w, size.h).x - p.x, toScreen(cam, x.pos, size.w, size.h).y - p.y) }))
+        .filter((q) => q.d < 15)
+        .sort((q, r) => q.d - r.d)[0]?.x;
+      const over = ship && view.squadrons ? squadronIdOf(ship.id, view) : undefined;
+      // 守る範囲は、守る戦隊の真ん中(空母があれば空母)から測る
+      const anchor = over ? capAnchorPos(over, view, info) : undefined;
+      if (ship && over && anchor) {
+        drag.current = { kind: "cover", start: anchor, sx: p.x, sy: p.y, cam, shift: false, air: coverAir.id, over, tap: hit.id };
+        return;
+      }
+    }
     if (hit && e.button === 0) {
       game.select(hit.id);
       return;
@@ -2349,6 +2397,11 @@ export function MapView({ game }: { game: Game }) {
     if (airSel && packageLeadOf(airSel.id, s)) return;
     if (airSel) {
       const target = contactAt(p.x, p.y);
+      // 区域の哨戒・制空の任務を選んでいれば、押した所を真ん中に、引いた距離を半径にする(離したときに決める。CAP2)
+      if (!target && patrolMissionChosen(airSel, info)) {
+        drag.current = { kind: "cover", start: world, sx: p.x, sy: p.y, cam, shift: false, air: airSel.id };
+        return;
+      }
       // 出す機数:下書きの命令にあればそれ、なければ欄で決めた機数
       const prev = s.orders[airSel.id]?.air;
       const n = prev && prev.kind !== "return" && prev.kind !== "rearm" && prev.kind !== "package" ? prev.aircraft : airSendDraft.get(airSel.id);
@@ -2404,6 +2457,17 @@ export function MapView({ game }: { game: Game }) {
       setCam(panBy(d.cam, -(p.x - d.sx), -(p.y - d.sy)));
     } else if (d.kind === "box") {
       setBox({ x0: d.sx, y0: d.sy, x1: p.x, y1: p.y });
+    } else if (d.kind === "cover") {
+      const u = view.own.find((x) => x.id === d.air);
+      if (u && Math.hypot(p.x - d.sx, p.y - d.sy) > 10) {
+        const w = toWorld(cam, p.x, p.y, size.w, size.h);
+        const radiusM = coverRadius(Math.hypot(w.x - d.start.x, w.y - d.start.y));
+        const prev = s.orders[u.id]?.air;
+        const n = prev && prev.kind !== "return" && prev.kind !== "rearm" && prev.kind !== "package" ? prev.aircraft : airSendDraft.get(u.id);
+        const mission = d.over ? info.fleet?.airMissions?.find((m) => m.kind === "cap")?.id : undefined;
+        const t = coverageThicknessOf(info, d.over ? onStationAircraft(u, info, n, mission) : onStationAircraft(u, info, n, airMissionDraft.get(u.id)?.mission), radiusM);
+        setCoverDrag({ center: d.start, radiusM, text: `${d.over ? "守る範囲" : "半径"} ${Math.round(radiusM / 1000)}km${t !== undefined ? `・${coverageText(t)}` : ""}` });
+      } else setCoverDrag(null);
     } else if (Math.hypot(p.x - d.sx, p.y - d.sy) > 10) {
       setDragFacing({ at: d.start, facing: bearingDeg(d.start, toWorld(cam, p.x, p.y, size.w, size.h)) });
     }
@@ -2452,6 +2516,25 @@ export function MapView({ game }: { game: Game }) {
       });
       game.setGroup(inside.map((u) => u.id));
       setBox(null);
+      return;
+    }
+    if (d?.kind === "cover") {
+      setCoverDrag(null);
+      const u = view.own.find((x) => x.id === d.air);
+      const p = local(e);
+      const moved = Math.hypot(p.x - d.sx, p.y - d.sy) > 10;
+      if (!u) return;
+      if (d.over && !moved) {
+        // 押しただけなら、今までどおり艦を選ぶ
+        if (d.tap) game.select(d.tap);
+        return;
+      }
+      const prev = s.orders[u.id]?.air;
+      const n = prev && prev.kind !== "return" && prev.kind !== "rearm" && prev.kind !== "package" ? prev.aircraft : airSendDraft.get(u.id);
+      const w = toWorld(cam, p.x, p.y, size.w, size.h);
+      const r = coverRadius(Math.hypot(w.x - d.start.x, w.y - d.start.y));
+      if (d.over) game.setOrder(u.id, { air: capOrderWithRadius(u, d.over, r, info, n) as never });
+      else game.setOrder(u.id, { air: (moved ? patrolOrderWithRadius(u, d.start, r, info, n) : airOrderAt(u, undefined, d.start, info, n)) as never });
       return;
     }
     if (d?.kind === "face" && s.selected) {

@@ -360,6 +360,9 @@ export interface SortiePlan {
   land: boolean;
   /** 区域の哨戒の半径(m) */
   areaM?: number;
+  /** 制空の円の半径(区域の哨戒の円か、守る範囲を決めた上空直衛の円。m)と厚さ(CAP1) */
+  coverM?: number;
+  thickness?: number;
   /** 扇の索敵の線の先 */
   fan?: { x: number; y: number }[];
   /** 任務プリセットの名前・高さ */
@@ -369,10 +372,56 @@ export interface SortiePlan {
 
 export const ALTITUDE_NAME: Record<string, string> = { low: "低空", medium: "中高度", high: "高高度" };
 
+/** 制空の厚さの段(CAP1。sim-core の coverageGrade と同じ区切り) */
+export const COVERAGE_NAME = { thick: "厚い", normal: "普通", thin: "薄い" } as const;
+export function coverageGradeOf(t: number): keyof typeof COVERAGE_NAME {
+  return t >= 1.5 ? "thick" : t >= 0.5 ? "normal" : "thin";
+}
+/** 制空の厚さ = 機数 ÷ 基準の機数 × (基準の半径 ÷ 半径)²(ルールパックの airGroups.coverage。なければ出さない) */
+export function coverageThicknessOf(info: ScenarioInfo, aircraft: number, radiusM: number): number | undefined {
+  const cv = info.fleet?.coverage;
+  if (!cv || !(radiusM > 0)) return undefined;
+  return (aircraft / cv.refAircraft) * (cv.refRadiusM / radiusM) ** 2;
+}
+export function coverageText(t: number): string {
+  return `厚さ ${COVERAGE_NAME[coverageGradeOf(t)]}(${t < 10 ? t.toFixed(1) : Math.round(t)})`;
+}
+/** 円の上にいる機数:交代の任務で機数を決めなければ、交代の割合ずつ。ほかは出す機数 */
+export function onStationAircraft(u: OwnUnitView, info: ScenarioInfo, aircraft: number | undefined, missionId: string | undefined): number {
+  const all = aircraftOf(u, info);
+  const rotate = info.fleet?.airMissions?.find((m) => m.id === missionId)?.rotate;
+  if (aircraft !== undefined) return Math.min(all, aircraft);
+  return rotate !== undefined ? Math.max(1, Math.min(all, Math.ceil(all * rotate))) : all;
+}
+
+/**
+ * 地図のドラッグで引いた制空の円の命令(CAP2)。区域の哨戒・制空(交代・全力)は押した所が真ん中・引いた距離が半径。
+ * 半径は「詳しく」の値にも残す(次に押しただけのときに使う)
+ */
+export function patrolOrderWithRadius(u: OwnUnitView, center: { x: number; y: number }, radiusM: number, info: ScenarioInfo, aircraft: number | undefined) {
+  const d = airMissionDraft.get(u.id) ?? {};
+  airMissionDraft.set(u.id, { ...d, radiusM });
+  return airOrderAt(u, undefined, center, info, aircraft);
+}
+
+/** 上空直衛の守る範囲をドラッグで決めた命令(CAP2):守るもの(戦隊)から引いた距離が追う距離 */
+export function capOrderWithRadius(u: OwnUnitView, over: string, pursuitM: number, info: ScenarioInfo, aircraft: number | undefined) {
+  const d = airMissionDraft.get(u.id) ?? {};
+  airMissionDraft.set(u.id, { ...d, pursuitM });
+  const cap = missionsFor(u, info).find((m) => m.kind === "cap");
+  return { kind: "cap" as const, over, pursuitM, ...(cap ? { mission: cap.id } : {}), ...(cap && d.altitude ? { altitude: d.altitude } : {}), ...(aircraft !== undefined ? { aircraft } : {}) };
+}
+
+/** 選んだ任務が区域の円(区域の哨戒・制空)か */
+export function patrolMissionChosen(u: OwnUnitView, info: ScenarioInfo): boolean {
+  const id = airMissionDraft.get(u.id)?.mission;
+  return info.fleet?.airMissions?.find((m) => m.id === id)?.kind === "patrol";
+}
+
 /**
  * 航空隊の出撃の見込み(下書きの命令か、飛んでいる今の任務)。sim-core の airSortieTimes と同じ式で、基地はいまの位置のままとみる
  */
-type PlanOrder = { kind: string; target?: string; over?: string; point?: { x: number; y: number }; area?: { x: number; y: number }; radiusM?: number; sector?: { arcDeg: number; lines?: number }; aircraft?: number; mission?: string; altitude?: "low" | "medium" | "high" };
+type PlanOrder = { kind: string; target?: string; over?: string; point?: { x: number; y: number }; area?: { x: number; y: number }; radiusM?: number; pursuitM?: number; sector?: { arcDeg: number; lines?: number }; aircraft?: number; mission?: string; altitude?: "low" | "medium" | "high" };
 export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefined, view: SideView, info: ScenarioInfo): SortiePlan | null {
   const fleet = info.fleet;
   const spec = fleet?.airToes[u.toe];
@@ -390,6 +439,8 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
   let kind: SortiePlan["kind"];
   let to: { x: number; y: number } | undefined;
   let areaM: number | undefined;
+  let coverM: number | undefined;
+  let onStation = aircraftOf(u, info);
   let fan: { x: number; y: number }[] | undefined;
   let missionId: string | undefined;
   let altitude: SortiePlan["altitude"];
@@ -397,6 +448,8 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
     kind = o.kind === "patrol" ? "cap" : (o.kind as SortiePlan["kind"]);
     to = o.kind === "strike" ? view.contacts.find((c) => c.contactId === o.target)?.pos : o.kind === "cap" ? capAnchorPos(o.over!, view, info) : o.kind === "patrol" ? o.area : o.point;
     if (o.kind === "patrol") areaM = o.radiusM;
+    coverM = o.kind === "patrol" ? o.radiusM : o.kind === "cap" ? o.pursuitM : undefined;
+    onStation = onStationAircraft(u, info, o.aircraft, o.mission);
     if (o.kind === "search" && o.sector && to) {
       const n = Math.min(o.aircraft ?? aircraftOf(u, info), aircraftOf(u, info));
       const lines = Math.max(1, Math.min(o.sector.lines ?? n, fleet.searchMaxLines ?? 6, n));
@@ -407,7 +460,7 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
   } else if (airborne) {
     kind = a.status === "cap" ? "cap" : a.status === "searching" ? "search" : "strike";
     to = a.status === "cap" ? (a.area ? a.area.center : a.overId ? capAnchorPos(a.overId, view, info) : undefined) : a.point;
-    if (a.status === "cap" && a.area) areaM = a.area.radiusM;
+    if (a.status === "cap" && a.area) areaM = coverM = a.area.radiusM;
     missionId = a.mission;
     altitude = a.altitude;
   } else return null;
@@ -433,6 +486,7 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
     outOfRange: Math.hypot(to.x - home.x, to.y - home.y) > spec.radiusM,
     land: a.baseId === undefined,
     ...(areaM !== undefined ? { areaM } : {}),
+    ...(coverM !== undefined ? { coverM, ...(coverageThicknessOf(info, onStation, coverM) !== undefined ? { thickness: coverageThicknessOf(info, onStation, coverM)! } : {}) } : {}),
     ...(fan ? { fan } : {}),
     ...(mission ? { mission } : {}),
     ...(altitude ? { altitude } : {}),
@@ -446,6 +500,7 @@ export function sortieLines(p: SortiePlan, clock: Clock, status: string): string
   if (status !== "attacking" && status !== "cap") out.push(`${p.kind === "cap" ? "直衛の位置に着く" : p.kind === "search" ? "索敵の地点に着く" : "目標に着く"} ${clock(p.arriveAt)}`);
   if (p.kind === "strike") out.push(`攻撃を終えて引き返す ${clock(p.leaveAt)}`);
   if (p.kind === "cap") out.push(`燃料の限りで引き返す ${clock(p.leaveAt)}`);
+  if (p.coverM !== undefined) out.push(`制空の円 半径 ${Math.round(p.coverM / 1000)}km${p.thickness !== undefined ? `・${coverageText(p.thickness)}` : ""}`);
   out.push(`帰着 ${clock(p.homeAt)}`);
   out.push(`積み直しが済み再出撃できる ${clock(p.readyAt)}`);
   return out;
@@ -634,7 +689,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
             <p className="muted" data-testid="air-mission-note">
               {chosen.notes}
               {chosen.loadout && spec.ordnance !== chosen.loadout ? `(${chosen.loadout === "torpedo" ? "魚雷" : "爆弾"}に積み替えてから出ます)` : ""}
-              {chosen.kind === "patrol" ? " 海を押すと、そこを真ん中に哨戒します。" : chosen.kind === "search" ? " 海を押すと、その向き・距離を真ん中に扇で索敵します。" : " 敵の印を押すと出撃します。"}
+              {chosen.kind === "patrol" ? " 海を押したまま引くと、押した所を真ん中・引いた距離を半径の円にします(押しただけなら「詳しく」の半径)。広いほど薄く、狭いほど厚くなります。" : chosen.kind === "search" ? " 海を押すと、その向き・距離を真ん中に扇で索敵します。" : " 敵の印を押すと出撃します。"}
             </p>
           )}
           {missions.length > 0 && (
@@ -657,7 +712,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
               {chosen?.kind === "patrol" && (
                 <label className="row">
                   区域の半径
-                  <input type="range" min={5} max={80} value={Math.round((md.radiusM ?? PATROL_RADIUS_M) / 1000)} data-testid="air-patrol-radius" onChange={(e) => updateDraft({ ...md, radiusM: Number(e.target.value) * 1000 })} />
+                  <input type="range" min={5} max={Math.max(80, Math.round((md.radiusM ?? PATROL_RADIUS_M) / 1000))} value={Math.round((md.radiusM ?? PATROL_RADIUS_M) / 1000)} data-testid="air-patrol-radius" onChange={(e) => updateDraft({ ...md, radiusM: Number(e.target.value) * 1000 })} />
                   <b>{Math.round((md.radiusM ?? PATROL_RADIUS_M) / 1000)}km</b>
                 </label>
               )}
@@ -701,7 +756,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
               {spec.role === "fighter" && (
                 <label className="row" title="上空直衛・区域の哨戒で、守るもの(区域の真ん中)からどこまで敵を追うか">
                   追う距離
-                  <input type="range" min={0} max={100} step={5} value={Math.round((md.pursuitM ?? 0) / 1000)} data-testid="air-pursuit" onChange={(e) => updateDraft({ ...md, pursuitM: Number(e.target.value) * 1000 || undefined })} />
+                  <input type="range" min={0} max={Math.max(100, Math.round((md.pursuitM ?? 0) / 1000))} step={5} value={Math.round((md.pursuitM ?? 0) / 1000)} data-testid="air-pursuit" onChange={(e) => updateDraft({ ...md, pursuitM: Number(e.target.value) * 1000 || undefined })} />
                   <b>{md.pursuitM ? `${Math.round(md.pursuitM / 1000)}km` : "おまかせ"}</b>
                 </label>
               )}
@@ -716,7 +771,7 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
           )}
           <p className="muted">{spec.role === "scout" ? "海を押すと、そこを索敵します。" : "敵の印を押すと攻撃、海を押すと索敵。"}行き先は地図に線で出ます。</p>
           {spec.role === "fighter" && capChoices.length > 0 && (
-            <div className="row" title={capPreset?.rotate !== undefined ? "全機を出すと、決まった割合ずつ交代で上がり続けます(機数を決めると、その機数だけ1回)" : undefined}>
+            <div className="row" title={`${capPreset?.rotate !== undefined ? "全機を出すと、決まった割合ずつ交代で上がり続けます(機数を決めると、その機数だけ1回)。" : ""}地図で味方の艦の印から押したまま引くと、その戦隊の上空直衛を、引いた距離まで追う範囲で出します(広いほど薄い)`}>
               上空直衛{capPreset?.rotate !== undefined ? "(交代で)" : ""}:
               {capChoices.map((id) => (
                 <button key={id} className={capNow === id ? "on" : ""} data-testid={`cap-${id}`} onClick={() => game.setOrder(u.id, { air: withSend({ kind: "cap", over: id, ...(capPreset ? { mission: capPreset.id } : {}), ...(capPreset && md.altitude ? { altitude: md.altitude } : {}), ...(md.pursuitM ? { pursuitM: md.pursuitM } : {}) }) as never })}>
