@@ -816,6 +816,7 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
           radiusM: t.air!.radiusM,
           aircraft: aircraftOf(t),
           speedMpm: t.air!.speedMpm,
+          ...(t.air!.visionM !== undefined ? { visionM: t.air!.visionM } : {}),
           ...(toeOrdnanceKind(id, ctx) ? { ordnance: toeOrdnanceKind(id, ctx)! } : {}),
           ...(nightCapable({ toe: id }, ctx) ? { night: true } : {}),
           ...(airMissiles({ toe: id, strength: 1 } as Unit, ctx).length > 0 ? { missiles: true } : {}),
@@ -844,6 +845,7 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
             id,
             name: m.name,
             kind: m.kind,
+            ...(m.shape ? { shape: m.shape } : {}),
             ...(m.roles ? { roles: m.roles } : {}),
             ...(m.loadout ? { loadout: m.loadout } : {}),
             ...(m.altitude ? { altitude: m.altitude } : {}),
@@ -857,6 +859,8 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
             ...(m.notes ? { notes: m.notes } : {}),
           })),
           searchMaxLines: ctx.rules.airGroups.searchMaxLines,
+          searchMaxWaypoints: ctx.rules.airGroups.searchMaxWaypoints,
+          defaultVisionM: ctx.rules.airGroups.defaultVisionM,
           ...(ctx.rules.airGroups.package
             ? { airPackage: { joinRadiusM: ctx.rules.airGroups.package.joinRadiusM, maxWaypoints: ctx.rules.airGroups.package.maxWaypoints, formUpMaxMinutes: ctx.rules.airGroups.package.formUpMaxMinutes, splitM: ctx.rules.airGroups.package.splitM } }
             : {}),

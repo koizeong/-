@@ -210,7 +210,7 @@ export interface AirState {
   /** ready=発進できる / spotting=甲板に並べて発艦を待つ / outbound=目標へ / attacking=攻撃中 / returning=帰投中 / rearming=積み直し中 / cap=上空直衛 / searching=索敵 */
   status: "ready" | "spotting" | "outbound" | "attacking" | "returning" | "rearming" | "cap" | "searching";
   /** 発艦を待っている命令と、発艦までの残り(秒) */
-  pending?: { kind: "strike"; targetId: string; point: Vec2 } | { kind: "cap"; over: string } | { kind: "search"; point: Vec2 } | { kind: "patrol"; area: Vec2; radiusM: number };
+  pending?: { kind: "strike"; targetId: string; point: Vec2 } | { kind: "cap"; over: string } | { kind: "search"; point: Vec2; route?: Vec2[] } | { kind: "patrol"; area: Vec2; radiusM: number };
   /** 攻撃隊の札(PKG1。この出撃の間。同じ id の隊が1つの攻撃隊) */
   pkg?: import("./air-groups.js").PackageTag;
   /** 進入の向き:beam=舷側へ回り込んでから攻める(AIR2)。approached=回り込んだ */
@@ -251,6 +251,9 @@ export interface AirState {
   altitude?: "low" | "medium" | "high";
   /** この出撃の任務プリセットの id */
   mission?: string;
+  /** 索敵の残りの経由点(この順にたどる。最後が索敵の終わり)と、ぼんやり見えた艦を確かめに寄る点 */
+  route?: Vec2[];
+  probe?: Vec2;
   /** 区域の哨戒の円(この出撃の間) */
   area?: { center: Vec2; radiusM: number };
   /** 持ち場の任務(自動の交代):待機している元の隊が、持ち場の分遣が出ていなければ aircraft 機ずつ出し続ける。帰投の命令でやめる */

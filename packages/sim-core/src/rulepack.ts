@@ -1937,6 +1937,8 @@ export const AirGroupRulesSchema = z.object({
       z.object({
         name: z.string().min(1),
         kind: z.enum(["strike", "patrol", "cap", "search", "alert"]),
+        /** 索敵の形(kind が search のとき):sector=扇(既定)・route=経由点をたどる・area=円の区域を掃く(ユーザー判断 2026-12) */
+        shape: z.enum(["sector", "route", "area"]).optional(),
         roles: z.array(z.string()).optional(),
         loadout: z.enum(["torpedo", "bomb"]).optional(),
         altitude: z.enum(["low", "medium", "high"]).optional(),
@@ -1998,6 +2000,8 @@ export const AirGroupRulesSchema = z.object({
     .optional(),
   /** 扇の索敵で出す索敵線の数の上限(AIR) */
   searchMaxLines: z.number().int().positive().default(6),
+  /** 索敵の経由点の上限(経路の索敵。ユーザー判断 2026-12) */
+  searchMaxWaypoints: z.number().int().positive().default(8),
   /**
    * 進入の向き(AIR2。docs/air-missions.md の9)。approach の beam の隊は、目標から offsetM 横(舷側の側)の点へ回り込んでから攻め、
    * 魚雷の命中が beamTorpedoMultiplier 倍。回り込む間は時間がかかる

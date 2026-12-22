@@ -2463,6 +2463,18 @@
         "kind": "search",
         "notes": "向き・開き・距離の扇を線に割り、1本ずつ機を出す"
       },
+      "routeSearch": {
+        "name": "経路の索敵",
+        "kind": "search",
+        "shape": "route",
+        "notes": "決めた経由点を順にたどって索敵する。往復が行動半径の2倍に収まる所まで経由点を置ける"
+      },
+      "areaSearch": {
+        "name": "区域の索敵",
+        "kind": "search",
+        "shape": "area",
+        "notes": "円の区域を、機を線に分けて外の輪から内へ掃く。航続の届かない所は打ち切る"
+      },
       "sead": {
         "name": "SEAD",
         "kind": "patrol",

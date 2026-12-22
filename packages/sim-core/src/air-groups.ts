@@ -16,6 +16,7 @@ import { toeFire, toeHitPoints } from "./toe.js";
 import { cloneUnit, type AirState, type Unit } from "./unit.js";
 import { refreshSubContacts, subKnownTo, type AswEvent } from "./sea/submarine.js";
 import { formationMembers } from "./orders.js";
+import { searchPlan, type SearchPlan } from "./air-search.js";
 
 /**
  * 盤上の航空隊(編制表の air)。母艦(空母の戦隊)か陸の飛行場を基地にし、目標を指すと飛んで行って攻撃し、
@@ -45,7 +46,11 @@ export type AirOrder =
   /** 即時待機(AIR2):母艦・飛行場で待ち、守るものから radiusM の内に敵の攻撃機・索敵機が来たら aircraft 機ずつ上げて迎え撃つ */
   | ({ kind: "alert"; over: string; radiusM: number; aircraft?: number } & AirMissionFields)
   /** sector:扇の索敵(point の向きと距離を真ん中に、開き arcDeg を線の数で割って1本ずつ分遣を出す。docs/air-missions.md の5) */
-  | ({ kind: "search"; point: Vec2; aircraft?: number; sector?: { arcDeg: number; lines?: number } } & AirMissionFields)
+  /**
+   * route:経由点(この順にたどってから point へ)・area:point を真ん中・radiusM の円を掃く区域の索敵(線ごとに切れ目を受け持つ)。
+   * 往復の道のりが行動半径の2倍を超える経由点は弾き、円は届く所で打ち切る(air-search.ts。docs/air-missions.md の18)
+   */
+  | ({ kind: "search"; point: Vec2; aircraft?: number; sector?: { arcDeg: number; lines?: number }; route?: Vec2[]; area?: { radiusM: number } } & AirMissionFields)
   /** 区域の哨戒:地図に描いた円の上で待ち、入った敵の機を迎え撃つ(戦闘機・早期警戒機) */
   | ({ kind: "patrol"; area: Vec2; radiusM: number; aircraft?: number; pursuitM?: number } & AirMissionFields)
   | { kind: "return" }
@@ -346,6 +351,9 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
   }
   if (o.kind === "patrol" && (!Number.isFinite(o.area.x) || !Number.isFinite(o.area.y) || !(o.radiusM > 0))) return "哨戒の区域が不正です";
   if (o.kind === "search" && o.sector && (!(o.sector.arcDeg > 0) || o.sector.arcDeg > 360 || (o.sector.lines !== undefined && !(o.sector.lines >= 1)))) return "索敵の扇が不正です";
+  if (o.kind === "search" && o.sector && (o.route?.length || o.area)) return "扇の索敵には経由点・区域を付けられません";
+  if (o.kind === "search" && o.route && (o.route.length > (ctx.rules.airGroups.searchMaxWaypoints ?? 8) || o.route.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y)))) return "索敵の経由点が多すぎるか不正です";
+  if (o.kind === "search" && o.area && !(o.area.radiusM > 0)) return "索敵の区域が不正です";
   // 兵装:プリセットの兵装を今積んでいなければ、積み替えられる隊だけ(積み替えてから出る)
   const swap = preset?.loadout ? loadoutSwap(u, preset.loadout, ctx) : null;
   if (swap === undefined) return preset!.loadout === "torpedo" ? "この隊は魚雷を積めません" : "この隊は爆弾を積めません";
@@ -399,7 +407,11 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (!Number.isFinite(o.point.x) || !Number.isFinite(o.point.y)) return "索敵の地点が不正です";
     at = o.point;
   }
-  if (distance(from, at) > effectiveRadiusM(u, all, ctx)) return "行動半径の外です";
+  if (o.kind === "search" && (o.route?.length || o.area)) {
+    const plan = searchPlanFor(u, o, from, all, ctx);
+    if (plan.routeTooLong) return "経由点が遠すぎます(往復で行動半径の2倍を超えます)";
+    if (!plan.reachable) return "索敵の区域まで届きません";
+  } else if (distance(from, at) > effectiveRadiusM(u, all, ctx)) return "行動半径の外です";
   if (o.aircraft !== undefined) {
     if (u.air.status !== "ready") return "機数を分けて出せるのは、待機中の隊だけです";
     if (o.aircraft > aircraftNow(u, ctx)) return "そんなに多くの機はいません";
@@ -635,6 +647,27 @@ export function applyAirOrder(u0: Unit, o0: AirOrder, intel: IntelState, units?:
       }
     }
   }
+  // 経由点・区域の索敵:道筋を作り、区域を線で分けるなら1本ずつ分遣を出す(経由点の点ごとに命令を作り直す)
+  if (o.kind === "search" && (o.route?.length || o.area) && units && ctx && u0.air) {
+    const all = [...units.values()];
+    const from = isAirborne(u0) ? u0.pos : airBasePos(u0, all);
+    if (from) {
+      const plan = searchPlanFor(u0, o, from, all, ctx);
+      const n = Math.min(o.aircraft ?? aircraftNow(u0, ctx), aircraftNow(u0, ctx));
+      const k = u0.air.status === "ready" ? plan.lanes.length : 1;
+      const per = Math.max(1, Math.floor(n / k));
+      const base: { mission?: string; altitude?: AirAltitude } = { ...(o.mission !== undefined ? { mission: o.mission } : {}), ...(o.altitude !== undefined ? { altitude: o.altitude } : {}) };
+      for (let i = 0; i < k; i++) {
+        const lane = plan.lanes[i]!;
+        const lo: AirOrder = { kind: "search", point: lane[lane.length - 1]!, ...(lane.length > 1 ? { route: lane.slice(0, -1) } : {}), ...base };
+        const left = aircraftNow(u0, ctx);
+        const want = i === k - 1 ? n - per * (k - 1) : per;
+        const g = u0.air.status === "ready" && want < left ? detachAirGroup(u0, want, units, ctx) : u0;
+        launchAir(g, lo, intel, units, ctx);
+      }
+      return;
+    }
+  }
   // 主任務の一部を直衛へ:戦闘機の隊の capShare を母艦・飛行場の上空直衛に残し、残りで攻撃に出る
   if (o.kind === "strike" && o.capShare !== undefined && units && ctx && u0.air?.status === "ready" && u0.air.baseId !== undefined) {
     const all = aircraftNow(u0, ctx);
@@ -724,6 +757,8 @@ function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, 
   setOrDelete(a, "flares", o.kind === "strike" && preset?.flares ? true : undefined);
   setOrDelete(a, "sead", o.kind === "patrol" && preset?.sead ? true : undefined);
   delete a.refueled;
+  delete a.route;
+  delete a.probe;
   const deck = ctx?.rules.airGroups?.deck;
   const carrier = a.baseId !== undefined ? units?.get(a.baseId) : undefined;
   if (deck && carrier && a.status === "ready") {
@@ -736,7 +771,7 @@ function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, 
       a.pending = { kind: "strike", targetId: id, point: { ...e.lastSeenPos } };
     } else if (o.kind === "cap") a.pending = { kind: "cap", over: o.over };
     else if (o.kind === "patrol") a.pending = { kind: "patrol", area: { ...o.area }, radiusM: o.radiusM };
-    else a.pending = { kind: "search", point: { ...o.point } };
+    else a.pending = { kind: "search", point: { ...o.point }, ...(o.kind === "search" && o.route?.length ? { route: o.route.map((p) => ({ ...p })) } : {}) };
     return;
   }
   if (o.kind === "strike") {
@@ -758,7 +793,7 @@ function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, 
     delete a.targetId;
   } else {
     a.status = "searching";
-    a.point = { ...o.point };
+    setSearchPath(a, o.point, o.kind === "search" ? o.route : undefined);
     delete a.targetId;
     delete a.overId;
     delete a.area;
@@ -836,7 +871,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         a.area = { center: { ...p.area }, radiusM: p.radiusM };
       } else {
         a.status = "searching";
-        a.point = { ...p.point };
+        setSearchPath(a, p.point, p.route);
       }
       emit({ t: tEnd, unitId: u.id, type: "airLaunched" });
       continue;
@@ -1061,9 +1096,19 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
           continue;
         }
         const vague = seen.filter((x) => x.level === 1).sort((p, q) => distance(p.e.pos, u.pos) - distance(q.e.pos, u.pos) || (p.e.id < q.e.id ? -1 : 1))[0];
-        if (vague) a.point = { ...vague.e.pos };
+        if (vague) a.probe = { ...vague.e.pos };
       }
-      if (fly(a.point!)) a.status = "returning";
+      // ぼんやり見えた艦を確かめに寄ってから、道筋(経由点 → 最後の点)へ戻る
+      if (a.probe) {
+        if (fly(a.probe)) delete a.probe;
+        continue;
+      }
+      if (fly(a.point!)) {
+        const next = a.route?.shift();
+        if (a.route && a.route.length === 0) delete a.route;
+        if (next) a.point = next;
+        else a.status = "returning";
+      }
       continue;
     }
     if (a.status === "outbound") {
@@ -1877,4 +1922,22 @@ export function stepAirAsw(units: readonly Unit[], t: number, dt: number, ctx: S
     }
   }
   return events;
+}
+
+/** 索敵の道筋を飛ぶ隊に入れる:経由点から先にたどり、最後が point(経由点・区域の索敵。docs/air-missions.md の18) */
+function setSearchPath(a: AirState, point: Vec2, route: readonly Vec2[] | undefined): void {
+  const pts = [...(route ?? []), point].map((p) => ({ ...p }));
+  a.point = pts[0]!;
+  if (pts.length > 1) a.route = pts.slice(1);
+  else delete a.route;
+  delete a.probe;
+}
+
+/** 索敵の命令の道筋(往復で行動半径の2倍まで。区域は待機中の隊なら機数・線の上限で分ける) */
+export function searchPlanFor(u: Unit, o: Extract<AirOrder, { kind: "search" }>, from: Vec2, all: readonly Unit[], ctx: SimContext): SearchPlan {
+  const spec = ctx.toes.toes[u.toe]!.air!;
+  const n = Math.min(o.aircraft ?? aircraftNow(u, ctx), aircraftNow(u, ctx));
+  const lanes = o.area && u.air?.status === "ready" ? Math.max(1, Math.min(n, ctx.rules.airGroups?.searchMaxLines ?? 6)) : 1;
+  const vision = spec.visionM ?? ctx.rules.airGroups?.defaultVisionM ?? 30000;
+  return searchPlan(from, o.point, o.route, o.area?.radiusM, lanes, vision, 2 * effectiveRadiusM(u, all, ctx));
 }

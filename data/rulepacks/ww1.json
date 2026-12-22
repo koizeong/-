@@ -2429,6 +2429,18 @@
         "name": "扇の索敵",
         "kind": "search",
         "notes": "向き・開き・距離の扇を線に割り、1本ずつ機を出す"
+      },
+      "routeSearch": {
+        "name": "経路の索敵",
+        "kind": "search",
+        "shape": "route",
+        "notes": "決めた経由点を順にたどって索敵する。往復が行動半径の2倍に収まる所まで経由点を置ける"
+      },
+      "areaSearch": {
+        "name": "区域の索敵",
+        "kind": "search",
+        "shape": "area",
+        "notes": "円の区域を、機を線に分けて外の輪から内へ掃く。航続の届かない所は打ち切る"
       }
     },
     "missionsNotes": "2026-12(ユーザー判断)。任務プリセット(docs/air-missions.md の2)。交代の割合 0.34 は「3分の1が上、3分の1が行き帰り、3分の1が積み直し」の目安(TODO(要裏取り):出典候補は Lundstrom『The First Team』の直衛の回し方、CMO の「3分の1の決まり」)。数値は仮置き",

@@ -12,7 +12,7 @@ import { unitLabel } from "./names.js";
 import { bigSeaEvents, drawBigSeaEvents, drawMissileTrails, drawShellFire, drawTorpedoWakes } from "./seafx.js";
 import { drawAirShowHits, drawHitMarks } from "./hitfx.js";
 import { describe } from "./eventText.js";
-import { aircraftOf, airMissionDraft, capAnchorPos, airOrderAt, airSendDraft, ALTITUDE_NAME, capOrderWithRadius, coverageText, coverageThicknessOf, onStationAircraft, patrolMissionChosen, patrolOrderWithRadius, sortiePlan } from "./FleetList.js";
+import { addSearchWaypoint, aircraftOf, airMissionDraft, capAnchorPos, airOrderAt, airSendDraft, ALTITUDE_NAME, areaSearchOrderWithRadius, capOrderWithRadius, coverageText, coverageThicknessOf, onStationAircraft, patrolMissionChosen, patrolOrderWithRadius, searchShapeChosen, sortiePlan } from "./FleetList.js";
 import { packageLeadOf, packagePlan } from "./AirPackage.js";
 import { mapLook, terrainArtImage } from "./terrainArt.js";
 import { ambushTeamPointError } from "./ambushTeam.js";
@@ -294,6 +294,17 @@ export function MapView({ game }: { game: Game }) {
   const drag = useRef<{ kind: "pan" | "order" | "box" | "face" | "cover"; start: Vec2; sx: number; sy: number; cam: Camera; shift: boolean; air?: string; over?: string; tap?: string } | null>(null);
   /** 制空の円をドラッグで引いている間(CAP2):真ん中・半径・厚さを地図に出す */
   const [coverDrag, setCoverDrag] = useState<{ center: Vec2; radiusM: number; text: string } | null>(null);
+  // 索敵の経由点の下書きは、そのターンだけ(次のターンに持ち越さない)
+  useEffect(() => {
+    for (const [k, d] of airMissionDraft) if (d.route) airMissionDraft.set(k, { ...d, route: undefined });
+  }, [view.turn]);
+  /** 索敵の経由点を足せなかった理由などの短い知らせ(数秒で消える) */
+  const [airNote, setAirNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (!airNote) return;
+    const t = setTimeout(() => setAirNote(null), 3500);
+    return () => clearTimeout(t);
+  }, [airNote]);
   /** 範囲選択の枠(画面の座標) */
   const [box, setBox] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [dragFacing, setDragFacing] = useState<{ at: Vec2; facing: number | null } | null>(null);
@@ -1733,15 +1744,40 @@ export function MapView({ game }: { game: Game }) {
         g.strokeStyle = order?.air ? "#e67e22" : myColor;
         g.lineWidth = 2;
         g.setLineDash(order?.air ? [] : [6, 4]);
-        g.beginPath();
-        g.moveTo(a0.x, a0.y);
-        g.lineTo(b0.x, b0.y);
-        g.stroke();
-        g.setLineDash([3, 5]);
-        g.beginPath();
-        g.moveTo(b0.x, b0.y);
-        g.lineTo(h0.x, h0.y);
-        g.stroke();
+        if (plan.path) {
+          // 経路・区域の索敵:線ごとの道筋(経由点に小さな印)と、それぞれの終わりから基地への帰り
+          for (const lane of plan.path) {
+            g.setLineDash(order?.air ? [] : [6, 4]);
+            g.beginPath();
+            g.moveTo(a0.x, a0.y);
+            for (const q of lane) {
+              const q0 = S(q);
+              g.lineTo(q0.x, q0.y);
+            }
+            g.stroke();
+            if (plan.path.length === 1)
+              for (const q of lane.slice(0, -1)) {
+                const q0 = S(q);
+                g.strokeRect(q0.x - 3, q0.y - 3, 6, 6);
+              }
+            const e0 = S(lane[lane.length - 1]!);
+            g.setLineDash([3, 5]);
+            g.beginPath();
+            g.moveTo(e0.x, e0.y);
+            g.lineTo(h0.x, h0.y);
+            g.stroke();
+          }
+        } else {
+          g.beginPath();
+          g.moveTo(a0.x, a0.y);
+          g.lineTo(b0.x, b0.y);
+          g.stroke();
+          g.setLineDash([3, 5]);
+          g.beginPath();
+          g.moveTo(b0.x, b0.y);
+          g.lineTo(h0.x, h0.y);
+          g.stroke();
+        }
         g.setLineDash([]);
         g.beginPath();
         g.arc(b0.x, b0.y, plan.kind === "cap" ? 10 : 6, 0, Math.PI * 2);
@@ -1749,10 +1785,11 @@ export function MapView({ game }: { game: Game }) {
         // 区域の哨戒の円(守る範囲を決めた直衛の円も)と、扇の索敵の線。制空の厚さを円の上に
         const coverR = plan.areaM ?? plan.coverM;
         if (coverR !== undefined) {
+          const c0 = plan.areaCenter ? S(plan.areaCenter) : b0;
           g.setLineDash([10, 5]);
           g.fillStyle = (order?.air ? "#e67e22" : myColor) + "1a";
           g.beginPath();
-          g.arc(b0.x, b0.y, coverR * cam.scale, 0, Math.PI * 2);
+          g.arc(c0.x, c0.y, coverR * cam.scale, 0, Math.PI * 2);
           g.fill();
           g.stroke();
           g.setLineDash([]);
@@ -2397,8 +2434,18 @@ export function MapView({ game }: { game: Game }) {
     if (airSel && packageLeadOf(airSel.id, s)) return;
     if (airSel) {
       const target = contactAt(p.x, p.y);
-      // 区域の哨戒・制空の任務を選んでいれば、押した所を真ん中に、引いた距離を半径にする(離したときに決める。CAP2)
-      if (!target && patrolMissionChosen(airSel, info)) {
+      const shape = searchShapeChosen(airSel, info);
+      // 経路・区域の索敵:Shift+クリックで経由点を足す(往復が届く所まで)
+      if (!target && e.shiftKey && (shape === "route" || shape === "area")) {
+        const prev = s.orders[airSel.id]?.air;
+        const res = addSearchWaypoint(airSel, world, view, info, prev);
+        if ("error" in res) setAirNote(res.error);
+        else if (prev?.kind === "search") game.setOrder(airSel.id, { air: { ...prev, route: res.route } as never });
+        else setAirNote(`経由点 ${res.route.length}つ。最後に${shape === "area" ? "円を描いて" : "海を押して"}終わりを決めます`);
+        return;
+      }
+      // 区域の哨戒・制空の任務・区域の索敵を選んでいれば、押した所を真ん中に、引いた距離を半径にする(離したときに決める。CAP2)
+      if (!target && (patrolMissionChosen(airSel, info) || shape === "area")) {
         drag.current = { kind: "cover", start: world, sx: p.x, sy: p.y, cam, shift: false, air: airSel.id };
         return;
       }
@@ -2465,8 +2512,9 @@ export function MapView({ game }: { game: Game }) {
         const prev = s.orders[u.id]?.air;
         const n = prev && prev.kind !== "return" && prev.kind !== "rearm" && prev.kind !== "package" ? prev.aircraft : airSendDraft.get(u.id);
         const mission = d.over ? info.fleet?.airMissions?.find((m) => m.kind === "cap")?.id : undefined;
-        const t = coverageThicknessOf(info, d.over ? onStationAircraft(u, info, n, mission) : onStationAircraft(u, info, n, airMissionDraft.get(u.id)?.mission), radiusM);
-        setCoverDrag({ center: d.start, radiusM, text: `${d.over ? "守る範囲" : "半径"} ${Math.round(radiusM / 1000)}km${t !== undefined ? `・${coverageText(t)}` : ""}` });
+        const searching = !d.over && searchShapeChosen(u, info) === "area";
+        const t = searching ? undefined : coverageThicknessOf(info, d.over ? onStationAircraft(u, info, n, mission) : onStationAircraft(u, info, n, airMissionDraft.get(u.id)?.mission), radiusM);
+        setCoverDrag({ center: d.start, radiusM, text: `${d.over ? "守る範囲" : searching ? "索敵の区域 半径" : "半径"} ${Math.round(radiusM / 1000)}km${t !== undefined ? `・${coverageText(t)}` : ""}` });
       } else setCoverDrag(null);
     } else if (Math.hypot(p.x - d.sx, p.y - d.sy) > 10) {
       setDragFacing({ at: d.start, facing: bearingDeg(d.start, toWorld(cam, p.x, p.y, size.w, size.h)) });
@@ -2534,6 +2582,7 @@ export function MapView({ game }: { game: Game }) {
       const w = toWorld(cam, p.x, p.y, size.w, size.h);
       const r = coverRadius(Math.hypot(w.x - d.start.x, w.y - d.start.y));
       if (d.over) game.setOrder(u.id, { air: capOrderWithRadius(u, d.over, r, info, n) as never });
+      else if (searchShapeChosen(u, info) === "area") game.setOrder(u.id, { air: (moved ? areaSearchOrderWithRadius(u, d.start, r, info, n) : airOrderAt(u, undefined, d.start, info, n)) as never });
       else game.setOrder(u.id, { air: (moved ? patrolOrderWithRadius(u, d.start, r, info, n) : airOrderAt(u, undefined, d.start, info, n)) as never });
       return;
     }
@@ -2578,6 +2627,11 @@ export function MapView({ game }: { game: Game }) {
         <path d="M44 0 L0 5 L-6 0 L0 -5 Z M-44 0 L0 5 L6 0 L0 -5 Z" fill="none" stroke="currentColor" strokeWidth="0.8" />
         <text y="-47" textAnchor="middle" fontSize="13" fontWeight="bold" fill="currentColor">N</text>
       </svg>
+      {airNote && !s.targeting && (
+        <div className="hint" data-testid="air-note">
+          {airNote}
+        </div>
+      )}
       {s.targeting && (
         <div className="hint">
           {s.targeting.kind === "demolishBridge" || s.targeting.kind === "repairBridge"

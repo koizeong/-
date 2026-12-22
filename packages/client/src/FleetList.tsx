@@ -1,4 +1,4 @@
-import type { OwnUnitView, SideView } from "@brigade/sim-core";
+import { pathLength, searchPlan, type OwnUnitView, type SearchPlan, type SideView } from "@brigade/sim-core";
 import type { ScenarioInfo } from "@brigade/protocol";
 import { useState } from "react";
 import { isAir, isShip, type Game } from "./game.js";
@@ -260,11 +260,15 @@ export interface AirMissionDraft {
   capShare?: number | undefined;
   pursuitM?: number | undefined;
   alertRadiusM?: number | undefined;
+  /** 経路・区域の索敵の経由点(Shift+クリックで足す)と区域の半径(m) */
+  route?: { x: number; y: number }[] | undefined;
+  areaRadiusM?: number | undefined;
 }
 export const ALERT_RADIUS_M = 60000;
 export const airMissionDraft = new Map<string, AirMissionDraft>();
 export const PATROL_RADIUS_M = 20000;
 export const SECTOR_ARC_DEG = 60;
+export const AREA_SEARCH_RADIUS_M = 40000;
 
 type AirMission = NonNullable<NonNullable<ScenarioInfo["fleet"]>["airMissions"]>[number];
 
@@ -313,7 +317,12 @@ export function airOrderAt(u: OwnUnitView, target: string | undefined, point: { 
       ...(d.capShare ? { capShare: d.capShare } : {}),
     };
   if (m?.kind === "patrol") return { kind: "patrol" as const, area: point, radiusM: d.radiusM ?? PATROL_RADIUS_M, ...extra, ...with_("patrol"), ...(d.pursuitM ? { pursuitM: d.pursuitM } : {}) };
-  if (m?.kind === "search") return { kind: "search" as const, point, sector: { arcDeg: d.arcDeg ?? SECTOR_ARC_DEG, ...(d.lines !== undefined ? { lines: d.lines } : {}) }, ...extra, ...with_("search") };
+  if (m?.kind === "search") {
+    const route = d.route?.length ? { route: d.route } : {};
+    if (m.shape === "route") return { kind: "search" as const, point, ...route, ...extra, ...with_("search") };
+    if (m.shape === "area") return { kind: "search" as const, point, area: { radiusM: d.areaRadiusM ?? AREA_SEARCH_RADIUS_M }, ...route, ...extra, ...with_("search") };
+    return { kind: "search" as const, point, sector: { arcDeg: d.arcDeg ?? SECTOR_ARC_DEG, ...(d.lines !== undefined ? { lines: d.lines } : {}) }, ...extra, ...with_("search") };
+  }
   return { kind: "search" as const, point, ...extra };
 }
 
@@ -384,6 +393,11 @@ export interface SortiePlan {
   thickness?: number;
   /** 扇の索敵の線の先 */
   fan?: { x: number; y: number }[];
+  /** 経路・区域の索敵の道筋(線ごと。基地は含まない)と、往復の後にまだ飛べる道のり(m) */
+  path?: { x: number; y: number }[][];
+  rangeLeftM?: number;
+  /** 区域の索敵の円の真ん中(道筋の終わりと違う) */
+  areaCenter?: { x: number; y: number };
   /** 任務プリセットの名前・高さ */
   mission?: string;
   altitude?: "low" | "medium" | "high";
@@ -437,10 +451,65 @@ export function patrolMissionChosen(u: OwnUnitView, info: ScenarioInfo): boolean
   return info.fleet?.airMissions?.find((m) => m.id === id)?.kind === "patrol";
 }
 
+/** 選んだ索敵の形(扇・経路・区域)。索敵の任務を選んでいなければ undefined */
+export function searchShapeChosen(u: OwnUnitView, info: ScenarioInfo): "sector" | "route" | "area" | undefined {
+  const id = airMissionDraft.get(u.id)?.mission;
+  const m = info.fleet?.airMissions?.find((x) => x.id === id);
+  return m?.kind === "search" ? (m.shape ?? "sector") : undefined;
+}
+
+/** 区域の索敵の円をドラッグで決めた命令 */
+export function areaSearchOrderWithRadius(u: OwnUnitView, center: { x: number; y: number }, radiusM: number, info: ScenarioInfo, aircraft: number | undefined) {
+  const d = airMissionDraft.get(u.id) ?? {};
+  airMissionDraft.set(u.id, { ...d, areaRadiusM: radiusM });
+  return airOrderAt(u, undefined, center, info, aircraft);
+}
+
+/**
+ * 索敵の道筋の見込み(sim-core の searchPlanFor と同じ:往復で行動半径の2倍まで、区域は待機中の隊なら線に分ける)。
+ * 給油機の延びは見ない
+ */
+export function searchPlanOf(u: OwnUnitView, o: { point: { x: number; y: number }; route?: { x: number; y: number }[]; area?: { radiusM: number }; aircraft?: number }, view: SideView, info: ScenarioInfo): SearchPlan | null {
+  const spec = info.fleet?.airToes[u.toe];
+  const home = basePosOf(u, view);
+  if (!spec || !home) return null;
+  const now = aircraftOf(u, info);
+  const n = Math.min(o.aircraft ?? now, now);
+  const lanes = o.area && u.air?.status === "ready" ? Math.max(1, Math.min(n, info.fleet?.searchMaxLines ?? 6)) : 1;
+  const from = u.air && ["outbound", "attacking", "cap", "searching"].includes(u.air.status) ? u.pos : home;
+  return searchPlan(from, o.point, o.route, o.area?.radiusM, lanes, spec.visionM ?? info.fleet?.defaultVisionM ?? 30000, 2 * spec.radiusM);
+}
+
+/**
+ * 経路・区域の索敵の経由点を足す(Shift+クリック)。往復が行動半径の2倍を超える点は足さずに理由を返す。
+ * 下書きの命令があれば、その道筋にも足す
+ */
+export function addSearchWaypoint(u: OwnUnitView, p: { x: number; y: number }, view: SideView, info: ScenarioInfo, order: { kind: string; point?: { x: number; y: number } } | undefined): { route: { x: number; y: number }[] } | { error: string } {
+  const d = airMissionDraft.get(u.id) ?? {};
+  const max = info.fleet?.searchMaxWaypoints ?? 8;
+  const route = [...(d.route ?? []), { x: p.x, y: p.y }];
+  if (route.length > max) return { error: `経由点は ${max} までです` };
+  // 終わりの点がまだなければ、足した点を終わりと見て往復を測る
+  const end = order?.kind === "search" && order.point ? order.point : p;
+  const plan = searchPlanOf(u, { point: end, route: order?.kind === "search" && order.point ? route : route.slice(0, -1) }, view, info);
+  if (plan?.routeTooLong) return { error: "そこまでは往復で航続が足りません" };
+  airMissionDraft.set(u.id, { ...d, route });
+  return { route };
+}
+
+/** 道筋の往復のあと、まだ飛べる道のり(m)。区域の索敵は掃き方を打ち切るので出さない */
+export function searchRangeLeft(u: OwnUnitView, o: { point: { x: number; y: number }; route?: { x: number; y: number }[]; area?: { radiusM: number } }, view: SideView, info: ScenarioInfo): number | undefined {
+  const spec = info.fleet?.airToes[u.toe];
+  const home = basePosOf(u, view);
+  if (!spec || !home || o.area) return undefined;
+  const pts = [...(o.route ?? []), o.point];
+  return 2 * spec.radiusM - pathLength(home, pts) - Math.hypot(pts[pts.length - 1]!.x - home.x, pts[pts.length - 1]!.y - home.y);
+}
+
 /**
  * 航空隊の出撃の見込み(下書きの命令か、飛んでいる今の任務)。sim-core の airSortieTimes と同じ式で、基地はいまの位置のままとみる
  */
-type PlanOrder = { kind: string; target?: string; over?: string; point?: { x: number; y: number }; area?: { x: number; y: number }; radiusM?: number; pursuitM?: number; sector?: { arcDeg: number; lines?: number }; aircraft?: number; mission?: string; altitude?: "low" | "medium" | "high" };
+type PlanOrder = { kind: string; target?: string; over?: string; point?: { x: number; y: number }; area?: { x: number; y: number } | { radiusM: number }; route?: { x: number; y: number }[]; radiusM?: number; pursuitM?: number; sector?: { arcDeg: number; lines?: number }; aircraft?: number; mission?: string; altitude?: "low" | "medium" | "high" };
 export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefined, view: SideView, info: ScenarioInfo): SortiePlan | null {
   const fleet = info.fleet;
   const spec = fleet?.airToes[u.toe];
@@ -461,12 +530,26 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
   let coverM: number | undefined;
   let onStation = aircraftOf(u, info);
   let fan: { x: number; y: number }[] | undefined;
+  let path: { x: number; y: number }[][] | undefined;
+  let rangeLeftM: number | undefined;
+  let areaCenter: { x: number; y: number } | undefined;
   let missionId: string | undefined;
   let altitude: SortiePlan["altitude"];
   if (o && o.kind !== "return" && o.kind !== "rearm" && o.kind !== "package") {
     kind = o.kind === "patrol" ? "cap" : (o.kind as SortiePlan["kind"]);
-    to = o.kind === "strike" ? view.contacts.find((c) => c.contactId === o.target)?.pos : o.kind === "cap" ? capAnchorPos(o.over!, view, info) : o.kind === "patrol" ? o.area : o.point;
+    to = o.kind === "strike" ? view.contacts.find((c) => c.contactId === o.target)?.pos : o.kind === "cap" ? capAnchorPos(o.over!, view, info) : o.kind === "patrol" ? (o.area as { x: number; y: number }) : o.point;
     if (o.kind === "patrol") areaM = o.radiusM;
+    // 経路・区域の索敵:道筋(sim-core と同じ作り方)
+    const sArea = o.kind === "search" && o.area && "radiusM" in o.area ? o.area : undefined;
+    if (o.kind === "search" && o.point && (o.route?.length || sArea)) {
+      const sp = searchPlanOf(u, { point: o.point, ...(o.route ? { route: o.route } : {}), ...(sArea ? { area: sArea } : {}), ...(o.aircraft !== undefined ? { aircraft: o.aircraft } : {}) }, view, info);
+      if (sp) path = sp.lanes;
+      if (sArea) {
+        areaM = sArea.radiusM;
+        areaCenter = o.point;
+      }
+      rangeLeftM = searchRangeLeft(u, { point: o.point, ...(o.route ? { route: o.route } : {}), ...(sArea ? { area: sArea } : {}) }, view, info);
+    }
     coverM = o.kind === "patrol" ? o.radiusM : o.kind === "cap" ? o.pursuitM : undefined;
     onStation = onStationAircraft(u, info, o.aircraft, o.mission);
     if (o.kind === "search" && o.sector && to) {
@@ -480,6 +563,8 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
     kind = a.status === "cap" ? "cap" : a.status === "searching" ? "search" : "strike";
     to = a.status === "cap" ? (a.area ? a.area.center : a.overId ? capAnchorPos(a.overId, view, info) : undefined) : a.point;
     if (a.status === "cap" && a.area) areaM = coverM = a.area.radiusM;
+    // 索敵の残りの経由点
+    if (a.status === "searching" && a.point && a.route?.length) path = [[a.point, ...a.route]];
     missionId = a.mission;
     altitude = a.altitude;
   } else return null;
@@ -487,7 +572,10 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
   const from = airborne ? u.pos : home;
   const launchWait = airborne ? 0 : a.status === "spotting" ? (a.launchInSec ?? 0) : (fleet.launchMinutes ?? 0) * 60;
   const launchAt = now + launchWait;
-  const arriveAt = a.status === "attacking" ? now : launchAt + Math.hypot(to.x - from.x, to.y - from.y) / speed;
+  // 経路・区域の索敵は、いちばん長い線の道筋の終わりで引き返す
+  const longest = path ? path.reduce((b, l) => (pathLength(from, l) > pathLength(from, b) ? l : b), path[0]!) : undefined;
+  if (longest && kind === "search") to = longest[longest.length - 1]!;
+  const arriveAt = a.status === "attacking" ? now : launchAt + (longest && kind === "search" ? pathLength(from, longest) : Math.hypot(to.x - from.x, to.y - from.y)) / speed;
   const leaveAt =
     kind === "strike" ? (a.status === "attacking" ? now + (a.attackLeftSec ?? 0) : arriveAt + strikeMin * 60) : kind === "cap" ? (a.status === "cap" && a.untilSec !== undefined ? a.untilSec : arriveAt + capMin * 60) : arriveAt;
   const homeAt = leaveAt + Math.hypot(home.x - to.x, home.y - to.y) / speed;
@@ -502,11 +590,14 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
     leaveAt,
     homeAt,
     readyAt: homeAt + turn * 60,
-    outOfRange: Math.hypot(to.x - home.x, to.y - home.y) > spec.radiusM,
+    outOfRange: path ? (rangeLeftM ?? 0) < 0 : Math.hypot(to.x - home.x, to.y - home.y) > spec.radiusM,
     land: a.baseId === undefined,
     ...(areaM !== undefined ? { areaM } : {}),
     ...(coverM !== undefined ? { coverM, ...(coverageThicknessOf(info, onStation, coverM) !== undefined ? { thickness: coverageThicknessOf(info, onStation, coverM)! } : {}) } : {}),
     ...(fan ? { fan } : {}),
+    ...(path ? { path } : {}),
+    ...(rangeLeftM !== undefined ? { rangeLeftM } : {}),
+    ...(areaCenter ? { areaCenter } : {}),
     ...(mission ? { mission } : {}),
     ...(altitude ? { altitude } : {}),
   };
@@ -516,7 +607,9 @@ export function sortiePlan(u: OwnUnitView, order: { air?: PlanOrder } | undefine
 export function sortieLines(p: SortiePlan, clock: Clock, status: string): string[] {
   const out: string[] = [];
   if (status === "ready" || status === "spotting") out.push(`${p.land ? "離陸" : "発艦"} ${clock(p.launchAt)}`);
-  if (status !== "attacking" && status !== "cap") out.push(`${p.kind === "cap" ? "直衛の位置に着く" : p.kind === "search" ? "索敵の地点に着く" : "目標に着く"} ${clock(p.arriveAt)}`);
+  if (status !== "attacking" && status !== "cap") out.push(`${p.kind === "cap" ? "直衛の位置に着く" : p.kind === "search" ? (p.path ? "道筋を飛び終えて引き返す" : "索敵の地点に着く") : "目標に着く"} ${clock(p.arriveAt)}`);
+  if (p.path) out.push(p.path.length > 1 ? `${p.path.length}本の線に分けて円を掃く(届かない所は打ち切る)` : `経由点 ${p.path[0]!.length - 1}つ`);
+  if (p.rangeLeftM !== undefined) out.push(p.rangeLeftM >= 0 ? `往復の後の航続の余り ${Math.round(p.rangeLeftM / 1000)}km` : `航続が ${Math.round(-p.rangeLeftM / 1000)}km 足りません(弾かれます)`);
   if (p.kind === "strike") out.push(`攻撃を終えて引き返す ${clock(p.leaveAt)}`);
   if (p.kind === "cap") out.push(`燃料の限りで引き返す ${clock(p.leaveAt)}`);
   if (p.coverM !== undefined) out.push(`制空の円 半径 ${Math.round(p.coverM / 1000)}km${p.thickness !== undefined ? `・${coverageText(p.thickness)}` : ""}`);
@@ -715,7 +808,13 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
             <p className="muted" data-testid="air-mission-note">
               {chosen.notes}
               {chosen.loadout && spec.ordnance !== chosen.loadout ? `(${chosen.loadout === "torpedo" ? "魚雷" : "爆弾"}に積み替えてから出ます)` : ""}
-              {chosen.kind === "patrol" ? " 海を押したまま引くと、押した所を真ん中・引いた距離を半径の円にします(押しただけなら「詳しく」の半径)。広いほど薄く、狭いほど厚くなります。" : chosen.kind === "search" ? " 海を押すと、その向き・距離を真ん中に扇で索敵します。" : " 敵の印を押すと出撃します。"}
+              {chosen.kind === "patrol" ? " 海を押したまま引くと、押した所を真ん中・引いた距離を半径の円にします(押しただけなら「詳しく」の半径)。広いほど薄く、狭いほど厚くなります。" : chosen.kind === "search"
+                  ? chosen.shape === "route"
+                    ? " 海を Shift+クリックして経由点を足し、最後に海を押した所まで飛んで帰ります。"
+                    : chosen.shape === "area"
+                      ? " 海を押したまま引くと、押した所を真ん中・引いた距離を半径の円を掃きます。先に Shift+クリックで経由点も足せます。"
+                      : " 海を押すと、その向き・距離を真ん中に扇で索敵します。"
+                  : " 敵の印を押すと出撃します。"}
             </p>
           )}
           {missions.length > 0 && (
@@ -742,7 +841,26 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
                   <b>{Math.round((md.radiusM ?? PATROL_RADIUS_M) / 1000)}km</b>
                 </label>
               )}
-              {chosen?.kind === "search" && (
+              {chosen?.kind === "search" && (chosen.shape === "route" || chosen.shape === "area") && (
+                <>
+                  {chosen.shape === "area" && (
+                    <label className="row">
+                      区域の半径
+                      <input type="range" min={10} max={150} step={5} value={Math.round((md.areaRadiusM ?? AREA_SEARCH_RADIUS_M) / 1000)} data-testid="air-area-radius" onChange={(e) => updateDraft({ ...md, areaRadiusM: Number(e.target.value) * 1000 })} />
+                      <b>{Math.round((md.areaRadiusM ?? AREA_SEARCH_RADIUS_M) / 1000)}km</b>
+                    </label>
+                  )}
+                  <p className="row" data-testid="air-search-route">
+                    経由点 {md.route?.length ?? 0}/{info.fleet?.searchMaxWaypoints ?? 8}
+                    {(md.route?.length ?? 0) > 0 && (
+                      <button className="link" data-testid="air-search-route-clear" onClick={() => updateDraft({ ...md, route: undefined })}>
+                        経由点を消す
+                      </button>
+                    )}
+                  </p>
+                </>
+              )}
+              {chosen?.kind === "search" && (chosen.shape ?? "sector") === "sector" && (
                 <>
                   <label className="row">
                     扇の開き

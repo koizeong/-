@@ -110,11 +110,14 @@ export interface ScenarioInfo {
     /** loadout・loadouts:兵装を選べる航空隊の今の兵装と、選べる兵装(積み替えの時間(分)・その兵装の編制表の ID) */
     /** ordnance:積んでいる爆弾・魚雷の種類(loadouts の kind も) */
     /** night:夜に飛べる・missiles:対艦誘導弾を積む・antiRadiation:対電波放射源の誘導弾を積む・jammer:電子妨害の機・tanker:給油機(AIR3) */
-    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[]; night?: boolean; missiles?: boolean; antiRadiation?: boolean; jammer?: boolean; tanker?: boolean }>;
+    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[]; night?: boolean; missiles?: boolean; antiRadiation?: boolean; jammer?: boolean; tanker?: boolean; visionM?: number }>;
     turnaroundMinutes: number;
     /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
-    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
+    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; shape?: "sector" | "route" | "area"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
     searchMaxLines?: number;
+    searchMaxWaypoints?: number;
+    /** 空から見つけられる距離の既定(m。区域の索敵の輪の間を見込むのに使う) */
+    defaultVisionM?: number;
     /** 攻撃隊(PKG。ルールパックの airGroups.package):1つの攻撃隊にできる基地の間の距離・経由点の上限・集合を待つ上限・分かれる距離 */
     airPackage?: { joinRadiusM: number; maxWaypoints: number; formUpMaxMinutes: number; splitM: number };
     /** 制空の厚さ(CAP1。ルールパックの airGroups.coverage):厚さ = 機数 ÷ refAircraft × (refRadiusM ÷ 半径)² */
@@ -703,6 +706,8 @@ const AirOrderSchema = z.union([
     point: Vec2Schema,
     aircraft: z.number().int().min(1).max(200).optional(),
     sector: z.object({ arcDeg: z.number().positive().max(360), lines: z.number().int().min(1).max(12).optional() }).optional(),
+    route: z.array(Vec2Schema).max(16).optional(),
+    area: z.object({ radiusM: z.number().positive().max(1_000_000) }).optional(),
     ...AirMission,
   }),
   /** 区域の哨戒:円の上で待ち、入った敵の機を迎え撃つ */
