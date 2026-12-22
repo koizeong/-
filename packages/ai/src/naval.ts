@@ -152,7 +152,7 @@ function formationOrder(u: Own, want: string, ctx: SimContext): string | undefin
 
 export function navalAirOrders(view: SideView, ctx: SimContext, missions = true, packages = true): UnitOrder[] {
   const out = navalAirOrdersRaw(view, ctx);
-  const done = missions ? threatCap(supportAirOrders(alertSpares(withMissions(out, view, ctx), view, ctx), view, ctx), view, ctx) : out;
+  const done = missions ? threatCap(supportAirOrders(alertSpares(sweepSpares(withMissions(out, view, ctx), view, ctx), view, ctx), view, ctx), view, ctx) : out;
   // 同じ目標へ出す攻撃機・戦闘機は攻撃隊にまとめる(PKG3)
   return packages ? asPackages(done, view, ctx) : done;
 }
@@ -335,9 +335,64 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
       if (role !== "fighter" || a.aircraft !== undefined || !over || !ctx.toes.toes[over.toe]?.carrier || threat) return o;
       id = Object.keys(ms).find((k) => fits(k, "cap", role, ord));
       if (!id) return o;
+      // 守る範囲(制空の円。CAP3):交代で上がる機数で厚さが「普通」になる広さ。
+      // 冷戦(追う距離の決まり capPursuitM のあるルールパック)は前のまま=遠くまで追う(狭い円では誘導弾の爆撃機を逃した。東地中海で確かめた)
+      const r = ctx.rules.airGroups?.capPursuitM !== undefined ? undefined : coverRadiusFor(Math.ceil(aircraftOf(ctx.toes.toes[g.toe]!) * g.strength * (ms[id]!.rotate ?? 1)), ctx);
+      if (r !== undefined) return { ...o, air: { ...a, mission: id, pursuitM: r } };
     }
     return { ...o, air: { ...a, mission: id } };
   });
+}
+
+/**
+ * 味方の攻撃のときの空域の制圧(CAP3):同じ母艦・飛行場から同じ目標へ攻撃機と一緒に出す護衛の戦闘機が2隊以上あれば、
+ * いちばん大きな1隊を護衛から外し、目標の上へ制空(全力)で先に出す(敵の直衛を先に削る)。円の半径は隊の全機で厚さが「普通」になる広さ
+ */
+function sweepSpares(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOrder[] {
+  const ms = ctx.rules.airGroups?.missions;
+  const preset = ms ? Object.keys(ms).find((k) => ms[k]!.kind === "patrol" && ms[k]!.pursue === "all" && (!ms[k]!.roles || ms[k]!.roles!.includes("fighter")) && missionAvailable(ms[k]!, ctx)) : undefined;
+  if (!preset) return out;
+  const own = new Map(view.own.map((u) => [u.id, u]));
+  const roleOf = (id: string) => ctx.toes.toes[own.get(id)?.toe ?? ""]?.air?.role;
+  // 目標と基地ごとの、攻撃機の有無と護衛の戦闘機
+  const groups = new Map<string, { strike: boolean; escorts: Own[] }>();
+  for (const o of out) {
+    const g = own.get(o.unitId);
+    if (o.air?.kind !== "strike" || !g || g.air?.status !== "ready" || g.air.baseId === undefined) continue;
+    const key = `${o.air.target}|${g.air.baseId}`;
+    const e = groups.get(key) ?? { strike: false, escorts: [] };
+    if (roleOf(g.id) === "strike") e.strike = true;
+    else if (roleOf(g.id) === "fighter") e.escorts.push(g);
+    groups.set(key, e);
+  }
+  const replace = new Map<string, UnitOrder>();
+  for (const [key, e] of groups) {
+    if (!e.strike || e.escorts.length < 2) continue;
+    const target = view.contacts.find((c) => c.contactId === key.slice(0, key.lastIndexOf("|")));
+    if (!target) continue;
+    const f = [...e.escorts].sort((p, q) => q.strength - p.strength || (p.id < q.id ? -1 : 1))[0]!;
+    const radiusM = coverRadiusFor(Math.round(aircraftOf(ctx.toes.toes[f.toe]!) * f.strength), ctx);
+    if (radiusM === undefined) continue;
+    replace.set(f.id, { unitId: f.id, air: { kind: "patrol", area: { ...target.pos }, radiusM, mission: preset } });
+  }
+  return out.map((o) => replace.get(o.unitId) ?? o);
+}
+
+/** AI の制空の円で狙う厚さ(CAP3。1=普通) */
+const COVER_THICKNESS = 1;
+
+/**
+ * 制空の円の半径(CAP3):n 機で厚さが COVER_THICKNESS になる広さ(airGroups.coverage)。空戦の届く距離の2倍より狭くはせず、
+ * 追う距離の決まり(capPursuitM)より広くはしない。決まりがなければ undefined(前のまま、守る範囲を決めない)
+ */
+export function coverRadiusFor(n: number, ctx: SimContext): number | undefined {
+  const r = ctx.rules.airGroups;
+  const cv = r?.coverage;
+  if (!cv || n <= 0) return undefined;
+  const want = cv.refRadiusM * Math.sqrt(n / (cv.refAircraft * COVER_THICKNESS));
+  const lo = 2 * (r.interceptRadiusM ?? 8000);
+  const hi = r.capPursuitM ?? Infinity;
+  return Math.round(Math.min(hi, Math.max(lo, want)) / 1000) * 1000;
 }
 
 /** 攻撃機の攻撃の任務:艦へは雷撃・急降下爆撃、敵の飛行場へは飛行場への攻撃、陸へは急降下爆撃。sync なら協同攻撃でそろえる */
