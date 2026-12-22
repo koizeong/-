@@ -2034,6 +2034,21 @@ export const AirGroupRulesSchema = z.object({
     })
     .optional(),
   /**
+   * 制空の厚さ(CAP1。docs/air-missions.md の17):区域の哨戒・制空と、守る範囲を決めた上空直衛は、
+   * 厚さ = (その円の上にいる味方の戦闘機の機数 ÷ refAircraft) × (refRadiusM ÷ 円の半径)² で効く。
+   * 円の内に見えた敵の機がいる間、気づきが 厚さ × 経った分 だけたまり、reactMinutes に達したら向かい始める
+   * (厚いほど早く、薄いほど遅れて、その間に抜けられる)。向かい始めた敵は円の外へ出るまで追う。
+   * 区域の上では、待つ戦闘機は真ん中ではなく半径の orbitShare の輪を回る。省略は前のまま(見えたらすぐ向かう・真ん中で待つ)。数値は仮置き
+   */
+  coverage: z
+    .object({
+      refAircraft: z.number().positive(),
+      refRadiusM: z.number().positive(),
+      reactMinutes: z.number().min(0),
+      orbitShare: z.number().min(0).max(1),
+    })
+    .optional(),
+  /**
    * 航空機の対潜哨戒(AIR2):区域の上を回り、detectM の内の浮上・潜望鏡深度の潜水艦を見つけ(毎分の見込み)、
    * 爆弾・爆雷を積んだ隊は出撃に1度だけ攻める(kill=撃沈・damage=損傷。攻められた潜水艦は潜る)
    */

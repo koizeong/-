@@ -121,6 +121,8 @@ rp["naval"]["missiles"] = {
 rp["airGroups"]["capPursuitM"] = 350000
 rp["airGroups"]["capStationM"] = 200000
 rp["airGroups"]["lowAltitudeRadarShare"] = 0.15
+# 制空の厚さ(CAP1):ジェットと機上の電探で、同じ機数が覆える円は第二次大戦よりずっと広い(半径 60km に 4機で「普通」。仮置き)
+rp["airGroups"]["coverage"] = {**rp["airGroups"]["coverage"], "refAircraft": 4, "refRadiusM": 60000}
 
 # 全天候機(AIR3):機上の電探を持つ機は夜・暗い間も飛ぶ(1980年の米ソの戦闘機・攻撃機の多くは全天候。仮置き)
 rp["airGroups"]["night"] = {**rp["airGroups"]["night"], "radarAllWeather": True}

@@ -225,6 +225,9 @@ export interface AirState {
   sweep?: boolean;
   /** 迎え撃つ敵を追う距離(AIR2。守るものから) */
   pursuitM?: number;
+  /** 制空の厚さ(CAP1):向かい始めた敵の機の ID と、まだ向かっていない敵への気づき(分) */
+  chaseId?: string;
+  spotMin?: number;
   /** 対潜哨戒(AIR2)と、この出撃で潜水艦を攻めた */
   asw?: boolean;
   aswAttacked?: boolean;

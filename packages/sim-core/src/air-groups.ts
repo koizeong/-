@@ -715,6 +715,8 @@ function launchAir(u: Unit, o: AirOrder, intel: IntelState, units?: Map<string, 
   setOrDelete(a, "escort", o.kind === "strike" && preset?.escort ? true : undefined);
   setOrDelete(a, "sweep", (o.kind === "patrol" || o.kind === "cap") && preset?.pursue === "all" ? true : undefined);
   setOrDelete(a, "pursuitM", (o.kind === "patrol" || o.kind === "cap") && o.pursuitM !== undefined ? o.pursuitM : undefined);
+  delete a.chaseId;
+  delete a.spotMin;
   setOrDelete(a, "asw", o.kind === "patrol" && preset?.asw ? true : undefined);
   // AIR3 の任務の決まり
   setOrDelete(a, "skip", o.kind === "strike" && preset?.skip ? true : undefined);
@@ -969,7 +971,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.altitude;
         delete a.mission;
         delete a.area;
-        for (const k of ["approach", "approached", "sync", "syncWaitSec", "escort", "sweep", "pursuitM", "asw", "aswAttacked", "scramble", "skip", "armedRecon", "flares", "sead", "refueled", "pkg"] as const) delete a[k];
+        for (const k of ["approach", "approached", "sync", "syncWaitSec", "escort", "sweep", "pursuitM", "asw", "aswAttacked", "scramble", "skip", "armedRecon", "flares", "sead", "refueled", "pkg", "chaseId", "spotMin"] as const) delete a[k];
         a.readyAt = tEnd + (spec.turnaroundMinutes ?? r.turnaroundMinutes) * 60;
         delete a.targetId;
         delete a.point;
@@ -1003,7 +1005,7 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
         delete a.untilSec;
       } else if (a.area) {
         // 区域の哨戒:円の内に入った、陣営の誰かが見ている敵の攻撃機・索敵機の隊を迎え撃つ(円の外までは追わない。掃討は戦闘機も)
-        const prey = spec.role === "fighter" ? pursuitTarget(u, a.area.center, a.pursuitM ?? a.area.radiusM, units, ctx, seenAir, a.sweep) : undefined;
+        const prey = spec.role === "fighter" ? coveredPrey(u, a.area.center, a.area.radiusM, a.pursuitM ?? a.area.radiusM, units, ctx, seenAir, dt) : undefined;
         // 武装偵察・阻止の区域:区域の内に見えた敵(動く敵を先に)を、この出撃で1度叩く
         const quarry = a.armedRecon && !a.struck ? armedReconTarget(u, a.area, units, ctx, intel) : undefined;
         if (quarry) {
@@ -1019,12 +1021,18 @@ export function stepAirGroups(units: Unit[], tEnd: number, dt: number, ctx: SimC
           const rad = (deg * Math.PI) / 180;
           const rr = a.area.radiusM * 0.6;
           fly({ x: a.area.center.x + Math.sin(rad) * rr, y: a.area.center.y + Math.cos(rad) * rr });
-        } else fly(a.area.center);
+        } else fly(r.coverage ? orbitPoint(u, a.area, r.coverage.orbitShare, tEnd, spec.speedMpm) : a.area.center);
       } else {
         // 迎え撃ち(airGroups.capPursuitM):陣営の誰かが見ている敵の攻撃機・索敵機の隊が守るものの近くにいれば、いちばん近い隊へ向かう
         const pursuitM = a.pursuitM ?? ctx.scenario.airCap?.pursuitM ?? r.capPursuitM;
         const stationM = ctx.scenario.airCap?.stationM ?? r.capStationM;
-        const prey = pursuitM !== undefined && spec.role === "fighter" ? pursuitTarget(u, anchor, pursuitM, units, ctx, seenAir, a.sweep) : undefined;
+        // 守る範囲を決めた直衛(命令の pursuitM)は、制空の厚さ(airGroups.coverage)で向かい始める
+        const prey =
+          pursuitM === undefined || spec.role !== "fighter"
+            ? undefined
+            : a.pursuitM !== undefined
+              ? coveredPrey(u, anchor, a.pursuitM, a.pursuitM, units, ctx, seenAir, dt)
+              : pursuitTarget(u, anchor, pursuitM, units, ctx, seenAir, a.sweep);
         // 即時待機から上がった隊は、追う敵がいなくなり守るものの上に戻れば降りる
         if (a.scramble && !prey && distance(u.pos, anchor) <= r.attackRadiusM) {
           a.status = "returning";
@@ -1349,15 +1357,88 @@ function capStation(f: Unit, anchor: Vec2, stationM: number, units: readonly Uni
 
 /** 上空直衛の戦闘機が迎え撃つ敵の隊:守るものから withinM の内の、陣営の誰かが見ている敵の飛んでいる攻撃機・索敵機の隊のうち、戦闘機にいちばん近いもの */
 function pursuitTarget(f: Unit, anchor: Vec2, withinM: number, units: readonly Unit[], ctx: SimContext, cache: Map<string, Set<string>>, fighters = false): Unit | undefined {
-  let seen = cache.get(f.side);
-  if (!seen) {
-    const own = units.filter((x) => x.side === f.side && x.strength > 0);
-    seen = new Set(units.filter((e) => e.side !== f.side && e.strength > 0 && isAirborne(e) && own.some((o) => detectionLevel(o, e, ctx) > 0)).map((e) => e.id));
-    cache.set(f.side, seen);
-  }
+  const seen = seenAirOf(f.side, units, ctx, cache);
   return units
-    .filter((e) => seen!.has(e.id) && e.strength > 0 && isAirborne(e) && (fighters || ctx.toes.toes[e.toe]!.air!.role !== "fighter") && distance(e.pos, anchor) <= withinM)
+    .filter((e) => seen.has(e.id) && e.strength > 0 && isAirborne(e) && (fighters || ctx.toes.toes[e.toe]!.air!.role !== "fighter") && distance(e.pos, anchor) <= withinM)
     .sort((p, q) => distance(p.pos, f.pos) - distance(q.pos, f.pos) || (p.id < q.id ? -1 : 1))[0];
+}
+
+/** 陣営の誰かが見ている、敵の飛んでいる航空隊(ステップごとに陣営1回だけ数える) */
+function seenAirOf(side: string, units: readonly Unit[], ctx: SimContext, cache: Map<string, Set<string>>): Set<string> {
+  let seen = cache.get(side);
+  if (!seen) {
+    const own = units.filter((x) => x.side === side && x.strength > 0);
+    seen = new Set(units.filter((e) => e.side !== side && e.strength > 0 && isAirborne(e) && own.some((o) => detectionLevel(o, e, ctx) > 0)).map((e) => e.id));
+    cache.set(side, seen);
+  }
+  return seen;
+}
+
+/** 制空の円のかぎ(同じ区域・同じ守るものの隊をまとめる) */
+function coverageKey(u: Unit): string | undefined {
+  const a = u.air;
+  if (!a || a.status !== "cap") return undefined;
+  if (a.area) return `a:${Math.round(a.area.center.x / 1000)},${Math.round(a.area.center.y / 1000)}:${Math.round(a.area.radiusM / 1000)}`;
+  if (a.overId !== undefined && a.pursuitM !== undefined) return `o:${a.overId}:${Math.round(a.pursuitM / 1000)}`;
+  return undefined;
+}
+
+/**
+ * 制空の厚さ(CAP1。airGroups.coverage):同じ円の上にいる味方の戦闘機の機数 ÷ refAircraft × (refRadiusM ÷ 半径)²。
+ * 区域の哨戒・制空の円と、守る範囲を決めた直衛の円で使う
+ */
+export function coverageThickness(u: Unit, radiusM: number, units: readonly Unit[], ctx: SimContext): number {
+  const cv = ctx.rules.airGroups?.coverage;
+  if (!cv) return 1;
+  const key = coverageKey(u);
+  const n = key
+    ? units.filter((x) => x.side === u.side && x.strength > 0 && ctx.toes.toes[x.toe]?.air?.role === "fighter" && coverageKey(x) === key).reduce((t, x) => t + aircraftNow(x, ctx), 0)
+    : aircraftNow(u, ctx);
+  return (n / cv.refAircraft) * (cv.refRadiusM / Math.max(1, radiusM)) ** 2;
+}
+
+/** 厚さの見かけの段(画面と出来事の文):厚い・普通・薄い */
+export function coverageGrade(thickness: number): "thick" | "normal" | "thin" {
+  return thickness >= 1.5 ? "thick" : thickness >= 0.5 ? "normal" : "thin";
+}
+
+/**
+ * 制空の円の内の敵の機へ向かうか(CAP1)。決まりがなければ前のまま(見えたらすぐ向かう)。
+ * 向かい始めた敵は、生きて見えていて追う距離の内にいる間は追い続ける。まだ向かっていなければ、円の内に敵がいる間に
+ * 気づき(厚さ × 分)がたまり、reactMinutes に達したら向かう。円の内に敵がいなくなれば気づきは消える
+ */
+function coveredPrey(f: Unit, anchor: Vec2, radiusM: number, pursuitM: number, units: readonly Unit[], ctx: SimContext, cache: Map<string, Set<string>>, dtSec: number): Unit | undefined {
+  const a = f.air!;
+  const cv = ctx.rules.airGroups?.coverage;
+  if (!cv) return pursuitTarget(f, anchor, pursuitM, units, ctx, cache, a.sweep);
+  if (a.chaseId !== undefined) {
+    const t = units.find((x) => x.id === a.chaseId);
+    if (t && t.strength > 0 && isAirborne(t) && seenAirOf(f.side, units, ctx, cache).has(t.id) && distance(t.pos, anchor) <= pursuitM) return t;
+    delete a.chaseId;
+  }
+  const cand = pursuitTarget(f, anchor, pursuitM, units, ctx, cache, a.sweep);
+  if (!cand) {
+    delete a.spotMin;
+    return undefined;
+  }
+  a.spotMin = (a.spotMin ?? 0) + coverageThickness(f, radiusM, units, ctx) * (dtSec / 60);
+  if (a.spotMin < cv.reactMinutes) return undefined;
+  delete a.spotMin;
+  a.chaseId = cand.id;
+  return cand;
+}
+
+/** 区域の上で待つ戦闘機の回る点(半径の share の輪を、巡航の速さで回る。隊ごとに始めの向きをずらす) */
+function orbitPoint(u: Unit, area: { center: Vec2; radiusM: number }, share: number, t: number, speedMpm: number): Vec2 {
+  const rr = area.radiusM * share;
+  if (rr < 1) return area.center;
+  let h = 0;
+  for (const ch of u.id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  const period = (2 * Math.PI * rr) / Math.max(1, speedMpm / 60);
+  // 少し先の点へ向かわせる(今の点を追うと、輪の上で止まって見える)
+  const deg = h + ((t + 120) / period) * 360;
+  const rad = (deg * Math.PI) / 180;
+  return { x: area.center.x + Math.sin(rad) * rr, y: area.center.y + Math.cos(rad) * rr };
 }
 
 /**

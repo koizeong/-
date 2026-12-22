@@ -1455,23 +1455,23 @@
         "notes": "同じ目標へ向かう味方の攻撃隊について行き、守る"
       },
       "patrol": {
-        "name": "区域の哨戒",
+        "name": "制空(交代)",
         "kind": "patrol",
         "roles": [
           "fighter",
           "scout"
         ],
         "rotate": 0.34,
-        "notes": "地図に描いた円の上で待ち、入った敵の機を迎え撃つ。3分の1ずつ交代で上がる"
+        "notes": "地図に描いた円の上を3分の1ずつ交代で回り続け、入った敵の攻撃機・索敵機を迎え撃つ。円が広いほど薄く(気づくのが遅れて抜けられる)、狭いほど厚い"
       },
       "sweep": {
-        "name": "掃討",
+        "name": "制空(全力)",
         "kind": "patrol",
         "roles": [
           "fighter"
         ],
         "pursue": "all",
-        "notes": "区域の上で敵の戦闘機も追う(攻撃隊の前に敵の直衛を払う)"
+        "notes": "隊の全機で円の上へ出て、敵の戦闘機も追う(迎撃や、味方の攻撃の前に空域を押さえる)。交代しないので燃料が尽きると全機が帰る。円が広いほど薄い"
       },
       "cap": {
         "name": "上空直衛",
@@ -1589,6 +1589,12 @@
     "approach": {"offsetM": 8000, "reachedM": 2000, "beamTorpedoMultiplier": 1.25},
     "approachNotes": "2026-12(ユーザー判断。AIR2)。雷撃の隊は目標の 8km 横へ回り込んでから入り、魚雷の命中が1.25倍(舷側は的が長く、艦首から入ると艦が艦首を向けてかわしやすい)。数値は仮置き TODO(要裏取り):出典候補は米海軍の雷撃の戦訓(ComAirPac の Torpedo Attack Doctrine)、日本の雷撃の挟撃(Lundstrom『The First Team』の南太平洋海戦)",
     "syncMaxWaitMinutes": 20,
+    "coverage": {
+      "refAircraft": 6,
+      "refRadiusM": 20000,
+      "reactMinutes": 2,
+      "orbitShare": 0.5
+    },
     "package": {
       "joinRadiusM": 30000,
       "formUpMaxMinutes": 20,
