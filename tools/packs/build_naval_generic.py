@@ -156,6 +156,11 @@ TOES["air_torpedo_group"]["air"]["loadouts"] = [
     {"id": "bomb", "name": "爆装(水平爆撃)", "weapons": [{"weapon": "aircraft_level_bomb", "count": 1}], "minutes": 60},
 ]
 
+# 急降下爆撃の装備(ダイブブレーキ・急降下に耐える機体・降下の照準器。ジェットはスピードブレーキと降下の投弾)のある攻撃機(ユーザー判断 2026-12)。
+# 攻撃機は書かなければ急降下爆撃に出せない(双発でも装備があれば出せる。例:銀河・Ju 88)
+for _k, _t in TOES.items():
+    if _k == "air_dive_bomber_group":
+        _t["air"]["diveCapable"] = True
 toe = {"id": "naval-generic", "notes": "史実ではない汎用の艦艇の戦隊・航空隊。数値は仮置き(tools/packs/build_naval_generic.py)。", "toes": TOES}
 
 (ROOT / "data/weapons/naval-generic.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

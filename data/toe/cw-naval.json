@@ -1004,7 +1004,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 14167,
-        "radiusM": 800000
+        "radiusM": 800000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -1043,7 +1044,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 13000,
-        "radiusM": 900000
+        "radiusM": 900000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -1156,8 +1158,7 @@
         "role": "strike",
         "speedMpm": 13333,
         "radiusM": 2000000,
-        "visionM": 200000,
-        "diveCapable": false
+        "visionM": 200000
       },
       "elements": [
         {
@@ -1197,8 +1198,7 @@
         "role": "strike",
         "speedMpm": 15000,
         "radiusM": 2200000,
-        "visionM": 250000,
-        "diveCapable": false
+        "visionM": 250000
       },
       "elements": [
         {

@@ -219,9 +219,11 @@ export function isAirGroup(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes">):
 }
 
 /** 飛んでいる(地上・艦上で待っていない) */
-/** 急降下爆撃のできる機種か(編制表の air.diveCapable が false でない) */
+/** 急降下爆撃のできる機種か(編制表の air.diveCapable。攻撃機は装備のある true だけ、戦闘機は省略で出せる) */
 export function diveCapable(toe: string, ctx: Pick<SimContext, "toes">): boolean {
-  return ctx.toes.toes[toe]?.air?.diveCapable !== false;
+  const air = ctx.toes.toes[toe]?.air;
+  if (!air) return false;
+  return air.diveCapable ?? air.role !== "strike";
 }
 
 /** 夜に飛べる隊か(編制表の air.nightCapable、ルールパックの airGroups.night.radarAllWeather なら機上の電探を持つ機も。AIR3) */

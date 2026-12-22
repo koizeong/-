@@ -50,8 +50,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -124,8 +123,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -198,8 +196,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -272,8 +269,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -346,8 +342,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -420,8 +415,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -494,8 +488,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -568,8 +561,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -642,8 +634,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -716,8 +707,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -790,8 +780,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -864,8 +853,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -938,8 +926,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -1012,8 +999,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -1086,8 +1072,7 @@
             ],
             "minutes": 60
           }
-        ],
-        "diveCapable": false
+        ]
       },
       "elements": [
         {
@@ -1439,7 +1424,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 4000,
-        "radiusM": 380000
+        "radiusM": 380000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -1473,8 +1459,7 @@
       "air": {
         "role": "strike",
         "speedMpm": 5000,
-        "radiusM": 1600000,
-        "diveCapable": false
+        "radiusM": 1600000
       },
       "elements": [
         {

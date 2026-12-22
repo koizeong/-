@@ -15,7 +15,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 4500,
-        "radiusM": 300000
+        "radiusM": 300000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -53,7 +54,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 4500,
-        "radiusM": 300000
+        "radiusM": 300000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -91,8 +93,7 @@
       "air": {
         "role": "strike",
         "speedMpm": 5300,
-        "radiusM": 900000,
-        "diveCapable": false
+        "radiusM": 900000
       },
       "elements": [
         {
@@ -130,8 +131,7 @@
       "air": {
         "role": "strike",
         "speedMpm": 5300,
-        "radiusM": 900000,
-        "diveCapable": false
+        "radiusM": 900000
       },
       "elements": [
         {
@@ -169,7 +169,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 6000,
-        "radiusM": 900000
+        "radiusM": 900000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -207,7 +208,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 6000,
-        "radiusM": 900000
+        "radiusM": 900000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -381,7 +383,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 4000,
-        "radiusM": 300000
+        "radiusM": 300000,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -419,7 +422,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 4000,
-        "radiusM": 300000
+        "radiusM": 300000,
+        "diveCapable": true
       },
       "elements": [
         {

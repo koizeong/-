@@ -67,7 +67,7 @@ describe("航空隊の任務プリセット(docs/air-missions.md。ユーザー�
     // 急降下爆撃の隊は魚雷を積めない
     expect(validateAirOrder(byId.get("w-vb")!, { kind: "strike", target: contact, mission: "torpedo" }, byId, sc.ctx, s.intel)).toContain("魚雷を積めません");
     // 雷撃の隊は爆撃の任務で、爆弾に積み替えてから出る
-    let r = resolveTurn(s, [{ unitId: "w-vt", air: { kind: "strike", target: contact, mission: "dive" } }], sc.ctx, [], stop);
+    let r = resolveTurn(s, [{ unitId: "w-vt", air: { kind: "strike", target: contact, mission: "level" } }], sc.ctx, [], stop);
     expect(r.rejectedOrders).toEqual([]);
     s = r.state;
     const vt = () => s.units.find((u) => u.id === "w-vt")!;

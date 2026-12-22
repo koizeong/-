@@ -4,7 +4,7 @@ import { loadPacks, loadScenarioJson } from "./helpers.js";
 
 const packs = loadPacks();
 
-describe("急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12)", () => {
+describe("急降下爆撃の装備のない攻撃機は急降下爆撃に出せない(ユーザー判断 2026-12)", () => {
   const sc = buildScenario(loadScenarioJson("malaya-sea-1941-12-10"), packs);
   if (!sc.ok) throw new Error(sc.errors.join("\n"));
   const ctx = sc.value.ctx;
@@ -16,6 +16,9 @@ describe("急降下爆撃のできない中爆・重爆(ユーザー判断 2026-
     expect(diveCapable("lb-g4m-torp-26", ctx)).toBe(false);
     for (const id of Object.keys(ctx.toes.toes).filter((k) => k.startsWith("lb-g3m-torp-17@"))) expect(diveCapable(id, ctx)).toBe(false);
     expect(diveCapable("lb-sbd-12", ctx)).toBe(true);
+    // 装備のない攻撃機(ハドソン)は出せない。戦闘機は書かなくても出せる
+    expect(diveCapable("lb-hudson-9", ctx)).toBe(false);
+    expect(Object.entries(ctx.toes.toes).some(([id, t]) => t.air?.role === "fighter" && t.air.diveCapable === undefined && diveCapable(id, ctx))).toBe(true);
   });
 
   it("確かめ:急降下爆撃の任務は弾き、水平爆撃・任務なしは通る。攻撃隊の役割にも急降下爆撃を付けない", () => {

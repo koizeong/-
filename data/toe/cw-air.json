@@ -122,7 +122,8 @@
           "lookDownM": 15000
         },
         "ecm": 0.8,
-        "turnaroundMinutes": 60
+        "turnaroundMinutes": 60,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -345,7 +346,8 @@
         "radiusM": 400000,
         "altitude": "low",
         "ecm": 0.9,
-        "turnaroundMinutes": 50
+        "turnaroundMinutes": 50,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -391,7 +393,8 @@
         "radiusM": 350000,
         "altitude": "low",
         "ecm": 0.9,
-        "turnaroundMinutes": 50
+        "turnaroundMinutes": 50,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -437,7 +440,8 @@
         "radiusM": 600000,
         "altitude": "low",
         "ecm": 0.8,
-        "turnaroundMinutes": 60
+        "turnaroundMinutes": 60,
+        "diveCapable": true
       },
       "elements": [
         {
@@ -521,7 +525,8 @@
         },
         "ecm": 0.8,
         "capMinutes": 50,
-        "turnaroundMinutes": 60
+        "turnaroundMinutes": 60,
+        "diveCapable": true
       },
       "elements": [
         {

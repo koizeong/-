@@ -194,6 +194,11 @@ site("cwa-su-sa6-bty", "2K12 クーブ(SA-6)の中隊", "anti_aircraft", "su", [
      notes=f"師団の防空。動ける装備だが、1日の航空戦の間は陣地にいるものとして動かない施設にした。シルカを添えた({TOD})")
 
 weapons = {"id": "cw-air", "notes": "架空の米ソ大戦(1980年)の航空戦だけの作戦の空対空・地対空の誘導弾と機関砲・対地の兵装。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_air.py)。", "weapons": WEAPONS}
+# 急降下爆撃の装備(ダイブブレーキ・急降下に耐える機体・降下の照準器。ジェットはスピードブレーキと降下の投弾)のある攻撃機(ユーザー判断 2026-12)。
+# 攻撃機は書かなければ急降下爆撃に出せない(双発でも装備があれば出せる。例:銀河・Ju 88)
+for _k, _t in TOES.items():
+    if _k.startswith(("cwa-us-f4e-12s", "cwa-su-su17m3-", "cwa-su-mig27-", "cwa-su-su24-", "cwa-us-f4g-")):
+        _t["air"]["diveCapable"] = True
 toe = {"id": "cw-air", "notes": "架空の米ソ大戦(1980年)の航空戦だけの作戦の、盤上の航空隊と動かない地上の施設(飛行場・電探の基地・地対空誘導弾の陣地)。naval-generic の後ろに重ねる。数値は仮置き(tools/packs/build_cold_war_air.py)。", "toes": TOES}
 (ROOT / "data/weapons/cw-air.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/cw-air.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

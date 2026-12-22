@@ -139,10 +139,11 @@ for k, t in TOES.items():
     if "air" in t:
         t["nation"] = NATION[k.split("-")[1]]
 
-# 急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12。急降下に耐える機体・ダイブブレーキがなく水平爆撃だけ)。任務の「急降下爆撃」を出せない
+# 急降下爆撃の装備(ダイブブレーキ・急降下に耐える機体・降下の照準器。ジェットはスピードブレーキと降下の投弾)のある攻撃機(ユーザー判断 2026-12)。
+# 攻撃機は書かなければ急降下爆撃に出せない(双発でも装備があれば出せる。例:銀河・Ju 88)
 for _k, _t in TOES.items():
-    if _k == "mw-us-b17":
-        _t["air"]["diveCapable"] = False
+    if _k.startswith(("mw-d3a-", "mw-sbd-")) or _k == "mw-us-vmsb241":
+        _t["air"]["diveCapable"] = True
 toe = {"id": "midway-1942", "notes": "ミッドウェー海戦の航空隊(v0。母艦ごとの飛行隊。ID は mw-機種-機数)。数値は仮置き(tools/packs/build_midway_1942.py、docs/research/midway-1942-06.md)。", "toes": TOES}
 (ROOT / "data/weapons/midway-1942.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/midway-1942.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

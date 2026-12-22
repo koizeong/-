@@ -116,7 +116,7 @@ describe("攻撃隊 PKG1(docs/air-missions.md の15。ユーザー判断 2026-12
     const { sc, s: s0, contact } = withContact({ x: 100000, y: 50500 });
     const s = structuredClone(s0);
     // 雷撃の隊は爆装に積み替え中(急降下爆撃に出す=積み替えてから出る)
-    const first = resolveTurn(s, [{ unitId: "w-vt", air: pkg(contact, { members: [{ id: "w-vt", mission: "dive" }, { id: "w-vb" }, { id: "w-vf" }] }) }], sc.ctx, [], stop);
+    const first = resolveTurn(s, [{ unitId: "w-vt", air: pkg(contact, { members: [{ id: "w-vt", mission: "level" }, { id: "w-vb" }, { id: "w-vf" }] }) }], sc.ctx, [], stop);
     expect(first.rejectedOrders).toEqual([]);
     const { events, last } = run(sc, s, first, 9);
     const dep = events.find((e) => e.type === "airPackageDeparted");
