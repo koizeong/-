@@ -701,6 +701,8 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
   const alertPreset = missions.find((m) => m.kind === "alert");
   const alertNow = mission?.kind === "alert" ? mission.over : !mission ? a.alert?.over : undefined;
   const chosen = missions.find((m) => m.id === md.mission);
+  // 攻撃の仕方(雷撃・急降下爆撃・水平爆撃・反跳爆撃・誘導弾攻撃・夜間雷撃)は任務の札ではなく兵装の欄で選ぶ
+  const strikeMethods = missions.filter((m) => m.method && m.kind === "strike");
   const nameOf = (id: string | undefined) => info.fleet?.airMissions?.find((m) => m.id === id)?.name;
   /** 任務・「詳しく」を変える。地図で行き先を決めた下書きの命令があれば、それも作り直す */
   const updateDraft = (next: AirMissionDraft) => {
@@ -763,6 +765,20 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
         </p>
       )}
       {spec.loadouts && <LoadoutRow game={game} u={u} clock={clock} />}
+      {planning && a.status === "ready" && !inPkg && strikeMethods.length > 0 && (
+        <div className="row air-methods" data-testid="air-methods" title="攻撃の仕方。積んでいない兵装の仕方を選ぶと、積み替えてから出ます(ユーザー判断 2026-12 で任務の札から兵装の欄へ移した)">
+          攻撃の仕方:
+          <button className={!chosen?.method ? "on" : ""} data-testid="method-auto" title="兵装に合わせて決めます(魚雷なら雷撃、爆弾なら急降下爆撃)" onClick={() => updateDraft({ ...md, mission: chosen?.method ? undefined : md.mission })}>
+            おまかせ
+          </button>
+          {strikeMethods.map((m) => (
+            <button key={m.id} className={md.mission === m.id ? "on" : ""} data-testid={`method-${m.id}`} title={m.notes} onClick={() => updateDraft({ ...md, mission: md.mission === m.id ? undefined : m.id })}>
+              {m.name}
+              {m.loadout && spec.ordnance !== m.loadout ? "(積み替え)" : ""}
+            </button>
+          ))}
+        </div>
+      )}
       <PackageControls game={game} u={u} clock={clock} />
       {plan && (
         <div className={plan.outOfRange ? "note warn" : "note"} data-testid="air-plan">
@@ -793,8 +809,13 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
           {missions.length > 0 && (
             <div className="row air-missions" data-testid="air-missions" title="任務を選ぶと、兵装・高さ・交代はおまかせで決まります。選ばなければ前の命令(敵を押すと攻撃・海を押すと索敵)">
               任務:
+              {strikeMethods.length > 0 && (
+                <button className={!md.mission || chosen?.method ? "on" : ""} data-testid="mission-attack" title="敵の印を押すと攻撃に出ます。攻撃の仕方(雷撃・急降下爆撃など)は兵装の欄で選びます" onClick={() => updateDraft({ ...md, mission: chosen?.method ? md.mission : undefined })}>
+                  攻撃
+                </button>
+              )}
               {missions
-                .filter((m) => m.kind !== "cap" && m.kind !== "alert")
+                .filter((m) => m.kind !== "cap" && m.kind !== "alert" && !m.method)
                 .map((m) => (
                   <button key={m.id} className={md.mission === m.id ? "on" : ""} data-testid={`mission-${m.id}`} title={m.notes} onClick={() => updateDraft(md.mission === m.id ? { ...md, mission: undefined } : { ...md, mission: m.id })}>
                     {m.name}

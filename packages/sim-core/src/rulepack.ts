@@ -1937,6 +1937,8 @@ export const AirGroupRulesSchema = z.object({
       z.object({
         name: z.string().min(1),
         kind: z.enum(["strike", "patrol", "cap", "search", "alert"]),
+        /** 攻撃の仕方(雷撃・急降下爆撃・水平爆撃・反跳爆撃・誘導弾攻撃・夜間雷撃):画面では任務の札ではなく兵装の欄・攻撃隊の「詳しく」で選ぶ(ユーザー判断 2026-12) */
+        method: z.boolean().optional(),
         /** 索敵の形(kind が search のとき):sector=扇(既定)・route=経由点をたどる・area=円の区域を掃く(ユーザー判断 2026-12) */
         shape: z.enum(["sector", "route", "area"]).optional(),
         roles: z.array(z.string()).optional(),

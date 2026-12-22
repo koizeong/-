@@ -113,7 +113,7 @@ export interface ScenarioInfo {
     airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[]; night?: boolean; missiles?: boolean; antiRadiation?: boolean; jammer?: boolean; tanker?: boolean; visionM?: number }>;
     turnaroundMinutes: number;
     /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
-    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; shape?: "sector" | "route" | "area"; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
+    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; shape?: "sector" | "route" | "area"; method?: boolean; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
     searchMaxLines?: number;
     searchMaxWaypoints?: number;
     /** 空から見つけられる距離の既定(m。区域の索敵の輪の間を見込むのに使う) */

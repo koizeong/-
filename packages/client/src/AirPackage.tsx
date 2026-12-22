@@ -209,8 +209,8 @@ function PackageDraftCard({ game, lead, d, clock }: { game: Game; lead: OwnUnitV
                     <b>{Math.min(m.aircraft ?? now, now)}機</b>
                   </label>
                   {strikeMissions.length > 0 && (
-                    <label className="row">
-                      任務
+                    <label className="row" title="雷撃・急降下爆撃・水平爆撃など。積んでいない兵装なら積み替えてから集合に加わります">
+                      攻撃の仕方
                       <select value={m.mission ?? ""} data-testid={`pkg-mission-${x.id}`} style={{ maxWidth: "100%" }} onChange={(e) => setMember(x.id, { mission: e.target.value || undefined })}>
                         <option value="">おまかせ(兵装から)</option>
                         {strikeMissions.map((p) => (

@@ -846,6 +846,7 @@ function navalInfo(ctx: SimContext, unitToes: readonly string[]): ScenarioInfo["
             name: m.name,
             kind: m.kind,
             ...(m.shape ? { shape: m.shape } : {}),
+            ...(m.method ? { method: true } : {}),
             ...(m.roles ? { roles: m.roles } : {}),
             ...(m.loadout ? { loadout: m.loadout } : {}),
             ...(m.altitude ? { altitude: m.altitude } : {}),

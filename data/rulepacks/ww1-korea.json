@@ -1374,6 +1374,7 @@
       "torpedo": {
         "name": "雷撃",
         "kind": "strike",
+        "method": true,
         "roles": [
           "strike"
         ],
@@ -1388,6 +1389,7 @@
       "dive": {
         "name": "急降下爆撃",
         "kind": "strike",
+        "method": true,
         "roles": [
           "strike",
           "fighter"
@@ -1399,6 +1401,7 @@
       "level": {
         "name": "水平爆撃",
         "kind": "strike",
+        "method": true,
         "roles": [
           "strike",
           "fighter"
@@ -1495,6 +1498,7 @@
       "skip": {
         "name": "反跳爆撃",
         "kind": "strike",
+        "method": true,
         "roles": ["strike"],
         "loadout": "bomb",
         "altitude": "low",
@@ -1506,6 +1510,7 @@
       "missile": {
         "name": "誘導弾攻撃",
         "kind": "strike",
+        "method": true,
         "roles": ["strike"],
         "altitude": "low",
         "targets": ["ship"],
@@ -1523,6 +1528,7 @@
       "nightTorpedo": {
         "name": "夜間雷撃",
         "kind": "strike",
+        "method": true,
         "roles": ["strike"],
         "loadout": "torpedo",
         "altitude": "low",
