@@ -1,4 +1,4 @@
-import { aircraftOf, airMissiles, deckClosed, flagshipOf, hasAntiRadiation, loadoutToeId, missionAvailable, type Unit } from "@brigade/sim-core";
+import { aircraftOf, airMissiles, deckClosed, diveCapable, flagshipOf, hasAntiRadiation, loadoutToeId, missionAvailable, type Unit } from "@brigade/sim-core";
 import { asPackages } from "./package.js";
 import { bearing, distance, terrainSpeed, type SideView, type SimContext, type UnitOrder, type Vec2 } from "@brigade/sim-core";
 
@@ -413,6 +413,9 @@ function withPreset(
   let id = c.branch === "naval" ? (ord === "torpedo" ? "torpedo" : thin ? "skip" : "dive") : c.airbase ? "airfield" : "dive";
   if (!fits(id, "strike", role, ord) && id === "skip") id = "dive";
   if (!fits(id, "strike", role, ord) && id === "airfield") id = "dive";
+  // 急降下爆撃のできない中爆・重爆は任務を付けない(爆弾の当たりやすさは武器の accuracy=水平爆撃のまま)
+  const own = view.own.find((x) => x.id === o.unitId);
+  if (id === "dive" && ctx && own && !diveCapable(own.air?.convertTo ?? own.toe, ctx)) return o;
   if (!fits(id, "strike", role, ord)) return o;
   return { ...o, air: { ...a, mission: id, ...(sync ? { sync: true } : {}) } };
 }

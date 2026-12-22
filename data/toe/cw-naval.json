@@ -1156,7 +1156,8 @@
         "role": "strike",
         "speedMpm": 13333,
         "radiusM": 2000000,
-        "visionM": 200000
+        "visionM": 200000,
+        "diveCapable": false
       },
       "elements": [
         {
@@ -1196,7 +1197,8 @@
         "role": "strike",
         "speedMpm": 15000,
         "radiusM": 2200000,
-        "visionM": 250000
+        "visionM": 250000,
+        "diveCapable": false
       },
       "elements": [
         {

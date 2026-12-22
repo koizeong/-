@@ -1390,6 +1390,7 @@
         "name": "急降下爆撃",
         "kind": "strike",
         "method": true,
+        "dive": true,
         "roles": [
           "strike",
           "fighter"

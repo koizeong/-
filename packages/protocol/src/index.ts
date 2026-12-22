@@ -110,10 +110,10 @@ export interface ScenarioInfo {
     /** loadout・loadouts:兵装を選べる航空隊の今の兵装と、選べる兵装(積み替えの時間(分)・その兵装の編制表の ID) */
     /** ordnance:積んでいる爆弾・魚雷の種類(loadouts の kind も) */
     /** night:夜に飛べる・missiles:対艦誘導弾を積む・antiRadiation:対電波放射源の誘導弾を積む・jammer:電子妨害の機・tanker:給油機(AIR3) */
-    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[]; night?: boolean; missiles?: boolean; antiRadiation?: boolean; jammer?: boolean; tanker?: boolean; visionM?: number }>;
+    airToes: Record<string, { role: AirRole; radiusM: number; aircraft?: number; speedMpm?: number; ordnance?: "bomb" | "torpedo"; loadout?: string; loadouts?: { id: string; name: string; minutes: number; toe: string; kind?: "bomb" | "torpedo" }[]; night?: boolean; noDive?: boolean; missiles?: boolean; antiRadiation?: boolean; jammer?: boolean; tanker?: boolean; visionM?: number }>;
     turnaroundMinutes: number;
     /** 航空隊の任務プリセット(ルールパックの airGroups.missions。docs/air-missions.md)と、扇の索敵の線の上限・高さの帯があるか */
-    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; shape?: "sector" | "route" | "area"; method?: boolean; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
+    airMissions?: { id: string; name: string; kind: "strike" | "patrol" | "cap" | "search" | "alert"; shape?: "sector" | "route" | "area"; method?: boolean; dive?: boolean; roles?: string[]; approach?: "beam" | "direct"; sync?: boolean; escort?: boolean; pursue?: "bombers" | "all"; asw?: boolean; skip?: boolean; missile?: boolean; armedRecon?: boolean; night?: boolean; flares?: boolean; sead?: boolean; jam?: boolean; tanker?: boolean; loadout?: "torpedo" | "bomb"; altitude?: "low" | "medium" | "high"; rotate?: number; notes?: string }[];
     searchMaxLines?: number;
     searchMaxWaypoints?: number;
     /** 空から見つけられる距離の既定(m。区域の索敵の輪の間を見込むのに使う) */

@@ -1956,6 +1956,8 @@ export const AirGroupRulesSchema = z.object({
         pursue: z.enum(["bombers", "all"]).optional(),
         /** 対潜哨戒(AIR2):区域の上で浮上・潜望鏡深度の潜水艦を探して叩く(airGroups.asw) */
         asw: z.boolean().optional(),
+        /** 急降下爆撃:急降下爆撃のできる機種(編制表の air.diveCapable が false でない)だけ */
+        dive: z.boolean().optional(),
         /** 反跳・低空爆撃(AIR3):爆弾を海面に跳ねさせて舷側に当てる(airGroups.skip) */
         skip: z.boolean().optional(),
         /** 誘導弾攻撃(AIR3):対艦誘導弾を積んだ隊だけ。射程で撃って帰る */

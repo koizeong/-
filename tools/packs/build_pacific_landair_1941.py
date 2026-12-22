@@ -133,6 +133,10 @@ NATION = {"g3m": "jp", "g4m": "jp", "a6m": "jp", "hudson": "uk", "vildebeest": "
 for k, t in TOES.items():
     t["nation"] = NATION[k.split("-")[1]]
 
+# 急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12。急降下に耐える機体・ダイブブレーキがなく水平爆撃だけ)。任務の「急降下爆撃」を出せない
+for _k, _t in TOES.items():
+    if _k.startswith(("lb-g3m-torp-", "lb-g3m-bomb-", "lb-g4m-torp-", "lb-g4m-bomb-", "lb-b17-")):
+        _t["air"]["diveCapable"] = False
 toe = {"id": "pacific-landair-1941", "notes": "太平洋・マレー(1941〜42年)の陸上機の航空隊(v0。ID は lb-機種-機数)。海戦で空母の艦載機と同じように動く。数値は仮置き(tools/packs/build_pacific_landair_1941.py、docs/research/malaya-naval-air-1941-12.md)。", "toes": TOES}
 (ROOT / "data/weapons/pacific-landair-1941.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/pacific-landair-1941.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

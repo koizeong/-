@@ -139,6 +139,10 @@ site("bob-uk-roc", "監視隊の見張りの網(Observer Corps)", "anti_aircraft
      notes=f"見張り所の群れを1つにまとめた。目と耳で数と高さを見積もる。雲の中・高い所は追いにくい(調査メモの1)。{TOD}")
 
 weapons = {"id": "bob-1940", "notes": "バトル・オブ・ブリテン 1940年8月の機銃・爆弾と飛行場の対空砲。1機・1門あたり。数値は仮置き(tools/packs/build_bob_1940.py)。", "weapons": WEAPONS}
+# 急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12。急降下に耐える機体・ダイブブレーキがなく水平爆撃だけ)。任務の「急降下爆撃」を出せない
+for _k, _t in TOES.items():
+    if _k.startswith(("bob-de-he111h-", "bob-de-do17z-")):
+        _t["air"]["diveCapable"] = False
 toe = {"id": "bob-1940", "notes": "バトル・オブ・ブリテン 1940年8月の盤上の航空隊(1隊12機)と、動かない地上の施設(飛行場・電探の局・監視隊)。数値は仮置き(tools/packs/build_bob_1940.py)。", "toes": TOES}
 (ROOT / "data/weapons/bob-1940.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/bob-1940.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

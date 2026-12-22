@@ -286,6 +286,8 @@ export function missionsFor(u: OwnUnitView, info: ScenarioInfo): AirMission[] {
     if (m.jam) return !!spec.jammer;
     if (m.tanker) return !!spec.tanker;
     if (m.night && !spec.night) return false;
+    // 急降下爆撃のできない中爆・重爆(編制表の air.diveCapable)
+    if (m.dive && spec.noDive) return false;
     // 妨害の機・給油機はほかの任務に出さない
     if (spec.jammer || spec.tanker) return false;
     // 索敵機は攻撃・戦闘哨戒に出せない

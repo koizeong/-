@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { buildScenario, diveCapable, packageMemberMission, validateAirOrder } from "../src/index.js";
+import { loadPacks, loadScenarioJson } from "./helpers.js";
+
+const packs = loadPacks();
+
+describe("急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12)", () => {
+  const sc = buildScenario(loadScenarioJson("malaya-sea-1941-12-10"), packs);
+  if (!sc.ok) throw new Error(sc.errors.join("\n"));
+  const ctx = sc.value.ctx;
+  const s = sc.value.start(1);
+  const m = new Map(s.units.map((u) => [u.id, u]));
+
+  it("陸攻・B-17・He 111 などは急降下爆撃のできない機種(兵装を積み替えた編制表も)", () => {
+    expect(diveCapable("lb-g3m-bomb-9", ctx)).toBe(false);
+    expect(diveCapable("lb-g4m-torp-26", ctx)).toBe(false);
+    for (const id of Object.keys(ctx.toes.toes).filter((k) => k.startsWith("lb-g3m-torp-17@"))) expect(diveCapable(id, ctx)).toBe(false);
+    expect(diveCapable("lb-sbd-12", ctx)).toBe(true);
+  });
+
+  it("確かめ:急降下爆撃の任務は弾き、水平爆撃・任務なしは通る。攻撃隊の役割にも急降下爆撃を付けない", () => {
+    const g = m.get("jp-genzan-b")!;
+    const ship = s.units.find((u) => u.id === "uk-repulse")!;
+    expect(validateAirOrder(g, { kind: "strike", target: "uk-repulse", mission: "dive" }, m, ctx, s.intel)).toMatch(/急降下爆撃ができません/);
+    const why = (mission?: string) => validateAirOrder(g, { kind: "strike", target: "uk-repulse", ...(mission ? { mission } : {}) }, m, ctx, s.intel);
+    expect(why("dive")).not.toBeNull();
+    // 水平爆撃・任務なしは急降下の理由では弾かない(目標の見え方など別の理由はありうる)
+    expect(why("level") ?? "").not.toMatch(/急降下/);
+    expect(why() ?? "").not.toMatch(/急降下/);
+    expect(packageMemberMission(g, ship, { targets: "primary", fighters: "escort", abort: "none" }, ctx)).toBeUndefined();
+  });
+});

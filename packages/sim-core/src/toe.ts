@@ -259,6 +259,11 @@ export const ToeSchema = z.object({
        */
       nightCapable: z.boolean().optional(),
       /**
+       * false=急降下爆撃のできない機種(急降下に耐える機体・ダイブブレーキのない中爆・重爆。ユーザー判断 2026-12)。
+       * 任務プリセットの急降下爆撃(dive)に出せない。省略はできる
+       */
+      diveCapable: z.boolean().optional(),
+      /**
        * 電子妨害の機(AIR3):飛んでいる間、radiusM の内の味方の航空隊を、敵の電探(機上・対空の捜索)が捉える距離と
        * 電波誘導の誘導弾の当たる見込みに multiplier を掛ける(いちばん強い妨害の1つ)
        */

@@ -123,6 +123,10 @@ NATION = {"f6f": "us", "fm2": "us", "sb2c": "us", "tbm": "us", "p38": "us", "b25
 for k, t in TOES.items():
     t["nation"] = NATION[k.split("-")[1]]
 
+# 急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12。急降下に耐える機体・ダイブブレーキがなく水平爆撃だけ)。任務の「急降下爆撃」を出せない
+for _k, _t in TOES.items():
+    if _k.startswith(("pa44-b25-", "pa44-b24-")):
+        _t["air"]["diveCapable"] = False
 toe = {"id": "pacific-air-1944", "notes": "太平洋1944年の航空隊(艦載機と陸上機。ID は pa44-機種-機数)。数値は仮置き(tools/packs/build_pacific_air_1944.py)。", "toes": TOES}
 (ROOT / "data/weapons/pacific-air-1944.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/pacific-air-1944.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

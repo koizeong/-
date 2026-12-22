@@ -171,7 +171,8 @@
         "role": "strike",
         "speedMpm": 5833,
         "radiusM": 330000,
-        "turnaroundMinutes": 165
+        "turnaroundMinutes": 165,
+        "diveCapable": false
       },
       "elements": [
         {
@@ -212,7 +213,8 @@
         "speedMpm": 5833,
         "radiusM": 330000,
         "altitude": "low",
-        "turnaroundMinutes": 165
+        "turnaroundMinutes": 165,
+        "diveCapable": false
       },
       "elements": [
         {
@@ -252,7 +254,8 @@
         "role": "strike",
         "speedMpm": 5500,
         "radiusM": 500000,
-        "turnaroundMinutes": 180
+        "turnaroundMinutes": 180,
+        "diveCapable": false
       },
       "elements": [
         {

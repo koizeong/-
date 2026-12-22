@@ -91,7 +91,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 5300,
-        "radiusM": 900000
+        "radiusM": 900000,
+        "diveCapable": false
       },
       "elements": [
         {
@@ -129,7 +130,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 5300,
-        "radiusM": 900000
+        "radiusM": 900000,
+        "diveCapable": false
       },
       "elements": [
         {

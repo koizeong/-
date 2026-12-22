@@ -109,6 +109,10 @@ for kind, ns in SIZES.items():
 TOES["at-de-scout"] = air("ドイツの長距離偵察機(Fw 200・He 111。3機)", "scout", 3, 4, ["at_gunner_mg"], 5000, 1200000, "de", vision=60000)
 TOES["at-uk-scout"] = air("英の哨戒機(サンダーランド・ハドソン。3機)", "scout", 3, 4, ["at_gunner_mg"], 4000, 1000000, "uk", vision=60000)
 
+# 急降下爆撃のできない中爆・重爆(ユーザー判断 2026-12。急降下に耐える機体・ダイブブレーキがなく水平爆撃だけ)。任務の「急降下爆撃」を出せない
+for _k, _t in TOES.items():
+    if _k.startswith(("at-he111-",)):
+        _t["air"]["diveCapable"] = False
 toe = {"id": "atlantic-air-1941", "notes": "大西洋・北海 1940〜41年の航空隊(ID は at-機種-機数)。数値は仮置き(tools/packs/build_atlantic_air_1941.py)。", "toes": TOES}
 (ROOT / "data/weapons/atlantic-air-1941.json").write_text(json.dumps(weapons, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (ROOT / "data/toe/atlantic-air-1941.json").write_text(json.dumps(toe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

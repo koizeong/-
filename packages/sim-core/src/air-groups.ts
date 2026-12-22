@@ -219,6 +219,11 @@ export function isAirGroup(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes">):
 }
 
 /** 飛んでいる(地上・艦上で待っていない) */
+/** 急降下爆撃のできる機種か(編制表の air.diveCapable が false でない) */
+export function diveCapable(toe: string, ctx: Pick<SimContext, "toes">): boolean {
+  return ctx.toes.toes[toe]?.air?.diveCapable !== false;
+}
+
 /** 夜に飛べる隊か(編制表の air.nightCapable、ルールパックの airGroups.night.radarAllWeather なら機上の電探を持つ機も。AIR3) */
 export function nightCapable(u: Pick<Unit, "toe">, ctx: Pick<SimContext, "toes" | "rules">): boolean {
   const night = ctx.rules.airGroups?.night;
@@ -349,6 +354,7 @@ export function validateAirOrder(u: Unit, o: AirOrder, units: ReadonlyMap<string
     if (preset.roles && !preset.roles.includes(toe.air.role)) return `この隊は「${preset.name}」に出せません`;
     if (!missionAvailable(preset, ctx)) return `「${preset.name}」は ${preset.fromYear}年からです`;
     if (preset.night && !nightCapable(u, ctx)) return "この隊は夜に飛べません";
+    if (preset.dive && !diveCapable(u.air?.convertTo ?? u.toe, ctx)) return "この機種は急降下爆撃ができません(水平爆撃だけ)";
     if (preset.missile && airMissiles(u, ctx).length === 0) return "この隊は誘導弾を積んでいません";
     if (preset.sead && !hasAntiRadiation(u, ctx)) return "この隊は対電波放射源の誘導弾を積んでいません";
     if (preset.jam && !toe.air.jammer) return "この隊は電子妨害の機ではありません";
@@ -447,7 +453,7 @@ export function packageMemberMission(g: Unit, target: Unit | undefined, roe: Req
     if (airMissiles(g, ctx).length > 0) return has("missile");
     const k = toeOrdnanceKind(g.air?.convertTo ?? g.toe, ctx);
     if (k === "torpedo") return has("torpedo");
-    if (k === "bomb") return has("dive");
+    if (k === "bomb") return diveCapable(g.air?.convertTo ?? g.toe, ctx) ? has("dive") : undefined;
     return undefined;
   }
   if ((tt?.fixedSite || tt?.airbase) && toeOrdnanceKind(g.air?.convertTo ?? g.toe, ctx) === "bomb") return has("airfield");

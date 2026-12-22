@@ -50,7 +50,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -123,7 +124,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -196,7 +198,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -269,7 +272,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -342,7 +346,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -415,7 +420,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -488,7 +494,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -561,7 +568,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -634,7 +642,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -707,7 +716,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -780,7 +790,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -853,7 +864,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -926,7 +938,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -999,7 +1012,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -1072,7 +1086,8 @@
             ],
             "minutes": 60
           }
-        ]
+        ],
+        "diveCapable": false
       },
       "elements": [
         {
@@ -1458,7 +1473,8 @@
       "air": {
         "role": "strike",
         "speedMpm": 5000,
-        "radiusM": 1600000
+        "radiusM": 1600000,
+        "diveCapable": false
       },
       "elements": [
         {
