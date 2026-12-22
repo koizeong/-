@@ -95,6 +95,11 @@ export interface PackageTag {
   split?: boolean;
   /** 集合に間に合わず、出た後から1隊で追った(協同攻撃で待たない・待たせない) */
   late?: boolean;
+  /**
+   * 離れた基地の隊(基地が集合の点から joinRadiusM より遠い。ユーザー判断 2026-12 で協同攻撃を攻撃隊へ組み込んだ):
+   * 集合せず自分の基地からまっすぐ目標へ向かい、分かれる距離で本隊が分かれるのを待ってから一緒に攻撃に入る
+   */
+  remote?: boolean;
   /** 主目標の部隊の ID */
   primary?: string;
   /** 交戦規定で選び直した目標(分かれた後、攻撃に入るまで選び直す。攻撃隊の隊は同じ目標へ) */
@@ -495,9 +500,11 @@ function validatePackage(u: Unit, o: Extract<AirOrder, { kind: "package" }>, uni
     if (role !== "strike" && role !== "fighter") return `${m.id}:攻撃隊に入れられるのは攻撃機と戦闘機だけです`;
     if (g.air.status !== "ready") return `${m.id}:攻撃隊に入れられるのは、母艦・飛行場で待機中の隊だけです`;
     const base = airBasePos(g, all);
-    if (!base || distance(base, rally) > pr.joinRadiusM) return `${m.id}:基地が離れすぎています(${Math.round(pr.joinRadiusM / 1000)}km まで)`;
+    if (!base) return `${m.id}:基地がありません`;
     const why = validateAirOrder(g, packageStrikeOrder(m, g, target, roe, ctx, o.target), units, ctx, intel);
     if (why) return `${m.id}:${why}`;
+    // 離れた基地の隊は集合も経由点も使わず、まっすぐ目標へ(行動半径は攻撃の命令として確かめた)
+    if (distance(base, rally) > pr.joinRadiusM) continue;
     // 経路:基地 → 集合の点 → 経由点 → 目標 → 基地 の長さが行動半径の2倍の内、経由点は行動半径の内
     const radius = effectiveRadiusM(g, all, ctx);
     const at = target?.pos ?? rally;
@@ -534,10 +541,14 @@ function applyPackage(u0: Unit, o: Extract<AirOrder, { kind: "package" }>, intel
       return n + (g ? Math.min(m.aircraft ?? aircraftNow(g, ctx), aircraftNow(g, ctx)) : 0);
     }, 0),
   };
+  const pr = ctx.rules.airGroups!.package!;
   for (const m of o.members) {
     const g = units.get(m.id);
     if (!g) continue;
-    applyAirOrder(g, packageStrikeOrder(m, g, target, roe, ctx, o.target, tag), intel, units, ctx);
+    const base = airBasePos(g, all);
+    const remote = !!base && distance(base, rally) > pr.joinRadiusM;
+    const t: PackageTag = remote ? { ...tag, route: [], remote: true } : tag;
+    applyAirOrder(g, packageStrikeOrder(m, g, target, roe, ctx, o.target, t), intel, units, ctx);
   }
 }
 
@@ -1232,8 +1243,23 @@ function stepPackage(
 ): "hold" | "return" | "split" {
   const pr = ctx.rules.airGroups!.package!;
   const a = u.air!;
-  const mates = packageMates(tag.id, all);
+  const allMates = packageMates(tag.id, all);
+  // 集合・編隊は同じ基地のあたりの隊だけ(離れた基地の隊は別に飛ぶ)
+  const mates = allMates.filter((x) => !(x.air?.pkg ?? (x.air?.queued?.kind === "strike" ? x.air.queued.pkg : undefined))?.remote);
   const speedOf = (x: Unit) => ctx.toes.toes[x.toe]!.air!.speedMpm / 60;
+  if (tag.remote) {
+    const point = a.point!;
+    if (distance(u.pos, point) > pr.splitM) {
+      fly(point);
+      return "hold";
+    }
+    // 分かれる距離で、本隊(離れた基地でない隊)が分かれるか、いなくなるのを待つ(待つのは formUpMaxMinutes + syncMaxWaitMinutes まで)
+    const body = mates.filter((x) => (x.air?.status === "outbound" || x.air?.status === "spotting") && !x.air.pkg?.split);
+    tag.waitSec = (tag.waitSec ?? 0) + dt;
+    if (body.length > 0 && tag.waitSec < (pr.formUpMaxMinutes + ctx.rules.airGroups!.syncMaxWaitMinutes) * 60) return "hold";
+    tag.split = true;
+    return "split";
+  }
   if (!tag.departed) {
     // ほかの隊がもう出ていれば、遅れた隊として1隊で追う
     if (mates.some((x) => x.air?.pkg?.departed)) {
@@ -1256,9 +1282,9 @@ function stepPackage(
   if (tag.departedAt === tEnd) return "hold";
   // 引き返す条件:始めの機数の abortBelow を割った
   if (tag.roe.abort === "half" && tag.startAircraft > 0) {
-    const now = mates.reduce((n, x) => n + aircraftNow(x, ctx), 0);
+    const now = allMates.reduce((n, x) => n + aircraftNow(x, ctx), 0);
     if (now < tag.startAircraft * pr.abortBelow) {
-      for (const x of mates) if (x.air?.pkg && x.air.status === "outbound" && !x.air.pkg.split) x.air.status = "returning";
+      for (const x of allMates) if (x.air?.pkg && x.air.status === "outbound" && !x.air.pkg.split) x.air.status = "returning";
       emit({ t: tEnd, unitId: u.id, type: "airPackageAborted", pkg: tag.id });
       return "return";
     }

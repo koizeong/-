@@ -303,7 +303,7 @@ function withMissions(out: UnitOrder[], view: SideView, ctx: SimContext): UnitOr
     const m = ms[id];
     return !!m && m.kind === kind && (!m.roles || m.roles.includes(role)) && (!m.loadout || m.loadout === ord);
   };
-  // 協同攻撃:同じ目標へこのターンに2隊以上の攻撃機を出すなら、そろえて入る(雷爆同時。AIR2)
+  // そろえて入る:同じ目標へこのターンに2隊以上の攻撃機を出すなら、攻撃隊にまとめられなかった隊も目標の手前でそろえる(雷爆同時。AIR2。画面の「協同攻撃」の札は攻撃隊へ組み込んだ)
   const strikesOn = new Map<string, number>();
   for (const o of out) {
     const g = view.own.find((x) => x.id === o.unitId);

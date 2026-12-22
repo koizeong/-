@@ -1435,16 +1435,6 @@
         ],
         "notes": "動かない施設(飛行場・電探の局)を高高度から"
       },
-      "coordinated": {
-        "name": "協同攻撃",
-        "kind": "strike",
-        "roles": [
-          "strike",
-          "fighter"
-        ],
-        "sync": true,
-        "notes": "同じ目標へ「協同攻撃」で出した隊がそろうまで待ってから入る(雷撃と爆撃が重なると対空砲火が割れる)。待つのは20分まで"
-      },
       "escort": {
         "name": "護衛",
         "kind": "strike",

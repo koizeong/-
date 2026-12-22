@@ -47,11 +47,11 @@ describe("航空隊の任務プリセット AIR2(docs/air-missions.md の9。ユ
     expect(approached).toBe(true);
   });
 
-  it("期待挙動:協同攻撃の隊は、遅い隊を待ってそろって攻撃に入る", () => {
+  it("期待挙動:そろえて入る隊(攻撃隊の攻撃機。協同攻撃の札は攻撃隊へ組み込んだ)は、遅い隊を待ってそろって攻撃に入る", () => {
     const strikeTimes = (sync: boolean) => {
       const { sc, s: s0, contact } = withContact();
       let s = s0;
-      const o = (id: string) => ({ unitId: id, air: { kind: "strike" as const, target: contact, ...(sync ? { mission: "coordinated" } : {}) } });
+      const o = (id: string) => ({ unitId: id, air: { kind: "strike" as const, target: contact, ...(sync ? { sync: true } : {}) } });
       let r = resolveTurn(s, [o("w-vb"), o("w-vt")], sc.ctx, [], stop);
       expect(r.rejectedOrders).toEqual([]);
       const t: Record<string, number> = {};

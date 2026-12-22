@@ -42,8 +42,8 @@ describe("航空隊の任務プリセットの画面(docs/air-missions.md)", () 
 
   it("「詳しく」の進入の向き・協同攻撃・直衛に残す割合・追う距離を命令に添える(AIR2)", () => {
     const t = unit("t", "vt");
-    airMissionDraft.set("t", { mission: "torpedo", approach: "direct", sync: true });
-    expect(airOrderAt(t, "c1", { x: 0, y: 0 }, info, undefined)).toEqual({ kind: "strike", target: "c1", mission: "torpedo", approach: "direct", sync: true });
+    airMissionDraft.set("t", { mission: "torpedo", approach: "direct" });
+    expect(airOrderAt(t, "c1", { x: 0, y: 0 }, info, undefined)).toEqual({ kind: "strike", target: "c1", mission: "torpedo", approach: "direct" });
     const f = unit("f", "vf");
     airMissionDraft.set("f", { capShare: 0.25 });
     expect(airOrderAt(f, "c1", { x: 0, y: 0 }, info, undefined)).toEqual({ kind: "strike", target: "c1", capShare: 0.25 });

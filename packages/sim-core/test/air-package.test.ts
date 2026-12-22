@@ -171,4 +171,30 @@ describe("攻撃隊 PKG1(docs/air-missions.md の15。ユーザー判断 2026-12
     expect(sw).toBeGreaterThan(5000);
     expect(sw).toBeLessThanOrEqual(20000 + 500);
   });
+
+  it("期待挙動:離れた基地の隊も攻撃隊に入れられ、集合せずに目標の手前で本隊を待って一緒に分かれる(協同攻撃を攻撃隊へ。ユーザー判断 2026-12)", () => {
+    const { sc, s, contact } = withContact({ x: 100000, y: 50500 });
+    // 艦爆を、空母から 60km 離れた陸の飛行場の隊にする
+    const vb = s.units.find((x) => x.id === "w-vb")!;
+    const cv = s.units.find((x) => x.id === vb.air!.baseId)!;
+    delete vb.air!.baseId;
+    vb.air!.basePos = { x: cv.pos.x + 20000, y: cv.pos.y - 60000 };
+    vb.pos = { ...vb.air!.basePos };
+    const m = new Map(s.units.map((x) => [x.id, x]));
+    expect(validateAirOrder(m.get("w-vt")!, pkg(contact), m, sc.ctx, s.intel)).toBeNull();
+    const first = resolveTurn(s, [{ unitId: "w-vt", air: pkg(contact) }], sc.ctx, [], stop);
+    expect(first.rejectedOrders).toEqual([]);
+    expect(first.state.units.find((x) => x.id === "w-vb")!.air!.pkg?.remote).toBe(true);
+    expect(first.state.units.find((x) => x.id === "w-vt")!.air!.pkg?.remote).toBeUndefined();
+    const { events, snaps } = run(sc, s, first, 8);
+    // 本隊の集合は艦爆を待たない(2隊で出る)
+    const dep = events.find((e) => e.type === "airPackageDeparted");
+    expect(dep && "groups" in dep ? dep.groups : 0).toBe(2);
+    // 艦爆が分かれたのは、雷撃隊が分かれたのと同じか後(本隊を待った)
+    const splitTurn = (id: string) => snaps.findIndex((st) => st.units.find((x) => x.id === id)?.air?.pkg?.split || st.units.find((x) => x.id === id)?.air?.status === "attacking");
+    const tVb = splitTurn("w-vb");
+    const tVt = splitTurn("w-vt");
+    expect(tVt).toBeGreaterThanOrEqual(0);
+    expect(tVb).toBeGreaterThanOrEqual(tVt);
+  });
 });

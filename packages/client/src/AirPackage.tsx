@@ -31,17 +31,22 @@ export function packageEligible(u: OwnUnitView, info: ScenarioInfo): boolean {
   return spec.role === "strike" || spec.role === "fighter";
 }
 
-/** 先頭の隊と1つの攻撃隊にできる隊(基地が joinRadiusM の内。先頭の隊を先に) */
-export function packageCandidates(lead: OwnUnitView, view: SideView, info: ScenarioInfo): OwnUnitView[] {
+/**
+ * 離れた基地の隊か(基地が先頭の隊の基地から joinRadiusM より遠い)。集合せずに自分の基地からまっすぐ目標へ向かい、
+ * 目標の手前で本隊を待って一緒に攻撃に入る(ユーザー判断 2026-12 で協同攻撃を攻撃隊へ組み込んだ)
+ */
+export function packageRemote(lead: OwnUnitView, x: OwnUnitView, view: SideView, info: ScenarioInfo): boolean {
   const join = info.fleet?.airPackage?.joinRadiusM ?? 0;
   const home = homeOf(lead, view);
-  if (!home) return [];
-  return view.own
-    .filter((x) => x.id === lead.id || (packageEligible(x, info) && (() => {
-      const h = homeOf(x, view);
-      return !!h && Math.hypot(h.x - home.x, h.y - home.y) <= join;
-    })()))
-    .sort((p, q) => (p.id === lead.id ? -1 : q.id === lead.id ? 1 : p.id < q.id ? -1 : 1));
+  const h = homeOf(x, view);
+  return !!home && !!h && Math.hypot(h.x - home.x, h.y - home.y) > join;
+}
+
+/** 先頭の隊と1つの攻撃隊にできる隊(先頭の隊、同じ基地のあたりの隊、離れた基地の隊の順) */
+export function packageCandidates(lead: OwnUnitView, view: SideView, info: ScenarioInfo): OwnUnitView[] {
+  if (!homeOf(lead, view)) return [];
+  const rank = (x: OwnUnitView) => (x.id === lead.id ? 0 : packageRemote(lead, x, view, info) ? 2 : 1);
+  return view.own.filter((x) => x.id === lead.id || (packageEligible(x, info) && !!homeOf(x, view))).sort((p, q) => rank(p) - rank(q) || (p.id < q.id ? -1 : 1));
 }
 
 /** この隊が下書きの攻撃隊の命令に入っている先頭の隊(自分が先頭なら自分) */
@@ -77,7 +82,15 @@ export function packagePlan(d: PackageDraft, view: SideView, info: ScenarioInfo)
   let len = 0;
   for (let i = 1; i < path.length; i++) len += Math.hypot(path[i]!.x - path[i - 1]!.x, path[i]!.y - path[i - 1]!.y);
   const back = target ? Math.hypot(target.x - home.x, target.y - home.y) : 0;
-  const outOfRange = members.filter((x) => len + back > (fleet.airToes[x.toe]?.radiusM ?? 0) * 2).map((x) => x.id);
+  // 離れた基地の隊は自分の基地から目標へまっすぐ往復する
+  const outOfRange = members
+    .filter((x) => {
+      const r2 = (fleet.airToes[x.toe]?.radiusM ?? 0) * 2;
+      if (!packageRemote(lead, x, view, info)) return len + back > r2;
+      const h = homeOf(x, view);
+      return !!h && !!target && 2 * Math.hypot(target.x - h.x, target.y - h.y) > r2;
+    })
+    .map((x) => x.id);
   return { path, speedMpm, launchedAt, arriveAt: launchedAt + (len / speedMpm) * 60, outOfRange };
 }
 
@@ -179,6 +192,7 @@ function PackageDraftCard({ game, lead, d, clock }: { game: Game; lead: OwnUnitV
                 <span className="muted">
                   {ROLE[spec.role] ?? spec.role}・{now}機{spec.ordnance ? `・${spec.ordnance === "torpedo" ? "魚雷" : "爆弾"}` : ""}
                   {m ? `・${roleName(x, m.mission, info, d)}` : ""}
+                  {packageRemote(lead, x, view, info) ? "・離れた基地(集合せず、目標の手前で合流)" : ""}
                 </span>
               </label>
               {deckBlockedReason(x, view, info) && (

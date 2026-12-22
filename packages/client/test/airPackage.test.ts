@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { OwnUnitView, SideView } from "@brigade/sim-core";
 import type { ScenarioInfo } from "@brigade/protocol";
-import { packageCandidates, packageEligible, packageLeadOf, packagePlan } from "../src/AirPackage.js";
+import { packageCandidates, packageEligible, packageLeadOf, packagePlan, packageRemote } from "../src/AirPackage.js";
 import { packageOrderOf, type GameState } from "../src/game.js";
 
 const info = {
@@ -26,12 +26,14 @@ const view = {
 } as unknown as SideView;
 
 describe("攻撃隊の画面(PKG2。docs/air-missions.md の15)", () => {
-  it("組めるのは待機中の攻撃機・戦闘機で、基地が近い隊だけ(索敵機・妨害の機・積み直し中・遠い母艦は除く)", () => {
+  it("組めるのは待機中の攻撃機・戦闘機(索敵機・妨害の機・積み直し中は除く)。遠い母艦の隊は離れた基地の隊として後ろに", () => {
     expect(packageEligible(view.own.find((x) => x.id === "s1")!, info)).toBe(false);
     expect(packageEligible(view.own.find((x) => x.id === "e1")!, info)).toBe(false);
     expect(packageEligible(view.own.find((x) => x.id === "t2")!, info)).toBe(false);
     const lead = view.own.find((x) => x.id === "t1")!;
-    expect(packageCandidates(lead, view, info).map((x) => x.id)).toEqual(["t1", "f1", "f2"]);
+    expect(packageCandidates(lead, view, info).map((x) => x.id)).toEqual(["t1", "f1", "f2", "f3"]);
+    expect(packageRemote(lead, view.own.find((x) => x.id === "f3")!, view, info)).toBe(true);
+    expect(packageRemote(lead, view.own.find((x) => x.id === "f2")!, view, info)).toBe(false);
   });
 
   it("見込み:いちばん遅い隊の速さで、経由点をたどって目標に着く。帰れない隊を知らせる", () => {

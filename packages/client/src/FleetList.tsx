@@ -254,9 +254,8 @@ export interface AirMissionDraft {
   /** 扇の索敵の開き(度)と線の数 */
   arcDeg?: number;
   lines?: number;
-  /** 進入の向き・協同攻撃・直衛に残す割合・追う距離(m)・即時待機の半径(m)(AIR2) */
+  /** 進入の向き・直衛に残す割合・追う距離(m)・即時待機の半径(m)(AIR2。協同攻撃は攻撃隊へ組み込んだ) */
   approach?: "beam" | "direct" | undefined;
-  sync?: boolean | undefined;
   capShare?: number | undefined;
   pursuitM?: number | undefined;
   alertRadiusM?: number | undefined;
@@ -313,7 +312,6 @@ export function airOrderAt(u: OwnUnitView, target: string | undefined, point: { 
       ...extra,
       ...with_("strike"),
       ...(d.approach ? { approach: d.approach } : {}),
-      ...(d.sync ? { sync: true } : {}),
       ...(d.capShare ? { capShare: d.capShare } : {}),
     };
   if (m?.kind === "patrol") return { kind: "patrol" as const, area: point, radiusM: d.radiusM ?? PATROL_RADIUS_M, ...extra, ...with_("patrol"), ...(d.pursuitM ? { pursuitM: d.pursuitM } : {}) };
@@ -883,10 +881,6 @@ export function AirGroupControls({ game, u, clock }: { game: Game; u: OwnUnitVie
                       <option value="beam">舷側へ回り込む</option>
                       <option value="direct">まっすぐ入る</option>
                     </select>
-                  </label>
-                  <label className="row" title="同じ目標へ「協同攻撃」で出した隊がそろうまで、先に着いた隊が待つ">
-                    <input type="checkbox" checked={!!md.sync || !!chosen?.sync} disabled={!!chosen?.sync} data-testid="air-sync" onChange={(e) => updateDraft({ ...md, sync: e.target.checked || undefined })} />
-                    協同攻撃(そろえて入る)
                   </label>
                 </>
               )}
