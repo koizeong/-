@@ -13,7 +13,8 @@
       "su",
       "korea-north",
       "korea-south",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -22,7 +23,8 @@
       "su",
       "korea-north",
       "korea-south",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -630,7 +632,7 @@
           {
             "id": "fb",
             "name": "F4U コルセア(近接航空支援)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-f4u",
             "base": "b1",
             "aircraft": 72
           },

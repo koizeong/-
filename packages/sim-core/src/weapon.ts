@@ -29,6 +29,8 @@ export const WeaponSchema = z
     effectiveness: z.object({ soft: z.number().min(0), armored: z.number().min(0) }),
     /** 成形炸薬(HEAT)の弾頭。装甲の厚さに目標の armorMm.heatMultiplier を掛けて比べる(対戦車誘導弾・RPG など) */
     heat: z.boolean().optional(),
+    /** 航空機の爆弾(航空司令部の攻撃で、落とし方=急降下爆撃・戦闘機の降下爆撃・水平爆撃の倍率がかかる。ルールパックの airOps.effects.delivery) */
+    airBomb: z.boolean().optional(),
     /** 間接射撃(砲兵など)。直接射撃の戦闘解決では撃たない */
     indirect: z.boolean(),
     /** 撃っている間の弾薬消費(トン/分、1門・1挺あたり) */

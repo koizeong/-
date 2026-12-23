@@ -12,7 +12,8 @@
       "ww2-pacific",
       "uk",
       "de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -20,7 +21,8 @@
       "ww2-pacific",
       "uk",
       "de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -413,7 +415,7 @@
           {
             "id": "stg",
             "name": "急降下爆撃機隊(Ju 87。部隊名 TODO)",
-            "toe": "gen_air_dive_bomber",
+            "toe": "wa-de-ju87b",
             "base": "b1",
             "aircraft": 12
           }

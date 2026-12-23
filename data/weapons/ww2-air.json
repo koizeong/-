@@ -1,0 +1,449 @@
+{
+  "id": "ww2-air",
+  "weapons": {
+    "wa-mg7": {
+      "name": "7.7mm 級の機銃(1丁)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.12
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.24
+    },
+    "wa-mg12": {
+      "name": "12.7mm 級の機関銃(1丁)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.25
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.08
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.5
+    },
+    "wa-c20": {
+      "name": "20mm 機関砲(1門)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.45
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.15
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.9
+    },
+    "wa-c23": {
+      "name": "23mm 機関砲 VYa-23(1門)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.6,
+          "penetrationMm": 25
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.35
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 1.2
+    },
+    "wa-c30": {
+      "name": "30mm 機関砲 MK 103(1門。対戦車)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 2.0,
+          "penetrationMm": 60
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 4.0
+    },
+    "wa-c37": {
+      "name": "37mm 機関砲 M4(P-39 の1門)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.7,
+          "penetrationMm": 30
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.3
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 1.4
+    },
+    "wa-gunner": {
+      "name": "旋回機銃(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.05
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.3,
+      "antiAir": 0.5
+    },
+    "wa-gunner-heavy": {
+      "name": "爆撃機の銃塔・旋回機銃(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.05
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.02
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.3,
+      "antiAir": 1.0
+    },
+    "wa-rp3": {
+      "name": "RP-3 60ポンド ロケット弾(1発)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 1.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.25
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.9,
+      "antiAir": 0.0
+    },
+    "wa-hvar": {
+      "name": "5インチ HVAR ロケット弾(1発)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.75,
+          "penetrationMm": 50
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.4
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.9,
+      "antiAir": 0.0
+    },
+    "wa-rs82": {
+      "name": "RS-82 ロケット弾(1発)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 0.35
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.3
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.0
+    },
+    "wa-ptab": {
+      "name": "PTAB 成形炸薬の小型爆弾(1機分、約200発)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 4.5,
+          "penetrationMm": 60
+        }
+      ],
+      "effectiveness": {
+        "soft": 0.4,
+        "armored": 1.0
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 0.8,
+      "antiAir": 0.0,
+      "heat": true
+    },
+    "wa-bomb-250": {
+      "name": "爆弾 250kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 4.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-500": {
+      "name": "爆弾 500kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 8.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-700": {
+      "name": "爆弾 700kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 11.2
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-200": {
+      "name": "爆弾 200kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 3.2
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-1000": {
+      "name": "爆弾 1000kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 16.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-2000": {
+      "name": "爆弾 2000kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 32.0
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-400": {
+      "name": "爆弾 400kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 6.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-600": {
+      "name": "爆弾 600kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 9.6
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-450": {
+      "name": "爆弾 450kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 7.2
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-230": {
+      "name": "爆弾 230kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 3.68
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-900": {
+      "name": "爆弾 900kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 14.4
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-300": {
+      "name": "爆弾 300kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 4.8
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    },
+    "wa-bomb-800": {
+      "name": "爆弾 800kg(1機分)",
+      "bands": [
+        {
+          "maxRangeM": 500,
+          "power": 12.8
+        }
+      ],
+      "effectiveness": {
+        "soft": 1.0,
+        "armored": 0.6
+      },
+      "indirect": false,
+      "ammoPerMin": 0,
+      "suppression": 1.0,
+      "antiAir": 0.0,
+      "airBomb": true
+    }
+  }
+}

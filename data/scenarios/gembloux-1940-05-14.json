@@ -10,13 +10,15 @@
       "ww1-korea-generic",
       "de",
       "fr",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "de",
       "fr",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -603,14 +605,14 @@
           {
             "id": "jg",
             "name": "戦闘機(Bf 109)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109e",
             "base": "b1",
             "aircraft": 80
           },
           {
             "id": "stg",
             "name": "急降下爆撃機(Ju 87)",
-            "toe": "gen_air_dive_bomber",
+            "toe": "wa-de-ju87b",
             "base": "b1",
             "aircraft": 150
           }
@@ -636,14 +638,14 @@
           {
             "id": "gc",
             "name": "戦闘機",
-            "toe": "gen_air_fighter",
+            "toe": "wa-fr-ms406",
             "base": "b1",
             "aircraft": 40
           },
           {
             "id": "gb",
             "name": "爆撃機",
-            "toe": "gen_air_attack",
+            "toe": "wa-fr-leo451",
             "base": "b1",
             "aircraft": 20
           }

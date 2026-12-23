@@ -11,14 +11,16 @@
       "us",
       "su",
       "korea-north",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "us",
       "su",
       "korea-north",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -487,14 +489,14 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(F4U コルセア)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-f4u",
             "base": "b1",
             "aircraft": 40
           },
           {
             "id": "fb2",
             "name": "戦闘爆撃機(F-51)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-f51d",
             "base": "b1",
             "aircraft": 40
           }

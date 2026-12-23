@@ -11,14 +11,16 @@
       "ww2-1944-us-de",
       "de",
       "us",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "de",
       "us",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -688,21 +690,21 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(タイフーン)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-uk-typhoon",
             "base": "b1",
             "aircraft": 120
           },
           {
             "id": "fb2",
             "name": "戦闘爆撃機(P-47)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "b1",
             "aircraft": 60
           },
           {
             "id": "ftr",
             "name": "戦闘機(P-51・スピットファイア)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-us-p51d",
             "base": "b1",
             "aircraft": 60
           }
@@ -728,7 +730,7 @@
           {
             "id": "jg",
             "name": "戦闘機(Bf 109・Fw 190)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109g",
             "base": "b1",
             "aircraft": 40
           }

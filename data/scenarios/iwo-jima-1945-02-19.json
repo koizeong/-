@@ -13,7 +13,8 @@
       "jp",
       "uk",
       "us",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -22,7 +23,8 @@
       "jp",
       "uk",
       "us",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -939,14 +941,14 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(F6F・FM-2・F4U)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-f6f",
             "base": "b1",
             "aircraft": 240
           },
           {
             "id": "vt",
             "name": "雷撃機(TBM。爆弾・ロケット)",
-            "toe": "gen_air_attack",
+            "toe": "wa-us-tbm",
             "base": "b1",
             "aircraft": 120
           }

@@ -11,14 +11,16 @@
       "us",
       "uk",
       "jp",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "us",
       "uk",
       "jp",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -481,7 +483,7 @@
           {
             "id": "fb",
             "name": "ハリケーン・サンダーボルトの戦闘爆撃機",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-uk-hurricane2",
             "base": "b1",
             "aircraft": 36
           }

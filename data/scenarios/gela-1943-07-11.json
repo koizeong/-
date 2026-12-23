@@ -12,7 +12,8 @@
       "us",
       "de",
       "it",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -20,7 +21,8 @@
       "us",
       "de",
       "it",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -468,7 +470,7 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(A-36・P-40)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-a36",
             "base": "b1",
             "aircraft": 36
           }
@@ -494,14 +496,14 @@
           {
             "id": "jabo",
             "name": "戦闘爆撃機(Fw 190・Bf 109)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-de-fw190f",
             "base": "b1",
             "aircraft": 30
           },
           {
             "id": "jg",
             "name": "戦闘機",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109g",
             "base": "b1",
             "aircraft": 30
           }

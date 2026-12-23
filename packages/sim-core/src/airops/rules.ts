@@ -100,6 +100,17 @@ export const AirOpsRulesSchema = z.object({
       moraleMultiplier: z.number().min(0).default(1),
       /** 足止め:攻撃を受けた部隊は minutes 分のあいだ、移動の速さが speedMultiplier 倍(散って身を隠す)。省略は足止めなし */
       pin: z.object({ minutes: z.number().positive(), speedMultiplier: z.number().min(0).max(1) }).optional(),
+      /**
+       * 爆弾の落とし方(武器の airBomb)ごとの、非装甲・装甲の部分への効き目の倍率。dive=急降下爆撃の装備のある機(編制表の
+       * air.diveCapable)、glide=装備のない単発機の降下・低空の爆撃(戦闘爆撃機・襲撃機)、level=爆撃機の水平爆撃。省略は1
+       */
+      delivery: z
+        .object({
+          dive: z.object({ soft: z.number().min(0), armored: z.number().min(0) }),
+          glide: z.object({ soft: z.number().min(0), armored: z.number().min(0) }),
+          level: z.object({ soft: z.number().min(0), armored: z.number().min(0) }),
+        })
+        .optional(),
     })
     .default({ photoDelayMinutes: 120, claimInflation: { min: 1.5, max: 3 }, strikeScale: 1, moraleMultiplier: 1 }),
   /**

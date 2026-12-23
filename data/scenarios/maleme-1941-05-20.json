@@ -11,14 +11,16 @@
       "ww2-1942-de-su",
       "de",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1942-de-su",
       "de",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -537,14 +539,14 @@
           {
             "id": "stuka",
             "name": "急降下爆撃機(Ju 87)",
-            "toe": "gen_air_attack",
+            "toe": "wa-de-ju87b",
             "base": "b1",
             "aircraft": 80
           },
           {
             "id": "jg",
             "name": "戦闘機(Bf 109・Bf 110)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-de-bf109e-jabo",
             "base": "b1",
             "aircraft": 80
           }

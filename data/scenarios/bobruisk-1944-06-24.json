@@ -11,14 +11,16 @@
       "ww2-1944-us-de",
       "de",
       "su",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "de",
       "su",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -649,14 +651,14 @@
           {
             "id": "il2",
             "name": "Il-2 攻撃機",
-            "toe": "gen_air_attack",
+            "toe": "wa-su-il2-1943",
             "base": "b1",
             "aircraft": 96
           },
           {
             "id": "fi",
             "name": "戦闘機(Yak-9・La-5)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-su-yak9",
             "base": "b1",
             "aircraft": 72
           }
@@ -682,7 +684,7 @@
           {
             "id": "fi",
             "name": "Bf 109・Fw 190",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109g",
             "base": "b1",
             "aircraft": 24
           }

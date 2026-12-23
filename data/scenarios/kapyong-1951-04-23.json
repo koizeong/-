@@ -14,7 +14,8 @@
       "korea-north",
       "korea-south",
       "su",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -24,7 +25,8 @@
       "korea-north",
       "korea-south",
       "su",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -510,7 +512,7 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(F-80・F-51・コルセア)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-f80c",
             "base": "b1",
             "aircraft": 48
           }

@@ -12,7 +12,8 @@
       "us",
       "uk",
       "de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -20,7 +21,8 @@
       "us",
       "uk",
       "de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -553,7 +555,7 @@
           {
             "id": "fb",
             "name": "タイフーン・スピットファイアの戦闘爆撃機",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-uk-typhoon",
             "base": "b1",
             "aircraft": 48
           }

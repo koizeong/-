@@ -12,7 +12,8 @@
       "de",
       "uk",
       "it",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -20,7 +21,8 @@
       "de",
       "uk",
       "it",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -589,21 +591,21 @@
           {
             "id": "bb",
             "name": "軽爆撃機(ボストン・ボルチモア)",
-            "toe": "gen_air_attack",
+            "toe": "wa-us-a20",
             "base": "b1",
             "aircraft": 60
           },
           {
             "id": "fb",
             "name": "戦闘爆撃機(ハリケーン・キティホーク)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-uk-hurricane2",
             "base": "b1",
             "aircraft": 60
           },
           {
             "id": "ftr",
             "name": "戦闘機(スピットファイア・ハリケーン)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-uk-spitfire5",
             "base": "b1",
             "aircraft": 60
           }
@@ -629,14 +631,14 @@
           {
             "id": "stuka",
             "name": "急降下爆撃機(Ju 87)",
-            "toe": "gen_air_attack",
+            "toe": "wa-de-ju87d",
             "base": "b1",
             "aircraft": 30
           },
           {
             "id": "jg",
             "name": "戦闘機(Bf 109・MC.202)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109f",
             "base": "b1",
             "aircraft": 50
           }

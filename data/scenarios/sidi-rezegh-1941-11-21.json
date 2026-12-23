@@ -11,14 +11,16 @@
       "de",
       "it",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "de",
       "it",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -661,14 +663,14 @@
           {
             "id": "ftr",
             "name": "戦闘機(ハリケーン・トマホーク)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-uk-hurricane1",
             "base": "b1",
             "aircraft": 80
           },
           {
             "id": "bmb",
             "name": "軽爆撃機(ブレニム・メリーランド)",
-            "toe": "gen_air_attack",
+            "toe": "wa-uk-blenheim",
             "base": "b1",
             "aircraft": 50
           }
@@ -694,14 +696,14 @@
           {
             "id": "jg27",
             "name": "戦闘機(Bf 109・G.50)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109f",
             "base": "b1",
             "aircraft": 50
           },
           {
             "id": "stg",
             "name": "急降下爆撃機(Ju 87)",
-            "toe": "gen_air_dive_bomber",
+            "toe": "wa-de-ju87b",
             "base": "b1",
             "aircraft": 40
           }

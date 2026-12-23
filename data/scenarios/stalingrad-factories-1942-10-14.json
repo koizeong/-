@@ -11,14 +11,16 @@
       "ww2-1942-de-su",
       "de",
       "su",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1942-de-su",
       "de",
       "su",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -537,14 +539,14 @@
           {
             "id": "sb",
             "name": "急降下爆撃機(Ju 87)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-de-ju87d",
             "base": "b1",
             "aircraft": 60
           },
           {
             "id": "ft",
             "name": "戦闘機(Bf 109)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109f",
             "base": "b1",
             "aircraft": 30
           }
@@ -570,14 +572,14 @@
           {
             "id": "sh",
             "name": "襲撃機(Il-2)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-su-il2-1942",
             "base": "b1",
             "aircraft": 30
           },
           {
             "id": "ft",
             "name": "戦闘機(Yak-1・LaGG-3)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-su-yak1",
             "base": "b1",
             "aircraft": 30
           }

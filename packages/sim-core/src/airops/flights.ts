@@ -8,7 +8,7 @@ import { bearing, distance, type Vec2 } from "../geometry.js";
 import { recordSighting, type IntelState } from "../intel.js";
 import type { Rng } from "../rng.js";
 import { reconSignature, stanceOf } from "../stance.js";
-import { toeHitPoints, weaponEffectAgainst, type Toe } from "../toe.js";
+import { platesPenetrationFactor, toeArmorPlates, toeHitPoints, type Toe } from "../toe.js";
 import { addAmmoT, ammoNeedT } from "../supply.js";
 import { trainingOf } from "../training.js";
 import type { Unit } from "../unit.js";
@@ -572,11 +572,19 @@ function strikeMinutesOf(f: Flight, ctx: SimContext): number {
   return (role ? a.roles[role]?.strikeMinutes : undefined) ?? a.flight.strikeMinutes;
 }
 
+/** 爆弾の落とし方:急降下爆撃の装備のある機は急降下、爆撃機は水平、ほかは装備のない降下・低空の爆撃 */
+export function deliveryOf(toe: Toe): "dive" | "glide" | "level" {
+  if (toe.air?.diveCapable === true) return "dive";
+  return toe.air?.role === "bomber" ? "level" : "glide";
+}
+
 function flightStrike(f: Flight, toe: Toe, units: readonly Unit[], ctx: SimContext, rng: Rng, force: AirForce, minutes: number): FireResult[] {
   const r = ctx.rules.airOps!.flight;
   const c = ctx.rules.combat;
   const out: FireResult[] = [];
   const skill = trainingOf({ training: force.squadrons.find((s) => s.id === f.squadron)?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier;
+  const kinds = ctx.rules.airOps!.effects.delivery;
+  const delivery = kinds ? kinds[deliveryOf(toe)] : undefined;
   const weapons = toe.elements.flatMap((e) => e.weapons.map((ref) => ({ w: ctx.weapons.weapons[ref.weapon]!, n: e.count * ref.count }))).filter((x) => x.w && weaponPowerAt(x.w, 0) > 0);
   for (const t of [...units].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     if (t.side === f.side || t.strength <= 0 || ctx.toes.toes[t.toe]?.air) continue;
@@ -584,12 +592,17 @@ function flightStrike(f: Flight, toe: Toe, units: readonly Unit[], ctx: SimConte
     if (covered <= 0) continue;
     const tToe = ctx.toes.toes[t.toe]!;
     const armor = armorNow(t, ctx);
+    const plates = c.penetration ? toeArmorPlates(tToe) : null;
     let fp = 0;
     let supp = 0;
     let soft = 0;
     let armored = 0;
     for (const { w, n } of weapons) {
-      const p = n * weaponPowerAt(w, 0) * weaponEffectAgainst(w, armor);
+      // 爆弾は落とし方で、機関砲・ロケット弾は貫通力 ÷ 装甲で装甲の部分への効き目が変わる(上から撃つので、いちばん薄い背後の厚さで比べる)
+      const d = w.airBomb ? delivery : undefined;
+      const pen = w.bands[0]?.penetrationMm;
+      const penK = pen !== undefined && plates ? platesPenetrationFactor(pen, plates, "rear", c.penetration!, w.heat) : 1;
+      const p = n * weaponPowerAt(w, 0) * (w.effectiveness.soft * (d?.soft ?? 1) * (1 - armor) + w.effectiveness.armored * (d?.armored ?? 1) * penK * armor);
       fp += p;
       supp += p * w.suppression;
       soft += p * w.effectiveness.soft;

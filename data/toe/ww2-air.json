@@ -1,0 +1,1989 @@
+{
+  "id": "ww2-air",
+  "toes": {
+    "wa-de-bf109e": {
+      "name": "Bf 109E",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7833,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-bf109e-jabo": {
+      "name": "Bf 109E-4/B 戦闘爆撃機",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 7500,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            },
+            {
+              "weapon": "wa-bomb-250",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1941年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-bf109f": {
+      "name": "Bf 109F",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 8333,
+        "radiusM": 330000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1941年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-bf109g": {
+      "name": "Bf 109G",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 8500,
+        "radiusM": 330000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.1,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-fw190a": {
+      "name": "Fw 190A",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 8667,
+        "radiusM": 380000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.3,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-fw190f": {
+      "name": "Fw 190F・A 戦闘爆撃型",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 8000,
+        "radiusM": 330000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.4,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            },
+            {
+              "weapon": "wa-bomb-500",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。ダイブブレーキはない。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-ju87b": {
+      "name": "Ju 87B",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "diveBomber",
+        "speedMpm": 5000,
+        "radiusM": 250000,
+        "diveCapable": true
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-500",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-ju87d": {
+      "name": "Ju 87D",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "diveBomber",
+        "speedMpm": 5333,
+        "radiusM": 300000,
+        "diveCapable": true
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.7,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-700",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。500kg と 50kg×4。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-hs123": {
+      "name": "Hs 123",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 4667,
+        "radiusM": 220000,
+        "diveCapable": true
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-bomb-200",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。複葉の急降下爆撃・襲撃機。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-hs129b": {
+      "name": "Hs 129B",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5333,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c30",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。MK 103 の対戦車型。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-do17z": {
+      "name": "Do 17Z",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5000,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-1000",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-de-he111h": {
+      "name": "He 111H",
+      "nation": "de",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "bomber",
+        "speedMpm": 5667,
+        "radiusM": 600000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 5,
+          "weapons": [
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-2000",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1941年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-i16": {
+      "name": "I-16",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 6333,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 1.8,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1939年。ShKAS 4。後期型の機関砲は入れない。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-yak1": {
+      "name": "Yak-1",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7167,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-la5": {
+      "name": "La-5",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7500,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-yak9": {
+      "name": "Yak-9",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7500,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 1
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-il2-1941": {
+      "name": "Il-2(単座)",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5667,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 4.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c23",
+              "count": 2
+            },
+            {
+              "weapon": "wa-rs82",
+              "count": 8
+            },
+            {
+              "weapon": "wa-bomb-400",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1941年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-il2-1942": {
+      "name": "Il-2(複座)",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5500,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 4.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c23",
+              "count": 2
+            },
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-rs82",
+              "count": 4
+            },
+            {
+              "weapon": "wa-bomb-400",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-il2-1943": {
+      "name": "Il-2(複座。PTAB)",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5500,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 4.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c23",
+              "count": 2
+            },
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-rs82",
+              "count": 4
+            },
+            {
+              "weapon": "wa-ptab",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。1943年7月から成形炸薬の小型爆弾 PTAB。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-su-sb": {
+      "name": "SB",
+      "nation": "su",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5833,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-600",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1939年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-f4f": {
+      "name": "F4F ワイルドキャット",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 5000,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-sbd": {
+      "name": "SBD ドーントレス",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "diveBomber",
+        "speedMpm": 4167,
+        "radiusM": 400000,
+        "diveCapable": true
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 2
+            },
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-p39": {
+      "name": "P-39・P-400 エアラコブラ",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 5500,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.1,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 2
+            },
+            {
+              "weapon": "wa-mg7",
+              "count": 4
+            },
+            {
+              "weapon": "wa-c37",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-230",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。P-400 は 20mm。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-p40": {
+      "name": "P-40 ウォーホーク",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 6333,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-bomb-230",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-a36": {
+      "name": "A-36 アパッチ",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 6667,
+        "radiusM": 300000,
+        "diveCapable": true
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1943年。ダイブブレーキつきの急降下爆撃型。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-a20": {
+      "name": "A-20・ボストン",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 6667,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 4
+            },
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-900",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-p47d": {
+      "name": "P-47D サンダーボルト",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 8000,
+        "radiusM": 450000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.6,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 8
+            },
+            {
+              "weapon": "wa-bomb-900",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。500ポンド爆弾2。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-p51d": {
+      "name": "P-51 マスタング",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 8667,
+        "radiusM": 600000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-f6f": {
+      "name": "F6F ヘルキャット",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 5000,
+        "radiusM": 450000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.4,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-hvar",
+              "count": 6
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-tbm": {
+      "name": "TBM アヴェンジャー",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 4000,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 2
+            },
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-hvar",
+              "count": 8
+            },
+            {
+              "weapon": "wa-bomb-900",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-f4u": {
+      "name": "F4U コルセア",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 5667,
+        "radiusM": 450000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.4,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-hvar",
+              "count": 8
+            },
+            {
+              "weapon": "wa-bomb-900",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。F4U-1D・F4U-4。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-f51d": {
+      "name": "F-51D マスタング(戦闘爆撃)",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 8000,
+        "radiusM": 450000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-hvar",
+              "count": 6
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1950年。爆弾かナパーム。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-us-f80c": {
+      "name": "F-80C シューティングスター",
+      "nation": "us",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 11667,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-hvar",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1950年。ジェット。爆弾よりロケット弾とナパーム。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-hurricane1": {
+      "name": "ハリケーン I",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 6000,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-hurricane2": {
+      "name": "ハリケーン II(戦闘爆撃)",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 5833,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.1,
+          "weapons": [
+            {
+              "weapon": "wa-c20",
+              "count": 4
+            },
+            {
+              "weapon": "wa-bomb-230",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。IIB・IIC の爆装。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-kittyhawk": {
+      "name": "キティホーク",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 6333,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.2,
+          "weapons": [
+            {
+              "weapon": "wa-mg12",
+              "count": 6
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-spitfire5": {
+      "name": "スピットファイア V",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 6667,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 4
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-spitfire9": {
+      "name": "スピットファイア IX",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 7000,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 4
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-typhoon": {
+      "name": "タイフーン(ロケット弾)",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighterBomber",
+        "speedMpm": 6667,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.5,
+          "weapons": [
+            {
+              "weapon": "wa-c20",
+              "count": 4
+            },
+            {
+              "weapon": "wa-rp3",
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1944年。RP-3 60ポンド8発。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-blenheim": {
+      "name": "ブレニム IV",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5333,
+        "radiusM": 500000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1941年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-uk-battle": {
+      "name": "フェアリー バトル",
+      "nation": "uk",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5333,
+        "radiusM": 400000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3,
+          "weapons": [
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-450",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-fr-ms406": {
+      "name": "MS.406",
+      "nation": "fr",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 6667,
+        "radiusM": 250000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-fr-leo451": {
+      "name": "LeO 451",
+      "nation": "fr",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 6667,
+        "radiusM": 500000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.5,
+          "weapons": [
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-1000",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1940年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-jp-ki27": {
+      "name": "九七式戦闘機(キ27)",
+      "nation": "jp",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 5833,
+        "radiusM": 300000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 1.8,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1939年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-jp-ki30": {
+      "name": "九七式軽爆撃機(キ30)",
+      "nation": "jp",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5000,
+        "radiusM": 350000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 2.8,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 1
+            },
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-300",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1939年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-jp-ki48": {
+      "name": "九九式双発軽爆撃機(キ48)",
+      "nation": "jp",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "attack",
+        "speedMpm": 5833,
+        "radiusM": 500000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 3.2,
+          "weapons": [
+            {
+              "weapon": "wa-gunner",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-400",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-jp-a6m2": {
+      "name": "零式艦上戦闘機二一型",
+      "nation": "jp",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "fighter",
+        "speedMpm": 5500,
+        "radiusM": 700000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 1.8,
+          "weapons": [
+            {
+              "weapon": "wa-mg7",
+              "count": 2
+            },
+            {
+              "weapon": "wa-c20",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-jp-g3m": {
+      "name": "九六式陸上攻撃機",
+      "nation": "jp",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "bomber",
+        "speedMpm": 5000,
+        "radiusM": 1000000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 4,
+          "weapons": [
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-800",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1941年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    },
+    "wa-jp-g4m": {
+      "name": "一式陸上攻撃機",
+      "nation": "jp",
+      "branch": "air_group",
+      "armorRatio": 0,
+      "frontageM": 0,
+      "supply": {
+        "ammoCapacityT": 1,
+        "fuelCapacityT": 0,
+        "fuelPerKmT": 0
+      },
+      "air": {
+        "role": "bomber",
+        "speedMpm": 5250,
+        "radiusM": 1100000
+      },
+      "elements": [
+        {
+          "name": "機",
+          "count": 1,
+          "hitPoints": 4,
+          "weapons": [
+            {
+              "weapon": "wa-gunner-heavy",
+              "count": 1
+            },
+            {
+              "weapon": "wa-bomb-800",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "symbol": {
+        "echelon": "company",
+        "modifiers": []
+      },
+      "notes": "1942年。数値はゲームの設計による換算と機種の概略の諸元。TODO(要裏取り)"
+    }
+  }
+}

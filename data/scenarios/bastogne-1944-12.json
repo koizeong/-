@@ -11,14 +11,16 @@
       "us",
       "ww2-1944-us-de",
       "de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "us",
       "ww2-1944-us-de",
       "de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -586,21 +588,21 @@
           {
             "id": "406-0",
             "name": "第406戦闘機群 第1飛行隊(番号 TODO)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "a80",
             "aircraft": 25
           },
           {
             "id": "406-1",
             "name": "第406戦闘機群 第2飛行隊(番号 TODO)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "a80",
             "aircraft": 25
           },
           {
             "id": "406-2",
             "name": "第406戦闘機群 第3飛行隊(番号 TODO)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "a80",
             "aircraft": 25
           }
@@ -1152,12 +1154,14 @@
         "weapons": [
           "ww1-korea-generic",
           "ww2-1944-us-de",
-          "air-generic"
+          "air-generic",
+          "ww2-air"
         ],
         "toe": [
           "ww1-korea-generic",
           "ww2-1944-us-de",
-          "air-generic"
+          "air-generic",
+          "ww2-air"
         ]
       },
       "units": {

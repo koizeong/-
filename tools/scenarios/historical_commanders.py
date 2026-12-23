@@ -474,8 +474,9 @@ TABLE = {
 
 
 def apply(scenario):
-    """シナリオの辞書に、史実の指揮官を書く(なければ何もしない)。支援ポイントの支給量もここで書く(support_points.py)"""
+    """シナリオの辞書に、史実の指揮官を書く(なければ何もしない)。支援ポイントの支給量(support_points.py)と航空司令部の機種(air_types.py)もここで書く"""
     __import__("support_points").apply(scenario)
+    __import__("air_types").apply(scenario)
     if scenario["id"] in TABLE:
         rest = json.dumps({k: v for k, v in scenario.items() if k != "commanders"}, ensure_ascii=False)
         # シナリオにない部隊・上級部隊の指揮官は書かない(同じ表を版の違うシナリオで使い回すため)

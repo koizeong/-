@@ -13,7 +13,8 @@
       "us",
       "de",
       "it",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
@@ -22,7 +23,8 @@
       "us",
       "de",
       "it",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -465,7 +467,7 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(P-39・P-40・A-20)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p39",
             "base": "b1",
             "aircraft": 48
           }
@@ -491,14 +493,14 @@
           {
             "id": "stg",
             "name": "Ju 87",
-            "toe": "gen_air_dive_bomber",
+            "toe": "wa-de-ju87d",
             "base": "b1",
             "aircraft": 24
           },
           {
             "id": "jg",
             "name": "Bf 109・Fw 190",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109g",
             "base": "b1",
             "aircraft": 30
           }

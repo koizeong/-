@@ -11,14 +11,16 @@
       "ww2-1944-us-de",
       "de",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "ww2-1944-us-de",
       "de",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -484,14 +486,14 @@
           {
             "id": "typhoon",
             "name": "タイフーン",
-            "toe": "gen_air_attack",
+            "toe": "wa-uk-typhoon",
             "base": "b1",
             "aircraft": 72
           },
           {
             "id": "spitfire",
             "name": "スピットファイア",
-            "toe": "gen_air_fighter",
+            "toe": "wa-uk-spitfire9",
             "base": "b1",
             "aircraft": 72
           },
@@ -524,7 +526,7 @@
           {
             "id": "jg",
             "name": "戦闘機(Fw 190・Bf 109)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-fw190a",
             "base": "b1",
             "aircraft": 40
           }

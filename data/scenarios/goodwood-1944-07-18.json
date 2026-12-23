@@ -10,13 +10,15 @@
       "ww1-korea-generic",
       "de",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "de",
       "uk",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -958,14 +960,14 @@
           {
             "id": "fb",
             "name": "戦闘爆撃機(タイフーン ほか)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-uk-typhoon",
             "base": "b1",
             "aircraft": 120
           },
           {
             "id": "ftr",
             "name": "戦闘機(スピットファイア)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-uk-spitfire9",
             "base": "b1",
             "aircraft": 80
           }
@@ -991,7 +993,7 @@
           {
             "id": "jg",
             "name": "戦闘機(Bf 109・Fw 190)",
-            "toe": "gen_air_fighter",
+            "toe": "wa-de-bf109g",
             "base": "b1",
             "aircraft": 40
           }

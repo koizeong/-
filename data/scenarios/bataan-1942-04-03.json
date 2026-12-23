@@ -10,13 +10,15 @@
       "ww1-korea-generic",
       "us",
       "jp",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "us",
       "jp",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -324,14 +326,14 @@
           {
             "id": "bb",
             "name": "爆撃機",
-            "toe": "gen_air_bomber",
+            "toe": "wa-jp-g3m",
             "base": "b1",
             "aircraft": 60
           },
           {
             "id": "ft",
             "name": "戦闘機",
-            "toe": "gen_air_fighter",
+            "toe": "wa-jp-ki27",
             "base": "b1",
             "aircraft": 20
           }

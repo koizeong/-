@@ -11,14 +11,16 @@
       "us",
       "de",
       "ww2-1944-us-de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ],
     "toe": [
       "ww1-korea-generic",
       "us",
       "de",
       "ww2-1944-us-de",
-      "air-generic"
+      "air-generic",
+      "ww2-air"
     ]
   },
   "sides": [
@@ -496,21 +498,21 @@
           {
             "id": "405-0",
             "name": "第405戦闘機群 第1飛行隊(番号 TODO)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "b1",
             "aircraft": 25
           },
           {
             "id": "405-1",
             "name": "第405戦闘機群 第2飛行隊(番号 TODO)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "b1",
             "aircraft": 25
           },
           {
             "id": "405-2",
             "name": "第405戦闘機群 第3飛行隊(番号 TODO)",
-            "toe": "gen_air_fighter_bomber",
+            "toe": "wa-us-p47d",
             "base": "b1",
             "aircraft": 25
           }
@@ -686,12 +688,14 @@
         "weapons": [
           "ww1-korea-generic",
           "ww2-1944-us-de",
-          "air-generic"
+          "air-generic",
+          "ww2-air"
         ],
         "toe": [
           "ww1-korea-generic",
           "ww2-1944-us-de",
-          "air-generic"
+          "air-generic",
+          "ww2-air"
         ]
       },
       "units": {
