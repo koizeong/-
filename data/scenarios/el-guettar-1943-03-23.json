@@ -495,14 +495,16 @@
             "name": "Ju 87",
             "toe": "wa-de-ju87d",
             "base": "b1",
-            "aircraft": 24
+            "aircraft": 24,
+            "training": "veteran"
           },
           {
             "id": "jg",
             "name": "Bf 109・Fw 190",
             "toe": "wa-de-bf109g",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "veteran"
           }
         ],
         "allotment": {

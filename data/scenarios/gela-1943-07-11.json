@@ -498,14 +498,16 @@
             "name": "戦闘爆撃機(Fw 190・Bf 109)",
             "toe": "wa-de-fw190f",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "veteran"
           },
           {
             "id": "jg",
             "name": "戦闘機",
             "toe": "wa-de-bf109g",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "veteran"
           }
         ],
         "allotment": {

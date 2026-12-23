@@ -528,7 +528,8 @@
             "name": "戦闘機(Fw 190・Bf 109)",
             "toe": "wa-de-fw190a",
             "base": "b1",
-            "aircraft": 40
+            "aircraft": 40,
+            "training": "green"
           }
         ],
         "allotment": {

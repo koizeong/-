@@ -1108,21 +1108,24 @@
             "name": "戦闘機(Bf 109)",
             "toe": "wa-de-bf109e",
             "base": "b1",
-            "aircraft": 130
+            "aircraft": 130,
+            "training": "veteran"
           },
           {
             "id": "stg",
             "name": "急降下爆撃機(Ju 87)",
             "toe": "wa-de-ju87b",
             "base": "b1",
-            "aircraft": 300
+            "aircraft": 300,
+            "training": "veteran"
           },
           {
             "id": "kg",
             "name": "爆撃機(Do 17 ほか)",
             "toe": "wa-de-do17z",
             "base": "b1",
-            "aircraft": 150
+            "aircraft": 150,
+            "training": "veteran"
           }
         ],
         "allotment": {

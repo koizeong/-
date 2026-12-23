@@ -417,7 +417,8 @@
             "name": "急降下爆撃機隊(Ju 87。部隊名 TODO)",
             "toe": "wa-de-ju87b",
             "base": "b1",
-            "aircraft": 12
+            "aircraft": 12,
+            "training": "veteran"
           }
         ],
         "allotment": {

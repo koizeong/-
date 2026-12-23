@@ -1162,21 +1162,24 @@
             "name": "戦闘機(Bf 109)",
             "toe": "wa-de-bf109f",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "veteran"
           },
           {
             "id": "stg",
             "name": "急降下爆撃機(Ju 87)",
             "toe": "wa-de-ju87b",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "veteran"
           },
           {
             "id": "kg",
             "name": "爆撃機(He 111・Ju 88)",
             "toe": "wa-de-he111h",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "veteran"
           }
         ],
         "allotment": {
@@ -1202,14 +1205,16 @@
             "name": "戦闘機(I-16 ほか)",
             "toe": "wa-su-i16",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "green"
           },
           {
             "id": "bap",
             "name": "爆撃機(SB ほか)",
             "toe": "wa-su-sb",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "green"
           }
         ],
         "allotment": {

@@ -87,6 +87,15 @@ ROLES = {k: v["air"]["role"] for k, v in json.loads((ROOT / "data/toe/ww2-air.js
 GROUP = {"fighter": "f", "fighterBomber": "f", "fighter_bomber": "f", "diveBomber": "d", "dive_bomber": "d", "attack": "a", "bomber": "b"}
 
 
+# 操縦者の練度(国と年。通説の大づかみ。飛行隊ごとの差は表さない。ユーザー判断 2026-12)。書かない国・年は標準のまま
+# - 独:1939〜43年は古参(スペイン・ポーランド・フランスからの経験)。1944年からは未熟(燃料不足で訓練の飛行時間が大きく減った)
+# - ソ:1941〜42年は未熟(大粛清と急な拡張、開戦直後の損失)。1943年からは標準
+# - 日(陸軍・海軍の航空):1939〜42年は古参(日華事変からの経験)
+# TODO(要裏取り):出典候補は Murray『Strategy for Defeat: The Luftwaffe 1933–1945』(訓練の飛行時間の推移)、
+# Hardesty & Grinberg『Red Phoenix Rising』、Bergström『Barbarossa: The Air Battle』、Coox『Nomonhan』、Sakaida『Japanese Army Air Force Aces』
+TRAINING = {"de": {1939: "veteran", 1944: "green"}, "su": {1939: "green", 1943: None}, "jp": {1939: "veteran", 1943: None}}
+
+
 def pick(table, year):
     keys = sorted(k for k in table if k <= year)
     return table[keys[-1]] if keys else table[min(table)]
@@ -124,6 +133,16 @@ def apply(scenario):
             if new:
                 sq["toe"] = new
                 used = True
+    for force in forces:
+        table = TRAINING.get(SIDE_NATION.get(force.get("side")))
+        tr = pick(table, year) if table else None
+        for sq in force.get("squadrons", []):
+            if not sq["toe"].startswith("wa-"):
+                continue
+            if tr:
+                sq["training"] = tr
+            else:
+                sq.pop("training", None)
     used = used or any(sq["toe"].startswith("wa-") for f in forces for sq in f.get("squadrons", []))
     if used:
         # 編成の選択(presets)が自前の packs を持てば、そちらにも足す

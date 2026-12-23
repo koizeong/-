@@ -710,7 +710,8 @@
             "name": "Bf 109・Fw 190",
             "toe": "wa-de-bf109g",
             "base": "b1",
-            "aircraft": 24
+            "aircraft": 24,
+            "training": "green"
           }
         ],
         "allotment": {

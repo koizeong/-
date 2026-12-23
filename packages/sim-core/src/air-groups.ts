@@ -1816,7 +1816,9 @@ export function computeAirCombat(units: readonly Unit[], ctx: SimContext, rng: R
     const tied = g.air!.escorting && g.air!.status !== "returning" ? (ctx.scenario.airEscort?.combatMultiplier ?? 1) : 1;
     // 夜・暗い間は、機上の電探のない隊は撃つ力が落ちる(airGroups.night.airCombatMultiplier)
     const dark = r.night && airDark(ctx) && !ctx.toes.toes[g.toe]!.air!.radar ? r.night.airCombatMultiplier : 1;
-    const power = antiAirOf(g, ctx) * commanderEffect(g, "airCombat", ctx) * (role === "fighter" ? 1 : r.gunnerScale) * tied * dark;
+    // 練度:操縦者の腕(ルールパックの training の firepowerMultiplier。ユーザー判断 2026-12)
+    const skill = trainingOf(g, ctx.rules).firepowerMultiplier;
+    const power = antiAirOf(g, ctx) * commanderEffect(g, "airCombat", ctx) * (role === "fighter" ? 1 : r.gunnerScale) * tied * dark * skill;
     for (const t of targets) {
       const points = (power / targets.length) * minutes * r.airCombatScale * rng.spread(c.damageSpread);
       // 高さの帯(airGroups.altitude):低空は上から狙われる

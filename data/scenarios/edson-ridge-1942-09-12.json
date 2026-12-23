@@ -317,7 +317,8 @@
             "toe": "wa-jp-a6m2",
             "base": "b1",
             "aircraft": 18,
-            "radiusM": 1040000
+            "radiusM": 1040000,
+            "training": "veteran"
           },
           {
             "id": "lb",
@@ -325,7 +326,8 @@
             "toe": "wa-jp-g4m",
             "base": "b1",
             "aircraft": 27,
-            "radiusM": 1300000
+            "radiusM": 1300000,
+            "training": "veteran"
           }
         ],
         "notes": "機数は仮置き TODO(要裏取り)。行動半径は零戦 1,040km・一式陸攻 1,300km(機種のパック pacific-landair-1941 と同じ。docs/research/pacific-ships-1942.md ほか)。docs/research/edson-ridge-1942-09.md"

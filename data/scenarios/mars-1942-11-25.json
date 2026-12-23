@@ -613,14 +613,16 @@
             "name": "Il-2 襲撃機",
             "toe": "wa-su-il2-1942",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "green"
           },
           {
             "id": "ftr",
             "name": "戦闘機",
             "toe": "wa-su-yak1",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "green"
           }
         ],
         "allotment": {
@@ -646,14 +648,16 @@
             "name": "Ju 87",
             "toe": "wa-de-ju87d",
             "base": "b1",
-            "aircraft": 20
+            "aircraft": 20,
+            "training": "veteran"
           },
           {
             "id": "jg",
             "name": "Bf 109",
             "toe": "wa-de-bf109f",
             "base": "b1",
-            "aircraft": 20
+            "aircraft": 20,
+            "training": "veteran"
           }
         ],
         "allotment": {

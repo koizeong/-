@@ -541,14 +541,16 @@
             "name": "急降下爆撃機(Ju 87)",
             "toe": "wa-de-ju87d",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "veteran"
           },
           {
             "id": "ft",
             "name": "戦闘機(Bf 109)",
             "toe": "wa-de-bf109f",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "veteran"
           }
         ],
         "allotment": {
@@ -574,14 +576,16 @@
             "name": "襲撃機(Il-2)",
             "toe": "wa-su-il2-1942",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "green"
           },
           {
             "id": "ft",
             "name": "戦闘機(Yak-1・LaGG-3)",
             "toe": "wa-su-yak1",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "green"
           }
         ],
         "allotment": {

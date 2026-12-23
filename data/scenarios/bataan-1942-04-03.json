@@ -328,14 +328,16 @@
             "name": "爆撃機",
             "toe": "wa-jp-g3m",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "veteran"
           },
           {
             "id": "ft",
             "name": "戦闘機",
             "toe": "wa-jp-ki27",
             "base": "b1",
-            "aircraft": 20
+            "aircraft": 20,
+            "training": "veteran"
           }
         ],
         "notes": "約100機の砲爆撃と、クラーク飛行場の爆撃機約60機から仮置き。機種・機数・部隊名は TODO(要裏取り)。docs/research/bataan-1942-04.md"

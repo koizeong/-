@@ -590,14 +590,16 @@
             "name": "戦闘機(九七式戦闘機)",
             "toe": "wa-jp-ki27",
             "base": "b1",
-            "aircraft": 60
+            "aircraft": 60,
+            "training": "veteran"
           },
           {
             "id": "lb",
             "name": "軽爆撃機(九七式軽爆撃機)",
             "toe": "wa-jp-ki30",
             "base": "b1",
-            "aircraft": 30
+            "aircraft": 30,
+            "training": "veteran"
           }
         ],
         "allotment": {
@@ -623,14 +625,16 @@
             "name": "戦闘機(I-16・I-153)",
             "toe": "wa-su-i16",
             "base": "b1",
-            "aircraft": 80
+            "aircraft": 80,
+            "training": "green"
           },
           {
             "id": "sb",
             "name": "爆撃機(SB)",
             "toe": "wa-su-sb",
             "base": "b1",
-            "aircraft": 40
+            "aircraft": 40,
+            "training": "green"
           }
         ],
         "allotment": {

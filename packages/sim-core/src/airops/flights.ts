@@ -397,6 +397,8 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
   };
   // 機の質(機種の世代。飛行隊の quality、省略は1)
   const qualityOf = (x: Flight) => ctx.scenario.airForces.find((a) => a.id === x.force)?.squadrons.find((s) => s.id === x.squadron)?.quality ?? 1;
+  // 練度(飛行隊の training)。撃ち返しにもかける
+  const skillOf = (x: Flight) => trainingOf({ training: ctx.scenario.airForces.find((a) => a.id === x.force)?.squadrons.find((s) => s.id === x.squadron)?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier;
   for (const f of all) {
     if (f.aircraft <= 0 || !FIGHTER_WORK.includes(f.mission) || f.phase === "outbound" || (f.combatSec ?? 0) >= r.combatMinutes * 60) continue;
     const toe = ctx.toes.toes[f.toe]!;
@@ -408,7 +410,7 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
     f.combatSec = (f.combatSec ?? 0) + dt;
     const sq = ctx.scenario.airForces.find((x) => x.id === f.force)?.squadrons.find((s) => s.id === f.squadron);
     const q = qualityOf(f);
-    const power = f.aircraft * aircraftAntiAir(toe, ctx) * q * trainingOf({ training: sq?.training ?? "regular" } as Unit, ctx.rules).firepowerMultiplier;
+    const power = f.aircraft * aircraftAntiAir(toe, ctx) * q * skillOf(f);
     // 力を相手の編隊に分ける:戦闘機の仕事の編隊(護衛・迎撃・上空を張る)は機数 × escortDraw、ほかは機数の重みで引きつける
     // (厚い護衛ほど、敵の戦闘機の力が攻撃の編隊に向かわない。戦闘機の使い方。ユーザー判断 2026-12)
     const draw = ctx.rules.airOps!.fighterUse.escortDraw;
@@ -423,7 +425,7 @@ export function stepFlights(airOps: AirOpsState, units: readonly Unit[], intel: 
       losses.set(e.id, (losses.get(e.id) ?? 0) + lost);
       credit(e.id, f.id, lost);
       // 襲われた側も撃ち返す(攻撃機の旋回機銃・戦闘機どうし)
-      const back = (e.aircraft * aircraftAntiAir(eToe, ctx) * qualityOf(e) * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe) / Math.max(1, enemy.length);
+      const back = (e.aircraft * aircraftAntiAir(eToe, ctx) * qualityOf(e) * skillOf(e) * r.airCombatScale * minutes * rng.spread(ctx.rules.combat.damageSpread)) / aircraftHp(toe) / Math.max(1, enemy.length);
       losses.set(f.id, (losses.get(f.id) ?? 0) + back);
       credit(f.id, e.id, back);
       // 攻撃の編隊は、襲われると爆弾を捨てて帰ることがある
